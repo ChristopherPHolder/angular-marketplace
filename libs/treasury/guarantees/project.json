@@ -1,8 +1,0 @@
-{
-  "name": "treasury-guarantees",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/treasury/guarantees",
-  "prefix": "treasury",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:treasury"]
-}

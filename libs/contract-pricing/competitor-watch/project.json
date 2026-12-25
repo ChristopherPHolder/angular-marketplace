@@ -1,8 +1,0 @@
-{
-  "name": "contract-pricing-competitor-watch",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/contract-pricing/competitor-watch",
-  "prefix": "contract-pricing",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:contract-pricing"]
-}

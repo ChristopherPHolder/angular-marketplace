@@ -1,85 +1,54 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TaxExemptionsStore } from '@marketplace/organization/tax-exemptions/data-access';
+import { CERTIFICATE_VIEWS } from '@marketplace/entities/certificate/ui';
 
-/**
- * Proof that some purchases carry no tax.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Proof that some purchases carry no tax. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('organization/tax-exemptions'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Exemption certificates',
-        resolve: {
-          page: pageLayout(
-            'organization/tax-exemptions/exemption-certificates',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/tax-exemptions/feature-exemption-certificates'
-            )
-          ).ExemptionCertificatesPage,
-      },
-      {
-        path: 'exemption-certificate/:id',
-        title: 'Exemption certificate',
-        resolve: {
-          page: pageLayout('organization/tax-exemptions/exemption-certificate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/tax-exemptions/feature-exemption-certificate'
-            )
-          ).ExemptionCertificatePage,
-      },
-      {
-        path: 'upload-a-certificate',
-        title: 'Upload a certificate',
-        resolve: {
-          page: pageLayout('organization/tax-exemptions/upload-a-certificate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/tax-exemptions/feature-upload-a-certificate'
-            )
-          ).UploadACertificatePage,
-      },
-      {
-        path: 'exemption-coverage',
-        title: 'Exemption coverage',
-        resolve: {
-          page: pageLayout('organization/tax-exemptions/exemption-coverage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/tax-exemptions/feature-exemption-coverage'
-            )
-          ).ExemptionCoveragePage,
-      },
-      {
-        path: 'renew-a-certificate/:id',
-        title: 'Renew a certificate',
-        resolve: {
-          page: pageLayout('organization/tax-exemptions/renew-a-certificate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/tax-exemptions/feature-renew-a-certificate'
-            )
-          ).RenewACertificatePage,
-      },
-    ],
+    domain: 'organization/tax-exemptions',
+    access: 'signed-in',
+    store: TaxExemptionsStore,
+    views: CERTIFICATE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'exemption-certificates',
+      title: 'Exemption certificates',
+      intro: 'Certificates by region, with their expiry.',
+    },
+    {
+      page: 'detail',
+      name: 'exemption-certificate',
+      title: 'Exemption certificate',
+    },
+    {
+      page: 'create',
+      name: 'upload-a-certificate',
+      title: 'Upload a certificate',
+      intro: 'Add a new exemption proof.',
+      submit: 'Upload it',
+      done: 'Uploaded. We check it within two days.',
+    },
+    {
+      page: 'overview',
+      name: 'exemption-coverage',
+      title: 'Exemption coverage',
+      intro: 'Regions where you buy, with and without proof.',
+      notes: [
+        {
+          heading: 'Before ordering',
+          text: 'Tax already charged is harder to get back than to avoid.',
+        },
+      ],
+    },
+    {
+      page: 'change',
+      name: 'renew-a-certificate',
+      title: 'Renew a certificate',
+      intro: 'Replace an expiring certificate with the new one.',
+      submit: 'Save the renewal',
+      done: 'Renewed. The new dates apply.',
+    },
+  ],
+);

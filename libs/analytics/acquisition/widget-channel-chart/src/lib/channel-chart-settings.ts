@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readChannelChartOptions } from './channel-chart-options';
 
 /** What the studio asks about “Channel chart”. */
-export const channelchartSettings = widgetSettings(readChannelChartOptions, [
+export const channelChartSettings = widgetSettings(readChannelChartOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'period',

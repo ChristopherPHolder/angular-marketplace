@@ -62,7 +62,7 @@ describe(CompareVersionsPage, () => {
     await expect
       .poll(() => router.url)
       .toBe('/wheels/content/articles/article-editor/demo:1');
-    expect(fake.getArticles()[0]).toMatchObject({
+    expect(fake.all()[0]).toMatchObject({
       title: 'Winter tyres',
       status: 'published',
       changes: { title: 'Winter tyres' },

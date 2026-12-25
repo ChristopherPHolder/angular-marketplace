@@ -1,45 +1,42 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SurveysStore } from '@marketplace/content/surveys/data-access';
+import { FORM_VIEWS } from '@marketplace/entities/form/ui';
 
-/**
- * Asking people what they think.
- * Only for people with `content.surveys.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Asking people what they think. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('content/surveys'),
-      permissionGuard('content.surveys.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Surveys',
-        resolve: { page: pageLayout('content/surveys/surveys') },
-        loadComponent: async () =>
-          (await import('@marketplace/content/surveys/feature-surveys'))
-            .SurveysPage,
-      },
-      {
-        path: 'survey-builder',
-        title: 'Survey builder',
-        resolve: { page: pageLayout('content/surveys/survey-builder') },
-        loadComponent: async () =>
-          (await import('@marketplace/content/surveys/feature-survey-builder'))
-            .SurveyBuilderPage,
-      },
-      {
-        path: 'survey-results',
-        title: 'Survey results',
-        resolve: { page: pageLayout('content/surveys/survey-results') },
-        loadComponent: async () =>
-          (await import('@marketplace/content/surveys/feature-survey-results'))
-            .SurveyResultsPage,
-      },
-    ],
+    domain: 'content/surveys',
+    access: 'permission',
+    store: SurveysStore,
+    views: FORM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'surveys',
+      title: 'Surveys',
+      intro: 'Running and finished surveys.',
+      always: { kind: 'survey' },
+    },
+    {
+      page: 'create',
+      name: 'survey-builder',
+      title: 'Survey builder',
+      intro: 'Few questions get more answers than many.',
+      submit: 'Create the survey',
+      done: 'The survey is ready. Open it when the questions are right.',
+    },
+    {
+      page: 'overview',
+      name: 'survey-results',
+      title: 'Survey results',
+      intro: 'How many answered, and which surveys still collect.',
+      notes: [
+        {
+          heading: 'Read with care',
+          text: 'People who answer are rarely the average. Look at who did before you decide.',
+        },
+      ],
+    },
+  ],
+);

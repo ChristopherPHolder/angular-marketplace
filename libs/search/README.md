@@ -1,75 +1,62 @@
 # search
 
-One library with these parts. Import each by its own path, such as `@marketplace/search/results/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/search/chat-search/data-access`.
 
-- `results/feature-shell`: Look for something specific, in whichever way suits (results). The routes.
+- `chat-search/data-access`: Look for something specific, in whichever way suits (chat search). Loads, keeps and changes it.
+- `chat-search/feature-shell`: Look for something specific, in whichever way suits (chat search). The routes.
+- `chat-search/widget-search-chat`: Look for something specific, in whichever way suits (chat search). The "search chat" widget.
+- `filters/data-access`: Look for something specific, in whichever way suits (filters). Loads, keeps and changes it.
+- `filters/feature-shell`: Look for something specific, in whichever way suits (filters). The routes.
+- `filters/testing`: Look for something specific, in whichever way suits (filters). Fakes and sample data for tests.
+- `filters/widget-active-filters`: Look for something specific, in whichever way suits (filters). The "active filters" widget.
+- `filters/widget-filter-panel`: Look for something specific, in whichever way suits (filters). The "filter panel" widget.
+- `filters/widget-price-histogram`: Look for something specific, in whichever way suits (filters). The "price histogram" widget.
+- `filters/widget-quick-filters`: Look for something specific, in whichever way suits (filters). The "quick filters" widget.
+- `guided-search/data-access`: Look for something specific, in whichever way suits (guided search). Loads, keeps and changes it.
+- `guided-search/feature-shell`: Look for something specific, in whichever way suits (guided search). The routes.
+- `guided-search/testing`: Look for something specific, in whichever way suits (guided search). Fakes and sample data for tests.
+- `guided-search/widget-finder-teaser`: Look for something specific, in whichever way suits (guided search). The "finder teaser" widget.
+- `map-search/data-access`: Look for something specific, in whichever way suits (map search). Loads, keeps and changes it.
+- `map-search/feature-search-on-a-map`: Look for something specific, in whichever way suits (map search). The "search on a map" page.
+- `map-search/feature-shell`: Look for something specific, in whichever way suits (map search). The routes.
+- `map-search/testing`: Look for something specific, in whichever way suits (map search). Fakes and sample data for tests.
+- `map-search/widget-draw-an-area`: Look for something specific, in whichever way suits (map search). The "draw an area" widget.
+- `map-search/widget-location-picker`: Look for something specific, in whichever way suits (map search). The "location picker" widget.
+- `map-search/widget-nearby-listings`: Look for something specific, in whichever way suits (map search). The "nearby listings" widget.
+- `number-search/data-access`: Look for something specific, in whichever way suits (number search). Loads, keeps and changes it.
+- `number-search/feature-shell`: Look for something specific, in whichever way suits (number search). The routes.
+- `number-search/widget-number-field`: Look for something specific, in whichever way suits (number search). The "number field" widget.
+- `photo-search/data-access`: Look for something specific, in whichever way suits (photo search). Loads, keeps and changes it.
+- `photo-search/feature-shell`: Look for something specific, in whichever way suits (photo search). The routes.
+- `photo-search/widget-photo-search-button`: Look for something specific, in whichever way suits (photo search). The "photo search button" widget.
+- `query/data-access`: Look for something specific, in whichever way suits (query). Loads, keeps and changes it.
+- `query/feature-shell`: Look for something specific, in whichever way suits (query). The routes.
+- `query/testing`: Look for something specific, in whichever way suits (query). Fakes and sample data for tests.
+- `query/widget-recent-searches`: Look for something specific, in whichever way suits (query). The "recent searches" widget.
+- `query/widget-search-bar`: Look for something specific, in whichever way suits (query). The "search bar" widget.
+- `query/widget-spelling-correction`: Look for something specific, in whichever way suits (query). The "spelling correction" widget.
+- `query/widget-suggestions`: Look for something specific, in whichever way suits (query). The "suggestions" widget.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `results/data-access`: Look for something specific, in whichever way suits (results). Loads, keeps and changes it.
 - `results/feature-results`: Look for something specific, in whichever way suits (results). The "results" page.
-- `results/widget-result-list`: Look for something specific, in whichever way suits (results). The "result list" widget.
-- `results/widget-result-map`: Look for something specific, in whichever way suits (results). The "result map" widget.
-- `results/widget-result-gallery`: Look for something specific, in whichever way suits (results). The "result gallery" widget.
-- `results/widget-sort-menu`: Look for something specific, in whichever way suits (results). The "sort menu" widget.
-- `results/widget-result-grid`: Look for something specific, in whichever way suits (results). The "result grid" widget.
-- `results/widget-result-calendar`: Look for something specific, in whichever way suits (results). The "result calendar" widget.
-- `results/widget-result-comparison`: Look for something specific, in whichever way suits (results). The "result comparison" widget.
+- `results/feature-shell`: Look for something specific, in whichever way suits (results). The routes.
+- `results/testing`: Look for something specific, in whichever way suits (results). Fakes and sample data for tests.
 - `results/widget-grouped-results`: Look for something specific, in whichever way suits (results). The "grouped results" widget.
 - `results/widget-no-results`: Look for something specific, in whichever way suits (results). The "no results" widget.
-- `results/data-access`: Look for something specific, in whichever way suits (results). Loads, keeps and changes it.
-- `results/testing`: Look for something specific, in whichever way suits (results). Fakes and sample data for tests.
-- `query/feature-shell`: Look for something specific, in whichever way suits (query). The routes.
-- `query/feature-advanced-search`: Look for something specific, in whichever way suits (query). The "advanced search" page.
-- `query/widget-search-bar`: Look for something specific, in whichever way suits (query). The "search bar" widget.
-- `query/widget-suggestions`: Look for something specific, in whichever way suits (query). The "suggestions" widget.
-- `query/widget-recent-searches`: Look for something specific, in whichever way suits (query). The "recent searches" widget.
-- `query/widget-spelling-correction`: Look for something specific, in whichever way suits (query). The "spelling correction" widget.
-- `query/data-access`: Look for something specific, in whichever way suits (query). Loads, keeps and changes it.
-- `query/testing`: Look for something specific, in whichever way suits (query). Fakes and sample data for tests.
-- `filters/feature-shell`: Look for something specific, in whichever way suits (filters). The routes.
-- `filters/feature-all-filters`: Look for something specific, in whichever way suits (filters). The "all filters" page.
-- `filters/widget-filter-panel`: Look for something specific, in whichever way suits (filters). The "filter panel" widget.
-- `filters/widget-active-filters`: Look for something specific, in whichever way suits (filters). The "active filters" widget.
-- `filters/widget-quick-filters`: Look for something specific, in whichever way suits (filters). The "quick filters" widget.
-- `filters/widget-price-histogram`: Look for something specific, in whichever way suits (filters). The "price histogram" widget.
-- `filters/data-access`: Look for something specific, in whichever way suits (filters). Loads, keeps and changes it.
-- `filters/testing`: Look for something specific, in whichever way suits (filters). Fakes and sample data for tests.
-- `map-search/feature-shell`: Look for something specific, in whichever way suits (map search). The routes.
-- `map-search/feature-search-on-a-map`: Look for something specific, in whichever way suits (map search). The "search on a map" page.
-- `map-search/widget-draw-an-area`: Look for something specific, in whichever way suits (map search). The "draw an area" widget.
-- `map-search/widget-nearby-listings`: Look for something specific, in whichever way suits (map search). The "nearby listings" widget.
-- `map-search/widget-location-picker`: Look for something specific, in whichever way suits (map search). The "location picker" widget.
-- `map-search/data-access`: Look for something specific, in whichever way suits (map search). Loads, keeps and changes it.
-- `map-search/testing`: Look for something specific, in whichever way suits (map search). Fakes and sample data for tests.
-- `photo-search/feature-shell`: Look for something specific, in whichever way suits (photo search). The routes.
-- `photo-search/feature-search-by-photo`: Look for something specific, in whichever way suits (photo search). The "search by photo" page.
-- `photo-search/widget-photo-search-button`: Look for something specific, in whichever way suits (photo search). The "photo search button" widget.
-- `photo-search/data-access`: Look for something specific, in whichever way suits (photo search). Loads, keeps and changes it.
-- `voice-search/widget-voice-search-button`: Look for something specific, in whichever way suits (voice search). The "voice search button" widget.
+- `results/widget-result-calendar`: Look for something specific, in whichever way suits (results). The "result calendar" widget.
+- `results/widget-result-comparison`: Look for something specific, in whichever way suits (results). The "result comparison" widget.
+- `results/widget-result-gallery`: Look for something specific, in whichever way suits (results). The "result gallery" widget.
+- `results/widget-result-grid`: Look for something specific, in whichever way suits (results). The "result grid" widget.
+- `results/widget-result-list`: Look for something specific, in whichever way suits (results). The "result list" widget.
+- `results/widget-result-map`: Look for something specific, in whichever way suits (results). The "result map" widget.
+- `results/widget-sort-menu`: Look for something specific, in whichever way suits (results). The "sort menu" widget.
+- `saved-searches/data-access`: Look for something specific, in whichever way suits (saved searches). Loads, keeps and changes it.
+- `saved-searches/feature-shell`: Look for something specific, in whichever way suits (saved searches). The routes.
+- `saved-searches/testing`: Look for something specific, in whichever way suits (saved searches). Fakes and sample data for tests.
+- `saved-searches/widget-save-this-search`: Look for something specific, in whichever way suits (saved searches). The "save this search" widget.
 - `voice-search/data-access`: Look for something specific, in whichever way suits (voice search). Loads, keeps and changes it.
 - `voice-search/testing`: Look for something specific, in whichever way suits (voice search). Fakes and sample data for tests.
-- `chat-search/feature-shell`: Look for something specific, in whichever way suits (chat search). The routes.
-- `chat-search/feature-describe-what-you-want`: Look for something specific, in whichever way suits (chat search). The "describe what you want" page.
-- `chat-search/widget-search-chat`: Look for something specific, in whichever way suits (chat search). The "search chat" widget.
-- `chat-search/data-access`: Look for something specific, in whichever way suits (chat search). Loads, keeps and changes it.
-- `guided-search/feature-shell`: Look for something specific, in whichever way suits (guided search). The routes.
-- `guided-search/feature-help-me-choose`: Look for something specific, in whichever way suits (guided search). The "help me choose" page.
-- `guided-search/widget-finder-teaser`: Look for something specific, in whichever way suits (guided search). The "finder teaser" widget.
-- `guided-search/data-access`: Look for something specific, in whichever way suits (guided search). Loads, keeps and changes it.
-- `guided-search/testing`: Look for something specific, in whichever way suits (guided search). Fakes and sample data for tests.
-- `number-search/feature-shell`: Look for something specific, in whichever way suits (number search). The routes.
-- `number-search/feature-look-up-by-number`: Look for something specific, in whichever way suits (number search). The "look up by number" page.
-- `number-search/widget-number-field`: Look for something specific, in whichever way suits (number search). The "number field" widget.
-- `number-search/data-access`: Look for something specific, in whichever way suits (number search). Loads, keeps and changes it.
-- `saved-searches/feature-shell`: Look for something specific, in whichever way suits (saved searches). The routes.
-- `saved-searches/feature-saved-searches`: Look for something specific, in whichever way suits (saved searches). The "saved searches" page.
-- `saved-searches/feature-search-alert`: Look for something specific, in whichever way suits (saved searches). The "search alert" page.
-- `saved-searches/widget-save-this-search`: Look for something specific, in whichever way suits (saved searches). The "save this search" widget.
-- `saved-searches/widget-new-matches`: Look for something specific, in whichever way suits (saved searches). The "new matches" widget.
-- `saved-searches/data-access`: Look for something specific, in whichever way suits (saved searches). Loads, keeps and changes it.
-- `saved-searches/testing`: Look for something specific, in whichever way suits (saved searches). Fakes and sample data for tests.
-- `wanted/feature-shell`: Look for something specific, in whichever way suits (wanted). The routes.
-- `wanted/feature-wanted-ads`: Look for something specific, in whichever way suits (wanted). The "wanted ads" page.
-- `wanted/feature-wanted-ad`: Look for something specific, in whichever way suits (wanted). The "wanted ad" page.
-- `wanted/feature-post-a-wanted-ad`: Look for something specific, in whichever way suits (wanted). The "post a wanted ad" page.
-- `wanted/widget-wanted-card`: Look for something specific, in whichever way suits (wanted). The "wanted card" widget.
+- `voice-search/widget-voice-search-button`: Look for something specific, in whichever way suits (voice search). The "voice search button" widget.
 - `wanted/data-access`: Look for something specific, in whichever way suits (wanted). Loads, keeps and changes it.
-- `wanted/testing`: Look for something specific, in whichever way suits (wanted). Fakes and sample data for tests.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `wanted/feature-shell`: Look for something specific, in whichever way suits (wanted). The routes.
+- `wanted/widget-wanted-card`: Look for something specific, in whichever way suits (wanted). The "wanted card" widget.

@@ -1,45 +1,38 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PlacesStore } from '@marketplace/warehouse/places/data-access';
+import { STORAGE_PLACE_VIEWS } from '@marketplace/entities/storage-place/ui';
 
-/**
- * Where each thing lies.
- * Only for people with `warehouse.places.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Where each thing lies. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('warehouse/places'),
-      permissionGuard('warehouse.places.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Storage places',
-        resolve: { page: pageLayout('warehouse/places/storage-places') },
-        loadComponent: async () =>
-          (await import('@marketplace/warehouse/places/feature-storage-places'))
-            .StoragePlacesPage,
-      },
-      {
-        path: 'storage-place/:id',
-        title: 'Storage place',
-        resolve: { page: pageLayout('warehouse/places/storage-place') },
-        loadComponent: async () =>
-          (await import('@marketplace/warehouse/places/feature-storage-place'))
-            .StoragePlacePage,
-      },
-      {
-        path: 'warehouse-plan',
-        title: 'Warehouse plan',
-        resolve: { page: pageLayout('warehouse/places/warehouse-plan') },
-        loadComponent: async () =>
-          (await import('@marketplace/warehouse/places/feature-warehouse-plan'))
-            .WarehousePlanPage,
-      },
-    ],
+    domain: 'warehouse/places',
+    access: 'permission',
+    store: PlacesStore,
+    views: STORAGE_PLACE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'storage-places',
+      title: 'Storage places',
+      intro: 'Every shelf, bay and locked cabinet, and how full it is.',
+    },
+    {
+      page: 'detail',
+      name: 'storage-place',
+      title: 'Storage place',
+    },
+    {
+      page: 'overview',
+      name: 'warehouse-plan',
+      title: 'Warehouse plan',
+      intro: 'Zone by zone, where there is room and where it is getting tight.',
+      notes: [
+        {
+          heading: 'Reading the plan',
+          text: 'Full places come first. A blocked place keeps its goods, but takes nothing new.',
+        },
+      ],
+    },
+  ],
+);

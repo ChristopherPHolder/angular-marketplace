@@ -1,84 +1,127 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SimulationStore } from '@marketplace/rules-engine/simulation/data-access';
+import { EXPERIMENT_VIEWS } from '@marketplace/entities/experiment/ui';
 
-/**
- * Trying a change on old data before real people meet it.
- * Only for people with `rules-engine.simulation.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Trying a change on old data before real people meet it. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('rules-engine/simulation'),
-      permissionGuard('rules-engine.simulation.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Simulations',
-        resolve: { page: pageLayout('rules-engine/simulation/simulations') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/simulation/feature-simulations'
-            )
-          ).SimulationsPage,
-      },
-      {
-        path: 'simulation-result/:id',
-        title: 'Simulation result',
-        resolve: {
-          page: pageLayout('rules-engine/simulation/simulation-result'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/simulation/feature-simulation-result'
-            )
-          ).SimulationResultPage,
-      },
-      {
-        path: 'run-a-simulation',
-        title: 'Run a simulation',
-        resolve: {
-          page: pageLayout('rules-engine/simulation/run-a-simulation'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/simulation/feature-run-a-simulation'
-            )
-          ).RunASimulationPage,
-      },
-      {
-        path: 'simulation-accuracy',
-        title: 'Simulation accuracy',
-        resolve: {
-          page: pageLayout('rules-engine/simulation/simulation-accuracy'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/simulation/feature-simulation-accuracy'
-            )
-          ).SimulationAccuracyPage,
-      },
-      {
-        path: 'replay-past-traffic',
-        title: 'Replay past traffic',
-        resolve: {
-          page: pageLayout('rules-engine/simulation/replay-past-traffic'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/simulation/feature-replay-past-traffic'
-            )
-          ).ReplayPastTrafficPage,
-      },
-    ],
+    domain: 'rules-engine/simulation',
+    access: 'permission',
+    store: SimulationStore,
+    views: EXPERIMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'simulations',
+      title: 'Simulations',
+      intro: 'Trial runs, and what each would have changed.',
+    },
+    {
+      page: 'detail',
+      name: 'simulation-result',
+      title: 'Simulation result',
+    },
+    {
+      page: 'ask',
+      name: 'run-a-simulation',
+      title: 'Run a simulation',
+      intro: 'Try a rule set on past cases, safely.',
+      submit: 'Run it',
+      done: 'The run has started. We tell you when it is done.',
+      steps: [
+        {
+          name: 'Run',
+          schema: {
+            fields: [
+              {
+                name: 'ruleSet',
+                label: 'Rule set',
+                type: 'text',
+                required: true,
+              },
+              { name: 'from', label: 'From', type: 'date', required: true },
+              { name: 'until', label: 'Until', type: 'date', required: true },
+            ],
+          },
+        },
+        {
+          name: 'Sample',
+          schema: {
+            fields: [
+              {
+                name: 'shareCasesPercent',
+                label: 'Share of cases in percent',
+                type: 'number',
+                min: 1,
+                max: 100,
+              },
+              {
+                name: 'compareCurrentRules',
+                label: 'Compare with current rules',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'simulation-accuracy',
+      title: 'Simulation accuracy',
+      intro: 'How close past simulations came to what really happened.',
+      views: BUSINESS_RULE_VIEWS,
+      all: 'businessRules',
+    },
+    {
+      page: 'ask',
+      name: 'replay-past-traffic',
+      title: 'Replay past traffic',
+      intro: 'Send last week’s requests through a new rule set.',
+      submit: 'Replay',
+      done: 'The replay is queued.',
+      steps: [
+        {
+          name: 'Traffic',
+          schema: {
+            fields: [
+              {
+                name: 'whichDay',
+                label: 'Which day',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'ruleSet',
+                label: 'Rule set',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Speed',
+          schema: {
+            fields: [
+              {
+                name: 'speed',
+                label: 'Speed',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Real time',
+                  'Ten times faster',
+                  'As fast as possible',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

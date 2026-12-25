@@ -1,29 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ReportsStore } from '@marketplace/advertising/reports/data-access';
+import { CAMPAIGN_VIEWS } from '@marketplace/entities/campaign/ui';
 
-/**
- * Whether ads were worth it.
- * Only for people with `advertising.reports.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Whether ads were worth it. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('advertising/reports'),
-      permissionGuard('advertising.reports.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Ad report',
-        resolve: { page: pageLayout('advertising/reports/ad-report') },
-        loadComponent: async () =>
-          (await import('@marketplace/advertising/reports/feature-ad-report'))
-            .AdReportPage,
-      },
-    ],
+    domain: 'advertising/reports',
+    access: 'permission',
+    store: ReportsStore,
+    views: CAMPAIGN_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'ad-report',
+      title: 'Ad report',
+      intro: 'What you spent, and what came back.',
+    },
+  ],
+);

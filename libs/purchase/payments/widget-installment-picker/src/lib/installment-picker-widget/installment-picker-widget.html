@@ -1,25 +1,31 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!label) {
-    <h2>{{ options.title | text }}</h2>
-  }
-  @switch (design) {
-    @case ('table') {
-      <purchase-installment-picker-table
-        [options]="options"
-        [plans]="plans()"
-      />
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="tile"
+  [count]="4"
+>
+  <ng-template>
+    @switch (design) {
+      @case ('table') {
+        <core-plan-table
+          [label]="options.title"
+          [plans]="plans()"
+          [best]="0"
+          per="a month"
+          action="Pay like this"
+        />
+      }
+      @default {
+        <core-plan-columns
+          [plans]="plans()"
+          [best]="0"
+          per="a month"
+          action="Pay like this"
+        />
+      }
     }
-    @default {
-      <purchase-installment-picker-columns [plans]="plans()" />
-    }
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

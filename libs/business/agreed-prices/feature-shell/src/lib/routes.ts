@@ -1,29 +1,25 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AgreedPricesStore } from '@marketplace/business/agreed-prices/data-access';
 
-/**
- * Prices agreed for your company.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Prices agreed for your company. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('business/agreed-prices'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Agreed prices',
-        resolve: { page: pageLayout('business/agreed-prices/agreed-prices') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/business/agreed-prices/feature-agreed-prices'
-            )
-          ).AgreedPricesPage,
-      },
-    ],
+    domain: 'business/agreed-prices',
+    access: 'signed-in',
+    store: AgreedPricesStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'agreed-prices',
+      title: 'Agreed prices',
+      intro: 'What your company pays, next to what others pay.',
+      columns: [
+        { name: 'article', label: 'Article', type: 'text' },
+        { name: 'price', label: 'Your price', type: 'number' },
+        { name: 'normalPrice', label: 'Normal price', type: 'number' },
+        { name: 'validUntil', label: 'Valid until', type: 'date' },
+      ],
+    },
+  ],
+);

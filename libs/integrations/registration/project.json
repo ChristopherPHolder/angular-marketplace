@@ -1,8 +1,0 @@
-{
-  "name": "integrations-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/integrations/registration/src",
-  "prefix": "integrations",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:integrations"]
-}

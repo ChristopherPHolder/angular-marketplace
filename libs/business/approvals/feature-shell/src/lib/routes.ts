@@ -1,40 +1,84 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ApprovalsStore } from '@marketplace/business/approvals/data-access';
+import { REQUISITION_VIEWS } from '@marketplace/entities/requisition/ui';
 
-/**
- * Saying yes or no to purchases.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Saying yes or no to purchases. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('business/approvals'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Requests to approve',
-        resolve: { page: pageLayout('business/approvals/requests-to-approve') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/business/approvals/feature-requests-to-approve'
-            )
-          ).RequestsToApprovePage,
-      },
-      {
-        path: 'approval-rules',
-        title: 'Approval rules',
-        resolve: { page: pageLayout('business/approvals/approval-rules') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/business/approvals/feature-approval-rules'
-            )
-          ).ApprovalRulesPage,
-      },
-    ],
+    domain: 'business/approvals',
+    access: 'signed-in',
+    store: ApprovalsStore,
+    views: REQUISITION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'requests-to-approve',
+      title: 'Requests to approve',
+      intro: 'What waits for your yes.',
+      always: { status: 'waiting' },
+    },
+    {
+      page: 'settings',
+      name: 'approval-rules',
+      title: 'Approval rules',
+      intro: 'Who has to agree, and above which amount.',
+      submit: 'Save the rules',
+      done: 'Saved. New requests follow them.',
+      steps: [
+        {
+          name: 'Amounts',
+          schema: {
+            fields: [
+              {
+                name: 'noApprovalBelow',
+                label: 'No approval below',
+                type: 'number',
+                min: 0,
+                max: 100000,
+              },
+              {
+                name: 'twoPeopleAbove',
+                label: 'Two people above',
+                type: 'number',
+                min: 0,
+                max: 1000000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Who',
+          schema: {
+            fields: [
+              {
+                name: 'firstApprover',
+                label: 'First approver',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Team lead',
+                  'Cost center owner',
+                  'Manager',
+                ]),
+              },
+              {
+                name: 'remindAfterDays',
+                label: 'Remind after days',
+                type: 'number',
+                min: 1,
+                max: 30,
+              },
+              {
+                name: 'nobodyApprovesTheir',
+                label: 'Nobody approves their own request',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

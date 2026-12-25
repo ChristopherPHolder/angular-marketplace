@@ -1,8 +1,0 @@
-{
-  "name": "trust-safety-notices",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/trust-safety/notices",
-  "prefix": "trust-safety",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:trust-safety"]
-}

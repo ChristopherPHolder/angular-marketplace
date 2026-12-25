@@ -1,54 +1,26 @@
 # finance
 
-One library with these parts. Import each by its own path, such as `@marketplace/finance/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/finance/accounts/data-access`.
 
-- `today/feature-shell`: Know what is owed, paid and left (today). The routes.
-- `today/feature-finance-today`: Know what is owed, paid and left (today). The "finance today" page.
-- `today/widget-cash-position`: Know what is owed, paid and left (today). The "cash position" widget.
-- `today/data-access`: Know what is owed, paid and left (today). Loads, keeps and changes it.
-- `ledger/feature-shell`: Know what is owed, paid and left (ledger). The routes.
-- `ledger/feature-ledger`: Know what is owed, paid and left (ledger). The "ledger" page.
-- `ledger/feature-ledger-entry`: Know what is owed, paid and left (ledger). The "ledger entry" page.
-- `ledger/feature-book-an-entry`: Know what is owed, paid and left (ledger). The "book an entry" page.
-- `ledger/widget-latest-entries`: Know what is owed, paid and left (ledger). The "latest entries" widget.
-- `ledger/data-access`: Know what is owed, paid and left (ledger). Loads, keeps and changes it.
-- `accounts/feature-shell`: Know what is owed, paid and left (accounts). The routes.
-- `accounts/feature-ledger-accounts`: Know what is owed, paid and left (accounts). The "ledger accounts" page.
-- `accounts/feature-ledger-account`: Know what is owed, paid and left (accounts). The "ledger account" page.
-- `accounts/widget-account-balance`: Know what is owed, paid and left (accounts). The "account balance" widget.
 - `accounts/data-access`: Know what is owed, paid and left (accounts). Loads, keeps and changes it.
-- `bank-matching/feature-shell`: Know what is owed, paid and left (bank matching). The routes.
-- `bank-matching/feature-bank-transactions`: Know what is owed, paid and left (bank matching). The "bank transactions" page.
-- `bank-matching/feature-match-a-payment`: Know what is owed, paid and left (bank matching). The "match a payment" page.
+- `accounts/feature-shell`: Know what is owed, paid and left (accounts). The routes.
 - `bank-matching/data-access`: Know what is owed, paid and left (bank matching). Loads, keeps and changes it.
-- `receivables/feature-shell`: Know what is owed, paid and left (receivables). The routes.
-- `receivables/feature-open-invoices`: Know what is owed, paid and left (receivables). The "open invoices" page.
-- `receivables/feature-open-invoice`: Know what is owed, paid and left (receivables). The "open invoice" page.
-- `receivables/widget-overdue-invoices`: Know what is owed, paid and left (receivables). The "overdue invoices" widget.
-- `receivables/data-access`: Know what is owed, paid and left (receivables). Loads, keeps and changes it.
-- `reminders/feature-shell`: Know what is owed, paid and left (reminders). The routes.
-- `reminders/feature-payment-reminders`: Know what is owed, paid and left (reminders). The "payment reminders" page.
-- `reminders/feature-send-reminders`: Know what is owed, paid and left (reminders). The "send reminders" page.
-- `reminders/widget-reminders-to-send`: Know what is owed, paid and left (reminders). The "reminders to send" widget.
-- `reminders/data-access`: Know what is owed, paid and left (reminders). Loads, keeps and changes it.
-- `payables/feature-shell`: Know what is owed, paid and left (payables). The routes.
-- `payables/feature-bills-to-pay`: Know what is owed, paid and left (payables). The "bills to pay" page.
-- `payables/feature-pay-bills`: Know what is owed, paid and left (payables). The "pay bills" page.
-- `payables/widget-bills-due`: Know what is owed, paid and left (payables). The "bills due" widget.
-- `payables/data-access`: Know what is owed, paid and left (payables). Loads, keeps and changes it.
-- `month-end/feature-shell`: Know what is owed, paid and left (month end). The routes.
-- `month-end/feature-closing-checklist`: Know what is owed, paid and left (month end). The "closing checklist" page.
-- `month-end/feature-close-the-month`: Know what is owed, paid and left (month end). The "close the month" page.
-- `month-end/widget-closing-progress`: Know what is owed, paid and left (month end). The "closing progress" widget.
-- `month-end/data-access`: Know what is owed, paid and left (month end). Loads, keeps and changes it.
-- `tax-returns/feature-shell`: Know what is owed, paid and left (tax returns). The routes.
-- `tax-returns/feature-tax-returns`: Know what is owed, paid and left (tax returns). The "tax returns" page.
-- `tax-returns/feature-tax-return`: Know what is owed, paid and left (tax returns). The "tax return" page.
-- `tax-returns/widget-next-tax-return`: Know what is owed, paid and left (tax returns). The "next tax return" widget.
-- `tax-returns/data-access`: Know what is owed, paid and left (tax returns). Loads, keeps and changes it.
-- `budgets/feature-shell`: Know what is owed, paid and left (budgets). The routes.
-- `budgets/feature-budgets`: Know what is owed, paid and left (budgets). The "budgets" page.
-- `budgets/feature-budget`: Know what is owed, paid and left (budgets). The "budget" page.
-- `budgets/feature-plan-a-budget`: Know what is owed, paid and left (budgets). The "plan a budget" page.
+- `bank-matching/feature-shell`: Know what is owed, paid and left (bank matching). The routes.
 - `budgets/data-access`: Know what is owed, paid and left (budgets). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `budgets/feature-shell`: Know what is owed, paid and left (budgets). The routes.
+- `ledger/data-access`: Know what is owed, paid and left (ledger). Loads, keeps and changes it.
+- `ledger/feature-shell`: Know what is owed, paid and left (ledger). The routes.
+- `month-end/data-access`: Know what is owed, paid and left (month end). Loads, keeps and changes it.
+- `month-end/feature-shell`: Know what is owed, paid and left (month end). The routes.
+- `month-end/widget-closing-progress`: Know what is owed, paid and left (month end). The "closing progress" widget.
+- `payables/data-access`: Know what is owed, paid and left (payables). Loads, keeps and changes it.
+- `payables/feature-shell`: Know what is owed, paid and left (payables). The routes.
+- `receivables/data-access`: Know what is owed, paid and left (receivables). Loads, keeps and changes it.
+- `receivables/feature-shell`: Know what is owed, paid and left (receivables). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `reminders/data-access`: Know what is owed, paid and left (reminders). Loads, keeps and changes it.
+- `reminders/feature-shell`: Know what is owed, paid and left (reminders). The routes.
+- `tax-returns/data-access`: Know what is owed, paid and left (tax returns). Loads, keeps and changes it.
+- `tax-returns/feature-shell`: Know what is owed, paid and left (tax returns). The routes.
+- `today/data-access`: Know what is owed, paid and left (today). Loads, keeps and changes it.
+- `today/feature-shell`: Know what is owed, paid and left (today). The routes.

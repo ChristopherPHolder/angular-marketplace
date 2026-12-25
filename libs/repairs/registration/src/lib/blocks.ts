@@ -8,16 +8,12 @@ export const blocks: AreaBlocks = {
       label: 'Today',
       area: 'repairs',
       about: 'The workshop today.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'repairs/intake',
       label: 'Intake',
       area: 'repairs',
       about: 'Taking things in.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'repairs/grading',
@@ -25,15 +21,12 @@ export const blocks: AreaBlocks = {
       area: 'repairs',
       about: 'Saying how good a used thing is.',
       uses: ['repairs/intake'],
-      isAlwaysOn: false,
     },
     {
       name: 'repairs/jobs',
       label: 'Jobs',
       area: 'repairs',
       about: 'Repairs from start to end.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'repairs/estimates',
@@ -41,7 +34,6 @@ export const blocks: AreaBlocks = {
       area: 'repairs',
       about: 'Saying the price before the work.',
       uses: ['repairs/jobs'],
-      isAlwaysOn: false,
     },
     {
       name: 'repairs/spare-parts',
@@ -49,7 +41,6 @@ export const blocks: AreaBlocks = {
       area: 'repairs',
       about: 'Parts for the workshop.',
       uses: ['repairs/jobs'],
-      isAlwaysOn: false,
     },
     {
       name: 'repairs/final-checks',
@@ -57,7 +48,6 @@ export const blocks: AreaBlocks = {
       area: 'repairs',
       about: 'The last look before it goes back.',
       uses: ['repairs/jobs'],
-      isAlwaysOn: false,
     },
     {
       name: 'repairs/resale',
@@ -65,15 +55,12 @@ export const blocks: AreaBlocks = {
       area: 'repairs',
       about: 'Selling what was repaired or taken back.',
       uses: ['repairs/grading'],
-      isAlwaysOn: false,
     },
     {
       name: 'repairs/trade-in',
       label: 'Trade in',
       area: 'repairs',
       about: 'Giving back the old one for credit.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'repairs/recycling',
@@ -81,7 +68,6 @@ export const blocks: AreaBlocks = {
       area: 'repairs',
       about: 'What can’t be repaired.',
       uses: ['repairs/grading'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +77,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/today',
       path: 'repairs/today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'repairs/intake/items-taken-in',
@@ -99,7 +84,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/intake',
       path: 'repairs/intake',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'repairs/intake/take-in-an-item',
@@ -107,7 +91,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/intake',
       path: 'repairs/intake/take-in-an-item',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'repairs/grading/items-to-grade',
@@ -115,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/grading',
       path: 'repairs/grading',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'repairs/grading/grade-an-item',
@@ -123,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/grading',
       path: 'repairs/grading/grade-an-item',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'repairs/jobs/repairs',
@@ -131,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/jobs',
       path: 'repairs/jobs',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'repairs/jobs/repair',
@@ -140,7 +120,6 @@ export const blocks: AreaBlocks = {
       path: 'repairs/jobs/repair',
       about: 'repairs',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'repairs/jobs/work-on-a-repair',
@@ -149,7 +128,6 @@ export const blocks: AreaBlocks = {
       path: 'repairs/jobs/work-on-a-repair',
       about: 'repairs',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'repairs/estimates/repair-estimates',
@@ -157,7 +135,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/estimates',
       path: 'repairs/estimates',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'repairs/estimates/estimate-a-repair',
@@ -165,7 +142,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/estimates',
       path: 'repairs/estimates/estimate-a-repair',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'repairs/spare-parts/spare-parts',
@@ -173,7 +149,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/spare-parts',
       path: 'repairs/spare-parts',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'repairs/spare-parts/order-a-spare-part',
@@ -181,7 +156,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/spare-parts',
       path: 'repairs/spare-parts/order-a-spare-part',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'repairs/final-checks/items-to-check',
@@ -189,7 +163,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/final-checks',
       path: 'repairs/final-checks',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'repairs/final-checks/final-check',
@@ -197,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/final-checks',
       path: 'repairs/final-checks/final-check',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'repairs/resale/ready-to-sell',
@@ -205,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/resale',
       path: 'repairs/resale',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'repairs/resale/put-it-up-for-sale',
@@ -213,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/resale',
       path: 'repairs/resale/put-it-up-for-sale',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'repairs/trade-in/trade-in-an-item',
@@ -221,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/trade-in',
       path: 'repairs/trade-in',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'repairs/trade-in/my-trade-ins',
@@ -229,7 +198,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/trade-in',
       path: 'repairs/trade-in/my-trade-ins',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'repairs/recycling/items-to-recycle',
@@ -237,7 +205,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/recycling',
       path: 'repairs/recycling',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'repairs/recycling/hand-over-for-recycling',
@@ -245,7 +212,6 @@ export const blocks: AreaBlocks = {
       module: 'repairs/recycling',
       path: 'repairs/recycling/hand-over-for-recycling',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -253,61 +219,60 @@ export const blocks: AreaBlocks = {
       name: 'repairs/today/workshop-load',
       label: 'Workshop load',
       module: 'repairs/today',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'repairs/intake/waiting-items',
       label: 'Waiting items',
       module: 'repairs/intake',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'repairs/grading/grades-this-month',
       label: 'Grades this month',
       module: 'repairs/grading',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'repairs/jobs/repair-status',
       label: 'Repair status',
       module: 'repairs/jobs',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'repairs/estimates/estimates-to-approve',
       label: 'Estimates to approve',
       module: 'repairs/estimates',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'repairs/spare-parts/missing-parts',
       label: 'Missing parts',
       module: 'repairs/spare-parts',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'repairs/resale/resale-value',
       label: 'Resale value',
       module: 'repairs/resale',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'repairs/trade-in/trade-in-value',
       label: 'Trade in value',
       module: 'repairs/trade-in',
-      designs: [],
-      isForStaff: false,
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'repairs/jobs/repair-status': () =>
+      import('@marketplace/repairs/jobs/widget-repair-status').then(
+        (m) => m.repairStatusSettings,
+      ),
+    'repairs/resale/resale-value': () =>
+      import('@marketplace/repairs/resale/widget-resale-value').then(
+        (m) => m.resaleValueSettings,
+      ),
+    'repairs/trade-in/trade-in-value': () =>
+      import('@marketplace/repairs/trade-in/widget-trade-in-value').then(
+        (m) => m.tradeInValueSettings,
+      ),
+  },
 };

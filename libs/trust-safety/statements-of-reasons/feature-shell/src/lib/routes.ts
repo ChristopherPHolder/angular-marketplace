@@ -1,96 +1,141 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { StatementsOfReasonsStore } from '@marketplace/trust-safety/statements-of-reasons/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * The reasons we owe people we restrict.
- * Only for people with `trust-safety.statements-of-reasons.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The reasons we owe people we restrict. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('trust-safety/statements-of-reasons'),
-      permissionGuard('trust-safety.statements-of-reasons.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Statements of reasons',
-        resolve: {
-          page: pageLayout(
-            'trust-safety/statements-of-reasons/statements-of-reasons',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/trust-safety/statements-of-reasons/feature-statements-of-reasons'
-            )
-          ).StatementsOfReasonsPage,
-      },
-      {
-        path: 'statement-of-reasons/:id',
-        title: 'Statement of reasons',
-        resolve: {
-          page: pageLayout(
-            'trust-safety/statements-of-reasons/statement-of-reasons',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/trust-safety/statements-of-reasons/feature-statement-of-reasons'
-            )
-          ).StatementOfReasonsPage,
-      },
-      {
-        path: 'write-a-statement',
-        title: 'Write a statement',
-        resolve: {
-          page: pageLayout(
-            'trust-safety/statements-of-reasons/write-a-statement',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/trust-safety/statements-of-reasons/feature-write-a-statement'
-            )
-          ).WriteAStatementPage,
-      },
-      {
-        path: 'restriction-mix',
-        title: 'Restriction mix',
-        resolve: {
-          page: pageLayout(
-            'trust-safety/statements-of-reasons/restriction-mix',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/trust-safety/statements-of-reasons/feature-restriction-mix'
-            )
-          ).RestrictionMixPage,
-      },
-      {
-        path: 'template-a-statement',
-        title: 'Template a statement',
-        resolve: {
-          page: pageLayout(
-            'trust-safety/statements-of-reasons/template-a-statement',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/trust-safety/statements-of-reasons/feature-template-a-statement'
-            )
-          ).TemplateAStatementPage,
-      },
-    ],
+    domain: 'trust-safety/statements-of-reasons',
+    access: 'permission',
+    store: StatementsOfReasonsStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'statements-of-reasons',
+      title: 'Statements of reasons',
+      intro: 'Every statement written, sent or waiting.',
+    },
+    {
+      page: 'detail',
+      name: 'statement-of-reasons',
+      title: 'Statement of reasons',
+    },
+    {
+      page: 'ask',
+      name: 'write-a-statement',
+      title: 'Write a statement',
+      intro: 'State the facts and the rule, in words the person understands.',
+      submit: 'Save the statement',
+      done: 'The statement is saved and ready to send.',
+      steps: [
+        {
+          name: 'Decision',
+          schema: {
+            fields: [
+              {
+                name: 'caseNumber',
+                label: 'Case number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'restriction',
+                label: 'Restriction',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Removal',
+                  'Lower ranking',
+                  'Payout hold',
+                  'Suspension',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Grounds',
+          schema: {
+            fields: [
+              {
+                name: 'factsRelied',
+                label: 'Facts relied on',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'ruleLawBroken',
+                label: 'Rule or law broken',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'foundByAutomated',
+                label: 'Found by automated means',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'restriction-mix',
+      title: 'Restriction mix',
+      intro:
+        'Which restrictions we use, and how often a machine found the cause.',
+    },
+    {
+      page: 'ask',
+      name: 'template-a-statement',
+      title: 'Template a statement',
+      intro: 'Good wording written once saves time later.',
+      submit: 'Keep the template',
+      done: 'The template is ready for the next case of this kind.',
+      steps: [
+        {
+          name: 'Template',
+          schema: {
+            fields: [
+              {
+                name: 'nameTemplate',
+                label: 'Name of the template',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'whichRestriction',
+                label: 'For which restriction',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Removal',
+                  'Lower ranking',
+                  'Payout hold',
+                  'Suspension',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Text',
+          schema: {
+            fields: [
+              {
+                name: 'standardWording',
+                label: 'Standard wording',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -8,7 +8,6 @@ import {
   Offer,
   OfferStatus,
 } from '@marketplace/entities/offer/model';
-import { OfferTitlePipe } from '@marketplace/entities/offer/ui';
 
 /** What happens now, in words. */
 const NEXT: Readonly<Partial<Record<OfferStatus, string>>> = {
@@ -21,9 +20,9 @@ const NEXT: Readonly<Partial<Record<OfferStatus, string>>> = {
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
   selector: 'purchase-offer-status-view',
-  imports: [Link, MarketLink, Moments, OfferTitlePipe, StatusWay, TextPipe],
+  imports: [Link, MarketLink, Moments, StatusWay, TextPipe],
   template: `<div class="head">
-      <strong>{{ one() | offerTitle }}</strong>
+      <strong>{{ one().listingName }}</strong>
       <a dsLink [coreMarketLink]="'purchase/offers/offer/' + one().id">{{
         'See everything' | text
       }}</a>

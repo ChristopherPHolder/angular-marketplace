@@ -1,86 +1,76 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ProblemRecordsStore } from '@marketplace/helpdesk/problem-records/data-access';
+import { INCIDENT_VIEWS } from '@marketplace/entities/incident/ui';
 
-/**
- * One fault behind many tickets.
- * Only for people with `helpdesk.problem-records.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** One fault behind many tickets. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('helpdesk/problem-records'),
-      permissionGuard('helpdesk.problem-records.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Known problems',
-        resolve: {
-          page: pageLayout('helpdesk/problem-records/known-problems'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/problem-records/feature-known-problems'
-            )
-          ).KnownProblemsPage,
-      },
-      {
-        path: 'known-problem/:id',
-        title: 'Known problem',
-        resolve: { page: pageLayout('helpdesk/problem-records/known-problem') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/problem-records/feature-known-problem'
-            )
-          ).KnownProblemPage,
-      },
-      {
-        path: 'record-a-known-problem',
-        title: 'Record a known problem',
-        resolve: {
-          page: pageLayout('helpdesk/problem-records/record-a-known-problem'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/problem-records/feature-record-a-known-problem'
-            )
-          ).RecordAKnownProblemPage,
-      },
-      {
-        path: 'problem-impact',
-        title: 'Problem impact',
-        resolve: {
-          page: pageLayout('helpdesk/problem-records/problem-impact'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/problem-records/feature-problem-impact'
-            )
-          ).ProblemImpactPage,
-      },
-      {
-        path: 'link-tickets-to-a-problem',
-        title: 'Link tickets to a problem',
-        resolve: {
-          page: pageLayout(
-            'helpdesk/problem-records/link-tickets-to-a-problem',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/problem-records/feature-link-tickets-to-a-problem'
-            )
-          ).LinkTicketsToAProblemPage,
-      },
-    ],
+    domain: 'helpdesk/problem-records',
+    access: 'permission',
+    store: ProblemRecordsStore,
+    views: INCIDENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'known-problems',
+      title: 'Known problems',
+      intro: 'Faults under watch, and their workarounds.',
+    },
+    {
+      page: 'detail',
+      name: 'known-problem',
+      title: 'Known problem',
+    },
+    {
+      page: 'create',
+      name: 'record-a-known-problem',
+      title: 'Record a known problem',
+      intro: 'Write it down once, so every agent answers the same.',
+      submit: 'Record the problem',
+      done: 'The problem is on record.',
+    },
+    {
+      page: 'overview',
+      name: 'problem-impact',
+      title: 'Problem impact',
+      intro: 'How many customers each fault touches.',
+      notes: [
+        {
+          heading: 'Workaround first',
+          text: 'Customers rarely need the cause. They need a way to carry on today.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'link-tickets-to-a-problem',
+      title: 'Link tickets to a problem',
+      intro: 'Tie tickets to their fault, and answer them together.',
+      submit: 'Link them',
+      done: 'The tickets are linked.',
+      about: 'case',
+      steps: [
+        {
+          name: 'Link',
+          schema: {
+            fields: [
+              {
+                name: 'problemTitle',
+                label: 'Problem title',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'numbersTickets',
+                label: 'Numbers of the tickets',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

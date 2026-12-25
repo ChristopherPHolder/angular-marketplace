@@ -1,41 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TasksStore } from '@marketplace/staff/tasks/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * Things somebody has to do.
- * Only for people with `staff.tasks.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Things somebody has to do. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('staff/tasks'), permissionGuard('staff.tasks.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'My tasks',
-        resolve: { page: pageLayout('staff/tasks/my-tasks') },
-        loadComponent: async () =>
-          (await import('@marketplace/staff/tasks/feature-my-tasks'))
-            .MyTasksPage,
-      },
-      {
-        path: 'task/:id',
-        title: 'Task',
-        resolve: { page: pageLayout('staff/tasks/task') },
-        loadComponent: async () =>
-          (await import('@marketplace/staff/tasks/feature-task')).TaskPage,
-      },
-      {
-        path: 'hand-out-a-task',
-        title: 'Hand out a task',
-        resolve: { page: pageLayout('staff/tasks/hand-out-a-task') },
-        loadComponent: async () =>
-          (await import('@marketplace/staff/tasks/feature-hand-out-a-task'))
-            .HandOutATaskPage,
-      },
-    ],
+    domain: 'staff/tasks',
+    access: 'permission',
+    store: TasksStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'my-tasks',
+      title: 'My tasks',
+      intro: 'What is yours, the most urgent first.',
+    },
+    {
+      page: 'detail',
+      name: 'task',
+      title: 'Task',
+    },
+    {
+      page: 'create',
+      name: 'hand-out-a-task',
+      title: 'Hand out a task',
+      intro: 'Say what, for whom and by when.',
+      submit: 'Hand it out',
+      done: 'It is on their list.',
+    },
+  ],
+);

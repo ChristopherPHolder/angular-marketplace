@@ -1,8 +1,0 @@
-{
-  "name": "shipping-desk-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/shipping-desk/registration/src",
-  "prefix": "shipping-desk",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:shipping-desk"]
-}

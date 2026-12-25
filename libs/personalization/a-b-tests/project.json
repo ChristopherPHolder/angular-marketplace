@@ -1,8 +1,0 @@
-{
-  "name": "personalization-a-b-tests",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/personalization/a-b-tests",
-  "prefix": "personalization",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:personalization"]
-}

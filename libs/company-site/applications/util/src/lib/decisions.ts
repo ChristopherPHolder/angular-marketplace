@@ -1,8 +1,8 @@
-import type {
+import {
+  JOB_APPLICATION_KIND,
   JobApplication,
   JobApplicationStatus,
 } from '@marketplace/entities/job-application/model';
-import { nextJobApplicationStatuses } from '@marketplace/entities/job-application/model';
 
 /** Why somebody doesn't get the job, and what they read. */
 export interface ReasonToSayNo {
@@ -59,7 +59,7 @@ export interface HiringChoice {
 export function hiringChoices(
   application: Pick<JobApplication, 'status'>,
 ): readonly HiringChoice[] {
-  return nextJobApplicationStatuses(application).map((value, index) => ({
+  return JOB_APPLICATION_KIND.nextOf(application).map((value, index) => ({
     value,
     label:
       application.status === 'rejected' && value === 'screening'

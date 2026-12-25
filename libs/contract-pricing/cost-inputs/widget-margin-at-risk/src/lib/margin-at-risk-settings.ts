@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readMarginAtRiskOptions } from './margin-at-risk-options';
 
 /** What the studio asks about “Margin at risk”. */
-export const marginatriskSettings = widgetSettings(readMarginAtRiskOptions, [
+export const marginAtRiskSettings = widgetSettings(readMarginAtRiskOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'price',

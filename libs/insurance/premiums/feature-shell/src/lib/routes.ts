@@ -1,76 +1,119 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { COVER_VIEWS } from '@marketplace/entities/cover/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PremiumsStore } from '@marketplace/insurance/premiums/data-access';
+import { PAYMENT_VIEWS } from '@marketplace/entities/payment/ui';
 
-/**
- * What holders owe and have paid.
- * Only for people with `insurance.premiums.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What holders owe and have paid. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('insurance/premiums'),
-      permissionGuard('insurance.premiums.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Premium invoices',
-        resolve: { page: pageLayout('insurance/premiums/premium-invoices') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/premiums/feature-premium-invoices'
-            )
-          ).PremiumInvoicesPage,
-      },
-      {
-        path: 'premium-invoice/:id',
-        title: 'Premium invoice',
-        resolve: { page: pageLayout('insurance/premiums/premium-invoice') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/premiums/feature-premium-invoice'
-            )
-          ).PremiumInvoicePage,
-      },
-      {
-        path: 'charge-a-premium',
-        title: 'Charge a premium',
-        resolve: { page: pageLayout('insurance/premiums/charge-a-premium') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/premiums/feature-charge-a-premium'
-            )
-          ).ChargeAPremiumPage,
-      },
-      {
-        path: 'premium-collection',
-        title: 'Premium collection',
-        resolve: { page: pageLayout('insurance/premiums/premium-collection') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/premiums/feature-premium-collection'
-            )
-          ).PremiumCollectionPage,
-      },
-      {
-        path: 'arrange-instalments',
-        title: 'Arrange instalments',
-        resolve: { page: pageLayout('insurance/premiums/arrange-instalments') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/premiums/feature-arrange-instalments'
-            )
-          ).ArrangeInstalmentsPage,
-      },
-    ],
+    domain: 'insurance/premiums',
+    access: 'permission',
+    store: PremiumsStore,
+    views: PAYMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'premium-invoices',
+      title: 'Premium invoices',
+      intro: 'Charges for covers, due and settled.',
+    },
+    {
+      page: 'detail',
+      name: 'premium-invoice',
+      title: 'Premium invoice',
+    },
+    {
+      page: 'ask',
+      name: 'charge-a-premium',
+      title: 'Charge a premium',
+      intro: 'Collect what a change or a late start left open.',
+      submit: 'Charge it',
+      done: 'The charge is made.',
+      steps: [
+        {
+          name: 'Charge',
+          schema: {
+            fields: [
+              {
+                name: 'coverNumber',
+                label: 'Cover number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'amount',
+                label: 'Amount',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 100000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Due',
+          schema: {
+            fields: [
+              { name: 'due', label: 'Due on', type: 'date', required: true },
+              {
+                name: 'method',
+                label: 'Method',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Card', 'Direct debit', 'Bank transfer']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'premium-collection',
+      title: 'Premium collection',
+      intro: 'Money collected, late and lost.',
+      views: COVER_VIEWS,
+      all: 'covers',
+    },
+    {
+      page: 'ask',
+      name: 'arrange-instalments',
+      title: 'Arrange instalments',
+      intro: 'Split a yearly premium into smaller parts.',
+      submit: 'Arrange them',
+      done: 'The plan is set up and confirmed by mail.',
+      steps: [
+        {
+          name: 'Plan',
+          schema: {
+            fields: [
+              {
+                name: 'coverNumber',
+                label: 'Cover number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'instalments',
+                label: 'Instalments',
+                type: 'number',
+                required: true,
+                min: 2,
+                max: 12,
+              },
+              {
+                name: 'firstPayment',
+                label: 'First payment',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

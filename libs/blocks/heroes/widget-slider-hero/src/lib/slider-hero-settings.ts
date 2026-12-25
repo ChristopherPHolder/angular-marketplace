@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSliderHeroOptions } from './slider-hero-options';
 
 /** What the studio asks about “Slider hero”. */
-export const sliderheroSettings = widgetSettings(readSliderHeroOptions, [
+export const sliderHeroSettings = widgetSettings(readSliderHeroOptions, [
   {
     name: 'count',
     label: 'How many listings, without slides of your own',

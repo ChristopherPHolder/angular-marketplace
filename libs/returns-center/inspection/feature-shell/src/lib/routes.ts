@@ -1,84 +1,131 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { InspectionStore } from '@marketplace/returns-center/inspection/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * Looking at what came back and judging it.
- * Only for people with `returns-center.inspection.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Looking at what came back and judging it. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('returns-center/inspection'),
-      permissionGuard('returns-center.inspection.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Inspection queue',
-        resolve: {
-          page: pageLayout('returns-center/inspection/inspection-queue'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/inspection/feature-inspection-queue'
-            )
-          ).InspectionQueuePage,
-      },
-      {
-        path: 'inspection-result/:id',
-        title: 'Inspection result',
-        resolve: {
-          page: pageLayout('returns-center/inspection/inspection-result'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/inspection/feature-inspection-result'
-            )
-          ).InspectionResultPage,
-      },
-      {
-        path: 'grade-a-returned-item',
-        title: 'Grade a returned item',
-        resolve: {
-          page: pageLayout('returns-center/inspection/grade-a-returned-item'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/inspection/feature-grade-a-returned-item'
-            )
-          ).GradeAReturnedItemPage,
-      },
-      {
-        path: 'grade-mix',
-        title: 'Grade mix',
-        resolve: { page: pageLayout('returns-center/inspection/grade-mix') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/inspection/feature-grade-mix'
-            )
-          ).GradeMixPage,
-      },
-      {
-        path: 'set-grading-criteria',
-        title: 'Set grading criteria',
-        resolve: {
-          page: pageLayout('returns-center/inspection/set-grading-criteria'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/inspection/feature-set-grading-criteria'
-            )
-          ).SetGradingCriteriaPage,
-      },
-    ],
+    domain: 'returns-center/inspection',
+    access: 'permission',
+    store: InspectionStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'inspection-queue',
+      title: 'Inspection queue',
+      intro: 'Items waiting to be checked.',
+    },
+    {
+      page: 'detail',
+      name: 'inspection-result',
+      title: 'Inspection result',
+    },
+    {
+      page: 'ask',
+      name: 'grade-a-returned-item',
+      title: 'Grade a returned item',
+      intro: 'Look, test, decide.',
+      submit: 'Save the grade',
+      done: 'The item moves on according to its grade.',
+      steps: [
+        {
+          name: 'Item',
+          schema: {
+            fields: [
+              {
+                name: 'returnNumber',
+                label: 'Return number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'grade',
+                label: 'Grade',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Like new', 'Good', 'Used', 'Defective']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Findings',
+          schema: {
+            fields: [
+              {
+                name: 'packagingComplete',
+                label: 'Packaging complete',
+                type: 'yes-no',
+              },
+              {
+                name: 'allPartsPresent',
+                label: 'All parts present',
+                type: 'yes-no',
+              },
+              { name: 'noticed', label: 'What you noticed', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'grade-mix',
+      title: 'Grade mix',
+      intro: 'How returned goods split across grades.',
+      views: ITEM_VIEWS,
+      all: 'items',
+    },
+    {
+      page: 'settings',
+      name: 'set-grading-criteria',
+      title: 'Set grading criteria',
+      intro: 'Make two inspectors reach the same grade.',
+      submit: 'Save',
+      done: 'Inspectors see the new criteria.',
+      steps: [
+        {
+          name: 'Criteria',
+          schema: {
+            fields: [
+              {
+                name: 'likeNewMeans',
+                label: 'Like new means',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'goodMeans',
+                label: 'Good means',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'usedMeans',
+                label: 'Used means',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Photos',
+          schema: {
+            fields: [
+              {
+                name: 'photoNeededBelow',
+                label: 'Photo needed below grade good',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

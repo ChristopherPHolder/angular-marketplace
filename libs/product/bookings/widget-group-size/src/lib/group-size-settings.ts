@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readGroupSizeOptions } from './group-size-options';
 
 /** What the studio asks about “Group size”. */
-export const groupsizeSettings = widgetSettings(readGroupSizeOptions, [
+export const groupSizeSettings = widgetSettings(readGroupSizeOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

@@ -191,4 +191,4 @@ const titlesOf = (list: HTMLElement) =>
     .map((one) => one.querySelector('strong')?.textContent);
 
 const statusOf = (listings: ListingRepositoryFake, id: string) =>
-  listings.getListings().find((one) => one.id === id)?.status;
+  listings.all().find((one) => one.id === id)?.status;

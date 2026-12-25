@@ -1,40 +1,77 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PackingStore } from '@marketplace/warehouse/packing/data-access';
+import { ORDER_VIEWS } from '@marketplace/entities/order/ui';
 
-/**
- * Putting goods into parcels.
- * Only for people with `warehouse.packing.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Putting goods into parcels. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('warehouse/packing'),
-      permissionGuard('warehouse.packing.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Orders to pack',
-        resolve: { page: pageLayout('warehouse/packing/orders-to-pack') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/warehouse/packing/feature-orders-to-pack'
-            )
-          ).OrdersToPackPage,
-      },
-      {
-        path: 'pack-an-order',
-        title: 'Pack an order',
-        resolve: { page: pageLayout('warehouse/packing/pack-an-order') },
-        loadComponent: async () =>
-          (await import('@marketplace/warehouse/packing/feature-pack-an-order'))
-            .PackAnOrderPage,
-      },
-    ],
+    domain: 'warehouse/packing',
+    access: 'permission',
+    store: PackingStore,
+    views: ORDER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'orders-to-pack',
+      title: 'Orders to pack',
+      intro: 'Paid and waiting for a box.',
+      always: { status: 'paid' },
+    },
+    {
+      page: 'ask',
+      name: 'pack-an-order',
+      title: 'Pack an order',
+      intro: 'Check every line before you close the box.',
+      submit: 'Close the parcel',
+      done: 'Packed. The label is ready to print.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Parcel',
+          schema: {
+            fields: [
+              {
+                name: 'box',
+                label: 'Box',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Small', 'Medium', 'Large', 'Pallet']),
+              },
+              {
+                name: 'weightKilograms',
+                label: 'Weight in kilograms',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 800,
+              },
+              {
+                name: 'numberParcels',
+                label: 'Number of parcels',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 20,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Extras',
+          schema: {
+            fields: [
+              { name: 'fragile', label: 'Fragile', type: 'yes-no' },
+              {
+                name: 'noteCarrier',
+                label: 'A note for the carrier',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

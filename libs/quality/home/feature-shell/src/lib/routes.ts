@@ -1,61 +1,75 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/quality/home/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * Problems found in goods and how they are handled.
- * Only for people with `quality.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Problems found in goods and how they are handled. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('quality/home'),
-      permissionGuard('quality.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Quality findings',
-        resolve: { page: pageLayout('quality/home/quality-findings') },
-        loadComponent: async () =>
-          (await import('@marketplace/quality/home/feature-quality-findings'))
-            .QualityFindingsPage,
-      },
-      {
-        path: 'quality-finding/:id',
-        title: 'Quality finding',
-        resolve: { page: pageLayout('quality/home/quality-finding') },
-        loadComponent: async () =>
-          (await import('@marketplace/quality/home/feature-quality-finding'))
-            .QualityFindingPage,
-      },
-      {
-        path: 'record-a-finding',
-        title: 'Record a finding',
-        resolve: { page: pageLayout('quality/home/record-a-finding') },
-        loadComponent: async () =>
-          (await import('@marketplace/quality/home/feature-record-a-finding'))
-            .RecordAFindingPage,
-      },
-      {
-        path: 'quality-overview',
-        title: 'Quality overview',
-        resolve: { page: pageLayout('quality/home/quality-overview') },
-        loadComponent: async () =>
-          (await import('@marketplace/quality/home/feature-quality-overview'))
-            .QualityOverviewPage,
-      },
-      {
-        path: 'assign-findings',
-        title: 'Assign findings',
-        resolve: { page: pageLayout('quality/home/assign-findings') },
-        loadComponent: async () =>
-          (await import('@marketplace/quality/home/feature-assign-findings'))
-            .AssignFindingsPage,
-      },
-    ],
+    domain: 'quality/home',
+    access: 'permission',
+    store: HomeStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'quality-findings',
+      title: 'Quality findings',
+      intro: 'Findings that need somebody.',
+    },
+    {
+      page: 'detail',
+      name: 'quality-finding',
+      title: 'Quality finding',
+    },
+    {
+      page: 'create',
+      name: 'record-a-finding',
+      title: 'Record a finding',
+      intro: 'Write down a flaw the moment you see it.',
+      submit: 'Record it',
+      done: 'The finding is recorded.',
+    },
+    {
+      page: 'overview',
+      name: 'quality-overview',
+      title: 'Quality overview',
+      intro: 'Open findings and how old they are.',
+      notes: [
+        {
+          heading: 'Old ones smell',
+          text: 'A finding open for a month has usually found no owner.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'assign-findings',
+      title: 'Assign findings',
+      intro: 'Give each finding to a person.',
+      submit: 'Assign',
+      done: 'The owners are told.',
+      steps: [
+        {
+          name: 'Hand-over',
+          schema: {
+            fields: [
+              {
+                name: 'findingNumbers',
+                label: 'Finding numbers',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'owner', label: 'Owner', type: 'text', required: true },
+              {
+                name: 'answerExpectedBy',
+                label: 'Answer expected by',
+                type: 'date',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

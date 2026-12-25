@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readZeroResultRateOptions } from './zero-result-rate-options';
 
 /** What the studio asks about “Zero result rate”. */
-export const zeroresultrateSettings = widgetSettings(
+export const zeroResultRateSettings = widgetSettings(
   readZeroResultRateOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

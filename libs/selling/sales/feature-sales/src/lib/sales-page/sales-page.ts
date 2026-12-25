@@ -116,7 +116,7 @@ export class SalesPage {
   /** Cancelling is a decision about one sale, and not about twenty. */
   protected readonly steps = computed(() =>
     sharedSteps(this.chosenOnes(), (order) =>
-      saleSteps(order, this.store.steps(order)).filter(
+      saleSteps(order, this.store.nextOf(order)).filter(
         ({ isFinal }) => !isFinal,
       ),
     ),
@@ -132,7 +132,7 @@ export class SalesPage {
 
   protected async moveAll(status: OrderStatus): Promise<void> {
     const possible = this.chosenOnes().filter((order) =>
-      saleSteps(order, this.store.steps(order)).some(
+      saleSteps(order, this.store.nextOf(order)).some(
         ({ value }) => value === status,
       ),
     );

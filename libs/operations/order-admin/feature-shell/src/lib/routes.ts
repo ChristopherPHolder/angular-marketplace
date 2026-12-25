@@ -1,39 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { OrderAdminStore } from '@marketplace/operations/order-admin/data-access';
+import { ORDER_VIEWS } from '@marketplace/entities/order/ui';
 
-/**
- * Looking into orders.
- * Only for people with `operations.order-admin.view`.
- */
-export const routes: Routes = [
+/** Looking into orders. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('operations.order-admin.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Order lookup',
-        resolve: { page: pageLayout('operations/order-admin/order-lookup') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/operations/order-admin/feature-order-lookup'
-            )
-          ).OrderLookupPage,
-      },
-      {
-        path: 'order-record/:id',
-        title: 'Order record',
-        resolve: { page: pageLayout('operations/order-admin/order-record') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/operations/order-admin/feature-order-record'
-            )
-          ).OrderRecordPage,
-      },
-    ],
+    domain: 'operations/order-admin',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: OrderAdminStore,
+    views: ORDER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'order-lookup',
+      title: 'Order lookup',
+      intro: 'Find any order by its number, buyer or seller.',
+    },
+    {
+      page: 'detail',
+      name: 'order-record',
+      title: 'Order record',
+    },
+  ],
+);

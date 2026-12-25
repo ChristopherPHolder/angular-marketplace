@@ -1,45 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ApprovalsStore } from '@marketplace/product-data/approvals/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
 
-/**
- * A second look before it goes out.
- * Only for people with `product-data.approvals.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** A second look before it goes out. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('product-data/approvals'),
-      permissionGuard('product-data.approvals.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Items to approve',
-        resolve: {
-          page: pageLayout('product-data/approvals/items-to-approve'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/approvals/feature-items-to-approve'
-            )
-          ).ItemsToApprovePage,
-      },
-      {
-        path: 'approve-an-item/:id',
-        title: 'Approve an item',
-        resolve: { page: pageLayout('product-data/approvals/approve-an-item') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/approvals/feature-approve-an-item'
-            )
-          ).ApproveAnItemPage,
-      },
-    ],
+    domain: 'product-data/approvals',
+    access: 'permission',
+    store: ApprovalsStore,
+    views: ITEM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'items-to-approve',
+      title: 'Items to approve',
+      intro: 'Finished items that wait for your yes.',
+      always: { status: 'review' },
+    },
+    {
+      page: 'detail',
+      name: 'approve-an-item',
+      title: 'Approve an item',
+    },
+  ],
+);

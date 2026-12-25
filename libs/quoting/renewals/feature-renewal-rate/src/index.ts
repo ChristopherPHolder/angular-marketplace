@@ -1,2 +1,0 @@
-// origin:generated. Without this line the generator leaves the code alone.
-export * from './lib/renewal-rate-page/renewal-rate-page';

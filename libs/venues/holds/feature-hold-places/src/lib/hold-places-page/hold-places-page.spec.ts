@@ -152,8 +152,7 @@ describe(HoldPlacesPage, () => {
     });
     TestBed.createComponent(HoldPlacesPage);
     return {
-      getHolds: () =>
-        TestBed.inject(VenueEventRepositoryFake).getVenueEvents()[0].holds,
+      getHolds: () => TestBed.inject(VenueEventRepositoryFake).all()[0].holds,
     };
   }
 });

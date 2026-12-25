@@ -1,83 +1,62 @@
 # operations
 
-One library with these parts. Import each by its own path, such as `@marketplace/operations/personalisation/util`.
+One library with these parts. Import each by its own path, such as `@marketplace/operations/audit/data-access`.
 
-- `personalisation/util`: Keep the markets safe and running (personalisation). Types and plain functions.
-- `personalisation/feature-shell`: Keep the markets safe and running (personalisation). The routes.
-- `personalisation/feature-groups`: Keep the markets safe and running (personalisation). The "groups" page.
-- `personalisation/feature-group`: Keep the markets safe and running (personalisation). The "group" page.
-- `personalisation/feature-person-settings`: Keep the markets safe and running (personalisation). The "person settings" page.
-- `personalisation/ui`: Keep the markets safe and running (personalisation). How it looks.
-- `personalisation/data-access`: Keep the markets safe and running (personalisation). Loads, keeps and changes it.
-- `moderation/util`: Keep the markets safe and running (moderation). Types and plain functions.
-- `moderation/feature-shell`: Keep the markets safe and running (moderation). The routes.
-- `moderation/feature-review-queue`: Keep the markets safe and running (moderation). The "review queue" page.
-- `moderation/feature-house-rules`: Keep the markets safe and running (moderation). The "house rules" page.
-- `moderation/widget-queue-size`: Keep the markets safe and running (moderation). The "queue size" widget.
-- `moderation/ui`: Keep the markets safe and running (moderation). How it looks.
-- `moderation/data-access`: Keep the markets safe and running (moderation). Loads, keeps and changes it.
-- `moderation/testing`: Keep the markets safe and running (moderation). Fakes and sample data for tests.
-- `reported/util`: Keep the markets safe and running (reported). Types and plain functions.
-- `reported/feature-shell`: Keep the markets safe and running (reported). The routes.
-- `reported/feature-reports`: Keep the markets safe and running (reported). The "reports" page.
-- `reported/feature-report`: Keep the markets safe and running (reported). The "report" page.
-- `reported/data-access`: Keep the markets safe and running (reported). Loads, keeps and changes it.
-- `reported/testing`: Keep the markets safe and running (reported). Fakes and sample data for tests.
-- `disputes/util`: Keep the markets safe and running (disputes). Types and plain functions.
-- `disputes/feature-shell`: Keep the markets safe and running (disputes). The routes.
-- `disputes/feature-disputes`: Keep the markets safe and running (disputes). The "disputes" page.
+- `audit/data-access`: Keep the markets safe and running (audit). Loads, keeps and changes it.
+- `audit/feature-shell`: Keep the markets safe and running (audit). The routes.
+- `disputes/data-access`: Keep the markets safe and running (disputes). Loads, keeps and changes it.
 - `disputes/feature-dispute`: Keep the markets safe and running (disputes). The "dispute" page.
 - `disputes/feature-dispute-rules`: Keep the markets safe and running (disputes). The "dispute rules" page.
-- `disputes/widget-open-disputes`: Keep the markets safe and running (disputes). The "open disputes" widget.
-- `disputes/data-access`: Keep the markets safe and running (disputes). Loads, keeps and changes it.
+- `disputes/feature-disputes`: Keep the markets safe and running (disputes). The "disputes" page.
+- `disputes/feature-shell`: Keep the markets safe and running (disputes). The routes.
 - `disputes/testing`: Keep the markets safe and running (disputes). Fakes and sample data for tests.
-- `fraud/util`: Keep the markets safe and running (fraud). Types and plain functions.
-- `fraud/feature-shell`: Keep the markets safe and running (fraud). The routes.
+- `disputes/util`: Keep the markets safe and running (disputes). Types and plain functions.
+- `disputes/widget-open-disputes`: Keep the markets safe and running (disputes). The "open disputes" widget.
+- `fraud/data-access`: Keep the markets safe and running (fraud). Loads, keeps and changes it.
 - `fraud/feature-fraud-alerts`: Keep the markets safe and running (fraud). The "fraud alerts" page.
 - `fraud/feature-fraud-case`: Keep the markets safe and running (fraud). The "fraud case" page.
 - `fraud/feature-fraud-rules`: Keep the markets safe and running (fraud). The "fraud rules" page.
-- `fraud/widget-risk-score`: Keep the markets safe and running (fraud). The "risk score" widget.
-- `fraud/data-access`: Keep the markets safe and running (fraud). Loads, keeps and changes it.
+- `fraud/feature-shell`: Keep the markets safe and running (fraud). The routes.
 - `fraud/testing`: Keep the markets safe and running (fraud). Fakes and sample data for tests.
-- `support-desk/feature-shell`: Keep the markets safe and running (support desk). The routes.
-- `support-desk/feature-case-queue`: Keep the markets safe and running (support desk). The "case queue" page.
-- `support-desk/feature-case`: Keep the markets safe and running (support desk). The "case" page.
-- `support-desk/feature-reply-templates`: Keep the markets safe and running (support desk). The "reply templates" page.
-- `support-desk/data-access`: Keep the markets safe and running (support desk). Loads, keeps and changes it.
-- `people/feature-shell`: Keep the markets safe and running (people). The routes.
-- `people/feature-people`: Keep the markets safe and running (people). The "people" page.
-- `people/feature-person`: Keep the markets safe and running (people). The "person" page.
-- `people/data-access`: Keep the markets safe and running (people). Loads, keeps and changes it.
-- `roles/feature-shell`: Keep the markets safe and running (roles). The routes.
-- `roles/feature-roles`: Keep the markets safe and running (roles). The "roles" page.
-- `roles/feature-role`: Keep the markets safe and running (roles). The "role" page.
-- `roles/data-access`: Keep the markets safe and running (roles). Loads, keeps and changes it.
-- `support-access/feature-shell`: Keep the markets safe and running (support access). The routes.
-- `support-access/feature-request-access-to-an-account`: Keep the markets safe and running (support access). The "request access to an account" page.
-- `support-access/feature-access-log`: Keep the markets safe and running (support access). The "access log" page.
-- `support-access/widget-support-access-banner`: Keep the markets safe and running (support access). The "support access banner" widget.
-- `support-access/data-access`: Keep the markets safe and running (support access). Loads, keeps and changes it.
-- `seller-admin/feature-shell`: Keep the markets safe and running (seller admin). The routes.
-- `seller-admin/feature-sellers`: Keep the markets safe and running (seller admin). The "sellers" page.
-- `seller-admin/feature-seller-review`: Keep the markets safe and running (seller admin). The "seller review" page.
-- `seller-admin/data-access`: Keep the markets safe and running (seller admin). Loads, keeps and changes it.
-- `order-admin/feature-shell`: Keep the markets safe and running (order admin). The routes.
-- `order-admin/feature-order-lookup`: Keep the markets safe and running (order admin). The "order lookup" page.
-- `order-admin/feature-order-record`: Keep the markets safe and running (order admin). The "order record" page.
+- `fraud/util`: Keep the markets safe and running (fraud). Types and plain functions.
+- `fraud/widget-risk-score`: Keep the markets safe and running (fraud). The "risk score" widget.
+- `moderation/data-access`: Keep the markets safe and running (moderation). Loads, keeps and changes it.
+- `moderation/feature-house-rules`: Keep the markets safe and running (moderation). The "house rules" page.
+- `moderation/feature-review-queue`: Keep the markets safe and running (moderation). The "review queue" page.
+- `moderation/feature-shell`: Keep the markets safe and running (moderation). The routes.
+- `moderation/testing`: Keep the markets safe and running (moderation). Fakes and sample data for tests.
+- `moderation/ui`: Keep the markets safe and running (moderation). How it looks.
+- `moderation/util`: Keep the markets safe and running (moderation). Types and plain functions.
+- `moderation/widget-queue-size`: Keep the markets safe and running (moderation). The "queue size" widget.
 - `order-admin/data-access`: Keep the markets safe and running (order admin). Loads, keeps and changes it.
-- `payment-admin/feature-shell`: Keep the markets safe and running (payment admin). The routes.
-- `payment-admin/feature-payment-lookup`: Keep the markets safe and running (payment admin). The "payment lookup" page.
+- `order-admin/feature-shell`: Keep the markets safe and running (order admin). The routes.
 - `payment-admin/data-access`: Keep the markets safe and running (payment admin). Loads, keeps and changes it.
-- `verification-queue/feature-shell`: Keep the markets safe and running (verification queue). The routes.
-- `verification-queue/feature-identity-queue`: Keep the markets safe and running (verification queue). The "identity queue" page.
-- `verification-queue/feature-identity-review`: Keep the markets safe and running (verification queue). The "identity review" page.
-- `verification-queue/data-access`: Keep the markets safe and running (verification queue). Loads, keeps and changes it.
-- `audit/feature-shell`: Keep the markets safe and running (audit). The routes.
-- `audit/feature-audit-log`: Keep the markets safe and running (audit). The "audit log" page.
-- `audit/data-access`: Keep the markets safe and running (audit). Loads, keeps and changes it.
-- `system/feature-shell`: Keep the markets safe and running (system). The routes.
-- `system/feature-service-status`: Keep the markets safe and running (system). The "service status" page.
-- `system/feature-background-jobs`: Keep the markets safe and running (system). The "background jobs" page.
-- `system/widget-health-light`: Keep the markets safe and running (system). The "health light" widget.
+- `payment-admin/feature-shell`: Keep the markets safe and running (payment admin). The routes.
+- `people/data-access`: Keep the markets safe and running (people). Loads, keeps and changes it.
+- `people/feature-shell`: Keep the markets safe and running (people). The routes.
+- `personalisation/data-access`: Keep the markets safe and running (personalisation). Loads, keeps and changes it.
+- `personalisation/feature-group`: Keep the markets safe and running (personalisation). The "group" page.
+- `personalisation/feature-groups`: Keep the markets safe and running (personalisation). The "groups" page.
+- `personalisation/feature-person-settings`: Keep the markets safe and running (personalisation). The "person settings" page.
+- `personalisation/feature-shell`: Keep the markets safe and running (personalisation). The routes.
+- `personalisation/ui`: Keep the markets safe and running (personalisation). How it looks.
+- `personalisation/util`: Keep the markets safe and running (personalisation). Types and plain functions.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `reported/data-access`: Keep the markets safe and running (reported). Loads, keeps and changes it.
+- `reported/feature-report`: Keep the markets safe and running (reported). The "report" page.
+- `reported/feature-reports`: Keep the markets safe and running (reported). The "reports" page.
+- `reported/feature-shell`: Keep the markets safe and running (reported). The routes.
+- `reported/testing`: Keep the markets safe and running (reported). Fakes and sample data for tests.
+- `reported/util`: Keep the markets safe and running (reported). Types and plain functions.
+- `roles/data-access`: Keep the markets safe and running (roles). Loads, keeps and changes it.
+- `roles/feature-shell`: Keep the markets safe and running (roles). The routes.
+- `seller-admin/data-access`: Keep the markets safe and running (seller admin). Loads, keeps and changes it.
+- `seller-admin/feature-shell`: Keep the markets safe and running (seller admin). The routes.
+- `support-access/data-access`: Keep the markets safe and running (support access). Loads, keeps and changes it.
+- `support-access/feature-shell`: Keep the markets safe and running (support access). The routes.
+- `support-desk/data-access`: Keep the markets safe and running (support desk). Loads, keeps and changes it.
+- `support-desk/feature-shell`: Keep the markets safe and running (support desk). The routes.
 - `system/data-access`: Keep the markets safe and running (system). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `system/feature-shell`: Keep the markets safe and running (system). The routes.
+- `verification-queue/data-access`: Keep the markets safe and running (verification queue). Loads, keeps and changes it.
+- `verification-queue/feature-shell`: Keep the markets safe and running (verification queue). The routes.

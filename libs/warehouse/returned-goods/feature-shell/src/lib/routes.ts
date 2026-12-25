@@ -1,47 +1,72 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ReturnedGoodsStore } from '@marketplace/warehouse/returned-goods/data-access';
+import { CLAIM_VIEWS } from '@marketplace/entities/claim/ui';
 
-/**
- * Looking at what comes back.
- * Only for people with `warehouse.returned-goods.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Looking at what comes back. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('warehouse/returned-goods'),
-      permissionGuard('warehouse.returned-goods.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Returned parcels',
-        resolve: {
-          page: pageLayout('warehouse/returned-goods/returned-parcels'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/warehouse/returned-goods/feature-returned-parcels'
-            )
-          ).ReturnedParcelsPage,
-      },
-      {
-        path: 'check-a-returned-item',
-        title: 'Check a returned item',
-        resolve: {
-          page: pageLayout('warehouse/returned-goods/check-a-returned-item'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/warehouse/returned-goods/feature-check-a-returned-item'
-            )
-          ).CheckAReturnedItemPage,
-      },
-    ],
+    domain: 'warehouse/returned-goods',
+    access: 'permission',
+    store: ReturnedGoodsStore,
+    views: CLAIM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'returned-parcels',
+      title: 'Returned parcels',
+      intro: 'What buyers sent back, waiting to be opened.',
+    },
+    {
+      page: 'ask',
+      name: 'check-a-returned-item',
+      title: 'Check a returned item',
+      intro: 'Look at it before you decide where it goes.',
+      submit: 'Finish the check',
+      done: 'Checked. The buyer hears from us today.',
+      steps: [
+        {
+          name: 'Which',
+          schema: {
+            fields: [
+              {
+                name: 'returnNumber',
+                label: 'Return number',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'State',
+          schema: {
+            fields: [
+              {
+                name: 'condition',
+                label: 'Condition',
+                type: 'choice',
+                required: true,
+                options: toOptions(['As new', 'Used', 'Damaged', 'Incomplete']),
+              },
+              {
+                name: 'whereGo',
+                label: 'Where does it go?',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Back to stock',
+                  'Repair',
+                  'Back to supplier',
+                  'Recycle',
+                ]),
+              },
+              { name: 'saw', label: 'What you saw', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

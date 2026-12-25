@@ -1,8 +1,0 @@
-{
-  "name": "returns-center-receiving",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/returns-center/receiving",
-  "prefix": "returns-center",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:returns-center"]
-}

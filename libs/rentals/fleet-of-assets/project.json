@@ -1,8 +1,0 @@
-{
-  "name": "rentals-fleet-of-assets",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/rentals/fleet-of-assets",
-  "prefix": "rentals",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:rentals"]
-}

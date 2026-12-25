@@ -1,80 +1,126 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { SEGMENT_VIEWS } from '@marketplace/entities/segment/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RetentionStore } from '@marketplace/recurring/retention/data-access';
+import { SUBSCRIPTION_VIEWS } from '@marketplace/entities/subscription/ui';
 
-/**
- * Keeping those who want to leave.
- * Only for people with `recurring.retention.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Keeping those who want to leave. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('recurring/retention'),
-      permissionGuard('recurring.retention.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Cancellation requests',
-        resolve: {
-          page: pageLayout('recurring/retention/cancellation-requests'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/retention/feature-cancellation-requests'
-            )
-          ).CancellationRequestsPage,
-      },
-      {
-        path: 'cancellation-case/:id',
-        title: 'Cancellation case',
-        resolve: { page: pageLayout('recurring/retention/cancellation-case') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/retention/feature-cancellation-case'
-            )
-          ).CancellationCasePage,
-      },
-      {
-        path: 'build-a-save-offer',
-        title: 'Build a save offer',
-        resolve: { page: pageLayout('recurring/retention/build-a-save-offer') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/retention/feature-build-a-save-offer'
-            )
-          ).BuildASaveOfferPage,
-      },
-      {
-        path: 'retention-results',
-        title: 'Retention results',
-        resolve: { page: pageLayout('recurring/retention/retention-results') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/retention/feature-retention-results'
-            )
-          ).RetentionResultsPage,
-      },
-      {
-        path: 'record-why-they-left',
-        title: 'Record why they left',
-        resolve: {
-          page: pageLayout('recurring/retention/record-why-they-left'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/retention/feature-record-why-they-left'
-            )
-          ).RecordWhyTheyLeftPage,
-      },
-    ],
+    domain: 'recurring/retention',
+    access: 'permission',
+    store: RetentionStore,
+    views: SUBSCRIPTION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'cancellation-requests',
+      title: 'Cancellation requests',
+      intro: 'People who asked to stop.',
+    },
+    {
+      page: 'detail',
+      name: 'cancellation-case',
+      title: 'Cancellation case',
+    },
+    {
+      page: 'ask',
+      name: 'build-a-save-offer',
+      title: 'Build a save offer',
+      intro: 'Make something better than leaving.',
+      submit: 'Save the offer',
+      done: 'The offer shows up in matching cases.',
+      steps: [
+        {
+          name: 'Offer',
+          schema: {
+            fields: [
+              {
+                name: 'name',
+                label: 'Name',
+                type: 'text',
+                required: true,
+                autocomplete: 'name',
+              },
+              {
+                name: 'kind',
+                label: 'Kind',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Discount',
+                  'Pause',
+                  'Smaller plan',
+                  'Free month',
+                ]),
+              },
+              {
+                name: 'reason',
+                label: 'For reason',
+                type: 'choice',
+                options: toOptions(['Price', 'Unused', 'Problems']),
+              },
+              { name: 'runsUntil', label: 'Runs until', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'retention-results',
+      title: 'Retention results',
+      intro: 'Which offers keep people, and which do not.',
+      views: SEGMENT_VIEWS,
+      all: 'segments',
+      notes: [
+        {
+          heading: 'Listen first',
+          text: 'An offer that ignores the reason rarely works.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'record-why-they-left',
+      title: 'Record why they left',
+      intro: 'Note the real reason while it is known.',
+      submit: 'Save',
+      done: 'Thank you. It helps us improve.',
+      steps: [
+        {
+          name: 'Why',
+          schema: {
+            fields: [
+              {
+                name: 'subscriptionReference',
+                label: 'Subscription reference',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Price',
+                  'Not used',
+                  'Missing feature',
+                  'Poor service',
+                  'Other',
+                ]),
+              },
+              {
+                name: 'theirWords',
+                label: 'In their words',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,88 +1,127 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PriceFloorsStore } from '@marketplace/contract-pricing/price-floors/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
 
-/**
- * The lowest prices anyone may quote.
- * Only for people with `contract-pricing.price-floors.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The lowest prices anyone may quote. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('contract-pricing/price-floors'),
-      permissionGuard('contract-pricing.price-floors.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Price floors',
-        resolve: {
-          page: pageLayout('contract-pricing/price-floors/price-floors'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/price-floors/feature-price-floors'
-            )
-          ).PriceFloorsPage,
-      },
-      {
-        path: 'price-floor/:id',
-        title: 'Price floor',
-        resolve: {
-          page: pageLayout('contract-pricing/price-floors/price-floor'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/price-floors/feature-price-floor'
-            )
-          ).PriceFloorPage,
-      },
-      {
-        path: 'set-a-price-floor',
-        title: 'Set a price floor',
-        resolve: {
-          page: pageLayout('contract-pricing/price-floors/set-a-price-floor'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/price-floors/feature-set-a-price-floor'
-            )
-          ).SetAPriceFloorPage,
-      },
-      {
-        path: 'floor-breaches',
-        title: 'Floor breaches',
-        resolve: {
-          page: pageLayout('contract-pricing/price-floors/floor-breaches'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/price-floors/feature-floor-breaches'
-            )
-          ).FloorBreachesPage,
-      },
-      {
-        path: 'request-a-floor-exception',
-        title: 'Request a floor exception',
-        resolve: {
-          page: pageLayout(
-            'contract-pricing/price-floors/request-a-floor-exception',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/price-floors/feature-request-a-floor-exception'
-            )
-          ).RequestAFloorExceptionPage,
-      },
-    ],
+    domain: 'contract-pricing/price-floors',
+    access: 'permission',
+    store: PriceFloorsStore,
+    views: BUSINESS_RULE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'price-floors',
+      title: 'Price floors',
+      intro: 'Floors by product and category.',
+    },
+    {
+      page: 'detail',
+      name: 'price-floor',
+      title: 'Price floor',
+    },
+    {
+      page: 'ask',
+      name: 'set-a-price-floor',
+      title: 'Set a price floor',
+      intro: 'Protect the margin with a hard lower limit.',
+      submit: 'Set the floor',
+      done: 'Quotes below it are stopped from now on.',
+      steps: [
+        {
+          name: 'Floor',
+          schema: {
+            fields: [
+              {
+                name: 'productCategory',
+                label: 'Product or category',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'lowestPrice',
+                label: 'Lowest price',
+                type: 'number',
+                min: 0,
+                max: 1000000,
+              },
+              {
+                name: 'lowestMarginPercent',
+                label: 'Lowest margin in percent',
+                type: 'number',
+                min: 0,
+                max: 90,
+              },
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'floor-breaches',
+      title: 'Floor breaches',
+      intro: 'Products quoted or sold below their floor.',
+      views: ITEM_VIEWS,
+      all: 'items',
+      notes: [
+        {
+          heading: 'Look for patterns',
+          text: 'Many breaches on one product mean the floor may be wrong.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'request-a-floor-exception',
+      title: 'Request a floor exception',
+      intro: 'Ask to go lower for one deal.',
+      submit: 'Request it',
+      done: 'The request is with the pricing lead.',
+      steps: [
+        {
+          name: 'Exception',
+          schema: {
+            fields: [
+              {
+                name: 'productNumber',
+                label: 'Product number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'requestedPrice',
+                label: 'Requested price',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 1000000,
+              },
+              {
+                name: 'customer',
+                label: 'Customer',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'whyWorth',
+                label: 'Why it is worth it',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

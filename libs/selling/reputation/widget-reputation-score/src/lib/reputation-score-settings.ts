@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readReputationScoreOptions } from './reputation-score-options';
 
 /** What the studio asks about “Reputation score”. */
-export const reputationscoreSettings = widgetSettings(
+export const reputationScoreSettings = widgetSettings(
   readReputationScoreOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

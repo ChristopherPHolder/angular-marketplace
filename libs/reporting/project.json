@@ -1,0 +1,8 @@
+{
+  "name": "reporting",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/reporting",
+  "prefix": "reporting",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:reporting"]
+}

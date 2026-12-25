@@ -1,8 +1,0 @@
-{
-  "name": "field-service-dispatch",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/field-service/dispatch",
-  "prefix": "field-service",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:field-service"]
-}

@@ -1,46 +1,88 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { WidgetsForWebsitesStore } from '@marketplace/developers/widgets-for-websites/data-access';
 
-/**
- * Showing what you sell on your own website.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Showing what you sell on your own website. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('developers/widgets-for-websites'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Website widgets',
-        resolve: {
-          page: pageLayout('developers/widgets-for-websites/website-widgets'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/developers/widgets-for-websites/feature-website-widgets'
-            )
-          ).WebsiteWidgetsPage,
-      },
-      {
-        path: 'website-widget-builder',
-        title: 'Website widget builder',
-        resolve: {
-          page: pageLayout(
-            'developers/widgets-for-websites/website-widget-builder',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/developers/widgets-for-websites/feature-website-widget-builder'
-            )
-          ).WebsiteWidgetBuilderPage,
-      },
-    ],
+    domain: 'developers/widgets-for-websites',
+    access: 'signed-in',
+    store: WidgetsForWebsitesStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'website-widgets',
+      title: 'Website widgets',
+      intro: 'Small windows into the market that you put on your own pages.',
+      columns: [
+        { name: 'name', label: 'Name', type: 'text' },
+        { name: 'shows', label: 'Shows', type: 'text' },
+        { name: 'width', label: 'Width', type: 'text' },
+        { name: 'live', label: 'Live', type: 'yes' },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'website-widget-builder',
+      title: 'Website widget builder',
+      intro: 'Choose what it shows and how it looks.',
+      submit: 'Make the code',
+      done: 'Here is the code. Paste it where the widget should show.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'What',
+          schema: {
+            fields: [
+              {
+                name: 'shouldShow',
+                label: 'What should it show?',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Newest listings',
+                  'One listing',
+                  'My rating',
+                ]),
+              },
+              {
+                name: 'many',
+                label: 'How many',
+                type: 'number',
+                min: 1,
+                max: 12,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Look',
+          schema: {
+            fields: [
+              {
+                name: 'widthPixels',
+                label: 'Width in pixels',
+                type: 'number',
+                min: 200,
+                max: 1200,
+              },
+              {
+                name: 'colours',
+                label: 'Colours',
+                type: 'choice',
+                options: toOptions(['Like your website', 'Light', 'Dark']),
+              },
+              {
+                name: 'addressWebsite',
+                label: 'Address of your website',
+                type: 'link',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

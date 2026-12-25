@@ -1,8 +1,0 @@
-{
-  "name": "fulfilment-pickup-network",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/fulfilment/pickup-network",
-  "prefix": "fulfilment",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:fulfilment"]
-}

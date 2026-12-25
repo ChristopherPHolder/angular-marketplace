@@ -1,34 +1,29 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * Who knows what.
- * Every market has these pages.
- */
-export const routes: Routes = [
+/** Who knows what. */
+export const routes = pagesOf({ domain: 'account/privacy', isAlwaysOn: true }, [
   {
-    path: '',
-    pathMatch: 'full',
+    page: 'own',
+    name: 'data-and-consent',
     title: 'Data and consent',
-    resolve: { page: pageLayout('account/privacy/data-and-consent') },
-    loadComponent: async () =>
+    load: async () =>
       (await import('@marketplace/account/privacy/feature-data-and-consent'))
         .DataAndConsentPage,
   },
   {
-    path: 'download-my-data',
+    page: 'own',
+    name: 'download-my-data',
     title: 'Download my data',
-    resolve: { page: pageLayout('account/privacy/download-my-data') },
-    loadComponent: async () =>
+    load: async () =>
       (await import('@marketplace/account/privacy/feature-download-my-data'))
         .DownloadMyDataPage,
   },
   {
-    path: 'delete-account',
+    page: 'own',
+    name: 'delete-account',
     title: 'Delete account',
-    resolve: { page: pageLayout('account/privacy/delete-account') },
-    loadComponent: async () =>
+    load: async () =>
       (await import('@marketplace/account/privacy/feature-delete-account'))
         .DeleteAccountPage,
   },
-];
+]);

@@ -1,48 +1,28 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Picture } from '@marketplace/core/media/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
+import { PictureMosaic, PictureStrip } from '@marketplace/core/media/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Lightbox } from '@marketplace/design-system/lightbox';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { PreviewsStore } from '@marketplace/product/previews/data-access';
-import { BeforeAndAfterMosaic } from '../before-and-after-mosaic/before-and-after-mosaic';
 import {
   BeforeAndAfterOptions,
   readBeforeAndAfterOptions,
 } from '../before-and-after-options';
 import { BeforeAndAfterShot } from '../before-and-after-shot';
-import { BeforeAndAfterStrip } from '../before-and-after-strip/before-and-after-strip';
 
 /** What it looked like before and after the work on it. */
 @Component({
   selector: 'product-before-and-after-widget',
-  imports: [
-    BeforeAndAfterMosaic,
-    BeforeAndAfterStrip,
-    EmptyState,
-    ErrorMessage,
-    Lightbox,
-    LoadingState,
-    TextPipe,
-  ],
+  imports: [Lightbox, PictureMosaic, PictureStrip, TextPipe, WidgetFrame],
   templateUrl: './before-and-after-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !shots().length))`,
-  },
 })
 export class BeforeAndAfterWidget {
   private readonly widget = injectWidget<BeforeAndAfterOptions>();

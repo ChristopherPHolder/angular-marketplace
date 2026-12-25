@@ -1,84 +1,83 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ProjectBudgetsStore } from '@marketplace/projects/project-budgets/data-access';
+import { BUDGET_VIEWS } from '@marketplace/entities/budget/ui';
 
-/**
- * What a project may spend, and what it has.
- * Only for people with `projects.project-budgets.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What a project may spend, and what it has. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('projects/project-budgets'),
-      permissionGuard('projects.project-budgets.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Project budgets',
-        resolve: {
-          page: pageLayout('projects/project-budgets/project-budgets'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/project-budgets/feature-project-budgets'
-            )
-          ).ProjectBudgetsPage,
-      },
-      {
-        path: 'project-budget/:id',
-        title: 'Project budget',
-        resolve: {
-          page: pageLayout('projects/project-budgets/project-budget'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/project-budgets/feature-project-budget'
-            )
-          ).ProjectBudgetPage,
-      },
-      {
-        path: 'set-a-project-budget',
-        title: 'Set a project budget',
-        resolve: {
-          page: pageLayout('projects/project-budgets/set-a-project-budget'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/project-budgets/feature-set-a-project-budget'
-            )
-          ).SetAProjectBudgetPage,
-      },
-      {
-        path: 'burn-rate',
-        title: 'Burn rate',
-        resolve: { page: pageLayout('projects/project-budgets/burn-rate') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/project-budgets/feature-burn-rate'
-            )
-          ).BurnRatePage,
-      },
-      {
-        path: 'reforecast-a-project',
-        title: 'Reforecast a project',
-        resolve: {
-          page: pageLayout('projects/project-budgets/reforecast-a-project'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/project-budgets/feature-reforecast-a-project'
-            )
-          ).ReforecastAProjectPage,
-      },
-    ],
+    domain: 'projects/project-budgets',
+    access: 'permission',
+    store: ProjectBudgetsStore,
+    views: BUDGET_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'project-budgets',
+      title: 'Project budgets',
+      intro: 'Every budget with what is left.',
+    },
+    {
+      page: 'detail',
+      name: 'project-budget',
+      title: 'Project budget',
+    },
+    {
+      page: 'create',
+      name: 'set-a-project-budget',
+      title: 'Set a project budget',
+      intro: 'Give a project an amount and a warning line.',
+      submit: 'Set the budget',
+      done: 'The budget is set.',
+    },
+    {
+      page: 'overview',
+      name: 'burn-rate',
+      title: 'Burn rate',
+      intro: 'How fast the money goes, against the time passed.',
+      notes: [
+        {
+          heading: 'Early warning',
+          text: 'Half spent at a third of the time needs a talk this week, not next month.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'reforecast-a-project',
+      title: 'Reforecast a project',
+      intro: 'Say what you now expect to spend in all.',
+      submit: 'Send the forecast',
+      done: 'The new forecast is noted.',
+      steps: [
+        {
+          name: 'Forecast',
+          schema: {
+            fields: [
+              {
+                name: 'budgetTitle',
+                label: 'Budget title',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'expectedTotal',
+                label: 'Expected total',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 100000000,
+              },
+              {
+                name: 'changed',
+                label: 'What changed?',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

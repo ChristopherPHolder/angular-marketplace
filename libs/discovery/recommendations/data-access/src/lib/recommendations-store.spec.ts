@@ -11,7 +11,7 @@ import { RecommendationsStore } from './recommendations-store';
 describe(RecommendationsStore, () => {
   it('lists again after something was removed', async () => {
     const { store, listingFake } = createStore();
-    listingFake.setListings(listingMother.list(3));
+    listingFake.set(listingMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -24,7 +24,7 @@ describe(RecommendationsStore, () => {
 
   it('counts the ones that fit', async () => {
     const { store, listingFake } = createStore();
-    listingFake.setListings(listingMother.list(4));
+    listingFake.set(listingMother.list(4));
 
     const count = TestBed.runInInjectionContext(() => store.count());
 
@@ -33,11 +33,11 @@ describe(RecommendationsStore, () => {
 
   it('loads again when it hears something', async () => {
     const { store, listingFake } = createStore();
-    listingFake.setListings(listingMother.list(1));
+    listingFake.set(listingMother.list(1));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(1);
 
-    listingFake.setListings(listingMother.list(2));
+    listingFake.set(listingMother.list(2));
     TestBed.inject(Notifications).push({
       topic: 'bag.item-added',
       text: 'Something happened',

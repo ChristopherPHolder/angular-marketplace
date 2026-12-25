@@ -1,8 +1,0 @@
-{
-  "name": "fulfilment-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/fulfilment/registration/src",
-  "prefix": "fulfilment",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:fulfilment"]
-}

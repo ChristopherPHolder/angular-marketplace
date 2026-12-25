@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindWays } from '@marketplace/core/kinds/ui';
 import {
   Arrangement,
   Each,
@@ -16,11 +17,8 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SavedStore } from '@marketplace/discovery/saved/data-access';
-import { listingTitle } from '@marketplace/entities/listing/model';
-import {
-  ListingMinimalCard,
-  ListingWays,
-} from '@marketplace/entities/listing/ui';
+import { LISTING_KIND } from '@marketplace/entities/listing/model';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 
 /** What you saved, with the newest price. */
 @Component({
@@ -32,9 +30,9 @@ import {
     EmptyState,
     ErrorMessage,
     Icon,
+    KindWays,
     ListToolbar,
     ListingMinimalCard,
-    ListingWays,
     LoadingState,
     MarketLink,
     PageHeading,
@@ -56,13 +54,14 @@ import {
   `,
 })
 export class FavouritesPage {
+  protected readonly listingKind = LISTING_KIND;
   protected readonly store = inject(SavedStore);
   protected readonly items = this.store.list();
   protected readonly words = signal('');
   protected readonly shown = computed(() => {
     const words = this.words().trim().toLowerCase();
     return (this.items.value() ?? []).filter((one) =>
-      listingTitle(one).toLowerCase().includes(words),
+      LISTING_KIND.titleOf(one).toLowerCase().includes(words),
     );
   });
 

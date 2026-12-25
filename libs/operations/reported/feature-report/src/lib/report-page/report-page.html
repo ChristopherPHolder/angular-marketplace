@@ -7,7 +7,11 @@
         back="operations/reported"
         backLabel="Reports"
       >
-        <entity-abuse-report-label state [abuseReport]="one.reports[0]" />
+        <core-kind-label
+          [kind]="abuseReportKind"
+          state
+          [one]="one.reports[0]"
+        />
       </core-record-heading>
       <div class="beside">
         <div class="about">

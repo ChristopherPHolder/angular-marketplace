@@ -1,42 +1,46 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { OffersStore } from '@marketplace/purchase/offers/data-access';
+import { OFFER_VIEWS } from '@marketplace/entities/offer/ui';
 
-/**
- * Agreeing on a price.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Agreeing on a price. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('purchase/offers'), signedInGuard],
-    children: [
+    domain: 'purchase/offers',
+    access: 'signed-in',
+    store: OffersStore,
+    views: OFFER_VIEWS,
+    oneByOne: true,
+    actions: [
       {
-        path: '',
-        pathMatch: 'full',
-        title: 'Make an offer',
-        resolve: { page: pageLayout('purchase/offers/make-an-offer') },
-        loadComponent: async () =>
-          (await import('@marketplace/purchase/offers/feature-make-an-offer'))
-            .MakeAnOfferPage,
-      },
-      {
-        path: 'offer/:id',
-        title: 'Offer',
-        resolve: { page: pageLayout('purchase/offers/offer') },
-        loadComponent: async () =>
-          (await import('@marketplace/purchase/offers/feature-offer'))
-            .OfferPage,
-      },
-      {
-        path: 'my-offers',
-        title: 'My offers',
-        resolve: { page: pageLayout('purchase/offers/my-offers') },
-        loadComponent: async () =>
-          (await import('@marketplace/purchase/offers/feature-my-offers'))
-            .MyOffersPage,
+        name: 'checkout.start',
+        label: 'Go to checkout',
+        icon: 'credit-card',
+        isMain: true,
       },
     ],
   },
-];
+  [
+    {
+      page: 'create',
+      name: 'make-an-offer',
+      title: 'Make an offer',
+      intro: 'A fair offer gets an answer sooner.',
+      submit: 'Send the offer',
+      done: 'Your offer is on its way. The seller has two days to answer.',
+      about: 'listing',
+    },
+    {
+      page: 'detail',
+      name: 'offer',
+      title: 'Offer',
+      related: { views: LISTING_VIEWS, all: 'listings' },
+    },
+    {
+      page: 'list',
+      name: 'my-offers',
+      title: 'My offers',
+      intro: 'The offers you made, and what came back.',
+    },
+  ],
+);

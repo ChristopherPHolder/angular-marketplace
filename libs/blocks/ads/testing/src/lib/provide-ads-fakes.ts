@@ -35,12 +35,10 @@ export function provideAdsFakes(seed: AdsSeed = {}): EnvironmentProviders {
     provideCampaignRepositoryFake(),
     provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(CampaignRepositoryFake).setCampaigns(
+      inject(CampaignRepositoryFake).set(
         seed.campaigns ?? campaignMother.list(5),
       );
-      inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
-      );
+      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
     }),
   ]);
 }

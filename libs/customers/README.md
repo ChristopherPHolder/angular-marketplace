@@ -1,52 +1,26 @@
 # customers
 
-One library with these parts. Import each by its own path, such as `@marketplace/customers/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/customers/calls/data-access`.
 
-- `today/feature-shell`: Know customers and look after them (today). The routes.
-- `today/feature-customers-today`: Know customers and look after them (today). The "customers today" page.
-- `today/widget-new-customers`: Know customers and look after them (today). The "new customers" widget.
-- `today/data-access`: Know customers and look after them (today). Loads, keeps and changes it.
-- `timelines/feature-shell`: Know customers and look after them (timelines). The routes.
-- `timelines/feature-customers`: Know customers and look after them (timelines). The "customers" page.
-- `timelines/feature-customer-timeline`: Know customers and look after them (timelines). The "customer timeline" page.
-- `timelines/widget-customer-summary`: Know customers and look after them (timelines). The "customer summary" widget.
-- `timelines/data-access`: Know customers and look after them (timelines). Loads, keeps and changes it.
-- `segments/feature-shell`: Know customers and look after them (segments). The routes.
-- `segments/feature-segments`: Know customers and look after them (segments). The "segments" page.
-- `segments/feature-segment`: Know customers and look after them (segments). The "segment" page.
-- `segments/feature-build-a-segment`: Know customers and look after them (segments). The "build a segment" page.
-- `segments/widget-segment-size`: Know customers and look after them (segments). The "segment size" widget.
-- `segments/data-access`: Know customers and look after them (segments). Loads, keeps and changes it.
-- `follow-ups/feature-shell`: Know customers and look after them (follow ups). The routes.
-- `follow-ups/feature-follow-ups`: Know customers and look after them (follow ups). The "follow ups" page.
-- `follow-ups/feature-plan-a-follow-up`: Know customers and look after them (follow ups). The "plan a follow up" page.
-- `follow-ups/data-access`: Know customers and look after them (follow ups). Loads, keeps and changes it.
-- `calls/feature-shell`: Know customers and look after them (calls). The routes.
-- `calls/feature-call-list`: Know customers and look after them (calls). The "call list" page.
-- `calls/feature-log-a-call`: Know customers and look after them (calls). The "log a call" page.
 - `calls/data-access`: Know customers and look after them (calls). Loads, keeps and changes it.
-- `win-back/feature-shell`: Know customers and look after them (win back). The routes.
-- `win-back/feature-customers-at-risk`: Know customers and look after them (win back). The "customers at risk" page.
-- `win-back/feature-win-a-customer-back`: Know customers and look after them (win back). The "win a customer back" page.
-- `win-back/widget-customers-at-risk`: Know customers and look after them (win back). The "customers at risk" widget.
-- `win-back/data-access`: Know customers and look after them (win back). Loads, keeps and changes it.
-- `key-accounts/feature-shell`: Know customers and look after them (key accounts). The routes.
-- `key-accounts/feature-key-accounts`: Know customers and look after them (key accounts). The "key accounts" page.
-- `key-accounts/feature-key-account`: Know customers and look after them (key accounts). The "key account" page.
-- `key-accounts/feature-account-plan`: Know customers and look after them (key accounts). The "account plan" page.
-- `key-accounts/data-access`: Know customers and look after them (key accounts). Loads, keeps and changes it.
-- `goodwill/feature-shell`: Know customers and look after them (goodwill). The routes.
-- `goodwill/feature-goodwill`: Know customers and look after them (goodwill). The "goodwill" page.
-- `goodwill/feature-offer-goodwill`: Know customers and look after them (goodwill). The "offer goodwill" page.
-- `goodwill/widget-goodwill-this-month`: Know customers and look after them (goodwill). The "goodwill this month" widget.
+- `calls/feature-shell`: Know customers and look after them (calls). The routes.
+- `follow-ups/data-access`: Know customers and look after them (follow ups). Loads, keeps and changes it.
+- `follow-ups/feature-shell`: Know customers and look after them (follow ups). The routes.
 - `goodwill/data-access`: Know customers and look after them (goodwill). Loads, keeps and changes it.
-- `portfolios/feature-shell`: Know customers and look after them (portfolios). The routes.
-- `portfolios/feature-my-customers`: Know customers and look after them (portfolios). The "my customers" page.
-- `portfolios/feature-hand-over-customers`: Know customers and look after them (portfolios). The "hand over customers" page.
-- `portfolios/data-access`: Know customers and look after them (portfolios). Loads, keeps and changes it.
-- `letters/feature-shell`: Know customers and look after them (letters). The routes.
-- `letters/feature-letters`: Know customers and look after them (letters). The "letters" page.
-- `letters/feature-letter`: Know customers and look after them (letters). The "letter" page.
-- `letters/feature-write-a-letter`: Know customers and look after them (letters). The "write a letter" page.
+- `goodwill/feature-shell`: Know customers and look after them (goodwill). The routes.
+- `key-accounts/data-access`: Know customers and look after them (key accounts). Loads, keeps and changes it.
+- `key-accounts/feature-shell`: Know customers and look after them (key accounts). The routes.
 - `letters/data-access`: Know customers and look after them (letters). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `letters/feature-shell`: Know customers and look after them (letters). The routes.
+- `portfolios/data-access`: Know customers and look after them (portfolios). Loads, keeps and changes it.
+- `portfolios/feature-shell`: Know customers and look after them (portfolios). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `segments/data-access`: Know customers and look after them (segments). Loads, keeps and changes it.
+- `segments/feature-shell`: Know customers and look after them (segments). The routes.
+- `timelines/data-access`: Know customers and look after them (timelines). Loads, keeps and changes it.
+- `timelines/feature-shell`: Know customers and look after them (timelines). The routes.
+- `today/data-access`: Know customers and look after them (today). Loads, keeps and changes it.
+- `today/feature-shell`: Know customers and look after them (today). The routes.
+- `win-back/data-access`: Know customers and look after them (win back). Loads, keeps and changes it.
+- `win-back/feature-shell`: Know customers and look after them (win back). The routes.
+- `win-back/widget-customers-at-risk`: Know customers and look after them (win back). The "customers at risk" widget.

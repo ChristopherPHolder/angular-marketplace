@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { MessagesStore } from '@marketplace/communication/messages/data-access';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindWays } from '@marketplace/core/kinds/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectListAddress } from '@marketplace/core/navigation/data-access';
@@ -23,11 +24,11 @@ import {
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  CONVERSATION_KIND,
   CONVERSATION_KIND_OPTIONS,
   CONVERSATION_STATUSES,
   ConversationStatus,
 } from '@marketplace/entities/conversation/model';
-import { ConversationWays } from '@marketplace/entities/conversation/ui';
 import { ConversationsPageTable } from '../conversations-page-table/conversations-page-table';
 
 const ORDERS: readonly ListOrder[] = [
@@ -51,9 +52,9 @@ const FILTERS: readonly ListFilter[] = [
   imports: [
     Alert,
     BulkActions,
-    ConversationWays,
     ConversationsPageTable,
     ErrorMessage,
+    KindWays,
     ListEmpty,
     ListFilters,
     ListPages,
@@ -67,6 +68,7 @@ const FILTERS: readonly ListFilter[] = [
   templateUrl: './conversations-page.html',
 })
 export class ConversationsPage {
+  protected readonly conversationKind = CONVERSATION_KIND;
   private readonly store = inject(MessagesStore);
 
   protected readonly address = injectListAddress({
@@ -113,11 +115,10 @@ export class ConversationsPage {
     if (await this.work.run(() => this.store.remove(this.chosen())))
       this.chosen.set(NOTHING_SELECTED);
   }
-  protected moveThese(
-    ids: readonly string[],
-    status: ConversationStatus,
-  ): Promise<void> {
+
+  /** On a board it can be any column. Only what may follow happens. */
+  protected moveThese(ids: readonly string[], status: string): Promise<void> {
     this.chosen.set(new Set(ids));
-    return this.moveAll(status);
+    return this.moveAll(status as ConversationStatus);
   }
 }

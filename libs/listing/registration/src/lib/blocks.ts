@@ -16,31 +16,24 @@ export const blocks: AreaBlocks = {
       label: 'History',
       area: 'listing',
       about: 'What happened to a listing before today.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'listing/questions',
       label: 'Questions',
       area: 'listing',
       about: 'What buyers ask before they buy.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'listing/reviews',
       label: 'Reviews',
       area: 'listing',
       about: 'What buyers say afterwards.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'listing/sellers',
       label: 'Sellers',
       area: 'listing',
       about: 'Who is behind a listing.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -48,8 +41,6 @@ export const blocks: AreaBlocks = {
       label: 'Pricing',
       area: 'listing',
       about: 'Whether a price is a good one.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'listing/viewings',
@@ -57,14 +48,12 @@ export const blocks: AreaBlocks = {
       area: 'listing',
       about: 'Seeing it before buying it.',
       uses: ['listing/availability'],
-      isAlwaysOn: false,
     },
     {
       name: 'listing/media',
       label: 'Media',
       area: 'listing',
       about: 'Pictures, videos and all-round views.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -72,16 +61,12 @@ export const blocks: AreaBlocks = {
       label: 'Condition',
       area: 'listing',
       about: 'What shape it is in.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'listing/location',
       label: 'Location',
       area: 'listing',
       about: 'Where it is.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -92,7 +77,6 @@ export const blocks: AreaBlocks = {
       path: 'listing/details',
       about: 'listings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'listing/details/listing-preview',
@@ -101,7 +85,6 @@ export const blocks: AreaBlocks = {
       path: 'listing/details/listing-preview',
       about: 'listings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'listing/history/listing-history',
@@ -109,7 +92,6 @@ export const blocks: AreaBlocks = {
       module: 'listing/history',
       path: 'listing/history',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'listing/questions/all-questions',
@@ -117,7 +99,6 @@ export const blocks: AreaBlocks = {
       module: 'listing/questions',
       path: 'listing/questions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'listing/reviews/all-reviews',
@@ -125,7 +106,6 @@ export const blocks: AreaBlocks = {
       module: 'listing/reviews',
       path: 'listing/reviews',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'listing/reviews/write-a-review',
@@ -133,7 +113,6 @@ export const blocks: AreaBlocks = {
       module: 'listing/reviews',
       path: 'listing/reviews/write-a-review',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'listing/sellers/seller-profile',
@@ -142,7 +121,6 @@ export const blocks: AreaBlocks = {
       path: 'listing/sellers',
       about: 'sellers',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'listing/sellers/seller-directory',
@@ -150,7 +128,6 @@ export const blocks: AreaBlocks = {
       module: 'listing/sellers',
       path: 'listing/sellers/seller-directory',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'listing/pricing/price-guide',
@@ -158,7 +135,6 @@ export const blocks: AreaBlocks = {
       module: 'listing/pricing',
       path: 'listing/pricing',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'listing/viewings/book-a-viewing',
@@ -166,7 +142,6 @@ export const blocks: AreaBlocks = {
       module: 'listing/viewings',
       path: 'listing/viewings',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'listing/viewings/viewing',
@@ -175,7 +150,6 @@ export const blocks: AreaBlocks = {
       path: 'listing/viewings/viewing',
       about: 'bookings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'listing/media/full-screen-gallery',
@@ -183,7 +157,6 @@ export const blocks: AreaBlocks = {
       module: 'listing/media',
       path: 'listing/media',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'listing/condition/condition-report',
@@ -192,7 +165,6 @@ export const blocks: AreaBlocks = {
       path: 'listing/condition',
       about: 'listings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'listing/location/listing-map',
@@ -200,7 +172,6 @@ export const blocks: AreaBlocks = {
       module: 'listing/location',
       path: 'listing/location',
       kind: 'landing',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -209,7 +180,6 @@ export const blocks: AreaBlocks = {
       label: 'Gallery',
       module: 'listing/details',
       designs: ['thumbnails-beside', 'grid', 'full-bleed', 'scroller'],
-      isForStaff: false,
       onPage: { reads: ['CHOSEN_VARIANT'] },
     },
     {
@@ -217,211 +187,169 @@ export const blocks: AreaBlocks = {
       label: 'Key facts',
       module: 'listing/details',
       designs: ['icons', 'table'],
-      isForStaff: false,
     },
     {
       name: 'listing/details/description',
       label: 'Description',
       module: 'listing/details',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'listing/details/specifications',
       label: 'Specifications',
       module: 'listing/details',
       designs: ['table', 'accordion'],
-      isForStaff: false,
     },
     {
       name: 'listing/details/documents',
       label: 'Documents',
       module: 'listing/details',
       designs: ['table', 'timeline'],
-      isForStaff: false,
     },
     {
       name: 'listing/details/share-menu',
       label: 'Share menu',
       module: 'listing/details',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'listing/history/ownership-timeline',
       label: 'Ownership timeline',
       module: 'listing/history',
       designs: ['table', 'timeline'],
-      isForStaff: false,
     },
     {
       name: 'listing/history/service-records',
       label: 'Service records',
       module: 'listing/history',
       designs: ['table', 'timeline'],
-      isForStaff: false,
     },
     {
       name: 'listing/questions/questions-and-answers',
       label: 'Questions and answers',
       module: 'listing/questions',
       designs: ['rows', 'carousel'],
-      isForStaff: false,
     },
     {
       name: 'listing/questions/ask-a-question',
       label: 'Ask a question',
       module: 'listing/questions',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'listing/reviews/rating-summary',
       label: 'Rating summary',
       module: 'listing/reviews',
       designs: ['stars', 'breakdown'],
-      isForStaff: false,
     },
     {
       name: 'listing/reviews/review-list',
       label: 'Review list',
       module: 'listing/reviews',
       designs: ['cards', 'with-photos'],
-      isForStaff: false,
     },
     {
       name: 'listing/reviews/review-photos',
       label: 'Review photos',
       module: 'listing/reviews',
       designs: ['strip', 'mosaic'],
-      isForStaff: false,
     },
     {
       name: 'listing/sellers/seller-card',
       label: 'Seller card',
       module: 'listing/sellers',
       designs: ['detailed', 'banner'],
-      isForStaff: false,
     },
     {
       name: 'listing/sellers/more-from-this-seller',
       label: 'More from this seller',
       module: 'listing/sellers',
       designs: ['rows', 'carousel'],
-      isForStaff: false,
     },
     {
       name: 'listing/sellers/seller-badges',
       label: 'Seller badges',
       module: 'listing/sellers',
       designs: ['chips', 'columns'],
-      isForStaff: false,
     },
     {
       name: 'listing/pricing/price-rating',
       label: 'Price rating',
       module: 'listing/pricing',
       designs: ['steps', 'dial'],
-      isForStaff: false,
     },
     {
       name: 'listing/pricing/price-history',
       label: 'Price history',
       module: 'listing/pricing',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'listing/pricing/price-alert',
       label: 'Price alert',
       module: 'listing/pricing',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'listing/viewings/viewing-slots',
       label: 'Viewing slots',
       module: 'listing/viewings',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'listing/viewings/viewing-reminder',
       label: 'Viewing reminder',
       module: 'listing/viewings',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'listing/media/video-player',
       label: 'Video player',
       module: 'listing/media',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'listing/media/360-view',
       label: '360 view',
       module: 'listing/media',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'listing/condition/condition-summary',
       label: 'Condition summary',
       module: 'listing/condition',
       designs: ['steps', 'dial'],
-      isForStaff: false,
     },
     {
       name: 'listing/condition/inspection-badge',
       label: 'Inspection badge',
       module: 'listing/condition',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'listing/availability/stock-level',
       label: 'Stock level',
       module: 'listing/availability',
       designs: ['steps', 'dial'],
-      isForStaff: false,
       onPage: { reads: ['CHOSEN_VARIANT'] },
     },
     {
       name: 'listing/availability/availability-calendar',
       label: 'Availability calendar',
       module: 'listing/availability',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'listing/variants/variant-picker',
       label: 'Variant picker',
       module: 'listing/variants',
       designs: ['buttons', 'swatches', 'images', 'matrix'],
-      isForStaff: false,
       onPage: { shares: ['CHOSEN_VARIANT'] },
     },
-    {
-      name: 'listing/location/map',
-      label: 'Map',
-      module: 'listing/location',
-      designs: [],
-      isForStaff: false,
-    },
+    { name: 'listing/location/map', label: 'Map', module: 'listing/location' },
     {
       name: 'listing/location/distance',
       label: 'Distance',
       module: 'listing/location',
-      designs: [],
-      isForStaff: false,
     },
   ],
   widgetSettings: {
     'listing/details/gallery': () =>
       import('@marketplace/listing/details/widget-gallery').then(
         (m) => m.gallerySettings,
+      ),
+    'listing/details/key-facts': () =>
+      import('@marketplace/listing/details/widget-key-facts').then(
+        (m) => m.keyFactsSettings,
       ),
     'listing/details/description': () =>
       import('@marketplace/listing/details/widget-description').then(
@@ -435,9 +363,97 @@ export const blocks: AreaBlocks = {
       import('@marketplace/listing/details/widget-documents').then(
         (m) => m.documentsSettings,
       ),
+    'listing/details/share-menu': () =>
+      import('@marketplace/listing/details/widget-share-menu').then(
+        (m) => m.shareMenuSettings,
+      ),
+    'listing/history/ownership-timeline': () =>
+      import('@marketplace/listing/history/widget-ownership-timeline').then(
+        (m) => m.ownershipTimelineSettings,
+      ),
+    'listing/history/service-records': () =>
+      import('@marketplace/listing/history/widget-service-records').then(
+        (m) => m.serviceRecordsSettings,
+      ),
+    'listing/questions/questions-and-answers': () =>
+      import(
+        '@marketplace/listing/questions/widget-questions-and-answers'
+      ).then((m) => m.questionsAndAnswersSettings),
+    'listing/questions/ask-a-question': () =>
+      import('@marketplace/listing/questions/widget-ask-a-question').then(
+        (m) => m.askAQuestionSettings,
+      ),
+    'listing/reviews/rating-summary': () =>
+      import('@marketplace/listing/reviews/widget-rating-summary').then(
+        (m) => m.ratingSummarySettings,
+      ),
+    'listing/reviews/review-list': () =>
+      import('@marketplace/listing/reviews/widget-review-list').then(
+        (m) => m.reviewListSettings,
+      ),
+    'listing/reviews/review-photos': () =>
+      import('@marketplace/listing/reviews/widget-review-photos').then(
+        (m) => m.reviewPhotosSettings,
+      ),
+    'listing/sellers/seller-card': () =>
+      import('@marketplace/listing/sellers/widget-seller-card').then(
+        (m) => m.sellerCardSettings,
+      ),
+    'listing/sellers/more-from-this-seller': () =>
+      import('@marketplace/listing/sellers/widget-more-from-this-seller').then(
+        (m) => m.moreFromThisSellerSettings,
+      ),
+    'listing/sellers/seller-badges': () =>
+      import('@marketplace/listing/sellers/widget-seller-badges').then(
+        (m) => m.sellerBadgesSettings,
+      ),
+    'listing/pricing/price-rating': () =>
+      import('@marketplace/listing/pricing/widget-price-rating').then(
+        (m) => m.priceRatingSettings,
+      ),
+    'listing/pricing/price-history': () =>
+      import('@marketplace/listing/pricing/widget-price-history').then(
+        (m) => m.priceHistorySettings,
+      ),
+    'listing/pricing/price-alert': () =>
+      import('@marketplace/listing/pricing/widget-price-alert').then(
+        (m) => m.priceAlertSettings,
+      ),
+    'listing/viewings/viewing-slots': () =>
+      import('@marketplace/listing/viewings/widget-viewing-slots').then(
+        (m) => m.viewingSlotsSettings,
+      ),
+    'listing/viewings/viewing-reminder': () =>
+      import('@marketplace/listing/viewings/widget-viewing-reminder').then(
+        (m) => m.viewingReminderSettings,
+      ),
+    'listing/media/video-player': () =>
+      import('@marketplace/listing/media/widget-video-player').then(
+        (m) => m.videoPlayerSettings,
+      ),
     'listing/media/360-view': () =>
       import('@marketplace/listing/media/widget-360-view').then(
         (m) => m.view360Settings,
+      ),
+    'listing/condition/condition-summary': () =>
+      import('@marketplace/listing/condition/widget-condition-summary').then(
+        (m) => m.conditionSummarySettings,
+      ),
+    'listing/condition/inspection-badge': () =>
+      import('@marketplace/listing/condition/widget-inspection-badge').then(
+        (m) => m.inspectionBadgeSettings,
+      ),
+    'listing/availability/stock-level': () =>
+      import('@marketplace/listing/availability/widget-stock-level').then(
+        (m) => m.stockLevelSettings,
+      ),
+    'listing/availability/availability-calendar': () =>
+      import(
+        '@marketplace/listing/availability/widget-availability-calendar'
+      ).then((m) => m.availabilityCalendarSettings),
+    'listing/variants/variant-picker': () =>
+      import('@marketplace/listing/variants/widget-variant-picker').then(
+        (m) => m.variantPickerSettings,
       ),
     'listing/location/map': () =>
       import('@marketplace/listing/location/widget-map').then(

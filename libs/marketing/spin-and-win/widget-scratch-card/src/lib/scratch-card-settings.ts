@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readScratchCardOptions } from './scratch-card-options';
 
 /** What the studio asks about “Scratch card”. */
-export const scratchcardSettings = widgetSettings(readScratchCardOptions, [
+export const scratchCardSettings = widgetSettings(readScratchCardOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'rows',

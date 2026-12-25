@@ -35,8 +35,9 @@
         @if (work.problem(); as problem) {
           <ds-alert tone="danger">{{ problem | text }}</ds-alert>
         }
-        <entity-conversation-ways
-          [conversations]="found.items"
+        <core-kind-ways
+          [kind]="conversationKind"
+          [all]="found.items"
           link="communication/messages/conversation"
           [editable]="true"
           (moved)="moveThese($event.ids, $event.status)"
@@ -47,7 +48,7 @@
             [sort]="address.sort()"
             (sortChange)="address.show({ sort: $event })"
           />
-        </entity-conversation-ways>
+        </core-kind-ways>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

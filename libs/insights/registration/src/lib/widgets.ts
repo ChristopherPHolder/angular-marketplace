@@ -1,7 +1,10 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { loadsOf } from '@marketplace/core/widgets/util';
+import { presets } from './presets';
 
 export const loads: WidgetLoads = {
+  ...loadsOf(presets),
   'summary/performance-score': () =>
     import('@marketplace/insights/summary/widget-performance-score').then(
       (m) => m.PerformanceScoreWidget,
@@ -17,10 +20,6 @@ export const loads: WidgetLoads = {
   'visibility/search-position': () =>
     import('@marketplace/insights/visibility/widget-search-position').then(
       (m) => m.SearchPositionWidget,
-    ),
-  'visibility/visibility-tips': () =>
-    import('@marketplace/insights/visibility/widget-visibility-tips').then(
-      (m) => m.VisibilityTipsWidget,
     ),
   'search-terms/top-search-terms': () =>
     import('@marketplace/insights/search-terms/widget-top-search-terms').then(
@@ -65,9 +64,5 @@ export const loads: WidgetLoads = {
   'forecasts/demand-chart': () =>
     import('@marketplace/insights/forecasts/widget-demand-chart').then(
       (m) => m.DemandChartWidget,
-    ),
-  'alerts/latest-insight-alerts': () =>
-    import('@marketplace/insights/alerts/widget-latest-insight-alerts').then(
-      (m) => m.LatestInsightAlertsWidget,
     ),
 };

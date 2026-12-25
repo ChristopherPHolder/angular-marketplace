@@ -8,7 +8,7 @@
       </a>
       <div class="names">
         <h1>{{ shown.number }}</h1>
-        <entity-order-label [order]="shown" />
+        <core-kind-label [kind]="orderKind" [one]="shown" />
         @if (by(); as day) {
           <selling-due [at]="day" />
         }
@@ -40,12 +40,12 @@
                     [coreMarketLink]="
                       'selling/returns-received/return-decision/' + claim.id
                     "
-                    >{{ claim | claimTitle }}</a
+                    >{{ claim.subject }}</a
                   >
                 } @else {
-                  {{ claim | claimTitle }}
+                  {{ claim.subject }}
                 }
-                <entity-claim-label [claim]="claim" />
+                <core-kind-label [kind]="claimKind" [one]="claim" />
               </li>
             }
           </ul>
@@ -94,7 +94,7 @@
           <h2>{{ 'Parcels' | text }}</h2>
           <div class="parcels">
             @for (parcel of parcels(); track parcel.id) {
-              <entity-shipment-card [shipment]="parcel" />
+              <core-kind-card [views]="shipmentViews" [one]="parcel" />
             }
           </div>
         </section>

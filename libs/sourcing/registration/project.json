@@ -1,8 +1,0 @@
-{
-  "name": "sourcing-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/sourcing/registration/src",
-  "prefix": "sourcing",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:sourcing"]
-}

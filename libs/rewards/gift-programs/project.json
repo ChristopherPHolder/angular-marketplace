@@ -1,8 +1,0 @@
-{
-  "name": "rewards-gift-programs",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/rewards/gift-programs",
-  "prefix": "rewards",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:rewards"]
-}

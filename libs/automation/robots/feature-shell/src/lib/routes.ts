@@ -1,54 +1,115 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RobotsStore } from '@marketplace/automation/robots/data-access';
+import { WORKFLOW_VIEWS } from '@marketplace/entities/workflow/ui';
 
-/**
- * Assistants that answer and sort for you.
- * Only for people with `automation.robots.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Assistants that answer and sort for you. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('automation/robots'),
-      permissionGuard('automation.robots.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Assistants at work',
-        resolve: { page: pageLayout('automation/robots/assistants-at-work') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/automation/robots/feature-assistants-at-work'
-            )
-          ).AssistantsAtWorkPage,
-      },
-      {
-        path: 'assistant-setup',
-        title: 'Assistant setup',
-        resolve: { page: pageLayout('automation/robots/assistant-setup') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/automation/robots/feature-assistant-setup'
-            )
-          ).AssistantSetupPage,
-      },
-      {
-        path: 'try-the-assistant',
-        title: 'Try the assistant',
-        resolve: { page: pageLayout('automation/robots/try-the-assistant') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/automation/robots/feature-try-the-assistant'
-            )
-          ).TryTheAssistantPage,
-      },
-    ],
+    domain: 'automation/robots',
+    access: 'permission',
+    store: RobotsStore,
+    views: WORKFLOW_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'assistants-at-work',
+      title: 'Assistants at work',
+      intro:
+        'What each assistant did today, and what it passed on to a person.',
+    },
+    {
+      page: 'ask',
+      name: 'assistant-setup',
+      title: 'Assistant setup',
+      intro: 'What it may do on its own, and when it asks you.',
+      submit: 'Save the assistant',
+      done: 'It is saved. It starts when you turn it on.',
+      steps: [
+        {
+          name: 'Job',
+          schema: {
+            fields: [
+              {
+                name: 'nameAssistant',
+                label: 'Name of the assistant',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'should',
+                label: 'What should it do?',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Limits',
+          schema: {
+            fields: [
+              {
+                name: 'mayAnswerBuyers',
+                label: 'May answer buyers on its own',
+                type: 'yes-no',
+              },
+              {
+                name: 'mostMoneyMay',
+                label: 'Most money it may give back',
+                type: 'number',
+                min: 0,
+                max: 500,
+              },
+              {
+                name: 'handOverWhen',
+                label: 'Hand over when',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'It is unsure',
+                  'Somebody is upset',
+                  'Money is involved',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'try-the-assistant',
+      title: 'Try the assistant',
+      intro: 'Write what a buyer might write, and see what it says.',
+      submit: 'Ask it',
+      done: 'This is what it would answer. Nothing was sent.',
+      steps: [
+        {
+          name: 'Your question',
+          schema: {
+            fields: [
+              {
+                name: 'wouldAsk',
+                label: 'What would you ask?',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'speakLike',
+                label: 'Speak like a',
+                type: 'choice',
+                options: toOptions([
+                  'First time buyer',
+                  'Regular',
+                  'Unhappy buyer',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

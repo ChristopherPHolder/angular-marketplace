@@ -4,8 +4,5 @@
   "sourceRoot": "libs/purchasing",
   "prefix": "purchasing",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:purchasing"],
-  "targets": {
-    "test": {}
-  }
+  "tags": ["layer:area", "type:domain", "scope:purchasing"]
 }

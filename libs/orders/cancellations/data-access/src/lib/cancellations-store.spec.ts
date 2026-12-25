@@ -12,7 +12,7 @@ import { CancellationsStore } from './cancellations-store';
 describe(CancellationsStore, () => {
   it('counts the ones that fit', async () => {
     const { store, orderFake } = createStore();
-    orderFake.setOrders(orderMother.list(4));
+    orderFake.set(orderMother.list(4));
 
     const count = TestBed.runInInjectionContext(() => store.count());
 
@@ -27,11 +27,11 @@ describe(CancellationsStore, () => {
       status: 'paid',
       note: 'Ring twice',
     });
-    orderFake.setOrders([order]);
+    orderFake.set([order]);
 
     await store.cancel(order, 'It takes too long');
 
-    expect(orderFake.getOrders()).toMatchObject([
+    expect(orderFake.all()).toMatchObject([
       { status: 'cancelled', note: 'Ring twice\nIt takes too long' },
     ]);
     expect(TestBed.inject(Notifications).open()).toMatchObject([
@@ -41,11 +41,11 @@ describe(CancellationsStore, () => {
 
   it('keeps the old ones on screen until the new ones are there', async () => {
     const { store, orderFake } = createStore();
-    orderFake.setOrders(orderMother.list(1));
+    orderFake.set(orderMother.list(1));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(1);
 
-    orderFake.setOrders(orderMother.list(2));
+    orderFake.set(orderMother.list(2));
     store.refresh();
     TestBed.tick();
 

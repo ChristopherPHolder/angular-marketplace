@@ -14,11 +14,16 @@
             [text]="words()"
             (textChange)="words.set($event)"
           />
-          <entity-seller-ways [sellers]="all" link="listing/sellers">
+          <core-kind-ways
+            [kind]="sellerKind"
+            [all]="all"
+            link="listing/sellers"
+          >
             <core-arrangement [label]="'Saved sellers' | text">
               <div class="one" *coreEach="let seller of all">
-                <entity-seller-card
-                  [seller]="seller"
+                <core-kind-card
+                  [views]="sellerViews"
+                  [one]="seller"
                   [link]="'listing/sellers/' + seller.id"
                 />
                 <button
@@ -33,7 +38,7 @@
                 </button>
               </div>
             </core-arrangement>
-          </entity-seller-ways>
+          </core-kind-ways>
         } @else {
           <ds-empty-state icon="heart" [heading]="'Nothing saved yet' | text">
             <p>

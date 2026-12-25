@@ -1,4 +1,4 @@
-<entity-promotion-card [promotion]="promotion()">
+<core-kind-card [views]="promotionViews" [one]="promotion()">
   <div slot="actions">
     @if (promotion().limit; as limit) {
       <ds-meter
@@ -62,4 +62,4 @@
       <ds-alert tone="danger">{{ problem | text }}</ds-alert>
     }
   </div>
-</entity-promotion-card>
+</core-kind-card>

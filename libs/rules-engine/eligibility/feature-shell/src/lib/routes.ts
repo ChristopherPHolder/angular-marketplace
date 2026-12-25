@@ -1,86 +1,125 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { EligibilityStore } from '@marketplace/rules-engine/eligibility/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
 
-/**
- * Who may use an offer, a service or a way to pay.
- * Only for people with `rules-engine.eligibility.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Who may use an offer, a service or a way to pay. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('rules-engine/eligibility'),
-      permissionGuard('rules-engine.eligibility.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Eligibility rules',
-        resolve: {
-          page: pageLayout('rules-engine/eligibility/eligibility-rules'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/eligibility/feature-eligibility-rules'
-            )
-          ).EligibilityRulesPage,
-      },
-      {
-        path: 'eligibility-rule/:id',
-        title: 'Eligibility rule',
-        resolve: {
-          page: pageLayout('rules-engine/eligibility/eligibility-rule'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/eligibility/feature-eligibility-rule'
-            )
-          ).EligibilityRulePage,
-      },
-      {
-        path: 'define-who-qualifies',
-        title: 'Define who qualifies',
-        resolve: {
-          page: pageLayout('rules-engine/eligibility/define-who-qualifies'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/eligibility/feature-define-who-qualifies'
-            )
-          ).DefineWhoQualifiesPage,
-      },
-      {
-        path: 'eligibility-hit-rate',
-        title: 'Eligibility hit rate',
-        resolve: {
-          page: pageLayout('rules-engine/eligibility/eligibility-hit-rate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/eligibility/feature-eligibility-hit-rate'
-            )
-          ).EligibilityHitRatePage,
-      },
-      {
-        path: 'check-one-customer',
-        title: 'Check one customer',
-        resolve: {
-          page: pageLayout('rules-engine/eligibility/check-one-customer'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/eligibility/feature-check-one-customer'
-            )
-          ).CheckOneCustomerPage,
-      },
-    ],
+    domain: 'rules-engine/eligibility',
+    access: 'permission',
+    store: EligibilityStore,
+    views: BUSINESS_RULE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'eligibility-rules',
+      title: 'Eligibility rules',
+      intro: 'Conditions that open or close a door for a customer.',
+    },
+    {
+      page: 'detail',
+      name: 'eligibility-rule',
+      title: 'Eligibility rule',
+    },
+    {
+      page: 'ask',
+      name: 'define-who-qualifies',
+      title: 'Define who qualifies',
+      intro: 'Say who gets in, in words a colleague can check.',
+      submit: 'Save the rule',
+      done: 'The rule is a draft until approved.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Offer',
+          schema: {
+            fields: [
+              {
+                name: 'guards',
+                label: 'What it guards',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Pay later',
+                  'Free delivery',
+                  'Business prices',
+                  'Early access',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Conditions',
+          schema: {
+            fields: [
+              {
+                name: 'lowestNumberOrders',
+                label: 'Lowest number of orders',
+                type: 'number',
+                min: 0,
+                max: 1000,
+              },
+              {
+                name: 'accountOlderThan',
+                label: 'Account older than days',
+                type: 'number',
+                min: 0,
+                max: 3650,
+              },
+              { name: 'verifiedOnly', label: 'Verified only', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'eligibility-hit-rate',
+      title: 'Eligibility hit rate',
+      intro: 'How many pass each rule, and how that moves.',
+      views: USER_VIEWS,
+      all: 'users',
+    },
+    {
+      page: 'ask',
+      name: 'check-one-customer',
+      title: 'Check one customer',
+      intro: 'See why somebody was let in or turned away.',
+      submit: 'Check',
+      done: 'These are the rules that applied.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Customer',
+          schema: {
+            fields: [
+              {
+                name: 'eMailCustomer',
+                label: 'E-mail of the customer',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'offer',
+                label: 'Offer',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Pay later',
+                  'Free delivery',
+                  'Business prices',
+                  'Early access',
+                ]),
+              },
+              { name: 'asDay', label: 'As of day', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

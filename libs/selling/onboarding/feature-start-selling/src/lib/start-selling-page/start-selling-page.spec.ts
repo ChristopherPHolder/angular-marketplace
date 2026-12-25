@@ -38,7 +38,7 @@ describe(StartSellingPage, () => {
     expect(await screen.findByText(/We are looking at it/)).toBeInstanceOf(
       HTMLElement,
     );
-    expect(sellers.getSellers()).toMatchObject([
+    expect(sellers.all()).toMatchObject([
       {
         name: 'Harbour Bikes',
         kind: 'professional',

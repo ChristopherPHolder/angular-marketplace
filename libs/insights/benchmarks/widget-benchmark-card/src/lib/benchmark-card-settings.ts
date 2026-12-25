@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readBenchmarkCardOptions } from './benchmark-card-options';
 
 /** What the studio asks about “Benchmark card”. */
-export const benchmarkcardSettings = widgetSettings(readBenchmarkCardOptions, [
+export const benchmarkCardSettings = widgetSettings(readBenchmarkCardOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'period',

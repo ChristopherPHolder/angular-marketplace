@@ -8,8 +8,6 @@ export const blocks: AreaBlocks = {
       label: 'Today',
       area: 'finance',
       about: 'The money of the company at a glance.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'finance/ledger',
@@ -17,15 +15,12 @@ export const blocks: AreaBlocks = {
       area: 'finance',
       about: 'Every entry in the books.',
       uses: ['finance/accounts'],
-      isAlwaysOn: false,
     },
     {
       name: 'finance/accounts',
       label: 'Accounts',
       area: 'finance',
       about: 'The accounts money is booked on.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'finance/bank-matching',
@@ -33,15 +28,12 @@ export const blocks: AreaBlocks = {
       area: 'finance',
       about: 'Saying which payment belongs to which invoice.',
       uses: ['finance/ledger'],
-      isAlwaysOn: false,
     },
     {
       name: 'finance/receivables',
       label: 'Receivables',
       area: 'finance',
       about: 'Money others still owe.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'finance/reminders',
@@ -49,7 +41,6 @@ export const blocks: AreaBlocks = {
       area: 'finance',
       about: 'Asking kindly for money that is late.',
       uses: ['finance/receivables'],
-      isAlwaysOn: false,
     },
     {
       name: 'finance/payables',
@@ -57,7 +48,6 @@ export const blocks: AreaBlocks = {
       area: 'finance',
       about: 'What the company owes.',
       uses: ['finance/ledger'],
-      isAlwaysOn: false,
     },
     {
       name: 'finance/month-end',
@@ -65,7 +55,6 @@ export const blocks: AreaBlocks = {
       area: 'finance',
       about: 'Closing the books of a month.',
       uses: ['finance/ledger'],
-      isAlwaysOn: false,
     },
     {
       name: 'finance/tax-returns',
@@ -73,15 +62,12 @@ export const blocks: AreaBlocks = {
       area: 'finance',
       about: 'What goes to the tax office.',
       uses: ['finance/ledger'],
-      isAlwaysOn: false,
     },
     {
       name: 'finance/budgets',
       label: 'Budgets',
       area: 'finance',
       about: 'How much may be spent, and how much is gone.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +77,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/today',
       path: 'finance/today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'finance/ledger/ledger',
@@ -99,7 +84,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/ledger',
       path: 'finance/ledger',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'finance/ledger/ledger-entry',
@@ -108,7 +92,6 @@ export const blocks: AreaBlocks = {
       path: 'finance/ledger/ledger-entry',
       about: 'ledger-entries',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'finance/ledger/book-an-entry',
@@ -116,7 +99,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/ledger',
       path: 'finance/ledger/book-an-entry',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'finance/accounts/ledger-accounts',
@@ -124,7 +106,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/accounts',
       path: 'finance/accounts',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'finance/accounts/ledger-account',
@@ -133,7 +114,6 @@ export const blocks: AreaBlocks = {
       path: 'finance/accounts/ledger-account',
       about: 'ledger-accounts',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'finance/bank-matching/bank-transactions',
@@ -141,7 +121,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/bank-matching',
       path: 'finance/bank-matching',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'finance/bank-matching/match-a-payment',
@@ -149,7 +128,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/bank-matching',
       path: 'finance/bank-matching/match-a-payment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'finance/receivables/open-invoices',
@@ -157,7 +135,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/receivables',
       path: 'finance/receivables',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'finance/receivables/open-invoice',
@@ -166,7 +143,6 @@ export const blocks: AreaBlocks = {
       path: 'finance/receivables/open-invoice',
       about: 'invoices',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'finance/reminders/payment-reminders',
@@ -174,7 +150,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/reminders',
       path: 'finance/reminders',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'finance/reminders/send-reminders',
@@ -182,7 +157,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/reminders',
       path: 'finance/reminders/send-reminders',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'finance/payables/bills-to-pay',
@@ -190,7 +164,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/payables',
       path: 'finance/payables',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'finance/payables/pay-bills',
@@ -198,7 +171,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/payables',
       path: 'finance/payables/pay-bills',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'finance/month-end/closing-checklist',
@@ -206,7 +178,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/month-end',
       path: 'finance/month-end',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'finance/month-end/close-the-month',
@@ -214,7 +185,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/month-end',
       path: 'finance/month-end/close-the-month',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'finance/tax-returns/tax-returns',
@@ -222,7 +192,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/tax-returns',
       path: 'finance/tax-returns',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'finance/tax-returns/tax-return',
@@ -231,7 +200,6 @@ export const blocks: AreaBlocks = {
       path: 'finance/tax-returns/tax-return',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'finance/budgets/budgets',
@@ -239,7 +207,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/budgets',
       path: 'finance/budgets',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'finance/budgets/budget',
@@ -248,7 +215,6 @@ export const blocks: AreaBlocks = {
       path: 'finance/budgets/budget',
       about: 'budgets',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'finance/budgets/plan-a-budget',
@@ -256,7 +222,6 @@ export const blocks: AreaBlocks = {
       module: 'finance/budgets',
       path: 'finance/budgets/plan-a-budget',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -264,74 +229,66 @@ export const blocks: AreaBlocks = {
       name: 'finance/today/cash-position',
       label: 'Cash position',
       module: 'finance/today',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'finance/ledger/latest-entries',
       label: 'Latest entries',
       module: 'finance/ledger',
-      designs: ['table', 'compact-rows'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'finance/accounts/account-balance',
       label: 'Account balance',
       module: 'finance/accounts',
-      designs: ['cards', 'table'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'finance/bank-matching/unmatched-payments',
       label: 'Unmatched payments',
       module: 'finance/bank-matching',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'finance/receivables/overdue-invoices',
       label: 'Overdue invoices',
       module: 'finance/receivables',
-      designs: ['table', 'compact-rows'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'finance/reminders/reminders-to-send',
       label: 'Reminders to send',
       module: 'finance/reminders',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'finance/payables/bills-due',
       label: 'Bills due',
       module: 'finance/payables',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'finance/month-end/closing-progress',
       label: 'Closing progress',
       module: 'finance/month-end',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'finance/tax-returns/next-tax-return',
       label: 'Next tax return',
       module: 'finance/tax-returns',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'finance/budgets/budget-used',
       label: 'Budget used',
       module: 'finance/budgets',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'finance/month-end/closing-progress': () =>
+      import('@marketplace/finance/month-end/widget-closing-progress').then(
+        (m) => m.closingProgressSettings,
+      ),
+  },
 };

@@ -1,10 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { HeroesStore } from '@marketplace/blocks/heroes/data-access';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { EditorialHeroMagazine } from '../editorial-hero-magazine/editorial-hero-magazine';
 import {
   EditorialHeroOptions,
@@ -15,47 +12,36 @@ import { EditorialHeroPortrait } from '../editorial-hero-portrait/editorial-hero
 /** The newest story of the market, told like the front of a magazine. */
 @Component({
   selector: 'blocks-editorial-hero-widget',
-  imports: [
-    EditorialHeroMagazine,
-    EditorialHeroPortrait,
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    TextPipe,
-  ],
-  template: `@if (guides.hasValue()) {
-      @if (!guides.value().items.length) {
-        <ds-empty-state [heading]="'Nothing to read yet' | text" [level]="3" />
-      } @else {
+  imports: [EditorialHeroMagazine, EditorialHeroPortrait, WidgetFrame],
+  template: `
+    <core-widget-frame
+      [of]="guides"
+      [isEmpty]="guides.hasValue() && !guides.value().items.length"
+      empty="Nothing to read yet"
+      [whenEmpty]="options.whenEmpty"
+      failure="We couldn’t load the guides"
+      like="picture"
+    >
+      <ng-template>
         @switch (design) {
           @case ('portrait') {
-            <blocks-editorial-hero-portrait [guides]="guides.value().items" />
+            <blocks-editorial-hero-portrait [guides]="guides.value()!.items" />
           }
           @default {
             <blocks-editorial-hero-magazine
               [options]="options"
-              [guides]="guides.value().items"
+              [guides]="guides.value()!.items"
             />
           }
         }
-      }
-    } @else if (guides.error()) {
-      <core-error-message
-        message="We couldn’t load the guides"
-        (retry)="guides.reload()"
-      />
-    } @else {
-      <ds-loading-state like="picture" [label]="'Loading' | text" />
-    }`,
+      </ng-template>
+    </core-widget-frame>
+  `,
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((guides.hasValue() && !guides.value().items.length))`,
-  },
 })
 export class EditorialHeroWidget {
   private readonly widget = injectWidget<EditorialHeroOptions>();

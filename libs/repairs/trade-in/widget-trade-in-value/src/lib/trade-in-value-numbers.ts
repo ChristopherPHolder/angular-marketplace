@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface TradeInValueNumbers {
   readonly price: number;
@@ -41,6 +41,13 @@ export const TRADE_IN_VALUE_FIELDS: readonly PlayedNumber<
     max: 100,
     step: 5,
   },
+];
+
+export const TRADE_IN_VALUE_OUTCOMES: readonly Outcome<
+  keyof TradeInValueResult
+>[] = [
+  { name: 'value', label: 'About what you get', unit: 'money' },
+  { name: 'lost', label: 'Value it lost', unit: 'money' },
 ];
 
 /** Works out what the numbers come to. */

@@ -1,75 +1,137 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { CARRIER_VIEWS } from '@marketplace/entities/carrier/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/shipping-desk/home/data-access';
+import { SHIPMENT_VIEWS } from '@marketplace/entities/shipment/ui';
 
-/**
- * Parcels made, sent and followed.
- * Only for people with `shipping-desk.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Parcels made, sent and followed. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('shipping-desk/home'),
-      permissionGuard('shipping-desk.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Parcels',
-        resolve: { page: pageLayout('shipping-desk/home/parcels') },
-        loadComponent: async () =>
-          (await import('@marketplace/shipping-desk/home/feature-parcels'))
-            .ParcelsPage,
-      },
-      {
-        path: 'parcel-record/:id',
-        title: 'Parcel record',
-        resolve: { page: pageLayout('shipping-desk/home/parcel-record') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/home/feature-parcel-record'
-            )
-          ).ParcelRecordPage,
-      },
-      {
-        path: 'create-a-shipment',
-        title: 'Create a shipment',
-        resolve: { page: pageLayout('shipping-desk/home/create-a-shipment') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/home/feature-create-a-shipment'
-            )
-          ).CreateAShipmentPage,
-      },
-      {
-        path: 'shipping-today',
-        title: 'Shipping today',
-        resolve: { page: pageLayout('shipping-desk/home/shipping-today') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/home/feature-shipping-today'
-            )
-          ).ShippingTodayPage,
-      },
-      {
-        path: 'print-labels-in-bulk',
-        title: 'Print labels in bulk',
-        resolve: {
-          page: pageLayout('shipping-desk/home/print-labels-in-bulk'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/home/feature-print-labels-in-bulk'
-            )
-          ).PrintLabelsInBulkPage,
-      },
-    ],
+    domain: 'shipping-desk/home',
+    access: 'permission',
+    store: HomeStore,
+    views: SHIPMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'parcels',
+      title: 'Parcels',
+      intro: 'Every parcel with its state and carrier.',
+    },
+    {
+      page: 'detail',
+      name: 'parcel-record',
+      title: 'Parcel record',
+    },
+    {
+      page: 'ask',
+      name: 'create-a-shipment',
+      title: 'Create a shipment',
+      intro: 'One parcel, one label.',
+      submit: 'Create it',
+      done: 'The label is ready to print.',
+      steps: [
+        {
+          name: 'Route',
+          schema: {
+            fields: [
+              {
+                name: 'orderNumber',
+                label: 'Order number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'recipientAddress',
+                label: 'Recipient address',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Parcel',
+          schema: {
+            fields: [
+              {
+                name: 'weightKilograms',
+                label: 'Weight in kilograms',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 1000,
+              },
+              {
+                name: 'parcels',
+                label: 'Parcels',
+                type: 'number',
+                min: 1,
+                max: 99,
+              },
+              {
+                name: 'service',
+                label: 'Service',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Standard', 'Express', 'Freight']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'shipping-today',
+      title: 'Shipping today',
+      intro: 'What must leave today, and what hasn’t.',
+      views: CARRIER_VIEWS,
+      all: 'carriers',
+    },
+    {
+      page: 'ask',
+      name: 'print-labels-in-bulk',
+      title: 'Print labels in bulk',
+      intro: 'A whole morning’s labels in one go.',
+      submit: 'Prepare the labels',
+      done: 'The labels are collected into one file.',
+      steps: [
+        {
+          name: 'Which',
+          schema: {
+            fields: [
+              {
+                name: 'readyBefore',
+                label: 'Ready before',
+                type: 'date',
+                required: true,
+              },
+              { name: 'carrier', label: 'Carrier', type: 'text' },
+            ],
+          },
+        },
+        {
+          name: 'Paper',
+          schema: {
+            fields: [
+              {
+                name: 'paper',
+                label: 'Paper',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Thermal roll', 'A4 four to a sheet']),
+              },
+              {
+                name: 'includePackingSlips',
+                label: 'Include packing slips',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

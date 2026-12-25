@@ -7,7 +7,7 @@ import {
 import { provideFieldRegistryFake } from '@marketplace/core/catalog/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { ListingType } from '@marketplace/core/configuration/util';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideUploadsFake } from '@marketplace/core/media/testing';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
@@ -70,21 +70,12 @@ export function provideEditorFakes(
     }),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
     provideListingRepositoryFake(),
     provideCategoryRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
-      );
-      inject(CategoryRepositoryFake).setCategories(
+      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
+      inject(CategoryRepositoryFake).set(
         seed.categories ?? [
           categoryMother.build({
             id: 'demo:1',

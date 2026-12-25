@@ -1,8 +1,0 @@
-{
-  "name": "rentals-renter-checks",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/rentals/renter-checks",
-  "prefix": "rentals",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:rentals"]
-}

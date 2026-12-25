@@ -1,8 +1,0 @@
-{
-  "name": "fulfilment-sourcing-rules",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/fulfilment/sourcing-rules",
-  "prefix": "fulfilment",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:fulfilment"]
-}

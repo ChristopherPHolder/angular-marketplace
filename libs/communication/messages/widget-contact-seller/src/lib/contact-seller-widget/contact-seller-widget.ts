@@ -81,7 +81,7 @@ export class ContactSellerWidget {
   protected async send(answers: FormValues): Promise<void> {
     this.isSent.set(
       await this.sending.run(() =>
-        this.store.start({
+        this.store.add({
           subject: 'Question about a listing',
           kind: 'private',
           listingId: this.listingId ?? '',

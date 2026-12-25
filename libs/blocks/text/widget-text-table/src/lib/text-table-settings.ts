@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readTextTableOptions } from './text-table-options';
 
 /** What the studio asks about “Text table”. */
-export const texttableSettings = widgetSettings(readTextTableOptions, [
+export const textTableSettings = widgetSettings(readTextTableOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'columns',

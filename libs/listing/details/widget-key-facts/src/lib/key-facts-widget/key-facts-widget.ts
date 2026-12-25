@@ -1,11 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
 import { cardAttributes } from '@marketplace/core/catalog/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { KeyFactsList } from '../key-facts-list/key-facts-list';
 import { KeyFactsOptions, readKeyFactsOptions } from '../key-facts-options';
@@ -13,17 +10,13 @@ import { KeyFactsOptions, readKeyFactsOptions } from '../key-facts-options';
 /** The few facts people decide by, which the market picked for its cards. */
 @Component({
   selector: 'listing-key-facts-widget',
-  imports: [EmptyState, ErrorMessage, KeyFactsList, LoadingState, TextPipe],
+  imports: [KeyFactsList, WidgetFrame],
   templateUrl: './key-facts-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !facts().length))`,
-  },
 })
 export class KeyFactsWidget {
   private readonly widget = injectWidget<KeyFactsOptions>();

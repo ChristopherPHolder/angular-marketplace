@@ -1,8 +1,0 @@
-{
-  "name": "procurement-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/procurement/registration/src",
-  "prefix": "procurement",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:procurement"]
-}

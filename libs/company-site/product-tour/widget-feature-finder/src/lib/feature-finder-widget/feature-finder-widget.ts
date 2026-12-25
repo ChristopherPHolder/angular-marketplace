@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { FeatureFinderAnswers } from '../feature-finder-answers';
 import {
@@ -11,27 +11,15 @@ import { FeatureFinderView } from '../feature-finder-view/feature-finder-view';
 /** Three questions that end in the part to look at first. */
 @Component({
   selector: 'company-site-feature-finder-widget',
-  imports: [FeatureFinderView, TextPipe],
-  template: `@if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
-    <company-site-feature-finder-view
-      [options]="options"
-      [answers]="answers()"
-      [advice]="advice()"
-      (answered)="answers.set($event)"
-    />`,
-  styles: `
-    :host {
-      display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
-    }
-  `,
+  imports: [FeatureFinderView, WidgetFrame],
+  template: `<core-widget-frame [heading]="label ? '' : options.title"
+    ><ng-template>
+      <company-site-feature-finder-view
+        [options]="options"
+        [answers]="answers()"
+        [advice]="advice()"
+        (answered)="answers.set($event)" /></ng-template
+  ></core-widget-frame>`,
 })
 export class FeatureFinderWidget {
   private readonly widget = injectWidget<FeatureFinderOptions>();

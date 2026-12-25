@@ -1,25 +1,16 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * What others see about somebody.
- * Visitors sign in first.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Profile',
-        resolve: { page: pageLayout('account/profile/profile') },
-        loadComponent: async () =>
-          (await import('@marketplace/account/profile/feature-profile'))
-            .ProfilePage,
-      },
-    ],
-  },
-];
+/** What others see about somebody. */
+export const routes = pagesOf(
+  { domain: 'account/profile', access: 'signed-in', isAlwaysOn: true },
+  [
+    {
+      page: 'own',
+      name: 'profile',
+      title: 'Profile',
+      load: async () =>
+        (await import('@marketplace/account/profile/feature-profile'))
+          .ProfilePage,
+    },
+  ],
+);

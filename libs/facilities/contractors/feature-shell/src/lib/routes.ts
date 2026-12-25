@@ -1,84 +1,107 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ContractorsStore } from '@marketplace/facilities/contractors/data-access';
+import { SUPPLIER_VIEWS } from '@marketplace/entities/supplier/ui';
 
-/**
- * Outside tradespeople we call.
- * Only for people with `facilities.contractors.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Outside tradespeople we call. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('facilities/contractors'),
-      permissionGuard('facilities.contractors.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Contractors',
-        resolve: { page: pageLayout('facilities/contractors/contractors') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/contractors/feature-contractors'
-            )
-          ).ContractorsPage,
-      },
-      {
-        path: 'contractor-profile/:id',
-        title: 'Contractor profile',
-        resolve: {
-          page: pageLayout('facilities/contractors/contractor-profile'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/contractors/feature-contractor-profile'
-            )
-          ).ContractorProfilePage,
-      },
-      {
-        path: 'approve-a-contractor',
-        title: 'Approve a contractor',
-        resolve: {
-          page: pageLayout('facilities/contractors/approve-a-contractor'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/contractors/feature-approve-a-contractor'
-            )
-          ).ApproveAContractorPage,
-      },
-      {
-        path: 'contractor-performance',
-        title: 'Contractor performance',
-        resolve: {
-          page: pageLayout('facilities/contractors/contractor-performance'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/contractors/feature-contractor-performance'
-            )
-          ).ContractorPerformancePage,
-      },
-      {
-        path: 'book-a-contractor',
-        title: 'Book a contractor',
-        resolve: {
-          page: pageLayout('facilities/contractors/book-a-contractor'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/contractors/feature-book-a-contractor'
-            )
-          ).BookAContractorPage,
-      },
-    ],
+    domain: 'facilities/contractors',
+    access: 'permission',
+    store: ContractorsStore,
+    views: SUPPLIER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'contractors',
+      title: 'Contractors',
+      intro: 'Who we can call, and for what.',
+    },
+    {
+      page: 'detail',
+      name: 'contractor-profile',
+      title: 'Contractor profile',
+    },
+    {
+      page: 'ask',
+      name: 'approve-a-contractor',
+      title: 'Approve a contractor',
+      intro: 'Check insurance and papers before the first job.',
+      submit: 'Approve',
+      done: 'The contractor may be booked.',
+      steps: [
+        {
+          name: 'Check',
+          schema: {
+            fields: [
+              {
+                name: 'contractorName',
+                label: 'Contractor name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'insuranceValidUntil',
+                label: 'Insurance valid until',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'trade',
+                label: 'Trade',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Electrical',
+                  'Plumbing',
+                  'Heating',
+                  'Cleaning',
+                  'Building',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'contractor-performance',
+      title: 'Contractor performance',
+      intro: 'Who comes on time and fixes it first.',
+      notes: [
+        {
+          heading: 'Ask the team',
+          text: 'The people who let them in know the most.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'book-a-contractor',
+      title: 'Book a contractor',
+      intro: 'Ask a firm to come for a job.',
+      submit: 'Book the visit',
+      done: 'The request is sent.',
+      steps: [
+        {
+          name: 'Visit',
+          schema: {
+            fields: [
+              { name: 'firm', label: 'Firm', type: 'text', required: true },
+              {
+                name: 'jobDescription',
+                label: 'Job description',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'preferredDate', label: 'Preferred date', type: 'date' },
+              { name: 'urgent', label: 'Urgent', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -31,7 +31,7 @@ describe(BagStore, () => {
 
   it('knows what everything costs at the price of today', async () => {
     const store = createStore();
-    TestBed.inject(ListingRepositoryFake).setListings([
+    TestBed.inject(ListingRepositoryFake).set([
       listingMother.build({
         id: 'demo:1',
         price: { amount: 30, currency: 'EUR' },
@@ -118,7 +118,7 @@ describe(BagStore, () => {
         provideListingRepositoryFake(),
       ],
     });
-    TestBed.inject(ListingRepositoryFake).setListings(listingMother.list(6));
+    TestBed.inject(ListingRepositoryFake).set(listingMother.list(6));
     return TestBed.inject(BagStore);
   }
 });

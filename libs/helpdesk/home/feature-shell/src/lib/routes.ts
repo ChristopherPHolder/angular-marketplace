@@ -1,64 +1,90 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/helpdesk/home/data-access';
+import { CASE_VIEWS } from '@marketplace/entities/case/ui';
 
-/**
- * Every question customers ask, until it is answered.
- * Only for people with `helpdesk.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Every question customers ask, until it is answered. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('helpdesk/home'),
-      permissionGuard('helpdesk.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Ticket queue',
-        resolve: { page: pageLayout('helpdesk/home/ticket-queue') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/home/feature-ticket-queue'))
-            .TicketQueuePage,
-      },
-      {
-        path: 'ticket-file/:id',
-        title: 'Ticket file',
-        resolve: { page: pageLayout('helpdesk/home/ticket-file') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/home/feature-ticket-file'))
-            .TicketFilePage,
-      },
-      {
-        path: 'log-a-ticket',
-        title: 'Log a ticket',
-        resolve: { page: pageLayout('helpdesk/home/log-a-ticket') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/home/feature-log-a-ticket'))
-            .LogATicketPage,
-      },
-      {
-        path: 'desk-today',
-        title: 'Desk today',
-        resolve: { page: pageLayout('helpdesk/home/desk-today') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/home/feature-desk-today'))
-            .DeskTodayPage,
-      },
-      {
-        path: 'change-tickets-in-bulk',
-        title: 'Change tickets in bulk',
-        resolve: { page: pageLayout('helpdesk/home/change-tickets-in-bulk') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/home/feature-change-tickets-in-bulk'
-            )
-          ).ChangeTicketsInBulkPage,
-      },
-    ],
+    domain: 'helpdesk/home',
+    access: 'permission',
+    store: HomeStore,
+    views: CASE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'ticket-queue',
+      title: 'Ticket queue',
+      intro: 'Tickets that wait for an answer, most urgent first.',
+    },
+    {
+      page: 'detail',
+      name: 'ticket-file',
+      title: 'Ticket file',
+    },
+    {
+      page: 'create',
+      name: 'log-a-ticket',
+      title: 'Log a ticket',
+      intro: 'Write down a request that came by phone or in person.',
+      submit: 'Log the ticket',
+      done: 'The ticket is in the queue.',
+    },
+    {
+      page: 'overview',
+      name: 'desk-today',
+      title: 'Desk today',
+      intro: 'How the desk stands this morning.',
+      notes: [
+        {
+          heading: 'First things first',
+          text: 'Answer what is close to breaking its promise, then what is oldest.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'change-tickets-in-bulk',
+      title: 'Change tickets in bulk',
+      intro: 'Move many tickets at once after an outage or a campaign.',
+      submit: 'Apply to all',
+      done: 'The tickets are changed.',
+      about: 'case',
+      steps: [
+        {
+          name: 'Which',
+          schema: {
+            fields: [
+              {
+                name: 'ticketNumbers',
+                label: 'Ticket numbers',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Change',
+          schema: {
+            fields: [
+              {
+                name: 'newState',
+                label: 'New state',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Open', 'Waiting', 'Solved']),
+              },
+              {
+                name: 'noteHistory',
+                label: 'Note for the history',
+                type: 'text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

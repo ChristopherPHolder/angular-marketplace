@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPerformanceScoreOptions } from './performance-score-options';
 
 /** What the studio asks about “Performance score”. */
-export const performancescoreSettings = widgetSettings(
+export const performanceScoreSettings = widgetSettings(
   readPerformanceScoreOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

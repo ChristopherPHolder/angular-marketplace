@@ -5,17 +5,17 @@ import {
   withComponentInputBinding,
 } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   TrendsSeed,
   provideTrendsFakes,
 } from '@marketplace/discovery/trends/testing';
-import { categoryTitle } from '@marketplace/entities/category/model';
+import { CATEGORY_KIND } from '@marketplace/entities/category/model';
 import {
   CategoryRepositoryFake,
   categoryMother,
 } from '@marketplace/entities/category/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { TrendsPage } from '../trends-page/trends-page';
 
 describe(TrendsPage, () => {
@@ -30,7 +30,7 @@ describe(TrendsPage, () => {
       }),
     ).toBeInstanceOf(HTMLElement);
     expect(
-      (await screen.findAllByText(categoryTitle(categories[0]))).length,
+      (await screen.findAllByText(CATEGORY_KIND.titleOf(categories[0]))).length,
     ).toBeGreaterThan(0);
   });
 
@@ -70,7 +70,7 @@ describe(TrendsPage, () => {
     await userEvent.click(again);
 
     expect(
-      (await screen.findAllByText(categoryTitle(categories[0]))).length,
+      (await screen.findAllByText(CATEGORY_KIND.titleOf(categories[0]))).length,
     ).toBeGreaterThan(0);
   });
 

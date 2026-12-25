@@ -1,30 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SourceCatalogStore } from '@marketplace/platform/source-catalog/data-access';
 
-/**
- * Systems a market can connect.
- * Only for people with `platform.source-catalog.view`.
- */
-export const routes: Routes = [
+/** Systems a market can connect. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('platform.source-catalog.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Available sources',
-        resolve: {
-          page: pageLayout('platform/source-catalog/available-sources'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/platform/source-catalog/feature-available-sources'
-            )
-          ).AvailableSourcesPage,
-      },
-    ],
+    domain: 'platform/source-catalog',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: SourceCatalogStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'available-sources',
+      title: 'Available sources',
+      intro: 'What a market can get its things from.',
+      columns: [
+        { name: 'source', label: 'Source', type: 'text' },
+        { name: 'gives', label: 'Gives', type: 'text' },
+        { name: 'markets', label: 'Markets', type: 'number' },
+        { name: 'since', label: 'Since', type: 'date' },
+      ],
+    },
+  ],
+);

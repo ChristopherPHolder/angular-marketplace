@@ -1,13 +1,11 @@
 import { Component, computed, inject } from '@angular/core';
 import { SocialProofStore } from '@marketplace/blocks/social-proof/data-access';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { Rating } from '@marketplace/design-system/rating';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { averageRating } from '@marketplace/entities/review/model';
 import { RatingBarOptions, readRatingBarOptions } from '../rating-bar-options';
 
@@ -17,21 +15,11 @@ import { RatingBarOptions, readRatingBarOptions } from '../rating-bar-options';
  */
 @Component({
   selector: 'blocks-rating-bar-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    Link,
-    LoadingState,
-    MarketLink,
-    NumberPipe,
-    Rating,
-    TextPipe,
-  ],
+  imports: [Link, MarketLink, NumberPipe, Rating, TextPipe, WidgetFrame],
   templateUrl: './rating-bar-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
     .bar {
       display: flex;
@@ -70,9 +58,6 @@ import { RatingBarOptions, readRatingBarOptions } from '../rating-bar-options';
       }
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((reviews.hasValue() && !reviews.value().items.length))`,
-  },
 })
 export class RatingBarWidget {
   private readonly widget = injectWidget<RatingBarOptions>();

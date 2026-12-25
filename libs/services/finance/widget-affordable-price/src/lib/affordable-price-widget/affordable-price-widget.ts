@@ -2,6 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { NumberPlay, PlayedNumber } from '@marketplace/core/forms/ui';
 import { AmountPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
 import { affordablePrice } from '@marketplace/services/finance/util';
@@ -82,7 +83,7 @@ const questionsFor = (months: number): readonly PlayedNumber<Name>[] => [
  */
 @Component({
   selector: 'services-affordable-price-widget',
-  imports: [AmountPipe, Button, MarketLink, NumberPlay, TextPipe],
+  imports: [AmountPipe, Button, MarketLink, NumberPlay, TextPipe, WidgetFrame],
   templateUrl: './affordable-price-widget.html',
   styleUrl: './affordable-price-widget.scss',
 })

@@ -1,57 +1,30 @@
 # developers
 
-One library with these parts. Import each by its own path, such as `@marketplace/developers/home/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/developers/api-explorer/data-access`.
 
-- `home/feature-shell`: Build on top of the platform (home). The routes.
-- `home/feature-developer-home`: Build on top of the platform (home). The "developer home" page.
-- `home/data-access`: Build on top of the platform (home). Loads, keeps and changes it.
-- `docs/feature-shell`: Build on top of the platform (docs). The routes.
-- `docs/feature-developer-guides`: Build on top of the platform (docs). The "developer guides" page.
-- `docs/feature-developer-guide`: Build on top of the platform (docs). The "developer guide" page.
-- `docs/feature-changelog`: Build on top of the platform (docs). The "changelog" page.
-- `docs/data-access`: Build on top of the platform (docs). Loads, keeps and changes it.
-- `api-explorer/feature-shell`: Build on top of the platform (api explorer). The routes.
-- `api-explorer/feature-api-explorer`: Build on top of the platform (api explorer). The "api explorer" page.
-- `api-explorer/feature-endpoint`: Build on top of the platform (api explorer). The "endpoint" page.
-- `api-explorer/widget-try-a-request`: Build on top of the platform (api explorer). The "try a request" widget.
 - `api-explorer/data-access`: Build on top of the platform (api explorer). Loads, keeps and changes it.
-- `api-keys/feature-shell`: Build on top of the platform (api keys). The routes.
-- `api-keys/feature-api-keys`: Build on top of the platform (api keys). The "api keys" page.
-- `api-keys/feature-create-an-api-key`: Build on top of the platform (api keys). The "create an api key" page.
+- `api-explorer/feature-shell`: Build on top of the platform (api explorer). The routes.
+- `api-explorer/widget-try-a-request`: Build on top of the platform (api explorer). The "try a request" widget.
 - `api-keys/data-access`: Build on top of the platform (api keys). Loads, keeps and changes it.
-- `webhooks/feature-shell`: Build on top of the platform (webhooks). The routes.
-- `webhooks/feature-webhooks`: Build on top of the platform (webhooks). The "webhooks" page.
-- `webhooks/feature-webhook`: Build on top of the platform (webhooks). The "webhook" page.
-- `webhooks/feature-add-a-webhook`: Build on top of the platform (webhooks). The "add a webhook" page.
-- `webhooks/data-access`: Build on top of the platform (webhooks). Loads, keeps and changes it.
-- `request-log/feature-shell`: Build on top of the platform (request log). The routes.
-- `request-log/feature-request-log`: Build on top of the platform (request log). The "request log" page.
-- `request-log/feature-request-details`: Build on top of the platform (request log). The "request details" page.
-- `request-log/data-access`: Build on top of the platform (request log). Loads, keeps and changes it.
-- `my-apps/feature-shell`: Build on top of the platform (my apps). The routes.
-- `my-apps/feature-my-apps`: Build on top of the platform (my apps). The "my apps" page.
-- `my-apps/feature-app-details`: Build on top of the platform (my apps). The "app details" page.
-- `my-apps/feature-submit-an-app`: Build on top of the platform (my apps). The "submit an app" page.
-- `my-apps/data-access`: Build on top of the platform (my apps). Loads, keeps and changes it.
-- `app-store/feature-shell`: Build on top of the platform (app store). The routes.
-- `app-store/feature-app-store`: Build on top of the platform (app store). The "app store" page.
-- `app-store/feature-app-page`: Build on top of the platform (app store). The "app page" page.
-- `app-store/feature-install-an-app`: Build on top of the platform (app store). The "install an app" page.
-- `app-store/data-access`: Build on top of the platform (app store). Loads, keeps and changes it.
-- `installed-apps/feature-shell`: Build on top of the platform (installed apps). The routes.
-- `installed-apps/feature-installed-apps`: Build on top of the platform (installed apps). The "installed apps" page.
-- `installed-apps/feature-app-settings`: Build on top of the platform (installed apps). The "app settings" page.
-- `installed-apps/data-access`: Build on top of the platform (installed apps). Loads, keeps and changes it.
-- `app-review/feature-shell`: Build on top of the platform (app review). The routes.
-- `app-review/feature-apps-to-review`: Build on top of the platform (app review). The "apps to review" page.
-- `app-review/feature-app-review`: Build on top of the platform (app review). The "app review" page.
+- `api-keys/feature-shell`: Build on top of the platform (api keys). The routes.
 - `app-review/data-access`: Build on top of the platform (app review). Loads, keeps and changes it.
-- `sandbox/feature-shell`: Build on top of the platform (sandbox). The routes.
-- `sandbox/feature-sandbox`: Build on top of the platform (sandbox). The "sandbox" page.
-- `sandbox/feature-test-data`: Build on top of the platform (sandbox). The "test data" page.
+- `app-review/feature-shell`: Build on top of the platform (app review). The routes.
+- `app-store/data-access`: Build on top of the platform (app store). Loads, keeps and changes it.
+- `app-store/feature-shell`: Build on top of the platform (app store). The routes.
+- `docs/data-access`: Build on top of the platform (docs). Loads, keeps and changes it.
+- `docs/feature-shell`: Build on top of the platform (docs). The routes.
+- `home/data-access`: Build on top of the platform (home). Loads, keeps and changes it.
+- `home/feature-shell`: Build on top of the platform (home). The routes.
+- `installed-apps/data-access`: Build on top of the platform (installed apps). Loads, keeps and changes it.
+- `installed-apps/feature-shell`: Build on top of the platform (installed apps). The routes.
+- `my-apps/data-access`: Build on top of the platform (my apps). Loads, keeps and changes it.
+- `my-apps/feature-shell`: Build on top of the platform (my apps). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `request-log/data-access`: Build on top of the platform (request log). Loads, keeps and changes it.
+- `request-log/feature-shell`: Build on top of the platform (request log). The routes.
 - `sandbox/data-access`: Build on top of the platform (sandbox). Loads, keeps and changes it.
-- `widgets-for-websites/feature-shell`: Build on top of the platform (widgets for websites). The routes.
-- `widgets-for-websites/feature-website-widgets`: Build on top of the platform (widgets for websites). The "website widgets" page.
-- `widgets-for-websites/feature-website-widget-builder`: Build on top of the platform (widgets for websites). The "website widget builder" page.
+- `sandbox/feature-shell`: Build on top of the platform (sandbox). The routes.
+- `webhooks/data-access`: Build on top of the platform (webhooks). Loads, keeps and changes it.
+- `webhooks/feature-shell`: Build on top of the platform (webhooks). The routes.
 - `widgets-for-websites/data-access`: Build on top of the platform (widgets for websites). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `widgets-for-websites/feature-shell`: Build on top of the platform (widgets for websites). The routes.

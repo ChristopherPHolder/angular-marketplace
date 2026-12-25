@@ -1,28 +1,47 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PhotoSearchStore } from '@marketplace/search/photo-search/data-access';
 
-/**
- * Searching with a picture.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('search/photo-search')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Search by photo',
-        resolve: { page: pageLayout('search/photo-search/search-by-photo') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/search/photo-search/feature-search-by-photo'
-            )
-          ).SearchByPhotoPage,
-      },
-    ],
-  },
-];
+/** Searching with a picture. */
+export const routes = pagesOf(
+  { domain: 'search/photo-search', store: PhotoSearchStore, isOnShow: true },
+  [
+    {
+      page: 'ask',
+      name: 'search-by-photo',
+      title: 'Search by photo',
+      intro:
+        'Take a photo of what you like. We look for the same shape and colour.',
+      submit: 'Find something like this',
+      done: 'These look most like your photo.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Your photo',
+          schema: {
+            fields: [
+              {
+                name: 'linkPhoto',
+                label: 'Link to the photo',
+                type: 'link',
+                required: true,
+              },
+              { name: 'shows', label: 'What it shows', type: 'text' },
+              {
+                name: 'mattersMost',
+                label: 'What matters most',
+                type: 'choice',
+                options: toOptions([
+                  'Shape',
+                  'Colour',
+                  'Material',
+                  'All of it',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

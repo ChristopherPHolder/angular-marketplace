@@ -1,37 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HandbookStore } from '@marketplace/staff/handbook/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * How we work.
- * Only for people with `staff.handbook.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** How we work. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('staff/handbook'),
-      permissionGuard('staff.handbook.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Handbook',
-        resolve: { page: pageLayout('staff/handbook/handbook') },
-        loadComponent: async () =>
-          (await import('@marketplace/staff/handbook/feature-handbook'))
-            .HandbookPage,
-      },
-      {
-        path: 'handbook-page/:id',
-        title: 'Handbook page',
-        resolve: { page: pageLayout('staff/handbook/handbook-page') },
-        loadComponent: async () =>
-          (await import('@marketplace/staff/handbook/feature-handbook-page'))
-            .HandbookPagePage,
-      },
-    ],
+    domain: 'staff/handbook',
+    access: 'permission',
+    store: HandbookStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'handbook',
+      title: 'Handbook',
+      intro: 'Every page of the handbook.',
+      always: { kind: 'handbook' },
+    },
+    {
+      page: 'detail',
+      name: 'handbook-page',
+      title: 'Handbook page',
+    },
+  ],
+);

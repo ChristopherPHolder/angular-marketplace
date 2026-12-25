@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readCompletenessOfProductsOptions } from './completeness-of-products-options';
 
 /** What the studio asks about “Completeness of products”. */
-export const completenessofproductsSettings = widgetSettings(
+export const completenessOfProductsSettings = widgetSettings(
   readCompletenessOfProductsOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

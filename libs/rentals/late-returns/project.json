@@ -1,8 +1,0 @@
-{
-  "name": "rentals-late-returns",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/rentals/late-returns",
-  "prefix": "rentals",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:rentals"]
-}

@@ -1,71 +1,86 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { OffersStore } from '@marketplace/catalog-ops/offers/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * What sellers offer for a product.
- * Only for people with `catalog-ops.offers.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What sellers offer for a product. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('catalog-ops/offers'),
-      permissionGuard('catalog-ops.offers.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Offers',
-        resolve: { page: pageLayout('catalog-ops/offers/offers') },
-        loadComponent: async () =>
-          (await import('@marketplace/catalog-ops/offers/feature-offers'))
-            .OffersPage,
-      },
-      {
-        path: 'offer/:id',
-        title: 'Offer',
-        resolve: { page: pageLayout('catalog-ops/offers/offer') },
-        loadComponent: async () =>
-          (await import('@marketplace/catalog-ops/offers/feature-offer'))
-            .OfferPage,
-      },
-      {
-        path: 'add-an-offer',
-        title: 'Add an offer',
-        resolve: { page: pageLayout('catalog-ops/offers/add-an-offer') },
-        loadComponent: async () =>
-          (await import('@marketplace/catalog-ops/offers/feature-add-an-offer'))
-            .AddAnOfferPage,
-      },
-      {
-        path: 'offer-competitiveness',
-        title: 'Offer competitiveness',
-        resolve: {
-          page: pageLayout('catalog-ops/offers/offer-competitiveness'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/offers/feature-offer-competitiveness'
-            )
-          ).OfferCompetitivenessPage,
-      },
-      {
-        path: 'update-offers-in-bulk',
-        title: 'Update offers in bulk',
-        resolve: {
-          page: pageLayout('catalog-ops/offers/update-offers-in-bulk'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/offers/feature-update-offers-in-bulk'
-            )
-          ).UpdateOffersInBulkPage,
-      },
-    ],
+    domain: 'catalog-ops/offers',
+    access: 'permission',
+    store: OffersStore,
+    views: LISTING_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'offers',
+      title: 'Offers',
+      intro: 'Every offer, price and stock.',
+    },
+    {
+      page: 'detail',
+      name: 'offer',
+      title: 'Offer',
+    },
+    {
+      page: 'create',
+      name: 'add-an-offer',
+      title: 'Add an offer',
+      intro: 'Sell an existing product.',
+      submit: 'Add the offer',
+      done: 'The offer goes to review.',
+    },
+    {
+      page: 'overview',
+      name: 'offer-competitiveness',
+      title: 'Offer competitiveness',
+      intro: 'Where your offers win and lose.',
+      notes: [
+        {
+          heading: 'More than price',
+          text: 'Delivery speed and stock matter too.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'update-offers-in-bulk',
+      title: 'Update offers in bulk',
+      intro: 'Change prices or stock for many offers.',
+      submit: 'Update offers',
+      done: 'The changes are being applied.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Change',
+          schema: {
+            fields: [
+              {
+                name: 'whichOffers',
+                label: 'Which offers?',
+                type: 'choice',
+                required: true,
+                options: toOptions(['All live', 'One category', 'From a file']),
+              },
+              {
+                name: 'priceChangePercent',
+                label: 'Price change in percent',
+                type: 'number',
+                min: -50,
+                max: 100,
+              },
+              {
+                name: 'setStock',
+                label: 'Set stock to',
+                type: 'number',
+                min: 0,
+                max: 1000000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -23,7 +23,7 @@ describe(EditorStore, () => {
 
     await store.keep(LAMP);
 
-    expect(listingFake.getListings()).toMatchObject([
+    expect(listingFake.all()).toMatchObject([
       { title: 'Harbour lamp', status: 'draft' },
     ]);
   });
@@ -36,7 +36,7 @@ describe(EditorStore, () => {
 
     await store.publish(LAMP);
 
-    expect(listingFake.getListings()).toMatchObject([{ status: 'review' }]);
+    expect(listingFake.all()).toMatchObject([{ status: 'review' }]);
     expect(heard()).toBeTruthy();
   });
 
@@ -45,11 +45,11 @@ describe(EditorStore, () => {
     const { store, listingFake } = createStore([listing]);
     const before = editorValuesOf(listing);
     // Somebody bought one in the meantime.
-    listingFake.setListings([{ ...listing, quantity: 2 }]);
+    listingFake.set([{ ...listing, quantity: 2 }]);
 
     await store.save(listing, before, { ...before, title: 'Harbour lamp' });
 
-    expect(listingFake.getListings()).toMatchObject([
+    expect(listingFake.all()).toMatchObject([
       { title: 'Harbour lamp', quantity: 2 },
     ]);
   });
@@ -60,7 +60,7 @@ describe(EditorStore, () => {
 
     await store.handIn(listing);
 
-    expect(listingFake.getListings()).toMatchObject([{ status: 'review' }]);
+    expect(listingFake.all()).toMatchObject([{ status: 'review' }]);
   });
 
   it('says which rows of a file didn’t work', async () => {

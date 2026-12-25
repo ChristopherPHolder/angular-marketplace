@@ -1,13 +1,13 @@
-@if (collections.hasValue()) {
-  @if (!collections.value().items.length) {
-    <ds-empty-state
-      [heading]="'There are no order lists yet' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="collections"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="collections.hasValue() && !collections.value().items.length"
+  empty="There are no order lists yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the collections"
+  like="list"
+>
+  <ng-template>
     <ds-radio
       appearance="card"
       [label]="options.title | text"
@@ -28,12 +28,5 @@
         >{{ 'Order from this list' | text }}</a
       >
     </p>
-  }
-} @else if (collections.error()) {
-  <core-error-message
-    message="We couldn’t load the collections"
-    (retry)="collections.reload()"
-  />
-} @else {
-  <ds-loading-state like="list" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

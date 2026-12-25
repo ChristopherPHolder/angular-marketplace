@@ -8,24 +8,18 @@ export const blocks: AreaBlocks = {
       label: 'Today',
       area: 'customers',
       about: 'What to do for customers today.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'customers/timelines',
       label: 'Timelines',
       area: 'customers',
       about: 'Every contact with a customer.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'customers/segments',
       label: 'Segments',
       area: 'customers',
       about: 'Groups of customers.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'customers/follow-ups',
@@ -33,7 +27,6 @@ export const blocks: AreaBlocks = {
       area: 'customers',
       about: 'Promises to get back to somebody.',
       uses: ['customers/timelines'],
-      isAlwaysOn: false,
     },
     {
       name: 'customers/calls',
@@ -41,7 +34,6 @@ export const blocks: AreaBlocks = {
       area: 'customers',
       about: 'Phoning customers.',
       uses: ['customers/timelines'],
-      isAlwaysOn: false,
     },
     {
       name: 'customers/win-back',
@@ -49,15 +41,12 @@ export const blocks: AreaBlocks = {
       area: 'customers',
       about: 'Customers who stopped coming.',
       uses: ['customers/segments'],
-      isAlwaysOn: false,
     },
     {
       name: 'customers/key-accounts',
       label: 'Key accounts',
       area: 'customers',
       about: 'Your biggest customers.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'customers/goodwill',
@@ -65,7 +54,6 @@ export const blocks: AreaBlocks = {
       area: 'customers',
       about: 'Making up for what went wrong.',
       uses: ['customers/timelines'],
-      isAlwaysOn: false,
     },
     {
       name: 'customers/portfolios',
@@ -73,7 +61,6 @@ export const blocks: AreaBlocks = {
       area: 'customers',
       about: 'Who looks after whom.',
       uses: ['customers/timelines'],
-      isAlwaysOn: false,
     },
     {
       name: 'customers/letters',
@@ -81,7 +68,6 @@ export const blocks: AreaBlocks = {
       area: 'customers',
       about: 'Letters to customers.',
       uses: ['customers/timelines'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +77,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/today',
       path: 'customers/today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'customers/timelines/customers',
@@ -99,7 +84,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/timelines',
       path: 'customers/timelines',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'customers/timelines/customer-timeline',
@@ -108,7 +92,6 @@ export const blocks: AreaBlocks = {
       path: 'customers/timelines/customer-timeline',
       about: 'users',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'customers/segments/segments',
@@ -116,7 +99,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/segments',
       path: 'customers/segments',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'customers/segments/segment',
@@ -125,7 +107,6 @@ export const blocks: AreaBlocks = {
       path: 'customers/segments/segment',
       about: 'segments',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'customers/segments/build-a-segment',
@@ -133,7 +114,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/segments',
       path: 'customers/segments/build-a-segment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'customers/follow-ups/follow-ups',
@@ -141,7 +121,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/follow-ups',
       path: 'customers/follow-ups',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'customers/follow-ups/plan-a-follow-up',
@@ -149,7 +128,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/follow-ups',
       path: 'customers/follow-ups/plan-a-follow-up',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'customers/calls/call-list',
@@ -157,7 +135,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/calls',
       path: 'customers/calls',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'customers/calls/log-a-call',
@@ -165,7 +142,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/calls',
       path: 'customers/calls/log-a-call',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'customers/win-back/customers-at-risk',
@@ -173,7 +149,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/win-back',
       path: 'customers/win-back',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'customers/win-back/win-a-customer-back',
@@ -181,7 +156,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/win-back',
       path: 'customers/win-back/win-a-customer-back',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'customers/key-accounts/key-accounts',
@@ -189,7 +163,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/key-accounts',
       path: 'customers/key-accounts',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'customers/key-accounts/key-account',
@@ -198,7 +171,6 @@ export const blocks: AreaBlocks = {
       path: 'customers/key-accounts/key-account',
       about: 'companies',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'customers/key-accounts/account-plan',
@@ -206,7 +178,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/key-accounts',
       path: 'customers/key-accounts/account-plan',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'customers/goodwill/goodwill',
@@ -214,7 +185,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/goodwill',
       path: 'customers/goodwill',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'customers/goodwill/offer-goodwill',
@@ -222,7 +192,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/goodwill',
       path: 'customers/goodwill/offer-goodwill',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'customers/portfolios/my-customers',
@@ -230,7 +199,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/portfolios',
       path: 'customers/portfolios',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'customers/portfolios/hand-over-customers',
@@ -238,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/portfolios',
       path: 'customers/portfolios/hand-over-customers',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'customers/letters/letters',
@@ -246,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/letters',
       path: 'customers/letters',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'customers/letters/letter',
@@ -255,7 +221,6 @@ export const blocks: AreaBlocks = {
       path: 'customers/letters/letter',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'customers/letters/write-a-letter',
@@ -263,7 +228,6 @@ export const blocks: AreaBlocks = {
       module: 'customers/letters',
       path: 'customers/letters/write-a-letter',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -271,53 +235,48 @@ export const blocks: AreaBlocks = {
       name: 'customers/today/new-customers',
       label: 'New customers',
       module: 'customers/today',
-      designs: ['rows', 'cards'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'customers/timelines/customer-summary',
       label: 'Customer summary',
       module: 'customers/timelines',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'customers/segments/segment-size',
       label: 'Segment size',
       module: 'customers/segments',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'customers/follow-ups/follow-ups-due',
       label: 'Follow ups due',
       module: 'customers/follow-ups',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'customers/win-back/customers-at-risk',
       label: 'Customers at risk',
       module: 'customers/win-back',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'customers/key-accounts/key-account-health',
       label: 'Key account health',
       module: 'customers/key-accounts',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'customers/goodwill/goodwill-this-month',
       label: 'Goodwill this month',
       module: 'customers/goodwill',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'customers/win-back/customers-at-risk': () =>
+      import('@marketplace/customers/win-back/widget-customers-at-risk').then(
+        (m) => m.customersAtRiskSettings,
+      ),
+  },
 };

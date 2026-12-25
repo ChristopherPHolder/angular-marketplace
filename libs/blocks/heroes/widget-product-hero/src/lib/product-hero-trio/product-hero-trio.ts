@@ -4,7 +4,6 @@ import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { ProductHeroOptions } from '../product-hero-options';
 
 /**
@@ -12,14 +11,7 @@ import { ProductHeroOptions } from '../product-hero-options';
  */
 @Component({
   selector: 'blocks-product-hero-trio',
-  imports: [
-    Button,
-    ListingTitlePipe,
-    MarketLink,
-    MediaImage,
-    MoneyPipe,
-    TextPipe,
-  ],
+  imports: [Button, MarketLink, MediaImage, MoneyPipe, TextPipe],
   templateUrl: './product-hero-trio.html',
   styleUrl: './product-hero-trio.scss',
 })

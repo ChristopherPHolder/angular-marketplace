@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readGroupedResultsOptions } from './grouped-results-options';
 
 /** What the studio asks about “Grouped results”. */
-export const groupedresultsSettings = widgetSettings(
+export const groupedResultsSettings = widgetSettings(
   readGroupedResultsOptions,
   [
     {

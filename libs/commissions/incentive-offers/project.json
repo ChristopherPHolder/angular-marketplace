@@ -1,8 +1,0 @@
-{
-  "name": "commissions-incentive-offers",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/commissions/incentive-offers",
-  "prefix": "commissions",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:commissions"]
-}

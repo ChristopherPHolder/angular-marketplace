@@ -11,7 +11,7 @@ import { SellersStore } from './sellers-store';
 describe(SellersStore, () => {
   it('lists again after something was removed', async () => {
     const { store, sellerFake } = createStore();
-    sellerFake.setSellers(sellerMother.list(3));
+    sellerFake.set(sellerMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -24,7 +24,7 @@ describe(SellersStore, () => {
 
   it('counts the ones that fit', async () => {
     const { store, sellerFake } = createStore();
-    sellerFake.setSellers(sellerMother.list(4));
+    sellerFake.set(sellerMother.list(4));
 
     const count = TestBed.runInInjectionContext(() => store.count());
 

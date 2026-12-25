@@ -1,27 +1,20 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ConditionStore } from '@marketplace/listing/condition/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * What shape it is in.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What shape it is in. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('listing/condition')],
-    children: [
-      {
-        path: ':id',
-        title: 'Condition report',
-        resolve: { page: pageLayout('listing/condition/condition-report') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/listing/condition/feature-condition-report'
-            )
-          ).ConditionReportPage,
-      },
-    ],
+    domain: 'listing/condition',
+    store: ConditionStore,
+    views: LISTING_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'detail',
+      name: 'condition-report',
+      title: 'Condition report',
+    },
+  ],
+);

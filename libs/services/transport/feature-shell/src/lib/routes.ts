@@ -1,38 +1,23 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * Getting something large home.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Getting something large home. */
+export const routes = pagesOf({ domain: 'services/transport' }, [
   {
-    path: '',
-    canMatch: [moduleGuard('services/transport')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Transport quote',
-        resolve: { page: pageLayout('services/transport/transport-quote') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/services/transport/feature-transport-quote'
-            )
-          ).TransportQuotePage,
-      },
-      {
-        path: 'my-transport/:id',
-        title: 'My transport',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('services/transport/my-transport') },
-        loadComponent: async () =>
-          (await import('@marketplace/services/transport/feature-my-transport'))
-            .MyTransportPage,
-      },
-    ],
+    page: 'own',
+    name: 'transport-quote',
+    title: 'Transport quote',
+    load: async () =>
+      (await import('@marketplace/services/transport/feature-transport-quote'))
+        .TransportQuotePage,
   },
-];
+  {
+    page: 'own',
+    name: 'my-transport',
+    title: 'My transport',
+    signedIn: true,
+    needsId: true,
+    load: async () =>
+      (await import('@marketplace/services/transport/feature-my-transport'))
+        .MyTransportPage,
+  },
+]);

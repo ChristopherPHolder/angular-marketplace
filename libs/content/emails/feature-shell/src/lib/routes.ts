@@ -1,45 +1,65 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { EmailsStore } from '@marketplace/content/emails/data-access';
+import { MESSAGE_TEMPLATE_VIEWS } from '@marketplace/entities/message-template/ui';
 
-/**
- * The messages the market sends by email.
- * Only for people with `content.emails.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The messages the market sends by email. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('content/emails'),
-      permissionGuard('content.emails.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Email templates',
-        resolve: { page: pageLayout('content/emails/email-templates') },
-        loadComponent: async () =>
-          (await import('@marketplace/content/emails/feature-email-templates'))
-            .EmailTemplatesPage,
-      },
-      {
-        path: 'email-editor/:id',
-        title: 'Email editor',
-        resolve: { page: pageLayout('content/emails/email-editor') },
-        loadComponent: async () =>
-          (await import('@marketplace/content/emails/feature-email-editor'))
-            .EmailEditorPage,
-      },
-      {
-        path: 'test-an-email',
-        title: 'Test an email',
-        resolve: { page: pageLayout('content/emails/test-an-email') },
-        loadComponent: async () =>
-          (await import('@marketplace/content/emails/feature-test-an-email'))
-            .TestAnEmailPage,
-      },
-    ],
+    domain: 'content/emails',
+    access: 'permission',
+    store: EmailsStore,
+    views: MESSAGE_TEMPLATE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'email-templates',
+      title: 'Email templates',
+      intro: 'Every email the market sends, and whether it is in use.',
+    },
+    {
+      page: 'change',
+      name: 'email-editor',
+      title: 'Email editor',
+      intro: 'Change the words, and see the subject as readers will.',
+      submit: 'Save the email',
+      done: 'Saved.',
+    },
+    {
+      page: 'ask',
+      name: 'test-an-email',
+      title: 'Test an email',
+      intro: 'Send it to yourself first. Mistakes are cheaper there.',
+      submit: 'Send the test',
+      done: 'Sent. Look into your inbox in a minute.',
+      steps: [
+        {
+          name: 'Test',
+          schema: {
+            fields: [
+              {
+                name: 'send',
+                label: 'Send it to',
+                type: 'email',
+                required: true,
+              },
+              {
+                name: 'whichEmail',
+                label: 'Which email',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'pretendReader',
+                label: 'Pretend the reader is',
+                type: 'choice',
+                options: toOptions(['A new buyer', 'A regular', 'A seller']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

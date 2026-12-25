@@ -8,8 +8,6 @@ export const blocks: AreaBlocks = {
       label: 'Overview',
       area: 'services',
       about: 'Everything around what you buy.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'services/finance',
@@ -17,7 +15,6 @@ export const blocks: AreaBlocks = {
       area: 'services',
       about: 'Paying over time.',
       uses: ['services/overview'],
-      isAlwaysOn: false,
     },
     {
       name: 'services/insurance',
@@ -25,7 +22,6 @@ export const blocks: AreaBlocks = {
       area: 'services',
       about: 'Covering what somebody buys.',
       uses: ['services/overview'],
-      isAlwaysOn: false,
     },
     {
       name: 'services/inspections',
@@ -33,7 +29,6 @@ export const blocks: AreaBlocks = {
       area: 'services',
       about: 'Having somebody look at it first.',
       uses: ['services/overview'],
-      isAlwaysOn: false,
     },
     {
       name: 'services/transport',
@@ -41,7 +36,6 @@ export const blocks: AreaBlocks = {
       area: 'services',
       about: 'Getting something large home.',
       uses: ['services/overview'],
-      isAlwaysOn: false,
     },
     {
       name: 'services/valuation',
@@ -49,7 +43,6 @@ export const blocks: AreaBlocks = {
       area: 'services',
       about: 'What something is worth.',
       uses: ['services/overview'],
-      isAlwaysOn: false,
     },
     {
       name: 'services/paperwork',
@@ -57,15 +50,12 @@ export const blocks: AreaBlocks = {
       area: 'services',
       about: 'Forms, offices and stamps.',
       uses: ['services/overview'],
-      isAlwaysOn: false,
     },
     {
       name: 'services/rentals',
       label: 'Rentals',
       area: 'services',
       about: 'Borrowing for money.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -75,7 +65,6 @@ export const blocks: AreaBlocks = {
       module: 'services/overview',
       path: 'services/overview',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'services/overview/service-offer',
@@ -84,7 +73,6 @@ export const blocks: AreaBlocks = {
       path: 'services/overview/service-offer',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'services/finance/finance-calculator',
@@ -92,7 +80,6 @@ export const blocks: AreaBlocks = {
       module: 'services/finance',
       path: 'services/finance',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'services/finance/finance-application',
@@ -100,7 +87,6 @@ export const blocks: AreaBlocks = {
       module: 'services/finance',
       path: 'services/finance/finance-application',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'services/finance/my-loan',
@@ -109,7 +95,6 @@ export const blocks: AreaBlocks = {
       path: 'services/finance/my-loan',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'services/insurance/insurance-quote',
@@ -117,7 +102,6 @@ export const blocks: AreaBlocks = {
       module: 'services/insurance',
       path: 'services/insurance',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'services/insurance/my-policy',
@@ -126,7 +110,6 @@ export const blocks: AreaBlocks = {
       path: 'services/insurance/my-policy',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'services/inspections/book-an-inspection',
@@ -134,7 +117,6 @@ export const blocks: AreaBlocks = {
       module: 'services/inspections',
       path: 'services/inspections',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'services/inspections/inspection',
@@ -143,7 +125,6 @@ export const blocks: AreaBlocks = {
       path: 'services/inspections/inspection',
       about: 'bookings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'services/transport/transport-quote',
@@ -151,7 +132,6 @@ export const blocks: AreaBlocks = {
       module: 'services/transport',
       path: 'services/transport',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'services/transport/my-transport',
@@ -160,7 +140,6 @@ export const blocks: AreaBlocks = {
       path: 'services/transport/my-transport',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'services/valuation/value-my-item',
@@ -168,7 +147,6 @@ export const blocks: AreaBlocks = {
       module: 'services/valuation',
       path: 'services/valuation',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'services/paperwork/paperwork-help',
@@ -176,7 +154,6 @@ export const blocks: AreaBlocks = {
       module: 'services/paperwork',
       path: 'services/paperwork',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'services/paperwork/my-paperwork',
@@ -185,7 +162,6 @@ export const blocks: AreaBlocks = {
       path: 'services/paperwork/my-paperwork',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'services/rentals/rental-handover',
@@ -194,7 +170,6 @@ export const blocks: AreaBlocks = {
       path: 'services/rentals',
       about: 'bookings',
       kind: 'details',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -202,67 +177,49 @@ export const blocks: AreaBlocks = {
       name: 'services/overview/open-service-offers',
       label: 'Open service offers',
       module: 'services/overview',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'services/finance/monthly-cost',
       label: 'Monthly cost',
       module: 'services/finance',
-      designs: [],
-      isForStaff: false,
       onPage: { reads: ['CHOSEN_QUANTITY', 'PRICE_PARTS'] },
     },
     {
       name: 'services/finance/affordable-price',
       label: 'Affordable price',
       module: 'services/finance',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'services/insurance/insurance-offer',
       label: 'Insurance offer',
       module: 'services/insurance',
-      designs: [],
-      isForStaff: false,
       onPage: { shares: ['PRICE_PARTS'] },
     },
     {
       name: 'services/inspections/inspection-offer',
       label: 'Inspection offer',
       module: 'services/inspections',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'services/transport/transport-estimate',
       label: 'Transport estimate',
       module: 'services/transport',
-      designs: [],
-      isForStaff: false,
       onPage: { shares: ['PRICE_PARTS'] },
     },
     {
       name: 'services/valuation/valuation-teaser',
       label: 'Valuation teaser',
       module: 'services/valuation',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'services/paperwork/paperwork-checklist',
       label: 'Paperwork checklist',
       module: 'services/paperwork',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'services/rentals/rental-price',
       label: 'Rental price',
       module: 'services/rentals',
-      designs: [],
-      isForStaff: false,
     },
   ],
   widgetSettings: {

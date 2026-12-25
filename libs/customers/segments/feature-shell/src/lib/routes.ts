@@ -1,48 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SegmentsStore } from '@marketplace/customers/segments/data-access';
+import { SEGMENT_VIEWS } from '@marketplace/entities/segment/ui';
 
-/**
- * Groups of customers.
- * Only for people with `customers.segments.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Groups of customers. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('customers/segments'),
-      permissionGuard('customers.segments.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Segments',
-        resolve: { page: pageLayout('customers/segments/segments') },
-        loadComponent: async () =>
-          (await import('@marketplace/customers/segments/feature-segments'))
-            .SegmentsPage,
-      },
-      {
-        path: 'segment/:id',
-        title: 'Segment',
-        resolve: { page: pageLayout('customers/segments/segment') },
-        loadComponent: async () =>
-          (await import('@marketplace/customers/segments/feature-segment'))
-            .SegmentPage,
-      },
-      {
-        path: 'build-a-segment',
-        title: 'Build a segment',
-        resolve: { page: pageLayout('customers/segments/build-a-segment') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/customers/segments/feature-build-a-segment'
-            )
-          ).BuildASegmentPage,
-      },
-    ],
+    domain: 'customers/segments',
+    access: 'permission',
+    store: SegmentsStore,
+    views: SEGMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'segments',
+      title: 'Segments',
+      intro: 'Which groups there are, and how big each one is.',
+    },
+    {
+      page: 'detail',
+      name: 'segment',
+      title: 'Segment',
+    },
+    {
+      page: 'create',
+      name: 'build-a-segment',
+      title: 'Build a segment',
+      intro: 'A name that says who is in it saves questions later.',
+      submit: 'Save the segment',
+      done: 'Saved. It fills itself from now on.',
+    },
+  ],
+);

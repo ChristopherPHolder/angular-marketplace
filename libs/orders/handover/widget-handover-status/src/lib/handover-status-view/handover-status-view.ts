@@ -8,7 +8,6 @@ import {
   Order,
   OrderStatus,
 } from '@marketplace/entities/order/model';
-import { OrderTitlePipe } from '@marketplace/entities/order/ui';
 
 /** What happens now, in words. */
 const NEXT: Readonly<Partial<Record<OrderStatus, string>>> = {
@@ -21,9 +20,9 @@ const NEXT: Readonly<Partial<Record<OrderStatus, string>>> = {
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
   selector: 'orders-handover-status-view',
-  imports: [Link, MarketLink, Moments, OrderTitlePipe, StatusWay, TextPipe],
+  imports: [Link, MarketLink, Moments, StatusWay, TextPipe],
   template: `<div class="head">
-      <strong>{{ one() | orderTitle }}</strong>
+      <strong>{{ one().number }}</strong>
       <a dsLink [coreMarketLink]="'orders/handover'">{{
         'What to check' | text
       }}</a>

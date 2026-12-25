@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readShopfrontStatusOptions } from './shopfront-status-options';
 
 /** What the studio asks about “Shopfront status”. */
-export const shopfrontstatusSettings = widgetSettings(
+export const shopfrontStatusSettings = widgetSettings(
   readShopfrontStatusOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

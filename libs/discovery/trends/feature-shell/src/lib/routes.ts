@@ -1,25 +1,12 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * What people look for right now.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What people look for right now. */
+export const routes = pagesOf({ domain: 'discovery/trends' }, [
   {
-    path: '',
-    canMatch: [moduleGuard('discovery/trends')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'What grows right now',
-        resolve: { page: pageLayout('discovery/trends/trends') },
-        loadComponent: async () =>
-          (await import('@marketplace/discovery/trends/feature-trends'))
-            .TrendsPage,
-      },
-    ],
+    page: 'own',
+    name: 'trends',
+    title: 'What grows right now',
+    load: async () =>
+      (await import('@marketplace/discovery/trends/feature-trends')).TrendsPage,
   },
-];
+]);

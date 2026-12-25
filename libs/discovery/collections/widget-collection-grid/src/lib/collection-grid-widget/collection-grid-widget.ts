@@ -1,17 +1,13 @@
 import { Component, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindRow, KindTile } from '@marketplace/core/kinds/ui';
 import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CollectionsStore } from '@marketplace/discovery/collections/data-access';
-import {
-  CollectionRow,
-  CollectionTile,
-} from '@marketplace/entities/collection/ui';
+import { COLLECTION_KIND } from '@marketplace/entities/collection/model';
 import {
   CollectionGridOptions,
   readCollectionGridOptions,
@@ -22,21 +18,18 @@ import {
   selector: 'discovery-collection-grid-widget',
   imports: [
     Arrangement,
-    CollectionRow,
-    CollectionTile,
     Each,
-    EmptyState,
-    ErrorMessage,
+    KindRow,
+    KindTile,
     Link,
-    LoadingState,
     MarketLink,
     TextPipe,
+    WidgetFrame,
   ],
   templateUrl: './collection-grid-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
@@ -49,11 +42,9 @@ import {
       margin-block-start: calc(var(--space) * 4);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((collections.hasValue() && !collections.value().items.length))`,
-  },
 })
 export class CollectionGridWidget {
+  protected readonly collectionKind = COLLECTION_KIND;
   private readonly widget = injectWidget<CollectionGridOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(CollectionsStore);

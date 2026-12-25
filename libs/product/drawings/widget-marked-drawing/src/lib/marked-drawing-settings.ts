@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readMarkedDrawingOptions } from './marked-drawing-options';
 
 /** What the studio asks about “Marked drawing”. */
-export const markeddrawingSettings = widgetSettings(readMarkedDrawingOptions, [
+export const markedDrawingSettings = widgetSettings(readMarkedDrawingOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

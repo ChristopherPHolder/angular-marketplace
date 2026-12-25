@@ -1,86 +1,107 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { KeysAndBadgesStore } from '@marketplace/facilities/keys-and-badges/data-access';
+import { ASSET_VIEWS } from '@marketplace/entities/asset/ui';
 
-/**
- * Who can open which door.
- * Only for people with `facilities.keys-and-badges.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Who can open which door. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('facilities/keys-and-badges'),
-      permissionGuard('facilities.keys-and-badges.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Access badges',
-        resolve: {
-          page: pageLayout('facilities/keys-and-badges/access-badges'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/keys-and-badges/feature-access-badges'
-            )
-          ).AccessBadgesPage,
-      },
-      {
-        path: 'access-badge/:id',
-        title: 'Access badge',
-        resolve: {
-          page: pageLayout('facilities/keys-and-badges/access-badge'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/keys-and-badges/feature-access-badge'
-            )
-          ).AccessBadgePage,
-      },
-      {
-        path: 'issue-a-badge',
-        title: 'Issue a badge',
-        resolve: {
-          page: pageLayout('facilities/keys-and-badges/issue-a-badge'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/keys-and-badges/feature-issue-a-badge'
-            )
-          ).IssueABadgePage,
-      },
-      {
-        path: 'badge-holdings',
-        title: 'Badge holdings',
-        resolve: {
-          page: pageLayout('facilities/keys-and-badges/badge-holdings'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/keys-and-badges/feature-badge-holdings'
-            )
-          ).BadgeHoldingsPage,
-      },
-      {
-        path: 'report-a-lost-badge',
-        title: 'Report a lost badge',
-        resolve: {
-          page: pageLayout('facilities/keys-and-badges/report-a-lost-badge'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/keys-and-badges/feature-report-a-lost-badge'
-            )
-          ).ReportALostBadgePage,
-      },
-    ],
+    domain: 'facilities/keys-and-badges',
+    access: 'permission',
+    store: KeysAndBadgesStore,
+    views: ASSET_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'access-badges',
+      title: 'Access badges',
+      intro: 'Badges and keys, with their holders.',
+    },
+    {
+      page: 'detail',
+      name: 'access-badge',
+      title: 'Access badge',
+    },
+    {
+      page: 'ask',
+      name: 'issue-a-badge',
+      title: 'Issue a badge',
+      intro: 'Give somebody access to the doors they need.',
+      submit: 'Issue it',
+      done: 'The badge is active.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Badge',
+          schema: {
+            fields: [
+              {
+                name: 'holderName',
+                label: 'Holder name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'badgeNumber',
+                label: 'Badge number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'accessLevel',
+                label: 'Access level',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Office', 'Warehouse', 'Everywhere']),
+              },
+              { name: 'validUntil', label: 'Valid until', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'badge-holdings',
+      title: 'Badge holdings',
+      intro: 'How many badges are out, and who has several.',
+      notes: [
+        {
+          heading: 'Leavers',
+          text: 'Collect badges on the last day. Old ones are the weak door.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'report-a-lost-badge',
+      title: 'Report a lost badge',
+      intro: 'Say so at once, and it stops opening doors.',
+      submit: 'Block it',
+      done: 'The badge is blocked.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Lost',
+          schema: {
+            fields: [
+              {
+                name: 'numberBadge',
+                label: 'Number on the badge',
+                type: 'text',
+                required: true,
+              },
+              { name: 'lastSeen', label: 'Last seen', type: 'date' },
+              {
+                name: 'whereMayHave',
+                label: 'Where you may have lost it',
+                type: 'text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

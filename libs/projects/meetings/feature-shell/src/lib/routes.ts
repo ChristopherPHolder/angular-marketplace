@@ -1,70 +1,99 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { MeetingsStore } from '@marketplace/projects/meetings/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Meetings, their notes and what was decided.
- * Only for people with `projects.meetings.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Meetings, their notes and what was decided. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('projects/meetings'),
-      permissionGuard('projects.meetings.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Meetings',
-        resolve: { page: pageLayout('projects/meetings/meetings') },
-        loadComponent: async () =>
-          (await import('@marketplace/projects/meetings/feature-meetings'))
-            .MeetingsPage,
-      },
-      {
-        path: 'meeting-record/:id',
-        title: 'Meeting record',
-        resolve: { page: pageLayout('projects/meetings/meeting-record') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/meetings/feature-meeting-record'
-            )
-          ).MeetingRecordPage,
-      },
-      {
-        path: 'plan-a-meeting',
-        title: 'Plan a meeting',
-        resolve: { page: pageLayout('projects/meetings/plan-a-meeting') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/meetings/feature-plan-a-meeting'
-            )
-          ).PlanAMeetingPage,
-      },
-      {
-        path: 'meeting-load',
-        title: 'Meeting load',
-        resolve: { page: pageLayout('projects/meetings/meeting-load') },
-        loadComponent: async () =>
-          (await import('@marketplace/projects/meetings/feature-meeting-load'))
-            .MeetingLoadPage,
-      },
-      {
-        path: 'record-decisions',
-        title: 'Record decisions',
-        resolve: { page: pageLayout('projects/meetings/record-decisions') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/meetings/feature-record-decisions'
-            )
-          ).RecordDecisionsPage,
-      },
-    ],
+    domain: 'projects/meetings',
+    access: 'permission',
+    store: MeetingsStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'meetings',
+      title: 'Meetings',
+      intro: 'Notes of past meetings and agendas of coming ones.',
+    },
+    {
+      page: 'detail',
+      name: 'meeting-record',
+      title: 'Meeting record',
+    },
+    {
+      page: 'ask',
+      name: 'plan-a-meeting',
+      title: 'Plan a meeting',
+      intro: 'Set an agenda before you invite anybody.',
+      submit: 'Plan the meeting',
+      done: 'The meeting is planned.',
+      steps: [
+        {
+          name: 'Meeting',
+          schema: {
+            fields: [
+              {
+                name: 'meetingTitle',
+                label: 'Meeting title',
+                type: 'text',
+                required: true,
+              },
+              { name: 'day', label: 'Day', type: 'date', required: true },
+              { name: 'starts', label: 'Starts at', type: 'time' },
+              {
+                name: 'agenda',
+                label: 'Agenda',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'meeting-load',
+      title: 'Meeting load',
+      intro: 'How many hours go into meetings.',
+      notes: [
+        {
+          heading: 'Without an agenda',
+          text: 'If nobody can name the question, send a note instead.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'record-decisions',
+      title: 'Record decisions',
+      intro: 'Write down what was settled and who acts.',
+      submit: 'Save the decisions',
+      done: 'They are on record.',
+      steps: [
+        {
+          name: 'Decisions',
+          schema: {
+            fields: [
+              {
+                name: 'meetingWas',
+                label: 'Meeting it was',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'wasDecided',
+                label: 'What was decided',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'whoFollowsUp', label: 'Who follows up', type: 'text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

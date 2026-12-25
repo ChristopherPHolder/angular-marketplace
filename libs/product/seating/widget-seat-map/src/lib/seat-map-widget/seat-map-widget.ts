@@ -1,11 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SeatingStore } from '@marketplace/product/seating/data-access';
 import { SeatMapOptions, readSeatMapOptions } from '../seat-map-options';
 import { SeatMapPoint } from '../seat-map-point';
@@ -13,17 +12,11 @@ import { SeatMapPoint } from '../seat-map-point';
 /** Where the blocks are, seen from above. */
 @Component({
   selector: 'product-seat-map-widget',
-  imports: [EmptyState, ErrorMessage, LoadingState, MediaImage, TextPipe],
+  imports: [EmptyState, MediaImage, TextPipe, WidgetFrame],
   templateUrl: './seat-map-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .picture {
       position: relative;
@@ -69,9 +62,6 @@ import { SeatMapPoint } from '../seat-map-point';
       color: var(--color-text-muted);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !points().length))`,
-  },
 })
 export class SeatMapWidget {
   private readonly widget = injectWidget<SeatMapOptions>();

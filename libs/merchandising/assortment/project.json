@@ -1,8 +1,0 @@
-{
-  "name": "merchandising-assortment",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/merchandising/assortment",
-  "prefix": "merchandising",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:merchandising"]
-}

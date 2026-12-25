@@ -1,45 +1,25 @@
 # live
 
-One library with these parts. Import each by its own path, such as `@marketplace/live/home/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/live/audience/data-access`.
 
-- `home/feature-shell`: Sell and entertain in live shows (home). The routes.
-- `home/feature-live-now`: Sell and entertain in live shows (home). The "live now" page.
-- `home/widget-live-now`: Sell and entertain in live shows (home). The "live now" widget.
-- `home/data-access`: Sell and entertain in live shows (home). Loads, keeps and changes it.
-- `shows/feature-shell`: Sell and entertain in live shows (shows). The routes.
-- `shows/feature-shows`: Sell and entertain in live shows (shows). The "shows" page.
-- `shows/feature-show`: Sell and entertain in live shows (shows). The "show" page.
-- `shows/widget-next-show`: Sell and entertain in live shows (shows). The "next show" widget.
-- `shows/data-access`: Sell and entertain in live shows (shows). Loads, keeps and changes it.
-- `room/feature-shell`: Sell and entertain in live shows (room). The routes.
-- `room/feature-watch-a-show`: Sell and entertain in live shows (room). The "watch a show" page.
-- `room/data-access`: Sell and entertain in live shows (room). Loads, keeps and changes it.
-- `replays/feature-shell`: Sell and entertain in live shows (replays). The routes.
-- `replays/feature-replays`: Sell and entertain in live shows (replays). The "replays" page.
-- `replays/feature-replay`: Sell and entertain in live shows (replays). The "replay" page.
-- `replays/data-access`: Sell and entertain in live shows (replays). Loads, keeps and changes it.
-- `planning/feature-shell`: Sell and entertain in live shows (planning). The routes.
-- `planning/feature-my-shows`: Sell and entertain in live shows (planning). The "my shows" page.
-- `planning/feature-plan-a-show`: Sell and entertain in live shows (planning). The "plan a show" page.
-- `planning/feature-show-script`: Sell and entertain in live shows (planning). The "show script" page.
-- `planning/data-access`: Sell and entertain in live shows (planning). Loads, keeps and changes it.
-- `control-room/feature-shell`: Sell and entertain in live shows (control room). The routes.
-- `control-room/feature-control-room`: Sell and entertain in live shows (control room). The "control room" page.
-- `control-room/feature-camera-check`: Sell and entertain in live shows (control room). The "camera check" page.
-- `control-room/data-access`: Sell and entertain in live shows (control room). Loads, keeps and changes it.
-- `audience/feature-shell`: Sell and entertain in live shows (audience). The routes.
-- `audience/feature-audience-questions`: Sell and entertain in live shows (audience). The "audience questions" page.
-- `audience/feature-audience-vote`: Sell and entertain in live shows (audience). The "audience vote" page.
 - `audience/data-access`: Sell and entertain in live shows (audience). Loads, keeps and changes it.
-- `moderation/feature-shell`: Sell and entertain in live shows (moderation). The routes.
-- `moderation/feature-show-moderation`: Sell and entertain in live shows (moderation). The "show moderation" page.
-- `moderation/data-access`: Sell and entertain in live shows (moderation). Loads, keeps and changes it.
-- `results/feature-shell`: Sell and entertain in live shows (results). The routes.
-- `results/feature-show-results`: Sell and entertain in live shows (results). The "show results" page.
-- `results/data-access`: Sell and entertain in live shows (results). Loads, keeps and changes it.
-- `hosts/feature-shell`: Sell and entertain in live shows (hosts). The routes.
-- `hosts/feature-hosts`: Sell and entertain in live shows (hosts). The "hosts" page.
-- `hosts/feature-host`: Sell and entertain in live shows (hosts). The "host" page.
-- `hosts/feature-become-a-host`: Sell and entertain in live shows (hosts). The "become a host" page.
+- `audience/feature-shell`: Sell and entertain in live shows (audience). The routes.
+- `control-room/data-access`: Sell and entertain in live shows (control room). Loads, keeps and changes it.
+- `control-room/feature-shell`: Sell and entertain in live shows (control room). The routes.
+- `home/data-access`: Sell and entertain in live shows (home). Loads, keeps and changes it.
+- `home/feature-shell`: Sell and entertain in live shows (home). The routes.
 - `hosts/data-access`: Sell and entertain in live shows (hosts). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `hosts/feature-shell`: Sell and entertain in live shows (hosts). The routes.
+- `moderation/data-access`: Sell and entertain in live shows (moderation). Loads, keeps and changes it.
+- `moderation/feature-shell`: Sell and entertain in live shows (moderation). The routes.
+- `planning/data-access`: Sell and entertain in live shows (planning). Loads, keeps and changes it.
+- `planning/feature-shell`: Sell and entertain in live shows (planning). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `replays/data-access`: Sell and entertain in live shows (replays). Loads, keeps and changes it.
+- `replays/feature-shell`: Sell and entertain in live shows (replays). The routes.
+- `results/data-access`: Sell and entertain in live shows (results). Loads, keeps and changes it.
+- `results/feature-shell`: Sell and entertain in live shows (results). The routes.
+- `room/data-access`: Sell and entertain in live shows (room). Loads, keeps and changes it.
+- `room/feature-shell`: Sell and entertain in live shows (room). The routes.
+- `shows/data-access`: Sell and entertain in live shows (shows). Loads, keeps and changes it.
+- `shows/feature-shell`: Sell and entertain in live shows (shows). The routes.

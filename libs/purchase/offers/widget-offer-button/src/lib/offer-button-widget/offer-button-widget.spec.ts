@@ -51,7 +51,7 @@ describe(OfferButtonWidget, () => {
     });
     const repository = TestBed.inject(ListingRepositoryFake);
 
-    await expect.poll(() => repository.getListings()).toHaveLength(1);
+    await expect.poll(() => repository.all()).toHaveLength(1);
     expect(screen.queryByRole('button')).toBeNull();
   });
 

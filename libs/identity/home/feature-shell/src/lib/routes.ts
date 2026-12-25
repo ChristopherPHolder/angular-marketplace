@@ -1,67 +1,91 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/identity/home/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * The accounts and their state.
- * Only for people with `identity.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The accounts and their state. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('identity/home'),
-      permissionGuard('identity.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Accounts',
-        resolve: { page: pageLayout('identity/home/accounts') },
-        loadComponent: async () =>
-          (await import('@marketplace/identity/home/feature-accounts'))
-            .AccountsPage,
-      },
-      {
-        path: 'account-detail/:id',
-        title: 'Account detail',
-        resolve: { page: pageLayout('identity/home/account-detail') },
-        loadComponent: async () =>
-          (await import('@marketplace/identity/home/feature-account-detail'))
-            .AccountDetailPage,
-      },
-      {
-        path: 'provision-an-account',
-        title: 'Provision an account',
-        resolve: { page: pageLayout('identity/home/provision-an-account') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/home/feature-provision-an-account'
-            )
-          ).ProvisionAnAccountPage,
-      },
-      {
-        path: 'identity-overview',
-        title: 'Identity overview',
-        resolve: { page: pageLayout('identity/home/identity-overview') },
-        loadComponent: async () =>
-          (await import('@marketplace/identity/home/feature-identity-overview'))
-            .IdentityOverviewPage,
-      },
-      {
-        path: 'deactivate-in-bulk',
-        title: 'Deactivate in bulk',
-        resolve: { page: pageLayout('identity/home/deactivate-in-bulk') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/home/feature-deactivate-in-bulk'
-            )
-          ).DeactivateInBulkPage,
-      },
-    ],
+    domain: 'identity/home',
+    access: 'permission',
+    store: HomeStore,
+    views: USER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'accounts',
+      title: 'Accounts',
+      intro: 'Everybody who can sign in.',
+    },
+    {
+      page: 'detail',
+      name: 'account-detail',
+      title: 'Account detail',
+    },
+    {
+      page: 'create',
+      name: 'provision-an-account',
+      title: 'Provision an account',
+      intro: 'For colleagues and partners who don’t sign up themselves.',
+      submit: 'Create the account',
+      done: 'The account exists and an invitation is on its way.',
+    },
+    {
+      page: 'overview',
+      name: 'identity-overview',
+      title: 'Identity overview',
+      intro: 'Sign-ins, lockouts and accounts nobody uses.',
+    },
+    {
+      page: 'ask',
+      name: 'deactivate-in-bulk',
+      title: 'Deactivate in bulk',
+      intro: 'Close many accounts when a team or contract ends.',
+      submit: 'Deactivate',
+      done: 'The accounts are closed and their sessions ended.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Accounts',
+          schema: {
+            fields: [
+              {
+                name: 'eMailAddresses',
+                label: 'E-mail addresses',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Why',
+          schema: {
+            fields: [
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Left the company',
+                  'Contract ended',
+                  'Never used',
+                  'Security',
+                ]),
+              },
+              {
+                name: 'keepTheirData',
+                label: 'Keep their data for how many days',
+                type: 'number',
+                min: 0,
+                max: 365,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

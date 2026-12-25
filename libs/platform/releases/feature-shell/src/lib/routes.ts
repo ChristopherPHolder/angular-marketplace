@@ -1,25 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ReleasesStore } from '@marketplace/platform/releases/data-access';
 
-/**
- * New versions.
- * Only for people with `platform.releases.view`.
- */
-export const routes: Routes = [
+/** New versions. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('platform.releases.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Releases',
-        resolve: { page: pageLayout('platform/releases/releases') },
-        loadComponent: async () =>
-          (await import('@marketplace/platform/releases/feature-releases'))
-            .ReleasesPage,
-      },
-    ],
+    domain: 'platform/releases',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: ReleasesStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'releases',
+      title: 'Releases',
+      intro: 'What we shipped, and who has it.',
+      columns: [
+        { name: 'version', label: 'Version', type: 'text' },
+        { name: 'from', label: 'From', type: 'date' },
+        { name: 'answerNew', label: 'What is new', type: 'text' },
+        { name: 'markets', label: 'Markets', type: 'number' },
+      ],
+    },
+  ],
+);

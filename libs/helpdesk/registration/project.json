@@ -1,8 +1,0 @@
-{
-  "name": "helpdesk-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/helpdesk/registration/src",
-  "prefix": "helpdesk",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:helpdesk"]
-}

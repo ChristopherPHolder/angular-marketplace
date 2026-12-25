@@ -1,77 +1,125 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DataExportsStore } from '@marketplace/reporting/data-exports/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Data taken out as files.
- * Only for people with `reporting.data-exports.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Data taken out as files. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('reporting/data-exports'),
-      permissionGuard('reporting.data-exports.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Exports',
-        resolve: { page: pageLayout('reporting/data-exports/exports') },
-        loadComponent: async () =>
-          (await import('@marketplace/reporting/data-exports/feature-exports'))
-            .ExportsPage,
-      },
-      {
-        path: 'export-job/:id',
-        title: 'Export job',
-        resolve: { page: pageLayout('reporting/data-exports/export-job') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/data-exports/feature-export-job'
-            )
-          ).ExportJobPage,
-      },
-      {
-        path: 'request-an-export',
-        title: 'Request an export',
-        resolve: {
-          page: pageLayout('reporting/data-exports/request-an-export'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/data-exports/feature-request-an-export'
-            )
-          ).RequestAnExportPage,
-      },
-      {
-        path: 'export-volume',
-        title: 'Export volume',
-        resolve: { page: pageLayout('reporting/data-exports/export-volume') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/data-exports/feature-export-volume'
-            )
-          ).ExportVolumePage,
-      },
-      {
-        path: 'choose-an-export-format',
-        title: 'Choose an export format',
-        resolve: {
-          page: pageLayout('reporting/data-exports/choose-an-export-format'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/data-exports/feature-choose-an-export-format'
-            )
-          ).ChooseAnExportFormatPage,
-      },
-    ],
+    domain: 'reporting/data-exports',
+    access: 'permission',
+    store: DataExportsStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'exports',
+      title: 'Exports',
+      intro: 'Files you asked for.',
+    },
+    {
+      page: 'detail',
+      name: 'export-job',
+      title: 'Export job',
+    },
+    {
+      page: 'ask',
+      name: 'request-an-export',
+      title: 'Request an export',
+      intro: 'Big exports run in the background.',
+      submit: 'Request it',
+      done: 'The export is running. We tell you when it is ready.',
+      steps: [
+        {
+          name: 'Data',
+          schema: {
+            fields: [
+              {
+                name: 'answerExport',
+                label: 'What to export',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Orders',
+                  'Listings',
+                  'Customers',
+                  'Ledger',
+                ]),
+              },
+              { name: 'from', label: 'From', type: 'date', required: true },
+              { name: 'to', label: 'To', type: 'date', required: true },
+            ],
+          },
+        },
+        {
+          name: 'Privacy',
+          schema: {
+            fields: [
+              {
+                name: 'leaveOutPersonal',
+                label: 'Leave out personal data',
+                type: 'yes-no',
+              },
+              {
+                name: 'whyNeed',
+                label: 'Why you need it',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'export-volume',
+      title: 'Export volume',
+      intro: 'How much data leaves, and by whom.',
+    },
+    {
+      page: 'settings',
+      name: 'choose-an-export-format',
+      title: 'Choose an export format',
+      intro: 'So the file opens right the first time.',
+      submit: 'Keep the format',
+      done: 'Your exports use this format from now on.',
+      steps: [
+        {
+          name: 'File',
+          schema: {
+            fields: [
+              {
+                name: 'format',
+                label: 'Format',
+                type: 'choice',
+                options: toOptions(['CSV', 'Spreadsheet', 'JSON']),
+              },
+              {
+                name: 'separator',
+                label: 'Separator',
+                type: 'choice',
+                options: toOptions(['Comma', 'Semicolon', 'Tab']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Locale',
+          schema: {
+            fields: [
+              { name: 'decimalComma', label: 'Decimal comma', type: 'yes-no' },
+              {
+                name: 'dateStyle',
+                label: 'Date style',
+                type: 'choice',
+                options: toOptions(['31.12.2026', '2026-12-31']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readStageTrackerOptions } from './stage-tracker-options';
 
 /** What the studio asks about “Stage tracker”. */
-export const stagetrackerSettings = widgetSettings(readStageTrackerOptions, [
+export const stageTrackerSettings = widgetSettings(readStageTrackerOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

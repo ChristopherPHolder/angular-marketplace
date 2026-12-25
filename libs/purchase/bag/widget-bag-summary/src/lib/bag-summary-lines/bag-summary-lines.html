@@ -7,7 +7,7 @@
           dsLink
           look="quiet"
           [coreMarketLink]="'listing/details/' + item.listingId"
-          >{{ item.listing | listingTitle }}</a
+          >{{ item.listing.title }}</a
         >
         @if (item.version) {
           <span>{{ item.version }}</span>

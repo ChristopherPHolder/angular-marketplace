@@ -1,8 +1,0 @@
-{
-  "name": "seller-relations-announcements-desk",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/seller-relations/announcements-desk",
-  "prefix": "seller-relations",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:seller-relations"]
-}

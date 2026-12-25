@@ -17,7 +17,7 @@ describe(JobsLikeThisWidget, () => {
       ],
     });
     const care = { team: 'care', city: 'Eastmere', level: 'some' } as const;
-    TestBed.inject(JobRepositoryFake).setJobs([
+    TestBed.inject(JobRepositoryFake).set([
       openJobWith({ ...care, id: 'demo:1', title: 'Morning shift' }),
       openJobWith({ ...care, id: 'demo:2', title: 'Evening shift' }),
       openJobWith({ ...care, id: 'demo:3', title: 'Nights', status: 'filled' }),

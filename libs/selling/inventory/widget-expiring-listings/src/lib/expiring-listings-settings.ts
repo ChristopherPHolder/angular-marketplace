@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readExpiringListingsOptions } from './expiring-listings-options';
 
 /** What the studio asks about “Expiring listings”. */
-export const expiringlistingsSettings = widgetSettings(
+export const expiringListingsSettings = widgetSettings(
   readExpiringListingsOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

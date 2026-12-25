@@ -8,7 +8,6 @@ import {
   Claim,
   ClaimStatus,
 } from '@marketplace/entities/claim/model';
-import { ClaimTitlePipe } from '@marketplace/entities/claim/ui';
 
 /** What happens now, in words. */
 const NEXT: Readonly<Partial<Record<ClaimStatus, string>>> = {
@@ -22,9 +21,9 @@ const NEXT: Readonly<Partial<Record<ClaimStatus, string>>> = {
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
   selector: 'orders-claim-status-view',
-  imports: [ClaimTitlePipe, Link, MarketLink, Moments, StatusWay, TextPipe],
+  imports: [Link, MarketLink, Moments, StatusWay, TextPipe],
   template: `<div class="head">
-      <strong>{{ one() | claimTitle }}</strong>
+      <strong>{{ one().subject }}</strong>
       <a dsLink [coreMarketLink]="'orders/claims/claim/' + one().id">{{
         'Open the claim' | text
       }}</a>

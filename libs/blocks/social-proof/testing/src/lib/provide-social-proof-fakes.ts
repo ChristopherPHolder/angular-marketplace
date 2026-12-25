@@ -37,12 +37,8 @@ export function provideSocialProofFakes(
     provideListingRepositoryFake(),
     provideReviewRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
-      );
-      inject(ReviewRepositoryFake).setReviews(
-        seed.reviews ?? reviewMother.list(5),
-      );
+      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
+      inject(ReviewRepositoryFake).set(seed.reviews ?? reviewMother.list(5));
     }),
   ]);
 }

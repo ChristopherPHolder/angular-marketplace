@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface PriceAdviceNumbers {
   readonly price: number;
@@ -27,6 +27,13 @@ export const PRICE_ADVICE_FIELDS: readonly PlayedNumber<
   },
   { name: 'cut', label: 'Reduce by %', unit: '', min: 0, max: 50, step: 1 },
   { name: 'fee', label: 'Fee in %', unit: '', min: 0, max: 30, step: 1 },
+];
+
+export const PRICE_ADVICE_OUTCOMES: readonly Outcome<
+  keyof PriceAdviceResult
+>[] = [
+  { name: 'next', label: 'New price', unit: 'money' },
+  { name: 'net', label: 'You get', unit: 'money' },
 ];
 
 /** Works out what the numbers come to. */

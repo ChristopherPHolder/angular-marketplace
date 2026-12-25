@@ -1,29 +1,15 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * Borrowing for money.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Borrowing for money. */
+export const routes = pagesOf({ domain: 'services/rentals' }, [
   {
-    path: '',
-    canMatch: [moduleGuard('services/rentals')],
-    children: [
-      {
-        path: ':id',
-        title: 'Rental handover',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('services/rentals/rental-handover') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/services/rentals/feature-rental-handover'
-            )
-          ).RentalHandoverPage,
-      },
-    ],
+    page: 'own',
+    name: 'rental-handover',
+    title: 'Rental handover',
+    signedIn: true,
+    needsId: true,
+    load: async () =>
+      (await import('@marketplace/services/rentals/feature-rental-handover'))
+        .RentalHandoverPage,
   },
-];
+]);

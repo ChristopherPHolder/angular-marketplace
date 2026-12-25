@@ -17,7 +17,7 @@ import { AlertsStore } from './alerts-store';
 describe(AlertsStore, () => {
   it('lists again after something was removed', async () => {
     const { store, notificationFake } = createStore();
-    notificationFake.setNotifications(notificationMother.list(3));
+    notificationFake.set(notificationMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -39,21 +39,19 @@ describe(AlertsStore, () => {
   it('takes a step', async () => {
     const { store, notificationFake } = createStore();
     const notification = notificationMother.build({ status: 'unread' });
-    notificationFake.setNotifications([notification]);
+    notificationFake.set([notification]);
 
     await expect(store.move(notification, 'read')).resolves.toMatchObject({
       status: 'read',
     });
 
-    expect(notificationFake.getNotifications()).toMatchObject([
-      { status: 'read' },
-    ]);
+    expect(notificationFake.all()).toMatchObject([{ status: 'read' }]);
   });
 
   it('tells others about a new one', async () => {
     const { store } = createStore();
 
-    await store.raise(notificationMother.build());
+    await store.add(notificationMother.build());
 
     expect(TestBed.inject(Notifications).open()).toMatchObject([
       { topic: 'insight.triggered' },

@@ -1,66 +1,66 @@
 # layouts
 
-One library with these parts. Import each by its own path, such as `@marketplace/layouts/frame/header-and-footer`.
+One library with these parts. Import each by its own path, such as `@marketplace/layouts/arrangement/accordion`.
 
-- `frame/header-and-footer`: The "header and footer" frame, for phones and for desktops.
-- `frame/side-menu`: The "side menu" frame, for phones and for desktops.
-- `frame/bottom-tabs`: The "bottom tabs" frame, for phones and for desktops.
-- `frame/split-screen`: The "split screen" frame, for phones and for desktops.
-- `frame/dashboard`: The "dashboard" frame, for phones and for desktops.
-- `frame/distraction-free`: The "distraction free" frame, for phones and for desktops.
-- `frame/immersive`: The "immersive" frame, for phones and for desktops.
-- `frame/magazine`: The "magazine" frame, for phones and for desktops.
-- `frame/embedded`: The "embedded" frame, for phones and for desktops.
-- `frame/kiosk`: The "kiosk" frame, for phones and for desktops.
-- `landing/shop-window`: The "shop window" page template (landing), for phones and for desktops.
-- `landing/magazine`: The "magazine" page template (landing), for phones and for desktops.
-- `landing/search-first`: The "search first" page template (landing), for phones and for desktops.
-- `landing/single-product`: The "single product" page template (landing), for phones and for desktops.
-- `landing/endless-feed`: The "endless feed" page template (landing), for phones and for desktops.
-- `landing/link-hub`: The "link hub" page template (landing), for phones and for desktops.
-- `landing/story`: The "story" page template (landing), for phones and for desktops.
-- `results/filters-beside`: The "filters beside" page template (results), for phones and for desktops.
-- `results/filters-on-top`: The "filters on top" page template (results), for phones and for desktops.
-- `results/split-map`: The "split map" page template (results), for phones and for desktops.
-- `results/full-screen-feed`: The "full screen feed" page template (results), for phones and for desktops.
-- `results/table`: The "table" page template (results), for phones and for desktops.
-- `details/two-columns`: The "two columns" page template (details), for phones and for desktops.
-- `details/gallery-first`: The "gallery first" page template (details), for phones and for desktops.
-- `details/sticky-summary`: The "sticky summary" page template (details), for phones and for desktops.
-- `details/long-story`: The "long story" page template (details), for phones and for desktops.
-- `details/tabs`: The "tabs" page template (details), for phones and for desktops.
-- `details/split-screen`: The "split screen" page template (details), for phones and for desktops.
-- `details/compact`: The "compact" page template (details), for phones and for desktops.
-- `checkout/one-page`: The "one page" page template (checkout), for phones and for desktops.
-- `checkout/steps`: The "steps" page template (checkout), for phones and for desktops.
-- `checkout/accordion`: The "accordion" page template (checkout), for phones and for desktops.
-- `checkout/side-sheet`: The "side sheet" page template (checkout), for phones and for desktops.
-- `checkout/conversation`: The "conversation" page template (checkout), for phones and for desktops.
-- `workspace/list-and-detail`: The "list and detail" page template (workspace), for phones and for desktops.
-- `workspace/dashboard-grid`: The "dashboard grid" page template (workspace), for phones and for desktops.
-- `workspace/board`: The "board" page template (workspace), for phones and for desktops.
-- `workspace/table`: The "table" page template (workspace), for phones and for desktops.
-- `workspace/form-with-preview`: The "form with preview" page template (workspace), for phones and for desktops.
-- `personal/side-menu`: The "side menu" page template (personal), for phones and for desktops.
-- `personal/tiles`: The "tiles" page template (personal), for phones and for desktops.
-- `personal/tabs`: The "tabs" page template (personal), for phones and for desktops.
-- `personal/timeline`: The "timeline" page template (personal), for phones and for desktops.
-- `arrangement/stack`: The "stack" arrangement, for phones and for desktops.
-- `arrangement/columns`: The "columns" arrangement, for phones and for desktops.
-- `arrangement/sidebar`: The "sidebar" arrangement, for phones and for desktops.
-- `arrangement/even-grid`: The "even grid" arrangement, for phones and for desktops.
-- `arrangement/masonry`: The "masonry" arrangement, for phones and for desktops.
+- `arrangement/accordion`: The "accordion" arrangement, for phones and for desktops.
 - `arrangement/bento`: The "bento" arrangement, for phones and for desktops.
+- `arrangement/columns`: The "columns" arrangement, for phones and for desktops.
+- `arrangement/drawer`: The "drawer" arrangement, for phones and for desktops.
+- `arrangement/even-grid`: The "even grid" arrangement, for phones and for desktops.
 - `arrangement/free-grid`: The "free grid" arrangement, for phones and for desktops.
+- `arrangement/masonry`: The "masonry" arrangement, for phones and for desktops.
+- `arrangement/overlap`: The "overlap" arrangement, for phones and for desktops.
+- `arrangement/pop-up`: The "pop up" arrangement, for phones and for desktops.
+- `arrangement/resizable-panes`: The "resizable panes" arrangement, for phones and for desktops.
+- `arrangement/scroll-scenes`: The "scroll scenes" arrangement, for phones and for desktops.
+- `arrangement/sidebar`: The "sidebar" arrangement, for phones and for desktops.
+- `arrangement/stack`: The "stack" arrangement, for phones and for desktops.
+- `arrangement/steps`: The "steps" arrangement, for phones and for desktops.
+- `arrangement/sticky-bar`: The "sticky bar" arrangement, for phones and for desktops.
+- `arrangement/sticky-pair`: The "sticky pair" arrangement, for phones and for desktops.
 - `arrangement/swiper`: The "swiper" arrangement, for phones and for desktops.
 - `arrangement/tabs`: The "tabs" arrangement, for phones and for desktops.
-- `arrangement/accordion`: The "accordion" arrangement, for phones and for desktops.
-- `arrangement/steps`: The "steps" arrangement, for phones and for desktops.
-- `arrangement/overlap`: The "overlap" arrangement, for phones and for desktops.
-- `arrangement/sticky-pair`: The "sticky pair" arrangement, for phones and for desktops.
-- `arrangement/scroll-scenes`: The "scroll scenes" arrangement, for phones and for desktops.
-- `arrangement/resizable-panes`: The "resizable panes" arrangement, for phones and for desktops.
-- `arrangement/drawer`: The "drawer" arrangement, for phones and for desktops.
-- `arrangement/pop-up`: The "pop up" arrangement, for phones and for desktops.
-- `arrangement/sticky-bar`: The "sticky bar" arrangement, for phones and for desktops.
+- `checkout/accordion`: The "accordion" page template (checkout), for phones and for desktops.
+- `checkout/conversation`: The "conversation" page template (checkout), for phones and for desktops.
+- `checkout/one-page`: The "one page" page template (checkout), for phones and for desktops.
+- `checkout/side-sheet`: The "side sheet" page template (checkout), for phones and for desktops.
+- `checkout/steps`: The "steps" page template (checkout), for phones and for desktops.
+- `details/compact`: The "compact" page template (details), for phones and for desktops.
+- `details/gallery-first`: The "gallery first" page template (details), for phones and for desktops.
+- `details/long-story`: The "long story" page template (details), for phones and for desktops.
+- `details/split-screen`: The "split screen" page template (details), for phones and for desktops.
+- `details/sticky-summary`: The "sticky summary" page template (details), for phones and for desktops.
+- `details/tabs`: The "tabs" page template (details), for phones and for desktops.
+- `details/two-columns`: The "two columns" page template (details), for phones and for desktops.
+- `frame/bottom-tabs`: The "bottom tabs" frame, for phones and for desktops.
+- `frame/dashboard`: The "dashboard" frame, for phones and for desktops.
+- `frame/distraction-free`: The "distraction free" frame, for phones and for desktops.
+- `frame/embedded`: The "embedded" frame, for phones and for desktops.
+- `frame/header-and-footer`: The "header and footer" frame, for phones and for desktops.
+- `frame/immersive`: The "immersive" frame, for phones and for desktops.
+- `frame/kiosk`: The "kiosk" frame, for phones and for desktops.
+- `frame/magazine`: The "magazine" frame, for phones and for desktops.
+- `frame/side-menu`: The "side menu" frame, for phones and for desktops.
+- `frame/split-screen`: The "split screen" frame, for phones and for desktops.
+- `landing/endless-feed`: The "endless feed" page template (landing), for phones and for desktops.
+- `landing/link-hub`: The "link hub" page template (landing), for phones and for desktops.
+- `landing/magazine`: The "magazine" page template (landing), for phones and for desktops.
+- `landing/search-first`: The "search first" page template (landing), for phones and for desktops.
+- `landing/shop-window`: The "shop window" page template (landing), for phones and for desktops.
+- `landing/single-product`: The "single product" page template (landing), for phones and for desktops.
+- `landing/story`: The "story" page template (landing), for phones and for desktops.
+- `personal/side-menu`: The "side menu" page template (personal), for phones and for desktops.
+- `personal/tabs`: The "tabs" page template (personal), for phones and for desktops.
+- `personal/tiles`: The "tiles" page template (personal), for phones and for desktops.
+- `personal/timeline`: The "timeline" page template (personal), for phones and for desktops.
 - `registration`: Every layout there is, by the name a configuration uses. Written by `npm run libraries`.
+- `results/filters-beside`: The "filters beside" page template (results), for phones and for desktops.
+- `results/filters-on-top`: The "filters on top" page template (results), for phones and for desktops.
+- `results/full-screen-feed`: The "full screen feed" page template (results), for phones and for desktops.
+- `results/split-map`: The "split map" page template (results), for phones and for desktops.
+- `results/table`: The "table" page template (results), for phones and for desktops.
+- `workspace/board`: The "board" page template (workspace), for phones and for desktops.
+- `workspace/dashboard-grid`: The "dashboard grid" page template (workspace), for phones and for desktops.
+- `workspace/form-with-preview`: The "form with preview" page template (workspace), for phones and for desktops.
+- `workspace/list-and-detail`: The "list and detail" page template (workspace), for phones and for desktops.
+- `workspace/table`: The "table" page template (workspace), for phones and for desktops.

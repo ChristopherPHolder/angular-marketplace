@@ -1,94 +1,87 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { PROMOTION_VIEWS } from '@marketplace/entities/promotion/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PromotionBudgetsStore } from '@marketplace/contract-pricing/promotion-budgets/data-access';
+import { BUDGET_VIEWS } from '@marketplace/entities/budget/ui';
 
-/**
- * Money set aside for discounts and promotions.
- * Only for people with `contract-pricing.promotion-budgets.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Money set aside for discounts and promotions. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('contract-pricing/promotion-budgets'),
-      permissionGuard('contract-pricing.promotion-budgets.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Promotion budgets',
-        resolve: {
-          page: pageLayout(
-            'contract-pricing/promotion-budgets/promotion-budgets',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/promotion-budgets/feature-promotion-budgets'
-            )
-          ).PromotionBudgetsPage,
-      },
-      {
-        path: 'promotion-budget/:id',
-        title: 'Promotion budget',
-        resolve: {
-          page: pageLayout(
-            'contract-pricing/promotion-budgets/promotion-budget',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/promotion-budgets/feature-promotion-budget'
-            )
-          ).PromotionBudgetPage,
-      },
-      {
-        path: 'open-a-promotion-budget',
-        title: 'Open a promotion budget',
-        resolve: {
-          page: pageLayout(
-            'contract-pricing/promotion-budgets/open-a-promotion-budget',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/promotion-budgets/feature-open-a-promotion-budget'
-            )
-          ).OpenAPromotionBudgetPage,
-      },
-      {
-        path: 'budget-burn',
-        title: 'Budget burn',
-        resolve: {
-          page: pageLayout('contract-pricing/promotion-budgets/budget-burn'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/promotion-budgets/feature-budget-burn'
-            )
-          ).BudgetBurnPage,
-      },
-      {
-        path: 'move-promotion-money',
-        title: 'Move promotion money',
-        resolve: {
-          page: pageLayout(
-            'contract-pricing/promotion-budgets/move-promotion-money',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/promotion-budgets/feature-move-promotion-money'
-            )
-          ).MovePromotionMoneyPage,
-      },
-    ],
+    domain: 'contract-pricing/promotion-budgets',
+    access: 'permission',
+    store: PromotionBudgetsStore,
+    views: BUDGET_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'promotion-budgets',
+      title: 'Promotion budgets',
+      intro: 'Budgets by team, with what is left.',
+    },
+    {
+      page: 'detail',
+      name: 'promotion-budget',
+      title: 'Promotion budget',
+    },
+    {
+      page: 'create',
+      name: 'open-a-promotion-budget',
+      title: 'Open a promotion budget',
+      intro: 'Set money aside before the offers go out.',
+      submit: 'Open it',
+      done: 'The budget is open for campaigns.',
+    },
+    {
+      page: 'overview',
+      name: 'budget-burn',
+      title: 'Budget burn',
+      intro: 'How fast each budget is being spent.',
+      views: PROMOTION_VIEWS,
+      all: 'promotions',
+      notes: [
+        {
+          heading: 'Pace',
+          text: 'Spending most of a budget early leaves the season thin.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'move-promotion-money',
+      title: 'Move promotion money',
+      intro: 'Shift money from a quiet campaign to a busy one.',
+      submit: 'Move it',
+      done: 'Moved. Both budgets show the new amounts.',
+      steps: [
+        {
+          name: 'Move',
+          schema: {
+            fields: [
+              {
+                name: 'fromBudget',
+                label: 'From budget',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'budget',
+                label: 'To budget',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'amount',
+                label: 'Amount',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 10000000,
+              },
+              { name: 'why', label: 'Why?', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

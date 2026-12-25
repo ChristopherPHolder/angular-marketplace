@@ -72,7 +72,7 @@ describe(ListingTypesPage, () => {
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
-    TestBed.inject(ListingRepositoryFake).setListings(
+    TestBed.inject(ListingRepositoryFake).set(
       listingMother.list(listings, { type: 'sneaker' }),
     );
     TestBed.createComponent(ListingTypesPage);

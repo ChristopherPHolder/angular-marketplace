@@ -8,9 +8,9 @@ import {
   AbuseReportRepository,
 } from '@marketplace/entities/abuse-report/data-access';
 import {
+  ABUSE_REPORT_KIND,
   AbuseReport,
   AbuseReportDraft,
-  isAbuseReportOpen,
 } from '@marketplace/entities/abuse-report/model';
 import { ListingRepository } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
@@ -205,7 +205,7 @@ export class ReportedStore {
     changesOf: (report: AbuseReport) => Partial<AbuseReportDraft> | undefined,
   ): Promise<void> {
     await Promise.all(
-      reports.filter(isAbuseReportOpen).map((report) => {
+      reports.filter(ABUSE_REPORT_KIND.isOpen).map((report) => {
         const changes = changesOf(report);
         return changes && this.reports.change(report.id, changes);
       }),

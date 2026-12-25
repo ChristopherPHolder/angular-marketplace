@@ -1,78 +1,108 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TiersProgramStore } from '@marketplace/rewards/tiers-program/data-access';
+import { PLAN_VIEWS } from '@marketplace/entities/plan/ui';
 
-/**
- * Levels members climb, and what each one gives.
- * Only for people with `rewards.tiers-program.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Levels members climb, and what each one gives. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('rewards/tiers-program'),
-      permissionGuard('rewards.tiers-program.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Loyalty levels',
-        resolve: { page: pageLayout('rewards/tiers-program/loyalty-levels') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rewards/tiers-program/feature-loyalty-levels'
-            )
-          ).LoyaltyLevelsPage,
-      },
-      {
-        path: 'loyalty-level/:id',
-        title: 'Loyalty level',
-        resolve: { page: pageLayout('rewards/tiers-program/loyalty-level') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rewards/tiers-program/feature-loyalty-level'
-            )
-          ).LoyaltyLevelPage,
-      },
-      {
-        path: 'design-a-loyalty-level',
-        title: 'Design a loyalty level',
-        resolve: {
-          page: pageLayout('rewards/tiers-program/design-a-loyalty-level'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rewards/tiers-program/feature-design-a-loyalty-level'
-            )
-          ).DesignALoyaltyLevelPage,
-      },
-      {
-        path: 'level-movement',
-        title: 'Level movement',
-        resolve: { page: pageLayout('rewards/tiers-program/level-movement') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rewards/tiers-program/feature-level-movement'
-            )
-          ).LevelMovementPage,
-      },
-      {
-        path: 'grant-a-level',
-        title: 'Grant a level',
-        resolve: { page: pageLayout('rewards/tiers-program/grant-a-level') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rewards/tiers-program/feature-grant-a-level'
-            )
-          ).GrantALevelPage,
-      },
-    ],
+    domain: 'rewards/tiers-program',
+    access: 'permission',
+    store: TiersProgramStore,
+    views: PLAN_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'loyalty-levels',
+      title: 'Loyalty levels',
+      intro: 'The steps of the programme, lowest first.',
+    },
+    {
+      page: 'detail',
+      name: 'loyalty-level',
+      title: 'Loyalty level',
+    },
+    {
+      page: 'ask',
+      name: 'design-a-loyalty-level',
+      title: 'Design a loyalty level',
+      intro: 'Give members a next step worth reaching.',
+      submit: 'Save the level',
+      done: 'The level is drafted.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Level',
+          schema: {
+            fields: [
+              {
+                name: 'nameLevel',
+                label: 'Name of the level',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'pointsNeededYear',
+                label: 'Points needed in a year',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 1000000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Benefits',
+          schema: {
+            fields: [
+              {
+                name: 'membersGet',
+                label: 'What members get',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'freeDelivery', label: 'Free delivery', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'level-movement',
+      title: 'Level movement',
+      intro: 'Who climbed, who slipped and who is close.',
+      views: USER_VIEWS,
+      all: 'users',
+    },
+    {
+      page: 'ask',
+      name: 'grant-a-level',
+      title: 'Grant a level',
+      intro: 'Lift somebody for a time, as a thank you.',
+      submit: 'Grant it',
+      done: 'The member has the level now.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Grant',
+          schema: {
+            fields: [
+              {
+                name: 'memberEMail',
+                label: 'Member e-mail',
+                type: 'text',
+                required: true,
+              },
+              { name: 'level', label: 'Level', type: 'text', required: true },
+              { name: 'until', label: 'Until', type: 'date', required: true },
+              { name: 'why', label: 'Why', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

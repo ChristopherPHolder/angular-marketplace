@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
+import { KindLabel, KindTile } from '@marketplace/core/kinds/ui';
 import {
   Arrangement,
   Each,
@@ -13,14 +14,8 @@ import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { GuidesStore } from '@marketplace/discovery/guides/data-access';
-import { guideTitle } from '@marketplace/entities/guide/model';
-import {
-  GuideFacts,
-  GuideLabel,
-  GuideStory,
-  GuideTile,
-  GuideTitlePipe,
-} from '@marketplace/entities/guide/ui';
+import { GUIDE_KIND } from '@marketplace/entities/guide/model';
+import { GuideFacts, GuideStory } from '@marketplace/entities/guide/ui';
 
 /** Read it now, or keep it for later. */
 @Component({
@@ -29,11 +24,10 @@ import {
     ActionsMenu,
     Arrangement,
     Each,
-    GuideLabel,
     GuideFacts,
     GuideStory,
-    GuideTile,
-    GuideTitlePipe,
+    KindLabel,
+    KindTile,
     LoadFailure,
     LoadingState,
     PageLayout,
@@ -50,6 +44,7 @@ import {
   `,
 })
 export class GuidePage {
+  protected readonly guideKind = GUIDE_KIND;
   private readonly store = inject(GuidesStore);
 
   protected readonly id = injectRouteId();
@@ -65,7 +60,7 @@ export class GuidePage {
     describePage(() => {
       const guide = this.guide.hasValue() ? this.guide.value() : undefined;
       return {
-        title: guide ? guideTitle(guide) : 'Guide',
+        title: guide ? GUIDE_KIND.titleOf(guide) : 'Guide',
         description: guide?.summary,
         image: guide?.cover?.src,
       };

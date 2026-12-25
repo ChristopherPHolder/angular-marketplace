@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readFloorPlanOptions } from './floor-plan-options';
 
 /** What the studio asks about “Floor plan”. */
-export const floorplanSettings = widgetSettings(readFloorPlanOptions, [
+export const floorPlanSettings = widgetSettings(readFloorPlanOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

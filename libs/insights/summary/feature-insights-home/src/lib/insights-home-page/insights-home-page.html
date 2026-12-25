@@ -12,7 +12,7 @@
       @if (list.value().items.length) {
         <ul>
           @for (metric of list.value().items; track metric.id) {
-            <li><entity-metric-row [metric]="metric" /></li>
+            <li><core-kind-row [kind]="metricKind" [one]="metric" /></li>
           }
         </ul>
       } @else {

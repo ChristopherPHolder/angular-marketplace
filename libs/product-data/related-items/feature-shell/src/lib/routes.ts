@@ -1,47 +1,75 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RelatedItemsStore } from '@marketplace/product-data/related-items/data-access';
 
-/**
- * What goes with what.
- * Only for people with `product-data.related-items.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What goes with what. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('product-data/related-items'),
-      permissionGuard('product-data.related-items.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Related items',
-        resolve: {
-          page: pageLayout('product-data/related-items/related-items'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/related-items/feature-related-items'
-            )
-          ).RelatedItemsPage,
-      },
-      {
-        path: 'relate-items',
-        title: 'Relate items',
-        resolve: {
-          page: pageLayout('product-data/related-items/relate-items'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/related-items/feature-relate-items'
-            )
-          ).RelateItemsPage,
-      },
-    ],
+    domain: 'product-data/related-items',
+    access: 'permission',
+    store: RelatedItemsStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'related-items',
+      title: 'Related items',
+      intro: 'Accessories, spare parts and alternatives.',
+      columns: [
+        { name: 'item', label: 'Item', type: 'text' },
+        { name: 'goes', label: 'Goes with', type: 'text' },
+        { name: 'relation', label: 'Relation', type: 'text' },
+        { name: 'shown', label: 'Shown', type: 'yes' },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'relate-items',
+      title: 'Relate items',
+      intro: 'Only relate what really helps the buyer.',
+      submit: 'Relate them',
+      done: 'Related. The shop shows it from tomorrow.',
+      steps: [
+        {
+          name: 'Items',
+          schema: {
+            fields: [
+              {
+                name: 'firstItemNumber',
+                label: 'First item number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'secondItemNumber',
+                label: 'Second item number',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'How',
+          schema: {
+            fields: [
+              {
+                name: 'relation',
+                label: 'Relation',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Accessory',
+                  'Spare part',
+                  'Alternative',
+                  'Successor',
+                ]),
+              },
+              { name: 'bothWays', label: 'Both ways', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

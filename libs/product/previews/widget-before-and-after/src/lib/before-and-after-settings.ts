@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readBeforeAndAfterOptions } from './before-and-after-options';
 
 /** What the studio asks about “Before and after”. */
-export const beforeandafterSettings = widgetSettings(
+export const beforeAndAfterSettings = widgetSettings(
   readBeforeAndAfterOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

@@ -12,7 +12,6 @@ import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { NumberInput } from '@marketplace/design-system/number-input';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { Adding } from '@marketplace/interactions/adding-to-the-bag';
 import { BuyBoxOptions } from '../buy-box-options';
@@ -27,15 +26,7 @@ const NEWS_LASTS = 7000;
  */
 @Component({
   selector: 'purchase-buy-box-stacked',
-  imports: [
-    Adding,
-    Button,
-    Icon,
-    ListingTitlePipe,
-    NumberInput,
-    PriceLabel,
-    TextPipe,
-  ],
+  imports: [Adding, Button, Icon, NumberInput, PriceLabel, TextPipe],
   templateUrl: './buy-box-stacked.html',
   styles: `
     :host {

@@ -1,15 +1,14 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!known().length) {
-    <ds-empty-state
-      [heading]="'The seller hasn’t said where it can be brought' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [isEmpty]="!known().length"
+  empty="The seller hasn’t said where it can be brought"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="bar"
+>
+  <ng-template>
     <div class="view">
       <core-quick-check
         [question]="options.question | text"
@@ -19,12 +18,5 @@
         (asked)="check($event)"
       />
     </div>
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="bar" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

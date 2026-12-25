@@ -28,13 +28,13 @@ describe(CheckoutStore, () => {
   it('takes a step', async () => {
     const { store, orderFake } = createStore();
     const order = orderMother.build({ status: 'placed' });
-    orderFake.setOrders([order]);
+    orderFake.set([order]);
 
     await expect(store.move(order, 'paid')).resolves.toMatchObject({
       status: 'paid',
     });
 
-    expect(orderFake.getOrders()).toMatchObject([{ status: 'paid' }]);
+    expect(orderFake.all()).toMatchObject([{ status: 'paid' }]);
   });
 
   it('sends what somebody filled in, and says so', async () => {

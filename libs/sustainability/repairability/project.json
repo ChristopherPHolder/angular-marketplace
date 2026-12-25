@@ -1,8 +1,0 @@
-{
-  "name": "sustainability-repairability",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/sustainability/repairability",
-  "prefix": "sustainability",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:sustainability"]
-}

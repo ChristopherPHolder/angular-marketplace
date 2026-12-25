@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   DatePipe,
   MoneyPipe,
@@ -10,8 +11,12 @@ import { Navigation } from '@marketplace/core/navigation/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { Card } from '@marketplace/design-system/card';
-import { Listing, ListingDraft } from '@marketplace/entities/listing/model';
-import { ListingLabel, ListingPicture } from '@marketplace/entities/listing/ui';
+import {
+  Listing,
+  LISTING_KIND,
+  ListingDraft,
+} from '@marketplace/entities/listing/model';
+import { ListingPicture } from '@marketplace/entities/listing/ui';
 import { InventoryStore } from '@marketplace/selling/inventory/data-access';
 
 /** Something that was sold or is over: how it went, and a way to offer it again. */
@@ -22,7 +27,7 @@ import { InventoryStore } from '@marketplace/selling/inventory/data-access';
     Button,
     Card,
     DatePipe,
-    ListingLabel,
+    KindLabel,
     ListingPicture,
     MoneyPipe,
     NumberPipe,
@@ -32,6 +37,7 @@ import { InventoryStore } from '@marketplace/selling/inventory/data-access';
   styleUrl: './archived-listing.scss',
 })
 export class ArchivedListing {
+  protected readonly listingKind = LISTING_KIND;
   private readonly store = inject(InventoryStore);
   private readonly navigation = inject(Navigation);
 
@@ -48,7 +54,7 @@ export class ArchivedListing {
 
   protected async sellAnother(): Promise<void> {
     await this.work.run(async () => {
-      const { id } = await this.store.publish(draftLike(this.listing()));
+      const { id } = await this.store.add(draftLike(this.listing()));
       await this.navigation.open(`selling/editor/edit-a-listing/${id}`);
     });
   }

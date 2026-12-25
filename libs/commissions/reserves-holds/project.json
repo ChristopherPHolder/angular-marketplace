@@ -1,8 +1,0 @@
-{
-  "name": "commissions-reserves-holds",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/commissions/reserves-holds",
-  "prefix": "commissions",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:commissions"]
-}

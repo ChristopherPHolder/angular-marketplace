@@ -1,37 +1,40 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LiveStore } from '@marketplace/saleroom/live/data-access';
+import { LOT_VIEWS } from '@marketplace/entities/lot/ui';
 
-/**
- * The sale while it runs.
- * Only for people with `saleroom.live.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The sale while it runs. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('saleroom/live'),
-      permissionGuard('saleroom.live.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Live saleroom',
-        resolve: { page: pageLayout('saleroom/live/live-saleroom') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/live/feature-live-saleroom'))
-            .LiveSaleroomPage,
-      },
-      {
-        path: 'auctioneer-desk',
-        title: 'Auctioneer desk',
-        resolve: { page: pageLayout('saleroom/live/auctioneer-desk') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/live/feature-auctioneer-desk'))
-            .AuctioneerDeskPage,
-      },
-    ],
+    domain: 'saleroom/live',
+    access: 'permission',
+    store: LiveStore,
+    views: LOT_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'live-saleroom',
+      title: 'Live saleroom',
+      intro: 'The lot on the block, the bids, and what comes next.',
+      notes: [
+        {
+          heading: 'Bidding from home',
+          text: 'Your bid counts when you see it on the screen. Leave room for a slow connection.',
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'auctioneer-desk',
+      title: 'Auctioneer desk',
+      intro:
+        'What the person at the rostrum needs: the next lots and their reserves.',
+      notes: [
+        {
+          heading: 'Under the reserve',
+          text: 'Say clearly that the lot is not sold, and offer it afterwards.',
+        },
+      ],
+    },
+  ],
+);

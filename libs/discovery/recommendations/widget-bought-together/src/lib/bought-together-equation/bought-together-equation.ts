@@ -3,23 +3,13 @@ import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Checkbox } from '@marketplace/design-system/checkbox';
 import { Listing } from '@marketplace/entities/listing/model';
-import {
-  ListingPicture,
-  ListingTitlePipe,
-} from '@marketplace/entities/listing/ui';
+import { ListingPicture } from '@marketplace/entities/listing/ui';
 import { Money } from '@marketplace/toolkit/money';
 
 /** Picture plus picture is one price: quick to understand. */
 @Component({
   selector: 'discovery-bought-together-equation',
-  imports: [
-    Button,
-    Checkbox,
-    ListingPicture,
-    ListingTitlePipe,
-    MoneyPipe,
-    TextPipe,
-  ],
+  imports: [Button, Checkbox, ListingPicture, MoneyPipe, TextPipe],
   templateUrl: './bought-together-equation.html',
   styles: `
     ul {

@@ -1,8 +1,0 @@
-{
-  "name": "reporting-data-sources",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/reporting/data-sources",
-  "prefix": "reporting",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:reporting"]
-}

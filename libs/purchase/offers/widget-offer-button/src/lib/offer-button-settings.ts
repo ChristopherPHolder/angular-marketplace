@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readOfferButtonOptions } from './offer-button-options';
 
 /** What the studio asks about “Offer button”. */
-export const offerbuttonSettings = widgetSettings(readOfferButtonOptions, [
+export const offerButtonSettings = widgetSettings(readOfferButtonOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'Why one would', type: 'text' },
   {

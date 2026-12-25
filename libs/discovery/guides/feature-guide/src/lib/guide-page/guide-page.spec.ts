@@ -4,16 +4,16 @@ import {
   convertToParamMap,
   provideRouter,
 } from '@angular/router';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
-import { of } from 'rxjs';
 import { provideActionsFake } from '@marketplace/core/actions/testing';
 import { provideGuidesFakes } from '@marketplace/discovery/guides/testing';
-import { Guide, guideTitle } from '@marketplace/entities/guide/model';
+import { Guide, GUIDE_KIND } from '@marketplace/entities/guide/model';
 import {
   GuideRepositoryFake,
   guideMother,
 } from '@marketplace/entities/guide/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { of } from 'rxjs';
 import { GuidePage } from '../guide-page/guide-page';
 
 describe(GuidePage, () => {
@@ -21,9 +21,9 @@ describe(GuidePage, () => {
     openPage();
 
     expect(
-      (await screen.findAllByText(guideTitle(ONE))).length,
+      (await screen.findAllByText(GUIDE_KIND.titleOf(ONE))).length,
     ).toBeGreaterThan(0);
-    await expect.poll(() => document.title).toContain(guideTitle(ONE));
+    await expect.poll(() => document.title).toContain(GUIDE_KIND.titleOf(ONE));
   });
 
   it('has what an editor wrote, or the sections of an older one', async () => {
@@ -55,14 +55,14 @@ describe(GuidePage, () => {
     await userEvent.click(again);
 
     expect(
-      (await screen.findAllByText(guideTitle(ONE))).length,
+      (await screen.findAllByText(GUIDE_KIND.titleOf(ONE))).length,
     ).toBeGreaterThan(0);
   });
 
   it('leaves the record of it to those who work with it', async () => {
     openPage();
 
-    await screen.findAllByText(guideTitle(ONE));
+    await screen.findAllByText(GUIDE_KIND.titleOf(ONE));
     expect(screen.queryByText('Views')).toBeNull();
   });
 

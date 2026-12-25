@@ -1,39 +1,38 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SystemStore } from '@marketplace/operations/system/data-access';
 
-/**
- * Whether everything runs.
- * Only for people with `operations.system.view`.
- */
-export const routes: Routes = [
+/** Whether everything runs. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('operations.system.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Service status',
-        resolve: { page: pageLayout('operations/system/service-status') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/operations/system/feature-service-status'
-            )
-          ).ServiceStatusPage,
-      },
-      {
-        path: 'background-jobs',
-        title: 'Background jobs',
-        resolve: { page: pageLayout('operations/system/background-jobs') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/operations/system/feature-background-jobs'
-            )
-          ).BackgroundJobsPage,
-      },
-    ],
+    domain: 'operations/system',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: SystemStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'service-status',
+      title: 'Service status',
+      intro: 'What runs, and what doesn’t.',
+      columns: [
+        { name: 'service', label: 'Service', type: 'text' },
+        { name: 'state', label: 'State', type: 'text' },
+        { name: 'answers', label: 'Answers in', type: 'text' },
+        { name: 'since', label: 'Since', type: 'date' },
+      ],
+    },
+    {
+      page: 'own-list',
+      name: 'background-jobs',
+      title: 'Background jobs',
+      intro: 'What works while nobody looks.',
+      columns: [
+        { name: 'job', label: 'Job', type: 'text' },
+        { name: 'lastRun', label: 'Last run', type: 'date' },
+        { name: 'took', label: 'Took', type: 'text' },
+        { name: 'wentWell', label: 'Went well', type: 'yes' },
+      ],
+    },
+  ],
+);

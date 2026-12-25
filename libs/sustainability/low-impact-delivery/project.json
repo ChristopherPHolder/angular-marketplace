@@ -1,8 +1,0 @@
-{
-  "name": "sustainability-low-impact-delivery",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/sustainability/low-impact-delivery",
-  "prefix": "sustainability",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:sustainability"]
-}

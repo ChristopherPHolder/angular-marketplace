@@ -1,42 +1,77 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CostCentersStore } from '@marketplace/business/cost-centers/data-access';
 
-/**
- * Where costs belong.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Where costs belong. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('business/cost-centers'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Cost centers',
-        resolve: { page: pageLayout('business/cost-centers/cost-centers') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/business/cost-centers/feature-cost-centers'
-            )
-          ).CostCentersPage,
-      },
-      {
-        path: 'edit-a-cost-center',
-        title: 'Edit a cost center',
-        resolve: {
-          page: pageLayout('business/cost-centers/edit-a-cost-center'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/business/cost-centers/feature-edit-a-cost-center'
-            )
-          ).EditACostCenterPage,
-      },
-    ],
+    domain: 'business/cost-centers',
+    access: 'signed-in',
+    store: CostCentersStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'cost-centers',
+      title: 'Cost centers',
+      intro: 'Where each purchase is booked.',
+      columns: [
+        { name: 'costCenter', label: 'Cost center', type: 'text' },
+        { name: 'number', label: 'Number', type: 'number' },
+        { name: 'owner', label: 'Owner', type: 'text' },
+        { name: 'active', label: 'Active', type: 'yes' },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'edit-a-cost-center',
+      title: 'Edit a cost center',
+      intro: 'Name it, give it a number and an owner.',
+      submit: 'Save',
+      done: 'Saved. New orders use it.',
+      steps: [
+        {
+          name: 'Cost center',
+          schema: {
+            fields: [
+              {
+                name: 'name',
+                label: 'Name',
+                type: 'text',
+                required: true,
+                autocomplete: 'name',
+              },
+              {
+                name: 'number',
+                label: 'Number',
+                type: 'number',
+                required: true,
+                min: 1000,
+                max: 9999,
+              },
+              { name: 'owner', label: 'Owner', type: 'text', required: true },
+            ],
+          },
+        },
+        {
+          name: 'Limits',
+          schema: {
+            fields: [
+              {
+                name: 'warnPercent',
+                label: 'Warn at percent',
+                type: 'number',
+                min: 50,
+                max: 100,
+              },
+              {
+                name: 'openNewOrders',
+                label: 'Open for new orders',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

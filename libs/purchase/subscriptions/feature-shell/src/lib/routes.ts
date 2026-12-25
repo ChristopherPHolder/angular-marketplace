@@ -1,40 +1,29 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SubscriptionsStore } from '@marketplace/purchase/subscriptions/data-access';
+import { ORDER_VIEWS } from '@marketplace/entities/order/ui';
 
-/**
- * What comes again by itself.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What comes again by itself. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('purchase/subscriptions'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Subscriptions',
-        resolve: { page: pageLayout('purchase/subscriptions/subscriptions') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchase/subscriptions/feature-subscriptions'
-            )
-          ).SubscriptionsPage,
-      },
-      {
-        path: 'subscription/:id',
-        title: 'Subscription',
-        resolve: { page: pageLayout('purchase/subscriptions/subscription') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchase/subscriptions/feature-subscription'
-            )
-          ).SubscriptionPage,
-      },
-    ],
+    domain: 'purchase/subscriptions',
+    access: 'signed-in',
+    store: SubscriptionsStore,
+    views: ORDER_VIEWS,
+    oneByOne: true,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'subscriptions',
+      title: 'Subscriptions',
+      intro: 'What comes by itself, and when the next one is due.',
+    },
+    {
+      page: 'detail',
+      name: 'subscription',
+      title: 'Subscription',
+      related: { views: LISTING_VIEWS, all: 'listings' },
+    },
+  ],
+);

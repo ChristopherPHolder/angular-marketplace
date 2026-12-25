@@ -5,7 +5,6 @@ import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { LookbookOptions } from '../lookbook-options';
 
 /**
@@ -14,15 +13,7 @@ import { LookbookOptions } from '../lookbook-options';
  */
 @Component({
   selector: 'blocks-lookbook-collage',
-  imports: [
-    BlockHeading,
-    Button,
-    ListingTitlePipe,
-    MarketLink,
-    MediaImage,
-    MoneyPipe,
-    TextPipe,
-  ],
+  imports: [BlockHeading, Button, MarketLink, MediaImage, MoneyPipe, TextPipe],
   templateUrl: './lookbook-collage.html',
   styleUrl: './lookbook-collage.scss',
 })

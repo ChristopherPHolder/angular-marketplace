@@ -1,14 +1,14 @@
-@if (promotions.hasValue()) {
-  @if (!promotions.value().items.length) {
-    <ds-empty-state
-      [heading]="'Nothing is reduced at the moment' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
-    <strong>{{ promotions.value().items[0] | promotionTitle }}</strong>
+<core-widget-frame
+  [of]="promotions"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="promotions.hasValue() && !promotions.value().items.length"
+  empty="Nothing is reduced at the moment"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the promotions"
+  like="bar"
+>
+  <ng-template>
+    <strong>{{ promotions.value()!.items[0].name }}</strong>
     <div
       class="boxes"
       role="timer"
@@ -38,19 +38,12 @@
         {{ 'minutes' | text }}</span
       >
     </div>
-    @if (promotions.value().items[0]; as promotion) {
+    @if (promotions.value()!.items[0]; as promotion) {
       <p>
         <a dsLink coreMarketLink="discovery/deals/deals">{{
           options.link | text
         }}</a>
       </p>
     }
-  }
-} @else if (promotions.error()) {
-  <core-error-message
-    message="We couldn’t load the promotions"
-    (retry)="promotions.reload()"
-  />
-} @else {
-  <ds-loading-state like="bar" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

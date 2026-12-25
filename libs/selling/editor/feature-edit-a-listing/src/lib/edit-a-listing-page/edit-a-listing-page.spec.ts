@@ -32,14 +32,14 @@ describe(EditAListingPage, () => {
     const { listingFake } = openPage();
     await rename('Town bike, blue');
     // Somebody bought it in the meantime.
-    listingFake.setListings([{ ...bike, quantity: 0 }]);
+    listingFake.set([{ ...bike, quantity: 0 }]);
 
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(await screen.findByText('Everything is saved')).toBeInstanceOf(
       HTMLElement,
     );
-    expect(listingFake.getListings()).toMatchObject([
+    expect(listingFake.all()).toMatchObject([
       { title: 'Town bike, blue', quantity: 0 },
     ]);
   });
@@ -78,7 +78,7 @@ describe(EditAListingPage, () => {
     );
 
     await expect
-      .poll(() => listingFake.getListings())
+      .poll(() => listingFake.all())
       .toMatchObject([{ title: 'Bicycle', status: 'review' }]);
   });
 

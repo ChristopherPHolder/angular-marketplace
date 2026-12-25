@@ -3,12 +3,11 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
 import { Category } from '@marketplace/entities/category/model';
-import { CategoryTitlePipe } from '@marketplace/entities/category/ui';
 
 /** Only the words, below each other. */
 @Component({
   selector: 'search-suggestions-text',
-  imports: [CategoryTitlePipe, Icon, Link, MarketLink],
+  imports: [Icon, Link, MarketLink],
   template: `<ul>
     @for (word of words(); track word) {
       <li>
@@ -27,7 +26,7 @@ import { CategoryTitlePipe } from '@marketplace/entities/category/ui';
           dsLink
           look="quiet"
           [coreMarketLink]="'discovery/categories/category/' + category.id"
-          >{{ category | categoryTitle }}</a
+          >{{ category.name }}</a
         >
       </li>
     }

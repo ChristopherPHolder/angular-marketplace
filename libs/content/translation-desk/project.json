@@ -1,8 +1,0 @@
-{
-  "name": "content-translation-desk",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/content/translation-desk",
-  "prefix": "content",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:content"]
-}

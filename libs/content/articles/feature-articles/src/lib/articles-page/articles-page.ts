@@ -10,6 +10,7 @@ import {
   ARTICLES_ON_A_PAGE,
   ArticleStore,
 } from '@marketplace/content/articles/data-access';
+import { ArticleMarks } from '@marketplace/content/articles/ui';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
@@ -45,14 +46,13 @@ import { Dialog } from '@marketplace/design-system/dialog';
 import { Icon } from '@marketplace/design-system/icon';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  Article,
+  ARTICLE_KIND,
   ARTICLE_KIND_OPTIONS,
   ARTICLE_STAGE_OPTIONS,
   ARTICLE_STATUSES,
-  Article,
-  canArticleBecome,
   hasUnpublishedChanges,
 } from '@marketplace/entities/article/model';
-import { ArticleMarks } from '@marketplace/content/articles/ui';
 import { NewArticle } from '../new-article/new-article';
 
 type Step = 'published' | 'archived';
@@ -261,5 +261,5 @@ function canTake(article: Article, step: Step): boolean {
   if (article.status === step) {
     return step === 'published' && hasUnpublishedChanges(article);
   }
-  return canArticleBecome(article, step);
+  return ARTICLE_KIND.canBecome(article, step);
 }

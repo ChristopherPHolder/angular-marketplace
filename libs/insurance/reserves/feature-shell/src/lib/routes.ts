@@ -1,78 +1,118 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { CLAIM_VIEWS } from '@marketplace/entities/claim/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ReservesStore } from '@marketplace/insurance/reserves/data-access';
+import { LEDGER_ENTRY_VIEWS } from '@marketplace/entities/ledger-entry/ui';
 
-/**
- * Money set aside for claims not yet paid.
- * Only for people with `insurance.reserves.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Money set aside for claims not yet paid. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('insurance/reserves'),
-      permissionGuard('insurance.reserves.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Claim reserves',
-        resolve: { page: pageLayout('insurance/reserves/claim-reserves') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/reserves/feature-claim-reserves'
-            )
-          ).ClaimReservesPage,
-      },
-      {
-        path: 'claim-reserve/:id',
-        title: 'Claim reserve',
-        resolve: { page: pageLayout('insurance/reserves/claim-reserve') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/reserves/feature-claim-reserve'
-            )
-          ).ClaimReservePage,
-      },
-      {
-        path: 'adjust-a-reserve',
-        title: 'Adjust a reserve',
-        resolve: { page: pageLayout('insurance/reserves/adjust-a-reserve') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/reserves/feature-adjust-a-reserve'
-            )
-          ).AdjustAReservePage,
-      },
-      {
-        path: 'reserve-development',
-        title: 'Reserve development',
-        resolve: { page: pageLayout('insurance/reserves/reserve-development') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/reserves/feature-reserve-development'
-            )
-          ).ReserveDevelopmentPage,
-      },
-      {
-        path: 'close-a-reserve-period',
-        title: 'Close a reserve period',
-        resolve: {
-          page: pageLayout('insurance/reserves/close-a-reserve-period'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/reserves/feature-close-a-reserve-period'
-            )
-          ).CloseAReservePeriodPage,
-      },
-    ],
+    domain: 'insurance/reserves',
+    access: 'permission',
+    store: ReservesStore,
+    views: LEDGER_ENTRY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'claim-reserves',
+      title: 'Claim reserves',
+      intro: 'What is set aside, claim by claim.',
+      views: CLAIM_VIEWS,
+      all: 'claims',
+    },
+    {
+      page: 'detail',
+      name: 'claim-reserve',
+      title: 'Claim reserve',
+    },
+    {
+      page: 'ask',
+      name: 'adjust-a-reserve',
+      title: 'Adjust a reserve',
+      intro: 'Keep the estimate honest as facts arrive.',
+      submit: 'Adjust it',
+      done: 'The reserve is updated and logged.',
+      steps: [
+        {
+          name: 'Reserve',
+          schema: {
+            fields: [
+              {
+                name: 'claimNumber',
+                label: 'Claim number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newAmount',
+                label: 'New amount',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 10000000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Why',
+          schema: {
+            fields: [
+              {
+                name: 'ground',
+                label: 'Ground',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'New evidence',
+                  'Assessor report',
+                  'Settlement talks',
+                  'Claim closed',
+                ]),
+              },
+              { name: 'note', label: 'Note', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'reserve-development',
+      title: 'Reserve development',
+      intro: 'How early estimates compare with what was paid.',
+      views: CLAIM_VIEWS,
+      all: 'claims',
+    },
+    {
+      page: 'ask',
+      name: 'close-a-reserve-period',
+      title: 'Close a reserve period',
+      intro: 'Freeze the figures for the books.',
+      submit: 'Close the period',
+      done: 'The period is locked.',
+      steps: [
+        {
+          name: 'Period',
+          schema: {
+            fields: [
+              { name: 'ends', label: 'Ends on', type: 'date', required: true },
+              {
+                name: 'checkedBy',
+                label: 'Checked by',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'allLargeClaims',
+                label: 'All large claims reviewed',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

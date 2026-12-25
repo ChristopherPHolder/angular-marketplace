@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PlaceMap } from '@marketplace/core/maps/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import {
   PickupPointsOptions,
@@ -11,18 +12,9 @@ import { PickupPointsPoint } from '../pickup-points-point';
 /** Where parcels can wait for people who aren’t at home. */
 @Component({
   selector: 'orders-pickup-points-widget',
-  imports: [PlaceMap, TextPipe],
+  imports: [PlaceMap, TextPipe, WidgetFrame],
   templateUrl: './pickup-points-widget.html',
   styles: `
-    :host {
-      display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
-    }
     ul {
       margin: 0;
       padding: 0;

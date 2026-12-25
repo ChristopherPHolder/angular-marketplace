@@ -1,87 +1,129 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { CONVERSATION_VIEWS } from '@marketplace/entities/conversation/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AccountContactsStore } from '@marketplace/organization/account-contacts/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * The people on both sides of the relationship.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The people on both sides of the relationship. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('organization/account-contacts'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Account contacts',
-        resolve: {
-          page: pageLayout('organization/account-contacts/account-contacts'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/account-contacts/feature-account-contacts'
-            )
-          ).AccountContactsPage,
-      },
-      {
-        path: 'account-contact/:id',
-        title: 'Account contact',
-        resolve: {
-          page: pageLayout('organization/account-contacts/account-contact'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/account-contacts/feature-account-contact'
-            )
-          ).AccountContactPage,
-      },
-      {
-        path: 'add-a-contact',
-        title: 'Add a contact',
-        resolve: {
-          page: pageLayout('organization/account-contacts/add-a-contact'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/account-contacts/feature-add-a-contact'
-            )
-          ).AddAContactPage,
-      },
-      {
-        path: 'relationship-overview',
-        title: 'Relationship overview',
-        resolve: {
-          page: pageLayout(
-            'organization/account-contacts/relationship-overview',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/account-contacts/feature-relationship-overview'
-            )
-          ).RelationshipOverviewPage,
-      },
-      {
-        path: 'message-an-account-team',
-        title: 'Message an account team',
-        resolve: {
-          page: pageLayout(
-            'organization/account-contacts/message-an-account-team',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/account-contacts/feature-message-an-account-team'
-            )
-          ).MessageAnAccountTeamPage,
-      },
-    ],
+    domain: 'organization/account-contacts',
+    access: 'signed-in',
+    store: AccountContactsStore,
+    views: USER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'account-contacts',
+      title: 'Account contacts',
+      intro: 'Who to call for orders, bills and problems.',
+    },
+    {
+      page: 'detail',
+      name: 'account-contact',
+      title: 'Account contact',
+    },
+    {
+      page: 'ask',
+      name: 'add-a-contact',
+      title: 'Add a contact',
+      intro: 'Tell us whom to reach for what.',
+      submit: 'Add them',
+      done: 'The contact is added.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Contact',
+          schema: {
+            fields: [
+              {
+                name: 'fullName',
+                label: 'Full name',
+                type: 'text',
+                required: true,
+                autocomplete: 'name',
+              },
+              {
+                name: 'eMail',
+                label: 'E-mail',
+                type: 'email',
+                required: true,
+                autocomplete: 'email',
+              },
+              {
+                name: 'phone',
+                label: 'Phone',
+                type: 'phone',
+                autocomplete: 'tel',
+              },
+              {
+                name: 'responsible',
+                label: 'Responsible for',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Orders',
+                  'Invoices',
+                  'Deliveries',
+                  'Contracts',
+                  'Escalations',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'relationship-overview',
+      title: 'Relationship overview',
+      intro: 'Recent conversations and open points with your account team.',
+      views: CONVERSATION_VIEWS,
+      all: 'conversations',
+      notes: [
+        {
+          heading: 'One thread',
+          text: 'Keeping one topic per conversation makes it easy to find again.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'message-an-account-team',
+      title: 'Message an account team',
+      intro: 'Ask the people who know your account.',
+      submit: 'Send the message',
+      done: 'Sent. The team answers within a working day.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Message',
+          schema: {
+            fields: [
+              {
+                name: 'subject',
+                label: 'Subject',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'urgency',
+                label: 'Urgency',
+                type: 'choice',
+                options: toOptions(['Normal', 'Soon', 'Today']),
+              },
+              {
+                name: 'message',
+                label: 'Your message',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

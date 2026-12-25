@@ -1,46 +1,26 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Picture } from '@marketplace/core/media/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
+import { PictureMosaic, PictureStrip } from '@marketplace/core/media/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Lightbox } from '@marketplace/design-system/lightbox';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
-import { ReviewPhotosMosaic } from '../review-photos-mosaic/review-photos-mosaic';
 import {
   ReviewPhotosOptions,
   readReviewPhotosOptions,
 } from '../review-photos-options';
-import { ReviewPhotosStrip } from '../review-photos-strip/review-photos-strip';
 
 /** What buyers photographed at home. */
 @Component({
   selector: 'listing-review-photos-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    Lightbox,
-    LoadingState,
-    ReviewPhotosMosaic,
-    ReviewPhotosStrip,
-    TextPipe,
-  ],
+  imports: [Lightbox, PictureMosaic, PictureStrip, TextPipe, WidgetFrame],
   templateUrl: './review-photos-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((reviews.hasValue() && !pictures().length))`,
-  },
 })
 export class ReviewPhotosWidget {
   private readonly widget = injectWidget<ReviewPhotosOptions>();

@@ -1,11 +1,12 @@
 import { Component, computed, input } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Avatar } from '@marketplace/design-system/avatar';
 import { Image } from '@marketplace/design-system/image';
 import { Listing } from '@marketplace/entities/listing/model';
 import { ListingCollection } from '@marketplace/entities/listing/ui';
-import { Seller } from '@marketplace/entities/seller/model';
-import { SellerHighlight, SellerLabel } from '@marketplace/entities/seller/ui';
+import { Seller, SELLER_KIND } from '@marketplace/entities/seller/model';
+import { SellerHighlight } from '@marketplace/entities/seller/ui';
 import { DevicePreview } from '@marketplace/selling/parts/ui';
 import { ShopfrontAnswers } from '@marketplace/selling/shopfront/util';
 
@@ -16,15 +17,16 @@ import { ShopfrontAnswers } from '@marketplace/selling/shopfront/util';
     Avatar,
     DevicePreview,
     Image,
+    KindLabel,
     ListingCollection,
     SellerHighlight,
-    SellerLabel,
     TextPipe,
   ],
   templateUrl: './shopfront-preview.html',
   styleUrl: './shopfront-preview.scss',
 })
 export class ShopfrontPreview {
+  protected readonly sellerKind = SELLER_KIND;
   readonly seller = input.required<Seller>();
   readonly answers = input.required<ShopfrontAnswers>();
   readonly featured = input<readonly Listing[]>([]);

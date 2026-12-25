@@ -1,8 +1,0 @@
-{
-  "name": "seller-relations-interventions",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/seller-relations/interventions",
-  "prefix": "seller-relations",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:seller-relations"]
-}

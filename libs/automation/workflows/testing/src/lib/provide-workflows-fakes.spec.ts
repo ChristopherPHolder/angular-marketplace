@@ -8,7 +8,7 @@ describe(provideWorkflowsFakes, () => {
   it('starts with a few workflows', () => {
     const { repository } = setUp();
 
-    expect(repository.getWorkflows()).toHaveLength(6);
+    expect(repository.all()).toHaveLength(6);
   });
 
   it('publishes among them', async () => {
@@ -16,7 +16,7 @@ describe(provideWorkflowsFakes, () => {
 
     const { version } = await store.publish('demo:1', 'Better');
 
-    expect(repository.getWorkflows()[0]).toMatchObject({
+    expect(repository.all()[0]).toMatchObject({
       version,
       versions: expect.arrayContaining([
         expect.objectContaining({ note: 'Better' }),

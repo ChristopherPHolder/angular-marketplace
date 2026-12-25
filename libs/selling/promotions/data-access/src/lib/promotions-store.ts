@@ -1,12 +1,6 @@
-import {
-  ResourceRef,
-  Service,
-  Signal,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
+import { ResourceRef, Service, inject } from '@angular/core';
+import { KindStore } from '@marketplace/core/kinds/data-access';
+import { ListRequest, Page } from '@marketplace/core/api/util';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
   PromotionLoader,
@@ -21,37 +15,15 @@ import { InventoryStore } from '@marketplace/selling/inventory/data-access';
 
 /** What a seller gives, and to what it applies. The market's own promotions aren't among them. */
 @Service()
-export class PromotionsStore {
-  private readonly loader = inject(PromotionLoader);
-  private readonly repository = inject(PromotionRepository);
+export class PromotionsStore extends KindStore<Promotion, PromotionDraft> {
+  protected readonly domain = 'selling/promotions';
+  protected readonly loader = inject(PromotionLoader);
+  protected readonly repository = inject(PromotionRepository);
+  protected override readonly always = { side: 'selling' } as const;
   private readonly inventory = inject(InventoryStore);
-  private readonly version = signal(0);
-
-  /** The seller's own, a page at a time. Loads again when something changed here. */
-  list(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Promotion> | undefined> {
-    const found = this.loader.list(() => {
-      const asked = request();
-      return asked && { ...asked, side: 'selling' };
-    });
-    return reloadOn(found, this.version);
-  }
-
-  one(id: () => string | undefined): ResourceRef<Promotion | undefined> {
-    return this.loader.one(id);
-  }
-
-  /** How many there are, such as `count({ status: 'draft' })`. */
-  count(
-    filters: Readonly<Record<string, string>> = {},
-  ): Signal<number | undefined> {
-    const page = this.list(() => ({ filters, pageSize: 1 }));
-    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
-  }
 
   /** Whoever starts one early means now, not its first day. */
-  async move(
+  override async move(
     { id, startsAt }: Promotion,
     status: PromotionStatus,
     now = new Date(),
@@ -61,21 +33,6 @@ export class PromotionsStore {
       status,
       ...(isEarly && { startsAt: now.toISOString() }),
     });
-  }
-
-  async create(draft: PromotionDraft): Promise<Promotion> {
-    const promotion = await this.repository.create(draft);
-    this.refresh();
-    return promotion;
-  }
-
-  async change(
-    id: string,
-    changes: Partial<PromotionDraft>,
-  ): Promise<Promotion> {
-    const promotion = await this.repository.change(id, changes);
-    this.refresh();
-    return promotion;
   }
 
   /**
@@ -89,19 +46,10 @@ export class PromotionsStore {
     return promotion;
   }
 
-  async remove(id: string): Promise<void> {
-    await this.repository.remove(id);
-    this.refresh();
-  }
-
   /** What the seller has on offer, to see what a promotion does to it. */
   listings(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
     return this.inventory.list(request);
-  }
-
-  private refresh(): void {
-    this.version.update((version) => version + 1);
   }
 }

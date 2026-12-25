@@ -1,26 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/learning/home/data-access';
+import { COURSE_VIEWS } from '@marketplace/entities/course/ui';
 
-/**
- * Learning to sell, buy and run a business here.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Learning to sell, buy and run a business here. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('learning/home'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Learning home',
-        resolve: { page: pageLayout('learning/home/learning-home') },
-        loadComponent: async () =>
-          (await import('@marketplace/learning/home/feature-learning-home'))
-            .LearningHomePage,
-      },
-    ],
+    domain: 'learning/home',
+    access: 'signed-in',
+    store: HomeStore,
+    views: COURSE_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'learning-home',
+      title: 'Learning home',
+      intro: 'What you were doing, and what is new to learn.',
+    },
+  ],
+);

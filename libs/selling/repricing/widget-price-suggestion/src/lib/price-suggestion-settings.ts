@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPriceSuggestionOptions } from './price-suggestion-options';
 
 /** What the studio asks about “Price suggestion”. */
-export const pricesuggestionSettings = widgetSettings(
+export const priceSuggestionSettings = widgetSettings(
   readPriceSuggestionOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

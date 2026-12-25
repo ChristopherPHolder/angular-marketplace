@@ -1,86 +1,110 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DashboardsStudioStore } from '@marketplace/reporting/dashboards-studio/data-access';
+import { REPORT_VIEWS } from '@marketplace/entities/report/ui';
 
-/**
- * Screens made of several reports.
- * Only for people with `reporting.dashboards-studio.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Screens made of several reports. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('reporting/dashboards-studio'),
-      permissionGuard('reporting.dashboards-studio.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Custom dashboards',
-        resolve: {
-          page: pageLayout('reporting/dashboards-studio/custom-dashboards'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/dashboards-studio/feature-custom-dashboards'
-            )
-          ).CustomDashboardsPage,
-      },
-      {
-        path: 'custom-dashboard/:id',
-        title: 'Custom dashboard',
-        resolve: {
-          page: pageLayout('reporting/dashboards-studio/custom-dashboard'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/dashboards-studio/feature-custom-dashboard'
-            )
-          ).CustomDashboardPage,
-      },
-      {
-        path: 'design-a-dashboard',
-        title: 'Design a dashboard',
-        resolve: {
-          page: pageLayout('reporting/dashboards-studio/design-a-dashboard'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/dashboards-studio/feature-design-a-dashboard'
-            )
-          ).DesignADashboardPage,
-      },
-      {
-        path: 'dashboard-adoption',
-        title: 'Dashboard adoption',
-        resolve: {
-          page: pageLayout('reporting/dashboards-studio/dashboard-adoption'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/dashboards-studio/feature-dashboard-adoption'
-            )
-          ).DashboardAdoptionPage,
-      },
-      {
-        path: 'share-a-dashboard',
-        title: 'Share a dashboard',
-        resolve: {
-          page: pageLayout('reporting/dashboards-studio/share-a-dashboard'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/dashboards-studio/feature-share-a-dashboard'
-            )
-          ).ShareADashboardPage,
-      },
-    ],
+    domain: 'reporting/dashboards-studio',
+    access: 'permission',
+    store: DashboardsStudioStore,
+    views: REPORT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'custom-dashboards',
+      title: 'Custom dashboards',
+      intro: 'Dashboards you and your team built.',
+    },
+    {
+      page: 'detail',
+      name: 'custom-dashboard',
+      title: 'Custom dashboard',
+    },
+    {
+      page: 'ask',
+      name: 'design-a-dashboard',
+      title: 'Design a dashboard',
+      intro: 'Choose what somebody should see first.',
+      submit: 'Save the dashboard',
+      done: 'The dashboard is saved.',
+      steps: [
+        {
+          name: 'Dashboard',
+          schema: {
+            fields: [
+              { name: 'title', label: 'Title', type: 'text', required: true },
+              {
+                name: 'reportsShow',
+                label: 'Reports to show',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Layout',
+          schema: {
+            fields: [
+              {
+                name: 'tilesPerRow',
+                label: 'Tiles per row',
+                type: 'choice',
+                options: toOptions(['2', '3', '4']),
+              },
+              {
+                name: 'refreshEvery',
+                label: 'Refresh every',
+                type: 'choice',
+                options: toOptions(['5 minutes', 'Hour', 'Day']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'dashboard-adoption',
+      title: 'Dashboard adoption',
+      intro: 'Who looks at which dashboard.',
+    },
+    {
+      page: 'ask',
+      name: 'share-a-dashboard',
+      title: 'Share a dashboard',
+      intro: 'Give colleagues the same picture.',
+      submit: 'Share it',
+      done: 'They have the link and the right to view.',
+      steps: [
+        {
+          name: 'Share',
+          schema: {
+            fields: [
+              {
+                name: 'dashboardTitle',
+                label: 'Dashboard title',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'eMailAddresses',
+                label: 'With e-mail addresses',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'theyMayChange',
+                label: 'They may change it',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

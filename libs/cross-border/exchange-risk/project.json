@@ -1,8 +1,0 @@
-{
-  "name": "cross-border-exchange-risk",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/cross-border/exchange-risk",
-  "prefix": "cross-border",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:cross-border"]
-}

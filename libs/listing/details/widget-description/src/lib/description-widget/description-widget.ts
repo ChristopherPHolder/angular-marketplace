@@ -1,9 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import {
   DescriptionOptions,
@@ -14,22 +11,13 @@ import { DescriptionView } from '../description-view/description-view';
 /** What the seller wrote about it, in their own words. */
 @Component({
   selector: 'listing-description-widget',
-  imports: [DescriptionView, EmptyState, ErrorMessage, LoadingState, TextPipe],
+  imports: [DescriptionView, WidgetFrame],
   templateUrl: './description-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !listing.value().description))`,
-  },
 })
 export class DescriptionWidget {
   private readonly widget = injectWidget<DescriptionOptions>();

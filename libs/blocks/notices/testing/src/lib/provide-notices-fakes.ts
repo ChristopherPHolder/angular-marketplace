@@ -29,9 +29,7 @@ export function provideNoticesFakes(
     provideMarket({ market: 'wheels', name: 'Wheels' }),
     provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
-      );
+      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
     }),
   ]);
 }

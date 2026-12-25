@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readCollectionGridOptions } from './collection-grid-options';
 
 /** What the studio asks about “Collection grid”. */
-export const collectiongridSettings = widgetSettings(
+export const collectionGridSettings = widgetSettings(
   readCollectionGridOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

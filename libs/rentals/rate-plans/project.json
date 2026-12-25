@@ -1,8 +1,0 @@
-{
-  "name": "rentals-rate-plans",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/rentals/rate-plans",
-  "prefix": "rentals",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:rentals"]
-}

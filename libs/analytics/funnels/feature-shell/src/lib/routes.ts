@@ -1,33 +1,33 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { FunnelsStore } from '@marketplace/analytics/funnels/data-access';
+import { METRIC_VIEWS } from '@marketplace/entities/metric/ui';
 
-/**
- * Step by step to a sale.
- * Only for people with `analytics.funnels.view`.
- */
-export const routes: Routes = [
+/** Step by step to a sale. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('analytics.funnels.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Funnels',
-        resolve: { page: pageLayout('analytics/funnels/funnels') },
-        loadComponent: async () =>
-          (await import('@marketplace/analytics/funnels/feature-funnels'))
-            .FunnelsPage,
-      },
-      {
-        path: 'funnel/:id',
-        title: 'Funnel',
-        resolve: { page: pageLayout('analytics/funnels/funnel') },
-        loadComponent: async () =>
-          (await import('@marketplace/analytics/funnels/feature-funnel'))
-            .FunnelPage,
-      },
-    ],
+    domain: 'analytics/funnels',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: FunnelsStore,
+    views: METRIC_VIEWS,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'funnels',
+      title: 'Funnels',
+      intro: 'The ways through your market.',
+      columns: [
+        { name: 'funnel', label: 'Funnel', type: 'text' },
+        { name: 'steps', label: 'Steps', type: 'number' },
+        { name: 'getThrough', label: 'Get through', type: 'text' },
+        { name: 'changed', label: 'Changed', type: 'date' },
+      ],
+    },
+    {
+      page: 'detail',
+      name: 'funnel',
+      title: 'Funnel',
+    },
+  ],
+);

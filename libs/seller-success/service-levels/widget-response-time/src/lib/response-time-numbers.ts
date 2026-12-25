@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface ResponseTimeNumbers {
   readonly hours: number;
@@ -31,6 +31,10 @@ export const RESPONSE_TIME_FIELDS: readonly PlayedNumber<
     step: 1,
   },
 ];
+
+export const RESPONSE_TIME_OUTCOMES: readonly Outcome<
+  keyof ResponseTimeResult
+>[] = [{ name: 'total', label: 'Hours spent waiting' }];
 
 /** Works out what the numbers come to. */
 export function workOutResponseTime({

@@ -18,10 +18,10 @@
         {{ '{count} min' | text: { count: one.minutes } }}</span
       >
       @if ($first) {
-        <h1>{{ one | guideTitle }}</h1>
+        <h1>{{ one.title }}</h1>
         <span class="summary">{{ one.summary }}</span>
       } @else {
-        <h2>{{ one | guideTitle }}</h2>
+        <h2>{{ one.title }}</h2>
       }
     </a>
   }

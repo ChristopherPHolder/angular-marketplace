@@ -1,78 +1,56 @@
 # venues
 
-One library with these parts. Import each by its own path, such as `@marketplace/venues/home/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/venues/box-office/data-access`.
 
-- `home/feature-shell`: Plan events, sell places and let people in (home). The routes.
-- `home/feature-events-today`: Plan events, sell places and let people in (home). The "events today" page.
-- `home/data-access`: Plan events, sell places and let people in (home). Loads, keeps and changes it.
-- `events/util`: Plan events, sell places and let people in (events). Types and plain functions.
-- `events/feature-shell`: Plan events, sell places and let people in (events). The routes.
-- `events/feature-events`: Plan events, sell places and let people in (events). The "events" page.
-- `events/feature-event-page`: Plan events, sell places and let people in (events). The "event page" page.
-- `events/feature-plan-an-event`: Plan events, sell places and let people in (events). The "plan an event" page.
-- `events/ui`: Plan events, sell places and let people in (events). How it looks.
-- `events/data-access`: Plan events, sell places and let people in (events). Loads, keeps and changes it.
-- `halls/util`: Plan events, sell places and let people in (halls). Types and plain functions.
-- `halls/feature-shell`: Plan events, sell places and let people in (halls). The routes.
-- `halls/feature-halls`: Plan events, sell places and let people in (halls). The "halls" page.
-- `halls/feature-hall`: Plan events, sell places and let people in (halls). The "hall" page.
-- `halls/feature-seating-plan-editor`: Plan events, sell places and let people in (halls). The "seating plan editor" page.
-- `halls/ui`: Plan events, sell places and let people in (halls). How it looks.
-- `halls/data-access`: Plan events, sell places and let people in (halls). Loads, keeps and changes it.
-- `halls/testing`: Plan events, sell places and let people in (halls). Fakes and sample data for tests.
-- `price-plans/util`: Plan events, sell places and let people in (price plans). Types and plain functions.
-- `price-plans/feature-shell`: Plan events, sell places and let people in (price plans). The routes.
-- `price-plans/feature-price-plans`: Plan events, sell places and let people in (price plans). The "price plans" page.
-- `price-plans/feature-price-plan-editor`: Plan events, sell places and let people in (price plans). The "price plan editor" page.
-- `price-plans/widget-places-left`: Plan events, sell places and let people in (price plans). The "places left" widget.
-- `price-plans/data-access`: Plan events, sell places and let people in (price plans). Loads, keeps and changes it.
-- `holds/util`: Plan events, sell places and let people in (holds). Types and plain functions.
-- `holds/feature-shell`: Plan events, sell places and let people in (holds). The routes.
-- `holds/feature-held-places`: Plan events, sell places and let people in (holds). The "held places" page.
-- `holds/feature-hold-places`: Plan events, sell places and let people in (holds). The "hold places" page.
-- `holds/data-access`: Plan events, sell places and let people in (holds). Loads, keeps and changes it.
-- `guest-lists/feature-shell`: Plan events, sell places and let people in (guest lists). The routes.
-- `guest-lists/feature-guest-list`: Plan events, sell places and let people in (guest lists). The "guest list" page.
-- `guest-lists/feature-invite-guests`: Plan events, sell places and let people in (guest lists). The "invite guests" page.
-- `guest-lists/data-access`: Plan events, sell places and let people in (guest lists). Loads, keeps and changes it.
-- `box-office/util`: Plan events, sell places and let people in (box office). Types and plain functions.
-- `box-office/feature-shell`: Plan events, sell places and let people in (box office). The routes.
+- `box-office/data-access`: Plan events, sell places and let people in (box office). Loads, keeps and changes it.
 - `box-office/feature-box-office`: Plan events, sell places and let people in (box office). The "box office" page.
 - `box-office/feature-sell-at-the-door`: Plan events, sell places and let people in (box office). The "sell at the door" page.
-- `box-office/data-access`: Plan events, sell places and let people in (box office). Loads, keeps and changes it.
-- `entry/feature-shell`: Plan events, sell places and let people in (entry). The routes.
-- `entry/feature-ticket-check`: Plan events, sell places and let people in (entry). The "ticket check" page.
-- `entry/feature-entry-gates`: Plan events, sell places and let people in (entry). The "entry gates" page.
-- `entry/widget-people-inside`: Plan events, sell places and let people in (entry). The "people inside" widget.
-- `entry/data-access`: Plan events, sell places and let people in (entry). Loads, keeps and changes it.
-- `entry/testing`: Plan events, sell places and let people in (entry). Fakes and sample data for tests.
-- `programs/feature-shell`: Plan events, sell places and let people in (programs). The routes.
-- `programs/feature-program`: Plan events, sell places and let people in (programs). The "program" page.
-- `programs/feature-program-editor`: Plan events, sell places and let people in (programs). The "program editor" page.
-- `programs/data-access`: Plan events, sell places and let people in (programs). Loads, keeps and changes it.
-- `programs/testing`: Plan events, sell places and let people in (programs). Fakes and sample data for tests.
-- `speakers/feature-shell`: Plan events, sell places and let people in (speakers). The routes.
-- `speakers/feature-speakers`: Plan events, sell places and let people in (speakers). The "speakers" page.
-- `speakers/feature-speaker`: Plan events, sell places and let people in (speakers). The "speaker" page.
-- `speakers/feature-call-for-talks`: Plan events, sell places and let people in (speakers). The "call for talks" page.
-- `speakers/data-access`: Plan events, sell places and let people in (speakers). Loads, keeps and changes it.
-- `speakers/testing`: Plan events, sell places and let people in (speakers). Fakes and sample data for tests.
-- `crew/feature-shell`: Plan events, sell places and let people in (crew). The routes.
-- `crew/feature-crew-plan`: Plan events, sell places and let people in (crew). The "crew plan" page.
-- `crew/feature-crew-briefing`: Plan events, sell places and let people in (crew). The "crew briefing" page.
+- `box-office/feature-shell`: Plan events, sell places and let people in (box office). The routes.
+- `box-office/util`: Plan events, sell places and let people in (box office). Types and plain functions.
 - `crew/data-access`: Plan events, sell places and let people in (crew). Loads, keeps and changes it.
-- `exhibitors/feature-shell`: Plan events, sell places and let people in (exhibitors). The routes.
-- `exhibitors/feature-exhibitors`: Plan events, sell places and let people in (exhibitors). The "exhibitors" page.
-- `exhibitors/feature-exhibitor`: Plan events, sell places and let people in (exhibitors). The "exhibitor" page.
-- `exhibitors/feature-stand-planner`: Plan events, sell places and let people in (exhibitors). The "stand planner" page.
+- `crew/feature-shell`: Plan events, sell places and let people in (crew). The routes.
+- `entry/data-access`: Plan events, sell places and let people in (entry). Loads, keeps and changes it.
+- `entry/feature-shell`: Plan events, sell places and let people in (entry). The routes.
+- `entry/testing`: Plan events, sell places and let people in (entry). Fakes and sample data for tests.
+- `entry/widget-people-inside`: Plan events, sell places and let people in (entry). The "people inside" widget.
+- `events/data-access`: Plan events, sell places and let people in (events). Loads, keeps and changes it.
+- `events/feature-event-page`: Plan events, sell places and let people in (events). The "event page" page.
+- `events/feature-events`: Plan events, sell places and let people in (events). The "events" page.
+- `events/feature-plan-an-event`: Plan events, sell places and let people in (events). The "plan an event" page.
+- `events/feature-shell`: Plan events, sell places and let people in (events). The routes.
+- `events/ui`: Plan events, sell places and let people in (events). How it looks.
+- `events/util`: Plan events, sell places and let people in (events). Types and plain functions.
 - `exhibitors/data-access`: Plan events, sell places and let people in (exhibitors). Loads, keeps and changes it.
-- `seasons/feature-shell`: Plan events, sell places and let people in (seasons). The routes.
-- `seasons/feature-season-tickets`: Plan events, sell places and let people in (seasons). The "season tickets" page.
-- `seasons/feature-season-ticket`: Plan events, sell places and let people in (seasons). The "season ticket" page.
-- `seasons/feature-set-up-a-season-ticket`: Plan events, sell places and let people in (seasons). The "set up a season ticket" page.
-- `seasons/data-access`: Plan events, sell places and let people in (seasons). Loads, keeps and changes it.
-- `resale/feature-shell`: Plan events, sell places and let people in (resale). The routes.
-- `resale/feature-tickets-for-resale`: Plan events, sell places and let people in (resale). The "tickets for resale" page.
-- `resale/feature-offer-my-ticket`: Plan events, sell places and let people in (resale). The "offer my ticket" page.
+- `exhibitors/feature-shell`: Plan events, sell places and let people in (exhibitors). The routes.
+- `guest-lists/data-access`: Plan events, sell places and let people in (guest lists). Loads, keeps and changes it.
+- `guest-lists/feature-shell`: Plan events, sell places and let people in (guest lists). The routes.
+- `halls/data-access`: Plan events, sell places and let people in (halls). Loads, keeps and changes it.
+- `halls/feature-hall`: Plan events, sell places and let people in (halls). The "hall" page.
+- `halls/feature-halls`: Plan events, sell places and let people in (halls). The "halls" page.
+- `halls/feature-seating-plan-editor`: Plan events, sell places and let people in (halls). The "seating plan editor" page.
+- `halls/feature-shell`: Plan events, sell places and let people in (halls). The routes.
+- `halls/testing`: Plan events, sell places and let people in (halls). Fakes and sample data for tests.
+- `halls/ui`: Plan events, sell places and let people in (halls). How it looks.
+- `halls/util`: Plan events, sell places and let people in (halls). Types and plain functions.
+- `holds/data-access`: Plan events, sell places and let people in (holds). Loads, keeps and changes it.
+- `holds/feature-held-places`: Plan events, sell places and let people in (holds). The "held places" page.
+- `holds/feature-hold-places`: Plan events, sell places and let people in (holds). The "hold places" page.
+- `holds/feature-shell`: Plan events, sell places and let people in (holds). The routes.
+- `holds/util`: Plan events, sell places and let people in (holds). Types and plain functions.
+- `home/data-access`: Plan events, sell places and let people in (home). Loads, keeps and changes it.
+- `home/feature-shell`: Plan events, sell places and let people in (home). The routes.
+- `price-plans/data-access`: Plan events, sell places and let people in (price plans). Loads, keeps and changes it.
+- `price-plans/feature-price-plan-editor`: Plan events, sell places and let people in (price plans). The "price plan editor" page.
+- `price-plans/feature-price-plans`: Plan events, sell places and let people in (price plans). The "price plans" page.
+- `price-plans/feature-shell`: Plan events, sell places and let people in (price plans). The routes.
+- `price-plans/util`: Plan events, sell places and let people in (price plans). Types and plain functions.
+- `price-plans/widget-places-left`: Plan events, sell places and let people in (price plans). The "places left" widget.
+- `programs/data-access`: Plan events, sell places and let people in (programs). Loads, keeps and changes it.
+- `programs/feature-shell`: Plan events, sell places and let people in (programs). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
 - `resale/data-access`: Plan events, sell places and let people in (resale). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `resale/feature-shell`: Plan events, sell places and let people in (resale). The routes.
+- `seasons/data-access`: Plan events, sell places and let people in (seasons). Loads, keeps and changes it.
+- `seasons/feature-shell`: Plan events, sell places and let people in (seasons). The routes.
+- `speakers/data-access`: Plan events, sell places and let people in (speakers). Loads, keeps and changes it.
+- `speakers/feature-shell`: Plan events, sell places and let people in (speakers). The routes.

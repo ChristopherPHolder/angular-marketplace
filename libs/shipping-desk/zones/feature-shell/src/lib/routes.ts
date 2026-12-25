@@ -1,76 +1,103 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { RATE_CARD_VIEWS } from '@marketplace/entities/rate-card/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ZonesStore } from '@marketplace/shipping-desk/zones/data-access';
+import { DELIVERY_AREA_VIEWS } from '@marketplace/entities/delivery-area/ui';
 
-/**
- * Areas with their own prices and days.
- * Only for people with `shipping-desk.zones.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Areas with their own prices and days. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('shipping-desk/zones'),
-      permissionGuard('shipping-desk.zones.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Shipping zones',
-        resolve: { page: pageLayout('shipping-desk/zones/shipping-zones') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/zones/feature-shipping-zones'
-            )
-          ).ShippingZonesPage,
-      },
-      {
-        path: 'shipping-zone/:id',
-        title: 'Shipping zone',
-        resolve: { page: pageLayout('shipping-desk/zones/shipping-zone') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/zones/feature-shipping-zone'
-            )
-          ).ShippingZonePage,
-      },
-      {
-        path: 'define-a-zone',
-        title: 'Define a zone',
-        resolve: { page: pageLayout('shipping-desk/zones/define-a-zone') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/zones/feature-define-a-zone'
-            )
-          ).DefineAZonePage,
-      },
-      {
-        path: 'zone-coverage',
-        title: 'Zone coverage',
-        resolve: { page: pageLayout('shipping-desk/zones/zone-coverage') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/zones/feature-zone-coverage'
-            )
-          ).ZoneCoveragePage,
-      },
-      {
-        path: 'exclude-an-address',
-        title: 'Exclude an address',
-        resolve: { page: pageLayout('shipping-desk/zones/exclude-an-address') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/zones/feature-exclude-an-address'
-            )
-          ).ExcludeAnAddressPage,
-      },
-    ],
+    domain: 'shipping-desk/zones',
+    access: 'permission',
+    store: ZonesStore,
+    views: DELIVERY_AREA_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'shipping-zones',
+      title: 'Shipping zones',
+      intro: 'Areas, fees and delivery days.',
+      views: RATE_CARD_VIEWS,
+      all: 'rateCards',
+    },
+    {
+      page: 'detail',
+      name: 'shipping-zone',
+      title: 'Shipping zone',
+    },
+    {
+      page: 'create',
+      name: 'define-a-zone',
+      title: 'Define a zone',
+      intro: 'Group postal codes that share a price.',
+      submit: 'Define it',
+      done: 'The zone is active.',
+    },
+    {
+      page: 'overview',
+      name: 'zone-coverage',
+      title: 'Zone coverage',
+      intro: 'Where we deliver, and the gaps.',
+      views: RATE_CARD_VIEWS,
+      all: 'rateCards',
+    },
+    {
+      page: 'ask',
+      name: 'exclude-an-address',
+      title: 'Exclude an address',
+      intro: 'For an island without a ferry or a road closed for months.',
+      submit: 'Exclude it',
+      done: 'Checkout stops offering delivery there.',
+      steps: [
+        {
+          name: 'Address',
+          schema: {
+            fields: [
+              {
+                name: 'streetNumber',
+                label: 'Street and number',
+                type: 'text',
+                required: true,
+                autocomplete: 'street-address',
+              },
+              {
+                name: 'postalCode',
+                label: 'Postal code',
+                type: 'text',
+                required: true,
+                autocomplete: 'postal-code',
+              },
+              {
+                name: 'city',
+                label: 'City',
+                type: 'text',
+                required: true,
+                autocomplete: 'address-level2',
+              },
+            ],
+          },
+        },
+        {
+          name: 'Term',
+          schema: {
+            fields: [
+              {
+                name: 'why',
+                label: 'Why',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'No access',
+                  'Repeated losses',
+                  'Carrier refuses',
+                ]),
+              },
+              { name: 'until', label: 'Until', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

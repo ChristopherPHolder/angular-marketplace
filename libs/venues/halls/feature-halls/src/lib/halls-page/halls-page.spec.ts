@@ -80,7 +80,7 @@ describe(HallsPage, () => {
     );
 
     await expect
-      .poll(() => TestBed.inject(VenueRepositoryFake).getVenues())
+      .poll(() => TestBed.inject(VenueRepositoryFake).all())
       .toMatchObject([{ name: 'Loft', city: 'Harbourview', status: 'draft' }]);
     await expect
       .poll(() => TestBed.inject(Router).url)

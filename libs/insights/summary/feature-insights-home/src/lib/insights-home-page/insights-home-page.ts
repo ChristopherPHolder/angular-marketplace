@@ -1,13 +1,14 @@
 import { Component, computed, inject } from '@angular/core';
 import { ListRequest } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindRow } from '@marketplace/core/kinds/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
-import { MetricRow } from '@marketplace/entities/metric/ui';
+import { METRIC_KIND } from '@marketplace/entities/metric/model';
 import { SummaryStore } from '@marketplace/insights/summary/data-access';
 
 const REQUEST: ListRequest = { pageSize: 6 };
@@ -18,8 +19,8 @@ const REQUEST: ListRequest = { pageSize: 6 };
   imports: [
     EmptyState,
     ErrorMessage,
+    KindRow,
     LoadingState,
-    MetricRow,
     NumberPipe,
     PageHeading,
     PageLayout,
@@ -48,6 +49,7 @@ const REQUEST: ListRequest = { pageSize: 6 };
   `,
 })
 export class InsightsHomePage {
+  protected readonly metricKind = METRIC_KIND;
   private readonly store = inject(SummaryStore);
 
   protected readonly list = this.store.list(() => REQUEST);

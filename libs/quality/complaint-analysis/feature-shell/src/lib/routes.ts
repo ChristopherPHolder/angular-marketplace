@@ -1,88 +1,101 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ComplaintAnalysisStore } from '@marketplace/quality/complaint-analysis/data-access';
+import { CASE_VIEWS } from '@marketplace/entities/case/ui';
 
-/**
- * What customers say is wrong with products.
- * Only for people with `quality.complaint-analysis.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What customers say is wrong with products. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('quality/complaint-analysis'),
-      permissionGuard('quality.complaint-analysis.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Quality complaints',
-        resolve: {
-          page: pageLayout('quality/complaint-analysis/quality-complaints'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/complaint-analysis/feature-quality-complaints'
-            )
-          ).QualityComplaintsPage,
-      },
-      {
-        path: 'quality-complaint/:id',
-        title: 'Quality complaint',
-        resolve: {
-          page: pageLayout('quality/complaint-analysis/quality-complaint'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/complaint-analysis/feature-quality-complaint'
-            )
-          ).QualityComplaintPage,
-      },
-      {
-        path: 'link-a-complaint-to-a-product',
-        title: 'Link a complaint to a product',
-        resolve: {
-          page: pageLayout(
-            'quality/complaint-analysis/link-a-complaint-to-a-product',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/complaint-analysis/feature-link-a-complaint-to-a-product'
-            )
-          ).LinkAComplaintToAProductPage,
-      },
-      {
-        path: 'complaint-rate',
-        title: 'Complaint rate',
-        resolve: {
-          page: pageLayout('quality/complaint-analysis/complaint-rate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/complaint-analysis/feature-complaint-rate'
-            )
-          ).ComplaintRatePage,
-      },
-      {
-        path: 'start-an-investigation',
-        title: 'Start an investigation',
-        resolve: {
-          page: pageLayout('quality/complaint-analysis/start-an-investigation'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/complaint-analysis/feature-start-an-investigation'
-            )
-          ).StartAnInvestigationPage,
-      },
-    ],
+    domain: 'quality/complaint-analysis',
+    access: 'permission',
+    store: ComplaintAnalysisStore,
+    views: CASE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'quality-complaints',
+      title: 'Quality complaints',
+      intro: 'Complaints about goods.',
+    },
+    {
+      page: 'detail',
+      name: 'quality-complaint',
+      title: 'Quality complaint',
+    },
+    {
+      page: 'ask',
+      name: 'link-a-complaint-to-a-product',
+      title: 'Link a complaint to a product',
+      intro: 'Tie a complaint to the item it is about.',
+      submit: 'Link it',
+      done: 'The complaint is linked.',
+      about: 'case',
+      steps: [
+        {
+          name: 'Link',
+          schema: {
+            fields: [
+              {
+                name: 'complaintNumber',
+                label: 'Complaint number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'articleNumber',
+                label: 'Article number',
+                type: 'text',
+                required: true,
+              },
+              { name: 'batchIfKnown', label: 'Batch if known', type: 'text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'complaint-rate',
+      title: 'Complaint rate',
+      intro: 'Complaints per hundred sold.',
+      notes: [
+        { heading: 'A sudden rise', text: 'Check the newest batch first.' },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'start-an-investigation',
+      title: 'Start an investigation',
+      intro: 'Dig into a pattern before more goods go out.',
+      submit: 'Start it',
+      done: 'The investigation is opened.',
+      about: 'case',
+      steps: [
+        {
+          name: 'Investigation',
+          schema: {
+            fields: [
+              {
+                name: 'productQuestion',
+                label: 'Product in question',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'whyLookCloser',
+                label: 'Why look closer?',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'stopSalesMeanwhile',
+                label: 'Stop sales meanwhile',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

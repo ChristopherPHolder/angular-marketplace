@@ -1,10 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { HeroesStore } from '@marketplace/blocks/heroes/data-access';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   ProductHeroOptions,
   readProductHeroOptions,
@@ -21,27 +18,27 @@ import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
 @Component({
   selector: 'blocks-product-hero-widget',
   imports: [
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
     ProductHeroSingle,
     ProductHeroStage,
     ProductHeroTrio,
     ProductHeroTurning,
-    TextPipe,
+    WidgetFrame,
   ],
-  template: `@if (listings.hasValue()) {
-      @if (!listings.value().items.length) {
-        <ds-empty-state
-          [heading]="'Nothing for sale right now' | text"
-          [level]="3"
-        />
-      } @else {
+  template: `
+    <core-widget-frame
+      [of]="listings"
+      [isEmpty]="listings.hasValue() && !listings.value().items.length"
+      empty="Nothing for sale right now"
+      [whenEmpty]="options.whenEmpty"
+      failure="We couldn’t load the listings"
+      like="picture"
+    >
+      <ng-template>
         @switch (design) {
           @case ('trio') {
             <blocks-product-hero-trio
               [options]="options"
-              [listings]="listings.value().items"
+              [listings]="listings.value()!.items"
             />
           }
           @case ('stage') {
@@ -53,34 +50,24 @@ import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
           @case ('turning') {
             <blocks-product-hero-turning
               [options]="options"
-              [listings]="listings.value().items"
+              [listings]="listings.value()!.items"
             />
           }
           @default {
             <blocks-product-hero-single
               [options]="options"
-              [listings]="listings.value().items"
+              [listings]="listings.value()!.items"
             />
           }
         }
-      }
-    } @else if (listings.error()) {
-      <core-error-message
-        message="We couldn’t load the listings"
-        (retry)="listings.reload()"
-      />
-    } @else {
-      <ds-loading-state like="picture" [label]="'Loading' | text" />
-    }`,
+      </ng-template>
+    </core-widget-frame>
+  `,
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((listings.hasValue() && !listings.value().items.length))`,
-  },
 })
 export class ProductHeroWidget {
   private readonly widget = injectWidget<ProductHeroOptions>();

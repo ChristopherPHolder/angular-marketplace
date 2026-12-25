@@ -1,50 +1,39 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { OrderListsStore } from '@marketplace/business/order-lists/data-access';
+import { COLLECTION_VIEWS } from '@marketplace/entities/collection/ui';
 
-/**
- * Things a company buys again and again.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Things a company buys again and again. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('business/order-lists'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Order lists',
-        resolve: { page: pageLayout('business/order-lists/order-lists') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/business/order-lists/feature-order-lists'
-            )
-          ).OrderListsPage,
-      },
-      {
-        path: 'order-list/:id',
-        title: 'Order list',
-        resolve: { page: pageLayout('business/order-lists/order-list') },
-        loadComponent: async () =>
-          (await import('@marketplace/business/order-lists/feature-order-list'))
-            .OrderListPage,
-      },
-      {
-        path: 'edit-an-order-list/:id',
-        title: 'Edit an order list',
-        resolve: {
-          page: pageLayout('business/order-lists/edit-an-order-list'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/business/order-lists/feature-edit-an-order-list'
-            )
-          ).EditAnOrderListPage,
-      },
+    domain: 'business/order-lists',
+    access: 'signed-in',
+    store: OrderListsStore,
+    views: COLLECTION_VIEWS,
+    actions: [
+      { name: 'bag.add', label: 'Add to bag', icon: 'bag', isMain: true },
     ],
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'order-lists',
+      title: 'Order lists',
+      intro: 'Lists to order from in one step.',
+    },
+    {
+      page: 'detail',
+      name: 'order-list',
+      title: 'Order list',
+      related: { views: LISTING_VIEWS, all: 'listings' },
+    },
+    {
+      page: 'change',
+      name: 'edit-an-order-list',
+      title: 'Edit an order list',
+      intro: 'Change its name and what it is for.',
+      submit: 'Save the list',
+      done: 'The list is saved.',
+    },
+  ],
+);

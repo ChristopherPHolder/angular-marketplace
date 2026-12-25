@@ -1,80 +1,127 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { SHIPMENT_VIEWS } from '@marketplace/entities/shipment/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PickupsStore } from '@marketplace/shipping-desk/pickups/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * Carriers coming to collect.
- * Only for people with `shipping-desk.pickups.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Carriers coming to collect. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('shipping-desk/pickups'),
-      permissionGuard('shipping-desk.pickups.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Carrier pickups',
-        resolve: { page: pageLayout('shipping-desk/pickups/carrier-pickups') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/pickups/feature-carrier-pickups'
-            )
-          ).CarrierPickupsPage,
-      },
-      {
-        path: 'carrier-pickup/:id',
-        title: 'Carrier pickup',
-        resolve: { page: pageLayout('shipping-desk/pickups/carrier-pickup') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/pickups/feature-carrier-pickup'
-            )
-          ).CarrierPickupPage,
-      },
-      {
-        path: 'book-a-pickup',
-        title: 'Book a pickup',
-        resolve: { page: pageLayout('shipping-desk/pickups/book-a-pickup') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/pickups/feature-book-a-pickup'
-            )
-          ).BookAPickupPage,
-      },
-      {
-        path: 'pickup-reliability',
-        title: 'Pickup reliability',
-        resolve: {
-          page: pageLayout('shipping-desk/pickups/pickup-reliability'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/pickups/feature-pickup-reliability'
-            )
-          ).PickupReliabilityPage,
-      },
-      {
-        path: 'change-a-pickup-window',
-        title: 'Change a pickup window',
-        resolve: {
-          page: pageLayout('shipping-desk/pickups/change-a-pickup-window'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/pickups/feature-change-a-pickup-window'
-            )
-          ).ChangeAPickupWindowPage,
-      },
-    ],
+    domain: 'shipping-desk/pickups',
+    access: 'permission',
+    store: PickupsStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'carrier-pickups',
+      title: 'Carrier pickups',
+      intro: 'Booked collections, soonest first.',
+    },
+    {
+      page: 'detail',
+      name: 'carrier-pickup',
+      title: 'Carrier pickup',
+      views: SHIPMENT_VIEWS,
+      one: 'shipment',
+      all: 'shipments',
+    },
+    {
+      page: 'ask',
+      name: 'book-a-pickup',
+      title: 'Book a pickup',
+      intro: 'Somebody comes and takes the parcels.',
+      submit: 'Book it',
+      done: 'The carrier has confirmed the window.',
+      steps: [
+        {
+          name: 'When',
+          schema: {
+            fields: [
+              { name: 'day', label: 'Day', type: 'date', required: true },
+              {
+                name: 'window',
+                label: 'Window',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Morning', 'Afternoon', 'Late']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'What',
+          schema: {
+            fields: [
+              {
+                name: 'parcels',
+                label: 'Parcels',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 10000,
+              },
+              {
+                name: 'location',
+                label: 'Location',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'carrier',
+                label: 'Carrier',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'pickup-reliability',
+      title: 'Pickup reliability',
+      intro: 'How often carriers came in their window.',
+      views: SHIPMENT_VIEWS,
+      all: 'shipments',
+    },
+    {
+      page: 'ask',
+      name: 'change-a-pickup-window',
+      title: 'Change a pickup window',
+      intro: 'When the dock isn’t ready.',
+      submit: 'Change it',
+      done: 'The new window is requested.',
+      steps: [
+        {
+          name: 'Change',
+          schema: {
+            fields: [
+              {
+                name: 'pickupNumber',
+                label: 'Pickup number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newDay',
+                label: 'New day',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'newWindow',
+                label: 'New window',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Morning', 'Afternoon', 'Late']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

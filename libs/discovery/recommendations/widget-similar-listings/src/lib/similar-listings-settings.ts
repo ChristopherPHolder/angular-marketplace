@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSimilarListingsOptions } from './similar-listings-options';
 
 /** What the studio asks about “Similar listings”. */
-export const similarlistingsSettings = widgetSettings(
+export const similarListingsSettings = widgetSettings(
   readSimilarListingsOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

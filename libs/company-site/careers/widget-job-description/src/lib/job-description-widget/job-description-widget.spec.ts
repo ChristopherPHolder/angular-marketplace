@@ -72,7 +72,7 @@ describe(JobDescriptionWidget, () => {
         provideWidget({ context: { jobId: 'demo:1' }, options }),
       ],
     });
-    TestBed.inject(JobRepositoryFake).setJobs([
+    TestBed.inject(JobRepositoryFake).set([
       openJobWith({ id: 'demo:1', ...job }),
     ]);
     TestBed.createComponent(JobDescriptionWidget);

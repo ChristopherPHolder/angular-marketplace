@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPlanComparisonOptions } from './plan-comparison-options';
 
 /** What the studio asks about “Plan comparison”. */
-export const plancomparisonSettings = widgetSettings(
+export const planComparisonSettings = widgetSettings(
   readPlanComparisonOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

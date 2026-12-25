@@ -1,82 +1,117 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { StatementsPackStore } from '@marketplace/reporting/statements-pack/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Papers for the board.
- * Only for people with `reporting.statements-pack.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Papers for the board. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('reporting/statements-pack'),
-      permissionGuard('reporting.statements-pack.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Board packs',
-        resolve: { page: pageLayout('reporting/statements-pack/board-packs') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/statements-pack/feature-board-packs'
-            )
-          ).BoardPacksPage,
-      },
-      {
-        path: 'board-pack/:id',
-        title: 'Board pack',
-        resolve: { page: pageLayout('reporting/statements-pack/board-pack') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/statements-pack/feature-board-pack'
-            )
-          ).BoardPackPage,
-      },
-      {
-        path: 'assemble-a-board-pack',
-        title: 'Assemble a board pack',
-        resolve: {
-          page: pageLayout('reporting/statements-pack/assemble-a-board-pack'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/statements-pack/feature-assemble-a-board-pack'
-            )
-          ).AssembleABoardPackPage,
-      },
-      {
-        path: 'pack-readiness',
-        title: 'Pack readiness',
-        resolve: {
-          page: pageLayout('reporting/statements-pack/pack-readiness'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/statements-pack/feature-pack-readiness'
-            )
-          ).PackReadinessPage,
-      },
-      {
-        path: 'add-commentary',
-        title: 'Add commentary',
-        resolve: {
-          page: pageLayout('reporting/statements-pack/add-commentary'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/statements-pack/feature-add-commentary'
-            )
-          ).AddCommentaryPage,
-      },
-    ],
+    domain: 'reporting/statements-pack',
+    access: 'permission',
+    store: StatementsPackStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'board-packs',
+      title: 'Board packs',
+      intro: 'Packs in preparation and filed.',
+    },
+    {
+      page: 'detail',
+      name: 'board-pack',
+      title: 'Board pack',
+    },
+    {
+      page: 'ask',
+      name: 'assemble-a-board-pack',
+      title: 'Assemble a board pack',
+      intro: 'Collect the figures and words for one meeting.',
+      submit: 'Assemble it',
+      done: 'The pack is being put together.',
+      steps: [
+        {
+          name: 'Pack',
+          schema: {
+            fields: [
+              { name: 'title', label: 'Title', type: 'text', required: true },
+              {
+                name: 'meetingDate',
+                label: 'Meeting date',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Contents',
+          schema: {
+            fields: [
+              {
+                name: 'sections',
+                label: 'Sections',
+                type: 'choices',
+                required: true,
+                options: toOptions([
+                  'Revenue',
+                  'Costs',
+                  'Growth',
+                  'Risk',
+                  'Outlook',
+                ]),
+              },
+              {
+                name: 'whoReviews',
+                label: 'Who reviews it',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'pack-readiness',
+      title: 'Pack readiness',
+      intro: 'Which sections are missing or unchecked.',
+    },
+    {
+      page: 'ask',
+      name: 'add-commentary',
+      title: 'Add commentary',
+      intro: 'Numbers need a sentence about why.',
+      submit: 'Add it',
+      done: 'The commentary is in the pack.',
+      steps: [
+        {
+          name: 'Commentary',
+          schema: {
+            fields: [
+              {
+                name: 'packTitle',
+                label: 'Pack title',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'section',
+                label: 'Section',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'text',
+                label: 'Text',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

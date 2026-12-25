@@ -169,8 +169,7 @@ describe(PricePlanEditorPage, () => {
     });
     TestBed.createComponent(PricePlanEditorPage);
     return {
-      getZones: () =>
-        TestBed.inject(VenueEventRepositoryFake).getVenueEvents()[0].zones,
+      getZones: () => TestBed.inject(VenueEventRepositoryFake).all()[0].zones,
     };
   }
 });

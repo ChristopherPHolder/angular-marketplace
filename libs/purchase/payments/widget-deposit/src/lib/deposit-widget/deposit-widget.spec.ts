@@ -28,7 +28,7 @@ describe(DepositWidget, () => {
     expect(
       await screen.findByRole('button', { name: 'It is yours for seven days' }),
     ).toBeInstanceOf(HTMLElement);
-    expect(TestBed.inject(PaymentRepositoryFake).getPayments()).toMatchObject([
+    expect(TestBed.inject(PaymentRepositoryFake).all()).toMatchObject([
       { purpose: 'deposit', amount: { amount: 90 } },
     ]);
   });

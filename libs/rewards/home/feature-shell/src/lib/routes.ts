@@ -1,67 +1,138 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { REWARD_VIEWS } from '@marketplace/entities/reward/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/rewards/home/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * Members who collect points, and what they hold.
- * Only for people with `rewards.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Members who collect points, and what they hold. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('rewards/home'),
-      permissionGuard('rewards.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Reward members',
-        resolve: { page: pageLayout('rewards/home/reward-members') },
-        loadComponent: async () =>
-          (await import('@marketplace/rewards/home/feature-reward-members'))
-            .RewardMembersPage,
-      },
-      {
-        path: 'reward-account/:id',
-        title: 'Reward account',
-        resolve: { page: pageLayout('rewards/home/reward-account') },
-        loadComponent: async () =>
-          (await import('@marketplace/rewards/home/feature-reward-account'))
-            .RewardAccountPage,
-      },
-      {
-        path: 'credit-points-by-hand',
-        title: 'Credit points by hand',
-        resolve: { page: pageLayout('rewards/home/credit-points-by-hand') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rewards/home/feature-credit-points-by-hand'
-            )
-          ).CreditPointsByHandPage,
-      },
-      {
-        path: 'program-overview',
-        title: 'Program overview',
-        resolve: { page: pageLayout('rewards/home/program-overview') },
-        loadComponent: async () =>
-          (await import('@marketplace/rewards/home/feature-program-overview'))
-            .ProgramOverviewPage,
-      },
-      {
-        path: 'expire-points-in-bulk',
-        title: 'Expire points in bulk',
-        resolve: { page: pageLayout('rewards/home/expire-points-in-bulk') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rewards/home/feature-expire-points-in-bulk'
-            )
-          ).ExpirePointsInBulkPage,
-      },
-    ],
+    domain: 'rewards/home',
+    access: 'permission',
+    store: HomeStore,
+    views: USER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'reward-members',
+      title: 'Reward members',
+      intro: 'Who collects, how much they hold and when it lapses.',
+      always: { role: 'member' },
+    },
+    {
+      page: 'detail',
+      name: 'reward-account',
+      title: 'Reward account',
+    },
+    {
+      page: 'ask',
+      name: 'credit-points-by-hand',
+      title: 'Credit points by hand',
+      intro: 'Make good on something the system missed.',
+      submit: 'Credit the points',
+      done: 'The points are on the account.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Member',
+          schema: {
+            fields: [
+              {
+                name: 'memberEMail',
+                label: 'Member e-mail',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'pointsAdd',
+                label: 'Points to add',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 100000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Reason',
+          schema: {
+            fields: [
+              {
+                name: 'why',
+                label: 'Why',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Missing purchase',
+                  'Apology',
+                  'Contest prize',
+                  'Correction',
+                ]),
+              },
+              { name: 'note', label: 'Note', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'program-overview',
+      title: 'Program overview',
+      intro: 'Members, points issued and points used.',
+      views: REWARD_VIEWS,
+      all: 'rewards',
+    },
+    {
+      page: 'ask',
+      name: 'expire-points-in-bulk',
+      title: 'Expire points in bulk',
+      intro: 'Clear old points, with warning given first.',
+      submit: 'Expire them',
+      done: 'The points lapse on the day chosen.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Which',
+          schema: {
+            fields: [
+              {
+                name: 'earnedBefore',
+                label: 'Earned before',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'lapse',
+                label: 'Lapse on',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Care',
+          schema: {
+            fields: [
+              {
+                name: 'daysWarning',
+                label: 'Days of warning',
+                type: 'number',
+                min: 0,
+                max: 90,
+              },
+              {
+                name: 'skipMembersActive',
+                label: 'Skip members active this month',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

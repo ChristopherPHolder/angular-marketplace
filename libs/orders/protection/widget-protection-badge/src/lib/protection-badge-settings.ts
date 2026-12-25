@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readProtectionBadgeOptions } from './protection-badge-options';
 
 /** What the studio asks about “Protection badge”. */
-export const protectionbadgeSettings = widgetSettings(
+export const protectionBadgeSettings = widgetSettings(
   readProtectionBadgeOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

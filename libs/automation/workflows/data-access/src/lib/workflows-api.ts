@@ -1,7 +1,7 @@
 import { Service, inject } from '@angular/core';
 import { ApiClient, ApiError } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { Workflow, readWorkflow } from '@marketplace/entities/workflow/model';
+import { Workflow, WORKFLOW_KIND } from '@marketplace/entities/workflow/model';
 
 /**
  * What only the server may do with a workflow: make a draft count, and start
@@ -39,7 +39,7 @@ export class WorkflowsApi {
       `${this.path(id)}/${what}`,
       body,
     );
-    const workflow = readWorkflow(answer);
+    const workflow = WORKFLOW_KIND.read(answer);
     if (!workflow) throw new ApiError(502, 'The answer made no sense');
     return workflow;
   }

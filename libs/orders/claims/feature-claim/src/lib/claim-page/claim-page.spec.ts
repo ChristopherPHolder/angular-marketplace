@@ -32,7 +32,7 @@ describe(ClaimPage, () => {
     );
 
     await expect
-      .poll(() => fake.getClaims())
+      .poll(() => fake.all())
       .toMatchObject([
         {
           status: 'waiting-for-seller',
@@ -64,7 +64,7 @@ describe(ClaimPage, () => {
     );
 
     await expect
-      .poll(() => fake.getClaims())
+      .poll(() => fake.all())
       .toMatchObject([{ status: 'escalated' }]);
   });
 
@@ -74,13 +74,13 @@ describe(ClaimPage, () => {
     await userEvent.click(
       await screen.findByRole('button', { name: 'It is solved' }),
     );
-    expect(fake.getClaims()).toMatchObject([{ status: 'open' }]);
+    expect(fake.all()).toMatchObject([{ status: 'open' }]);
     await userEvent.click(
       await screen.findByRole('button', { name: 'Take it back' }),
     );
 
     await expect
-      .poll(() => fake.getClaims())
+      .poll(() => fake.all())
       .toMatchObject([{ status: 'withdrawn' }]);
   });
 
@@ -99,7 +99,7 @@ describe(ClaimPage, () => {
     );
 
     await expect
-      .poll(() => fake.getClaims())
+      .poll(() => fake.all())
       .toMatchObject([{ evidence: [UPLOADED] }]);
   });
 

@@ -1,8 +1,0 @@
-{
-  "name": "identity-provisioning",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/identity/provisioning",
-  "prefix": "identity",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:identity"]
-}

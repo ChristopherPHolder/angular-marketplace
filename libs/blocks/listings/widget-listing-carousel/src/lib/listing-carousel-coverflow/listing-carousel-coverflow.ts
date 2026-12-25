@@ -7,7 +7,6 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Turns } from '@marketplace/design-system/turns';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { ListingCarouselOptions } from '../listing-carousel-options';
 
 /** Covers in a half circle: one faces you, the others turn away. */
@@ -16,7 +15,6 @@ import { ListingCarouselOptions } from '../listing-carousel-options';
   imports: [
     BlockHeading,
     Icon,
-    ListingTitlePipe,
     MarketLink,
     MediaImage,
     MoneyPipe,

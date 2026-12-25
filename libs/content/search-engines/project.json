@@ -1,8 +1,0 @@
-{
-  "name": "content-search-engines",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/content/search-engines",
-  "prefix": "content",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:content"]
-}

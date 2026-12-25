@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readContactCardOptions } from './contact-card-options';
 
 /** What the studio asks about “Contact card”. */
-export const contactcardSettings = widgetSettings(readContactCardOptions, [
+export const contactCardSettings = widgetSettings(readContactCardOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'Text below it', type: 'text' },
   { name: 'label', label: 'Text of the button', type: 'text' },

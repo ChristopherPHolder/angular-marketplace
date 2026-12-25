@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readTradeInValueOptions } from './trade-in-value-options';
 
 /** What the studio asks about “Trade in value”. */
-export const tradeinvalueSettings = widgetSettings(readTradeInValueOptions, [
+export const tradeInValueSettings = widgetSettings(readTradeInValueOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'price',

@@ -1,10 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ListingsStore } from '@marketplace/blocks/listings/data-access';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ListingCarouselCoverflow } from '../listing-carousel-coverflow/listing-carousel-coverflow';
 import { ListingCarouselFullBleed } from '../listing-carousel-full-bleed/listing-carousel-full-bleed';
 import {
@@ -27,24 +24,17 @@ const SORT = {
 @Component({
   selector: 'blocks-listing-carousel-widget',
   imports: [
-    EmptyState,
-    ErrorMessage,
     ListingCarouselCoverflow,
     ListingCarouselFullBleed,
     ListingCarouselPeek,
-    LoadingState,
-    TextPipe,
+    WidgetFrame,
   ],
   templateUrl: './listing-carousel-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((listings.hasValue() && !listings.value().items.length))`,
-  },
 })
 export class ListingCarouselWidget {
   private readonly widget = injectWidget<ListingCarouselOptions>();

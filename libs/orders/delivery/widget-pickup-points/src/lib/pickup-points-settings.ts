@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPickupPointsOptions } from './pickup-points-options';
 
 /** What the studio asks about “Pickup points”. */
-export const pickuppointsSettings = widgetSettings(readPickupPointsOptions, [
+export const pickupPointsSettings = widgetSettings(readPickupPointsOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'spots',

@@ -1,8 +1,0 @@
-{
-  "name": "cross-border-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/cross-border/registration/src",
-  "prefix": "cross-border",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:cross-border"]
-}

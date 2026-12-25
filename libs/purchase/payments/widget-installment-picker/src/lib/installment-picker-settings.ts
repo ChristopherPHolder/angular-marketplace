@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readInstallmentPickerOptions } from './installment-picker-options';
 
 /** What the studio asks about “Installment picker”. */
-export const installmentpickerSettings = widgetSettings(
+export const installmentPickerSettings = widgetSettings(
   readInstallmentPickerOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

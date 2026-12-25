@@ -10,6 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { hasUnpublished } from '@marketplace/automation/workflows/util';
+import { choiceIn } from '@marketplace/core/kinds/util';
 import {
   DatePipe,
   NumberPipe,
@@ -27,11 +28,10 @@ import {
 } from '@marketplace/design-system/segmented-control';
 import { Switch } from '@marketplace/design-system/switch';
 import {
-  WORKFLOW_TEAM_OPTIONS,
   Workflow,
-  selectWorkflows,
+  WORKFLOW_KIND,
+  WORKFLOW_TEAM_OPTIONS,
   workflowHealth,
-  workflowOption,
 } from '@marketplace/entities/workflow/model';
 
 /** Draws the line under a name, which is different for every kind: `<ng-template automationWorkflowFact let-workflow>`. */
@@ -106,13 +106,13 @@ export class WorkflowList {
     const workflows = this.workflows().filter(
       ({ status }) => (status === 'archived') === wantsOld,
     );
-    return selectWorkflows(workflows, {
+    return WORKFLOW_KIND.select(workflows, {
       text: this.text(),
       sort: this.sort(),
       pageSize: workflows.length || 1,
     }).items.map((workflow) => ({
       workflow,
-      team: workflowOption(WORKFLOW_TEAM_OPTIONS, workflow.team).label,
+      team: choiceIn(WORKFLOW_TEAM_OPTIONS, workflow.team).label,
       health: workflowHealth(workflow),
       isPublished: workflow.version > 0,
       hasChanges: hasUnpublished(workflow),

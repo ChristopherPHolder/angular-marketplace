@@ -16,7 +16,7 @@ import { SourcesStore } from './sources-store';
 describe(SourcesStore, () => {
   it('lists again after something was removed', async () => {
     const { store, sourceConnectionFake } = createStore();
-    sourceConnectionFake.setSourceConnections(sourceConnectionMother.list(3));
+    sourceConnectionFake.set(sourceConnectionMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -38,23 +38,19 @@ describe(SourcesStore, () => {
   it('takes a step', async () => {
     const { store, sourceConnectionFake } = createStore();
     const sourceConnection = sourceConnectionMother.build({ status: 'setup' });
-    sourceConnectionFake.setSourceConnections([sourceConnection]);
+    sourceConnectionFake.set([sourceConnection]);
 
     await expect(
       store.move(sourceConnection, 'connected'),
     ).resolves.toMatchObject({ status: 'connected' });
 
-    expect(sourceConnectionFake.getSourceConnections()).toMatchObject([
-      { status: 'connected' },
-    ]);
+    expect(sourceConnectionFake.all()).toMatchObject([{ status: 'connected' }]);
   });
 
   it('says so when a source stopped answering', async () => {
     const { store, sourceConnectionFake } = createStore();
     const connection = sourceConnectionMother.build({ status: 'setup' });
-    sourceConnectionFake.setSourceConnections([
-      { ...connection, status: 'failing' },
-    ]);
+    sourceConnectionFake.set([{ ...connection, status: 'failing' }]);
 
     await store.check(connection);
 

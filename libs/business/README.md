@@ -1,46 +1,27 @@
 # business
 
-One library with these parts. Import each by its own path, such as `@marketplace/business/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/business/agreed-prices/data-access`.
 
-- `today/feature-shell`: Buy for a company (today). The routes.
-- `today/feature-company-purchasing`: Buy for a company (today). The "company purchasing" page.
-- `today/data-access`: Buy for a company (today). Loads, keeps and changes it.
-- `requisitions/feature-shell`: Buy for a company (requisitions). The routes.
-- `requisitions/feature-purchase-requests`: Buy for a company (requisitions). The "purchase requests" page.
-- `requisitions/feature-purchase-request`: Buy for a company (requisitions). The "purchase request" page.
-- `requisitions/feature-ask-to-buy-something`: Buy for a company (requisitions). The "ask to buy something" page.
-- `requisitions/data-access`: Buy for a company (requisitions). Loads, keeps and changes it.
-- `approvals/feature-shell`: Buy for a company (approvals). The routes.
-- `approvals/feature-requests-to-approve`: Buy for a company (approvals). The "requests to approve" page.
-- `approvals/feature-approval-rules`: Buy for a company (approvals). The "approval rules" page.
-- `approvals/widget-requests-to-approve`: Buy for a company (approvals). The "requests to approve" widget.
-- `approvals/data-access`: Buy for a company (approvals). Loads, keeps and changes it.
-- `team-budgets/feature-shell`: Buy for a company (team budgets). The routes.
-- `team-budgets/feature-team-budgets`: Buy for a company (team budgets). The "team budgets" page.
-- `team-budgets/feature-team-budget`: Buy for a company (team budgets). The "team budget" page.
-- `team-budgets/feature-set-a-team-budget`: Buy for a company (team budgets). The "set a team budget" page.
-- `team-budgets/widget-budget-left`: Buy for a company (team budgets). The "budget left" widget.
-- `team-budgets/data-access`: Buy for a company (team budgets). Loads, keeps and changes it.
-- `order-lists/feature-shell`: Buy for a company (order lists). The routes.
-- `order-lists/feature-order-lists`: Buy for a company (order lists). The "order lists" page.
-- `order-lists/feature-order-list`: Buy for a company (order lists). The "order list" page.
-- `order-lists/feature-edit-an-order-list`: Buy for a company (order lists). The "edit an order list" page.
-- `order-lists/widget-reorder-in-one-step`: Buy for a company (order lists). The "reorder in one step" widget.
-- `order-lists/data-access`: Buy for a company (order lists). Loads, keeps and changes it.
-- `quick-order/feature-shell`: Buy for a company (quick order). The routes.
-- `quick-order/feature-quick-order`: Buy for a company (quick order). The "quick order" page.
-- `quick-order/widget-quick-order`: Buy for a company (quick order). The "quick order" widget.
-- `quick-order/data-access`: Buy for a company (quick order). Loads, keeps and changes it.
-- `quick-order/testing`: Buy for a company (quick order). Fakes and sample data for tests.
-- `agreed-prices/feature-shell`: Buy for a company (agreed prices). The routes.
-- `agreed-prices/feature-agreed-prices`: Buy for a company (agreed prices). The "agreed prices" page.
-- `agreed-prices/widget-your-price`: Buy for a company (agreed prices). The "your price" widget.
 - `agreed-prices/data-access`: Buy for a company (agreed prices). Loads, keeps and changes it.
-- `cost-centers/feature-shell`: Buy for a company (cost centers). The routes.
-- `cost-centers/feature-cost-centers`: Buy for a company (cost centers). The "cost centers" page.
-- `cost-centers/feature-edit-a-cost-center`: Buy for a company (cost centers). The "edit a cost center" page.
+- `agreed-prices/feature-shell`: Buy for a company (agreed prices). The routes.
+- `agreed-prices/widget-your-price`: Buy for a company (agreed prices). The "your price" widget.
+- `approvals/data-access`: Buy for a company (approvals). Loads, keeps and changes it.
+- `approvals/feature-shell`: Buy for a company (approvals). The routes.
 - `cost-centers/data-access`: Buy for a company (cost centers). Loads, keeps and changes it.
-- `spending/feature-shell`: Buy for a company (spending). The routes.
-- `spending/feature-spending-report`: Buy for a company (spending). The "spending report" page.
+- `cost-centers/feature-shell`: Buy for a company (cost centers). The routes.
+- `order-lists/data-access`: Buy for a company (order lists). Loads, keeps and changes it.
+- `order-lists/feature-shell`: Buy for a company (order lists). The routes.
+- `order-lists/widget-reorder-in-one-step`: Buy for a company (order lists). The "reorder in one step" widget.
+- `quick-order/data-access`: Buy for a company (quick order). Loads, keeps and changes it.
+- `quick-order/feature-shell`: Buy for a company (quick order). The routes.
+- `quick-order/testing`: Buy for a company (quick order). Fakes and sample data for tests.
+- `quick-order/widget-quick-order`: Buy for a company (quick order). The "quick order" widget.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `requisitions/data-access`: Buy for a company (requisitions). Loads, keeps and changes it.
+- `requisitions/feature-shell`: Buy for a company (requisitions). The routes.
 - `spending/data-access`: Buy for a company (spending). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `spending/feature-shell`: Buy for a company (spending). The routes.
+- `team-budgets/data-access`: Buy for a company (team budgets). Loads, keeps and changes it.
+- `team-budgets/feature-shell`: Buy for a company (team budgets). The routes.
+- `today/data-access`: Buy for a company (today). Loads, keeps and changes it.
+- `today/feature-shell`: Buy for a company (today). The routes.

@@ -1,45 +1,90 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PlanningStore } from '@marketplace/live/planning/data-access';
+import { LIVE_SHOW_VIEWS } from '@marketplace/entities/live-show/ui';
 
-/**
- * Preparing a show.
- * Only for people with `live.planning.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Preparing a show. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('live/planning'),
-      permissionGuard('live.planning.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'My shows',
-        resolve: { page: pageLayout('live/planning/my-shows') },
-        loadComponent: async () =>
-          (await import('@marketplace/live/planning/feature-my-shows'))
-            .MyShowsPage,
-      },
-      {
-        path: 'plan-a-show',
-        title: 'Plan a show',
-        resolve: { page: pageLayout('live/planning/plan-a-show') },
-        loadComponent: async () =>
-          (await import('@marketplace/live/planning/feature-plan-a-show'))
-            .PlanAShowPage,
-      },
-      {
-        path: 'show-script',
-        title: 'Show script',
-        resolve: { page: pageLayout('live/planning/show-script') },
-        loadComponent: async () =>
-          (await import('@marketplace/live/planning/feature-show-script'))
-            .ShowScriptPage,
-      },
-    ],
+    domain: 'live/planning',
+    access: 'permission',
+    store: PlanningStore,
+    views: LIVE_SHOW_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'my-shows',
+      title: 'My shows',
+      intro: 'Your shows, past and to come.',
+    },
+    {
+      page: 'create',
+      name: 'plan-a-show',
+      title: 'Plan a show',
+      intro: 'The title, the time and what you will sell.',
+      submit: 'Plan it',
+      done: 'It is planned. Write the script next.',
+    },
+    {
+      page: 'ask',
+      name: 'show-script',
+      title: 'Show script',
+      intro: 'What you say and show, minute by minute.',
+      submit: 'Save the script',
+      done: 'The script is saved. It shows on your screen while you are live.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Opening',
+          schema: {
+            fields: [
+              {
+                name: 'greetThem',
+                label: 'How you greet them',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'minutes',
+                label: 'Minutes for it',
+                type: 'number',
+                min: 1,
+                max: 15,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Offers',
+          schema: {
+            fields: [
+              {
+                name: 'listingsOrderOne',
+                label: 'Listings in order, one for each line',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'questionAskAudience',
+                label: 'A question to ask the audience',
+                type: 'text',
+              },
+            ],
+          },
+        },
+        {
+          name: 'Ending',
+          schema: {
+            fields: [
+              {
+                name: 'sayEnd',
+                label: 'What you say at the end',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

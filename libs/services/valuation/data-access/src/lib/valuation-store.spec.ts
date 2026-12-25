@@ -70,7 +70,7 @@ function setUp(): ValuationStore {
       provideRouter([{ path: '**', children: [] }]),
     ],
   });
-  TestBed.inject(ListingRepositoryFake).setListings([
+  TestBed.inject(ListingRepositoryFake).set([
     MINE,
     listingMother.build({
       id: 'demo:2',

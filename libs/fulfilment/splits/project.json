@@ -1,8 +1,0 @@
-{
-  "name": "fulfilment-splits",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/fulfilment/splits",
-  "prefix": "fulfilment",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:fulfilment"]
-}

@@ -1,8 +1,0 @@
-{
-  "name": "returns-center-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/returns-center/registration/src",
-  "prefix": "returns-center",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:returns-center"]
-}

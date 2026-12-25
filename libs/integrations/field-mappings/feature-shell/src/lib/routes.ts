@@ -1,88 +1,106 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { FieldMappingsStore } from '@marketplace/integrations/field-mappings/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
 
-/**
- * Which of their fields is which of ours.
- * Only for people with `integrations.field-mappings.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Which of their fields is which of ours. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('integrations/field-mappings'),
-      permissionGuard('integrations.field-mappings.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Field mappings',
-        resolve: {
-          page: pageLayout('integrations/field-mappings/field-mappings'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/field-mappings/feature-field-mappings'
-            )
-          ).FieldMappingsPage,
-      },
-      {
-        path: 'field-mapping/:id',
-        title: 'Field mapping',
-        resolve: {
-          page: pageLayout('integrations/field-mappings/field-mapping'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/field-mappings/feature-field-mapping'
-            )
-          ).FieldMappingPage,
-      },
-      {
-        path: 'map-two-systems',
-        title: 'Map two systems',
-        resolve: {
-          page: pageLayout('integrations/field-mappings/map-two-systems'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/field-mappings/feature-map-two-systems'
-            )
-          ).MapTwoSystemsPage,
-      },
-      {
-        path: 'mapping-coverage',
-        title: 'Mapping coverage',
-        resolve: {
-          page: pageLayout('integrations/field-mappings/mapping-coverage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/field-mappings/feature-mapping-coverage'
-            )
-          ).MappingCoveragePage,
-      },
-      {
-        path: 'add-a-value-translation',
-        title: 'Add a value translation',
-        resolve: {
-          page: pageLayout(
-            'integrations/field-mappings/add-a-value-translation',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/field-mappings/feature-add-a-value-translation'
-            )
-          ).AddAValueTranslationPage,
-      },
-    ],
+    domain: 'integrations/field-mappings',
+    access: 'permission',
+    store: FieldMappingsStore,
+    views: BUSINESS_RULE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'field-mappings',
+      title: 'Field mappings',
+      intro: 'Translations between other systems and us.',
+    },
+    {
+      page: 'detail',
+      name: 'field-mapping',
+      title: 'Field mapping',
+    },
+    {
+      page: 'ask',
+      name: 'map-two-systems',
+      title: 'Map two systems',
+      intro: 'Point each of their fields at one of ours.',
+      submit: 'Save the mapping',
+      done: 'The mapping is saved and used from the next run.',
+      steps: [
+        {
+          name: 'Systems',
+          schema: {
+            fields: [
+              {
+                name: 'connectionName',
+                label: 'Connection name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'kindRecord',
+                label: 'Kind of record',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Product', 'Order', 'Customer', 'Invoice']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Fields',
+          schema: {
+            fields: [
+              {
+                name: 'onePairEach',
+                label: 'One pair on each line',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'mapping-coverage',
+      title: 'Mapping coverage',
+      intro: 'Fields that are mapped, and data we drop.',
+    },
+    {
+      page: 'ask',
+      name: 'add-a-value-translation',
+      title: 'Add a value translation',
+      intro: 'Their "XL" may be our "Extra large".',
+      submit: 'Add it',
+      done: 'The translation applies from the next run.',
+      steps: [
+        {
+          name: 'Translation',
+          schema: {
+            fields: [
+              { name: 'field', label: 'Field', type: 'text', required: true },
+              {
+                name: 'theirValue',
+                label: 'Their value',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'ourValue',
+                label: 'Our value',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

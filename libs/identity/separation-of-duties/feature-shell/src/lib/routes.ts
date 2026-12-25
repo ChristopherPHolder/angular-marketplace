@@ -1,86 +1,83 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SeparationOfDutiesStore } from '@marketplace/identity/separation-of-duties/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
 
-/**
- * Rights that must not meet in one person.
- * Only for people with `identity.separation-of-duties.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Rights that must not meet in one person. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('identity/separation-of-duties'),
-      permissionGuard('identity.separation-of-duties.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Conflict rules',
-        resolve: {
-          page: pageLayout('identity/separation-of-duties/conflict-rules'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/separation-of-duties/feature-conflict-rules'
-            )
-          ).ConflictRulesPage,
-      },
-      {
-        path: 'conflict-rule/:id',
-        title: 'Conflict rule',
-        resolve: {
-          page: pageLayout('identity/separation-of-duties/conflict-rule'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/separation-of-duties/feature-conflict-rule'
-            )
-          ).ConflictRulePage,
-      },
-      {
-        path: 'define-a-conflict',
-        title: 'Define a conflict',
-        resolve: {
-          page: pageLayout('identity/separation-of-duties/define-a-conflict'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/separation-of-duties/feature-define-a-conflict'
-            )
-          ).DefineAConflictPage,
-      },
-      {
-        path: 'conflicts-found',
-        title: 'Conflicts found',
-        resolve: {
-          page: pageLayout('identity/separation-of-duties/conflicts-found'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/separation-of-duties/feature-conflicts-found'
-            )
-          ).ConflictsFoundPage,
-      },
-      {
-        path: 'grant-an-exception',
-        title: 'Grant an exception',
-        resolve: {
-          page: pageLayout('identity/separation-of-duties/grant-an-exception'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/separation-of-duties/feature-grant-an-exception'
-            )
-          ).GrantAnExceptionPage,
-      },
-    ],
+    domain: 'identity/separation-of-duties',
+    access: 'permission',
+    store: SeparationOfDutiesStore,
+    views: BUSINESS_RULE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'conflict-rules',
+      title: 'Conflict rules',
+      intro: 'Pairs of rights that may not combine.',
+    },
+    {
+      page: 'detail',
+      name: 'conflict-rule',
+      title: 'Conflict rule',
+    },
+    {
+      page: 'create',
+      name: 'define-a-conflict',
+      title: 'Define a conflict',
+      intro: 'Who orders should not also approve.',
+      submit: 'Save the rule',
+      done: 'The rule is saved and checked against everyone.',
+    },
+    {
+      page: 'overview',
+      name: 'conflicts-found',
+      title: 'Conflicts found',
+      intro: 'People who hold two rights that clash.',
+    },
+    {
+      page: 'ask',
+      name: 'grant-an-exception',
+      title: 'Grant an exception',
+      intro: 'Small teams need exceptions. Keep them short.',
+      submit: 'Grant it',
+      done: 'The exception is logged with its end date.',
+      steps: [
+        {
+          name: 'Exception',
+          schema: {
+            fields: [
+              {
+                name: 'accountEMail',
+                label: 'Account e-mail',
+                type: 'email',
+                required: true,
+              },
+              {
+                name: 'ruleName',
+                label: 'Rule name',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Safeguard',
+          schema: {
+            fields: [
+              {
+                name: 'extraControlPlace',
+                label: 'Extra control in place',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'ends', label: 'Ends on', type: 'date', required: true },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

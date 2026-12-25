@@ -1,47 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PrivacyRequestsStore } from '@marketplace/compliance/privacy-requests/data-access';
+import { CASE_VIEWS } from '@marketplace/entities/case/ui';
 
-/**
- * People asking about their data.
- * Only for people with `compliance.privacy-requests.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** People asking about their data. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('compliance/privacy-requests'),
-      permissionGuard('compliance.privacy-requests.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Privacy requests',
-        resolve: {
-          page: pageLayout('compliance/privacy-requests/privacy-requests'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/compliance/privacy-requests/feature-privacy-requests'
-            )
-          ).PrivacyRequestsPage,
-      },
-      {
-        path: 'privacy-request/:id',
-        title: 'Privacy request',
-        resolve: {
-          page: pageLayout('compliance/privacy-requests/privacy-request'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/compliance/privacy-requests/feature-privacy-request'
-            )
-          ).PrivacyRequestPage,
-      },
-    ],
+    domain: 'compliance/privacy-requests',
+    access: 'permission',
+    store: PrivacyRequestsStore,
+    views: CASE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'privacy-requests',
+      title: 'Privacy requests',
+      intro: 'Who asked for their data, and by when we answer.',
+      always: { topic: 'account' },
+    },
+    {
+      page: 'detail',
+      name: 'privacy-request',
+      title: 'Privacy request',
+    },
+  ],
+);

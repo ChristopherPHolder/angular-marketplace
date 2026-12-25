@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'wholesale',
       about: 'Orders from dealers, and what holds them back today.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'wholesale/dealers',
       label: 'Dealers',
       area: 'wholesale',
       about: 'The businesses that may buy in quantity.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'wholesale/applications',
       label: 'Applications',
       area: 'wholesale',
       about: 'Businesses asking to become dealers.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'wholesale/line-sheets',
       label: 'Line sheets',
       area: 'wholesale',
       about: 'Price lists with pictures that dealers order from.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'wholesale/order-grids',
       label: 'Order grids',
       area: 'wholesale',
       about: 'Sizes and colours ordered side by side.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'wholesale/allocations',
       label: 'Allocations',
       area: 'wholesale',
       about: "Who gets how much when there isn't enough.",
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'wholesale/pre-season',
       label: 'Pre season',
       area: 'wholesale',
       about: 'Orders placed months before the goods exist.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'wholesale/stock-orders',
       label: 'Stock orders',
       area: 'wholesale',
       about: 'Refills that keep dealers from running out.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'wholesale/consigned-stock',
       label: 'Consigned stock',
       area: 'wholesale',
       about: 'Goods that sit with dealers but are still ours.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'wholesale/territory-rules',
       label: 'Territory rules',
       area: 'wholesale',
       about: 'Who may sell where.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'wholesale/marketing-support',
       label: 'Marketing support',
       area: 'wholesale',
       about: 'Money and material for dealers who advertise with us.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'wholesale/dealer-finance',
       label: 'Dealer finance',
       area: 'wholesale',
       about: 'What dealers owe, and how much more they may.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/home',
       path: 'wholesale/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'wholesale/home/wholesale-order',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'wholesale/home/wholesale-order',
       about: 'orders',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'wholesale/home/key-in-a-wholesale-order',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/home',
       path: 'wholesale/home/key-in-a-wholesale-order',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/home/wholesale-today',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/home',
       path: 'wholesale/home/wholesale-today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'wholesale/home/release-held-orders',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/home',
       path: 'wholesale/home/release-held-orders',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/dealers/dealers',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/dealers',
       path: 'wholesale/dealers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'wholesale/dealers/dealer-profile',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'wholesale/dealers/dealer-profile',
       about: 'companies',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'wholesale/dealers/appoint-a-dealer',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/dealers',
       path: 'wholesale/dealers/appoint-a-dealer',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/dealers/dealer-network',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/dealers',
       path: 'wholesale/dealers/dealer-network',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'wholesale/dealers/change-a-dealer-level',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/dealers',
       path: 'wholesale/dealers/change-a-dealer-level',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/applications/dealer-applications',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/applications',
       path: 'wholesale/applications',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'wholesale/applications/dealer-application',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'wholesale/applications/dealer-application',
       about: 'forms',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'wholesale/applications/apply-as-a-dealer',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/applications',
       path: 'wholesale/applications/apply-as-a-dealer',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/applications/application-funnel',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/applications',
       path: 'wholesale/applications/application-funnel',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'wholesale/applications/ask-for-more-proof',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/applications',
       path: 'wholesale/applications/ask-for-more-proof',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/line-sheets/line-sheets',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/line-sheets',
       path: 'wholesale/line-sheets',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'wholesale/line-sheets/line-sheet',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'wholesale/line-sheets/line-sheet',
       about: 'catalogs',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'wholesale/line-sheets/compose-a-line-sheet',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/line-sheets',
       path: 'wholesale/line-sheets/compose-a-line-sheet',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/line-sheets/line-sheet-reach',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/line-sheets',
       path: 'wholesale/line-sheets/line-sheet-reach',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'wholesale/line-sheets/schedule-a-release',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/line-sheets',
       path: 'wholesale/line-sheets/schedule-a-release',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/order-grids/order-grids',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/order-grids',
       path: 'wholesale/order-grids',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'wholesale/order-grids/order-grid',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'wholesale/order-grids/order-grid',
       about: 'items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'wholesale/order-grids/build-an-order-grid',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/order-grids',
       path: 'wholesale/order-grids/build-an-order-grid',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/order-grids/grid-ordering',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/order-grids',
       path: 'wholesale/order-grids/grid-ordering',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'wholesale/order-grids/paste-an-order',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/order-grids',
       path: 'wholesale/order-grids/paste-an-order',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/allocations/allocations',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/allocations',
       path: 'wholesale/allocations',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'wholesale/allocations/allocation',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'wholesale/allocations/allocation',
       about: 'stock-items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'wholesale/allocations/allocate-scarce-stock',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/allocations',
       path: 'wholesale/allocations/allocate-scarce-stock',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/allocations/allocation-fairness',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/allocations',
       path: 'wholesale/allocations/allocation-fairness',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'wholesale/allocations/release-unused-stock',
@@ -345,7 +292,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/allocations',
       path: 'wholesale/allocations/release-unused-stock',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/pre-season/season-orders',
@@ -353,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/pre-season',
       path: 'wholesale/pre-season',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'wholesale/pre-season/season-order',
@@ -362,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'wholesale/pre-season/season-order',
       about: 'orders',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'wholesale/pre-season/book-a-season-order',
@@ -370,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/pre-season',
       path: 'wholesale/pre-season/book-a-season-order',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/pre-season/booking-progress',
@@ -378,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/pre-season',
       path: 'wholesale/pre-season/booking-progress',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'wholesale/pre-season/amend-before-cut-off',
@@ -386,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/pre-season',
       path: 'wholesale/pre-season/amend-before-cut-off',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/stock-orders/replenishment-orders',
@@ -394,7 +335,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/stock-orders',
       path: 'wholesale/stock-orders',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'wholesale/stock-orders/replenishment-order',
@@ -403,7 +343,6 @@ export const blocks: AreaBlocks = {
       path: 'wholesale/stock-orders/replenishment-order',
       about: 'stock-items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'wholesale/stock-orders/set-auto-replenishment',
@@ -411,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/stock-orders',
       path: 'wholesale/stock-orders/set-auto-replenishment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/stock-orders/dealer-stock-levels',
@@ -419,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/stock-orders',
       path: 'wholesale/stock-orders/dealer-stock-levels',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'wholesale/stock-orders/upload-dealer-stock',
@@ -427,7 +364,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/stock-orders',
       path: 'wholesale/stock-orders/upload-dealer-stock',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/consigned-stock/stock-at-dealers',
@@ -435,7 +371,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/consigned-stock',
       path: 'wholesale/consigned-stock',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'wholesale/consigned-stock/dealer-consignment',
@@ -444,7 +379,6 @@ export const blocks: AreaBlocks = {
       path: 'wholesale/consigned-stock/dealer-consignment',
       about: 'consignments',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'wholesale/consigned-stock/place-consigned-stock',
@@ -452,7 +386,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/consigned-stock',
       path: 'wholesale/consigned-stock/place-consigned-stock',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/consigned-stock/consignment-turnover',
@@ -460,7 +393,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/consigned-stock',
       path: 'wholesale/consigned-stock/consignment-turnover',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'wholesale/consigned-stock/report-consigned-sales',
@@ -468,7 +400,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/consigned-stock',
       path: 'wholesale/consigned-stock/report-consigned-sales',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/territory-rules/dealer-territories',
@@ -476,7 +407,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/territory-rules',
       path: 'wholesale/territory-rules',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'wholesale/territory-rules/dealer-territory',
@@ -485,7 +415,6 @@ export const blocks: AreaBlocks = {
       path: 'wholesale/territory-rules/dealer-territory',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'wholesale/territory-rules/grant-a-territory',
@@ -493,7 +422,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/territory-rules',
       path: 'wholesale/territory-rules/grant-a-territory',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/territory-rules/territory-overlap',
@@ -501,7 +429,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/territory-rules',
       path: 'wholesale/territory-rules/territory-overlap',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'wholesale/territory-rules/request-an-exclusive-area',
@@ -509,7 +436,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/territory-rules',
       path: 'wholesale/territory-rules/request-an-exclusive-area',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/marketing-support/co-marketing-funds',
@@ -517,7 +443,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/marketing-support',
       path: 'wholesale/marketing-support',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'wholesale/marketing-support/co-marketing-request',
@@ -526,7 +451,6 @@ export const blocks: AreaBlocks = {
       path: 'wholesale/marketing-support/co-marketing-request',
       about: 'budgets',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'wholesale/marketing-support/claim-marketing-funds',
@@ -534,7 +458,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/marketing-support',
       path: 'wholesale/marketing-support/claim-marketing-funds',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/marketing-support/fund-usage',
@@ -542,7 +465,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/marketing-support',
       path: 'wholesale/marketing-support/fund-usage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'wholesale/marketing-support/share-dealer-materials',
@@ -550,7 +472,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/marketing-support',
       path: 'wholesale/marketing-support/share-dealer-materials',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/dealer-finance/dealer-accounts',
@@ -558,7 +479,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/dealer-finance',
       path: 'wholesale/dealer-finance',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'wholesale/dealer-finance/dealer-statement',
@@ -567,7 +487,6 @@ export const blocks: AreaBlocks = {
       path: 'wholesale/dealer-finance/dealer-statement',
       about: 'invoices',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'wholesale/dealer-finance/request-a-credit-extension',
@@ -575,7 +494,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/dealer-finance',
       path: 'wholesale/dealer-finance/request-a-credit-extension',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'wholesale/dealer-finance/receivable-ageing',
@@ -583,7 +501,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/dealer-finance',
       path: 'wholesale/dealer-finance/receivable-ageing',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'wholesale/dealer-finance/record-a-dealer-payment',
@@ -591,7 +508,6 @@ export const blocks: AreaBlocks = {
       module: 'wholesale/dealer-finance',
       path: 'wholesale/dealer-finance/record-a-dealer-payment',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [],

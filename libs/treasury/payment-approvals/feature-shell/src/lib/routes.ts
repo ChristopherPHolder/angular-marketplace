@@ -1,86 +1,110 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PaymentApprovalsStore } from '@marketplace/treasury/payment-approvals/data-access';
+import { PAYMENT_VIEWS } from '@marketplace/entities/payment/ui';
 
-/**
- * A second look before money leaves.
- * Only for people with `treasury.payment-approvals.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** A second look before money leaves. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('treasury/payment-approvals'),
-      permissionGuard('treasury.payment-approvals.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Payments to release',
-        resolve: {
-          page: pageLayout('treasury/payment-approvals/payments-to-release'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/payment-approvals/feature-payments-to-release'
-            )
-          ).PaymentsToReleasePage,
-      },
-      {
-        path: 'payment-release/:id',
-        title: 'Payment release',
-        resolve: {
-          page: pageLayout('treasury/payment-approvals/payment-release'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/payment-approvals/feature-payment-release'
-            )
-          ).PaymentReleasePage,
-      },
-      {
-        path: 'create-a-payment-batch',
-        title: 'Create a payment batch',
-        resolve: {
-          page: pageLayout('treasury/payment-approvals/create-a-payment-batch'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/payment-approvals/feature-create-a-payment-batch'
-            )
-          ).CreateAPaymentBatchPage,
-      },
-      {
-        path: 'release-overview',
-        title: 'Release overview',
-        resolve: {
-          page: pageLayout('treasury/payment-approvals/release-overview'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/payment-approvals/feature-release-overview'
-            )
-          ).ReleaseOverviewPage,
-      },
-      {
-        path: 'reject-a-payment',
-        title: 'Reject a payment',
-        resolve: {
-          page: pageLayout('treasury/payment-approvals/reject-a-payment'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/payment-approvals/feature-reject-a-payment'
-            )
-          ).RejectAPaymentPage,
-      },
-    ],
+    domain: 'treasury/payment-approvals',
+    access: 'permission',
+    store: PaymentApprovalsStore,
+    views: PAYMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'payments-to-release',
+      title: 'Payments to release',
+      intro: 'Payments waiting for approval.',
+    },
+    {
+      page: 'detail',
+      name: 'payment-release',
+      title: 'Payment release',
+    },
+    {
+      page: 'ask',
+      name: 'create-a-payment-batch',
+      title: 'Create a payment batch',
+      intro: 'Gather due payments and send them for release.',
+      submit: 'Create the batch',
+      done: 'The batch is waiting for approval.',
+      steps: [
+        {
+          name: 'Batch',
+          schema: {
+            fields: [
+              {
+                name: 'batchTitle',
+                label: 'Batch title',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'payItemsDue',
+                label: 'Pay items due by',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'highestSingleAmount',
+                label: 'Highest single amount',
+                type: 'number',
+                min: 1,
+                max: 10000000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'release-overview',
+      title: 'Release overview',
+      intro: 'What is waiting, and for whom.',
+      notes: [
+        {
+          heading: 'Four eyes',
+          text: 'The one who enters a payment never releases it.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'reject-a-payment',
+      title: 'Reject a payment',
+      intro: 'Hold back a payment that looks wrong.',
+      submit: 'Reject',
+      done: 'The payment is stopped.',
+      steps: [
+        {
+          name: 'Rejection',
+          schema: {
+            fields: [
+              {
+                name: 'paymentReference',
+                label: 'Payment reference',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'whyStop',
+                label: 'Why stop it?',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Wrong amount',
+                  'Wrong account',
+                  'Not due',
+                  'Suspicious',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

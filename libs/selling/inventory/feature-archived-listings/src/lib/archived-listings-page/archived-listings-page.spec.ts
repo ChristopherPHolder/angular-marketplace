@@ -30,8 +30,8 @@ describe(ArchivedListingsPage, () => {
       await screen.findByRole('button', { name: 'Sell another one' }),
     );
 
-    await expect.poll(() => fake.getListings()).toHaveLength(2);
-    const copy = fake.getListings().find(({ id }) => id !== rug.id);
+    await expect.poll(() => fake.all()).toHaveLength(2);
+    const copy = fake.all().find(({ id }) => id !== rug.id);
     expect(copy).toMatchObject({ title: 'Striped rug', status: 'draft' });
     await expect
       .poll(() => decodeURIComponent(TestBed.inject(Router).url))

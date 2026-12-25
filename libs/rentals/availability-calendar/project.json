@@ -1,8 +1,0 @@
-{
-  "name": "rentals-availability-calendar",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/rentals/availability-calendar",
-  "prefix": "rentals",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:rentals"]
-}

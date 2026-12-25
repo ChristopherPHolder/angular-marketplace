@@ -1,9 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
 import { Careers } from '@marketplace/company-site/careers/data-access';
 import { Part } from '@marketplace/company-site/parts/ui';
+import { KindCard } from '@marketplace/core/kinds/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { jobsLike } from '@marketplace/entities/job/model';
-import { JobCard } from '@marketplace/entities/job/ui';
+import { JOB_VIEWS } from '@marketplace/entities/job/ui';
 import {
   JobsLikeThisOptions,
   readJobsLikeThisOptions,
@@ -12,13 +13,14 @@ import {
 /** Other jobs for somebody who reads about one: the same team first, then the same city. */
 @Component({
   selector: 'company-site-jobs-like-this-widget',
-  imports: [JobCard, Part],
+  imports: [KindCard, Part],
   template: `<company-site-part [heading]="heading">
     <ul>
       @for (job of jobs(); track job.id) {
         <li>
-          <entity-job-card
-            [job]="job"
+          <core-kind-card
+            [views]="jobViews"
+            [one]="job"
             [link]="'company-site/careers/job/' + job.id"
           />
         </li>
@@ -29,6 +31,7 @@ import {
   host: { '[hidden]': '!jobs().length' },
 })
 export class JobsLikeThisWidget {
+  protected readonly jobViews = JOB_VIEWS;
   private readonly widget = injectWidget<JobsLikeThisOptions>();
   private readonly careers = inject(Careers);
   private readonly options = readJobsLikeThisOptions(this.widget.options);

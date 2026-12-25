@@ -1,51 +1,25 @@
 # learning
 
-One library with these parts. Import each by its own path, such as `@marketplace/learning/home/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/learning/catalog/data-access`.
 
-- `home/feature-shell`: Teach sellers, staff and customers (home). The routes.
-- `home/feature-learning-home`: Teach sellers, staff and customers (home). The "learning home" page.
-- `home/widget-continue-learning`: Teach sellers, staff and customers (home). The "continue learning" widget.
-- `home/data-access`: Teach sellers, staff and customers (home). Loads, keeps and changes it.
-- `catalog/feature-shell`: Teach sellers, staff and customers (catalog). The routes.
-- `catalog/feature-all-courses`: Teach sellers, staff and customers (catalog). The "all courses" page.
-- `catalog/feature-course-page`: Teach sellers, staff and customers (catalog). The "course page" page.
-- `catalog/widget-course-tip`: Teach sellers, staff and customers (catalog). The "course tip" widget.
 - `catalog/data-access`: Teach sellers, staff and customers (catalog). Loads, keeps and changes it.
-- `lessons/feature-shell`: Teach sellers, staff and customers (lessons). The routes.
-- `lessons/feature-lesson`: Teach sellers, staff and customers (lessons). The "lesson" page.
-- `lessons/data-access`: Teach sellers, staff and customers (lessons). Loads, keeps and changes it.
-- `exercises/feature-shell`: Teach sellers, staff and customers (exercises). The routes.
-- `exercises/feature-exercise`: Teach sellers, staff and customers (exercises). The "exercise" page.
-- `exercises/feature-exercise-result`: Teach sellers, staff and customers (exercises). The "exercise result" page.
-- `exercises/widget-question-of-the-day`: Teach sellers, staff and customers (exercises). The "question of the day" widget.
-- `exercises/data-access`: Teach sellers, staff and customers (exercises). Loads, keeps and changes it.
-- `exams/feature-shell`: Teach sellers, staff and customers (exams). The routes.
-- `exams/feature-exam`: Teach sellers, staff and customers (exams). The "exam" page.
-- `exams/feature-exam-result`: Teach sellers, staff and customers (exams). The "exam result" page.
-- `exams/data-access`: Teach sellers, staff and customers (exams). Loads, keeps and changes it.
-- `certificates/feature-shell`: Teach sellers, staff and customers (certificates). The routes.
-- `certificates/feature-my-certificates`: Teach sellers, staff and customers (certificates). The "my certificates" page.
-- `certificates/feature-certificate-check`: Teach sellers, staff and customers (certificates). The "certificate check" page.
+- `catalog/feature-shell`: Teach sellers, staff and customers (catalog). The routes.
 - `certificates/data-access`: Teach sellers, staff and customers (certificates). Loads, keeps and changes it.
-- `paths/feature-shell`: Teach sellers, staff and customers (paths). The routes.
-- `paths/feature-learning-paths`: Teach sellers, staff and customers (paths). The "learning paths" page.
-- `paths/feature-learning-path`: Teach sellers, staff and customers (paths). The "learning path" page.
-- `paths/widget-path-progress`: Teach sellers, staff and customers (paths). The "path progress" widget.
-- `paths/data-access`: Teach sellers, staff and customers (paths). Loads, keeps and changes it.
-- `webinars/feature-shell`: Teach sellers, staff and customers (webinars). The routes.
-- `webinars/feature-webinars`: Teach sellers, staff and customers (webinars). The "webinars" page.
-- `webinars/feature-webinar`: Teach sellers, staff and customers (webinars). The "webinar" page.
-- `webinars/feature-webinar-room`: Teach sellers, staff and customers (webinars). The "webinar room" page.
-- `webinars/widget-next-webinar`: Teach sellers, staff and customers (webinars). The "next webinar" widget.
-- `webinars/data-access`: Teach sellers, staff and customers (webinars). Loads, keeps and changes it.
-- `course-editor/feature-shell`: Teach sellers, staff and customers (course editor). The routes.
-- `course-editor/feature-course-editor`: Teach sellers, staff and customers (course editor). The "course editor" page.
-- `course-editor/feature-lesson-editor`: Teach sellers, staff and customers (course editor). The "lesson editor" page.
-- `course-editor/feature-question-editor`: Teach sellers, staff and customers (course editor). The "question editor" page.
+- `certificates/feature-shell`: Teach sellers, staff and customers (certificates). The routes.
 - `course-editor/data-access`: Teach sellers, staff and customers (course editor). Loads, keeps and changes it.
-- `groups/feature-shell`: Teach sellers, staff and customers (groups). The routes.
-- `groups/feature-learning-groups`: Teach sellers, staff and customers (groups). The "learning groups" page.
-- `groups/feature-learning-group`: Teach sellers, staff and customers (groups). The "learning group" page.
-- `groups/feature-assign-a-course`: Teach sellers, staff and customers (groups). The "assign a course" page.
+- `course-editor/feature-shell`: Teach sellers, staff and customers (course editor). The routes.
+- `exams/data-access`: Teach sellers, staff and customers (exams). Loads, keeps and changes it.
+- `exams/feature-shell`: Teach sellers, staff and customers (exams). The routes.
+- `exercises/data-access`: Teach sellers, staff and customers (exercises). Loads, keeps and changes it.
+- `exercises/feature-shell`: Teach sellers, staff and customers (exercises). The routes.
 - `groups/data-access`: Teach sellers, staff and customers (groups). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `groups/feature-shell`: Teach sellers, staff and customers (groups). The routes.
+- `home/data-access`: Teach sellers, staff and customers (home). Loads, keeps and changes it.
+- `home/feature-shell`: Teach sellers, staff and customers (home). The routes.
+- `lessons/data-access`: Teach sellers, staff and customers (lessons). Loads, keeps and changes it.
+- `lessons/feature-shell`: Teach sellers, staff and customers (lessons). The routes.
+- `paths/data-access`: Teach sellers, staff and customers (paths). Loads, keeps and changes it.
+- `paths/feature-shell`: Teach sellers, staff and customers (paths). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `webinars/data-access`: Teach sellers, staff and customers (webinars). Loads, keeps and changes it.
+- `webinars/feature-shell`: Teach sellers, staff and customers (webinars). The routes.

@@ -1,34 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CatalogStore } from '@marketplace/learning/catalog/data-access';
+import { COURSE_VIEWS } from '@marketplace/entities/course/ui';
 
-/**
- * Every course there is.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Every course there is. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('learning/catalog'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'All courses',
-        resolve: { page: pageLayout('learning/catalog/all-courses') },
-        loadComponent: async () =>
-          (await import('@marketplace/learning/catalog/feature-all-courses'))
-            .AllCoursesPage,
-      },
-      {
-        path: 'course-page/:id',
-        title: 'Course page',
-        resolve: { page: pageLayout('learning/catalog/course-page') },
-        loadComponent: async () =>
-          (await import('@marketplace/learning/catalog/feature-course-page'))
-            .CoursePagePage,
-      },
-    ],
+    domain: 'learning/catalog',
+    access: 'signed-in',
+    store: CatalogStore,
+    views: COURSE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'all-courses',
+      title: 'All courses',
+      intro: 'Short courses, from the first sale to the tax return.',
+    },
+    {
+      page: 'detail',
+      name: 'course-page',
+      title: 'Course page',
+    },
+  ],
+);

@@ -1,34 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SupplierQualityStore } from '@marketplace/purchasing/supplier-quality/data-access';
+import { METRIC_VIEWS } from '@marketplace/entities/metric/ui';
 
-/**
- * How good suppliers are.
- * Only for people with `purchasing.supplier-quality.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** How good suppliers are. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('purchasing/supplier-quality'),
-      permissionGuard('purchasing.supplier-quality.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Supplier quality',
-        resolve: {
-          page: pageLayout('purchasing/supplier-quality/supplier-quality'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchasing/supplier-quality/feature-supplier-quality'
-            )
-          ).SupplierQualityPage,
-      },
-    ],
+    domain: 'purchasing/supplier-quality',
+    access: 'permission',
+    store: SupplierQualityStore,
+    views: METRIC_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'supplier-quality',
+      title: 'Supplier quality',
+      intro: 'On time, complete and without faults, over the last months.',
+    },
+  ],
+);

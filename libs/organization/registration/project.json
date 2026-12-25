@@ -1,8 +1,0 @@
-{
-  "name": "organization-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/organization/registration/src",
-  "prefix": "organization",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:organization"]
-}

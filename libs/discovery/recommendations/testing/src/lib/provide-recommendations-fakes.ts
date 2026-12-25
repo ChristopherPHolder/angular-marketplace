@@ -7,7 +7,7 @@ import {
 import { provideActionsFake } from '@marketplace/core/actions/testing';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
@@ -38,19 +38,10 @@ export function provideRecommendationsFakes(
     provideTrackerFake(),
     provideBrowserStorageFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
     provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
-      );
+      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
     }),
   ]);
 }

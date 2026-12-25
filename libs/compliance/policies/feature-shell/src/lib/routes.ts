@@ -1,48 +1,61 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PoliciesStore } from '@marketplace/compliance/policies/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Rules everybody should know.
- * Only for people with `compliance.policies.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Rules everybody should know. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('compliance/policies'),
-      permissionGuard('compliance.policies.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Policies',
-        resolve: { page: pageLayout('compliance/policies/policies') },
-        loadComponent: async () =>
-          (await import('@marketplace/compliance/policies/feature-policies'))
-            .PoliciesPage,
-      },
-      {
-        path: 'policy/:id',
-        title: 'Policy',
-        resolve: { page: pageLayout('compliance/policies/policy') },
-        loadComponent: async () =>
-          (await import('@marketplace/compliance/policies/feature-policy'))
-            .PolicyPage,
-      },
-      {
-        path: 'confirm-a-policy',
-        title: 'Confirm a policy',
-        resolve: { page: pageLayout('compliance/policies/confirm-a-policy') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/compliance/policies/feature-confirm-a-policy'
-            )
-          ).ConfirmAPolicyPage,
-      },
-    ],
+    domain: 'compliance/policies',
+    access: 'permission',
+    store: PoliciesStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'policies',
+      title: 'Policies',
+      intro: 'The rules of the company.',
+      always: { kind: 'policy' },
+    },
+    {
+      page: 'detail',
+      name: 'policy',
+      title: 'Policy',
+    },
+    {
+      page: 'ask',
+      name: 'confirm-a-policy',
+      title: 'Confirm a policy',
+      intro: 'Read it first. Your name is kept with the date.',
+      submit: 'I have read it',
+      done: 'Thank you. Your name is on it.',
+      steps: [
+        {
+          name: 'Confirm',
+          schema: {
+            fields: [
+              {
+                name: 'whichPolicy',
+                label: 'Which policy?',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'iHaveRead',
+                label: 'I have read and understood it',
+                type: 'yes-no',
+                required: true,
+              },
+              {
+                name: 'questionsStillHave',
+                label: 'Questions you still have',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

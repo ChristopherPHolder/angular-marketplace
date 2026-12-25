@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Attempt } from '@marketplace/core/errors/util';
+import { choiceIn } from '@marketplace/core/kinds/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import {
   ChoicePipe,
@@ -25,7 +26,6 @@ import {
   ABUSE_REPORT_PRIORITY_OPTIONS,
   ABUSE_REPORT_REASON_OPTIONS,
   ABUSE_REPORT_SUBJECT_OPTIONS,
-  abuseReportOption,
 } from '@marketplace/entities/abuse-report/model';
 import { ReportedStore } from '@marketplace/operations/reported/data-access';
 import {
@@ -145,9 +145,9 @@ export class ReportsPage {
   protected readonly idOf = ({ first }: ReportCase): string => first.id;
   protected readonly nameOf = ({ name }: ReportCase): string => name;
   protected readonly subjectOf = ({ subject }: ReportCase) =>
-    abuseReportOption(ABUSE_REPORT_SUBJECT_OPTIONS, subject);
+    choiceIn(ABUSE_REPORT_SUBJECT_OPTIONS, subject);
   protected readonly priorityOf = ({ priority }: ReportCase) =>
-    abuseReportOption(ABUSE_REPORT_PRIORITY_OPTIONS, priority);
+    choiceIn(ABUSE_REPORT_PRIORITY_OPTIONS, priority);
 
   protected takeChosen(): Promise<void> {
     return this.change(async () => {

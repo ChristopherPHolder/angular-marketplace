@@ -1,11 +1,11 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Alert } from '@marketplace/design-system/alert';
 import { Link } from '@marketplace/design-system/link';
-import { Order } from '@marketplace/entities/order/model';
-import { OrderLabel, OrderTitlePipe } from '@marketplace/entities/order/ui';
+import { Order, ORDER_KIND } from '@marketplace/entities/order/model';
 import { HistoryStore } from '@marketplace/orders/history/data-access';
 import { Advice, OrderPictures } from '@marketplace/orders/history/ui';
 
@@ -15,18 +15,18 @@ import { Advice, OrderPictures } from '@marketplace/orders/history/ui';
   imports: [
     Advice,
     Alert,
+    KindLabel,
     Link,
     MarketLink,
     MoneyPipe,
-    OrderLabel,
     OrderPictures,
-    OrderTitlePipe,
     TextPipe,
   ],
   templateUrl: './orders-entry.html',
   styleUrl: './orders-entry.scss',
 })
 export class OrdersEntry {
+  protected readonly orderKind = ORDER_KIND;
   private readonly store = inject(HistoryStore);
 
   readonly order = input.required<Order>();

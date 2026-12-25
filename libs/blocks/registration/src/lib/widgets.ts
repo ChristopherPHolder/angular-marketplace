@@ -1,8 +1,10 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
-import { preset } from '@marketplace/core/widgets/util';
+import { loadsOf } from '@marketplace/core/widgets/util';
+import { presets } from './presets';
 
 export const loads: WidgetLoads = {
+  ...loadsOf(presets),
   'banners/image-banner': () =>
     import('@marketplace/blocks/banners/widget-image-banner').then(
       (m) => m.ImageBannerWidget,
@@ -131,6 +133,14 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/text/widget-contents-list').then(
       (m) => m.ContentsListWidget,
     ),
+  'text/topics': () =>
+    import('@marketplace/blocks/text/widget-topics').then(
+      (m) => m.TopicsWidget,
+    ),
+  'text/checklist': () =>
+    import('@marketplace/blocks/text/widget-checklist').then(
+      (m) => m.ChecklistWidget,
+    ),
   'calls-to-action/button-row': () =>
     import('@marketplace/blocks/calls-to-action/widget-button-row').then(
       (m) => m.ButtonRowWidget,
@@ -163,22 +173,9 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/places/widget-branch-card').then(
       (m) => m.BranchCardWidget,
     ),
-  'feeds/activity-feed': preset('records/explorer/record-list', {
-    kind: 'review',
-    title: 'What is happening',
-    empty: 'It is quiet so far',
-    as: 'grid',
-    sort: '-createdAt',
-    filters: [],
-    whenEmpty: 'hide',
-  }),
   'feeds/social-feed': () =>
     import('@marketplace/blocks/feeds/widget-social-feed').then(
       (m) => m.SocialFeedWidget,
-    ),
-  'feeds/live-stream': () =>
-    import('@marketplace/blocks/feeds/widget-live-stream').then(
-      (m) => m.LiveStreamWidget,
     ),
   'numbers/figure-row': () =>
     import('@marketplace/blocks/numbers/widget-figure-row').then(
@@ -188,21 +185,13 @@ export const loads: WidgetLoads = {
     import('@marketplace/blocks/numbers/widget-chart-block').then(
       (m) => m.ChartBlockWidget,
     ),
+  'numbers/score': () =>
+    import('@marketplace/blocks/numbers/widget-score').then(
+      (m) => m.ScoreWidget,
+    ),
   'shopfronts/shop-header': () =>
     import('@marketplace/blocks/shopfronts/widget-shop-header').then(
       (m) => m.ShopHeaderWidget,
-    ),
-  'shopfronts/about-the-shop': () =>
-    import('@marketplace/blocks/shopfronts/widget-about-the-shop').then(
-      (m) => m.AboutTheShopWidget,
-    ),
-  'shopfronts/shop-policies': () =>
-    import('@marketplace/blocks/shopfronts/widget-shop-policies').then(
-      (m) => m.ShopPoliciesWidget,
-    ),
-  'shopfronts/shop-hours': () =>
-    import('@marketplace/blocks/shopfronts/widget-shop-hours').then(
-      (m) => m.ShopHoursWidget,
     ),
   'notices/not-found': () =>
     import('@marketplace/blocks/notices/widget-not-found').then(
@@ -223,5 +212,9 @@ export const loads: WidgetLoads = {
   'notices/country-choice': () =>
     import('@marketplace/blocks/notices/widget-country-choice').then(
       (m) => m.CountryChoiceWidget,
+    ),
+  'notices/notice': () =>
+    import('@marketplace/blocks/notices/widget-notice').then(
+      (m) => m.NoticeWidget,
     ),
 };

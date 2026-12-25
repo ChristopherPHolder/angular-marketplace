@@ -1,30 +1,22 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PaymentAdminStore } from '@marketplace/operations/payment-admin/data-access';
+import { PAYMENT_VIEWS } from '@marketplace/entities/payment/ui';
 
-/**
- * Looking into payments.
- * Only for people with `operations.payment-admin.view`.
- */
-export const routes: Routes = [
+/** Looking into payments. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('operations.payment-admin.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Payment lookup',
-        resolve: {
-          page: pageLayout('operations/payment-admin/payment-lookup'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/operations/payment-admin/feature-payment-lookup'
-            )
-          ).PaymentLookupPage,
-      },
-    ],
+    domain: 'operations/payment-admin',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: PaymentAdminStore,
+    views: PAYMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'payment-lookup',
+      title: 'Payment lookup',
+      intro: 'Find any payment by its reference.',
+    },
+  ],
+);

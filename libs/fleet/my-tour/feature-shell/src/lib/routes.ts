@@ -1,44 +1,84 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { SHIPMENT_VIEWS } from '@marketplace/entities/shipment/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { MyTourStore } from '@marketplace/fleet/my-tour/data-access';
+import { ROUTE_VIEWS } from '@marketplace/entities/route/ui';
 
-/**
- * The round of whoever drives it.
- * Only for people with `fleet.my-tour.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The round of whoever drives it. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('fleet/my-tour'),
-      permissionGuard('fleet.my-tour.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'My tour',
-        resolve: { page: pageLayout('fleet/my-tour/my-tour') },
-        loadComponent: async () =>
-          (await import('@marketplace/fleet/my-tour/feature-my-tour'))
-            .MyTourPage,
-      },
-      {
-        path: 'stop/:id',
-        title: 'Stop',
-        resolve: { page: pageLayout('fleet/my-tour/stop') },
-        loadComponent: async () =>
-          (await import('@marketplace/fleet/my-tour/feature-stop')).StopPage,
-      },
-      {
-        path: 'proof-of-delivery',
-        title: 'Proof of delivery',
-        resolve: { page: pageLayout('fleet/my-tour/proof-of-delivery') },
-        loadComponent: async () =>
-          (await import('@marketplace/fleet/my-tour/feature-proof-of-delivery'))
-            .ProofOfDeliveryPage,
-      },
-    ],
+    domain: 'fleet/my-tour',
+    access: 'permission',
+    store: MyTourStore,
+    views: ROUTE_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'my-tour',
+      title: 'My tour',
+      intro: 'Your stops for today, in the order you drive them.',
+      notes: [
+        {
+          heading: 'On the road',
+          text: 'Don’t tap while you drive. Stop first, then mark the delivery.',
+        },
+      ],
+    },
+    {
+      page: 'detail',
+      name: 'stop',
+      title: 'Stop',
+      views: SHIPMENT_VIEWS,
+      one: 'shipment',
+      all: 'shipments',
+    },
+    {
+      page: 'ask',
+      name: 'proof-of-delivery',
+      title: 'Proof of delivery',
+      intro: 'Say who took it, or where you left it.',
+      submit: 'Confirm the delivery',
+      done: 'Delivered. The buyer has been told.',
+      steps: [
+        {
+          name: 'Who',
+          schema: {
+            fields: [
+              {
+                name: 'nameWhoTook',
+                label: 'Name of who took it',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'leftWhere',
+                label: 'Left where',
+                type: 'choice',
+                options: toOptions([
+                  'In person',
+                  'With a neighbour',
+                  'At the door',
+                  'In a safe place',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Proof',
+          schema: {
+            fields: [
+              {
+                name: 'signatureTaken',
+                label: 'Signature taken',
+                type: 'yes-no',
+              },
+              { name: 'note', label: 'A note', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

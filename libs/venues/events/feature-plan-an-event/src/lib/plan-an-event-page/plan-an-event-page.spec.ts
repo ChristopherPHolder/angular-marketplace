@@ -101,7 +101,7 @@ describe(PlanAnEventPage, () => {
     return {
       getPlanned: () =>
         TestBed.inject(VenueEventRepositoryFake)
-          .getVenueEvents()
+          .all()
           .find(({ id }) => id.startsWith('demo:new')),
     };
   }

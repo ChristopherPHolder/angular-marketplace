@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readFeeEstimateOptions } from './fee-estimate-options';
 
 /** What the studio asks about “Fee estimate”. */
-export const feeestimateSettings = widgetSettings(readFeeEstimateOptions, [
+export const feeEstimateSettings = widgetSettings(readFeeEstimateOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'question', label: 'What it asks', type: 'text' },
   {

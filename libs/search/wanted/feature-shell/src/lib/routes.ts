@@ -1,43 +1,77 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { WantedStore } from '@marketplace/search/wanted/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * What people are looking for themselves.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What people are looking for themselves. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('search/wanted')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Wanted ads',
-        resolve: { page: pageLayout('search/wanted/wanted-ads') },
-        loadComponent: async () =>
-          (await import('@marketplace/search/wanted/feature-wanted-ads'))
-            .WantedAdsPage,
-      },
-      {
-        path: 'wanted-ad/:id',
-        title: 'Wanted ad',
-        resolve: { page: pageLayout('search/wanted/wanted-ad') },
-        loadComponent: async () =>
-          (await import('@marketplace/search/wanted/feature-wanted-ad'))
-            .WantedAdPage,
-      },
-      {
-        path: 'post-a-wanted-ad',
-        title: 'Post a wanted ad',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('search/wanted/post-a-wanted-ad') },
-        loadComponent: async () =>
-          (await import('@marketplace/search/wanted/feature-post-a-wanted-ad'))
-            .PostAWantedAdPage,
-      },
-    ],
+    domain: 'search/wanted',
+    store: WantedStore,
+    views: LISTING_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'wanted-ads',
+      title: 'Wanted ads',
+      intro: 'People looking for something. Maybe you have it in the attic.',
+      always: { saleMode: 'contact' },
+      asCards: true,
+    },
+    {
+      page: 'detail',
+      name: 'wanted-ad',
+      title: 'Wanted ad',
+    },
+    {
+      page: 'ask',
+      name: 'post-a-wanted-ad',
+      title: 'Post a wanted ad',
+      intro: 'Say what you want, and let sellers come to you.',
+      submit: 'Post it',
+      done: 'Your ad is out there. We tell you when somebody answers.',
+      signedIn: true,
+      about: 'listing',
+      steps: [
+        {
+          name: 'What',
+          schema: {
+            fields: [
+              {
+                name: 'areLooking',
+                label: 'What are you looking for?',
+                type: 'text',
+                required: true,
+              },
+              { name: 'describe', label: 'Describe it', type: 'long-text' },
+              {
+                name: 'condition',
+                label: 'Condition',
+                type: 'choice',
+                options: toOptions(['New', 'As new', 'Used', 'Doesn’t matter']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Terms',
+          schema: {
+            fields: [
+              {
+                name: 'wouldPay',
+                label: 'What would you pay?',
+                type: 'number',
+                min: 1,
+                max: 1000000,
+              },
+              { name: 'whereAre', label: 'Where are you?', type: 'text' },
+              { name: 'untilWhen', label: 'Until when?', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

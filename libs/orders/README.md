@@ -1,82 +1,82 @@
 # orders
 
-One library with these parts. Import each by its own path, such as `@marketplace/orders/overview/util`.
+One library with these parts. Import each by its own path, such as `@marketplace/orders/cancellations/data-access`.
 
-- `overview/util`: Everything after paying (overview). Types and plain functions.
-- `overview/feature-shell`: Everything after paying (overview). The routes.
-- `overview/feature-my-purchases`: Everything after paying (overview). The "my purchases" page.
-- `overview/widget-waiting-for-you`: Everything after paying (overview). The "waiting for you" widget.
-- `overview/widget-spending-summary`: Everything after paying (overview). The "spending summary" widget.
-- `overview/ui`: Everything after paying (overview). How it looks.
-- `overview/data-access`: Everything after paying (overview). Loads, keeps and changes it.
-- `overview/testing`: Everything after paying (overview). Fakes and sample data for tests.
-- `protection/feature-shell`: Everything after paying (protection). The routes.
-- `protection/feature-buyer-protection`: Everything after paying (protection). The "buyer protection" page.
-- `protection/widget-protection-badge`: Everything after paying (protection). The "protection badge" widget.
-- `protection/data-access`: Everything after paying (protection). Loads, keeps and changes it.
-- `protection/testing`: Everything after paying (protection). Fakes and sample data for tests.
-- `history/util`: Everything after paying (history). Types and plain functions.
-- `history/feature-shell`: Everything after paying (history). The routes.
-- `history/feature-orders`: Everything after paying (history). The "orders" page.
-- `history/feature-order`: Everything after paying (history). The "order" page.
-- `history/feature-buy-again`: Everything after paying (history). The "buy again" page.
-- `history/widget-latest-order`: Everything after paying (history). The "latest order" widget.
-- `history/ui`: Everything after paying (history). How it looks.
-- `history/data-access`: Everything after paying (history). Loads, keeps and changes it.
-- `history/testing`: Everything after paying (history). Fakes and sample data for tests.
-- `delivery/util`: Everything after paying (delivery). Types and plain functions.
-- `delivery/feature-shell`: Everything after paying (delivery). The routes.
-- `delivery/feature-track-delivery`: Everything after paying (delivery). The "track delivery" page.
-- `delivery/feature-delivery-preferences`: Everything after paying (delivery). The "delivery preferences" page.
-- `delivery/widget-delivery-estimate`: Everything after paying (delivery). The "delivery estimate" widget.
-- `delivery/widget-pickup-points`: Everything after paying (delivery). The "pickup points" widget.
-- `delivery/data-access`: Everything after paying (delivery). Loads, keeps and changes it.
-- `delivery/testing`: Everything after paying (delivery). Fakes and sample data for tests.
-- `returns/util`: Everything after paying (returns). Types and plain functions.
-- `returns/feature-shell`: Everything after paying (returns). The routes.
-- `returns/feature-start-a-return`: Everything after paying (returns). The "start a return" page.
-- `returns/feature-return-label`: Everything after paying (returns). The "return label" page.
-- `returns/widget-return-eligibility`: Everything after paying (returns). The "return eligibility" widget.
-- `returns/data-access`: Everything after paying (returns). Loads, keeps and changes it.
-- `returns/testing`: Everything after paying (returns). Fakes and sample data for tests.
-- `refunds/util`: Everything after paying (refunds). Types and plain functions.
-- `refunds/feature-shell`: Everything after paying (refunds). The routes.
-- `refunds/feature-refunds`: Everything after paying (refunds). The "refunds" page.
-- `refunds/feature-refund`: Everything after paying (refunds). The "refund" page.
-- `refunds/widget-refund-status`: Everything after paying (refunds). The "refund status" widget.
-- `refunds/data-access`: Everything after paying (refunds). Loads, keeps and changes it.
-- `refunds/testing`: Everything after paying (refunds). Fakes and sample data for tests.
-- `claims/util`: Everything after paying (claims). Types and plain functions.
-- `claims/feature-shell`: Everything after paying (claims). The routes.
+- `cancellations/data-access`: Everything after paying (cancellations). Loads, keeps and changes it.
+- `cancellations/feature-cancel-an-order`: Everything after paying (cancellations). The "cancel an order" page.
+- `cancellations/feature-shell`: Everything after paying (cancellations). The routes.
+- `cancellations/testing`: Everything after paying (cancellations). Fakes and sample data for tests.
+- `cancellations/widget-cancel-button`: Everything after paying (cancellations). The "cancel button" widget.
+- `claims/data-access`: Everything after paying (claims). Loads, keeps and changes it.
+- `claims/feature-claim`: Everything after paying (claims). The "claim" page.
 - `claims/feature-claims`: Everything after paying (claims). The "claims" page.
 - `claims/feature-open-a-claim`: Everything after paying (claims). The "open a claim" page.
-- `claims/feature-claim`: Everything after paying (claims). The "claim" page.
-- `claims/widget-claim-status`: Everything after paying (claims). The "claim status" widget.
-- `claims/ui`: Everything after paying (claims). How it looks.
-- `claims/data-access`: Everything after paying (claims). Loads, keeps and changes it.
+- `claims/feature-shell`: Everything after paying (claims). The routes.
 - `claims/testing`: Everything after paying (claims). Fakes and sample data for tests.
-- `cancellations/feature-shell`: Everything after paying (cancellations). The routes.
-- `cancellations/feature-cancel-an-order`: Everything after paying (cancellations). The "cancel an order" page.
-- `cancellations/widget-cancel-button`: Everything after paying (cancellations). The "cancel button" widget.
-- `cancellations/data-access`: Everything after paying (cancellations). Loads, keeps and changes it.
-- `cancellations/testing`: Everything after paying (cancellations). Fakes and sample data for tests.
-- `invoices/util`: Everything after paying (invoices). Types and plain functions.
-- `invoices/feature-shell`: Everything after paying (invoices). The routes.
-- `invoices/feature-invoices`: Everything after paying (invoices). The "invoices" page.
-- `invoices/feature-invoice`: Everything after paying (invoices). The "invoice" page.
-- `invoices/data-access`: Everything after paying (invoices). Loads, keeps and changes it.
-- `invoices/testing`: Everything after paying (invoices). Fakes and sample data for tests.
-- `handover/util`: Everything after paying (handover). Types and plain functions.
-- `handover/feature-shell`: Everything after paying (handover). The routes.
-- `handover/feature-handover-checklist`: Everything after paying (handover). The "handover checklist" page.
-- `handover/feature-transfer-of-ownership`: Everything after paying (handover). The "transfer of ownership" page.
-- `handover/widget-handover-status`: Everything after paying (handover). The "handover status" widget.
+- `claims/ui`: Everything after paying (claims). How it looks.
+- `claims/util`: Everything after paying (claims). Types and plain functions.
+- `claims/widget-claim-status`: Everything after paying (claims). The "claim status" widget.
+- `delivery/data-access`: Everything after paying (delivery). Loads, keeps and changes it.
+- `delivery/feature-delivery-preferences`: Everything after paying (delivery). The "delivery preferences" page.
+- `delivery/feature-shell`: Everything after paying (delivery). The routes.
+- `delivery/feature-track-delivery`: Everything after paying (delivery). The "track delivery" page.
+- `delivery/testing`: Everything after paying (delivery). Fakes and sample data for tests.
+- `delivery/util`: Everything after paying (delivery). Types and plain functions.
+- `delivery/widget-delivery-estimate`: Everything after paying (delivery). The "delivery estimate" widget.
+- `delivery/widget-pickup-points`: Everything after paying (delivery). The "pickup points" widget.
 - `handover/data-access`: Everything after paying (handover). Loads, keeps and changes it.
+- `handover/feature-handover-checklist`: Everything after paying (handover). The "handover checklist" page.
+- `handover/feature-shell`: Everything after paying (handover). The routes.
+- `handover/feature-transfer-of-ownership`: Everything after paying (handover). The "transfer of ownership" page.
 - `handover/testing`: Everything after paying (handover). Fakes and sample data for tests.
-- `warranties/util`: Everything after paying (warranties). Types and plain functions.
+- `handover/util`: Everything after paying (handover). Types and plain functions.
+- `handover/widget-handover-status`: Everything after paying (handover). The "handover status" widget.
+- `history/data-access`: Everything after paying (history). Loads, keeps and changes it.
+- `history/feature-buy-again`: Everything after paying (history). The "buy again" page.
+- `history/feature-order`: Everything after paying (history). The "order" page.
+- `history/feature-orders`: Everything after paying (history). The "orders" page.
+- `history/feature-shell`: Everything after paying (history). The routes.
+- `history/testing`: Everything after paying (history). Fakes and sample data for tests.
+- `history/ui`: Everything after paying (history). How it looks.
+- `history/util`: Everything after paying (history). Types and plain functions.
+- `history/widget-latest-order`: Everything after paying (history). The "latest order" widget.
+- `invoices/data-access`: Everything after paying (invoices). Loads, keeps and changes it.
+- `invoices/feature-invoice`: Everything after paying (invoices). The "invoice" page.
+- `invoices/feature-invoices`: Everything after paying (invoices). The "invoices" page.
+- `invoices/feature-shell`: Everything after paying (invoices). The routes.
+- `invoices/testing`: Everything after paying (invoices). Fakes and sample data for tests.
+- `invoices/util`: Everything after paying (invoices). Types and plain functions.
+- `overview/data-access`: Everything after paying (overview). Loads, keeps and changes it.
+- `overview/feature-my-purchases`: Everything after paying (overview). The "my purchases" page.
+- `overview/feature-shell`: Everything after paying (overview). The routes.
+- `overview/testing`: Everything after paying (overview). Fakes and sample data for tests.
+- `overview/ui`: Everything after paying (overview). How it looks.
+- `overview/util`: Everything after paying (overview). Types and plain functions.
+- `overview/widget-spending-summary`: Everything after paying (overview). The "spending summary" widget.
+- `overview/widget-waiting-for-you`: Everything after paying (overview). The "waiting for you" widget.
+- `protection/data-access`: Everything after paying (protection). Loads, keeps and changes it.
+- `protection/feature-buyer-protection`: Everything after paying (protection). The "buyer protection" page.
+- `protection/feature-shell`: Everything after paying (protection). The routes.
+- `protection/testing`: Everything after paying (protection). Fakes and sample data for tests.
+- `protection/widget-protection-badge`: Everything after paying (protection). The "protection badge" widget.
+- `refunds/data-access`: Everything after paying (refunds). Loads, keeps and changes it.
+- `refunds/feature-refund`: Everything after paying (refunds). The "refund" page.
+- `refunds/feature-refunds`: Everything after paying (refunds). The "refunds" page.
+- `refunds/feature-shell`: Everything after paying (refunds). The routes.
+- `refunds/testing`: Everything after paying (refunds). Fakes and sample data for tests.
+- `refunds/util`: Everything after paying (refunds). Types and plain functions.
+- `refunds/widget-refund-status`: Everything after paying (refunds). The "refund status" widget.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `returns/data-access`: Everything after paying (returns). Loads, keeps and changes it.
+- `returns/feature-return-label`: Everything after paying (returns). The "return label" page.
+- `returns/feature-shell`: Everything after paying (returns). The routes.
+- `returns/feature-start-a-return`: Everything after paying (returns). The "start a return" page.
+- `returns/testing`: Everything after paying (returns). Fakes and sample data for tests.
+- `returns/util`: Everything after paying (returns). Types and plain functions.
+- `returns/widget-return-eligibility`: Everything after paying (returns). The "return eligibility" widget.
+- `warranties/data-access`: Everything after paying (warranties). Loads, keeps and changes it.
 - `warranties/feature-shell`: Everything after paying (warranties). The routes.
 - `warranties/feature-warranties`: Everything after paying (warranties). The "warranties" page.
-- `warranties/widget-warranty-status`: Everything after paying (warranties). The "warranty status" widget.
-- `warranties/data-access`: Everything after paying (warranties). Loads, keeps and changes it.
 - `warranties/testing`: Everything after paying (warranties). Fakes and sample data for tests.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `warranties/util`: Everything after paying (warranties). Types and plain functions.
+- `warranties/widget-warranty-status`: Everything after paying (warranties). The "warranty status" widget.

@@ -1,8 +1,0 @@
-{
-  "name": "helpdesk-escalations",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/helpdesk/escalations",
-  "prefix": "helpdesk",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:helpdesk"]
-}

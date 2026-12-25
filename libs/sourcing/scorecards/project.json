@@ -1,8 +1,0 @@
-{
-  "name": "sourcing-scorecards",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/sourcing/scorecards",
-  "prefix": "sourcing",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:sourcing"]
-}

@@ -1,82 +1,88 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { EventsStreamStore } from '@marketplace/integrations/events-stream/data-access';
+import { WEBHOOK_VIEWS } from '@marketplace/entities/webhook/ui';
 
-/**
- * Telling other systems when something happens.
- * Only for people with `integrations.events-stream.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Telling other systems when something happens. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('integrations/events-stream'),
-      permissionGuard('integrations.events-stream.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Event types',
-        resolve: { page: pageLayout('integrations/events-stream/event-types') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/events-stream/feature-event-types'
-            )
-          ).EventTypesPage,
-      },
-      {
-        path: 'event-type/:id',
-        title: 'Event type',
-        resolve: { page: pageLayout('integrations/events-stream/event-type') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/events-stream/feature-event-type'
-            )
-          ).EventTypePage,
-      },
-      {
-        path: 'subscribe-to-events',
-        title: 'Subscribe to events',
-        resolve: {
-          page: pageLayout('integrations/events-stream/subscribe-to-events'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/events-stream/feature-subscribe-to-events'
-            )
-          ).SubscribeToEventsPage,
-      },
-      {
-        path: 'delivery-lag',
-        title: 'Delivery lag',
-        resolve: {
-          page: pageLayout('integrations/events-stream/delivery-lag'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/events-stream/feature-delivery-lag'
-            )
-          ).DeliveryLagPage,
-      },
-      {
-        path: 'filter-a-subscription',
-        title: 'Filter a subscription',
-        resolve: {
-          page: pageLayout('integrations/events-stream/filter-a-subscription'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/events-stream/feature-filter-a-subscription'
-            )
-          ).FilterASubscriptionPage,
-      },
-    ],
+    domain: 'integrations/events-stream',
+    access: 'permission',
+    store: EventsStreamStore,
+    views: WEBHOOK_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'event-types',
+      title: 'Event types',
+      intro: 'The subscriptions and the topics they hear.',
+    },
+    {
+      page: 'detail',
+      name: 'event-type',
+      title: 'Event type',
+    },
+    {
+      page: 'create',
+      name: 'subscribe-to-events',
+      title: 'Subscribe to events',
+      intro: 'Give an address, and we call it when things happen.',
+      submit: 'Subscribe',
+      done: 'The subscription is saved. A test event follows.',
+    },
+    {
+      page: 'overview',
+      name: 'delivery-lag',
+      title: 'Delivery lag',
+      intro: 'How long events wait before they arrive.',
+    },
+    {
+      page: 'ask',
+      name: 'filter-a-subscription',
+      title: 'Filter a subscription',
+      intro: 'Less noise for the receiver.',
+      submit: 'Apply the filter',
+      done: 'Only matching events are sent from now on.',
+      steps: [
+        {
+          name: 'Subscription',
+          schema: {
+            fields: [
+              {
+                name: 'subscriptionName',
+                label: 'Subscription name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'onlyEventsAbout',
+                label: 'Only events about',
+                type: 'choices',
+                required: true,
+                options: toOptions([
+                  'Orders',
+                  'Listings',
+                  'Payments',
+                  'Accounts',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Condition',
+          schema: {
+            fields: [
+              {
+                name: 'extraCondition',
+                label: 'Extra condition',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

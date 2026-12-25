@@ -12,7 +12,7 @@ import { AuctionsStore } from './auctions-store';
 describe(AuctionsStore, () => {
   it('lists again after something was removed', async () => {
     const { store, bidFake } = createStore();
-    bidFake.setBids(bidMother.list(3));
+    bidFake.set(bidMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -37,22 +37,22 @@ describe(AuctionsStore, () => {
   it('takes a step', async () => {
     const { store, bidFake } = createStore();
     const bid = bidMother.build({ status: 'leading' });
-    bidFake.setBids([bid]);
+    bidFake.set([bid]);
 
     await expect(store.move(bid, 'withdrawn')).resolves.toMatchObject({
       status: 'withdrawn',
     });
 
-    expect(bidFake.getBids()).toMatchObject([{ status: 'withdrawn' }]);
+    expect(bidFake.all()).toMatchObject([{ status: 'withdrawn' }]);
   });
 
   it('says when it is outbid', async () => {
     const { store } = createStore();
 
-    await store.bid(bidMother.build({ status: 'leading' }));
+    await store.add(bidMother.build({ status: 'leading' }));
     expect(TestBed.inject(Notifications).open()).toEqual([]);
 
-    await store.bid(bidMother.build({ status: 'outbid' }));
+    await store.add(bidMother.build({ status: 'outbid' }));
     expect(TestBed.inject(Notifications).open()).toMatchObject([
       { topic: 'auction.outbid' },
     ]);

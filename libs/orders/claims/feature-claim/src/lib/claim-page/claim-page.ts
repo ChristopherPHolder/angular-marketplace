@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { LoadFailure } from '@marketplace/core/errors/ui';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
 import {
   ChoicePipe,
@@ -14,12 +15,10 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  CLAIM_KIND,
   CLAIM_REASON_OPTIONS,
   CLAIM_WISH_OPTIONS,
-  claimTitle,
-  isClaimOpen,
 } from '@marketplace/entities/claim/model';
-import { ClaimLabel, ClaimTitlePipe } from '@marketplace/entities/claim/ui';
 import { ClaimsStore } from '@marketplace/orders/claims/data-access';
 import { ClaimTurn } from '@marketplace/orders/claims/ui';
 import { ClaimAnswer } from '../claim-answer/claim-answer';
@@ -32,10 +31,9 @@ import { ClaimEvidence } from '../claim-evidence/claim-evidence';
     ChoicePipe,
     ClaimAnswer,
     ClaimEvidence,
-    ClaimLabel,
-    ClaimTitlePipe,
     ClaimTurn,
     Icon,
+    KindLabel,
     Link,
     LoadFailure,
     LoadingState,
@@ -50,6 +48,7 @@ import { ClaimEvidence } from '../claim-evidence/claim-evidence';
   styleUrl: './claim-page.scss',
 })
 export class ClaimPage {
+  protected readonly claimKind = CLAIM_KIND;
   private readonly store = inject(ClaimsStore);
 
   protected readonly id = injectRouteId();
@@ -64,7 +63,7 @@ export class ClaimPage {
       { label: 'Opened', at: claim.openedAt },
       {
         label: 'Answer by',
-        at: isClaimOpen(claim) ? claim.answerBy : undefined,
+        at: CLAIM_KIND.isOpen(claim) ? claim.answerBy : undefined,
       },
     ];
   });
@@ -73,7 +72,9 @@ export class ClaimPage {
 
   constructor() {
     describePage(() => ({
-      title: this.claim.hasValue() ? claimTitle(this.claim.value()) : 'Claim',
+      title: this.claim.hasValue()
+        ? CLAIM_KIND.titleOf(this.claim.value())
+        : 'Claim',
       isPrivate: true,
     }));
   }

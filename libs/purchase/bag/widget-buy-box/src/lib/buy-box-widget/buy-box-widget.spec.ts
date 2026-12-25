@@ -59,9 +59,7 @@ describe(BuyBoxWidget, () => {
     mountBuyBox({ design: 'stacked' });
     await screen.findByText('3 left');
 
-    TestBed.inject(ListingRepositoryFake).setListings([
-      { ...listing, quantity: 2 },
-    ]);
+    TestBed.inject(ListingRepositoryFake).set([{ ...listing, quantity: 2 }]);
     TestBed.inject(RealtimeFake).emit('changed', {
       kind: 'listing',
       id: 'demo:1',

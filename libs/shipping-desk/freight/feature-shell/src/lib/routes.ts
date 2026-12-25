@@ -1,80 +1,124 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { SHIPMENT_VIEWS } from '@marketplace/entities/shipment/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { FreightStore } from '@marketplace/shipping-desk/freight/data-access';
 
-/**
- * Pallets and loads that don’t fit a parcel.
- * Only for people with `shipping-desk.freight.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Pallets and loads that don’t fit a parcel. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('shipping-desk/freight'),
-      permissionGuard('shipping-desk.freight.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Freight bookings',
-        resolve: { page: pageLayout('shipping-desk/freight/freight-bookings') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/freight/feature-freight-bookings'
-            )
-          ).FreightBookingsPage,
-      },
-      {
-        path: 'freight-booking/:id',
-        title: 'Freight booking',
-        resolve: { page: pageLayout('shipping-desk/freight/freight-booking') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/freight/feature-freight-booking'
-            )
-          ).FreightBookingPage,
-      },
-      {
-        path: 'request-a-freight-quote',
-        title: 'Request a freight quote',
-        resolve: {
-          page: pageLayout('shipping-desk/freight/request-a-freight-quote'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/freight/feature-request-a-freight-quote'
-            )
-          ).RequestAFreightQuotePage,
-      },
-      {
-        path: 'freight-spend',
-        title: 'Freight spend',
-        resolve: { page: pageLayout('shipping-desk/freight/freight-spend') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/freight/feature-freight-spend'
-            )
-          ).FreightSpendPage,
-      },
-      {
-        path: 'book-a-freight-slot',
-        title: 'Book a freight slot',
-        resolve: {
-          page: pageLayout('shipping-desk/freight/book-a-freight-slot'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/freight/feature-book-a-freight-slot'
-            )
-          ).BookAFreightSlotPage,
-      },
-    ],
+    domain: 'shipping-desk/freight',
+    access: 'permission',
+    store: FreightStore,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'freight-bookings',
+      title: 'Freight bookings',
+      intro: 'Loads booked and on the road.',
+      views: SHIPMENT_VIEWS,
+      all: 'shipments',
+    },
+    {
+      page: 'detail',
+      name: 'freight-booking',
+      title: 'Freight booking',
+      views: SHIPMENT_VIEWS,
+      one: 'shipment',
+      all: 'shipments',
+    },
+    {
+      page: 'ask',
+      name: 'request-a-freight-quote',
+      title: 'Request a freight quote',
+      intro: 'Describe the load once, compare several answers.',
+      submit: 'Ask for quotes',
+      done: 'Carriers answer within a day.',
+      steps: [
+        {
+          name: 'Route',
+          schema: {
+            fields: [
+              { name: 'from', label: 'From', type: 'text', required: true },
+              { name: 'to', label: 'To', type: 'text', required: true },
+              {
+                name: 'ready',
+                label: 'Ready on',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Load',
+          schema: {
+            fields: [
+              {
+                name: 'pallets',
+                label: 'Pallets',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 100,
+              },
+              {
+                name: 'totalWeightKilograms',
+                label: 'Total weight in kilograms',
+                type: 'number',
+                required: true,
+                min: 50,
+                max: 40000,
+              },
+              {
+                name: 'tailLiftNeeded',
+                label: 'Tail lift needed',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'freight-spend',
+      title: 'Freight spend',
+      intro: 'What heavy goods cost to move.',
+      views: SHIPMENT_VIEWS,
+      all: 'shipments',
+    },
+    {
+      page: 'ask',
+      name: 'book-a-freight-slot',
+      title: 'Book a freight slot',
+      intro: 'A time at the dock, so the truck doesn’t wait.',
+      submit: 'Book it',
+      done: 'The slot is held for your load.',
+      steps: [
+        {
+          name: 'Slot',
+          schema: {
+            fields: [
+              {
+                name: 'bookingNumber',
+                label: 'Booking number',
+                type: 'text',
+                required: true,
+              },
+              { name: 'day', label: 'Day', type: 'date', required: true },
+              {
+                name: 'window',
+                label: 'Window',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Early morning', 'Morning', 'Afternoon']),
+              },
+              { name: 'dock', label: 'Dock', type: 'text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

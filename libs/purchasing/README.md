@@ -1,55 +1,25 @@
 # purchasing
 
-One library with these parts. Import each by its own path, such as `@marketplace/purchasing/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/purchasing/agreements/data-access`.
 
-- `today/feature-shell`: Buy what gets sold (today). The routes.
-- `today/feature-purchasing-today`: Buy what gets sold (today). The "purchasing today" page.
-- `today/widget-open-purchase-orders`: Buy what gets sold (today). The "open purchase orders" widget.
-- `today/data-access`: Buy what gets sold (today). Loads, keeps and changes it.
-- `suppliers/feature-shell`: Buy what gets sold (suppliers). The routes.
-- `suppliers/feature-suppliers`: Buy what gets sold (suppliers). The "suppliers" page.
-- `suppliers/feature-supplier`: Buy what gets sold (suppliers). The "supplier" page.
-- `suppliers/feature-add-a-supplier`: Buy what gets sold (suppliers). The "add a supplier" page.
-- `suppliers/widget-supplier-card`: Buy what gets sold (suppliers). The "supplier card" widget.
-- `suppliers/data-access`: Buy what gets sold (suppliers). Loads, keeps and changes it.
-- `supplier-prices/feature-shell`: Buy what gets sold (supplier prices). The routes.
-- `supplier-prices/feature-supplier-prices`: Buy what gets sold (supplier prices). The "supplier prices" page.
-- `supplier-prices/feature-compare-suppliers`: Buy what gets sold (supplier prices). The "compare suppliers" page.
-- `supplier-prices/widget-price-changes`: Buy what gets sold (supplier prices). The "price changes" widget.
-- `supplier-prices/data-access`: Buy what gets sold (supplier prices). Loads, keeps and changes it.
-- `supplier-prices/testing`: Buy what gets sold (supplier prices). Fakes and sample data for tests.
-- `purchase-orders/feature-shell`: Buy what gets sold (purchase orders). The routes.
-- `purchase-orders/feature-purchase-orders`: Buy what gets sold (purchase orders). The "purchase orders" page.
-- `purchase-orders/feature-purchase-order`: Buy what gets sold (purchase orders). The "purchase order" page.
-- `purchase-orders/feature-order-goods`: Buy what gets sold (purchase orders). The "order goods" page.
-- `purchase-orders/widget-late-deliveries`: Buy what gets sold (purchase orders). The "late deliveries" widget.
-- `purchase-orders/data-access`: Buy what gets sold (purchase orders). Loads, keeps and changes it.
-- `reordering/feature-shell`: Buy what gets sold (reordering). The routes.
-- `reordering/feature-what-to-reorder`: Buy what gets sold (reordering). The "what to reorder" page.
-- `reordering/feature-reorder-rules`: Buy what gets sold (reordering). The "reorder rules" page.
-- `reordering/widget-reorder-suggestions`: Buy what gets sold (reordering). The "reorder suggestions" widget.
-- `reordering/data-access`: Buy what gets sold (reordering). Loads, keeps and changes it.
-- `approvals/feature-shell`: Buy what gets sold (approvals). The routes.
-- `approvals/feature-purchases-to-approve`: Buy what gets sold (approvals). The "purchases to approve" page.
-- `approvals/feature-approve-a-purchase`: Buy what gets sold (approvals). The "approve a purchase" page.
-- `approvals/widget-purchases-to-approve`: Buy what gets sold (approvals). The "purchases to approve" widget.
-- `approvals/data-access`: Buy what gets sold (approvals). Loads, keeps and changes it.
-- `supplier-bills/feature-shell`: Buy what gets sold (supplier bills). The routes.
-- `supplier-bills/feature-supplier-bills`: Buy what gets sold (supplier bills). The "supplier bills" page.
-- `supplier-bills/feature-check-a-supplier-bill`: Buy what gets sold (supplier bills). The "check a supplier bill" page.
-- `supplier-bills/data-access`: Buy what gets sold (supplier bills). Loads, keeps and changes it.
-- `complaints/feature-shell`: Buy what gets sold (complaints). The routes.
-- `complaints/feature-complaints-to-suppliers`: Buy what gets sold (complaints). The "complaints to suppliers" page.
-- `complaints/feature-complaint`: Buy what gets sold (complaints). The "complaint" page.
-- `complaints/feature-file-a-complaint`: Buy what gets sold (complaints). The "file a complaint" page.
-- `complaints/data-access`: Buy what gets sold (complaints). Loads, keeps and changes it.
-- `agreements/feature-shell`: Buy what gets sold (agreements). The routes.
-- `agreements/feature-supply-agreements`: Buy what gets sold (agreements). The "supply agreements" page.
-- `agreements/feature-supply-agreement`: Buy what gets sold (agreements). The "supply agreement" page.
-- `agreements/feature-add-an-agreement`: Buy what gets sold (agreements). The "add an agreement" page.
 - `agreements/data-access`: Buy what gets sold (agreements). Loads, keeps and changes it.
-- `supplier-quality/feature-shell`: Buy what gets sold (supplier quality). The routes.
-- `supplier-quality/feature-supplier-quality`: Buy what gets sold (supplier quality). The "supplier quality" page.
-- `supplier-quality/widget-supplier-score`: Buy what gets sold (supplier quality). The "supplier score" widget.
+- `agreements/feature-shell`: Buy what gets sold (agreements). The routes.
+- `approvals/data-access`: Buy what gets sold (approvals). Loads, keeps and changes it.
+- `approvals/feature-shell`: Buy what gets sold (approvals). The routes.
+- `complaints/data-access`: Buy what gets sold (complaints). Loads, keeps and changes it.
+- `complaints/feature-shell`: Buy what gets sold (complaints). The routes.
+- `purchase-orders/data-access`: Buy what gets sold (purchase orders). Loads, keeps and changes it.
+- `purchase-orders/feature-shell`: Buy what gets sold (purchase orders). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `reordering/data-access`: Buy what gets sold (reordering). Loads, keeps and changes it.
+- `reordering/feature-shell`: Buy what gets sold (reordering). The routes.
+- `supplier-bills/data-access`: Buy what gets sold (supplier bills). Loads, keeps and changes it.
+- `supplier-bills/feature-shell`: Buy what gets sold (supplier bills). The routes.
+- `supplier-prices/data-access`: Buy what gets sold (supplier prices). Loads, keeps and changes it.
+- `supplier-prices/feature-shell`: Buy what gets sold (supplier prices). The routes.
 - `supplier-quality/data-access`: Buy what gets sold (supplier quality). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `supplier-quality/feature-shell`: Buy what gets sold (supplier quality). The routes.
+- `suppliers/data-access`: Buy what gets sold (suppliers). Loads, keeps and changes it.
+- `suppliers/feature-shell`: Buy what gets sold (suppliers). The routes.
+- `today/data-access`: Buy what gets sold (today). Loads, keeps and changes it.
+- `today/feature-shell`: Buy what gets sold (today). The routes.

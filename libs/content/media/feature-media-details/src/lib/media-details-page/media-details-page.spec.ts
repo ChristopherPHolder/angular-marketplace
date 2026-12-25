@@ -29,7 +29,7 @@ describe(MediaDetailsPage, () => {
     await press('Save');
 
     await expect
-      .poll(() => fake.getMediaAssets()[0])
+      .poll(() => fake.all()[0])
       .toMatchObject({
         alt: 'A pier in the fog',
         picture: { alt: 'A pier in the fog', src: '/pier.jpg' },
@@ -42,7 +42,7 @@ describe(MediaDetailsPage, () => {
 
     await press('Back to the first picture');
 
-    await expect.poll(() => fake.getMediaAssets()[0].picture).toEqual(original);
+    await expect.poll(() => fake.all()[0].picture).toEqual(original);
     await expect
       .poll(() => screen.queryByRole('button', { name: /first picture/ }))
       .toBeNull();
@@ -71,10 +71,10 @@ describe(MediaDetailsPage, () => {
     const fake = openPage({ files: [film()] }, 'demo:9');
 
     await press('Remove');
-    expect(fake.getMediaAssets()).toHaveLength(1);
+    expect(fake.all()).toHaveLength(1);
     await press('Really remove it');
 
-    await expect.poll(() => fake.getMediaAssets()).toEqual([]);
+    await expect.poll(() => fake.all()).toEqual([]);
     await expect
       .poll(() => TestBed.inject(Router).url)
       .toBe('/wheels/content/media');

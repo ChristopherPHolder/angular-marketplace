@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readQuestionsAndAnswersBlockOptions } from './questions-and-answers-block-options';
 
 /** What the studio asks about “Questions and answers block”. */
-export const questionsandanswersblockSettings = widgetSettings(
+export const questionsAndAnswersBlockSettings = widgetSettings(
   readQuestionsAndAnswersBlockOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

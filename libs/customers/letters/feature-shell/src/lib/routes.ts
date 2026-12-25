@@ -1,48 +1,35 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LettersStore } from '@marketplace/customers/letters/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Letters to customers.
- * Only for people with `customers.letters.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Letters to customers. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('customers/letters'),
-      permissionGuard('customers.letters.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Letters',
-        resolve: { page: pageLayout('customers/letters/letters') },
-        loadComponent: async () =>
-          (await import('@marketplace/customers/letters/feature-letters'))
-            .LettersPage,
-      },
-      {
-        path: 'letter/:id',
-        title: 'Letter',
-        resolve: { page: pageLayout('customers/letters/letter') },
-        loadComponent: async () =>
-          (await import('@marketplace/customers/letters/feature-letter'))
-            .LetterPage,
-      },
-      {
-        path: 'write-a-letter',
-        title: 'Write a letter',
-        resolve: { page: pageLayout('customers/letters/write-a-letter') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/customers/letters/feature-write-a-letter'
-            )
-          ).WriteALetterPage,
-      },
-    ],
+    domain: 'customers/letters',
+    access: 'permission',
+    store: LettersStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'letters',
+      title: 'Letters',
+      intro: 'What was written to whom, and what is still a draft.',
+      always: { kind: 'record' },
+    },
+    {
+      page: 'detail',
+      name: 'letter',
+      title: 'Letter',
+    },
+    {
+      page: 'create',
+      name: 'write-a-letter',
+      title: 'Write a letter',
+      intro: 'Short sentences and a clear next step.',
+      submit: 'Save the letter',
+      done: 'Saved. Read it once more before it goes out.',
+    },
+  ],
+);

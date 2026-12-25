@@ -32,7 +32,7 @@
           </span>
           <span class="about"
             ><a [coreMarketLink]="'listing/details/' + one.id">{{
-              one | listingTitle
+              one.title
             }}</a>
             <b>{{ one.price | money }}</b></span
           >
@@ -43,7 +43,7 @@
               #adding="interactionAdding"
               [picture]="small"
               [attr.aria-label]="
-                'Add {name} to the bag' | text: { name: (one | listingTitle) }
+                'Add {name} to the bag' | text: { name: one.title }
               "
               (click)="add(one.id); adding.celebrate()"
             >

@@ -1,40 +1,67 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SchedulesStore } from '@marketplace/automation/schedules/data-access';
+import { WORKFLOW_VIEWS } from '@marketplace/entities/workflow/ui';
 
-/**
- * Things that run at a time.
- * Only for people with `automation.schedules.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Things that run at a time. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('automation/schedules'),
-      permissionGuard('automation.schedules.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Schedules',
-        resolve: { page: pageLayout('automation/schedules/schedules') },
-        loadComponent: async () =>
-          (await import('@marketplace/automation/schedules/feature-schedules'))
-            .SchedulesPage,
-      },
-      {
-        path: 'schedule-editor',
-        title: 'Schedule editor',
-        resolve: { page: pageLayout('automation/schedules/schedule-editor') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/automation/schedules/feature-schedule-editor'
-            )
-          ).ScheduleEditorPage,
-      },
-    ],
+    domain: 'automation/schedules',
+    access: 'permission',
+    store: SchedulesStore,
+    views: WORKFLOW_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'schedules',
+      title: 'Schedules',
+      intro: 'What runs when, and what runs next.',
+    },
+    {
+      page: 'ask',
+      name: 'schedule-editor',
+      title: 'Schedule editor',
+      intro: 'Pick the workflow and the times it should run.',
+      submit: 'Save the schedule',
+      done: 'It is saved. The next run is shown in the list.',
+      steps: [
+        {
+          name: 'What',
+          schema: {
+            fields: [
+              {
+                name: 'whichWorkflow',
+                label: 'Which workflow?',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'When',
+          schema: {
+            fields: [
+              {
+                name: 'often',
+                label: 'How often',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Every hour',
+                  'Every day',
+                  'Every week',
+                  'Every month',
+                ]),
+              },
+              { name: 'time', label: 'At what time', type: 'time' },
+              { name: 'firstDay', label: 'First day', type: 'date' },
+              { name: 'skipWeekends', label: 'Skip weekends', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

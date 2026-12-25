@@ -1,88 +1,125 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DealerFinanceStore } from '@marketplace/wholesale/dealer-finance/data-access';
+import { INVOICE_VIEWS } from '@marketplace/entities/invoice/ui';
 
-/**
- * What dealers owe, and how much more they may.
- * Only for people with `wholesale.dealer-finance.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What dealers owe, and how much more they may. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('wholesale/dealer-finance'),
-      permissionGuard('wholesale.dealer-finance.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Dealer accounts',
-        resolve: {
-          page: pageLayout('wholesale/dealer-finance/dealer-accounts'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/dealer-finance/feature-dealer-accounts'
-            )
-          ).DealerAccountsPage,
-      },
-      {
-        path: 'dealer-statement/:id',
-        title: 'Dealer statement',
-        resolve: {
-          page: pageLayout('wholesale/dealer-finance/dealer-statement'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/dealer-finance/feature-dealer-statement'
-            )
-          ).DealerStatementPage,
-      },
-      {
-        path: 'request-a-credit-extension',
-        title: 'Request a credit extension',
-        resolve: {
-          page: pageLayout(
-            'wholesale/dealer-finance/request-a-credit-extension',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/dealer-finance/feature-request-a-credit-extension'
-            )
-          ).RequestACreditExtensionPage,
-      },
-      {
-        path: 'receivable-ageing',
-        title: 'Receivable ageing',
-        resolve: {
-          page: pageLayout('wholesale/dealer-finance/receivable-ageing'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/dealer-finance/feature-receivable-ageing'
-            )
-          ).ReceivableAgeingPage,
-      },
-      {
-        path: 'record-a-dealer-payment',
-        title: 'Record a dealer payment',
-        resolve: {
-          page: pageLayout('wholesale/dealer-finance/record-a-dealer-payment'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/dealer-finance/feature-record-a-dealer-payment'
-            )
-          ).RecordADealerPaymentPage,
-      },
-    ],
+    domain: 'wholesale/dealer-finance',
+    access: 'permission',
+    store: DealerFinanceStore,
+    views: INVOICE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'dealer-accounts',
+      title: 'Dealer accounts',
+      intro: 'Open and overdue invoices of every dealer.',
+    },
+    {
+      page: 'detail',
+      name: 'dealer-statement',
+      title: 'Dealer statement',
+    },
+    {
+      page: 'ask',
+      name: 'request-a-credit-extension',
+      title: 'Request a credit extension',
+      intro: 'Say how much more room you need and for how long.',
+      submit: 'Ask for more credit',
+      done: 'Your request is with our credit team.',
+      steps: [
+        {
+          name: 'Amount',
+          schema: {
+            fields: [
+              {
+                name: 'additionalLimitEuro',
+                label: 'Additional limit in euro',
+                type: 'number',
+                required: true,
+                min: 500,
+                max: 500000,
+              },
+              {
+                name: 'neededUntil',
+                label: 'Needed until',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Reason',
+          schema: {
+            fields: [
+              {
+                name: 'whyNeed',
+                label: 'Why you need it',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'receivable-ageing',
+      title: 'Receivable ageing',
+      intro: 'What is overdue, sorted by how long.',
+    },
+    {
+      page: 'ask',
+      name: 'record-a-dealer-payment',
+      title: 'Record a dealer payment',
+      intro: 'For money that came in outside the usual way.',
+      submit: 'Record it',
+      done: 'The payment is booked against the invoice.',
+      steps: [
+        {
+          name: 'Payment',
+          schema: {
+            fields: [
+              {
+                name: 'invoiceNumber',
+                label: 'Invoice number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'amountEuro',
+                label: 'Amount in euro',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 1000000,
+              },
+              {
+                name: 'received',
+                label: 'Received on',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'came',
+                label: 'How it came',
+                type: 'choice',
+                options: toOptions([
+                  'Bank transfer',
+                  'Cheque',
+                  'Cash',
+                  'Offset',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

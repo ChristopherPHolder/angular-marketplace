@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPriceRatingOptions } from './price-rating-options';
 
 /** What the studio asks about “Price rating”. */
-export const priceratingSettings = widgetSettings(readPriceRatingOptions, [
+export const priceRatingSettings = widgetSettings(readPriceRatingOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'levels',

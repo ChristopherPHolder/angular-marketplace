@@ -2,12 +2,10 @@ import { Component, computed, inject } from '@angular/core';
 import { LineChart } from '@marketplace/core/charts/ui';
 import { ChartSlice } from '@marketplace/core/charts/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import { OverviewStore } from '@marketplace/orders/overview/data-access';
 import {
@@ -19,34 +17,16 @@ import { SpendingSummaryPoint } from '../spending-summary-point';
 /** What somebody’s last orders cost, one after the other. */
 @Component({
   selector: 'orders-spending-summary-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    LineChart,
-    LoadingState,
-    NumberPipe,
-    Stat,
-    StatGroup,
-    TextPipe,
-  ],
+  imports: [LineChart, NumberPipe, Stat, StatGroup, TextPipe, WidgetFrame],
   templateUrl: './spending-summary-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     ds-stat-group {
       margin-block-start: calc(var(--space) * 4);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((orders.hasValue() && !orders.value().items.length))`,
-  },
 })
 export class SpendingSummaryWidget {
   private readonly widget = injectWidget<SpendingSummaryOptions>();

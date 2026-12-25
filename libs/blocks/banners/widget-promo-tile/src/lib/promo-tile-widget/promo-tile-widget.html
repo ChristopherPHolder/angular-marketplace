@@ -1,15 +1,17 @@
-@if (promotions.hasValue()) {
-  @if (!promotions.value().items.length) {
-    <ds-empty-state
-      [heading]="'There are no promotions right now' | text"
-      [level]="3"
-    />
-  } @else {
-    @let one = promotions.value().items[0];
+<core-widget-frame
+  [of]="promotions"
+  [isEmpty]="promotions.hasValue() && !promotions.value().items.length"
+  empty="There are no promotions right now"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the promotions"
+  like="picture"
+>
+  <ng-template>
+    @let one = promotions.value()!.items[0];
     <div class="ticket">
       <strong class="stub"><blocks-banners-offer [promotion]="one" /></strong>
       <div class="rest">
-        <h3>{{ one | promotionTitle }}</h3>
+        <h3>{{ one.name }}</h3>
         <p>
           <time [attr.datetime]="one.endsAt">{{
             'Until {day}' | text: { day: (one.endsAt | date) }
@@ -30,12 +32,5 @@
         </div>
       </div>
     </div>
-  }
-} @else if (promotions.error()) {
-  <core-error-message
-    message="We couldn’t load the promotions"
-    (retry)="promotions.reload()"
-  />
-} @else {
-  <ds-loading-state like="picture" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { ChartSlice } from '@marketplace/core/charts/util';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import { EntryStore } from '@marketplace/venues/entry/data-access';
@@ -12,29 +13,17 @@ import {
 /** How many are inside right now. */
 @Component({
   selector: 'venues-people-inside-widget',
-  imports: [NumberPipe, Stat, StatGroup, TextPipe],
-  template: `@if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
-    <ds-stat-group divided>
-      @for (figure of figures(); track figure.label) {
-        <ds-stat
-          [label]="figure.label | text"
-          [value]="figure.value | number"
-        />
-      }
-    </ds-stat-group>`,
-  styles: `
-    :host {
-      display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
-    }
-  `,
+  imports: [NumberPipe, Stat, StatGroup, TextPipe, WidgetFrame],
+  template: `<core-widget-frame [heading]="label ? '' : options.title"
+    ><ng-template>
+      <ds-stat-group divided>
+        @for (figure of figures(); track figure.label) {
+          <ds-stat
+            [label]="figure.label | text"
+            [value]="figure.value | number"
+          />
+        }</ds-stat-group></ng-template
+  ></core-widget-frame>`,
 })
 export class PeopleInsideWidget {
   private readonly widget = injectWidget<PeopleInsideOptions>();

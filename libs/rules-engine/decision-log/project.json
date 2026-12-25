@@ -1,8 +1,0 @@
-{
-  "name": "rules-engine-decision-log",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/rules-engine/decision-log",
-  "prefix": "rules-engine",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:rules-engine"]
-}

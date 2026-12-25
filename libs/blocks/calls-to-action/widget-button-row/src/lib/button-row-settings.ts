@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readButtonRowOptions } from './button-row-options';
 
 /** What the studio asks about “Button row”. */
-export const buttonrowSettings = widgetSettings(readButtonRowOptions, [
+export const buttonRowSettings = widgetSettings(readButtonRowOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'Text below it', type: 'text' },
   {

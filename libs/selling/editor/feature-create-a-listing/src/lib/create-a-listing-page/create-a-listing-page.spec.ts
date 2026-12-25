@@ -57,7 +57,7 @@ describe(CreateAListingPage, () => {
     expect(await screen.findByText('Town bike is with us')).toBeInstanceOf(
       HTMLElement,
     );
-    expect(listingFake.getListings()).toMatchObject([
+    expect(listingFake.all()).toMatchObject([
       { title: 'Town bike', status: 'review', categoryId: 'demo:1' },
     ]);
     expect(storage.get('selling/editor/new')).toMatchObject({ title: '' });

@@ -53,7 +53,7 @@
             </div>
           </th>
           <td [attr.data-label]="'Status' | text">
-            <entity-listing-label [listing]="listing" />
+            <core-kind-label [kind]="listingKind" [one]="listing" />
           </td>
           <td data-numeric [attr.data-label]="'Price' | text">
             {{ listing.price | money }}

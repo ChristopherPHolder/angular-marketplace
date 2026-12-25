@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { AmountPipe } from '@marketplace/core/localization/ui';
 import { SubstitutesRecord } from '../substitutes-record';
 
-/** One below the other. */
+/** One below the other, or beside each other and going on to the side. */
 @Component({
   selector: 'product-substitutes-rows',
   imports: [AmountPipe],
@@ -34,8 +34,20 @@ import { SubstitutesRecord } from '../substitutes-record';
     span {
       color: var(--color-text-muted);
     }
+    :host(.carousel) ul {
+      grid-auto-flow: column;
+      grid-auto-columns: min(75%, 16rem);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-block-end: calc(var(--space) * 2);
+    }
+    :host(.carousel) li {
+      scroll-snap-align: start;
+    }
   `,
+  host: { '[class.carousel]': 'isCarousel()' },
 })
 export class SubstitutesRows {
   readonly rows = input.required<readonly SubstitutesRecord[]>();
+  readonly isCarousel = input(false);
 }

@@ -1,7 +1,7 @@
 @let made = offer();
 <p class="head">
   <span>{{ 'Offer' | text }}</span>
-  <entity-offer-label [offer]="made" />
+  <core-kind-label [kind]="offerKind" [one]="made" />
 </p>
 <p class="amount">
   <strong [class.gone]="isOver()">{{ amount() | money }}</strong>

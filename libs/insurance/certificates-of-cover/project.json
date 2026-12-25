@@ -1,8 +1,0 @@
-{
-  "name": "insurance-certificates-of-cover",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/insurance/certificates-of-cover",
-  "prefix": "insurance",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:insurance"]
-}

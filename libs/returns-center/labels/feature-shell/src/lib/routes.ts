@@ -1,78 +1,141 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { CARRIER_VIEWS } from '@marketplace/entities/carrier/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LabelsStore } from '@marketplace/returns-center/labels/data-access';
+import { SHIPMENT_VIEWS } from '@marketplace/entities/shipment/ui';
 
-/**
- * Labels that bring parcels home.
- * Only for people with `returns-center.labels.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Labels that bring parcels home. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('returns-center/labels'),
-      permissionGuard('returns-center.labels.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Return labels',
-        resolve: { page: pageLayout('returns-center/labels/return-labels') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/labels/feature-return-labels'
-            )
-          ).ReturnLabelsPage,
-      },
-      {
-        path: 'return-label/:id',
-        title: 'Return label',
-        resolve: { page: pageLayout('returns-center/labels/return-label') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/labels/feature-return-label'
-            )
-          ).ReturnLabelPage,
-      },
-      {
-        path: 'issue-a-return-label',
-        title: 'Issue a return label',
-        resolve: {
-          page: pageLayout('returns-center/labels/issue-a-return-label'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/labels/feature-issue-a-return-label'
-            )
-          ).IssueAReturnLabelPage,
-      },
-      {
-        path: 'label-cost',
-        title: 'Label cost',
-        resolve: { page: pageLayout('returns-center/labels/label-cost') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/labels/feature-label-cost'
-            )
-          ).LabelCostPage,
-      },
-      {
-        path: 'set-label-rules',
-        title: 'Set label rules',
-        resolve: { page: pageLayout('returns-center/labels/set-label-rules') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/labels/feature-set-label-rules'
-            )
-          ).SetLabelRulesPage,
-      },
-    ],
+    domain: 'returns-center/labels',
+    access: 'permission',
+    store: LabelsStore,
+    views: SHIPMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'return-labels',
+      title: 'Return labels',
+      intro: 'Labels issued and whether they were used.',
+      always: { direction: 'return' },
+    },
+    {
+      page: 'detail',
+      name: 'return-label',
+      title: 'Return label',
+    },
+    {
+      page: 'ask',
+      name: 'issue-a-return-label',
+      title: 'Issue a return label',
+      intro: 'A label by mail for somebody without a printer.',
+      submit: 'Issue it',
+      done: 'The label is sent to the buyer.',
+      steps: [
+        {
+          name: 'Label',
+          schema: {
+            fields: [
+              {
+                name: 'orderNumber',
+                label: 'Order number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'buyerEMail',
+                label: 'Buyer e-mail',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Parcel',
+          schema: {
+            fields: [
+              {
+                name: 'weightKilograms',
+                label: 'Weight in kilograms',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 40,
+              },
+              {
+                name: 'carrier',
+                label: 'Carrier',
+                type: 'choice',
+                options: toOptions([
+                  'Cheapest',
+                  'Nearest drop-off',
+                  'Courier pickup',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'label-cost',
+      title: 'Label cost',
+      intro: 'What return postage costs, by carrier and weight.',
+      views: CARRIER_VIEWS,
+      all: 'carriers',
+    },
+    {
+      page: 'settings',
+      name: 'set-label-rules',
+      title: 'Set label rules',
+      intro: 'Decide when the label is free.',
+      submit: 'Save',
+      done: 'New labels follow these rules.',
+      steps: [
+        {
+          name: 'Free',
+          schema: {
+            fields: [
+              {
+                name: 'freeAboveOrder',
+                label: 'Free above order value',
+                type: 'number',
+                min: 0,
+                max: 10000,
+              },
+              {
+                name: 'freeDamagedGoods',
+                label: 'Free for damaged goods',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+        {
+          name: 'Carrier',
+          schema: {
+            fields: [
+              {
+                name: 'preferredCarrier',
+                label: 'Preferred carrier',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'labelValidDays',
+                label: 'Label valid for days',
+                type: 'number',
+                required: true,
+                min: 7,
+                max: 90,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,8 +1,0 @@
-{
-  "name": "integrations-sync-jobs",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/integrations/sync-jobs",
-  "prefix": "integrations",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:integrations"]
-}

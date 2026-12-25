@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readBestSellersOptions } from './best-sellers-options';
 
 /** What the studio asks about “Best sellers”. */
-export const bestsellersSettings = widgetSettings(readBestSellersOptions, [
+export const bestSellersSettings = widgetSettings(readBestSellersOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'period',

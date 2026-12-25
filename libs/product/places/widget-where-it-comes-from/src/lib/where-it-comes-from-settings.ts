@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readWhereItComesFromOptions } from './where-it-comes-from-options';
 
 /** What the studio asks about “Where it comes from”. */
-export const whereitcomesfromSettings = widgetSettings(
+export const whereItComesFromSettings = widgetSettings(
   readWhereItComesFromOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

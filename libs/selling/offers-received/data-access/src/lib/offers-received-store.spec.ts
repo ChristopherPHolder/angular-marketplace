@@ -16,7 +16,7 @@ import { OffersReceivedStore } from './offers-received-store';
 describe(OffersReceivedStore, () => {
   it('lists again after something was removed', async () => {
     const { store, offerFake } = createStore();
-    offerFake.setOffers(offerMother.list(3));
+    offerFake.set(offerMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -40,19 +40,19 @@ describe(OffersReceivedStore, () => {
   it('takes a step', async () => {
     const { store, offerFake } = createStore();
     const offer = offerMother.build({ status: 'open' });
-    offerFake.setOffers([offer]);
+    offerFake.set([offer]);
 
     await expect(store.move(offer, 'countered')).resolves.toMatchObject({
       status: 'countered',
     });
 
-    expect(offerFake.getOffers()).toMatchObject([{ status: 'countered' }]);
+    expect(offerFake.all()).toMatchObject([{ status: 'countered' }]);
   });
 
   it('tells others once it is accepted', async () => {
     const { store, offerFake } = createStore();
     const offer = offerMother.build({ status: 'open' });
-    offerFake.setOffers([offer]);
+    offerFake.set([offer]);
 
     await store.move(offer, 'accepted');
 
@@ -63,11 +63,11 @@ describe(OffersReceivedStore, () => {
 
   it('loads again when it hears something', async () => {
     const { store, offerFake } = createStore();
-    offerFake.setOffers(offerMother.list(1));
+    offerFake.set(offerMother.list(1));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(1);
 
-    offerFake.setOffers(offerMother.list(2));
+    offerFake.set(offerMother.list(2));
     TestBed.inject(Notifications).push({
       topic: 'offer.received',
       text: 'Something happened',

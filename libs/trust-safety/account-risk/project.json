@@ -1,8 +1,0 @@
-{
-  "name": "trust-safety-account-risk",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/trust-safety/account-risk",
-  "prefix": "trust-safety",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:trust-safety"]
-}

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readTopSearchTermsOptions } from './top-search-terms-options';
 
 /** What the studio asks about “Top search terms”. */
-export const topsearchtermsSettings = widgetSettings(
+export const topSearchTermsSettings = widgetSettings(
   readTopSearchTermsOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

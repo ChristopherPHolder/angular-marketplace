@@ -104,7 +104,7 @@ export class ClaimForm {
     if (this.missing() || !problem || !wish) return;
     const { id: orderId, total } = this.order();
     await this.sending.run(async () => {
-      const { id } = await this.store.open({
+      const { id } = await this.store.add({
         orderId,
         openedById: this.session.user()?.id ?? '',
         subject: problem.label,

@@ -1,8 +1,10 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
-import { preset } from '@marketplace/core/widgets/util';
+import { loadsOf } from '@marketplace/core/widgets/util';
+import { presets } from './presets';
 
 export const loads: WidgetLoads = {
+  ...loadsOf(presets),
   'markets/market-switcher': () =>
     import('@marketplace/studio/markets/widget-market-switcher').then(
       (m) => m.MarketSwitcherWidget,
@@ -43,19 +45,6 @@ export const loads: WidgetLoads = {
     import('@marketplace/studio/texts/widget-missing-translations').then(
       (m) => m.MissingTranslationsWidget,
     ),
-  'broadcasts/broadcast-status': preset('records/explorer/record-list', {
-    kind: 'notification',
-    title: 'Latest broadcasts',
-    empty: 'Nothing was sent yet',
-    as: 'grid',
-    sort: '-sentAt',
-    filters: [],
-    whenEmpty: 'say',
-  }),
-  'experiments/experiment-result': () =>
-    import('@marketplace/studio/experiments/widget-experiment-result').then(
-      (m) => m.ExperimentResultWidget,
-    ),
   'selling-rules/kinds-and-ways': () =>
     import('@marketplace/studio/selling-rules/widget-kinds-and-ways').then(
       (m) => m.KindsAndWaysWidget,
@@ -68,33 +57,10 @@ export const loads: WidgetLoads = {
     import('@marketplace/studio/selling-rules/widget-checkout-preview').then(
       (m) => m.CheckoutPreviewWidget,
     ),
-  'search-tuning/ranking-preview': () =>
-    import('@marketplace/studio/search-tuning/widget-ranking-preview').then(
-      (m) => m.RankingPreviewWidget,
-    ),
   'publishing/unpublished-changes': () =>
     import('@marketplace/studio/publishing/widget-unpublished-changes').then(
       (m) => m.UnpublishedChangesWidget,
     ),
-  'sources/source-health': preset('records/explorer/record-list', {
-    kind: 'source-connection',
-    title: 'Sources',
-    empty: 'No source is connected',
-    as: 'grid',
-    filters: [],
-    link: 'studio/sources/source-choice',
-    whenEmpty: 'say',
-  }),
-  'imports/import-status': preset('records/explorer/record-list', {
-    kind: 'source-connection',
-    title: 'Latest imports',
-    empty: 'Nothing was imported yet',
-    as: 'grid',
-    sort: '-lastRunAt',
-    filters: [],
-    link: 'studio/imports/import-run',
-    whenEmpty: 'say',
-  }),
   'modules/module-status': () =>
     import('@marketplace/studio/modules/widget-module-status').then(
       (m) => m.ModuleStatusWidget,

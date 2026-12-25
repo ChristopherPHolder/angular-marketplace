@@ -1,12 +1,10 @@
 import { Component, DOCUMENT, computed, inject, signal } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Shared, Sharing } from '@marketplace/interactions/sharing';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { ShareMenuOptions, readShareMenuOptions } from '../share-menu-options';
@@ -23,20 +21,11 @@ const NAMES = {
 /** Tells somebody else about this listing. */
 @Component({
   selector: 'listing-share-menu-widget',
-  imports: [
-    Button,
-    EmptyState,
-    ErrorMessage,
-    Icon,
-    LoadingState,
-    Sharing,
-    TextPipe,
-  ],
+  imports: [Button, Icon, Sharing, TextPipe, WidgetFrame],
   templateUrl: './share-menu-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
     ul {
       margin: 0;
@@ -79,7 +68,6 @@ const NAMES = {
       }
     }
   `,
-  host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
 export class ShareMenuWidget {
   private readonly widget = injectWidget<ShareMenuOptions>();

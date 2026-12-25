@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readOfferStatusOptions } from './offer-status-options';
 
 /** What the studio asks about “Offer status”. */
-export const offerstatusSettings = widgetSettings(readOfferStatusOptions, [
+export const offerStatusSettings = widgetSettings(readOfferStatusOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'whenEmpty',

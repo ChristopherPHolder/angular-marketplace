@@ -1,8 +1,0 @@
-{
-  "name": "content-social-posts",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/content/social-posts",
-  "prefix": "content",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:content"]
-}

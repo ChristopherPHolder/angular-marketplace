@@ -1,53 +1,32 @@
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
+import { ChoiceList, ChoiceTiles } from '@marketplace/product/basics/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { PlansStore } from '@marketplace/product/plans/data-access';
-import { LicencePickerChoice } from '../licence-picker-choice';
-import { LicencePickerList } from '../licence-picker-list/licence-picker-list';
+import { Choice } from '@marketplace/product/basics/util';
 import {
   LicencePickerOptions,
   readLicencePickerOptions,
 } from '../licence-picker-options';
 import { LicencePickerRow } from '../licence-picker-row';
-import { LicencePickerTiles } from '../licence-picker-tiles/licence-picker-tiles';
 
 /** Which rights to buy. */
 @Component({
   selector: 'product-licence-picker-widget',
-  imports: [
-    Button,
-    EmptyState,
-    ErrorMessage,
-    LicencePickerList,
-    LicencePickerTiles,
-    LoadingState,
-    MarketLink,
-    TextPipe,
-  ],
+  imports: [Button, ChoiceList, ChoiceTiles, MarketLink, TextPipe, WidgetFrame],
   templateUrl: './licence-picker-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .next {
       margin: calc(var(--space) * 4) 0 0;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
-  },
 })
 export class LicencePickerWidget {
   private readonly widget = injectWidget<LicencePickerOptions>();
@@ -64,7 +43,7 @@ export class LicencePickerWidget {
         )
       : [],
   );
-  protected readonly choices = computed((): readonly LicencePickerChoice[] =>
+  protected readonly choices = computed((): readonly Choice[] =>
     this.rows().map(({ name, text }) => ({ id: name, name, text })),
   );
   protected readonly chosen = linkedSignal(() => this.choices()[0]?.id ?? '');

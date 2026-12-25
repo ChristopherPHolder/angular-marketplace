@@ -1,53 +1,26 @@
 # warehouse
 
-One library with these parts. Import each by its own path, such as `@marketplace/warehouse/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/warehouse/dispatch/data-access`.
 
-- `today/feature-shell`: Keep goods and get them out of the door (today). The routes.
-- `today/feature-warehouse-today`: Keep goods and get them out of the door (today). The "warehouse today" page.
-- `today/widget-warehouse-load`: Keep goods and get them out of the door (today). The "warehouse load" widget.
-- `today/data-access`: Keep goods and get them out of the door (today). Loads, keeps and changes it.
-- `receiving/feature-shell`: Keep goods and get them out of the door (receiving). The routes.
-- `receiving/feature-expected-deliveries`: Keep goods and get them out of the door (receiving). The "expected deliveries" page.
-- `receiving/feature-receive-a-delivery`: Keep goods and get them out of the door (receiving). The "receive a delivery" page.
-- `receiving/widget-arrivals-today`: Keep goods and get them out of the door (receiving). The "arrivals today" widget.
-- `receiving/data-access`: Keep goods and get them out of the door (receiving). Loads, keeps and changes it.
-- `places/feature-shell`: Keep goods and get them out of the door (places). The routes.
-- `places/feature-storage-places`: Keep goods and get them out of the door (places). The "storage places" page.
-- `places/feature-storage-place`: Keep goods and get them out of the door (places). The "storage place" page.
-- `places/feature-warehouse-plan`: Keep goods and get them out of the door (places). The "warehouse plan" page.
-- `places/widget-free-space`: Keep goods and get them out of the door (places). The "free space" widget.
-- `places/data-access`: Keep goods and get them out of the door (places). Loads, keeps and changes it.
-- `stock/feature-shell`: Keep goods and get them out of the door (stock). The routes.
-- `stock/feature-stock`: Keep goods and get them out of the door (stock). The "stock" page.
-- `stock/feature-stock-item`: Keep goods and get them out of the door (stock). The "stock item" page.
-- `stock/feature-correct-the-stock`: Keep goods and get them out of the door (stock). The "correct the stock" page.
-- `stock/widget-running-low`: Keep goods and get them out of the door (stock). The "running low" widget.
-- `stock/data-access`: Keep goods and get them out of the door (stock). Loads, keeps and changes it.
-- `movements/feature-shell`: Keep goods and get them out of the door (movements). The routes.
-- `movements/feature-stock-movements`: Keep goods and get them out of the door (movements). The "stock movements" page.
-- `movements/feature-move-goods`: Keep goods and get them out of the door (movements). The "move goods" page.
-- `movements/data-access`: Keep goods and get them out of the door (movements). Loads, keeps and changes it.
-- `picking/feature-shell`: Keep goods and get them out of the door (picking). The routes.
-- `picking/feature-pick-lists`: Keep goods and get them out of the door (picking). The "pick lists" page.
-- `picking/feature-pick-a-list`: Keep goods and get them out of the door (picking). The "pick a list" page.
-- `picking/data-access`: Keep goods and get them out of the door (picking). Loads, keeps and changes it.
-- `packing/feature-shell`: Keep goods and get them out of the door (packing). The routes.
-- `packing/feature-orders-to-pack`: Keep goods and get them out of the door (packing). The "orders to pack" page.
-- `packing/feature-pack-an-order`: Keep goods and get them out of the door (packing). The "pack an order" page.
-- `packing/widget-packed-today`: Keep goods and get them out of the door (packing). The "packed today" widget.
-- `packing/data-access`: Keep goods and get them out of the door (packing). Loads, keeps and changes it.
-- `dispatch/feature-shell`: Keep goods and get them out of the door (dispatch). The routes.
-- `dispatch/feature-loading-dock`: Keep goods and get them out of the door (dispatch). The "loading dock" page.
-- `dispatch/feature-hand-over-to-a-carrier`: Keep goods and get them out of the door (dispatch). The "hand over to a carrier" page.
 - `dispatch/data-access`: Keep goods and get them out of the door (dispatch). Loads, keeps and changes it.
-- `stocktaking/feature-shell`: Keep goods and get them out of the door (stocktaking). The routes.
-- `stocktaking/feature-stock-counts`: Keep goods and get them out of the door (stocktaking). The "stock counts" page.
-- `stocktaking/feature-count-a-place`: Keep goods and get them out of the door (stocktaking). The "count a place" page.
-- `stocktaking/feature-count-differences`: Keep goods and get them out of the door (stocktaking). The "count differences" page.
-- `stocktaking/widget-last-count`: Keep goods and get them out of the door (stocktaking). The "last count" widget.
-- `stocktaking/data-access`: Keep goods and get them out of the door (stocktaking). Loads, keeps and changes it.
-- `returned-goods/feature-shell`: Keep goods and get them out of the door (returned goods). The routes.
-- `returned-goods/feature-returned-parcels`: Keep goods and get them out of the door (returned goods). The "returned parcels" page.
-- `returned-goods/feature-check-a-returned-item`: Keep goods and get them out of the door (returned goods). The "check a returned item" page.
+- `dispatch/feature-shell`: Keep goods and get them out of the door (dispatch). The routes.
+- `movements/data-access`: Keep goods and get them out of the door (movements). Loads, keeps and changes it.
+- `movements/feature-shell`: Keep goods and get them out of the door (movements). The routes.
+- `packing/data-access`: Keep goods and get them out of the door (packing). Loads, keeps and changes it.
+- `packing/feature-shell`: Keep goods and get them out of the door (packing). The routes.
+- `picking/data-access`: Keep goods and get them out of the door (picking). Loads, keeps and changes it.
+- `picking/feature-shell`: Keep goods and get them out of the door (picking). The routes.
+- `places/data-access`: Keep goods and get them out of the door (places). Loads, keeps and changes it.
+- `places/feature-shell`: Keep goods and get them out of the door (places). The routes.
+- `places/widget-free-space`: Keep goods and get them out of the door (places). The "free space" widget.
+- `receiving/data-access`: Keep goods and get them out of the door (receiving). Loads, keeps and changes it.
+- `receiving/feature-shell`: Keep goods and get them out of the door (receiving). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
 - `returned-goods/data-access`: Keep goods and get them out of the door (returned goods). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `returned-goods/feature-shell`: Keep goods and get them out of the door (returned goods). The routes.
+- `stock/data-access`: Keep goods and get them out of the door (stock). Loads, keeps and changes it.
+- `stock/feature-shell`: Keep goods and get them out of the door (stock). The routes.
+- `stocktaking/data-access`: Keep goods and get them out of the door (stocktaking). Loads, keeps and changes it.
+- `stocktaking/feature-shell`: Keep goods and get them out of the door (stocktaking). The routes.
+- `today/data-access`: Keep goods and get them out of the door (today). Loads, keeps and changes it.
+- `today/feature-shell`: Keep goods and get them out of the door (today). The routes.

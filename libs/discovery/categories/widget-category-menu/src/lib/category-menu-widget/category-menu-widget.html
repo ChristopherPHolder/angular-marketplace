@@ -1,13 +1,13 @@
-@if (categories.hasValue()) {
-  @if (!categories.value().items.length) {
-    <ds-empty-state
-      [heading]="'This market doesn’t sort what it has yet' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="categories"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="categories.hasValue() && !categories.value().items.length"
+  empty="This market doesn’t sort what it has yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the categories"
+  like="list"
+>
+  <ng-template>
     @switch (design) {
       @case ('tiles') {
         <discovery-category-menu-tiles [groups]="groups()" />
@@ -20,12 +20,5 @@
         />
       }
     }
-  }
-} @else if (categories.error()) {
-  <core-error-message
-    message="We couldn’t load the categories"
-    (retry)="categories.reload()"
-  />
-} @else {
-  <ds-loading-state like="list" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

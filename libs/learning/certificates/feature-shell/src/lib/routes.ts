@@ -1,42 +1,50 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CertificatesStore } from '@marketplace/learning/certificates/data-access';
+import { COURSE_PROGRESS_VIEWS } from '@marketplace/entities/course-progress/ui';
 
-/**
- * Proof of what you finished.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Proof of what you finished. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('learning/certificates'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'My certificates',
-        resolve: { page: pageLayout('learning/certificates/my-certificates') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/learning/certificates/feature-my-certificates'
-            )
-          ).MyCertificatesPage,
-      },
-      {
-        path: 'certificate-check',
-        title: 'Certificate check',
-        resolve: {
-          page: pageLayout('learning/certificates/certificate-check'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/learning/certificates/feature-certificate-check'
-            )
-          ).CertificateCheckPage,
-      },
-    ],
+    domain: 'learning/certificates',
+    access: 'signed-in',
+    store: CertificatesStore,
+    views: COURSE_PROGRESS_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'my-certificates',
+      title: 'My certificates',
+      intro: 'What you passed, and when.',
+    },
+    {
+      page: 'ask',
+      name: 'certificate-check',
+      title: 'Certificate check',
+      intro: 'Type the number on a certificate to see that it is real.',
+      submit: 'Check it',
+      done: 'We looked it up. The answer is below.',
+      steps: [
+        {
+          name: 'Certificate',
+          schema: {
+            fields: [
+              {
+                name: 'numberCertificate',
+                label: 'Number on the certificate',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'name',
+                label: 'Name on it',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

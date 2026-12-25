@@ -1,8 +1,0 @@
-{
-  "name": "trust-safety-counterfeits",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/trust-safety/counterfeits",
-  "prefix": "trust-safety",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:trust-safety"]
-}

@@ -1,82 +1,136 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { ADDRESS_VIEWS } from '@marketplace/entities/address/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PickupNetworkStore } from '@marketplace/fulfilment/pickup-network/data-access';
+import { STORE_VIEWS } from '@marketplace/entities/store/ui';
 
-/**
- * Places where buyers collect parcels.
- * Only for people with `fulfilment.pickup-network.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Places where buyers collect parcels. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('fulfilment/pickup-network'),
-      permissionGuard('fulfilment.pickup-network.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Pickup points',
-        resolve: {
-          page: pageLayout('fulfilment/pickup-network/pickup-points'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fulfilment/pickup-network/feature-pickup-points'
-            )
-          ).PickupPointsPage,
-      },
-      {
-        path: 'pickup-point/:id',
-        title: 'Pickup point',
-        resolve: { page: pageLayout('fulfilment/pickup-network/pickup-point') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fulfilment/pickup-network/feature-pickup-point'
-            )
-          ).PickupPointPage,
-      },
-      {
-        path: 'register-a-pickup-point',
-        title: 'Register a pickup point',
-        resolve: {
-          page: pageLayout('fulfilment/pickup-network/register-a-pickup-point'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fulfilment/pickup-network/feature-register-a-pickup-point'
-            )
-          ).RegisterAPickupPointPage,
-      },
-      {
-        path: 'pickup-usage',
-        title: 'Pickup usage',
-        resolve: { page: pageLayout('fulfilment/pickup-network/pickup-usage') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fulfilment/pickup-network/feature-pickup-usage'
-            )
-          ).PickupUsagePage,
-      },
-      {
-        path: 'change-pickup-hours',
-        title: 'Change pickup hours',
-        resolve: {
-          page: pageLayout('fulfilment/pickup-network/change-pickup-hours'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fulfilment/pickup-network/feature-change-pickup-hours'
-            )
-          ).ChangePickupHoursPage,
-      },
-    ],
+    domain: 'fulfilment/pickup-network',
+    access: 'permission',
+    store: PickupNetworkStore,
+    views: STORE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'pickup-points',
+      title: 'Pickup points',
+      intro: 'Where parcels wait to be collected.',
+      views: ADDRESS_VIEWS,
+      all: 'addresses',
+    },
+    {
+      page: 'detail',
+      name: 'pickup-point',
+      title: 'Pickup point',
+    },
+    {
+      page: 'ask',
+      name: 'register-a-pickup-point',
+      title: 'Register a pickup point',
+      intro: 'Turn a shop counter into a collection point.',
+      submit: 'Register it',
+      done: 'We visit before the first parcel.',
+      steps: [
+        {
+          name: 'Place',
+          schema: {
+            fields: [
+              {
+                name: 'nameBusiness',
+                label: 'Name of the business',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'streetNumber',
+                label: 'Street and number',
+                type: 'text',
+                required: true,
+                autocomplete: 'street-address',
+              },
+              {
+                name: 'postalCode',
+                label: 'Postal code',
+                type: 'text',
+                required: true,
+                autocomplete: 'postal-code',
+              },
+              {
+                name: 'city',
+                label: 'City',
+                type: 'text',
+                required: true,
+                autocomplete: 'address-level2',
+              },
+            ],
+          },
+        },
+        {
+          name: 'Space',
+          schema: {
+            fields: [
+              {
+                name: 'parcelsCanHold',
+                label: 'Parcels it can hold',
+                type: 'number',
+                required: true,
+                min: 5,
+                max: 1000,
+              },
+              { name: 'openSundays', label: 'Open on Sundays', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'pickup-usage',
+      title: 'Pickup usage',
+      intro: 'Which points are busy and which stand empty.',
+      views: ADDRESS_VIEWS,
+      all: 'addresses',
+    },
+    {
+      page: 'ask',
+      name: 'change-pickup-hours',
+      title: 'Change pickup hours',
+      intro: 'Holidays and new habits.',
+      submit: 'Change them',
+      done: 'Buyers see the new hours.',
+      steps: [
+        {
+          name: 'Point',
+          schema: {
+            fields: [
+              {
+                name: 'pointName',
+                label: 'Point name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'fromDay',
+                label: 'From day',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Hours',
+          schema: {
+            fields: [
+              { name: 'weekdays', label: 'Weekdays', type: 'text' },
+              { name: 'saturday', label: 'Saturday', type: 'text' },
+              { name: 'sunday', label: 'Sunday', type: 'text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,8 +1,0 @@
-{
-  "name": "shipping-desk-checkout-options",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/shipping-desk/checkout-options",
-  "prefix": "shipping-desk",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:shipping-desk"]
-}

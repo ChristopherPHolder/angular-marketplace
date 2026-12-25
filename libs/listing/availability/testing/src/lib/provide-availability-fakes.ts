@@ -37,12 +37,8 @@ export function provideAvailabilityFakes(
     provideListingRepositoryFake(),
     provideBookingRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
-      );
-      inject(BookingRepositoryFake).setBookings(
-        seed.bookings ?? bookingMother.list(5),
-      );
+      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
+      inject(BookingRepositoryFake).set(seed.bookings ?? bookingMother.list(5));
     }),
   ]);
 }

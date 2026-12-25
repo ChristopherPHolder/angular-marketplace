@@ -1,25 +1,31 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PricingStore } from '@marketplace/listing/pricing/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * Whether a price is a good one.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Whether a price is a good one. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('listing/pricing')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Price guide',
-        resolve: { page: pageLayout('listing/pricing/price-guide') },
-        loadComponent: async () =>
-          (await import('@marketplace/listing/pricing/feature-price-guide'))
-            .PriceGuidePage,
-      },
-    ],
+    domain: 'listing/pricing',
+    store: PricingStore,
+    views: LISTING_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'price-guide',
+      title: 'Price guide',
+      intro: 'What things like this cost right now.',
+      notes: [
+        {
+          heading: 'How we compare',
+          text: 'We look at what was really paid in the last ninety days, not at what was asked.',
+        },
+        {
+          heading: 'What moves a price',
+          text: 'Age and condition first, then the season. Two owners more cost about five percent.',
+        },
+      ],
+    },
+  ],
+);

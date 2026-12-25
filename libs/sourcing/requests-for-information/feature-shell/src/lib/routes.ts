@@ -1,94 +1,86 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RequestsForInformationStore } from '@marketplace/sourcing/requests-for-information/data-access';
+import { FORM_VIEWS } from '@marketplace/entities/form/ui';
 
-/**
- * Asking the market what it can do, before asking what it costs.
- * Only for people with `sourcing.requests-for-information.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Asking the market what it can do, before asking what it costs. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('sourcing/requests-for-information'),
-      permissionGuard('sourcing.requests-for-information.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Information requests',
-        resolve: {
-          page: pageLayout(
-            'sourcing/requests-for-information/information-requests',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/requests-for-information/feature-information-requests'
-            )
-          ).InformationRequestsPage,
-      },
-      {
-        path: 'information-request/:id',
-        title: 'Information request',
-        resolve: {
-          page: pageLayout(
-            'sourcing/requests-for-information/information-request',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/requests-for-information/feature-information-request'
-            )
-          ).InformationRequestPage,
-      },
-      {
-        path: 'write-an-information-request',
-        title: 'Write an information request',
-        resolve: {
-          page: pageLayout(
-            'sourcing/requests-for-information/write-an-information-request',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/requests-for-information/feature-write-an-information-request'
-            )
-          ).WriteAnInformationRequestPage,
-      },
-      {
-        path: 'response-rate',
-        title: 'Response rate',
-        resolve: {
-          page: pageLayout('sourcing/requests-for-information/response-rate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/requests-for-information/feature-response-rate'
-            )
-          ).ResponseRatePage,
-      },
-      {
-        path: 'score-the-answers',
-        title: 'Score the answers',
-        resolve: {
-          page: pageLayout(
-            'sourcing/requests-for-information/score-the-answers',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/requests-for-information/feature-score-the-answers'
-            )
-          ).ScoreTheAnswersPage,
-      },
-    ],
+    domain: 'sourcing/requests-for-information',
+    access: 'permission',
+    store: RequestsForInformationStore,
+    views: FORM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'information-requests',
+      title: 'Information requests',
+      intro: 'Requests you sent, with how many have answered.',
+    },
+    {
+      page: 'detail',
+      name: 'information-request',
+      title: 'Information request',
+    },
+    {
+      page: 'create',
+      name: 'write-an-information-request',
+      title: 'Write an information request',
+      intro: 'Ask what suppliers offer and can prove.',
+      submit: 'Publish it',
+      done: 'Published. Suppliers are invited to answer.',
+    },
+    {
+      page: 'overview',
+      name: 'response-rate',
+      title: 'Response rate',
+      intro: 'Who answers and how quickly.',
+      notes: [
+        {
+          heading: 'Fewer questions',
+          text: 'Short requests get more answers back.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'score-the-answers',
+      title: 'Score the answers',
+      intro: 'Rate one supplier’s answers against what you need.',
+      submit: 'Save the score',
+      done: 'Your score is saved.',
+      steps: [
+        {
+          name: 'Score',
+          schema: {
+            fields: [
+              {
+                name: 'supplier',
+                label: 'Supplier',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'capability',
+                label: 'Capability',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 10,
+              },
+              {
+                name: 'experience',
+                label: 'Experience',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 10,
+              },
+              { name: 'why', label: 'Why', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

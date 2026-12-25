@@ -54,7 +54,7 @@
         }
       </ng-template>
       <ng-template coreTableCell="status" [coreTableCellOf]="rows()" let-claim
-        ><entity-claim-label [claim]="claim"
+        ><core-kind-label [kind]="claimKind" [one]="claim"
       /></ng-template>
     </core-record-table>
   </ng-template>

@@ -14,7 +14,6 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage, MediaTurntable } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { ProductHeroOptions } from '../product-hero-options';
 
 /** A round and a bit, so that it ends in another place than it began. */
@@ -28,7 +27,7 @@ const START = -20;
  */
 @Component({
   selector: 'blocks-product-hero-turning',
-  imports: [ListingTitlePipe, MarketLink, MediaImage, MediaTurntable, TextPipe],
+  imports: [MarketLink, MediaImage, MediaTurntable, TextPipe],
   templateUrl: './product-hero-turning.html',
   styleUrl: './product-hero-turning.scss',
   host: {

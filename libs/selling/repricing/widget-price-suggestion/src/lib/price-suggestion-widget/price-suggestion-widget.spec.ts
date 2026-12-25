@@ -37,7 +37,7 @@ describe(PriceSuggestionWidget, () => {
     await userEvent.click(screen.getByRole('button', { name: 'Make it €93' }));
 
     await expect
-      .poll(() => fake.getListings()[1])
+      .poll(() => fake.all()[1])
       .toMatchObject({ price: { amount: 93 } });
   });
 

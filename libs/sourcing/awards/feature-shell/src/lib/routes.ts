@@ -1,64 +1,124 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AwardsStore } from '@marketplace/sourcing/awards/data-access';
+import { QUOTE_VIEWS } from '@marketplace/entities/quote/ui';
 
-/**
- * Deciding who gets the business.
- * Only for people with `sourcing.awards.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Deciding who gets the business. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('sourcing/awards'),
-      permissionGuard('sourcing.awards.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Award decisions',
-        resolve: { page: pageLayout('sourcing/awards/award-decisions') },
-        loadComponent: async () =>
-          (await import('@marketplace/sourcing/awards/feature-award-decisions'))
-            .AwardDecisionsPage,
-      },
-      {
-        path: 'award-decision/:id',
-        title: 'Award decision',
-        resolve: { page: pageLayout('sourcing/awards/award-decision') },
-        loadComponent: async () =>
-          (await import('@marketplace/sourcing/awards/feature-award-decision'))
-            .AwardDecisionPage,
-      },
-      {
-        path: 'propose-an-award',
-        title: 'Propose an award',
-        resolve: { page: pageLayout('sourcing/awards/propose-an-award') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/awards/feature-propose-an-award'
-            )
-          ).ProposeAnAwardPage,
-      },
-      {
-        path: 'award-savings',
-        title: 'Award savings',
-        resolve: { page: pageLayout('sourcing/awards/award-savings') },
-        loadComponent: async () =>
-          (await import('@marketplace/sourcing/awards/feature-award-savings'))
-            .AwardSavingsPage,
-      },
-      {
-        path: 'split-an-award',
-        title: 'Split an award',
-        resolve: { page: pageLayout('sourcing/awards/split-an-award') },
-        loadComponent: async () =>
-          (await import('@marketplace/sourcing/awards/feature-split-an-award'))
-            .SplitAnAwardPage,
-      },
-    ],
+    domain: 'sourcing/awards',
+    access: 'permission',
+    store: AwardsStore,
+    views: QUOTE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'award-decisions',
+      title: 'Award decisions',
+      intro: 'Proposals waiting for a decision, and the ones made.',
+    },
+    {
+      page: 'detail',
+      name: 'award-decision',
+      title: 'Award decision',
+    },
+    {
+      page: 'ask',
+      name: 'propose-an-award',
+      title: 'Propose an award',
+      intro: 'Recommend a winner and say why.',
+      submit: 'Send for sign-off',
+      done: 'Sent for sign-off. Nobody is told yet.',
+      steps: [
+        {
+          name: 'Award',
+          schema: {
+            fields: [
+              {
+                name: 'eventName',
+                label: 'Event name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'winningSupplier',
+                label: 'Winning supplier',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'contractValue',
+                label: 'Contract value',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 100000000,
+              },
+              {
+                name: 'reasoning',
+                label: 'Reasoning',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'award-savings',
+      title: 'Award savings',
+      intro: 'What the awards save compared with last year.',
+      notes: [
+        {
+          heading: 'Tell everyone',
+          text: 'Losing bidders deserve a short, honest answer.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'split-an-award',
+      title: 'Split an award',
+      intro: 'Share the volume between two suppliers to lower risk.',
+      submit: 'Save the split',
+      done: 'The split is saved for sign-off.',
+      steps: [
+        {
+          name: 'Split',
+          schema: {
+            fields: [
+              {
+                name: 'eventName',
+                label: 'Event name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'firstSupplier',
+                label: 'First supplier',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'sharePercent',
+                label: 'Share in percent',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 99,
+              },
+              {
+                name: 'secondSupplier',
+                label: 'Second supplier',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

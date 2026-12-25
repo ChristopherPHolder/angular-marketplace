@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readInspectionBadgeOptions } from './inspection-badge-options';
 
 /** What the studio asks about “Inspection badge”. */
-export const inspectionbadgeSettings = widgetSettings(
+export const inspectionBadgeSettings = widgetSettings(
   readInspectionBadgeOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

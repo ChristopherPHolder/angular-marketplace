@@ -5,10 +5,7 @@ import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Link } from '@marketplace/design-system/link';
 import { Listing } from '@marketplace/entities/listing/model';
-import {
-  ListingMinimalCard,
-  ListingTitlePipe,
-} from '@marketplace/entities/listing/ui';
+import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
 import { ListingGridOptions } from '../listing-grid-options';
 
 /**
@@ -20,7 +17,6 @@ import { ListingGridOptions } from '../listing-grid-options';
     BlockHeading,
     Link,
     ListingMinimalCard,
-    ListingTitlePipe,
     MarketLink,
     MediaImage,
     MoneyPipe,

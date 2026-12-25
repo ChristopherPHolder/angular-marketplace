@@ -1,8 +1,0 @@
-{
-  "name": "contract-pricing-price-floors",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/contract-pricing/price-floors",
-  "prefix": "contract-pricing",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:contract-pricing"]
-}

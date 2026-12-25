@@ -1,0 +1,100 @@
+import type { WidgetPresets } from '@marketplace/core/widgets/util';
+
+/** The widgets of this area that are a shared one with options of their own. */
+export const presets: WidgetPresets = {
+  'today/my-next-shift': {
+    like: 'records/explorer/record-countdown',
+    options: {
+      kind: 'shift',
+      title: 'Your next shift',
+      empty: 'You have no shift coming up',
+      when: 'startsAt',
+      linkLabel: 'See the shift',
+      mine: 'userId',
+      whenEmpty: 'say',
+    },
+  },
+  'shifts/open-shifts': {
+    like: 'records/explorer/record-list',
+    options: {
+      kind: 'shift',
+      title: 'Open shifts',
+      empty: 'Every shift has somebody',
+      as: 'rows',
+      sort: 'startsAt',
+      filters: [{ name: 'status', value: 'open' }],
+      link: 'staff/shifts/shift',
+      whenEmpty: 'say',
+    },
+  },
+  'absences/days-off-left': {
+    like: 'records/explorer/record-progress',
+    options: {
+      kind: 'absence',
+      title: 'Days off',
+      empty: 'You haven’t taken any days off yet',
+      done: 'approved',
+      from: 'from',
+      until: 'until',
+      target: 30,
+      reached: 'taken',
+      open: 'left',
+      mine: 'userId',
+      whenEmpty: 'say',
+    },
+  },
+  'training/training-due': {
+    like: 'records/explorer/record-list',
+    options: {
+      kind: 'training',
+      title: 'Training due',
+      empty: 'You are up to date with your training',
+      as: 'rows',
+      sort: 'dueAt',
+      filters: [{ name: 'status', value: 'open' }],
+      mine: 'userId',
+      link: 'staff/training/course',
+      whenEmpty: 'say',
+    },
+  },
+  'tasks/my-tasks': {
+    like: 'records/explorer/record-list',
+    options: {
+      kind: 'task',
+      title: 'My tasks',
+      empty: 'You have nothing to do right now',
+      as: 'rows',
+      count: 5,
+      sort: 'dueAt',
+      filters: [{ name: 'status', value: 'open' }],
+      mine: 'assigneeId',
+      link: 'staff/tasks/task',
+      whenEmpty: 'say',
+    },
+  },
+  'colleagues/who-is-here': {
+    like: 'records/explorer/record-breakdown',
+    options: {
+      kind: 'shift',
+      title: 'Who is here',
+      empty: 'Nobody has a shift',
+      by: 'team',
+      partLabel: 'Team',
+      valueLabel: 'Shifts',
+      whenEmpty: 'say',
+    },
+  },
+  'first-days/first-days-progress': {
+    like: 'records/explorer/record-progress',
+    options: {
+      kind: 'task',
+      title: 'Your first days',
+      empty: 'There is no plan for your first days',
+      done: 'done',
+      reached: 'done',
+      open: 'to go',
+      mine: 'assigneeId',
+      whenEmpty: 'say',
+    },
+  },
+};

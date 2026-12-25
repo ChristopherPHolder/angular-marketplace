@@ -18,7 +18,7 @@ describe(HoldsStore, () => {
 
     await store.change('demo:1', (holds) => [...holds, createHold('Band')]);
 
-    const [{ holds = [] }] = events.getVenueEvents();
+    const [{ holds = [] }] = events.all();
     expect(holds.map(({ name }) => name)).toEqual(['Press', 'Band']);
   });
 

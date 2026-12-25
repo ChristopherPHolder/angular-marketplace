@@ -1,40 +1,72 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SparePartsStore } from '@marketplace/repairs/spare-parts/data-access';
+import { STOCK_ITEM_VIEWS } from '@marketplace/entities/stock-item/ui';
 
-/**
- * Parts for the workshop.
- * Only for people with `repairs.spare-parts.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Parts for the workshop. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('repairs/spare-parts'),
-      permissionGuard('repairs.spare-parts.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Spare parts',
-        resolve: { page: pageLayout('repairs/spare-parts/spare-parts') },
-        loadComponent: async () =>
-          (await import('@marketplace/repairs/spare-parts/feature-spare-parts'))
-            .SparePartsPage,
-      },
-      {
-        path: 'order-a-spare-part',
-        title: 'Order a spare part',
-        resolve: { page: pageLayout('repairs/spare-parts/order-a-spare-part') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/repairs/spare-parts/feature-order-a-spare-part'
-            )
-          ).OrderASparePartPage,
-      },
-    ],
+    domain: 'repairs/spare-parts',
+    access: 'permission',
+    store: SparePartsStore,
+    views: STOCK_ITEM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'spare-parts',
+      title: 'Spare parts',
+      intro: 'What is on the shelf, and what runs low.',
+    },
+    {
+      page: 'ask',
+      name: 'order-a-spare-part',
+      title: 'Order a spare part',
+      intro: 'Which part, how many, and for which job.',
+      submit: 'Order it',
+      done: 'It is ordered. You hear when it arrives.',
+      steps: [
+        {
+          name: 'Part',
+          schema: {
+            fields: [
+              {
+                name: 'partNumber',
+                label: 'Part number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'many',
+                label: 'How many?',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 100,
+              },
+              { name: 'repair', label: 'For repair', type: 'text' },
+            ],
+          },
+        },
+        {
+          name: 'Delivery',
+          schema: {
+            fields: [
+              { name: 'neededBy', label: 'Needed by', type: 'date' },
+              {
+                name: 'urgency',
+                label: 'Urgency',
+                type: 'choice',
+                options: toOptions([
+                  'Normal',
+                  'Soon',
+                  'The customer is waiting',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

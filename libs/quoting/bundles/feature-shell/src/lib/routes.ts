@@ -1,64 +1,113 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { PRICE_LIST_VIEWS } from '@marketplace/entities/price-list/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BundlesStore } from '@marketplace/quoting/bundles/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
 
-/**
- * Products sold together at one price.
- * Only for people with `quoting.bundles.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Products sold together at one price. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('quoting/bundles'),
-      permissionGuard('quoting.bundles.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Quote bundles',
-        resolve: { page: pageLayout('quoting/bundles/quote-bundles') },
-        loadComponent: async () =>
-          (await import('@marketplace/quoting/bundles/feature-quote-bundles'))
-            .QuoteBundlesPage,
-      },
-      {
-        path: 'quote-bundle/:id',
-        title: 'Quote bundle',
-        resolve: { page: pageLayout('quoting/bundles/quote-bundle') },
-        loadComponent: async () =>
-          (await import('@marketplace/quoting/bundles/feature-quote-bundle'))
-            .QuoteBundlePage,
-      },
-      {
-        path: 'compose-a-bundle',
-        title: 'Compose a bundle',
-        resolve: { page: pageLayout('quoting/bundles/compose-a-bundle') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quoting/bundles/feature-compose-a-bundle'
-            )
-          ).ComposeABundlePage,
-      },
-      {
-        path: 'bundle-margin',
-        title: 'Bundle margin',
-        resolve: { page: pageLayout('quoting/bundles/bundle-margin') },
-        loadComponent: async () =>
-          (await import('@marketplace/quoting/bundles/feature-bundle-margin'))
-            .BundleMarginPage,
-      },
-      {
-        path: 'retire-a-bundle',
-        title: 'Retire a bundle',
-        resolve: { page: pageLayout('quoting/bundles/retire-a-bundle') },
-        loadComponent: async () =>
-          (await import('@marketplace/quoting/bundles/feature-retire-a-bundle'))
-            .RetireABundlePage,
-      },
-    ],
+    domain: 'quoting/bundles',
+    access: 'permission',
+    store: BundlesStore,
+    views: ITEM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'quote-bundles',
+      title: 'Quote bundles',
+      intro: 'Bundles your team can add to a quote.',
+      views: PRICE_LIST_VIEWS,
+      all: 'priceLists',
+    },
+    {
+      page: 'detail',
+      name: 'quote-bundle',
+      title: 'Quote bundle',
+    },
+    {
+      page: 'ask',
+      name: 'compose-a-bundle',
+      title: 'Compose a bundle',
+      intro: 'Group things that belong together.',
+      submit: 'Save the bundle',
+      done: 'The bundle can be quoted now.',
+      steps: [
+        {
+          name: 'Bundle',
+          schema: {
+            fields: [
+              {
+                name: 'name',
+                label: 'Name',
+                type: 'text',
+                required: true,
+                autocomplete: 'name',
+              },
+              {
+                name: 'productNumbersOne',
+                label: 'Product numbers, one per line',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'bundlePrice',
+                label: 'Bundle price',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 1000000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'bundle-margin',
+      title: 'Bundle margin',
+      intro: 'What each bundle earns compared with its parts.',
+      notes: [
+        {
+          heading: 'Hidden costs',
+          text: 'Packing several items together costs time too.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'retire-a-bundle',
+      title: 'Retire a bundle',
+      intro: 'Take a bundle off the shelf.',
+      submit: 'Retire it',
+      done: 'Retired. Open quotes keep their price.',
+      steps: [
+        {
+          name: 'Retire',
+          schema: {
+            fields: [
+              {
+                name: 'bundleName',
+                label: 'Bundle name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'lastDay',
+                label: 'Last day',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'replacementBundle',
+                label: 'Replacement bundle',
+                type: 'text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

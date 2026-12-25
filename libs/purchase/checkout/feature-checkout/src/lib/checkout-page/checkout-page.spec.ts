@@ -52,7 +52,7 @@ describe(CheckoutPage, () => {
     expect(
       await screen.findByRole('link', { name: 'See your order' }),
     ).toBeInstanceOf(HTMLElement);
-    expect(TestBed.inject(OrderRepositoryFake).getOrders()[0]).toMatchObject({
+    expect(TestBed.inject(OrderRepositoryFake).all()[0]).toMatchObject({
       lines: [{ listingName: 'Comet 3', quantity: 1, price: { amount: 92 } }],
     });
   });

@@ -1,36 +1,24 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * Everything around what you buy.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Everything around what you buy. */
+export const routes = pagesOf({ domain: 'services/overview' }, [
   {
-    path: '',
-    canMatch: [moduleGuard('services/overview')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'My services',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('services/overview/my-services') },
-        loadComponent: async () =>
-          (await import('@marketplace/services/overview/feature-my-services'))
-            .MyServicesPage,
-      },
-      {
-        path: 'service-offer/:id',
-        title: 'Service offer',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('services/overview/service-offer') },
-        loadComponent: async () =>
-          (await import('@marketplace/services/overview/feature-service-offer'))
-            .ServiceOfferPage,
-      },
-    ],
+    page: 'own',
+    name: 'my-services',
+    title: 'My services',
+    signedIn: true,
+    load: async () =>
+      (await import('@marketplace/services/overview/feature-my-services'))
+        .MyServicesPage,
   },
-];
+  {
+    page: 'own',
+    name: 'service-offer',
+    title: 'Service offer',
+    signedIn: true,
+    needsId: true,
+    load: async () =>
+      (await import('@marketplace/services/overview/feature-service-offer'))
+        .ServiceOfferPage,
+  },
+]);

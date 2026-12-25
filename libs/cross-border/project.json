@@ -1,0 +1,8 @@
+{
+  "name": "cross-border",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/cross-border",
+  "prefix": "cross-border",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:cross-border"]
+}

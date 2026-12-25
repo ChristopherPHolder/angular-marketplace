@@ -1,83 +1,127 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { GoodsReceiptStore } from '@marketplace/procurement/goods-receipt/data-access';
+import { SHIPMENT_VIEWS } from '@marketplace/entities/shipment/ui';
 
-/**
- * Recording what actually arrived.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Recording what actually arrived. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('procurement/goods-receipt'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Expected receipts',
-        resolve: {
-          page: pageLayout('procurement/goods-receipt/expected-receipts'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/procurement/goods-receipt/feature-expected-receipts'
-            )
-          ).ExpectedReceiptsPage,
-      },
-      {
-        path: 'goods-receipt/:id',
-        title: 'Goods receipt',
-        resolve: {
-          page: pageLayout('procurement/goods-receipt/goods-receipt'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/procurement/goods-receipt/feature-goods-receipt'
-            )
-          ).GoodsReceiptPage,
-      },
-      {
-        path: 'record-a-receipt',
-        title: 'Record a receipt',
-        resolve: {
-          page: pageLayout('procurement/goods-receipt/record-a-receipt'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/procurement/goods-receipt/feature-record-a-receipt'
-            )
-          ).RecordAReceiptPage,
-      },
-      {
-        path: 'receiving-accuracy',
-        title: 'Receiving accuracy',
-        resolve: {
-          page: pageLayout('procurement/goods-receipt/receiving-accuracy'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/procurement/goods-receipt/feature-receiving-accuracy'
-            )
-          ).ReceivingAccuracyPage,
-      },
-      {
-        path: 'report-a-short-delivery',
-        title: 'Report a short delivery',
-        resolve: {
-          page: pageLayout('procurement/goods-receipt/report-a-short-delivery'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/procurement/goods-receipt/feature-report-a-short-delivery'
-            )
-          ).ReportAShortDeliveryPage,
-      },
-    ],
+    domain: 'procurement/goods-receipt',
+    access: 'signed-in',
+    store: GoodsReceiptStore,
+    views: SHIPMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'expected-receipts',
+      title: 'Expected receipts',
+      intro: 'Deliveries on their way, soonest first.',
+    },
+    {
+      page: 'detail',
+      name: 'goods-receipt',
+      title: 'Goods receipt',
+    },
+    {
+      page: 'ask',
+      name: 'record-a-receipt',
+      title: 'Record a receipt',
+      intro: 'Count what came and note anything wrong.',
+      submit: 'Record it',
+      done: 'Recorded. Invoice matching can use it now.',
+      steps: [
+        {
+          name: 'Delivery',
+          schema: {
+            fields: [
+              {
+                name: 'deliveryNoteNumber',
+                label: 'Delivery note number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'received',
+                label: 'Received on',
+                type: 'date',
+                required: true,
+              },
+              { name: 'complete', label: 'Complete?', type: 'yes-no' },
+            ],
+          },
+        },
+        {
+          name: 'Condition',
+          schema: {
+            fields: [
+              {
+                name: 'damagedItems',
+                label: 'Damaged items',
+                type: 'number',
+                min: 0,
+                max: 100000,
+              },
+              { name: 'wrong', label: 'What is wrong?', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'receiving-accuracy',
+      title: 'Receiving accuracy',
+      intro: 'How often deliveries match the order.',
+      notes: [
+        {
+          heading: 'Count at the door',
+          text: 'Differences noted on the day are far easier to settle.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'report-a-short-delivery',
+      title: 'Report a short delivery',
+      intro: 'Fewer arrived than you ordered? Say how many.',
+      submit: 'Report it',
+      done: 'The supplier is told what is missing.',
+      steps: [
+        {
+          name: 'Missing',
+          schema: {
+            fields: [
+              {
+                name: 'orderNumber',
+                label: 'Order number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'missing',
+                label: 'What is missing',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'many',
+                label: 'How many?',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 100000,
+              },
+              {
+                name: 'stillNeeded',
+                label: 'Still needed?',
+                type: 'choice',
+                options: toOptions(['Send the rest', 'Cancel the rest']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

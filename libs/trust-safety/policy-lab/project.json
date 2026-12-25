@@ -1,8 +1,0 @@
-{
-  "name": "trust-safety-policy-lab",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/trust-safety/policy-lab",
-  "prefix": "trust-safety",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:trust-safety"]
-}

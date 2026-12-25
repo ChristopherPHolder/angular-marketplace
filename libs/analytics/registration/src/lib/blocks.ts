@@ -141,86 +141,119 @@ export const blocks: AreaBlocks = {
       name: 'analytics/health/metric-tile',
       label: 'Metric tile',
       module: 'analytics/health',
-      designs: [],
       isForStaff: true,
     },
     {
       name: 'analytics/health/live-activity',
       label: 'Live activity',
       module: 'analytics/health',
-      designs: [],
       isForStaff: true,
     },
     {
       name: 'analytics/sales/market-sales-chart',
       label: 'Market sales chart',
       module: 'analytics/sales',
-      designs: [],
       isForStaff: true,
     },
     {
       name: 'analytics/acquisition/channel-chart',
       label: 'Channel chart',
       module: 'analytics/acquisition',
-      designs: [],
       isForStaff: true,
     },
     {
       name: 'analytics/funnels/funnel-chart',
       label: 'Funnel chart',
       module: 'analytics/funnels',
-      designs: [],
       isForStaff: true,
     },
     {
       name: 'analytics/search-quality/zero-result-rate',
       label: 'Zero result rate',
       module: 'analytics/search-quality',
-      designs: [],
       isForStaff: true,
     },
     {
       name: 'analytics/supply/supply-gauge',
       label: 'Supply gauge',
       module: 'analytics/supply',
-      designs: [],
       isForStaff: true,
     },
     {
       name: 'analytics/cohorts/retention-grid',
       label: 'Retention grid',
       module: 'analytics/cohorts',
-      designs: [],
       isForStaff: true,
     },
     {
       name: 'analytics/seller-performance/top-sellers',
       label: 'Top sellers',
       module: 'analytics/seller-performance',
-      designs: [],
       isForStaff: true,
     },
     {
       name: 'analytics/widget-performance/widget-score',
       label: 'Widget score',
       module: 'analytics/widget-performance',
-      designs: [],
       isForStaff: true,
     },
     {
       name: 'analytics/service-quality/complaint-rate',
       label: 'Complaint rate',
       module: 'analytics/service-quality',
-      designs: [],
       isForStaff: true,
     },
     {
       name: 'analytics/dashboards/dashboard-card',
       label: 'Dashboard card',
       module: 'analytics/dashboards',
-      designs: [],
       isForStaff: true,
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'analytics/health/metric-tile': () =>
+      import('@marketplace/analytics/health/widget-metric-tile').then(
+        (m) => m.metricTileSettings,
+      ),
+    'analytics/health/live-activity': () =>
+      import('@marketplace/analytics/health/widget-live-activity').then(
+        (m) => m.liveActivitySettings,
+      ),
+    'analytics/sales/market-sales-chart': () =>
+      import('@marketplace/analytics/sales/widget-market-sales-chart').then(
+        (m) => m.marketSalesChartSettings,
+      ),
+    'analytics/acquisition/channel-chart': () =>
+      import('@marketplace/analytics/acquisition/widget-channel-chart').then(
+        (m) => m.channelChartSettings,
+      ),
+    'analytics/funnels/funnel-chart': () =>
+      import('@marketplace/analytics/funnels/widget-funnel-chart').then(
+        (m) => m.funnelChartSettings,
+      ),
+    'analytics/search-quality/zero-result-rate': () =>
+      import(
+        '@marketplace/analytics/search-quality/widget-zero-result-rate'
+      ).then((m) => m.zeroResultRateSettings),
+    'analytics/supply/supply-gauge': () =>
+      import('@marketplace/analytics/supply/widget-supply-gauge').then(
+        (m) => m.supplyGaugeSettings,
+      ),
+    'analytics/cohorts/retention-grid': () =>
+      import('@marketplace/analytics/cohorts/widget-retention-grid').then(
+        (m) => m.retentionGridSettings,
+      ),
+    'analytics/seller-performance/top-sellers': () =>
+      import(
+        '@marketplace/analytics/seller-performance/widget-top-sellers'
+      ).then((m) => m.topSellersSettings),
+    'analytics/service-quality/complaint-rate': () =>
+      import(
+        '@marketplace/analytics/service-quality/widget-complaint-rate'
+      ).then((m) => m.complaintRateSettings),
+    'analytics/dashboards/dashboard-card': () =>
+      import('@marketplace/analytics/dashboards/widget-dashboard-card').then(
+        (m) => m.dashboardCardSettings,
+      ),
+  },
 };

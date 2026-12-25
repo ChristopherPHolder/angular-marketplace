@@ -1,37 +1,72 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { GradingStore } from '@marketplace/repairs/grading/data-access';
+import { REPAIR_VIEWS } from '@marketplace/entities/repair/ui';
 
-/**
- * Saying how good a used thing is.
- * Only for people with `repairs.grading.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Saying how good a used thing is. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('repairs/grading'),
-      permissionGuard('repairs.grading.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Items to grade',
-        resolve: { page: pageLayout('repairs/grading/items-to-grade') },
-        loadComponent: async () =>
-          (await import('@marketplace/repairs/grading/feature-items-to-grade'))
-            .ItemsToGradePage,
-      },
-      {
-        path: 'grade-an-item',
-        title: 'Grade an item',
-        resolve: { page: pageLayout('repairs/grading/grade-an-item') },
-        loadComponent: async () =>
-          (await import('@marketplace/repairs/grading/feature-grade-an-item'))
-            .GradeAnItemPage,
-      },
-    ],
+    domain: 'repairs/grading',
+    access: 'permission',
+    store: GradingStore,
+    views: REPAIR_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'items-to-grade',
+      title: 'Items to grade',
+      intro: 'Repaired things that still need a grade.',
+      always: { status: 'ready' },
+    },
+    {
+      page: 'ask',
+      name: 'grade-an-item',
+      title: 'Grade an item',
+      intro: 'Look over it, try it, and give it a grade.',
+      submit: 'Save the grade',
+      done: 'The grade is saved.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Look',
+          schema: {
+            fields: [
+              {
+                name: 'itemNumber',
+                label: 'Item number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'grade',
+                label: 'Grade',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Like new', 'Very good', 'Good', 'Fair']),
+              },
+              {
+                name: 'scratchesMarks',
+                label: 'Scratches and marks',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+        {
+          name: 'Test',
+          schema: {
+            fields: [
+              { name: 'works', label: 'It works', type: 'yes-no' },
+              {
+                name: 'allPartsAre',
+                label: 'All parts are there',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

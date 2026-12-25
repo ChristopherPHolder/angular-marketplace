@@ -24,7 +24,7 @@ describe(CategoriesPage, () => {
     );
 
     await expect
-      .poll(() => repository.getCategories()[0])
+      .poll(() => repository.all()[0])
       .toMatchObject({ name: 'Sneakers', path: 'shoes', types: ['sneaker'] });
   });
 
@@ -42,7 +42,7 @@ describe(CategoriesPage, () => {
     expect(
       (await screen.findAllByText(/Another category has this address/))[0],
     ).toBeTruthy();
-    expect(repository.getCategories()[0].path).toBe('shoes');
+    expect(repository.all()[0].path).toBe('shoes');
   });
 
   it('starts a new one in the category that is open', async () => {
@@ -57,7 +57,7 @@ describe(CategoriesPage, () => {
       await screen.findByRole('heading', { name: 'New category' }),
     ).toBeTruthy();
     expect(
-      repository.getCategories().find(({ name }) => name === 'New category'),
+      repository.all().find(({ name }) => name === 'New category'),
     ).toMatchObject({ parentId: 'demo:1', status: 'hidden' });
   });
 
@@ -73,7 +73,7 @@ describe(CategoriesPage, () => {
       screen.getByRole('button', { name: 'Delete this category' }),
     );
 
-    await expect.poll(() => repository.getCategories()).toHaveLength(1);
+    await expect.poll(() => repository.all()).toHaveLength(1);
   });
 
   it('says when saving didn’t work', async () => {
@@ -105,7 +105,7 @@ describe(CategoriesPage, () => {
       providers: [provideMarketsFakes(), provideCategoryRepositoryFake()],
     });
     const repository = TestBed.inject(CategoryRepositoryFake);
-    repository.setCategories([
+    repository.set([
       category({
         id: 'demo:1',
         name: 'Shoes',

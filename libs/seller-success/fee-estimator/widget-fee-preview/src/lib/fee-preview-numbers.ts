@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface FeePreviewNumbers {
   readonly price: number;
@@ -26,6 +26,12 @@ export const FEE_PREVIEW_FIELDS: readonly PlayedNumber<
   },
   { name: 'rate', label: 'Fee in %', unit: '', min: 0, max: 30, step: 1 },
 ];
+
+export const FEE_PREVIEW_OUTCOMES: readonly Outcome<keyof FeePreviewResult>[] =
+  [
+    { name: 'fee', label: 'Our fee', unit: 'money' },
+    { name: 'net', label: 'You get', unit: 'money' },
+  ];
 
 /** Works out what the numbers come to. */
 export function workOutFeePreview({

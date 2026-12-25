@@ -1,8 +1,0 @@
-{
-  "name": "insurance-home",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/insurance/home",
-  "prefix": "insurance",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:insurance"]
-}

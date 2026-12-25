@@ -1,84 +1,110 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ProvisioningStore } from '@marketplace/identity/provisioning/data-access';
+import { SYNC_RUN_VIEWS } from '@marketplace/entities/sync-run/ui';
 
-/**
- * Accounts created and removed automatically.
- * Only for people with `identity.provisioning.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Accounts created and removed automatically. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('identity/provisioning'),
-      permissionGuard('identity.provisioning.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Provisioning runs',
-        resolve: {
-          page: pageLayout('identity/provisioning/provisioning-runs'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/provisioning/feature-provisioning-runs'
-            )
-          ).ProvisioningRunsPage,
-      },
-      {
-        path: 'provisioning-run/:id',
-        title: 'Provisioning run',
-        resolve: { page: pageLayout('identity/provisioning/provisioning-run') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/provisioning/feature-provisioning-run'
-            )
-          ).ProvisioningRunPage,
-      },
-      {
-        path: 'set-up-provisioning',
-        title: 'Set up provisioning',
-        resolve: {
-          page: pageLayout('identity/provisioning/set-up-provisioning'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/provisioning/feature-set-up-provisioning'
-            )
-          ).SetUpProvisioningPage,
-      },
-      {
-        path: 'provisioning-coverage',
-        title: 'Provisioning coverage',
-        resolve: {
-          page: pageLayout('identity/provisioning/provisioning-coverage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/provisioning/feature-provisioning-coverage'
-            )
-          ).ProvisioningCoveragePage,
-      },
-      {
-        path: 'map-a-group-to-a-role',
-        title: 'Map a group to a role',
-        resolve: {
-          page: pageLayout('identity/provisioning/map-a-group-to-a-role'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/provisioning/feature-map-a-group-to-a-role'
-            )
-          ).MapAGroupToARolePage,
-      },
-    ],
+    domain: 'identity/provisioning',
+    access: 'permission',
+    store: ProvisioningStore,
+    views: SYNC_RUN_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'provisioning-runs',
+      title: 'Provisioning runs',
+      intro: 'Each exchange with a directory.',
+    },
+    {
+      page: 'detail',
+      name: 'provisioning-run',
+      title: 'Provisioning run',
+    },
+    {
+      page: 'settings',
+      name: 'set-up-provisioning',
+      title: 'Set up provisioning',
+      intro: 'People join and leave, and their access follows.',
+      submit: 'Save provisioning',
+      done: 'Accounts follow the directory from the next run.',
+      steps: [
+        {
+          name: 'Source',
+          schema: {
+            fields: [
+              {
+                name: 'directoryAddress',
+                label: 'Directory address',
+                type: 'link',
+              },
+              { name: 'accessToken', label: 'Access token', type: 'password' },
+            ],
+          },
+        },
+        {
+          name: 'Behaviour',
+          schema: {
+            fields: [
+              {
+                name: 'createMissingAccounts',
+                label: 'Create missing accounts',
+                type: 'yes-no',
+              },
+              {
+                name: 'disableAccountsRemoved',
+                label: 'Disable accounts removed there',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'provisioning-coverage',
+      title: 'Provisioning coverage',
+      intro: 'Accounts the directory knows, and orphans.',
+    },
+    {
+      page: 'ask',
+      name: 'map-a-group-to-a-role',
+      title: 'Map a group to a role',
+      intro: 'Decide access by team, not one by one.',
+      submit: 'Map it',
+      done: 'Members of the group get the role at the next run.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Mapping',
+          schema: {
+            fields: [
+              {
+                name: 'directoryGroup',
+                label: 'Directory group',
+                type: 'text',
+                required: true,
+              },
+              { name: 'role', label: 'Role', type: 'text', required: true },
+            ],
+          },
+        },
+        {
+          name: 'Scope',
+          schema: {
+            fields: [
+              {
+                name: 'applyExistingMembers',
+                label: 'Apply to existing members',
+                type: 'yes-no',
+              },
+              { name: 'note', label: 'Note', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

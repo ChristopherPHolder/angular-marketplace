@@ -1,24 +1,24 @@
-@if (!label) {
-  <h2>{{ options.title | text }}</h2>
-}
-<div class="beside">
-  <ul>
-    @for (place of places(); track place.id) {
-      <li>
-        <button
-          type="button"
-          [attr.aria-pressed]="selected() === place.id"
-          (click)="selected.set(place.id)"
-        >
-          <strong>{{ place.label }}</strong>
-          <span>{{ place.note | text }}</span>
-        </button>
-      </li>
-    }
-  </ul>
-  <core-map
-    [label]="options.title | text"
-    [places]="places()"
-    [(selected)]="selected"
-  />
-</div>
+<core-widget-frame [heading]="label ? '' : options.title"
+  ><ng-template
+    ><div class="beside">
+      <ul>
+        @for (place of places(); track place.id) {
+          <li>
+            <button
+              type="button"
+              [attr.aria-pressed]="selected() === place.id"
+              (click)="selected.set(place.id)"
+            >
+              <strong>{{ place.label }}</strong>
+              <span>{{ place.note | text }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+      <core-map
+        [label]="options.title | text"
+        [places]="places()"
+        [(selected)]="selected"
+      />
+    </div> </ng-template
+></core-widget-frame>

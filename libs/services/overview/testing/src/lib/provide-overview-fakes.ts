@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import {
   provideSignedInUser,
   userMother,
@@ -53,21 +53,14 @@ export function provideOverviewFakes({
     provideApiClientFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
     provideBookingRepositoryFake(),
     provideListingRepositoryFake(),
     provideQuoteRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(QuoteRepositoryFake).setQuotes(offers);
-      inject(BookingRepositoryFake).setBookings(appointments);
-      inject(ListingRepositoryFake).setListings(listings);
+      inject(QuoteRepositoryFake).set(offers);
+      inject(BookingRepositoryFake).set(appointments);
+      inject(ListingRepositoryFake).set(listings);
     }),
   ]);
 }

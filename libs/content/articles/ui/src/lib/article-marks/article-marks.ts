@@ -1,10 +1,10 @@
 import { Component, computed, input } from '@angular/core';
+import { choiceIn } from '@marketplace/core/kinds/util';
 import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Badge, BadgeTone } from '@marketplace/design-system/badge';
 import {
-  ARTICLE_STATUSES,
   Article,
-  articleOption,
+  ARTICLE_STATUSES,
   hasUnpublishedChanges,
 } from '@marketplace/entities/article/model';
 
@@ -43,7 +43,7 @@ export class ArticleMarks {
 
   protected readonly marks = computed<readonly Mark[]>(() => {
     const article = this.article();
-    const marks: Mark[] = [articleOption(ARTICLE_STATUSES, article.status)];
+    const marks: Mark[] = [choiceIn(ARTICLE_STATUSES, article.status)];
     if (hasUnpublishedChanges(article)) {
       marks.push({ label: 'Changes waiting', tone: 'warning' });
     }

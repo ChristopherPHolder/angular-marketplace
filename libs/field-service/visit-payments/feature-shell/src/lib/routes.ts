@@ -1,83 +1,119 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { VisitPaymentsStore } from '@marketplace/field-service/visit-payments/data-access';
+import { INVOICE_VIEWS } from '@marketplace/entities/invoice/ui';
 
-/**
- * Getting paid for visits.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Getting paid for visits. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('field-service/visit-payments'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Visit invoices',
-        resolve: {
-          page: pageLayout('field-service/visit-payments/visit-invoices'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/visit-payments/feature-visit-invoices'
-            )
-          ).VisitInvoicesPage,
-      },
-      {
-        path: 'visit-invoice/:id',
-        title: 'Visit invoice',
-        resolve: {
-          page: pageLayout('field-service/visit-payments/visit-invoice'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/visit-payments/feature-visit-invoice'
-            )
-          ).VisitInvoicePage,
-      },
-      {
-        path: 'take-payment-on-site',
-        title: 'Take payment on site',
-        resolve: {
-          page: pageLayout('field-service/visit-payments/take-payment-on-site'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/visit-payments/feature-take-payment-on-site'
-            )
-          ).TakePaymentOnSitePage,
-      },
-      {
-        path: 'collection-rate',
-        title: 'Collection rate',
-        resolve: {
-          page: pageLayout('field-service/visit-payments/collection-rate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/visit-payments/feature-collection-rate'
-            )
-          ).CollectionRatePage,
-      },
-      {
-        path: 'apply-a-call-out-fee',
-        title: 'Apply a call-out fee',
-        resolve: {
-          page: pageLayout('field-service/visit-payments/apply-a-call-out-fee'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/visit-payments/feature-apply-a-call-out-fee'
-            )
-          ).ApplyACallOutFeePage,
-      },
-    ],
+    domain: 'field-service/visit-payments',
+    access: 'signed-in',
+    store: VisitPaymentsStore,
+    views: INVOICE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'visit-invoices',
+      title: 'Visit invoices',
+      intro: 'Invoices for visits.',
+    },
+    {
+      page: 'detail',
+      name: 'visit-invoice',
+      title: 'Visit invoice',
+    },
+    {
+      page: 'ask',
+      name: 'take-payment-on-site',
+      title: 'Take payment on site',
+      intro: 'Settle the bill before you leave.',
+      submit: 'Take the payment',
+      done: 'The payment is recorded.',
+      steps: [
+        {
+          name: 'Payment',
+          schema: {
+            fields: [
+              {
+                name: 'invoiceSettle',
+                label: 'Invoice to settle',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'amountReceived',
+                label: 'Amount received',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 1000000,
+              },
+              {
+                name: 'methodUsed',
+                label: 'Method used',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Card', 'Cash', 'Bank transfer']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'collection-rate',
+      title: 'Collection rate',
+      intro: 'How much is paid on the day.',
+      notes: [
+        {
+          heading: 'Say the price early',
+          text: 'Surprises are what go unpaid.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'apply-a-call-out-fee',
+      title: 'Apply a call-out fee',
+      intro: 'Charge for a trip that found nothing to fix or nobody home.',
+      submit: 'Apply it',
+      done: 'The fee is added.',
+      steps: [
+        {
+          name: 'Fee',
+          schema: {
+            fields: [
+              {
+                name: 'visitNumber',
+                label: 'Visit number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'feeAmount',
+                label: 'Fee amount',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 1000,
+              },
+              {
+                name: 'whyApplies',
+                label: 'Why it applies',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Nobody home',
+                  'No fault found',
+                  'Outside hours',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

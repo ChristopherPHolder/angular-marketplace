@@ -4,9 +4,6 @@ import {
   convertToParamMap,
   provideRouter,
 } from '@angular/router';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
-import { of } from 'rxjs';
 import {
   ActionsFake,
   provideActionsFake,
@@ -14,12 +11,15 @@ import {
 import { useMarket } from '@marketplace/core/configuration/testing';
 import { provideConsentFake } from '@marketplace/core/consent/testing';
 import { BrowserStorageFake } from '@marketplace/core/storage/testing';
-import { Listing, listingTitle } from '@marketplace/entities/listing/model';
+import { Listing, LISTING_KIND } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
   listingMother,
 } from '@marketplace/entities/listing/testing';
 import { provideDetailsFakes } from '@marketplace/listing/details/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { of } from 'rxjs';
 import { ListingDetailsPage } from '../listing-details-page/listing-details-page';
 
 describe(ListingDetailsPage, () => {
@@ -27,14 +27,16 @@ describe(ListingDetailsPage, () => {
     openPage();
 
     expect(
-      (await screen.findAllByText(listingTitle(ONE))).length,
+      (await screen.findAllByText(LISTING_KIND.titleOf(ONE))).length,
     ).toBeGreaterThan(0);
-    await expect.poll(() => document.title).toContain(listingTitle(ONE));
+    await expect
+      .poll(() => document.title)
+      .toContain(LISTING_KIND.titleOf(ONE));
   });
 
   it('remembers what somebody opened, for suggestions', async () => {
     openPage();
-    await screen.findAllByText(listingTitle(ONE));
+    await screen.findAllByText(LISTING_KIND.titleOf(ONE));
 
     await expect
       .poll(() => TestBed.inject(BrowserStorageFake).get('seen:wheels'))
@@ -66,14 +68,14 @@ describe(ListingDetailsPage, () => {
     await userEvent.click(again);
 
     expect(
-      (await screen.findAllByText(listingTitle(ONE))).length,
+      (await screen.findAllByText(LISTING_KIND.titleOf(ONE))).length,
     ).toBeGreaterThan(0);
   });
 
   it('leaves the record of it to those who work with it', async () => {
     openPage();
 
-    await screen.findAllByText(listingTitle(ONE));
+    await screen.findAllByText(LISTING_KIND.titleOf(ONE));
     expect(screen.queryByText('Type')).toBeNull();
   });
 

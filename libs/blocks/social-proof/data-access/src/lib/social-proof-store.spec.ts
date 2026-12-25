@@ -11,7 +11,7 @@ import { SocialProofStore } from './social-proof-store';
 describe(SocialProofStore, () => {
   it('lists what is there, and nothing while there is no request', async () => {
     const { store, listingFake } = createStore();
-    listingFake.setListings(listingMother.list(3));
+    listingFake.set(listingMother.list(3));
 
     const page = TestBed.runInInjectionContext(() =>
       store.listings(() => ({ pageSize: 2 })),

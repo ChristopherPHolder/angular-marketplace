@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface WhatItSavesNumbers {
   readonly saved: number;
@@ -34,6 +34,13 @@ export const WHAT_IT_SAVES_FIELDS: readonly PlayedNumber<
     step: 0.01,
   },
   { name: 'years', label: 'Years of use', unit: '', min: 1, max: 25, step: 1 },
+];
+
+export const WHAT_IT_SAVES_OUTCOMES: readonly Outcome<
+  keyof WhatItSavesResult
+>[] = [
+  { name: 'total', label: 'Saved over the years', unit: 'money' },
+  { name: 'yearly', label: 'Saved a year', unit: 'money' },
 ];
 
 /** Works out what the numbers come to. */

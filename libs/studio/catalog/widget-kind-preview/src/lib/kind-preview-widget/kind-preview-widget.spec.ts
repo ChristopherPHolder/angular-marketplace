@@ -43,7 +43,7 @@ describe(KindPreviewWidget, () => {
         provideFieldRegistryFake(),
       ],
     });
-    TestBed.inject(ListingRepositoryFake).setListings(
+    TestBed.inject(ListingRepositoryFake).set(
       listingMother.list(listings, {
         type: 'sneaker',
         attributes: { size: '43' },

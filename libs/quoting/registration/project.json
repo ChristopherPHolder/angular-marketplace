@@ -1,8 +1,0 @@
-{
-  "name": "quoting-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/quoting/registration/src",
-  "prefix": "quoting",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:quoting"]
-}

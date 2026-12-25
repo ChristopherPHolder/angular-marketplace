@@ -14,15 +14,12 @@ export const blocks: AreaBlocks = {
         'selling/offers-received',
         'selling/returns-received',
       ],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/onboarding',
       label: 'Onboarding',
       area: 'selling',
       about: 'Becoming a seller.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/editor',
@@ -30,23 +27,18 @@ export const blocks: AreaBlocks = {
       area: 'selling',
       about: 'Writing listings.',
       uses: ['selling/inventory'],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/inventory',
       label: 'Inventory',
       area: 'selling',
       about: 'What a seller has.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/sales',
       label: 'Sales',
       area: 'selling',
       about: 'What a seller sold.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/repricing',
@@ -54,7 +46,6 @@ export const blocks: AreaBlocks = {
       area: 'selling',
       about: 'Prices that follow the market.',
       uses: ['selling/sales'],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/promotions',
@@ -62,7 +53,6 @@ export const blocks: AreaBlocks = {
       area: 'selling',
       about: 'Selling more for less.',
       uses: ['selling/inventory'],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/shopfront',
@@ -70,15 +60,12 @@ export const blocks: AreaBlocks = {
       area: 'selling',
       about: 'What a shop looks like.',
       uses: ['selling/inventory'],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/reputation',
       label: 'Reputation',
       area: 'selling',
       about: 'What buyers think of a seller.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/shipping',
@@ -86,7 +73,6 @@ export const blocks: AreaBlocks = {
       area: 'selling',
       about: 'Getting things on their way.',
       uses: ['selling/sales'],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/returns-received',
@@ -94,7 +80,6 @@ export const blocks: AreaBlocks = {
       area: 'selling',
       about: 'What comes back to a seller.',
       uses: ['selling/sales'],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/offers-received',
@@ -102,15 +87,12 @@ export const blocks: AreaBlocks = {
       area: 'selling',
       about: 'What buyers would pay.',
       uses: ['selling/inventory'],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/team',
       label: 'Team',
       area: 'selling',
       about: 'Who works in a shop.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'selling/plans',
@@ -118,7 +100,6 @@ export const blocks: AreaBlocks = {
       area: 'selling',
       about: 'What selling costs.',
       uses: ['selling/inventory'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -128,7 +109,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/overview',
       path: 'selling/overview',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/onboarding/start-selling',
@@ -136,7 +116,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/onboarding',
       path: 'selling/onboarding',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/onboarding/business-details',
@@ -144,7 +123,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/onboarding',
       path: 'selling/onboarding/business-details',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/editor/create-a-listing',
@@ -152,7 +130,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/editor',
       path: 'selling/editor',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/editor/edit-a-listing',
@@ -161,7 +138,6 @@ export const blocks: AreaBlocks = {
       path: 'selling/editor/edit-a-listing',
       about: 'listings',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/editor/drafts',
@@ -169,7 +145,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/editor',
       path: 'selling/editor/drafts',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/editor/import-listings',
@@ -177,7 +152,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/editor',
       path: 'selling/editor/import-listings',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/inventory/my-listings',
@@ -185,7 +159,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/inventory',
       path: 'selling/inventory',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/inventory/bulk-edit',
@@ -193,7 +166,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/inventory',
       path: 'selling/inventory/bulk-edit',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/inventory/archived-listings',
@@ -201,7 +173,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/inventory',
       path: 'selling/inventory/archived-listings',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/sales/sales',
@@ -209,7 +180,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/sales',
       path: 'selling/sales',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/sales/sale',
@@ -218,7 +188,6 @@ export const blocks: AreaBlocks = {
       path: 'selling/sales/sale',
       about: 'orders',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/repricing/pricing-rules',
@@ -226,7 +195,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/repricing',
       path: 'selling/repricing',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/repricing/price-suggestions',
@@ -234,7 +202,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/repricing',
       path: 'selling/repricing/price-suggestions',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/promotions/promotions',
@@ -242,7 +209,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/promotions',
       path: 'selling/promotions',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/promotions/create-a-promotion',
@@ -250,7 +216,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/promotions',
       path: 'selling/promotions/create-a-promotion',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/shopfront/edit-shopfront',
@@ -259,7 +224,6 @@ export const blocks: AreaBlocks = {
       path: 'selling/shopfront',
       about: 'sellers',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/reputation/reputation',
@@ -267,7 +231,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/reputation',
       path: 'selling/reputation',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/reputation/reviews-received',
@@ -275,7 +238,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/reputation',
       path: 'selling/reputation/reviews-received',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/shipping/shipping-profiles',
@@ -283,7 +245,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/shipping',
       path: 'selling/shipping',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/shipping/shipping-labels',
@@ -291,7 +252,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/shipping',
       path: 'selling/shipping/shipping-labels',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/returns-received/returns-to-handle',
@@ -299,7 +259,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/returns-received',
       path: 'selling/returns-received',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/returns-received/return-decision',
@@ -308,7 +267,6 @@ export const blocks: AreaBlocks = {
       path: 'selling/returns-received/return-decision',
       about: 'orders',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/offers-received/offers-received',
@@ -316,7 +274,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/offers-received',
       path: 'selling/offers-received',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/offers-received/answer-an-offer',
@@ -325,7 +282,6 @@ export const blocks: AreaBlocks = {
       path: 'selling/offers-received/answer-an-offer',
       about: 'offers',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/team/team',
@@ -333,7 +289,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/team',
       path: 'selling/team',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/team/team-roles',
@@ -341,7 +296,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/team',
       path: 'selling/team/team-roles',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/plans/seller-plans',
@@ -349,7 +303,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/plans',
       path: 'selling/plans',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'selling/plans/change-plan',
@@ -357,7 +310,6 @@ export const blocks: AreaBlocks = {
       module: 'selling/plans',
       path: 'selling/plans/change-plan',
       kind: 'workspace',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -365,122 +317,157 @@ export const blocks: AreaBlocks = {
       name: 'selling/overview/sales-today',
       label: 'Sales today',
       module: 'selling/overview',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/overview/to-do-list',
       label: 'To do list',
       module: 'selling/overview',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/onboarding/setup-checklist',
       label: 'Setup checklist',
       module: 'selling/onboarding',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/editor/listing-quality',
       label: 'Listing quality',
       module: 'selling/editor',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/editor/photo-tips',
       label: 'Photo tips',
       module: 'selling/editor',
-      designs: [],
-      isForStaff: false,
       onPage: { reads: ['LISTING_DRAFT'] },
     },
     {
       name: 'selling/inventory/stock-alerts',
       label: 'Stock alerts',
       module: 'selling/inventory',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/inventory/expiring-listings',
       label: 'Expiring listings',
       module: 'selling/inventory',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/sales/open-sales',
       label: 'Open sales',
       module: 'selling/sales',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/sales/sales-chart',
       label: 'Sales chart',
       module: 'selling/sales',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/repricing/price-suggestion',
       label: 'Price suggestion',
       module: 'selling/repricing',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/promotions/promotion-status',
       label: 'Promotion status',
       module: 'selling/promotions',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/shopfront/shopfront-status',
       label: 'Shopfront status',
       module: 'selling/shopfront',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/reputation/reputation-score',
       label: 'Reputation score',
       module: 'selling/reputation',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/shipping/labels-to-print',
       label: 'Labels to print',
       module: 'selling/shipping',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/returns-received/open-returns',
       label: 'Open returns',
       module: 'selling/returns-received',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/offers-received/new-offers',
       label: 'New offers',
       module: 'selling/offers-received',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'selling/plans/plan-usage',
       label: 'Plan usage',
       module: 'selling/plans',
-      designs: [],
-      isForStaff: false,
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'selling/overview/sales-today': () =>
+      import('@marketplace/selling/overview/widget-sales-today').then(
+        (m) => m.salesTodaySettings,
+      ),
+    'selling/overview/to-do-list': () =>
+      import('@marketplace/selling/overview/widget-to-do-list').then(
+        (m) => m.toDoListSettings,
+      ),
+    'selling/onboarding/setup-checklist': () =>
+      import('@marketplace/selling/onboarding/widget-setup-checklist').then(
+        (m) => m.setupChecklistSettings,
+      ),
+    'selling/editor/listing-quality': () =>
+      import('@marketplace/selling/editor/widget-listing-quality').then(
+        (m) => m.listingQualitySettings,
+      ),
+    'selling/editor/photo-tips': () =>
+      import('@marketplace/selling/editor/widget-photo-tips').then(
+        (m) => m.photoTipsSettings,
+      ),
+    'selling/inventory/stock-alerts': () =>
+      import('@marketplace/selling/inventory/widget-stock-alerts').then(
+        (m) => m.stockAlertsSettings,
+      ),
+    'selling/inventory/expiring-listings': () =>
+      import('@marketplace/selling/inventory/widget-expiring-listings').then(
+        (m) => m.expiringListingsSettings,
+      ),
+    'selling/sales/open-sales': () =>
+      import('@marketplace/selling/sales/widget-open-sales').then(
+        (m) => m.openSalesSettings,
+      ),
+    'selling/sales/sales-chart': () =>
+      import('@marketplace/selling/sales/widget-sales-chart').then(
+        (m) => m.salesChartSettings,
+      ),
+    'selling/repricing/price-suggestion': () =>
+      import('@marketplace/selling/repricing/widget-price-suggestion').then(
+        (m) => m.priceSuggestionSettings,
+      ),
+    'selling/promotions/promotion-status': () =>
+      import('@marketplace/selling/promotions/widget-promotion-status').then(
+        (m) => m.promotionStatusSettings,
+      ),
+    'selling/shopfront/shopfront-status': () =>
+      import('@marketplace/selling/shopfront/widget-shopfront-status').then(
+        (m) => m.shopfrontStatusSettings,
+      ),
+    'selling/reputation/reputation-score': () =>
+      import('@marketplace/selling/reputation/widget-reputation-score').then(
+        (m) => m.reputationScoreSettings,
+      ),
+    'selling/shipping/labels-to-print': () =>
+      import('@marketplace/selling/shipping/widget-labels-to-print').then(
+        (m) => m.labelsToPrintSettings,
+      ),
+    'selling/returns-received/open-returns': () =>
+      import('@marketplace/selling/returns-received/widget-open-returns').then(
+        (m) => m.openReturnsSettings,
+      ),
+    'selling/offers-received/new-offers': () =>
+      import('@marketplace/selling/offers-received/widget-new-offers').then(
+        (m) => m.newOffersSettings,
+      ),
+    'selling/plans/plan-usage': () =>
+      import('@marketplace/selling/plans/widget-plan-usage').then(
+        (m) => m.planUsageSettings,
+      ),
+  },
 };

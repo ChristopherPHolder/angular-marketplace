@@ -1,8 +1,0 @@
-{
-  "name": "sourcing-home",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/sourcing/home",
-  "prefix": "sourcing",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:sourcing"]
-}

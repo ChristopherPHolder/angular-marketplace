@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'insurance',
       about: 'Policies sold, and what they protect.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insurance/products',
       label: 'Products',
       area: 'insurance',
       about: 'The kinds of cover on offer.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insurance/quotes',
       label: 'Quotes',
       area: 'insurance',
       about: 'Prices offered for a cover.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insurance/underwriting',
       label: 'Underwriting',
       area: 'insurance',
       about: 'Risks a person has to look at.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insurance/claims-handling',
       label: 'Claims handling',
       area: 'insurance',
       about: 'Losses reported, and what we pay.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insurance/assessors',
       label: 'Assessors',
       area: 'insurance',
       about: 'Experts who inspect the damage.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insurance/premiums',
       label: 'Premiums',
       area: 'insurance',
       about: 'What holders owe and have paid.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insurance/renewals-desk',
       label: 'Renewals desk',
       area: 'insurance',
       about: 'Covers about to run out.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insurance/insurer-partners',
       label: 'Insurer partners',
       area: 'insurance',
       about: 'Firms that carry the risk.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insurance/fraud-screening',
       label: 'Fraud screening',
       area: 'insurance',
       about: 'Claims that don’t add up.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insurance/certificates-of-cover',
       label: 'Certificates of cover',
       area: 'insurance',
       about: 'Papers that prove somebody is covered.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insurance/reserves',
       label: 'Reserves',
       area: 'insurance',
       about: 'Money set aside for claims not yet paid.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/home',
       path: 'insurance/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'insurance/home/cover-record',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'insurance/home/cover-record',
       about: 'covers',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'insurance/home/issue-a-cover',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/home',
       path: 'insurance/home/issue-a-cover',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/home/insurance-overview',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/home',
       path: 'insurance/home/insurance-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'insurance/home/cancel-covers-in-bulk',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/home',
       path: 'insurance/home/cancel-covers-in-bulk',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/products/cover-products',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/products',
       path: 'insurance/products',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'insurance/products/cover-product',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'insurance/products/cover-product',
       about: 'plans',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'insurance/products/design-a-cover-product',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/products',
       path: 'insurance/products/design-a-cover-product',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/products/product-performance',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/products',
       path: 'insurance/products/product-performance',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'insurance/products/set-exclusions',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/products',
       path: 'insurance/products/set-exclusions',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/quotes/cover-quotes',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/quotes',
       path: 'insurance/quotes',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'insurance/quotes/cover-quote',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'insurance/quotes/cover-quote',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'insurance/quotes/quote-a-cover',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/quotes',
       path: 'insurance/quotes/quote-a-cover',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/quotes/quote-conversion',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/quotes',
       path: 'insurance/quotes/quote-conversion',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'insurance/quotes/adjust-a-premium',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/quotes',
       path: 'insurance/quotes/adjust-a-premium',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/underwriting/referred-risks',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/underwriting',
       path: 'insurance/underwriting',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'insurance/underwriting/referred-risk',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'insurance/underwriting/referred-risk',
       about: 'tasks',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'insurance/underwriting/decide-on-a-risk',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/underwriting',
       path: 'insurance/underwriting/decide-on-a-risk',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/underwriting/underwriting-load',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/underwriting',
       path: 'insurance/underwriting/underwriting-load',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'insurance/underwriting/write-an-underwriting-rule',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/underwriting',
       path: 'insurance/underwriting/write-an-underwriting-rule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/claims-handling/cover-claims',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/claims-handling',
       path: 'insurance/claims-handling',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'insurance/claims-handling/cover-claim-file',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'insurance/claims-handling/cover-claim-file',
       about: 'claims',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'insurance/claims-handling/report-a-loss',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/claims-handling',
       path: 'insurance/claims-handling/report-a-loss',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/claims-handling/claim-pipeline',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/claims-handling',
       path: 'insurance/claims-handling/claim-pipeline',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'insurance/claims-handling/record-a-settlement',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/claims-handling',
       path: 'insurance/claims-handling/record-a-settlement',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/assessors/loss-assessors',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/assessors',
       path: 'insurance/assessors',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'insurance/assessors/loss-assessor',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'insurance/assessors/loss-assessor',
       about: 'partners',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'insurance/assessors/assign-an-assessor',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/assessors',
       path: 'insurance/assessors/assign-an-assessor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/assessors/assessor-turnaround',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/assessors',
       path: 'insurance/assessors/assessor-turnaround',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'insurance/assessors/submit-an-assessment',
@@ -345,7 +292,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/assessors',
       path: 'insurance/assessors/submit-an-assessment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/premiums/premium-invoices',
@@ -353,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/premiums',
       path: 'insurance/premiums',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'insurance/premiums/premium-invoice',
@@ -362,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'insurance/premiums/premium-invoice',
       about: 'payments',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'insurance/premiums/charge-a-premium',
@@ -370,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/premiums',
       path: 'insurance/premiums/charge-a-premium',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/premiums/premium-collection',
@@ -378,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/premiums',
       path: 'insurance/premiums/premium-collection',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'insurance/premiums/arrange-instalments',
@@ -386,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/premiums',
       path: 'insurance/premiums/arrange-instalments',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/renewals-desk/covers-due',
@@ -394,7 +335,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/renewals-desk',
       path: 'insurance/renewals-desk',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'insurance/renewals-desk/renewal-offer',
@@ -403,7 +343,6 @@ export const blocks: AreaBlocks = {
       path: 'insurance/renewals-desk/renewal-offer',
       about: 'covers',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'insurance/renewals-desk/send-a-renewal-offer',
@@ -411,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/renewals-desk',
       path: 'insurance/renewals-desk/send-a-renewal-offer',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/renewals-desk/renewal-outcomes',
@@ -419,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/renewals-desk',
       path: 'insurance/renewals-desk/renewal-outcomes',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'insurance/renewals-desk/change-renewal-terms',
@@ -427,7 +364,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/renewals-desk',
       path: 'insurance/renewals-desk/change-renewal-terms',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/insurer-partners/insurers',
@@ -435,7 +371,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/insurer-partners',
       path: 'insurance/insurer-partners',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'insurance/insurer-partners/insurer',
@@ -444,7 +379,6 @@ export const blocks: AreaBlocks = {
       path: 'insurance/insurer-partners/insurer',
       about: 'partners',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'insurance/insurer-partners/add-an-insurer',
@@ -452,7 +386,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/insurer-partners',
       path: 'insurance/insurer-partners/add-an-insurer',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/insurer-partners/insurer-comparison',
@@ -460,7 +393,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/insurer-partners',
       path: 'insurance/insurer-partners/insurer-comparison',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'insurance/insurer-partners/agree-a-commission',
@@ -468,7 +400,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/insurer-partners',
       path: 'insurance/insurer-partners/agree-a-commission',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/fraud-screening/suspicious-claims',
@@ -476,7 +407,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/fraud-screening',
       path: 'insurance/fraud-screening',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'insurance/fraud-screening/suspicion-file',
@@ -485,7 +415,6 @@ export const blocks: AreaBlocks = {
       path: 'insurance/fraud-screening/suspicion-file',
       about: 'abuse-reports',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'insurance/fraud-screening/investigate-a-claim',
@@ -493,7 +422,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/fraud-screening',
       path: 'insurance/fraud-screening/investigate-a-claim',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/fraud-screening/fraud-signals',
@@ -501,7 +429,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/fraud-screening',
       path: 'insurance/fraud-screening/fraud-signals',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'insurance/fraud-screening/tune-a-signal',
@@ -509,7 +436,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/fraud-screening',
       path: 'insurance/fraud-screening/tune-a-signal',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/certificates-of-cover/cover-certificates',
@@ -517,7 +443,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/certificates-of-cover',
       path: 'insurance/certificates-of-cover',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'insurance/certificates-of-cover/cover-certificate',
@@ -526,7 +451,6 @@ export const blocks: AreaBlocks = {
       path: 'insurance/certificates-of-cover/cover-certificate',
       about: 'certificates',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'insurance/certificates-of-cover/issue-a-certificate',
@@ -534,7 +458,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/certificates-of-cover',
       path: 'insurance/certificates-of-cover/issue-a-certificate',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/certificates-of-cover/certificate-delivery',
@@ -542,7 +465,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/certificates-of-cover',
       path: 'insurance/certificates-of-cover/certificate-delivery',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'insurance/certificates-of-cover/reissue-certificates',
@@ -550,7 +472,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/certificates-of-cover',
       path: 'insurance/certificates-of-cover/reissue-certificates',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/reserves/claim-reserves',
@@ -558,7 +479,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/reserves',
       path: 'insurance/reserves',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'insurance/reserves/claim-reserve',
@@ -567,7 +487,6 @@ export const blocks: AreaBlocks = {
       path: 'insurance/reserves/claim-reserve',
       about: 'ledger-entries',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'insurance/reserves/adjust-a-reserve',
@@ -575,7 +494,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/reserves',
       path: 'insurance/reserves/adjust-a-reserve',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'insurance/reserves/reserve-development',
@@ -583,7 +501,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/reserves',
       path: 'insurance/reserves/reserve-development',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'insurance/reserves/close-a-reserve-period',
@@ -591,7 +508,6 @@ export const blocks: AreaBlocks = {
       module: 'insurance/reserves',
       path: 'insurance/reserves/close-a-reserve-period',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -599,282 +515,218 @@ export const blocks: AreaBlocks = {
       name: 'insurance/home/covers-active',
       label: 'Covers active',
       module: 'insurance/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'insurance/home/premium-today',
       label: 'Premium today',
       module: 'insurance/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/home/claims-open',
       label: 'Claims open',
       module: 'insurance/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/products/best-seller',
       label: 'Best seller',
       module: 'insurance/products',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'insurance/products/loss-ratio',
       label: 'Loss ratio',
       module: 'insurance/products',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/products/attach-rate',
       label: 'Attach rate',
       module: 'insurance/products',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/quotes/quotes-open',
       label: 'Quotes open',
       module: 'insurance/quotes',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/quotes/conversion-today',
       label: 'Conversion today',
       module: 'insurance/quotes',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'insurance/quotes/referrals',
       label: 'Referrals',
       module: 'insurance/quotes',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/underwriting/waiting-risks',
       label: 'Waiting risks',
       module: 'insurance/underwriting',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/underwriting/decision-time',
       label: 'Decision time',
       module: 'insurance/underwriting',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'insurance/underwriting/declined-share',
       label: 'Declined share',
       module: 'insurance/underwriting',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'insurance/claims-handling/new-losses',
       label: 'New losses',
       module: 'insurance/claims-handling',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/claims-handling/reserve-total',
       label: 'Reserve total',
       module: 'insurance/claims-handling',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/claims-handling/oldest-claim',
       label: 'Oldest claim',
       module: 'insurance/claims-handling',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'insurance/assessors/assessments-due',
       label: 'Assessments due',
       module: 'insurance/assessors',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/assessors/available-assessors',
       label: 'Available assessors',
       module: 'insurance/assessors',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/assessors/average-estimate',
       label: 'Average estimate',
       module: 'insurance/assessors',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/premiums/overdue-premiums',
       label: 'Overdue premiums',
       module: 'insurance/premiums',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/premiums/collected-share',
       label: 'Collected share',
       module: 'insurance/premiums',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'insurance/premiums/refunds-due',
       label: 'Refunds due',
       module: 'insurance/premiums',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/renewals-desk/due-this-week',
       label: 'Due this week',
       module: 'insurance/renewals-desk',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'insurance/renewals-desk/retention',
       label: 'Retention',
       module: 'insurance/renewals-desk',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'insurance/renewals-desk/price-complaints',
       label: 'Price complaints',
       module: 'insurance/renewals-desk',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/insurer-partners/capacity-left',
       label: 'Capacity left',
       module: 'insurance/insurer-partners',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/insurer-partners/commission-due',
       label: 'Commission due',
       module: 'insurance/insurer-partners',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/insurer-partners/contract-renewals',
       label: 'Contract renewals',
       module: 'insurance/insurer-partners',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'insurance/fraud-screening/alerts-today',
       label: 'Alerts today',
       module: 'insurance/fraud-screening',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/fraud-screening/saved-amount',
       label: 'Saved amount',
       module: 'insurance/fraud-screening',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'insurance/fraud-screening/linked-claims',
       label: 'Linked claims',
       module: 'insurance/fraud-screening',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/certificates-of-cover/unsent-certificates',
       label: 'Unsent certificates',
       module: 'insurance/certificates-of-cover',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/certificates-of-cover/downloads',
       label: 'Downloads',
       module: 'insurance/certificates-of-cover',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'insurance/certificates-of-cover/verification-checks',
       label: 'Verification checks',
       module: 'insurance/certificates-of-cover',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/reserves/reserve-change',
       label: 'Reserve change',
       module: 'insurance/reserves',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'insurance/reserves/shortfall-risk',
       label: 'Shortfall risk',
       module: 'insurance/reserves',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/notices/notice',
     },
     {
       name: 'insurance/reserves/large-losses',
       label: 'Large losses',
       module: 'insurance/reserves',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {
-    'insurance/quotes/referrals': () =>
-      import('@marketplace/insurance/quotes/widget-referrals').then(
-        (m) => m.referralsSettings,
-      ),
-    'insurance/renewals-desk/retention': () =>
-      import('@marketplace/insurance/renewals-desk/widget-retention').then(
-        (m) => m.retentionSettings,
-      ),
-  },
+  widgetSettings: {},
 };

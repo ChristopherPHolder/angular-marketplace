@@ -1,73 +1,66 @@
 # discovery
 
-One library with these parts. Import each by its own path, such as `@marketplace/discovery/landing/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/discovery/categories/data-access`.
 
-- `landing/feature-shell`: Find something worth looking at (landing). The routes.
-- `landing/feature-landing`: Find something worth looking at (landing). The "landing" page.
-- `landing/widget-trust-strip`: Find something worth looking at (landing). The "trust strip" widget.
-- `landing/widget-market-highlights`: Find something worth looking at (landing). The "market highlights" widget.
-- `landing/widget-newsletter-signup`: Find something worth looking at (landing). The "newsletter signup" widget.
-- `landing/data-access`: Find something worth looking at (landing). Loads, keeps and changes it.
-- `landing/testing`: Find something worth looking at (landing). Fakes and sample data for tests.
-- `categories/feature-shell`: Find something worth looking at (categories). The routes.
-- `categories/feature-category-index`: Find something worth looking at (categories). The "category index" page.
-- `categories/feature-category`: Find something worth looking at (categories). The "category" page.
-- `categories/widget-category-menu`: Find something worth looking at (categories). The "category menu" widget.
-- `categories/widget-category-grid`: Find something worth looking at (categories). The "category grid" widget.
-- `categories/widget-breadcrumbs`: Find something worth looking at (categories). The "breadcrumbs" widget.
 - `categories/data-access`: Find something worth looking at (categories). Loads, keeps and changes it.
+- `categories/feature-category-index`: Find something worth looking at (categories). The "category index" page.
+- `categories/feature-shell`: Find something worth looking at (categories). The routes.
 - `categories/testing`: Find something worth looking at (categories). Fakes and sample data for tests.
-- `collections/feature-shell`: Find something worth looking at (collections). The routes.
+- `categories/widget-breadcrumbs`: Find something worth looking at (categories). The "breadcrumbs" widget.
+- `categories/widget-category-grid`: Find something worth looking at (categories). The "category grid" widget.
+- `categories/widget-category-menu`: Find something worth looking at (categories). The "category menu" widget.
+- `collections/data-access`: Find something worth looking at (collections). Loads, keeps and changes it.
 - `collections/feature-collection-index`: Find something worth looking at (collections). The "collection index" page.
-- `collections/feature-collection`: Find something worth looking at (collections). The "collection" page.
+- `collections/feature-shell`: Find something worth looking at (collections). The routes.
+- `collections/testing`: Find something worth looking at (collections). Fakes and sample data for tests.
 - `collections/widget-collection-carousel`: Find something worth looking at (collections). The "collection carousel" widget.
 - `collections/widget-collection-grid`: Find something worth looking at (collections). The "collection grid" widget.
-- `collections/data-access`: Find something worth looking at (collections). Loads, keeps and changes it.
-- `collections/testing`: Find something worth looking at (collections). Fakes and sample data for tests.
-- `recommendations/feature-shell`: Find something worth looking at (recommendations). The routes.
-- `recommendations/feature-picked-for-you`: Find something worth looking at (recommendations). The "picked for you" page.
-- `recommendations/widget-similar-listings`: Find something worth looking at (recommendations). The "similar listings" widget.
-- `recommendations/widget-recently-viewed`: Find something worth looking at (recommendations). The "recently viewed" widget.
-- `recommendations/widget-because-you-looked`: Find something worth looking at (recommendations). The "because you looked" widget.
-- `recommendations/widget-picked-for-you`: Find something worth looking at (recommendations). The "picked for you" widget.
-- `recommendations/widget-bought-together`: Find something worth looking at (recommendations). The "bought together" widget.
-- `recommendations/widget-picked-for-your-group`: Find something worth looking at (recommendations). The "picked for your group" widget.
-- `recommendations/data-access`: Find something worth looking at (recommendations). Loads, keeps and changes it.
-- `recommendations/testing`: Find something worth looking at (recommendations). Fakes and sample data for tests.
-- `guides/feature-shell`: Find something worth looking at (guides). The routes.
-- `guides/feature-guide-index`: Find something worth looking at (guides). The "guide index" page.
+- `compare/data-access`: Find something worth looking at (compare). Loads, keeps and changes it.
+- `compare/feature-compare`: Find something worth looking at (compare). The "compare" page.
+- `compare/feature-shell`: Find something worth looking at (compare). The routes.
+- `compare/testing`: Find something worth looking at (compare). Fakes and sample data for tests.
+- `compare/widget-compare-tray`: Find something worth looking at (compare). The "compare tray" widget.
+- `deals/data-access`: Find something worth looking at (deals). Loads, keeps and changes it.
+- `deals/feature-deals`: Find something worth looking at (deals). The "deals" page.
+- `deals/feature-shell`: Find something worth looking at (deals). The routes.
+- `deals/testing`: Find something worth looking at (deals). Fakes and sample data for tests.
+- `deals/widget-deal-countdown`: Find something worth looking at (deals). The "deal countdown" widget.
+- `deals/widget-deal-of-the-day`: Find something worth looking at (deals). The "deal of the day" widget.
+- `events/data-access`: Find something worth looking at (events). Loads, keeps and changes it.
+- `events/feature-shell`: Find something worth looking at (events). The routes.
+- `events/widget-upcoming-events`: Find something worth looking at (events). The "upcoming events" widget.
+- `guides/data-access`: Find something worth looking at (guides). Loads, keeps and changes it.
 - `guides/feature-guide`: Find something worth looking at (guides). The "guide" page.
-- `guides/feature-guide-topic`: Find something worth looking at (guides). The "guide topic" page.
+- `guides/feature-guide-index`: Find something worth looking at (guides). The "guide index" page.
+- `guides/feature-shell`: Find something worth looking at (guides). The routes.
+- `guides/testing`: Find something worth looking at (guides). Fakes and sample data for tests.
 - `guides/widget-guide-teaser`: Find something worth looking at (guides). The "guide teaser" widget.
 - `guides/widget-related-guides`: Find something worth looking at (guides). The "related guides" widget.
-- `guides/data-access`: Find something worth looking at (guides). Loads, keeps and changes it.
-- `guides/testing`: Find something worth looking at (guides). Fakes and sample data for tests.
-- `saved/feature-shell`: Find something worth looking at (saved). The routes.
+- `landing/data-access`: Find something worth looking at (landing). Loads, keeps and changes it.
+- `landing/feature-landing`: Find something worth looking at (landing). The "landing" page.
+- `landing/feature-shell`: Find something worth looking at (landing). The routes.
+- `landing/testing`: Find something worth looking at (landing). Fakes and sample data for tests.
+- `landing/widget-market-highlights`: Find something worth looking at (landing). The "market highlights" widget.
+- `landing/widget-newsletter-signup`: Find something worth looking at (landing). The "newsletter signup" widget.
+- `recommendations/data-access`: Find something worth looking at (recommendations). Loads, keeps and changes it.
+- `recommendations/feature-picked-for-you`: Find something worth looking at (recommendations). The "picked for you" page.
+- `recommendations/feature-shell`: Find something worth looking at (recommendations). The routes.
+- `recommendations/testing`: Find something worth looking at (recommendations). Fakes and sample data for tests.
+- `recommendations/widget-because-you-looked`: Find something worth looking at (recommendations). The "because you looked" widget.
+- `recommendations/widget-bought-together`: Find something worth looking at (recommendations). The "bought together" widget.
+- `recommendations/widget-picked-for-you`: Find something worth looking at (recommendations). The "picked for you" widget.
+- `recommendations/widget-picked-for-your-group`: Find something worth looking at (recommendations). The "picked for your group" widget.
+- `recommendations/widget-recently-viewed`: Find something worth looking at (recommendations). The "recently viewed" widget.
+- `recommendations/widget-similar-listings`: Find something worth looking at (recommendations). The "similar listings" widget.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `saved/data-access`: Find something worth looking at (saved). Loads, keeps and changes it.
 - `saved/feature-favourites`: Find something worth looking at (saved). The "favourites" page.
 - `saved/feature-saved-sellers`: Find something worth looking at (saved). The "saved sellers" page.
-- `saved/widget-favourites-strip`: Find something worth looking at (saved). The "favourites strip" widget.
-- `saved/data-access`: Find something worth looking at (saved). Loads, keeps and changes it.
+- `saved/feature-shell`: Find something worth looking at (saved). The routes.
 - `saved/testing`: Find something worth looking at (saved). Fakes and sample data for tests.
-- `compare/feature-shell`: Find something worth looking at (compare). The routes.
-- `compare/feature-compare`: Find something worth looking at (compare). The "compare" page.
-- `compare/widget-compare-tray`: Find something worth looking at (compare). The "compare tray" widget.
-- `compare/data-access`: Find something worth looking at (compare). Loads, keeps and changes it.
-- `compare/testing`: Find something worth looking at (compare). Fakes and sample data for tests.
-- `deals/feature-shell`: Find something worth looking at (deals). The routes.
-- `deals/feature-deals`: Find something worth looking at (deals). The "deals" page.
-- `deals/widget-deal-of-the-day`: Find something worth looking at (deals). The "deal of the day" widget.
-- `deals/widget-deal-countdown`: Find something worth looking at (deals). The "deal countdown" widget.
-- `deals/data-access`: Find something worth looking at (deals). Loads, keeps and changes it.
-- `deals/testing`: Find something worth looking at (deals). Fakes and sample data for tests.
+- `saved/widget-favourites-strip`: Find something worth looking at (saved). The "favourites strip" widget.
+- `trends/data-access`: Find something worth looking at (trends). Loads, keeps and changes it.
 - `trends/feature-shell`: Find something worth looking at (trends). The routes.
 - `trends/feature-trends`: Find something worth looking at (trends). The "trends" page.
-- `trends/widget-trending-now`: Find something worth looking at (trends). The "trending now" widget.
-- `trends/widget-price-index`: Find something worth looking at (trends). The "price index" widget.
-- `trends/data-access`: Find something worth looking at (trends). Loads, keeps and changes it.
 - `trends/testing`: Find something worth looking at (trends). Fakes and sample data for tests.
-- `events/feature-shell`: Find something worth looking at (events). The routes.
-- `events/feature-event-calendar`: Find something worth looking at (events). The "event calendar" page.
-- `events/feature-event`: Find something worth looking at (events). The "event" page.
-- `events/widget-upcoming-events`: Find something worth looking at (events). The "upcoming events" widget.
-- `events/data-access`: Find something worth looking at (events). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `trends/widget-trending-now`: Find something worth looking at (trends). The "trending now" widget.

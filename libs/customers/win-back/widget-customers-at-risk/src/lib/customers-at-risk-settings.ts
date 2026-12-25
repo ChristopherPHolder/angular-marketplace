@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readCustomersAtRiskOptions } from './customers-at-risk-options';
 
 /** What the studio asks about “Customers at risk”. */
-export const customersatriskSettings = widgetSettings(
+export const customersAtRiskSettings = widgetSettings(
   readCustomersAtRiskOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

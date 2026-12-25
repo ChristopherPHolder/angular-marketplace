@@ -1,75 +1,80 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LessonsStore } from '@marketplace/projects/lessons/data-access';
+import { ARTICLE_VIEWS } from '@marketplace/entities/article/ui';
 
-/**
- * What teams learned, kept for the next one.
- * Only for people with `projects.lessons.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What teams learned, kept for the next one. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('projects/lessons'),
-      permissionGuard('projects.lessons.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Lessons learned',
-        resolve: { page: pageLayout('projects/lessons/lessons-learned') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/lessons/feature-lessons-learned'
-            )
-          ).LessonsLearnedPage,
-      },
-      {
-        path: 'lesson/:id',
-        title: 'Lesson',
-        resolve: { page: pageLayout('projects/lessons/lesson') },
-        loadComponent: async () =>
-          (await import('@marketplace/projects/lessons/feature-lesson'))
-            .LessonPage,
-      },
-      {
-        path: 'record-a-lesson',
-        title: 'Record a lesson',
-        resolve: { page: pageLayout('projects/lessons/record-a-lesson') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/lessons/feature-record-a-lesson'
-            )
-          ).RecordALessonPage,
-      },
-      {
-        path: 'recurring-themes',
-        title: 'Recurring themes',
-        resolve: { page: pageLayout('projects/lessons/recurring-themes') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/lessons/feature-recurring-themes'
-            )
-          ).RecurringThemesPage,
-      },
-      {
-        path: 'propose-an-improvement',
-        title: 'Propose an improvement',
-        resolve: {
-          page: pageLayout('projects/lessons/propose-an-improvement'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/lessons/feature-propose-an-improvement'
-            )
-          ).ProposeAnImprovementPage,
-      },
-    ],
+    domain: 'projects/lessons',
+    access: 'permission',
+    store: LessonsStore,
+    views: ARTICLE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'lessons-learned',
+      title: 'Lessons learned',
+      intro: 'Lessons from finished and running projects.',
+    },
+    {
+      page: 'detail',
+      name: 'lesson',
+      title: 'Lesson',
+    },
+    {
+      page: 'create',
+      name: 'record-a-lesson',
+      title: 'Record a lesson',
+      intro: 'Write it while the memory is fresh.',
+      submit: 'Save the lesson',
+      done: 'The lesson is saved.',
+    },
+    {
+      page: 'overview',
+      name: 'recurring-themes',
+      title: 'Recurring themes',
+      intro: 'What keeps coming up across projects.',
+      notes: [
+        {
+          heading: 'Act on it',
+          text: 'A lesson noted three times is a process to change, not to note again.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'propose-an-improvement',
+      title: 'Propose an improvement',
+      intro: 'Turn a lesson into a change to how we work.',
+      submit: 'Propose it',
+      done: 'Your idea is with the process owners.',
+      steps: [
+        {
+          name: 'Proposal',
+          schema: {
+            fields: [
+              {
+                name: 'ideaOneLine',
+                label: 'Idea in one line',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'wouldFix',
+                label: 'What it would fix',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'whoShouldOwn',
+                label: 'Who should own it',
+                type: 'text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

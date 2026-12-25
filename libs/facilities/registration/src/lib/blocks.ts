@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'facilities',
       about: 'Repairs and jobs around the buildings.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'facilities/equipment',
       label: 'Equipment',
       area: 'facilities',
       about: 'What the buildings run on.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'facilities/preventive',
       label: 'Preventive',
       area: 'facilities',
       about: 'Service before things break.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'facilities/contractors',
       label: 'Contractors',
       area: 'facilities',
       about: 'Outside tradespeople we call.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'facilities/spaces',
       label: 'Spaces',
       area: 'facilities',
       about: 'Rooms people can book and use.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'facilities/energy',
       label: 'Energy',
       area: 'facilities',
       about: 'Power, heat and water, read and compared.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'facilities/safety-walks',
       label: 'Safety walks',
       area: 'facilities',
       about: 'Walking through and writing down hazards.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'facilities/keys-and-badges',
       label: 'Keys and badges',
       area: 'facilities',
       about: 'Who can open which door.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'facilities/visitors-log',
       label: 'Visitors log',
       area: 'facilities',
       about: 'Guests who come and go.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'facilities/cleaning',
       label: 'Cleaning',
       area: 'facilities',
       about: 'Keeping rooms clean, round by round.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'facilities/spare-supplies',
       label: 'Spare supplies',
       area: 'facilities',
       about: 'Bulbs, soap and spare parts.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'facilities/building-incidents',
       label: 'Building incidents',
       area: 'facilities',
       about: 'Leaks, fires, break-ins and the like.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/home',
       path: 'facilities/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'facilities/home/work-order',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'facilities/home/work-order',
       about: 'tasks',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'facilities/home/raise-a-work-order',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/home',
       path: 'facilities/home/raise-a-work-order',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/home/facilities-today',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/home',
       path: 'facilities/home/facilities-today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'facilities/home/assign-work-orders',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/home',
       path: 'facilities/home/assign-work-orders',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/equipment/equipment',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/equipment',
       path: 'facilities/equipment',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'facilities/equipment/equipment-record',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'facilities/equipment/equipment-record',
       about: 'assets',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'facilities/equipment/register-equipment',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/equipment',
       path: 'facilities/equipment/register-equipment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/equipment/equipment-age',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/equipment',
       path: 'facilities/equipment/equipment-age',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'facilities/equipment/transfer-equipment',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/equipment',
       path: 'facilities/equipment/transfer-equipment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/preventive/maintenance-schedules',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/preventive',
       path: 'facilities/preventive',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'facilities/preventive/maintenance-schedule',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'facilities/preventive/maintenance-schedule',
       about: 'plans',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'facilities/preventive/create-a-maintenance-schedule',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/preventive',
       path: 'facilities/preventive/create-a-maintenance-schedule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/preventive/schedule-compliance',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/preventive',
       path: 'facilities/preventive/schedule-compliance',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'facilities/preventive/skip-a-service',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/preventive',
       path: 'facilities/preventive/skip-a-service',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/contractors/contractors',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/contractors',
       path: 'facilities/contractors',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'facilities/contractors/contractor-profile',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'facilities/contractors/contractor-profile',
       about: 'suppliers',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'facilities/contractors/approve-a-contractor',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/contractors',
       path: 'facilities/contractors/approve-a-contractor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/contractors/contractor-performance',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/contractors',
       path: 'facilities/contractors/contractor-performance',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'facilities/contractors/book-a-contractor',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/contractors',
       path: 'facilities/contractors/book-a-contractor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/spaces/rooms-and-spaces',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spaces',
       path: 'facilities/spaces',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'facilities/spaces/space',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'facilities/spaces/space',
       about: 'assets',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'facilities/spaces/book-a-room',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spaces',
       path: 'facilities/spaces/book-a-room',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/spaces/space-usage',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spaces',
       path: 'facilities/spaces/space-usage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'facilities/spaces/report-a-space-problem',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spaces',
       path: 'facilities/spaces/report-a-space-problem',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/energy/meter-readings',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/energy',
       path: 'facilities/energy',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'facilities/energy/meter',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'facilities/energy/meter',
       about: 'metrics',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'facilities/energy/record-a-reading',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/energy',
       path: 'facilities/energy/record-a-reading',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/energy/energy-use',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/energy',
       path: 'facilities/energy/energy-use',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'facilities/energy/set-a-saving-goal',
@@ -345,7 +292,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/energy',
       path: 'facilities/energy/set-a-saving-goal',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/safety-walks/safety-inspections',
@@ -353,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/safety-walks',
       path: 'facilities/safety-walks',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'facilities/safety-walks/safety-inspection',
@@ -362,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'facilities/safety-walks/safety-inspection',
       about: 'tasks',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'facilities/safety-walks/run-a-safety-inspection',
@@ -370,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/safety-walks',
       path: 'facilities/safety-walks/run-a-safety-inspection',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/safety-walks/findings-overview',
@@ -378,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/safety-walks',
       path: 'facilities/safety-walks/findings-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'facilities/safety-walks/close-a-finding',
@@ -386,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/safety-walks',
       path: 'facilities/safety-walks/close-a-finding',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/keys-and-badges/access-badges',
@@ -394,7 +335,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/keys-and-badges',
       path: 'facilities/keys-and-badges',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'facilities/keys-and-badges/access-badge',
@@ -403,7 +343,6 @@ export const blocks: AreaBlocks = {
       path: 'facilities/keys-and-badges/access-badge',
       about: 'assets',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'facilities/keys-and-badges/issue-a-badge',
@@ -411,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/keys-and-badges',
       path: 'facilities/keys-and-badges/issue-a-badge',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/keys-and-badges/badge-holdings',
@@ -419,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/keys-and-badges',
       path: 'facilities/keys-and-badges/badge-holdings',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'facilities/keys-and-badges/report-a-lost-badge',
@@ -427,7 +364,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/keys-and-badges',
       path: 'facilities/keys-and-badges/report-a-lost-badge',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/visitors-log/visitor-passes',
@@ -435,7 +371,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/visitors-log',
       path: 'facilities/visitors-log',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'facilities/visitors-log/visitor-pass',
@@ -444,7 +379,6 @@ export const blocks: AreaBlocks = {
       path: 'facilities/visitors-log/visitor-pass',
       about: 'users',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'facilities/visitors-log/register-a-visitor',
@@ -452,7 +386,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/visitors-log',
       path: 'facilities/visitors-log/register-a-visitor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/visitors-log/visitor-traffic',
@@ -460,7 +393,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/visitors-log',
       path: 'facilities/visitors-log/visitor-traffic',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'facilities/visitors-log/sign-a-visitor-out',
@@ -468,7 +400,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/visitors-log',
       path: 'facilities/visitors-log/sign-a-visitor-out',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/cleaning/cleaning-rounds',
@@ -476,7 +407,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/cleaning',
       path: 'facilities/cleaning',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'facilities/cleaning/cleaning-round',
@@ -485,7 +415,6 @@ export const blocks: AreaBlocks = {
       path: 'facilities/cleaning/cleaning-round',
       about: 'tasks',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'facilities/cleaning/plan-a-cleaning-round',
@@ -493,7 +422,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/cleaning',
       path: 'facilities/cleaning/plan-a-cleaning-round',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/cleaning/round-completion',
@@ -501,7 +429,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/cleaning',
       path: 'facilities/cleaning/round-completion',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'facilities/cleaning/report-a-spill',
@@ -509,7 +436,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/cleaning',
       path: 'facilities/cleaning/report-a-spill',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/spare-supplies/facility-supplies',
@@ -517,7 +443,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spare-supplies',
       path: 'facilities/spare-supplies',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'facilities/spare-supplies/supply-item',
@@ -526,7 +451,6 @@ export const blocks: AreaBlocks = {
       path: 'facilities/spare-supplies/supply-item',
       about: 'requisitions',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'facilities/spare-supplies/request-supplies',
@@ -534,7 +458,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spare-supplies',
       path: 'facilities/spare-supplies/request-supplies',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/spare-supplies/supply-consumption',
@@ -542,7 +465,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spare-supplies',
       path: 'facilities/spare-supplies/supply-consumption',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'facilities/spare-supplies/reorder-supplies',
@@ -550,7 +472,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/spare-supplies',
       path: 'facilities/spare-supplies/reorder-supplies',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/building-incidents/building-incidents',
@@ -558,7 +479,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/building-incidents',
       path: 'facilities/building-incidents',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'facilities/building-incidents/building-incident',
@@ -567,7 +487,6 @@ export const blocks: AreaBlocks = {
       path: 'facilities/building-incidents/building-incident',
       about: 'incidents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'facilities/building-incidents/report-an-incident',
@@ -575,7 +494,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/building-incidents',
       path: 'facilities/building-incidents/report-an-incident',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'facilities/building-incidents/incident-trends',
@@ -583,7 +501,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/building-incidents',
       path: 'facilities/building-incidents/incident-trends',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'facilities/building-incidents/record-a-follow-up',
@@ -591,7 +508,6 @@ export const blocks: AreaBlocks = {
       module: 'facilities/building-incidents',
       path: 'facilities/building-incidents/record-a-follow-up',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -599,289 +515,218 @@ export const blocks: AreaBlocks = {
       name: 'facilities/home/urgent-jobs',
       label: 'Urgent jobs',
       module: 'facilities/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/home/waiting-parts',
       label: 'Waiting parts',
       module: 'facilities/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/home/technicians-out',
       label: 'Technicians out',
       module: 'facilities/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/equipment/warranty-ending',
       label: 'Warranty ending',
       module: 'facilities/equipment',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'facilities/equipment/frequent-failures',
       label: 'Frequent failures',
       module: 'facilities/equipment',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/equipment/downtime',
       label: 'Downtime',
       module: 'facilities/equipment',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'facilities/preventive/due-service',
       label: 'Due service',
       module: 'facilities/preventive',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'facilities/preventive/overdue',
       label: 'Overdue',
       module: 'facilities/preventive',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/preventive/next-month-load',
       label: 'Next month load',
       module: 'facilities/preventive',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'facilities/contractors/on-site-now',
       label: 'On site now',
       module: 'facilities/contractors',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/contractors/expiring-insurance',
       label: 'Expiring insurance',
       module: 'facilities/contractors',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'facilities/contractors/response-time',
       label: 'Response time',
       module: 'facilities/contractors',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'facilities/spaces/free-now',
       label: 'Free now',
       module: 'facilities/spaces',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/spaces/my-booking',
       label: 'My booking',
       module: 'facilities/spaces',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'facilities/spaces/crowded-floors',
       label: 'Crowded floors',
       module: 'facilities/spaces',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'facilities/energy/use-today',
       label: 'Use today',
       module: 'facilities/energy',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/energy/unusual-use',
       label: 'Unusual use',
       module: 'facilities/energy',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/energy/cost-forecast',
       label: 'Cost forecast',
       module: 'facilities/energy',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'facilities/safety-walks/open-findings',
       label: 'Open findings',
       module: 'facilities/safety-walks',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/safety-walks/next-inspection',
       label: 'Next inspection',
       module: 'facilities/safety-walks',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'facilities/safety-walks/repeat-issues',
       label: 'Repeat issues',
       module: 'facilities/safety-walks',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'facilities/keys-and-badges/unreturned',
       label: 'Unreturned',
       module: 'facilities/keys-and-badges',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/keys-and-badges/expiring',
       label: 'Expiring',
       module: 'facilities/keys-and-badges',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'facilities/keys-and-badges/visitors-today',
       label: 'Visitors today',
       module: 'facilities/keys-and-badges',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/visitors-log/expected-today',
       label: 'Expected today',
       module: 'facilities/visitors-log',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/visitors-log/still-inside',
       label: 'Still inside',
       module: 'facilities/visitors-log',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/visitors-log/hosts-to-tell',
       label: 'Hosts to tell',
       module: 'facilities/visitors-log',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/cleaning/next-round',
       label: 'Next round',
       module: 'facilities/cleaning',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'facilities/cleaning/missed-areas',
       label: 'Missed areas',
       module: 'facilities/cleaning',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/cleaning/supplies-low',
       label: 'Supplies low',
       module: 'facilities/cleaning',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/spare-supplies/running-out',
       label: 'Running out',
       module: 'facilities/spare-supplies',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/spare-supplies/pending-requests',
       label: 'Pending requests',
       module: 'facilities/spare-supplies',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/spare-supplies/monthly-spend',
       label: 'Monthly spend',
       module: 'facilities/spare-supplies',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'facilities/building-incidents/open-incidents',
       label: 'Open incidents',
       module: 'facilities/building-incidents',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'facilities/building-incidents/days-since',
       label: 'Days since',
       module: 'facilities/building-incidents',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'facilities/building-incidents/near-misses',
       label: 'Near misses',
       module: 'facilities/building-incidents',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
   ],
-  widgetSettings: {
-    'facilities/equipment/downtime': () =>
-      import('@marketplace/facilities/equipment/widget-downtime').then(
-        (m) => m.downtimeSettings,
-      ),
-    'facilities/keys-and-badges/expiring': () =>
-      import('@marketplace/facilities/keys-and-badges/widget-expiring').then(
-        (m) => m.expiringSettings,
-      ),
-  },
+  widgetSettings: {},
 };

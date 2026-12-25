@@ -35,8 +35,8 @@ describe(ArticlesPage, () => {
       within(dialog).getByRole('button', { name: 'Start writing' }),
     );
 
-    await expect.poll(() => fake.getArticles()).toHaveLength(3);
-    const started = fake.getArticles().find(({ slug }) => slug === 'our-story');
+    await expect.poll(() => fake.all()).toHaveLength(3);
+    const started = fake.all().find(({ slug }) => slug === 'our-story');
     expect(started).toMatchObject({ kind: 'page', status: 'draft' });
     await expect
       .poll(() => router.url)
@@ -62,7 +62,7 @@ describe(ArticlesPage, () => {
     await userEvent.click(screen.getByRole('button', { name: 'Archive (2)' }));
 
     await expect
-      .poll(() => fake.getArticles().map(({ status }) => status))
+      .poll(() => fake.all().map(({ status }) => status))
       .toEqual(['archived', 'archived']);
   });
 

@@ -1,86 +1,86 @@
 # blocks
 
-One library with these parts. Import each by its own path, such as `@marketplace/blocks/parts/ui`.
+One library with these parts. Import each by its own path, such as `@marketplace/blocks/ads/data-access`.
 
-- `parts/ui`: Fill any page with ready-made sections (parts). How it looks.
-- `banners/widget-image-banner`: Fill any page with ready-made sections (banners). The "image banner" widget.
-- `banners/widget-promo-tile`: Fill any page with ready-made sections (banners). The "promo tile" widget.
-- `banners/widget-app-download`: Fill any page with ready-made sections (banners). The "app download" widget.
-- `banners/ui`: Fill any page with ready-made sections (banners). How it looks.
+- `ads/data-access`: Fill any page with ready-made sections (ads). Loads, keeps and changes it.
+- `ads/testing`: Fill any page with ready-made sections (ads). Fakes and sample data for tests.
+- `ads/ui`: Fill any page with ready-made sections (ads). How it looks.
+- `ads/widget-display-ad`: Fill any page with ready-made sections (ads). The "display ad" widget.
+- `ads/widget-interstitial`: Fill any page with ready-made sections (ads). The "interstitial" widget.
+- `ads/widget-native-ad`: Fill any page with ready-made sections (ads). The "native ad" widget.
+- `ads/widget-shoppable-ad`: Fill any page with ready-made sections (ads). The "shoppable ad" widget.
+- `ads/widget-video-ad`: Fill any page with ready-made sections (ads). The "video ad" widget.
 - `banners/data-access`: Fill any page with ready-made sections (banners). Loads, keeps and changes it.
 - `banners/testing`: Fill any page with ready-made sections (banners). Fakes and sample data for tests.
-- `heroes/widget-search-hero`: Fill any page with ready-made sections (heroes). The "search hero" widget.
-- `heroes/widget-video-hero`: Fill any page with ready-made sections (heroes). The "video hero" widget.
-- `heroes/widget-slider-hero`: Fill any page with ready-made sections (heroes). The "slider hero" widget.
-- `heroes/widget-product-hero`: Fill any page with ready-made sections (heroes). The "product hero" widget.
-- `heroes/widget-editorial-hero`: Fill any page with ready-made sections (heroes). The "editorial hero" widget.
-- `heroes/widget-event-hero`: Fill any page with ready-made sections (heroes). The "event hero" widget.
-- `heroes/ui`: Fill any page with ready-made sections (heroes). How it looks.
+- `banners/ui`: Fill any page with ready-made sections (banners). How it looks.
+- `banners/widget-app-download`: Fill any page with ready-made sections (banners). The "app download" widget.
+- `banners/widget-image-banner`: Fill any page with ready-made sections (banners). The "image banner" widget.
+- `banners/widget-promo-tile`: Fill any page with ready-made sections (banners). The "promo tile" widget.
+- `calls-to-action/widget-button-row`: Fill any page with ready-made sections (calls to action). The "button row" widget.
+- `calls-to-action/widget-contact-card`: Fill any page with ready-made sections (calls to action). The "contact card" widget.
+- `calls-to-action/widget-download-card`: Fill any page with ready-made sections (calls to action). The "download card" widget.
+- `feeds/data-access`: Fill any page with ready-made sections (feeds). Loads, keeps and changes it.
+- `feeds/widget-social-feed`: Fill any page with ready-made sections (feeds). The "social feed" widget.
 - `heroes/data-access`: Fill any page with ready-made sections (heroes). Loads, keeps and changes it.
 - `heroes/testing`: Fill any page with ready-made sections (heroes). Fakes and sample data for tests.
-- `listings/widget-listing-carousel`: Fill any page with ready-made sections (listings). The "listing carousel" widget.
-- `listings/widget-listing-grid`: Fill any page with ready-made sections (listings). The "listing grid" widget.
+- `heroes/ui`: Fill any page with ready-made sections (heroes). How it looks.
+- `heroes/widget-editorial-hero`: Fill any page with ready-made sections (heroes). The "editorial hero" widget.
+- `heroes/widget-event-hero`: Fill any page with ready-made sections (heroes). The "event hero" widget.
+- `heroes/widget-product-hero`: Fill any page with ready-made sections (heroes). The "product hero" widget.
+- `heroes/widget-search-hero`: Fill any page with ready-made sections (heroes). The "search hero" widget.
+- `heroes/widget-slider-hero`: Fill any page with ready-made sections (heroes). The "slider hero" widget.
+- `heroes/widget-video-hero`: Fill any page with ready-made sections (heroes). The "video hero" widget.
 - `listings/data-access`: Fill any page with ready-made sections (listings). Loads, keeps and changes it.
 - `listings/testing`: Fill any page with ready-made sections (listings). Fakes and sample data for tests.
+- `listings/widget-listing-carousel`: Fill any page with ready-made sections (listings). The "listing carousel" widget.
+- `listings/widget-listing-grid`: Fill any page with ready-made sections (listings). The "listing grid" widget.
+- `media/data-access`: Fill any page with ready-made sections (media). Loads, keeps and changes it.
+- `media/testing`: Fill any page with ready-made sections (media). Fakes and sample data for tests.
+- `media/widget-audio-block`: Fill any page with ready-made sections (media). The "audio block" widget.
+- `media/widget-gallery-block`: Fill any page with ready-made sections (media). The "gallery block" widget.
+- `media/widget-image-block`: Fill any page with ready-made sections (media). The "image block" widget.
+- `media/widget-video-block`: Fill any page with ready-made sections (media). The "video block" widget.
+- `notices/data-access`: Fill any page with ready-made sections (notices). Loads, keeps and changes it.
+- `notices/testing`: Fill any page with ready-made sections (notices). Fakes and sample data for tests.
+- `notices/widget-age-check`: Fill any page with ready-made sections (notices). The "age check" widget.
+- `notices/widget-coming-soon`: Fill any page with ready-made sections (notices). The "coming soon" widget.
+- `notices/widget-country-choice`: Fill any page with ready-made sections (notices). The "country choice" widget.
+- `notices/widget-maintenance`: Fill any page with ready-made sections (notices). The "maintenance" widget.
+- `notices/widget-not-found`: Fill any page with ready-made sections (notices). The "not found" widget.
+- `notices/widget-notice`: Fill any page with ready-made sections (notices). The "notice" widget.
+- `numbers/data-access`: Fill any page with ready-made sections (numbers). Loads, keeps and changes it.
+- `numbers/widget-chart-block`: Fill any page with ready-made sections (numbers). The "chart block" widget.
+- `numbers/widget-figure-row`: Fill any page with ready-made sections (numbers). The "figure row" widget.
+- `numbers/widget-score`: Fill any page with ready-made sections (numbers). The "score" widget.
+- `parts/ui`: Fill any page with ready-made sections (parts). How it looks.
+- `places/data-access`: Fill any page with ready-made sections (places). Loads, keeps and changes it.
+- `places/testing`: Fill any page with ready-made sections (places). Fakes and sample data for tests.
+- `places/ui`: Fill any page with ready-made sections (places). How it looks.
+- `places/widget-branch-card`: Fill any page with ready-made sections (places). The "branch card" widget.
+- `places/widget-store-locator`: Fill any page with ready-made sections (places). The "store locator" widget.
+- `questionnaires/data-access`: Fill any page with ready-made sections (questionnaires). Loads, keeps and changes it.
+- `questionnaires/widget-enquiry`: Fill any page with ready-made sections (questionnaires). The "enquiry" widget.
+- `questionnaires/widget-poll`: Fill any page with ready-made sections (questionnaires). The "poll" widget.
+- `questionnaires/widget-survey`: Fill any page with ready-made sections (questionnaires). The "survey" widget.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `shopfronts/data-access`: Fill any page with ready-made sections (shopfronts). Loads, keeps and changes it.
+- `shopfronts/widget-shop-header`: Fill any page with ready-made sections (shopfronts). The "shop header" widget.
+- `showcases/data-access`: Fill any page with ready-made sections (showcases). Loads, keeps and changes it.
+- `showcases/testing`: Fill any page with ready-made sections (showcases). Fakes and sample data for tests.
 - `showcases/widget-brand-wall`: Fill any page with ready-made sections (showcases). The "brand wall" widget.
 - `showcases/widget-lookbook`: Fill any page with ready-made sections (showcases). The "lookbook" widget.
 - `showcases/widget-seller-grid`: Fill any page with ready-made sections (showcases). The "seller grid" widget.
 - `showcases/widget-video-reel`: Fill any page with ready-made sections (showcases). The "video reel" widget.
-- `showcases/data-access`: Fill any page with ready-made sections (showcases). Loads, keeps and changes it.
-- `showcases/testing`: Fill any page with ready-made sections (showcases). Fakes and sample data for tests.
-- `ads/widget-display-ad`: Fill any page with ready-made sections (ads). The "display ad" widget.
-- `ads/widget-native-ad`: Fill any page with ready-made sections (ads). The "native ad" widget.
-- `ads/widget-interstitial`: Fill any page with ready-made sections (ads). The "interstitial" widget.
-- `ads/widget-video-ad`: Fill any page with ready-made sections (ads). The "video ad" widget.
-- `ads/widget-shoppable-ad`: Fill any page with ready-made sections (ads). The "shoppable ad" widget.
-- `ads/ui`: Fill any page with ready-made sections (ads). How it looks.
-- `ads/data-access`: Fill any page with ready-made sections (ads). Loads, keeps and changes it.
-- `ads/testing`: Fill any page with ready-made sections (ads). Fakes and sample data for tests.
-- `media/widget-image-block`: Fill any page with ready-made sections (media). The "image block" widget.
-- `media/widget-gallery-block`: Fill any page with ready-made sections (media). The "gallery block" widget.
-- `media/widget-video-block`: Fill any page with ready-made sections (media). The "video block" widget.
-- `media/widget-audio-block`: Fill any page with ready-made sections (media). The "audio block" widget.
-- `media/data-access`: Fill any page with ready-made sections (media). Loads, keeps and changes it.
-- `media/testing`: Fill any page with ready-made sections (media). Fakes and sample data for tests.
-- `social-proof/widget-testimonials`: Fill any page with ready-made sections (social proof). The "testimonials" widget.
-- `social-proof/widget-rating-bar`: Fill any page with ready-made sections (social proof). The "rating bar" widget.
-- `social-proof/widget-activity-ticker`: Fill any page with ready-made sections (social proof). The "activity ticker" widget.
 - `social-proof/data-access`: Fill any page with ready-made sections (social proof). Loads, keeps and changes it.
 - `social-proof/testing`: Fill any page with ready-made sections (social proof). Fakes and sample data for tests.
-- `text/widget-rich-text`: Fill any page with ready-made sections (text). The "rich text" widget.
-- `text/widget-quote`: Fill any page with ready-made sections (text). The "quote" widget.
+- `social-proof/widget-activity-ticker`: Fill any page with ready-made sections (social proof). The "activity ticker" widget.
+- `social-proof/widget-rating-bar`: Fill any page with ready-made sections (social proof). The "rating bar" widget.
+- `social-proof/widget-testimonials`: Fill any page with ready-made sections (social proof). The "testimonials" widget.
+- `text/widget-checklist`: Fill any page with ready-made sections (text). The "checklist" widget.
+- `text/widget-contents-list`: Fill any page with ready-made sections (text). The "contents list" widget.
 - `text/widget-questions-and-answers-block`: Fill any page with ready-made sections (text). The "questions and answers block" widget.
+- `text/widget-quote`: Fill any page with ready-made sections (text). The "quote" widget.
+- `text/widget-rich-text`: Fill any page with ready-made sections (text). The "rich text" widget.
 - `text/widget-steps`: Fill any page with ready-made sections (text). The "steps" widget.
 - `text/widget-text-table`: Fill any page with ready-made sections (text). The "text table" widget.
-- `text/widget-contents-list`: Fill any page with ready-made sections (text). The "contents list" widget.
-- `calls-to-action/widget-button-row`: Fill any page with ready-made sections (calls to action). The "button row" widget.
-- `calls-to-action/widget-contact-card`: Fill any page with ready-made sections (calls to action). The "contact card" widget.
-- `calls-to-action/widget-download-card`: Fill any page with ready-made sections (calls to action). The "download card" widget.
-- `questionnaires/widget-survey`: Fill any page with ready-made sections (questionnaires). The "survey" widget.
-- `questionnaires/widget-poll`: Fill any page with ready-made sections (questionnaires). The "poll" widget.
-- `questionnaires/widget-enquiry`: Fill any page with ready-made sections (questionnaires). The "enquiry" widget.
-- `questionnaires/data-access`: Fill any page with ready-made sections (questionnaires). Loads, keeps and changes it.
-- `places/widget-store-locator`: Fill any page with ready-made sections (places). The "store locator" widget.
-- `places/widget-branch-card`: Fill any page with ready-made sections (places). The "branch card" widget.
-- `places/ui`: Fill any page with ready-made sections (places). How it looks.
-- `places/data-access`: Fill any page with ready-made sections (places). Loads, keeps and changes it.
-- `places/testing`: Fill any page with ready-made sections (places). Fakes and sample data for tests.
-- `feeds/widget-social-feed`: Fill any page with ready-made sections (feeds). The "social feed" widget.
-- `feeds/widget-live-stream`: Fill any page with ready-made sections (feeds). The "live stream" widget.
-- `feeds/data-access`: Fill any page with ready-made sections (feeds). Loads, keeps and changes it.
-- `numbers/widget-figure-row`: Fill any page with ready-made sections (numbers). The "figure row" widget.
-- `numbers/widget-chart-block`: Fill any page with ready-made sections (numbers). The "chart block" widget.
-- `numbers/data-access`: Fill any page with ready-made sections (numbers). Loads, keeps and changes it.
-- `shopfronts/widget-shop-header`: Fill any page with ready-made sections (shopfronts). The "shop header" widget.
-- `shopfronts/widget-about-the-shop`: Fill any page with ready-made sections (shopfronts). The "about the shop" widget.
-- `shopfronts/widget-shop-policies`: Fill any page with ready-made sections (shopfronts). The "shop policies" widget.
-- `shopfronts/widget-shop-hours`: Fill any page with ready-made sections (shopfronts). The "shop hours" widget.
-- `shopfronts/data-access`: Fill any page with ready-made sections (shopfronts). Loads, keeps and changes it.
-- `notices/widget-not-found`: Fill any page with ready-made sections (notices). The "not found" widget.
-- `notices/widget-maintenance`: Fill any page with ready-made sections (notices). The "maintenance" widget.
-- `notices/widget-coming-soon`: Fill any page with ready-made sections (notices). The "coming soon" widget.
-- `notices/widget-age-check`: Fill any page with ready-made sections (notices). The "age check" widget.
-- `notices/widget-country-choice`: Fill any page with ready-made sections (notices). The "country choice" widget.
-- `notices/data-access`: Fill any page with ready-made sections (notices). Loads, keeps and changes it.
-- `notices/testing`: Fill any page with ready-made sections (notices). Fakes and sample data for tests.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `text/widget-topics`: Fill any page with ready-made sections (text). The "topics" widget.

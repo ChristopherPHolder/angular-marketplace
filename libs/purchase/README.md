@@ -1,83 +1,62 @@
 # purchase
 
-One library with these parts. Import each by its own path, such as `@marketplace/purchase/bag/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/purchase/auctions/data-access`.
 
-- `bag/feature-shell`: Commit and pay (bag). The routes.
-- `bag/feature-bag`: Commit and pay (bag). The "bag" page.
-- `bag/widget-buy-box`: Commit and pay (bag). The "buy box" widget.
-- `bag/widget-bag-summary`: Commit and pay (bag). The "bag summary" widget.
-- `bag/widget-bag-button`: Commit and pay (bag). The "bag button" widget.
-- `bag/widget-saved-for-later`: Commit and pay (bag). The "saved for later" widget.
+- `auctions/data-access`: Commit and pay (auctions). Loads, keeps and changes it.
+- `auctions/feature-shell`: Commit and pay (auctions). The routes.
+- `auctions/testing`: Commit and pay (auctions). Fakes and sample data for tests.
+- `auctions/widget-bid-box`: Commit and pay (auctions). The "bid box" widget.
+- `auctions/widget-bid-history`: Commit and pay (auctions). The "bid history" widget.
+- `auctions/widget-countdown`: Commit and pay (auctions). The "countdown" widget.
 - `bag/data-access`: Commit and pay (bag). Loads, keeps and changes it.
+- `bag/feature-bag`: Commit and pay (bag). The "bag" page.
+- `bag/feature-shell`: Commit and pay (bag). The routes.
 - `bag/testing`: Commit and pay (bag). Fakes and sample data for tests.
+- `bag/widget-bag-button`: Commit and pay (bag). The "bag button" widget.
+- `bag/widget-bag-summary`: Commit and pay (bag). The "bag summary" widget.
+- `bag/widget-buy-box`: Commit and pay (bag). The "buy box" widget.
+- `bag/widget-saved-for-later`: Commit and pay (bag). The "saved for later" widget.
+- `checkout/data-access`: Commit and pay (checkout). Loads, keeps and changes it.
+- `checkout/feature-checkout`: Commit and pay (checkout). The "checkout" page.
+- `checkout/feature-shell`: Commit and pay (checkout). The routes.
+- `checkout/testing`: Commit and pay (checkout). Fakes and sample data for tests.
+- `checkout/widget-express-checkout`: Commit and pay (checkout). The "express checkout" widget.
+- `checkout/widget-order-summary`: Commit and pay (checkout). The "order summary" widget.
+- `contracts/data-access`: Commit and pay (contracts). Loads, keeps and changes it.
+- `contracts/feature-sales-contract`: Commit and pay (contracts). The "sales contract" page.
+- `contracts/feature-shell`: Commit and pay (contracts). The routes.
+- `contracts/testing`: Commit and pay (contracts). Fakes and sample data for tests.
+- `contracts/ui`: Commit and pay (contracts). How it looks.
+- `contracts/util`: Commit and pay (contracts). Types and plain functions.
+- `contracts/widget-contract-status`: Commit and pay (contracts). The "contract status" widget.
+- `escrow/data-access`: Commit and pay (escrow). Loads, keeps and changes it.
+- `escrow/feature-shell`: Commit and pay (escrow). The routes.
+- `gift-cards/data-access`: Commit and pay (gift cards). Loads, keeps and changes it.
+- `gift-cards/feature-shell`: Commit and pay (gift cards). The routes.
+- `gift-cards/widget-gift-card-balance`: Commit and pay (gift cards). The "gift card balance" widget.
+- `offers/data-access`: Commit and pay (offers). Loads, keeps and changes it.
 - `offers/feature-shell`: Commit and pay (offers). The routes.
-- `offers/feature-make-an-offer`: Commit and pay (offers). The "make an offer" page.
-- `offers/feature-offer`: Commit and pay (offers). The "offer" page.
-- `offers/feature-my-offers`: Commit and pay (offers). The "my offers" page.
+- `offers/testing`: Commit and pay (offers). Fakes and sample data for tests.
 - `offers/widget-offer-button`: Commit and pay (offers). The "offer button" widget.
 - `offers/widget-offer-status`: Commit and pay (offers). The "offer status" widget.
-- `offers/data-access`: Commit and pay (offers). Loads, keeps and changes it.
-- `offers/testing`: Commit and pay (offers). Fakes and sample data for tests.
-- `auctions/feature-shell`: Commit and pay (auctions). The routes.
-- `auctions/feature-auction`: Commit and pay (auctions). The "auction" page.
-- `auctions/feature-my-bids`: Commit and pay (auctions). The "my bids" page.
-- `auctions/widget-bid-box`: Commit and pay (auctions). The "bid box" widget.
-- `auctions/widget-countdown`: Commit and pay (auctions). The "countdown" widget.
-- `auctions/widget-bid-history`: Commit and pay (auctions). The "bid history" widget.
-- `auctions/data-access`: Commit and pay (auctions). Loads, keeps and changes it.
-- `auctions/testing`: Commit and pay (auctions). Fakes and sample data for tests.
-- `checkout/feature-shell`: Commit and pay (checkout). The routes.
-- `checkout/feature-checkout`: Commit and pay (checkout). The "checkout" page.
-- `checkout/feature-guest-checkout`: Commit and pay (checkout). The "guest checkout" page.
-- `checkout/feature-confirmation`: Commit and pay (checkout). The "confirmation" page.
-- `checkout/widget-order-summary`: Commit and pay (checkout). The "order summary" widget.
-- `checkout/widget-express-checkout`: Commit and pay (checkout). The "express checkout" widget.
-- `checkout/data-access`: Commit and pay (checkout). Loads, keeps and changes it.
-- `checkout/testing`: Commit and pay (checkout). Fakes and sample data for tests.
+- `payments/data-access`: Commit and pay (payments). Loads, keeps and changes it.
 - `payments/feature-shell`: Commit and pay (payments). The routes.
-- `payments/feature-payment-methods`: Commit and pay (payments). The "payment methods" page.
-- `payments/feature-add-a-payment-method`: Commit and pay (payments). The "add a payment method" page.
+- `payments/testing`: Commit and pay (payments). Fakes and sample data for tests.
 - `payments/widget-deposit`: Commit and pay (payments). The "deposit" widget.
 - `payments/widget-installment-picker`: Commit and pay (payments). The "installment picker" widget.
-- `payments/data-access`: Commit and pay (payments). Loads, keeps and changes it.
-- `payments/testing`: Commit and pay (payments). Fakes and sample data for tests.
-- `vouchers/feature-shell`: Commit and pay (vouchers). The routes.
-- `vouchers/feature-vouchers`: Commit and pay (vouchers). The "vouchers" page.
-- `vouchers/widget-voucher-field`: Commit and pay (vouchers). The "voucher field" widget.
-- `vouchers/widget-voucher-banner`: Commit and pay (vouchers). The "voucher banner" widget.
-- `vouchers/data-access`: Commit and pay (vouchers). Loads, keeps and changes it.
-- `vouchers/testing`: Commit and pay (vouchers). Fakes and sample data for tests.
-- `gift-cards/feature-shell`: Commit and pay (gift cards). The routes.
-- `gift-cards/feature-buy-a-gift-card`: Commit and pay (gift cards). The "buy a gift card" page.
-- `gift-cards/feature-redeem-a-gift-card`: Commit and pay (gift cards). The "redeem a gift card" page.
-- `gift-cards/widget-gift-card-balance`: Commit and pay (gift cards). The "gift card balance" widget.
-- `gift-cards/data-access`: Commit and pay (gift cards). Loads, keeps and changes it.
-- `gift-cards/testing`: Commit and pay (gift cards). Fakes and sample data for tests.
-- `reservations/feature-shell`: Commit and pay (reservations). The routes.
-- `reservations/feature-reserve`: Commit and pay (reservations). The "reserve" page.
-- `reservations/feature-my-reservations`: Commit and pay (reservations). The "my reservations" page.
-- `reservations/widget-reserve-button`: Commit and pay (reservations). The "reserve button" widget.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
 - `reservations/data-access`: Commit and pay (reservations). Loads, keeps and changes it.
-- `reservations/testing`: Commit and pay (reservations). Fakes and sample data for tests.
-- `subscriptions/feature-shell`: Commit and pay (subscriptions). The routes.
-- `subscriptions/feature-subscriptions`: Commit and pay (subscriptions). The "subscriptions" page.
-- `subscriptions/feature-subscription`: Commit and pay (subscriptions). The "subscription" page.
-- `subscriptions/widget-subscribe-and-save`: Commit and pay (subscriptions). The "subscribe and save" widget.
+- `reservations/feature-shell`: Commit and pay (reservations). The routes.
+- `reservations/widget-reserve-button`: Commit and pay (reservations). The "reserve button" widget.
 - `subscriptions/data-access`: Commit and pay (subscriptions). Loads, keeps and changes it.
+- `subscriptions/feature-shell`: Commit and pay (subscriptions). The routes.
 - `subscriptions/testing`: Commit and pay (subscriptions). Fakes and sample data for tests.
-- `escrow/feature-shell`: Commit and pay (escrow). The routes.
-- `escrow/feature-escrow-status`: Commit and pay (escrow). The "escrow status" page.
-- `escrow/widget-escrow-explainer`: Commit and pay (escrow). The "escrow explainer" widget.
-- `escrow/data-access`: Commit and pay (escrow). Loads, keeps and changes it.
-- `contracts/util`: Commit and pay (contracts). Types and plain functions.
-- `contracts/feature-shell`: Commit and pay (contracts). The routes.
-- `contracts/feature-sales-contract`: Commit and pay (contracts). The "sales contract" page.
-- `contracts/widget-contract-status`: Commit and pay (contracts). The "contract status" widget.
-- `contracts/ui`: Commit and pay (contracts). How it looks.
-- `contracts/data-access`: Commit and pay (contracts). Loads, keeps and changes it.
-- `contracts/testing`: Commit and pay (contracts). Fakes and sample data for tests.
-- `taxes/widget-tax-estimate`: Commit and pay (taxes). The "tax estimate" widget.
-- `taxes/widget-import-duties`: Commit and pay (taxes). The "import duties" widget.
+- `subscriptions/widget-subscribe-and-save`: Commit and pay (subscriptions). The "subscribe and save" widget.
 - `taxes/data-access`: Commit and pay (taxes). Loads, keeps and changes it.
 - `taxes/testing`: Commit and pay (taxes). Fakes and sample data for tests.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `taxes/widget-import-duties`: Commit and pay (taxes). The "import duties" widget.
+- `taxes/widget-tax-estimate`: Commit and pay (taxes). The "tax estimate" widget.
+- `vouchers/data-access`: Commit and pay (vouchers). Loads, keeps and changes it.
+- `vouchers/feature-shell`: Commit and pay (vouchers). The routes.
+- `vouchers/testing`: Commit and pay (vouchers). Fakes and sample data for tests.
+- `vouchers/widget-voucher-field`: Commit and pay (vouchers). The "voucher field" widget.

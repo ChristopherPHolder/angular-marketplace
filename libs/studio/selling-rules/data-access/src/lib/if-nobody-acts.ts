@@ -1,8 +1,8 @@
 import { Deadline, SellingRules } from '@marketplace/core/configuration/util';
 import {
+  ORDER_KIND,
   ORDER_STATUSES,
   OrderStatus,
-  nextOrderStatuses,
 } from '@marketplace/entities/order/model';
 
 /** A state in which a sale can stand still. */
@@ -36,7 +36,7 @@ export const saleSteps = ({
   deadlines = {},
 }: SellingRules): readonly SaleStep[] =>
   ORDER_STATUSES.flatMap(({ value: status, label }) => {
-    const [next, ...others] = nextOrderStatuses({ status });
+    const [next, ...others] = ORDER_KIND.nextOf({ status });
     const waitsFor = WAITS_FOR[status];
     if (!next || !waitsFor) return [];
     const canCancel = others.includes('cancelled');

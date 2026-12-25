@@ -46,9 +46,7 @@ describe(ShippingLabelsPage, () => {
     await userEvent.tab();
 
     expect(await printButton(3)).toBeInstanceOf(HTMLElement);
-    await expect
-      .poll(() => shipments.getShipments())
-      .toMatchObject([{ parcels: 3 }]);
+    await expect.poll(() => shipments.all()).toMatchObject([{ parcels: 3 }]);
   });
 
   it('prints nothing that is too heavy to carry', async () => {
@@ -70,7 +68,7 @@ describe(ShippingLabelsPage, () => {
     expect(await screen.findByText(/On their way: 1/)).toBeInstanceOf(
       HTMLElement,
     );
-    expect(shipments.getShipments()).toMatchObject([{ status: 'sent' }]);
+    expect(shipments.all()).toMatchObject([{ status: 'sent' }]);
   });
 
   it('says which ones nobody packs yet', async () => {

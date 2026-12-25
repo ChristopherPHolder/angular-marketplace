@@ -1,8 +1,0 @@
-{
-  "name": "cross-border-trade-agreements",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/cross-border/trade-agreements",
-  "prefix": "cross-border",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:cross-border"]
-}

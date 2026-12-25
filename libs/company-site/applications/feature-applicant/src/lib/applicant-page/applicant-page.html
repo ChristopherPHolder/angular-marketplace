@@ -6,7 +6,7 @@
         backLabel="All applicants"
         [heading]="one.name"
       >
-        <entity-job-application-label state [jobApplication]="one" />
+        <core-kind-label [kind]="jobApplicationKind" state [one]="one" />
         <p summary>
           <a dsLink [href]="emailTo(one)">{{ one.email }}</a>
           @if (one.phone) {

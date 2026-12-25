@@ -1,77 +1,77 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ABTestsStore } from '@marketplace/personalization/a-b-tests/data-access';
+import { EXPERIMENT_VIEWS } from '@marketplace/entities/experiment/ui';
 
-/**
- * Trying two ways and keeping the better.
- * Only for people with `personalization.a-b-tests.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Trying two ways and keeping the better. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('personalization/a-b-tests'),
-      permissionGuard('personalization.a-b-tests.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Tests',
-        resolve: { page: pageLayout('personalization/a-b-tests/tests') },
-        loadComponent: async () =>
-          (await import('@marketplace/personalization/a-b-tests/feature-tests'))
-            .TestsPage,
-      },
-      {
-        path: 'test-result/:id',
-        title: 'Test result',
-        resolve: { page: pageLayout('personalization/a-b-tests/test-result') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/a-b-tests/feature-test-result'
-            )
-          ).TestResultPage,
-      },
-      {
-        path: 'plan-a-test',
-        title: 'Plan a test',
-        resolve: { page: pageLayout('personalization/a-b-tests/plan-a-test') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/a-b-tests/feature-plan-a-test'
-            )
-          ).PlanATestPage,
-      },
-      {
-        path: 'test-calendar',
-        title: 'Test calendar',
-        resolve: {
-          page: pageLayout('personalization/a-b-tests/test-calendar'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/a-b-tests/feature-test-calendar'
-            )
-          ).TestCalendarPage,
-      },
-      {
-        path: 'stop-a-test-early',
-        title: 'Stop a test early',
-        resolve: {
-          page: pageLayout('personalization/a-b-tests/stop-a-test-early'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/a-b-tests/feature-stop-a-test-early'
-            )
-          ).StopATestEarlyPage,
-      },
-    ],
+    domain: 'personalization/a-b-tests',
+    access: 'permission',
+    store: ABTestsStore,
+    views: EXPERIMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'tests',
+      title: 'Tests',
+      intro: 'Experiments running and finished.',
+    },
+    {
+      page: 'detail',
+      name: 'test-result',
+      title: 'Test result',
+    },
+    {
+      page: 'create',
+      name: 'plan-a-test',
+      title: 'Plan a test',
+      intro: 'State what you expect before you look.',
+      submit: 'Plan it',
+      done: 'The test is planned.',
+    },
+    {
+      page: 'overview',
+      name: 'test-calendar',
+      title: 'Test calendar',
+      intro: 'What runs when, so tests don’t collide.',
+    },
+    {
+      page: 'ask',
+      name: 'stop-a-test-early',
+      title: 'Stop a test early',
+      intro: 'Stop for harm or a fault, not for impatience.',
+      submit: 'Stop it',
+      done: 'The test is stopped and everybody sees the chosen version.',
+      steps: [
+        {
+          name: 'Test',
+          schema: {
+            fields: [
+              {
+                name: 'testName',
+                label: 'Test name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'keep',
+                label: 'Keep',
+                type: 'choice',
+                required: true,
+                options: toOptions(['The original', 'The variant']),
+              },
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

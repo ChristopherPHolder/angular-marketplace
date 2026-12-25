@@ -11,7 +11,7 @@ import { BudgetsStore } from './budgets-store';
 describe(BudgetsStore, () => {
   it('lists again after something was removed', async () => {
     const { store, campaignFake } = createStore();
-    campaignFake.setCampaigns(campaignMother.list(3));
+    campaignFake.set(campaignMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -24,7 +24,7 @@ describe(BudgetsStore, () => {
 
   it('counts the ones that fit', async () => {
     const { store, campaignFake } = createStore();
-    campaignFake.setCampaigns(campaignMother.list(4));
+    campaignFake.set(campaignMother.list(4));
 
     const count = TestBed.runInInjectionContext(() => store.count());
 
@@ -38,13 +38,13 @@ describe(BudgetsStore, () => {
       budget: { amount: 100, currency: 'EUR' },
       spent: { amount: 95, currency: 'EUR' },
     });
-    campaignFake.setCampaigns([campaign]);
+    campaignFake.set([campaign]);
 
     const running = await store.spend(campaign, 2);
     expect(running.status).toBe('running');
     await store.spend(running, 3);
 
-    expect(campaignFake.getCampaigns()).toMatchObject([
+    expect(campaignFake.all()).toMatchObject([
       { status: 'paused', spent: { amount: 100 } },
     ]);
     expect(TestBed.inject(Notifications).open()).toMatchObject([

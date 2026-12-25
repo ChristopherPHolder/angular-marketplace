@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'sustainability',
       about: 'Work that shrinks the footprint, and whether it does.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sustainability/emissions',
       label: 'Emissions',
       area: 'sustainability',
       about: 'Greenhouse gases, source by source.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sustainability/product-footprint',
       label: 'Product footprint',
       area: 'sustainability',
       about: 'What each product costs the climate.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sustainability/green-claims',
       label: 'Green claims',
       area: 'sustainability',
       about: 'Saying only what we can prove.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sustainability/packaging-footprint',
       label: 'Packaging footprint',
       area: 'sustainability',
       about: 'What we wrap goods in, and how much.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sustainability/circular',
       label: 'Circular',
       area: 'sustainability',
       about: 'Taking used goods back and selling them again.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sustainability/supplier-footprint',
       label: 'Supplier footprint',
       area: 'sustainability',
       about: 'Asking suppliers for their figures.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sustainability/offsets',
       label: 'Offsets',
       area: 'sustainability',
       about: 'Paying for reductions elsewhere, after our own.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sustainability/low-impact-delivery',
       label: 'Low impact delivery',
       area: 'sustainability',
       about: 'Delivery choices that are easier on the air.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sustainability/repairability',
       label: 'Repairability',
       area: 'sustainability',
       about: 'Helping things last longer.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sustainability/waste',
       label: 'Waste',
       area: 'sustainability',
       about: 'What is thrown away and where it goes.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sustainability/disclosures',
       label: 'Disclosures',
       area: 'sustainability',
       about: 'The yearly account to authorities and the public.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/home',
       path: 'sustainability/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sustainability/home/initiative',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'sustainability/home/initiative',
       about: 'goals',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sustainability/home/start-an-initiative',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/home',
       path: 'sustainability/home/start-an-initiative',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/home/footprint-overview',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/home',
       path: 'sustainability/home/footprint-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sustainability/home/report-progress',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/home',
       path: 'sustainability/home/report-progress',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/emissions/emission-records',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/emissions',
       path: 'sustainability/emissions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sustainability/emissions/emission-record',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'sustainability/emissions/emission-record',
       about: 'metrics',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sustainability/emissions/add-activity-data',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/emissions',
       path: 'sustainability/emissions/add-activity-data',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/emissions/emissions-by-source',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/emissions',
       path: 'sustainability/emissions/emissions-by-source',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sustainability/emissions/upload-a-utility-bill',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/emissions',
       path: 'sustainability/emissions/upload-a-utility-bill',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/product-footprint/product-footprints',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/product-footprint',
       path: 'sustainability/product-footprint',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sustainability/product-footprint/product-footprint',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'sustainability/product-footprint/product-footprint',
       about: 'certificates',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sustainability/product-footprint/declare-a-footprint',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/product-footprint',
       path: 'sustainability/product-footprint/declare-a-footprint',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/product-footprint/footprint-coverage',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/product-footprint',
       path: 'sustainability/product-footprint/footprint-coverage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sustainability/product-footprint/compare-materials',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/product-footprint',
       path: 'sustainability/product-footprint/compare-materials',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/green-claims/environmental-claims',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/green-claims',
       path: 'sustainability/green-claims',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sustainability/green-claims/environmental-claim',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'sustainability/green-claims/environmental-claim',
       about: 'certificates',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sustainability/green-claims/substantiate-a-claim',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/green-claims',
       path: 'sustainability/green-claims/substantiate-a-claim',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/green-claims/claim-compliance',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/green-claims',
       path: 'sustainability/green-claims/claim-compliance',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sustainability/green-claims/withdraw-a-claim',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/green-claims',
       path: 'sustainability/green-claims/withdraw-a-claim',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/packaging-footprint/packaging-materials',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/packaging-footprint',
       path: 'sustainability/packaging-footprint',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sustainability/packaging-footprint/packaging-material',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'sustainability/packaging-footprint/packaging-material',
       about: 'reports',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sustainability/packaging-footprint/record-packaging-weights',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/packaging-footprint',
       path: 'sustainability/packaging-footprint/record-packaging-weights',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/packaging-footprint/recycled-content',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/packaging-footprint',
       path: 'sustainability/packaging-footprint/recycled-content',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sustainability/packaging-footprint/file-a-packaging-return',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/packaging-footprint',
       path: 'sustainability/packaging-footprint/file-a-packaging-return',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/circular/trade-in-offers',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/circular',
       path: 'sustainability/circular',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sustainability/circular/trade-in-offer',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'sustainability/circular/trade-in-offer',
       about: 'orders',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sustainability/circular/make-a-trade-in-offer',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/circular',
       path: 'sustainability/circular/make-a-trade-in-offer',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/circular/circular-revenue',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/circular',
       path: 'sustainability/circular/circular-revenue',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sustainability/circular/accept-a-traded-item',
@@ -345,7 +292,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/circular',
       path: 'sustainability/circular/accept-a-traded-item',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/supplier-footprint/supplier-disclosures',
@@ -353,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/supplier-footprint',
       path: 'sustainability/supplier-footprint',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sustainability/supplier-footprint/supplier-disclosure',
@@ -362,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'sustainability/supplier-footprint/supplier-disclosure',
       about: 'forms',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sustainability/supplier-footprint/request-a-disclosure',
@@ -370,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/supplier-footprint',
       path: 'sustainability/supplier-footprint/request-a-disclosure',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/supplier-footprint/disclosure-rate',
@@ -378,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/supplier-footprint',
       path: 'sustainability/supplier-footprint/disclosure-rate',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sustainability/supplier-footprint/score-a-disclosure',
@@ -386,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/supplier-footprint',
       path: 'sustainability/supplier-footprint/score-a-disclosure',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/offsets/offset-purchases',
@@ -394,7 +335,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/offsets',
       path: 'sustainability/offsets',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sustainability/offsets/offset-purchase',
@@ -403,7 +343,6 @@ export const blocks: AreaBlocks = {
       path: 'sustainability/offsets/offset-purchase',
       about: 'payments',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sustainability/offsets/buy-offsets',
@@ -411,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/offsets',
       path: 'sustainability/offsets/buy-offsets',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/offsets/offset-balance',
@@ -419,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/offsets',
       path: 'sustainability/offsets/offset-balance',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sustainability/offsets/retire-offsets',
@@ -427,7 +364,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/offsets',
       path: 'sustainability/offsets/retire-offsets',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/low-impact-delivery/green-delivery-options',
@@ -435,7 +371,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/low-impact-delivery',
       path: 'sustainability/low-impact-delivery',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sustainability/low-impact-delivery/green-delivery-option',
@@ -444,7 +379,6 @@ export const blocks: AreaBlocks = {
       path: 'sustainability/low-impact-delivery/green-delivery-option',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sustainability/low-impact-delivery/add-a-green-option',
@@ -452,7 +386,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/low-impact-delivery',
       path: 'sustainability/low-impact-delivery/add-a-green-option',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/low-impact-delivery/green-option-uptake',
@@ -460,7 +393,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/low-impact-delivery',
       path: 'sustainability/low-impact-delivery/green-option-uptake',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sustainability/low-impact-delivery/reward-slower-delivery',
@@ -468,7 +400,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/low-impact-delivery',
       path: 'sustainability/low-impact-delivery/reward-slower-delivery',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/repairability/repair-information',
@@ -476,7 +407,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/repairability',
       path: 'sustainability/repairability',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sustainability/repairability/repair-sheet',
@@ -485,7 +415,6 @@ export const blocks: AreaBlocks = {
       path: 'sustainability/repairability/repair-sheet',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sustainability/repairability/publish-repair-information',
@@ -493,7 +422,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/repairability',
       path: 'sustainability/repairability/publish-repair-information',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/repairability/repairability-scores',
@@ -501,7 +429,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/repairability',
       path: 'sustainability/repairability/repairability-scores',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sustainability/repairability/add-spare-part-links',
@@ -509,7 +436,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/repairability',
       path: 'sustainability/repairability/add-spare-part-links',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/waste/waste-records',
@@ -517,7 +443,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/waste',
       path: 'sustainability/waste',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sustainability/waste/waste-record',
@@ -526,7 +451,6 @@ export const blocks: AreaBlocks = {
       path: 'sustainability/waste/waste-record',
       about: 'metrics',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sustainability/waste/log-waste',
@@ -534,7 +458,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/waste',
       path: 'sustainability/waste/log-waste',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/waste/diversion-rate',
@@ -542,7 +465,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/waste',
       path: 'sustainability/waste/diversion-rate',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sustainability/waste/book-a-waste-collection',
@@ -550,7 +472,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/waste',
       path: 'sustainability/waste/book-a-waste-collection',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/disclosures/sustainability-disclosures',
@@ -558,7 +479,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/disclosures',
       path: 'sustainability/disclosures',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sustainability/disclosures/disclosure',
@@ -567,7 +487,6 @@ export const blocks: AreaBlocks = {
       path: 'sustainability/disclosures/disclosure',
       about: 'reports',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sustainability/disclosures/draft-a-disclosure',
@@ -575,7 +494,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/disclosures',
       path: 'sustainability/disclosures/draft-a-disclosure',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sustainability/disclosures/disclosure-readiness',
@@ -583,7 +501,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/disclosures',
       path: 'sustainability/disclosures/disclosure-readiness',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sustainability/disclosures/assign-a-data-point',
@@ -591,7 +508,6 @@ export const blocks: AreaBlocks = {
       module: 'sustainability/disclosures',
       path: 'sustainability/disclosures/assign-a-data-point',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -599,286 +515,218 @@ export const blocks: AreaBlocks = {
       name: 'sustainability/home/emissions-trend',
       label: 'Emissions trend',
       module: 'sustainability/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/home/goal-gap',
       label: 'Goal gap',
       module: 'sustainability/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'sustainability/home/next-report',
       label: 'Next report',
       module: 'sustainability/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'sustainability/emissions/largest-source',
       label: 'Largest source',
       module: 'sustainability/emissions',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/emissions/data-gaps',
       label: 'Data gaps',
       module: 'sustainability/emissions',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/emissions/year-to-date',
       label: 'Year to date',
       module: 'sustainability/emissions',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/product-footprint/missing-data',
       label: 'Missing data',
       module: 'sustainability/product-footprint',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/product-footprint/best-in-class',
       label: 'Best in class',
       module: 'sustainability/product-footprint',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/product-footprint/claims-to-check',
       label: 'Claims to check',
       module: 'sustainability/product-footprint',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/green-claims/unproven-claims',
       label: 'Unproven claims',
       module: 'sustainability/green-claims',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/green-claims/expiring-proof',
       label: 'Expiring proof',
       module: 'sustainability/green-claims',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'sustainability/green-claims/flagged-listings',
       label: 'Flagged listings',
       module: 'sustainability/green-claims',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/packaging-footprint/fees-due',
       label: 'Fees due',
       module: 'sustainability/packaging-footprint',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/packaging-footprint/recyclable-share',
       label: 'Recyclable share',
       module: 'sustainability/packaging-footprint',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/packaging-footprint/overpacked',
       label: 'Overpacked',
       module: 'sustainability/packaging-footprint',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/circular/waiting-valuation',
       label: 'Waiting valuation',
       module: 'sustainability/circular',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/circular/resale-value',
       label: 'Resale value',
       module: 'sustainability/circular',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/circular/items-diverted',
       label: 'Items diverted',
       module: 'sustainability/circular',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'sustainability/supplier-footprint/overdue-suppliers',
       label: 'Overdue suppliers',
       module: 'sustainability/supplier-footprint',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/supplier-footprint/highest-impact',
       label: 'Highest impact',
       module: 'sustainability/supplier-footprint',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/supplier-footprint/improved',
       label: 'Improved',
       module: 'sustainability/supplier-footprint',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'sustainability/offsets/balance-left',
       label: 'Balance left',
       module: 'sustainability/offsets',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/offsets/project-mix',
       label: 'Project mix',
       module: 'sustainability/offsets',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/offsets/customer-contributions',
       label: 'Customer contributions',
       module: 'sustainability/offsets',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/low-impact-delivery/chosen-green',
       label: 'Chosen green',
       module: 'sustainability/low-impact-delivery',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/low-impact-delivery/saved-emissions',
       label: 'Saved emissions',
       module: 'sustainability/low-impact-delivery',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/low-impact-delivery/eligible-lanes',
       label: 'Eligible lanes',
       module: 'sustainability/low-impact-delivery',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/repairability/parts-available',
       label: 'Parts available',
       module: 'sustainability/repairability',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/repairability/low-scores',
       label: 'Low scores',
       module: 'sustainability/repairability',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/repairability/requests',
       label: 'Requests',
       module: 'sustainability/repairability',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/waste/sorting-errors',
       label: 'Sorting errors',
       module: 'sustainability/waste',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/waste/next-collection',
       label: 'Next collection',
       module: 'sustainability/waste',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'sustainability/waste/cost-of-waste',
       label: 'Cost of waste',
       module: 'sustainability/waste',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sustainability/disclosures/missing-data-points',
       label: 'Missing data points',
       module: 'sustainability/disclosures',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sustainability/disclosures/due-date',
       label: 'Due date',
       module: 'sustainability/disclosures',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'sustainability/disclosures/assurance-state',
       label: 'Assurance state',
       module: 'sustainability/disclosures',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
   ],
-  widgetSettings: {
-    'sustainability/supplier-footprint/improved': () =>
-      import(
-        '@marketplace/sustainability/supplier-footprint/widget-improved'
-      ).then((m) => m.improvedSettings),
-  },
+  widgetSettings: {},
 };

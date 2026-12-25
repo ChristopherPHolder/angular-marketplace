@@ -1,73 +1,84 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/integrations/home/data-access';
+import { SOURCE_CONNECTION_VIEWS } from '@marketplace/entities/source-connection/ui';
 
-/**
- * Links to other systems, and whether they work.
- * Only for people with `integrations.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Links to other systems, and whether they work. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('integrations/home'),
-      permissionGuard('integrations.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Connections',
-        resolve: { page: pageLayout('integrations/home/connections') },
-        loadComponent: async () =>
-          (await import('@marketplace/integrations/home/feature-connections'))
-            .ConnectionsPage,
-      },
-      {
-        path: 'connection-detail/:id',
-        title: 'Connection detail',
-        resolve: { page: pageLayout('integrations/home/connection-detail') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/home/feature-connection-detail'
-            )
-          ).ConnectionDetailPage,
-      },
-      {
-        path: 'set-up-a-connection',
-        title: 'Set up a connection',
-        resolve: { page: pageLayout('integrations/home/set-up-a-connection') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/home/feature-set-up-a-connection'
-            )
-          ).SetUpAConnectionPage,
-      },
-      {
-        path: 'integration-health',
-        title: 'Integration health',
-        resolve: { page: pageLayout('integrations/home/integration-health') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/home/feature-integration-health'
-            )
-          ).IntegrationHealthPage,
-      },
-      {
-        path: 'rotate-credentials',
-        title: 'Rotate credentials',
-        resolve: { page: pageLayout('integrations/home/rotate-credentials') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/home/feature-rotate-credentials'
-            )
-          ).RotateCredentialsPage,
-      },
-    ],
+    domain: 'integrations/home',
+    access: 'permission',
+    store: HomeStore,
+    views: SOURCE_CONNECTION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'connections',
+      title: 'Connections',
+      intro: 'Every connected system and its last run.',
+    },
+    {
+      page: 'detail',
+      name: 'connection-detail',
+      title: 'Connection detail',
+    },
+    {
+      page: 'create',
+      name: 'set-up-a-connection',
+      title: 'Set up a connection',
+      intro: 'Name the system and how often to ask it.',
+      submit: 'Set it up',
+      done: 'The connection is saved. Test it before the first run.',
+    },
+    {
+      page: 'overview',
+      name: 'integration-health',
+      title: 'Integration health',
+      intro: 'Success rates and speed across all connections.',
+    },
+    {
+      page: 'ask',
+      name: 'rotate-credentials',
+      title: 'Rotate credentials',
+      intro: 'Change keys before they expire, without a gap.',
+      submit: 'Rotate them',
+      done: 'The new credentials are in use. The old ones stop tonight.',
+      steps: [
+        {
+          name: 'Connection',
+          schema: {
+            fields: [
+              {
+                name: 'connectionName',
+                label: 'Connection name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newKeyToken',
+                label: 'New key or token',
+                type: 'password',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Switch',
+          schema: {
+            fields: [
+              {
+                name: 'oldKeyStops',
+                label: 'Old key stops after how many hours',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 72,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

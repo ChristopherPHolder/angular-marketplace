@@ -1,32 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CalendarStore } from '@marketplace/content/calendar/data-access';
+import { ARTICLE_VIEWS } from '@marketplace/entities/article/ui';
 
-/**
- * When what gets published.
- * Only for people with `content.calendar.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** When what gets published. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('content/calendar'),
-      permissionGuard('content.calendar.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Content calendar',
-        resolve: { page: pageLayout('content/calendar/content-calendar') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/content/calendar/feature-content-calendar'
-            )
-          ).ContentCalendarPage,
-      },
-    ],
+    domain: 'content/calendar',
+    access: 'permission',
+    store: CalendarStore,
+    views: ARTICLE_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'content-calendar',
+      title: 'Content calendar',
+      intro: 'What is planned, what is late, and what went out.',
+      notes: [
+        {
+          heading: 'A good rhythm',
+          text: 'Two pieces a week that are kept beat five that slip.',
+        },
+      ],
+    },
+  ],
+);

@@ -81,7 +81,7 @@ describe('a conversation over the page', () => {
       HTMLElement,
     );
 
-    TestBed.inject(ConversationRepositoryFake).setConversations([
+    TestBed.inject(ConversationRepositoryFake).set([
       { ...TALK, messages: [...TALK.messages, say('2', 'And it works.')] },
     ]);
     realtime.emit('changed', { kind: 'conversation', id: TALK.id });
@@ -232,14 +232,13 @@ describe('a conversation over the page', () => {
     unread: 0,
   });
 
-  const conversations = () =>
-    TestBed.inject(ConversationRepositoryFake).getConversations();
+  const conversations = () => TestBed.inject(ConversationRepositoryFake).all();
   const writing = () => screen.findByRole('textbox', { name: 'Your message' });
 
   async function expectOffers() {
     const fake = TestBed.inject(OfferRepositoryFake);
-    await expect.poll(() => fake.getOffers().length).toBe(1);
-    return fake.getOffers();
+    await expect.poll(() => fake.all().length).toBe(1);
+    return fake.all();
   }
 
   function openPage(seed: MessagesSeed = {}): void {

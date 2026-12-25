@@ -1,8 +1,0 @@
-{
-  "name": "planning-supply",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/planning/supply",
-  "prefix": "planning",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:planning"]
-}

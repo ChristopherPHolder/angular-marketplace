@@ -1,50 +1,25 @@
 # documents
 
-One library with these parts. Import each by its own path, such as `@marketplace/documents/home/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/documents/clauses/data-access`.
 
-- `home/feature-shell`: Write, sign and keep contracts and papers (home). The routes.
-- `home/feature-documents-home`: Write, sign and keep contracts and papers (home). The "documents home" page.
-- `home/data-access`: Write, sign and keep contracts and papers (home). Loads, keeps and changes it.
-- `library/feature-shell`: Write, sign and keep contracts and papers (library). The routes.
-- `library/feature-documents`: Write, sign and keep contracts and papers (library). The "documents" page.
-- `library/feature-document-viewer`: Write, sign and keep contracts and papers (library). The "document viewer" page.
-- `library/feature-compare-documents`: Write, sign and keep contracts and papers (library). The "compare documents" page.
-- `library/data-access`: Write, sign and keep contracts and papers (library). Loads, keeps and changes it.
-- `contracts/feature-shell`: Write, sign and keep contracts and papers (contracts). The routes.
-- `contracts/feature-contracts`: Write, sign and keep contracts and papers (contracts). The "contracts" page.
-- `contracts/feature-contract`: Write, sign and keep contracts and papers (contracts). The "contract" page.
-- `contracts/feature-contract-editor`: Write, sign and keep contracts and papers (contracts). The "contract editor" page.
-- `contracts/widget-contracts-that-end-soon`: Write, sign and keep contracts and papers (contracts). The "contracts that end soon" widget.
-- `contracts/data-access`: Write, sign and keep contracts and papers (contracts). Loads, keeps and changes it.
-- `clauses/feature-shell`: Write, sign and keep contracts and papers (clauses). The routes.
-- `clauses/feature-clauses`: Write, sign and keep contracts and papers (clauses). The "clauses" page.
-- `clauses/feature-clause-editor`: Write, sign and keep contracts and papers (clauses). The "clause editor" page.
 - `clauses/data-access`: Write, sign and keep contracts and papers (clauses). Loads, keeps and changes it.
-- `templates/feature-shell`: Write, sign and keep contracts and papers (templates). The routes.
-- `templates/feature-document-templates`: Write, sign and keep contracts and papers (templates). The "document templates" page.
-- `templates/feature-template-editor`: Write, sign and keep contracts and papers (templates). The "template editor" page.
-- `templates/feature-fill-in-a-template`: Write, sign and keep contracts and papers (templates). The "fill in a template" page.
-- `templates/data-access`: Write, sign and keep contracts and papers (templates). Loads, keeps and changes it.
-- `signing/feature-shell`: Write, sign and keep contracts and papers (signing). The routes.
-- `signing/feature-sign`: Write, sign and keep contracts and papers (signing). The "sign" page.
-- `signing/feature-signing-order`: Write, sign and keep contracts and papers (signing). The "signing order" page.
-- `signing/feature-signing-status`: Write, sign and keep contracts and papers (signing). The "signing status" page.
-- `signing/data-access`: Write, sign and keep contracts and papers (signing). Loads, keeps and changes it.
-- `negotiation/feature-shell`: Write, sign and keep contracts and papers (negotiation). The routes.
-- `negotiation/feature-negotiation`: Write, sign and keep contracts and papers (negotiation). The "negotiation" page.
-- `negotiation/feature-suggest-a-change`: Write, sign and keep contracts and papers (negotiation). The "suggest a change" page.
-- `negotiation/data-access`: Write, sign and keep contracts and papers (negotiation). Loads, keeps and changes it.
-- `data-rooms/feature-shell`: Write, sign and keep contracts and papers (data rooms). The routes.
-- `data-rooms/feature-data-rooms`: Write, sign and keep contracts and papers (data rooms). The "data rooms" page.
-- `data-rooms/feature-data-room`: Write, sign and keep contracts and papers (data rooms). The "data room" page.
-- `data-rooms/feature-set-up-a-data-room`: Write, sign and keep contracts and papers (data rooms). The "set up a data room" page.
+- `clauses/feature-shell`: Write, sign and keep contracts and papers (clauses). The routes.
+- `contracts/data-access`: Write, sign and keep contracts and papers (contracts). Loads, keeps and changes it.
+- `contracts/feature-shell`: Write, sign and keep contracts and papers (contracts). The routes.
 - `data-rooms/data-access`: Write, sign and keep contracts and papers (data rooms). Loads, keeps and changes it.
-- `scanning/feature-shell`: Write, sign and keep contracts and papers (scanning). The routes.
-- `scanning/feature-scan-papers`: Write, sign and keep contracts and papers (scanning). The "scan papers" page.
-- `scanning/feature-sort-papers`: Write, sign and keep contracts and papers (scanning). The "sort papers" page.
-- `scanning/data-access`: Write, sign and keep contracts and papers (scanning). Loads, keeps and changes it.
-- `labels/feature-shell`: Write, sign and keep contracts and papers (labels). The routes.
-- `labels/feature-label-layouts`: Write, sign and keep contracts and papers (labels). The "label layouts" page.
-- `labels/feature-label-designer`: Write, sign and keep contracts and papers (labels). The "label designer" page.
+- `data-rooms/feature-shell`: Write, sign and keep contracts and papers (data rooms). The routes.
+- `home/data-access`: Write, sign and keep contracts and papers (home). Loads, keeps and changes it.
+- `home/feature-shell`: Write, sign and keep contracts and papers (home). The routes.
 - `labels/data-access`: Write, sign and keep contracts and papers (labels). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `labels/feature-shell`: Write, sign and keep contracts and papers (labels). The routes.
+- `library/data-access`: Write, sign and keep contracts and papers (library). Loads, keeps and changes it.
+- `library/feature-shell`: Write, sign and keep contracts and papers (library). The routes.
+- `negotiation/data-access`: Write, sign and keep contracts and papers (negotiation). Loads, keeps and changes it.
+- `negotiation/feature-shell`: Write, sign and keep contracts and papers (negotiation). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `scanning/data-access`: Write, sign and keep contracts and papers (scanning). Loads, keeps and changes it.
+- `scanning/feature-shell`: Write, sign and keep contracts and papers (scanning). The routes.
+- `signing/data-access`: Write, sign and keep contracts and papers (signing). Loads, keeps and changes it.
+- `signing/feature-shell`: Write, sign and keep contracts and papers (signing). The routes.
+- `templates/data-access`: Write, sign and keep contracts and papers (templates). Loads, keeps and changes it.
+- `templates/feature-shell`: Write, sign and keep contracts and papers (templates). The routes.

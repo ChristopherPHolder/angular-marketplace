@@ -1,51 +1,26 @@
 # stores
 
-One library with these parts. Import each by its own path, such as `@marketplace/stores/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/stores/appointments/data-access`.
 
-- `today/feature-shell`: Sell across the counter (today). The routes.
-- `today/feature-store-today`: Sell across the counter (today). The "store today" page.
-- `today/widget-store-sales`: Sell across the counter (today). The "store sales" widget.
-- `today/data-access`: Sell across the counter (today). Loads, keeps and changes it.
-- `directory/feature-shell`: Sell across the counter (directory). The routes.
-- `directory/feature-stores`: Sell across the counter (directory). The "stores" page.
-- `directory/feature-store`: Sell across the counter (directory). The "store" page.
-- `directory/feature-edit-a-store`: Sell across the counter (directory). The "edit a store" page.
-- `directory/widget-store-status`: Sell across the counter (directory). The "store status" widget.
-- `directory/data-access`: Sell across the counter (directory). Loads, keeps and changes it.
-- `counter/feature-shell`: Sell across the counter (counter). The routes.
-- `counter/feature-counter`: Sell across the counter (counter). The "counter" page.
-- `counter/feature-take-a-payment`: Sell across the counter (counter). The "take a payment" page.
-- `counter/feature-receipt`: Sell across the counter (counter). The "receipt" page.
-- `counter/widget-last-receipts`: Sell across the counter (counter). The "last receipts" widget.
-- `counter/data-access`: Sell across the counter (counter). Loads, keeps and changes it.
-- `tills/feature-shell`: Sell across the counter (tills). The routes.
-- `tills/feature-tills`: Sell across the counter (tills). The "tills" page.
-- `tills/feature-till`: Sell across the counter (tills). The "till" page.
-- `tills/feature-close-the-till`: Sell across the counter (tills). The "close the till" page.
-- `tills/data-access`: Sell across the counter (tills). Loads, keeps and changes it.
-- `pickup-desk/feature-shell`: Sell across the counter (pickup desk). The routes.
-- `pickup-desk/feature-orders-to-pick-up`: Sell across the counter (pickup desk). The "orders to pick up" page.
-- `pickup-desk/feature-hand-over-an-order`: Sell across the counter (pickup desk). The "hand over an order" page.
-- `pickup-desk/data-access`: Sell across the counter (pickup desk). Loads, keeps and changes it.
-- `counter-returns/feature-shell`: Sell across the counter (counter returns). The routes.
-- `counter-returns/feature-returns-at-the-counter`: Sell across the counter (counter returns). The "returns at the counter" page.
-- `counter-returns/feature-take-back-an-item`: Sell across the counter (counter returns). The "take back an item" page.
-- `counter-returns/data-access`: Sell across the counter (counter returns). Loads, keeps and changes it.
-- `store-stock/feature-shell`: Sell across the counter (store stock). The routes.
-- `store-stock/feature-stock-in-this-store`: Sell across the counter (store stock). The "stock in this store" page.
-- `store-stock/feature-ask-another-store`: Sell across the counter (store stock). The "ask another store" page.
-- `store-stock/data-access`: Sell across the counter (store stock). Loads, keeps and changes it.
-- `appointments/feature-shell`: Sell across the counter (appointments). The routes.
-- `appointments/feature-store-appointments`: Sell across the counter (appointments). The "store appointments" page.
-- `appointments/feature-store-appointment`: Sell across the counter (appointments). The "store appointment" page.
-- `appointments/widget-next-appointments`: Sell across the counter (appointments). The "next appointments" widget.
 - `appointments/data-access`: Sell across the counter (appointments). Loads, keeps and changes it.
-- `price-tags/feature-shell`: Sell across the counter (price tags). The routes.
-- `price-tags/feature-price-tags`: Sell across the counter (price tags). The "price tags" page.
-- `price-tags/feature-print-price-tags`: Sell across the counter (price tags). The "print price tags" page.
-- `price-tags/data-access`: Sell across the counter (price tags). Loads, keeps and changes it.
-- `comparison/feature-shell`: Sell across the counter (comparison). The routes.
-- `comparison/feature-stores-compared`: Sell across the counter (comparison). The "stores compared" page.
-- `comparison/widget-best-stores`: Sell across the counter (comparison). The "best stores" widget.
+- `appointments/feature-shell`: Sell across the counter (appointments). The routes.
+- `appointments/widget-next-appointments`: Sell across the counter (appointments). The "next appointments" widget.
 - `comparison/data-access`: Sell across the counter (comparison). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `comparison/feature-shell`: Sell across the counter (comparison). The routes.
+- `counter-returns/data-access`: Sell across the counter (counter returns). Loads, keeps and changes it.
+- `counter-returns/feature-shell`: Sell across the counter (counter returns). The routes.
+- `counter/data-access`: Sell across the counter (counter). Loads, keeps and changes it.
+- `counter/feature-shell`: Sell across the counter (counter). The routes.
+- `directory/data-access`: Sell across the counter (directory). Loads, keeps and changes it.
+- `directory/feature-shell`: Sell across the counter (directory). The routes.
+- `pickup-desk/data-access`: Sell across the counter (pickup desk). Loads, keeps and changes it.
+- `pickup-desk/feature-shell`: Sell across the counter (pickup desk). The routes.
+- `price-tags/data-access`: Sell across the counter (price tags). Loads, keeps and changes it.
+- `price-tags/feature-shell`: Sell across the counter (price tags). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `store-stock/data-access`: Sell across the counter (store stock). Loads, keeps and changes it.
+- `store-stock/feature-shell`: Sell across the counter (store stock). The routes.
+- `tills/data-access`: Sell across the counter (tills). Loads, keeps and changes it.
+- `tills/feature-shell`: Sell across the counter (tills). The routes.
+- `today/data-access`: Sell across the counter (today). Loads, keeps and changes it.
+- `today/feature-shell`: Sell across the counter (today). The routes.

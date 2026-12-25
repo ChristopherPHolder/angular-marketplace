@@ -1,39 +1,55 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { NegotiationStore } from '@marketplace/documents/negotiation/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Agreeing on the wording together.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Agreeing on the wording together. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('documents/negotiation'), signedInGuard],
-    children: [
-      {
-        path: 'suggest-a-change',
-        title: 'Suggest a change',
-        resolve: { page: pageLayout('documents/negotiation/suggest-a-change') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/documents/negotiation/feature-suggest-a-change'
-            )
-          ).SuggestAChangePage,
-      },
-      {
-        path: ':id',
-        title: 'Negotiation',
-        resolve: { page: pageLayout('documents/negotiation/negotiation') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/documents/negotiation/feature-negotiation'
-            )
-          ).NegotiationPage,
-      },
-    ],
+    domain: 'documents/negotiation',
+    access: 'signed-in',
+    store: NegotiationStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'detail',
+      name: 'negotiation',
+      title: 'Negotiation',
+    },
+    {
+      page: 'ask',
+      name: 'suggest-a-change',
+      title: 'Suggest a change',
+      intro: 'Show the old words, write yours, and say why.',
+      submit: 'Suggest it',
+      done: 'Your suggestion is sent. The other side sees it next to the old words.',
+      steps: [
+        {
+          name: 'Change',
+          schema: {
+            fields: [
+              {
+                name: 'whichPart',
+                label: 'Which part?',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'wording',
+                label: 'Your wording',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'why', label: 'Why?', type: 'long-text', required: true },
+              {
+                name: 'condition',
+                label: 'It is a condition for you',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

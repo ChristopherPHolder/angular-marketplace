@@ -1,42 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { InstalledAppsStore } from '@marketplace/developers/installed-apps/data-access';
+import { INSTALLED_APP_VIEWS } from '@marketplace/entities/installed-app/ui';
 
-/**
- * Apps that work in your account.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Apps that work in your account. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('developers/installed-apps'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Installed apps',
-        resolve: {
-          page: pageLayout('developers/installed-apps/installed-apps'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/developers/installed-apps/feature-installed-apps'
-            )
-          ).InstalledAppsPage,
-      },
-      {
-        path: 'app-settings/:id',
-        title: 'App settings',
-        resolve: { page: pageLayout('developers/installed-apps/app-settings') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/developers/installed-apps/feature-app-settings'
-            )
-          ).AppSettingsPage,
-      },
-    ],
+    domain: 'developers/installed-apps',
+    access: 'signed-in',
+    store: InstalledAppsStore,
+    views: INSTALLED_APP_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'installed-apps',
+      title: 'Installed apps',
+      intro: 'What runs in your account, and which asks for more.',
+    },
+    {
+      page: 'detail',
+      name: 'app-settings',
+      title: 'App settings',
+    },
+  ],
+);

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPriceAlertOptions } from './price-alert-options';
 
 /** What the studio asks about “Price alert”. */
-export const pricealertSettings = widgetSettings(readPriceAlertOptions, [
+export const priceAlertSettings = widgetSettings(readPriceAlertOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'What it says above the form', type: 'text' },
   { name: 'submit', label: 'Text of the button', type: 'text' },

@@ -1,52 +1,26 @@
 # staff
 
-One library with these parts. Import each by its own path, such as `@marketplace/staff/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/staff/absences/data-access`.
 
-- `today/feature-shell`: Plan the work and look after the team (today). The routes.
-- `today/feature-my-work-day`: Plan the work and look after the team (today). The "my work day" page.
-- `today/widget-my-next-shift`: Plan the work and look after the team (today). The "my next shift" widget.
-- `today/data-access`: Plan the work and look after the team (today). Loads, keeps and changes it.
-- `shifts/feature-shell`: Plan the work and look after the team (shifts). The routes.
-- `shifts/feature-shift-plan`: Plan the work and look after the team (shifts). The "shift plan" page.
-- `shifts/feature-shift`: Plan the work and look after the team (shifts). The "shift" page.
-- `shifts/feature-plan-a-shift`: Plan the work and look after the team (shifts). The "plan a shift" page.
-- `shifts/data-access`: Plan the work and look after the team (shifts). Loads, keeps and changes it.
-- `swaps/feature-shell`: Plan the work and look after the team (swaps). The routes.
-- `swaps/feature-shifts-to-swap`: Plan the work and look after the team (swaps). The "shifts to swap" page.
-- `swaps/feature-offer-a-shift`: Plan the work and look after the team (swaps). The "offer a shift" page.
-- `swaps/data-access`: Plan the work and look after the team (swaps). Loads, keeps and changes it.
-- `time-clock/feature-shell`: Plan the work and look after the team (time clock). The routes.
-- `time-clock/feature-my-hours`: Plan the work and look after the team (time clock). The "my hours" page.
-- `time-clock/feature-correct-my-hours`: Plan the work and look after the team (time clock). The "correct my hours" page.
-- `time-clock/widget-clock-in`: Plan the work and look after the team (time clock). The "clock in" widget.
-- `time-clock/data-access`: Plan the work and look after the team (time clock). Loads, keeps and changes it.
-- `absences/feature-shell`: Plan the work and look after the team (absences). The routes.
-- `absences/feature-absences`: Plan the work and look after the team (absences). The "absences" page.
-- `absences/feature-absence`: Plan the work and look after the team (absences). The "absence" page.
-- `absences/feature-ask-for-time-off`: Plan the work and look after the team (absences). The "ask for time off" page.
-- `absences/widget-days-off-left`: Plan the work and look after the team (absences). The "days off left" widget.
 - `absences/data-access`: Plan the work and look after the team (absences). Loads, keeps and changes it.
-- `training/feature-shell`: Plan the work and look after the team (training). The routes.
-- `training/feature-courses`: Plan the work and look after the team (training). The "courses" page.
-- `training/feature-course`: Plan the work and look after the team (training). The "course" page.
-- `training/data-access`: Plan the work and look after the team (training). Loads, keeps and changes it.
-- `tasks/feature-shell`: Plan the work and look after the team (tasks). The routes.
-- `tasks/feature-my-tasks`: Plan the work and look after the team (tasks). The "my tasks" page.
-- `tasks/feature-task`: Plan the work and look after the team (tasks). The "task" page.
-- `tasks/feature-hand-out-a-task`: Plan the work and look after the team (tasks). The "hand out a task" page.
-- `tasks/widget-my-tasks`: Plan the work and look after the team (tasks). The "my tasks" widget.
-- `tasks/data-access`: Plan the work and look after the team (tasks). Loads, keeps and changes it.
-- `handbook/feature-shell`: Plan the work and look after the team (handbook). The routes.
-- `handbook/feature-handbook`: Plan the work and look after the team (handbook). The "handbook" page.
-- `handbook/feature-handbook-page`: Plan the work and look after the team (handbook). The "handbook page" page.
-- `handbook/data-access`: Plan the work and look after the team (handbook). Loads, keeps and changes it.
-- `colleagues/feature-shell`: Plan the work and look after the team (colleagues). The routes.
-- `colleagues/feature-colleagues`: Plan the work and look after the team (colleagues). The "colleagues" page.
-- `colleagues/feature-colleague`: Plan the work and look after the team (colleagues). The "colleague" page.
+- `absences/feature-shell`: Plan the work and look after the team (absences). The routes.
 - `colleagues/data-access`: Plan the work and look after the team (colleagues). Loads, keeps and changes it.
-- `first-days/feature-shell`: Plan the work and look after the team (first days). The routes.
-- `first-days/feature-first-days`: Plan the work and look after the team (first days). The "first days" page.
-- `first-days/feature-first-days-plan`: Plan the work and look after the team (first days). The "first days plan" page.
-- `first-days/widget-first-days-progress`: Plan the work and look after the team (first days). The "first days progress" widget.
+- `colleagues/feature-shell`: Plan the work and look after the team (colleagues). The routes.
 - `first-days/data-access`: Plan the work and look after the team (first days). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `first-days/feature-shell`: Plan the work and look after the team (first days). The routes.
+- `handbook/data-access`: Plan the work and look after the team (handbook). Loads, keeps and changes it.
+- `handbook/feature-shell`: Plan the work and look after the team (handbook). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `shifts/data-access`: Plan the work and look after the team (shifts). Loads, keeps and changes it.
+- `shifts/feature-shell`: Plan the work and look after the team (shifts). The routes.
+- `swaps/data-access`: Plan the work and look after the team (swaps). Loads, keeps and changes it.
+- `swaps/feature-shell`: Plan the work and look after the team (swaps). The routes.
+- `tasks/data-access`: Plan the work and look after the team (tasks). Loads, keeps and changes it.
+- `tasks/feature-shell`: Plan the work and look after the team (tasks). The routes.
+- `time-clock/data-access`: Plan the work and look after the team (time clock). Loads, keeps and changes it.
+- `time-clock/feature-shell`: Plan the work and look after the team (time clock). The routes.
+- `time-clock/widget-clock-in`: Plan the work and look after the team (time clock). The "clock in" widget.
+- `today/data-access`: Plan the work and look after the team (today). Loads, keeps and changes it.
+- `today/feature-shell`: Plan the work and look after the team (today). The routes.
+- `training/data-access`: Plan the work and look after the team (training). Loads, keeps and changes it.
+- `training/feature-shell`: Plan the work and look after the team (training). The routes.

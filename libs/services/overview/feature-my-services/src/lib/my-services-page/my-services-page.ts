@@ -18,7 +18,7 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
 import { List, ListItem } from '@marketplace/design-system/list';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { isBookingOpen } from '@marketplace/entities/booking/model';
+import { BOOKING_KIND } from '@marketplace/entities/booking/model';
 import { QUOTE_KIND_OPTIONS, Quote } from '@marketplace/entities/quote/model';
 import {
   OverviewStore,
@@ -27,8 +27,8 @@ import {
 } from '@marketplace/services/overview/data-access';
 import { OfferLine } from '@marketplace/services/overview/ui';
 import { RentalLine } from '../rental-line/rental-line';
-import { VisitLine } from '../visit-line/visit-line';
 import { SERVICE_STARTS } from '../service-starts';
+import { VisitLine } from '../visit-line/visit-line';
 
 /** Everything somebody asked for around what they buy, by what it needs from them. */
 @Component({
@@ -102,7 +102,7 @@ export class MyServicesPage {
   );
   protected readonly planned = computed(() =>
     this.visits().filter(
-      (one) => isBookingOpen(one) && one.endsAt > this.now.toISOString(),
+      (one) => BOOKING_KIND.isOpen(one) && one.endsAt > this.now.toISOString(),
     ),
   );
   /** Visits that took place have a report. The last one comes first. */

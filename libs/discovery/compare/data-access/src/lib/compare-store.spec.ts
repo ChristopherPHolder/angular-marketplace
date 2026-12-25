@@ -66,7 +66,7 @@ describe(CompareStore, () => {
         provideListingRepositoryFake(),
       ],
     });
-    TestBed.inject(ListingRepositoryFake).setListings(listingMother.list(6));
+    TestBed.inject(ListingRepositoryFake).set(listingMother.list(6));
     return TestBed.inject(CompareStore);
   }
 });

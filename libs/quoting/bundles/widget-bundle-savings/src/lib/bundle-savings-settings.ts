@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readBundleSavingsOptions } from './bundle-savings-options';
 
 /** What the studio asks about “Bundle savings”. */
-export const bundlesavingsSettings = widgetSettings(readBundleSavingsOptions, [
+export const bundleSavingsSettings = widgetSettings(readBundleSavingsOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'single',

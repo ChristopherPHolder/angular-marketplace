@@ -1,11 +1,9 @@
 import { inputBinding, outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen, within } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import { orderTitle } from '@marketplace/entities/order/model';
+import { ORDER_KIND } from '@marketplace/entities/order/model';
 import {
   OrderRepositoryFake,
   orderMother,
@@ -14,6 +12,8 @@ import {
   HistorySeed,
   provideHistoryFakes,
 } from '@marketplace/orders/history/testing';
+import { screen, within } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { LatestOrderOptions } from '../latest-order-options';
 import { LatestOrderSettings } from '../latest-order-settings/latest-order-settings';
 import { LatestOrderWidget } from '../latest-order-widget/latest-order-widget';
@@ -39,7 +39,7 @@ describe(LatestOrderWidget, () => {
     );
 
     await expect
-      .poll(() => repository.getOrders())
+      .poll(() => repository.all())
       .toMatchObject([{ status: 'delivered' }]);
   });
 
@@ -75,7 +75,7 @@ describe(LatestOrderWidget, () => {
     mountLatestOrder();
 
     expect(
-      (await screen.findAllByText(orderTitle(order))).length,
+      (await screen.findAllByText(ORDER_KIND.titleOf(order))).length,
     ).toBeGreaterThan(0);
   });
 

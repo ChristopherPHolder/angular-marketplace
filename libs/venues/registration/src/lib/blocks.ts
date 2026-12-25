@@ -8,24 +8,18 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'venues',
       about: 'What happens today, and what still needs somebody.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/events',
       label: 'Events',
       area: 'venues',
       about: 'Events from the first idea to the last guest.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/halls',
       label: 'Halls',
       area: 'venues',
       about: 'Where people sit and stand.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/price-plans',
@@ -33,7 +27,6 @@ export const blocks: AreaBlocks = {
       area: 'venues',
       about: 'What each place costs.',
       uses: ['venues/halls', 'venues/events'],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/holds',
@@ -41,7 +34,6 @@ export const blocks: AreaBlocks = {
       area: 'venues',
       about: 'Places nobody can buy yet.',
       uses: ['venues/halls', 'venues/events'],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/guest-lists',
@@ -49,7 +41,6 @@ export const blocks: AreaBlocks = {
       area: 'venues',
       about: 'People who come without paying.',
       uses: ['venues/events'],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/box-office',
@@ -57,7 +48,6 @@ export const blocks: AreaBlocks = {
       area: 'venues',
       about: 'Selling where people stand in front of you.',
       uses: ['venues/halls', 'venues/events'],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/entry',
@@ -65,7 +55,6 @@ export const blocks: AreaBlocks = {
       area: 'venues',
       about: 'Letting people in, each ticket once.',
       uses: ['venues/events'],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/programs',
@@ -73,7 +62,6 @@ export const blocks: AreaBlocks = {
       area: 'venues',
       about: 'What happens when, and on which stage.',
       uses: ['venues/events'],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/speakers',
@@ -81,7 +69,6 @@ export const blocks: AreaBlocks = {
       area: 'venues',
       about: 'Who is on stage.',
       uses: ['venues/events'],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/crew',
@@ -89,7 +76,6 @@ export const blocks: AreaBlocks = {
       area: 'venues',
       about: 'Who works at an event.',
       uses: ['venues/events'],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/exhibitors',
@@ -97,7 +83,6 @@ export const blocks: AreaBlocks = {
       area: 'venues',
       about: 'Companies with a stand.',
       uses: ['venues/halls'],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/seasons',
@@ -105,7 +90,6 @@ export const blocks: AreaBlocks = {
       area: 'venues',
       about: 'One ticket for many evenings.',
       uses: ['venues/events'],
-      isAlwaysOn: false,
     },
     {
       name: 'venues/resale',
@@ -113,7 +97,6 @@ export const blocks: AreaBlocks = {
       area: 'venues',
       about: 'Tickets from one visitor to the next, at a fair price.',
       uses: ['venues/events'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -123,7 +106,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/home',
       path: 'venues/home',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'venues/events/events',
@@ -131,7 +113,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/events',
       path: 'venues/events',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'venues/events/event-page',
@@ -140,7 +121,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/events/event-page',
       about: 'venue-events',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'venues/events/plan-an-event',
@@ -148,7 +128,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/events',
       path: 'venues/events/plan-an-event',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'venues/halls/halls',
@@ -156,7 +135,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/halls',
       path: 'venues/halls',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'venues/halls/hall',
@@ -165,7 +143,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/halls/hall',
       about: 'venues',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'venues/halls/seating-plan-editor',
@@ -174,7 +151,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/halls/seating-plan-editor',
       about: 'venues',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'venues/price-plans/price-plans',
@@ -182,7 +158,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/price-plans',
       path: 'venues/price-plans',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'venues/price-plans/price-plan-editor',
@@ -191,7 +166,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/price-plans/price-plan-editor',
       about: 'venue-events',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'venues/holds/held-places',
@@ -199,7 +173,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/holds',
       path: 'venues/holds',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'venues/holds/hold-places',
@@ -208,7 +181,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/holds/hold-places',
       about: 'venue-events',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'venues/guest-lists/guest-list',
@@ -216,7 +188,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/guest-lists',
       path: 'venues/guest-lists',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'venues/guest-lists/invite-guests',
@@ -225,7 +196,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/guest-lists/invite-guests',
       about: 'venue-events',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'venues/box-office/box-office',
@@ -233,7 +203,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/box-office',
       path: 'venues/box-office',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'venues/box-office/sell-at-the-door',
@@ -242,7 +211,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/box-office/sell-at-the-door',
       about: 'venue-events',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'venues/entry/ticket-check',
@@ -250,7 +218,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/entry',
       path: 'venues/entry',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'venues/entry/entry-gates',
@@ -258,7 +225,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/entry',
       path: 'venues/entry/entry-gates',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'venues/programs/program',
@@ -266,7 +232,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/programs',
       path: 'venues/programs',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'venues/programs/program-editor',
@@ -275,7 +240,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/programs/program-editor',
       about: 'venue-events',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'venues/speakers/speakers',
@@ -283,7 +247,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/speakers',
       path: 'venues/speakers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'venues/speakers/speaker',
@@ -292,7 +255,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/speakers/speaker',
       about: 'venue-events',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'venues/speakers/call-for-talks',
@@ -300,7 +262,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/speakers',
       path: 'venues/speakers/call-for-talks',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'venues/crew/crew-plan',
@@ -308,7 +269,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/crew',
       path: 'venues/crew',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'venues/crew/crew-briefing',
@@ -317,7 +277,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/crew/crew-briefing',
       about: 'shifts',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'venues/exhibitors/exhibitors',
@@ -325,7 +284,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/exhibitors',
       path: 'venues/exhibitors',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'venues/exhibitors/exhibitor',
@@ -334,7 +292,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/exhibitors/exhibitor',
       about: 'companies',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'venues/exhibitors/stand-planner',
@@ -343,7 +300,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/exhibitors/stand-planner',
       about: 'companies',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'venues/seasons/season-tickets',
@@ -351,7 +307,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/seasons',
       path: 'venues/seasons',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'venues/seasons/season-ticket',
@@ -360,7 +315,6 @@ export const blocks: AreaBlocks = {
       path: 'venues/seasons/season-ticket',
       about: 'seasons',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'venues/seasons/set-up-a-season-ticket',
@@ -368,7 +322,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/seasons',
       path: 'venues/seasons/set-up-a-season-ticket',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'venues/resale/tickets-for-resale',
@@ -376,7 +329,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/resale',
       path: 'venues/resale',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'venues/resale/offer-my-ticket',
@@ -384,7 +336,6 @@ export const blocks: AreaBlocks = {
       module: 'venues/resale',
       path: 'venues/resale/offer-my-ticket',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -392,30 +343,22 @@ export const blocks: AreaBlocks = {
       name: 'venues/home/tickets-sold',
       label: 'Tickets sold',
       module: 'venues/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'venues/price-plans/places-left',
       label: 'Places left',
       module: 'venues/price-plans',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'venues/entry/people-inside',
       label: 'People inside',
       module: 'venues/entry',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'venues/programs/program-today',
       label: 'Program today',
       module: 'venues/programs',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
   ],
@@ -423,6 +366,10 @@ export const blocks: AreaBlocks = {
     'venues/price-plans/places-left': () =>
       import('@marketplace/venues/price-plans/widget-places-left').then(
         (m) => m.placesLeftSettings,
+      ),
+    'venues/entry/people-inside': () =>
+      import('@marketplace/venues/entry/widget-people-inside').then(
+        (m) => m.peopleInsideSettings,
       ),
   },
 };

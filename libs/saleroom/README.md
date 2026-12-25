@@ -1,52 +1,25 @@
 # saleroom
 
-One library with these parts. Import each by its own path, such as `@marketplace/saleroom/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/saleroom/absentee-bids/data-access`.
 
-- `today/feature-shell`: Run auctions in a room and online (today). The routes.
-- `today/feature-saleroom-today`: Run auctions in a room and online (today). The "saleroom today" page.
-- `today/widget-next-sale`: Run auctions in a room and online (today). The "next sale" widget.
-- `today/data-access`: Run auctions in a room and online (today). Loads, keeps and changes it.
-- `sales/feature-shell`: Run auctions in a room and online (sales). The routes.
-- `sales/feature-auction-sales`: Run auctions in a room and online (sales). The "auction sales" page.
-- `sales/feature-auction-sale`: Run auctions in a room and online (sales). The "auction sale" page.
-- `sales/feature-plan-a-sale`: Run auctions in a room and online (sales). The "plan a sale" page.
-- `sales/widget-sale-countdown`: Run auctions in a room and online (sales). The "sale countdown" widget.
-- `sales/data-access`: Run auctions in a room and online (sales). Loads, keeps and changes it.
-- `consignments/feature-shell`: Run auctions in a room and online (consignments). The routes.
-- `consignments/feature-consignments`: Run auctions in a room and online (consignments). The "consignments" page.
-- `consignments/feature-consignment`: Run auctions in a room and online (consignments). The "consignment" page.
-- `consignments/feature-take-in-a-consignment`: Run auctions in a room and online (consignments). The "take in a consignment" page.
-- `consignments/data-access`: Run auctions in a room and online (consignments). Loads, keeps and changes it.
-- `lots/feature-shell`: Run auctions in a room and online (lots). The routes.
-- `lots/feature-lots`: Run auctions in a room and online (lots). The "lots" page.
-- `lots/feature-lot`: Run auctions in a room and online (lots). The "lot" page.
-- `lots/feature-describe-a-lot`: Run auctions in a room and online (lots). The "describe a lot" page.
-- `lots/widget-lots-without-pictures`: Run auctions in a room and online (lots). The "lots without pictures" widget.
-- `lots/data-access`: Run auctions in a room and online (lots). Loads, keeps and changes it.
-- `catalogs/feature-shell`: Run auctions in a room and online (catalogs). The routes.
-- `catalogs/feature-sale-catalogs`: Run auctions in a room and online (catalogs). The "sale catalogs" page.
-- `catalogs/feature-sale-catalog`: Run auctions in a room and online (catalogs). The "sale catalog" page.
-- `catalogs/data-access`: Run auctions in a room and online (catalogs). Loads, keeps and changes it.
-- `bidders/feature-shell`: Run auctions in a room and online (bidders). The routes.
-- `bidders/feature-bidders`: Run auctions in a room and online (bidders). The "bidders" page.
-- `bidders/feature-bidder`: Run auctions in a room and online (bidders). The "bidder" page.
-- `bidders/feature-register-to-bid`: Run auctions in a room and online (bidders). The "register to bid" page.
-- `bidders/data-access`: Run auctions in a room and online (bidders). Loads, keeps and changes it.
-- `live/feature-shell`: Run auctions in a room and online (live). The routes.
-- `live/feature-live-saleroom`: Run auctions in a room and online (live). The "live saleroom" page.
-- `live/feature-auctioneer-desk`: Run auctions in a room and online (live). The "auctioneer desk" page.
-- `live/widget-live-sale`: Run auctions in a room and online (live). The "live sale" widget.
-- `live/data-access`: Run auctions in a room and online (live). Loads, keeps and changes it.
-- `absentee-bids/feature-shell`: Run auctions in a room and online (absentee bids). The routes.
-- `absentee-bids/feature-absentee-bids`: Run auctions in a room and online (absentee bids). The "absentee bids" page.
-- `absentee-bids/feature-leave-a-bid`: Run auctions in a room and online (absentee bids). The "leave a bid" page.
 - `absentee-bids/data-access`: Run auctions in a room and online (absentee bids). Loads, keeps and changes it.
-- `settlement/feature-shell`: Run auctions in a room and online (settlement). The routes.
-- `settlement/feature-sale-results`: Run auctions in a room and online (settlement). The "sale results" page.
-- `settlement/feature-settle-a-lot`: Run auctions in a room and online (settlement). The "settle a lot" page.
+- `absentee-bids/feature-shell`: Run auctions in a room and online (absentee bids). The routes.
+- `bidders/data-access`: Run auctions in a room and online (bidders). Loads, keeps and changes it.
+- `bidders/feature-shell`: Run auctions in a room and online (bidders). The routes.
+- `catalogs/data-access`: Run auctions in a room and online (catalogs). Loads, keeps and changes it.
+- `catalogs/feature-shell`: Run auctions in a room and online (catalogs). The routes.
+- `consignments/data-access`: Run auctions in a room and online (consignments). Loads, keeps and changes it.
+- `consignments/feature-shell`: Run auctions in a room and online (consignments). The routes.
+- `live/data-access`: Run auctions in a room and online (live). Loads, keeps and changes it.
+- `live/feature-shell`: Run auctions in a room and online (live). The routes.
+- `lots/data-access`: Run auctions in a room and online (lots). Loads, keeps and changes it.
+- `lots/feature-shell`: Run auctions in a room and online (lots). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `sales/data-access`: Run auctions in a room and online (sales). Loads, keeps and changes it.
+- `sales/feature-shell`: Run auctions in a room and online (sales). The routes.
 - `settlement/data-access`: Run auctions in a room and online (settlement). Loads, keeps and changes it.
-- `unsold/feature-shell`: Run auctions in a room and online (unsold). The routes.
-- `unsold/feature-unsold-lots`: Run auctions in a room and online (unsold). The "unsold lots" page.
-- `unsold/feature-offer-after-the-sale`: Run auctions in a room and online (unsold). The "offer after the sale" page.
+- `settlement/feature-shell`: Run auctions in a room and online (settlement). The routes.
+- `today/data-access`: Run auctions in a room and online (today). Loads, keeps and changes it.
+- `today/feature-shell`: Run auctions in a room and online (today). The routes.
 - `unsold/data-access`: Run auctions in a room and online (unsold). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `unsold/feature-shell`: Run auctions in a room and online (unsold). The routes.

@@ -1,8 +1,0 @@
-{
-  "name": "treasury-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/treasury/registration/src",
-  "prefix": "treasury",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:treasury"]
-}

@@ -52,7 +52,7 @@ export class EditorStore {
 
   /** Nobody sees it yet. */
   keep(values: EditorValues): Promise<Listing> {
-    return this.inventory.publish({
+    return this.inventory.add({
       ...toListingDraft(values, this.owner()),
       status: 'draft',
     });
@@ -60,7 +60,7 @@ export class EditorStore {
 
   /** We look at everything new before it goes live. */
   async publish(values: EditorValues): Promise<Listing> {
-    const listing = await this.inventory.publish({
+    const listing = await this.inventory.add({
       ...toListingDraft(values, this.owner()),
       status: 'review',
     });
@@ -91,7 +91,7 @@ export class EditorStore {
     return sent;
   }
 
-  remove(ids: Iterable<string>): Promise<void> {
+  remove(ids: readonly string[] | ReadonlySet<string>): Promise<void> {
     return this.inventory.remove(ids);
   }
 
@@ -109,7 +109,7 @@ export class EditorStore {
     for (let start = 0; start < rows.length; start += AT_ONCE) {
       const results = await Promise.allSettled(
         rows.slice(start, start + AT_ONCE).map((values) =>
-          this.inventory.publish({
+          this.inventory.add({
             ...toListingDraft(values, this.owner()),
             status,
           }),

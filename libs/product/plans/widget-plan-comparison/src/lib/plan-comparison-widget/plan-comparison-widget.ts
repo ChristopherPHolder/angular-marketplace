@@ -1,42 +1,36 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { PlanColumns, PlanTable } from '@marketplace/core/catalog/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { PlanComparisonColumns } from '../plan-comparison-columns/plan-comparison-columns';
 import {
   PlanComparisonOptions,
   readPlanComparisonOptions,
 } from '../plan-comparison-options';
-import { PlanComparisonTable } from '../plan-comparison-table/plan-comparison-table';
 
 /** The offers side by side, with what each includes. */
 @Component({
   selector: 'product-plan-comparison-widget',
-  imports: [PlanComparisonColumns, PlanComparisonTable, TextPipe],
-  template: `@if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
-    @switch (design) {
-      @case ('table') {
-        <product-plan-comparison-table
-          [options]="options"
-          [plans]="options.plans"
-        />
-      }
-      @default {
-        <product-plan-comparison-columns [plans]="options.plans" />
-      }
-    }`,
-  styles: `
-    :host {
-      display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
-    }
-  `,
+  imports: [PlanColumns, PlanTable, WidgetFrame],
+  template: `<core-widget-frame [heading]="label ? '' : options.title"
+    ><ng-template>
+      @switch (design) {
+        @case ('table') {
+          <core-plan-table
+            [label]="options.title"
+            [plans]="options.plans"
+            per="a month"
+            action="Take this plan"
+          />
+        }
+        @default {
+          <core-plan-columns
+            [plans]="options.plans"
+            per="a month"
+            action="Take this plan"
+          />
+        }
+      }</ng-template
+  ></core-widget-frame>`,
 })
 export class PlanComparisonWidget {
   private readonly widget = injectWidget<PlanComparisonOptions>();

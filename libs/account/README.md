@@ -1,71 +1,63 @@
 # account
 
-One library with these parts. Import each by its own path, such as `@marketplace/account/access/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/account/access/data-access`.
 
-- `access/feature-shell`: Who you are and what you prefer (access). The routes.
-- `access/feature-sign-in`: Who you are and what you prefer (access). The "sign in" page.
+- `access/data-access`: Who you are and what you prefer (access). Loads, keeps and changes it.
+- `access/feature-choose-a-company`: Who you are and what you prefer (access). The "choose a company" page.
+- `access/feature-confirm-identity`: Who you are and what you prefer (access). The "confirm identity" page.
 - `access/feature-register`: Who you are and what you prefer (access). The "register" page.
 - `access/feature-reset-password`: Who you are and what you prefer (access). The "reset password" page.
+- `access/feature-shell`: Who you are and what you prefer (access). The routes.
+- `access/feature-sign-in`: Who you are and what you prefer (access). The "sign in" page.
 - `access/feature-sign-in-with-a-code`: Who you are and what you prefer (access). The "sign in with a code" page.
-- `access/feature-confirm-identity`: Who you are and what you prefer (access). The "confirm identity" page.
-- `access/feature-choose-a-company`: Who you are and what you prefer (access). The "choose a company" page.
-- `access/widget-sign-in-prompt`: Who you are and what you prefer (access). The "sign in prompt" widget.
-- `access/ui`: Who you are and what you prefer (access). How it looks.
-- `access/data-access`: Who you are and what you prefer (access). Loads, keeps and changes it.
 - `access/testing`: Who you are and what you prefer (access). Fakes and sample data for tests.
-- `profile/feature-shell`: Who you are and what you prefer (profile). The routes.
-- `profile/feature-profile`: Who you are and what you prefer (profile). The "profile" page.
-- `profile/widget-profile-completeness`: Who you are and what you prefer (profile). The "profile completeness" widget.
-- `profile/widget-account-menu`: Who you are and what you prefer (profile). The "account menu" widget.
-- `profile/data-access`: Who you are and what you prefer (profile). Loads, keeps and changes it.
-- `profile/testing`: Who you are and what you prefer (profile). Fakes and sample data for tests.
-- `addresses/feature-shell`: Who you are and what you prefer (addresses). The routes.
-- `addresses/feature-addresses`: Who you are and what you prefer (addresses). The "addresses" page.
-- `addresses/widget-address-picker`: Who you are and what you prefer (addresses). The "address picker" widget.
-- `addresses/ui`: Who you are and what you prefer (addresses). How it looks.
+- `access/ui`: Who you are and what you prefer (access). How it looks.
+- `access/widget-sign-in-prompt`: Who you are and what you prefer (access). The "sign in prompt" widget.
 - `addresses/data-access`: Who you are and what you prefer (addresses). Loads, keeps and changes it.
+- `addresses/feature-addresses`: Who you are and what you prefer (addresses). The "addresses" page.
+- `addresses/feature-shell`: Who you are and what you prefer (addresses). The routes.
 - `addresses/testing`: Who you are and what you prefer (addresses). Fakes and sample data for tests.
-- `security/feature-shell`: Who you are and what you prefer (security). The routes.
-- `security/feature-password`: Who you are and what you prefer (security). The "password" page.
-- `security/feature-two-step-sign-in`: Who you are and what you prefer (security). The "two step sign in" page.
-- `security/feature-sessions`: Who you are and what you prefer (security). The "sessions" page.
-- `security/widget-security-check`: Who you are and what you prefer (security). The "security check" widget.
-- `security/data-access`: Who you are and what you prefer (security). Loads, keeps and changes it.
-- `security/testing`: Who you are and what you prefer (security). Fakes and sample data for tests.
-- `privacy/util`: Who you are and what you prefer (privacy). Types and plain functions.
-- `privacy/feature-shell`: Who you are and what you prefer (privacy). The routes.
-- `privacy/feature-data-and-consent`: Who you are and what you prefer (privacy). The "data and consent" page.
-- `privacy/feature-download-my-data`: Who you are and what you prefer (privacy). The "download my data" page.
-- `privacy/feature-delete-account`: Who you are and what you prefer (privacy). The "delete account" page.
-- `privacy/widget-consent-banner`: Who you are and what you prefer (privacy). The "consent banner" widget.
-- `privacy/ui`: Who you are and what you prefer (privacy). How it looks.
-- `privacy/data-access`: Who you are and what you prefer (privacy). Loads, keeps and changes it.
-- `privacy/testing`: Who you are and what you prefer (privacy). Fakes and sample data for tests.
-- `preferences/feature-shell`: Who you are and what you prefer (preferences). The routes.
-- `preferences/feature-notification-settings`: Who you are and what you prefer (preferences). The "notification settings" page.
-- `preferences/feature-reading-and-display`: Who you are and what you prefer (preferences). The "reading and display" page.
-- `loyalty/util`: Who you are and what you prefer (loyalty). Types and plain functions.
-- `loyalty/feature-shell`: Who you are and what you prefer (loyalty). The routes.
+- `addresses/ui`: Who you are and what you prefer (addresses). How it looks.
+- `addresses/widget-address-picker`: Who you are and what you prefer (addresses). The "address picker" widget.
+- `loyalty/data-access`: Who you are and what you prefer (loyalty). Loads, keeps and changes it.
 - `loyalty/feature-membership`: Who you are and what you prefer (loyalty). The "membership" page.
 - `loyalty/feature-rewards`: Who you are and what you prefer (loyalty). The "rewards" page.
+- `loyalty/feature-shell`: Who you are and what you prefer (loyalty). The routes.
+- `loyalty/testing`: Who you are and what you prefer (loyalty). Fakes and sample data for tests.
+- `loyalty/ui`: Who you are and what you prefer (loyalty). How it looks.
+- `loyalty/util`: Who you are and what you prefer (loyalty). Types and plain functions.
 - `loyalty/widget-points-balance`: Who you are and what you prefer (loyalty). The "points balance" widget.
 - `loyalty/widget-reward-offer`: Who you are and what you prefer (loyalty). The "reward offer" widget.
-- `loyalty/ui`: Who you are and what you prefer (loyalty). How it looks.
-- `loyalty/data-access`: Who you are and what you prefer (loyalty). Loads, keeps and changes it.
-- `loyalty/testing`: Who you are and what you prefer (loyalty). Fakes and sample data for tests.
-- `verification/feature-shell`: Who you are and what you prefer (verification). The routes.
-- `verification/feature-identity-check`: Who you are and what you prefer (verification). The "identity check" page.
-- `verification/feature-business-check`: Who you are and what you prefer (verification). The "business check" page.
-- `verification/data-access`: Who you are and what you prefer (verification). Loads, keeps and changes it.
-- `organizations/feature-shell`: Who you are and what you prefer (organizations). The routes.
-- `organizations/feature-company-account`: Who you are and what you prefer (organizations). The "company account" page.
-- `organizations/feature-company-members`: Who you are and what you prefer (organizations). The "company members" page.
-- `organizations/feature-approvals`: Who you are and what you prefer (organizations). The "approvals" page.
-- `organizations/widget-company-switcher`: Who you are and what you prefer (organizations). The "company switcher" widget.
 - `organizations/data-access`: Who you are and what you prefer (organizations). Loads, keeps and changes it.
-- `organizations/testing`: Who you are and what you prefer (organizations). Fakes and sample data for tests.
-- `referrals/feature-shell`: Who you are and what you prefer (referrals). The routes.
-- `referrals/feature-invite-friends`: Who you are and what you prefer (referrals). The "invite friends" page.
-- `referrals/widget-referral-banner`: Who you are and what you prefer (referrals). The "referral banner" widget.
+- `organizations/feature-shell`: Who you are and what you prefer (organizations). The routes.
+- `organizations/widget-company-switcher`: Who you are and what you prefer (organizations). The "company switcher" widget.
+- `preferences/feature-notification-settings`: Who you are and what you prefer (preferences). The "notification settings" page.
+- `preferences/feature-reading-and-display`: Who you are and what you prefer (preferences). The "reading and display" page.
+- `preferences/feature-shell`: Who you are and what you prefer (preferences). The routes.
+- `privacy/data-access`: Who you are and what you prefer (privacy). Loads, keeps and changes it.
+- `privacy/feature-data-and-consent`: Who you are and what you prefer (privacy). The "data and consent" page.
+- `privacy/feature-delete-account`: Who you are and what you prefer (privacy). The "delete account" page.
+- `privacy/feature-download-my-data`: Who you are and what you prefer (privacy). The "download my data" page.
+- `privacy/feature-shell`: Who you are and what you prefer (privacy). The routes.
+- `privacy/testing`: Who you are and what you prefer (privacy). Fakes and sample data for tests.
+- `privacy/ui`: Who you are and what you prefer (privacy). How it looks.
+- `privacy/util`: Who you are and what you prefer (privacy). Types and plain functions.
+- `privacy/widget-consent-banner`: Who you are and what you prefer (privacy). The "consent banner" widget.
+- `profile/data-access`: Who you are and what you prefer (profile). Loads, keeps and changes it.
+- `profile/feature-profile`: Who you are and what you prefer (profile). The "profile" page.
+- `profile/feature-shell`: Who you are and what you prefer (profile). The routes.
+- `profile/testing`: Who you are and what you prefer (profile). Fakes and sample data for tests.
+- `profile/widget-account-menu`: Who you are and what you prefer (profile). The "account menu" widget.
+- `profile/widget-profile-completeness`: Who you are and what you prefer (profile). The "profile completeness" widget.
 - `referrals/data-access`: Who you are and what you prefer (referrals). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `referrals/feature-shell`: Who you are and what you prefer (referrals). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `security/data-access`: Who you are and what you prefer (security). Loads, keeps and changes it.
+- `security/feature-password`: Who you are and what you prefer (security). The "password" page.
+- `security/feature-sessions`: Who you are and what you prefer (security). The "sessions" page.
+- `security/feature-shell`: Who you are and what you prefer (security). The routes.
+- `security/feature-two-step-sign-in`: Who you are and what you prefer (security). The "two step sign in" page.
+- `security/testing`: Who you are and what you prefer (security). Fakes and sample data for tests.
+- `security/widget-security-check`: Who you are and what you prefer (security). The "security check" widget.
+- `verification/data-access`: Who you are and what you prefer (verification). Loads, keeps and changes it.
+- `verification/feature-shell`: Who you are and what you prefer (verification). The routes.

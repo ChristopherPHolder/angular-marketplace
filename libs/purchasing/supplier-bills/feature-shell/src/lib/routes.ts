@@ -1,47 +1,75 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SupplierBillsStore } from '@marketplace/purchasing/supplier-bills/data-access';
+import { INVOICE_VIEWS } from '@marketplace/entities/invoice/ui';
 
-/**
- * What suppliers charge.
- * Only for people with `purchasing.supplier-bills.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What suppliers charge. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('purchasing/supplier-bills'),
-      permissionGuard('purchasing.supplier-bills.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Supplier bills',
-        resolve: {
-          page: pageLayout('purchasing/supplier-bills/supplier-bills'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchasing/supplier-bills/feature-supplier-bills'
-            )
-          ).SupplierBillsPage,
-      },
-      {
-        path: 'check-a-supplier-bill',
-        title: 'Check a supplier bill',
-        resolve: {
-          page: pageLayout('purchasing/supplier-bills/check-a-supplier-bill'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchasing/supplier-bills/feature-check-a-supplier-bill'
-            )
-          ).CheckASupplierBillPage,
-      },
-    ],
+    domain: 'purchasing/supplier-bills',
+    access: 'permission',
+    store: SupplierBillsStore,
+    views: INVOICE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'supplier-bills',
+      title: 'Supplier bills',
+      intro: 'Bills by due date, with the overdue ones marked.',
+      always: { kind: 'purchase' },
+    },
+    {
+      page: 'ask',
+      name: 'check-a-supplier-bill',
+      title: 'Check a supplier bill',
+      intro: 'Compare it with the order and the delivery note.',
+      submit: 'Release it',
+      done: 'Released for payment.',
+      steps: [
+        {
+          name: 'Which',
+          schema: {
+            fields: [
+              {
+                name: 'billNumber',
+                label: 'Bill number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'orderNumber',
+                label: 'Order number',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Check',
+          schema: {
+            fields: [
+              {
+                name: 'amountBill',
+                label: 'Amount on the bill',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 10000000,
+              },
+              {
+                name: 'everythingMatch',
+                label: 'Does everything match?',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Yes', 'Price differs', 'Goods missing']),
+              },
+              { name: 'wrong', label: 'What is wrong', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

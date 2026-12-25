@@ -12,7 +12,7 @@ import { InventoryStore } from './inventory-store';
 describe(InventoryStore, () => {
   it('lists again after something was removed', async () => {
     const { store, listingFake } = createStore();
-    listingFake.setListings(listingMother.list(3));
+    listingFake.set(listingMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -26,7 +26,7 @@ describe(InventoryStore, () => {
   it('leaves it to us what goes live the first time', () => {
     const { store } = createStore();
     const stepsFrom = (status: ListingStatus) =>
-      store.steps(listingMother.build({ status }));
+      store.nextOf(listingMother.build({ status }));
 
     expect(stepsFrom('draft')).toEqual(['review']);
     expect(stepsFrom('review')).toEqual(['draft']);
@@ -37,22 +37,22 @@ describe(InventoryStore, () => {
   it('takes a step', async () => {
     const { store, listingFake } = createStore();
     const listing = listingMother.build({ status: 'paused' });
-    listingFake.setListings([listing]);
+    listingFake.set([listing]);
 
     await expect(store.move(listing, 'live')).resolves.toMatchObject({
       status: 'live',
     });
 
-    expect(listingFake.getListings()).toMatchObject([{ status: 'live' }]);
+    expect(listingFake.all()).toMatchObject([{ status: 'live' }]);
   });
 
   it('loads again when it hears something', async () => {
     const { store, listingFake } = createStore();
-    listingFake.setListings(listingMother.list(1));
+    listingFake.set(listingMother.list(1));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(1);
 
-    listingFake.setListings(listingMother.list(2));
+    listingFake.set(listingMother.list(2));
     TestBed.inject(Notifications).push({
       topic: 'listing.blocked',
       text: 'Something happened',
@@ -63,7 +63,7 @@ describe(InventoryStore, () => {
 
   it('changes many, each in its own way, and says which stayed', async () => {
     const { store, listingFake } = createStore();
-    listingFake.setListings(listingMother.list(2));
+    listingFake.set(listingMother.list(2));
 
     const stayed = await store.changeAll(
       new Map([
@@ -74,7 +74,7 @@ describe(InventoryStore, () => {
     );
 
     expect(stayed).toEqual(['demo:gone']);
-    expect(listingFake.getListings()).toMatchObject([
+    expect(listingFake.all()).toMatchObject([
       { quantity: 4 },
       { title: 'Another name' },
     ]);
@@ -82,11 +82,11 @@ describe(InventoryStore, () => {
 
   it('keeps the old ones on screen until the new ones are there', async () => {
     const { store, listingFake } = createStore();
-    listingFake.setListings(listingMother.list(1));
+    listingFake.set(listingMother.list(1));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(1);
 
-    listingFake.setListings(listingMother.list(2));
+    listingFake.set(listingMother.list(2));
     store.refresh();
     TestBed.tick();
 

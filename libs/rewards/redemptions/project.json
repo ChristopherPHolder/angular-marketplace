@@ -1,8 +1,0 @@
-{
-  "name": "rewards-redemptions",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/rewards/redemptions",
-  "prefix": "rewards",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:rewards"]
-}

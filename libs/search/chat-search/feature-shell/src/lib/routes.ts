@@ -1,30 +1,42 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ChatSearchStore } from '@marketplace/search/chat-search/data-access';
 
-/**
- * Searching in a conversation.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('search/chat-search')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Describe what you want',
-        resolve: {
-          page: pageLayout('search/chat-search/describe-what-you-want'),
+/** Searching in a conversation. */
+export const routes = pagesOf(
+  { domain: 'search/chat-search', store: ChatSearchStore },
+  [
+    {
+      page: 'ask',
+      name: 'describe-what-you-want',
+      title: 'Describe what you want',
+      intro:
+        'Write it the way you would say it to a friend. We turn it into a search.',
+      submit: 'Look for it',
+      done: 'We are looking. Here is what comes closest.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'In your words',
+          schema: {
+            fields: [
+              {
+                name: 'areLooking',
+                label: 'What are you looking for?',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'whatIsIt', label: 'What is it for?', type: 'text' },
+              {
+                name: 'shouldCostMost',
+                label: 'What should it cost at most?',
+                type: 'number',
+                min: 0,
+                max: 1000000,
+              },
+            ],
+          },
         },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/search/chat-search/feature-describe-what-you-want'
-            )
-          ).DescribeWhatYouWantPage,
-      },
-    ],
-  },
-];
+      ],
+    },
+  ],
+);

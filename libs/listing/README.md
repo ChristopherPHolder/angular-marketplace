@@ -1,80 +1,70 @@
 # listing
 
-One library with these parts. Import each by its own path, such as `@marketplace/listing/details/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/listing/availability/data-access`.
 
-- `details/feature-shell`: Decide whether this is the one (details). The routes.
+- `availability/data-access`: Decide whether this is the one (availability). Loads, keeps and changes it.
+- `availability/testing`: Decide whether this is the one (availability). Fakes and sample data for tests.
+- `availability/widget-availability-calendar`: Decide whether this is the one (availability). The "availability calendar" widget.
+- `availability/widget-stock-level`: Decide whether this is the one (availability). The "stock level" widget.
+- `condition/data-access`: Decide whether this is the one (condition). Loads, keeps and changes it.
+- `condition/feature-shell`: Decide whether this is the one (condition). The routes.
+- `condition/widget-condition-summary`: Decide whether this is the one (condition). The "condition summary" widget.
+- `condition/widget-inspection-badge`: Decide whether this is the one (condition). The "inspection badge" widget.
+- `details/data-access`: Decide whether this is the one (details). Loads, keeps and changes it.
 - `details/feature-listing-details`: Decide whether this is the one (details). The "listing details" page.
 - `details/feature-listing-preview`: Decide whether this is the one (details). The "listing preview" page.
+- `details/feature-shell`: Decide whether this is the one (details). The routes.
+- `details/testing`: Decide whether this is the one (details). Fakes and sample data for tests.
+- `details/widget-description`: Decide whether this is the one (details). The "description" widget.
+- `details/widget-documents`: Decide whether this is the one (details). The "documents" widget.
 - `details/widget-gallery`: Decide whether this is the one (details). The "gallery" widget.
 - `details/widget-key-facts`: Decide whether this is the one (details). The "key facts" widget.
-- `details/widget-description`: Decide whether this is the one (details). The "description" widget.
-- `details/widget-specifications`: Decide whether this is the one (details). The "specifications" widget.
-- `details/widget-documents`: Decide whether this is the one (details). The "documents" widget.
 - `details/widget-share-menu`: Decide whether this is the one (details). The "share menu" widget.
-- `details/data-access`: Decide whether this is the one (details). Loads, keeps and changes it.
-- `details/testing`: Decide whether this is the one (details). Fakes and sample data for tests.
+- `details/widget-specifications`: Decide whether this is the one (details). The "specifications" widget.
+- `history/data-access`: Decide whether this is the one (history). Loads, keeps and changes it.
 - `history/feature-shell`: Decide whether this is the one (history). The routes.
-- `history/feature-listing-history`: Decide whether this is the one (history). The "listing history" page.
+- `history/testing`: Decide whether this is the one (history). Fakes and sample data for tests.
 - `history/widget-ownership-timeline`: Decide whether this is the one (history). The "ownership timeline" widget.
 - `history/widget-service-records`: Decide whether this is the one (history). The "service records" widget.
-- `history/data-access`: Decide whether this is the one (history). Loads, keeps and changes it.
-- `history/testing`: Decide whether this is the one (history). Fakes and sample data for tests.
-- `questions/feature-shell`: Decide whether this is the one (questions). The routes.
-- `questions/feature-all-questions`: Decide whether this is the one (questions). The "all questions" page.
-- `questions/widget-questions-and-answers`: Decide whether this is the one (questions). The "questions and answers" widget.
-- `questions/widget-ask-a-question`: Decide whether this is the one (questions). The "ask a question" widget.
+- `location/data-access`: Decide whether this is the one (location). Loads, keeps and changes it.
+- `location/feature-listing-map`: Decide whether this is the one (location). The "listing map" page.
+- `location/feature-shell`: Decide whether this is the one (location). The routes.
+- `location/testing`: Decide whether this is the one (location). Fakes and sample data for tests.
+- `location/widget-distance`: Decide whether this is the one (location). The "distance" widget.
+- `location/widget-map`: Decide whether this is the one (location). The "map" widget.
+- `media/data-access`: Decide whether this is the one (media). Loads, keeps and changes it.
+- `media/feature-shell`: Decide whether this is the one (media). The routes.
+- `media/testing`: Decide whether this is the one (media). Fakes and sample data for tests.
+- `media/widget-360-view`: Decide whether this is the one (media). The "360 view" widget.
+- `media/widget-video-player`: Decide whether this is the one (media). The "video player" widget.
+- `pricing/data-access`: Decide whether this is the one (pricing). Loads, keeps and changes it.
+- `pricing/feature-shell`: Decide whether this is the one (pricing). The routes.
+- `pricing/widget-price-alert`: Decide whether this is the one (pricing). The "price alert" widget.
+- `pricing/widget-price-history`: Decide whether this is the one (pricing). The "price history" widget.
+- `pricing/widget-price-rating`: Decide whether this is the one (pricing). The "price rating" widget.
 - `questions/data-access`: Decide whether this is the one (questions). Loads, keeps and changes it.
+- `questions/feature-shell`: Decide whether this is the one (questions). The routes.
+- `questions/widget-ask-a-question`: Decide whether this is the one (questions). The "ask a question" widget.
+- `questions/widget-questions-and-answers`: Decide whether this is the one (questions). The "questions and answers" widget.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `reviews/data-access`: Decide whether this is the one (reviews). Loads, keeps and changes it.
 - `reviews/feature-shell`: Decide whether this is the one (reviews). The routes.
-- `reviews/feature-all-reviews`: Decide whether this is the one (reviews). The "all reviews" page.
-- `reviews/feature-write-a-review`: Decide whether this is the one (reviews). The "write a review" page.
+- `reviews/testing`: Decide whether this is the one (reviews). Fakes and sample data for tests.
 - `reviews/widget-rating-summary`: Decide whether this is the one (reviews). The "rating summary" widget.
 - `reviews/widget-review-list`: Decide whether this is the one (reviews). The "review list" widget.
 - `reviews/widget-review-photos`: Decide whether this is the one (reviews). The "review photos" widget.
-- `reviews/data-access`: Decide whether this is the one (reviews). Loads, keeps and changes it.
-- `reviews/testing`: Decide whether this is the one (reviews). Fakes and sample data for tests.
-- `sellers/feature-shell`: Decide whether this is the one (sellers). The routes.
+- `sellers/data-access`: Decide whether this is the one (sellers). Loads, keeps and changes it.
 - `sellers/feature-seller-profile`: Decide whether this is the one (sellers). The "seller profile" page.
-- `sellers/feature-seller-directory`: Decide whether this is the one (sellers). The "seller directory" page.
-- `sellers/widget-seller-card`: Decide whether this is the one (sellers). The "seller card" widget.
+- `sellers/feature-shell`: Decide whether this is the one (sellers). The routes.
+- `sellers/testing`: Decide whether this is the one (sellers). Fakes and sample data for tests.
 - `sellers/widget-more-from-this-seller`: Decide whether this is the one (sellers). The "more from this seller" widget.
 - `sellers/widget-seller-badges`: Decide whether this is the one (sellers). The "seller badges" widget.
-- `sellers/data-access`: Decide whether this is the one (sellers). Loads, keeps and changes it.
-- `sellers/testing`: Decide whether this is the one (sellers). Fakes and sample data for tests.
-- `pricing/feature-shell`: Decide whether this is the one (pricing). The routes.
-- `pricing/feature-price-guide`: Decide whether this is the one (pricing). The "price guide" page.
-- `pricing/widget-price-rating`: Decide whether this is the one (pricing). The "price rating" widget.
-- `pricing/widget-price-history`: Decide whether this is the one (pricing). The "price history" widget.
-- `pricing/widget-price-alert`: Decide whether this is the one (pricing). The "price alert" widget.
-- `pricing/data-access`: Decide whether this is the one (pricing). Loads, keeps and changes it.
-- `viewings/feature-shell`: Decide whether this is the one (viewings). The routes.
-- `viewings/feature-book-a-viewing`: Decide whether this is the one (viewings). The "book a viewing" page.
-- `viewings/feature-viewing`: Decide whether this is the one (viewings). The "viewing" page.
-- `viewings/widget-viewing-slots`: Decide whether this is the one (viewings). The "viewing slots" widget.
-- `viewings/widget-viewing-reminder`: Decide whether this is the one (viewings). The "viewing reminder" widget.
-- `viewings/data-access`: Decide whether this is the one (viewings). Loads, keeps and changes it.
-- `viewings/testing`: Decide whether this is the one (viewings). Fakes and sample data for tests.
-- `media/feature-shell`: Decide whether this is the one (media). The routes.
-- `media/feature-full-screen-gallery`: Decide whether this is the one (media). The "full screen gallery" page.
-- `media/widget-video-player`: Decide whether this is the one (media). The "video player" widget.
-- `media/widget-360-view`: Decide whether this is the one (media). The "360 view" widget.
-- `media/data-access`: Decide whether this is the one (media). Loads, keeps and changes it.
-- `media/testing`: Decide whether this is the one (media). Fakes and sample data for tests.
-- `condition/feature-shell`: Decide whether this is the one (condition). The routes.
-- `condition/feature-condition-report`: Decide whether this is the one (condition). The "condition report" page.
-- `condition/widget-condition-summary`: Decide whether this is the one (condition). The "condition summary" widget.
-- `condition/widget-inspection-badge`: Decide whether this is the one (condition). The "inspection badge" widget.
-- `condition/data-access`: Decide whether this is the one (condition). Loads, keeps and changes it.
-- `availability/widget-stock-level`: Decide whether this is the one (availability). The "stock level" widget.
-- `availability/widget-availability-calendar`: Decide whether this is the one (availability). The "availability calendar" widget.
-- `availability/data-access`: Decide whether this is the one (availability). Loads, keeps and changes it.
-- `availability/testing`: Decide whether this is the one (availability). Fakes and sample data for tests.
-- `variants/widget-variant-picker`: Decide whether this is the one (variants). The "variant picker" widget.
+- `sellers/widget-seller-card`: Decide whether this is the one (sellers). The "seller card" widget.
 - `variants/data-access`: Decide whether this is the one (variants). Loads, keeps and changes it.
 - `variants/testing`: Decide whether this is the one (variants). Fakes and sample data for tests.
-- `location/feature-shell`: Decide whether this is the one (location). The routes.
-- `location/feature-listing-map`: Decide whether this is the one (location). The "listing map" page.
-- `location/widget-map`: Decide whether this is the one (location). The "map" widget.
-- `location/widget-distance`: Decide whether this is the one (location). The "distance" widget.
-- `location/data-access`: Decide whether this is the one (location). Loads, keeps and changes it.
-- `location/testing`: Decide whether this is the one (location). Fakes and sample data for tests.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `variants/widget-variant-picker`: Decide whether this is the one (variants). The "variant picker" widget.
+- `viewings/data-access`: Decide whether this is the one (viewings). Loads, keeps and changes it.
+- `viewings/feature-shell`: Decide whether this is the one (viewings). The routes.
+- `viewings/testing`: Decide whether this is the one (viewings). Fakes and sample data for tests.
+- `viewings/widget-viewing-reminder`: Decide whether this is the one (viewings). The "viewing reminder" widget.
+- `viewings/widget-viewing-slots`: Decide whether this is the one (viewings). The "viewing slots" widget.

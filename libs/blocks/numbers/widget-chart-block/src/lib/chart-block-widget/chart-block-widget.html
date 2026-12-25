@@ -1,0 +1,45 @@
+<core-widget-frame [heading]="label ? '' : options.title"
+  ><ng-template>
+    @switch (design) {
+      @case ('bars') {
+        <core-bar-chart
+          [label]="options.measure | text"
+          [values]="options.rows"
+        />
+      }
+      @case ('donut') {
+        <core-donut-chart
+          [label]="options.measure | text"
+          [values]="options.rows"
+        />
+      }
+      @case ('ranking') {
+        <core-breakdown-table
+          hideLabel
+          [hideShares]="!options.shares"
+          [label]="options.title"
+          [partLabel]="options.what"
+          [valueLabel]="options.measure"
+          [parts]="ranked"
+          [format]="format()"
+        />
+      }
+      @default {
+        <core-line-chart
+          [label]="options.measure | text"
+          [categories]="labels"
+          [series]="series"
+          [format]="format()"
+        />
+        <ds-stat-group>
+          @for (end of ends; track end.name) {
+            <ds-stat
+              [label]="end.name | text"
+              [value]="end.value | number: format()"
+              [changeNote]="end.label"
+            />
+          }
+        </ds-stat-group>
+      }
+    }</ng-template
+></core-widget-frame>

@@ -1,72 +1,105 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LateReturnsStore } from '@marketplace/rentals/late-returns/data-access';
+import { RENTAL_VIEWS } from '@marketplace/entities/rental/ui';
 
-/**
- * Rentals that should be back and are not.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Rentals that should be back and are not. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('rentals/late-returns'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Late rentals',
-        resolve: { page: pageLayout('rentals/late-returns/late-rentals') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/late-returns/feature-late-rentals'
-            )
-          ).LateRentalsPage,
-      },
-      {
-        path: 'late-case/:id',
-        title: 'Late case',
-        resolve: { page: pageLayout('rentals/late-returns/late-case') },
-        loadComponent: async () =>
-          (await import('@marketplace/rentals/late-returns/feature-late-case'))
-            .LateCasePage,
-      },
-      {
-        path: 'send-a-late-reminder',
-        title: 'Send a late reminder',
-        resolve: {
-          page: pageLayout('rentals/late-returns/send-a-late-reminder'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/late-returns/feature-send-a-late-reminder'
-            )
-          ).SendALateReminderPage,
-      },
-      {
-        path: 'lateness-trends',
-        title: 'Lateness trends',
-        resolve: { page: pageLayout('rentals/late-returns/lateness-trends') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/late-returns/feature-lateness-trends'
-            )
-          ).LatenessTrendsPage,
-      },
-      {
-        path: 'waive-a-late-fee',
-        title: 'Waive a late fee',
-        resolve: { page: pageLayout('rentals/late-returns/waive-a-late-fee') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/late-returns/feature-waive-a-late-fee'
-            )
-          ).WaiveALateFeePage,
-      },
-    ],
+    domain: 'rentals/late-returns',
+    access: 'signed-in',
+    store: LateReturnsStore,
+    views: RENTAL_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'late-rentals',
+      title: 'Late rentals',
+      intro: 'What is overdue, longest first.',
+    },
+    {
+      page: 'detail',
+      name: 'late-case',
+      title: 'Late case',
+    },
+    {
+      page: 'ask',
+      name: 'send-a-late-reminder',
+      title: 'Send a late reminder',
+      intro: 'A friendly word usually brings things back the same day.',
+      submit: 'Send the reminder',
+      done: 'The reminder is out.',
+      steps: [
+        {
+          name: 'Reminder',
+          schema: {
+            fields: [
+              {
+                name: 'rentalLateReturn',
+                label: 'Rental with the late return',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'reachRenter',
+                label: 'How to reach the renter',
+                type: 'choice',
+                required: true,
+                options: toOptions(['E-mail', 'Text message', 'Phone']),
+              },
+              { name: 'message', label: 'Your message', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'lateness-trends',
+      title: 'Lateness trends',
+      intro: 'When and where returns run late.',
+      notes: [
+        {
+          heading: 'Look at the day',
+          text: 'Returns due on a Sunday evening run late more often. Move them to Monday morning.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'waive-a-late-fee',
+      title: 'Waive a late fee',
+      intro: 'Let it go when there was a good reason.',
+      submit: 'Waive the fee',
+      done: 'The fee is dropped.',
+      steps: [
+        {
+          name: 'Waiver',
+          schema: {
+            fields: [
+              {
+                name: 'lateRentalNumber',
+                label: 'Late rental number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'whyNoFee',
+                label: 'Why no fee?',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Our mistake',
+                  'Illness',
+                  'Traffic or weather',
+                  'Loyal customer',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

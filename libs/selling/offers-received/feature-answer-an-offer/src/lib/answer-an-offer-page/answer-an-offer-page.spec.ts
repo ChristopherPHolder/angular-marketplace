@@ -36,7 +36,7 @@ describe(AnswerAnOfferPage, () => {
     );
 
     expect(await screen.findByText(/You agreed/)).toBeInstanceOf(HTMLElement);
-    expect(fake.getOffers()).toMatchObject([{ status: 'accepted' }]);
+    expect(fake.all()).toMatchObject([{ status: 'accepted' }]);
   });
 
   it('asks for a price in the middle', async () => {
@@ -53,7 +53,7 @@ describe(AnswerAnOfferPage, () => {
     expect(await screen.findByText('Now it is their turn.')).toBeInstanceOf(
       HTMLElement,
     );
-    expect(fake.getOffers()).toMatchObject([
+    expect(fake.all()).toMatchObject([
       { status: 'countered', counterAmount: euros(450) },
     ]);
   });
@@ -70,7 +70,7 @@ describe(AnswerAnOfferPage, () => {
     expect(
       await screen.findByText('They offer that already. Accept it.'),
     ).toBeInstanceOf(HTMLElement);
-    expect(fake.getOffers()).toMatchObject([{ status: 'open' }]);
+    expect(fake.all()).toMatchObject([{ status: 'open' }]);
   });
 
   it('says when somebody else offers more', async () => {

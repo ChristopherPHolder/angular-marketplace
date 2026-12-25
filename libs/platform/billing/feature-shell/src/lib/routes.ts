@@ -1,33 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BillingStore } from '@marketplace/platform/billing/data-access';
+import { INVOICE_VIEWS } from '@marketplace/entities/invoice/ui';
 
-/**
- * What clients owe.
- * Only for people with `platform.billing.view`.
- */
-export const routes: Routes = [
+/** What clients owe. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('platform.billing.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Client bills',
-        resolve: { page: pageLayout('platform/billing/client-bills') },
-        loadComponent: async () =>
-          (await import('@marketplace/platform/billing/feature-client-bills'))
-            .ClientBillsPage,
-      },
-      {
-        path: 'client-bill/:id',
-        title: 'Client bill',
-        resolve: { page: pageLayout('platform/billing/client-bill') },
-        loadComponent: async () =>
-          (await import('@marketplace/platform/billing/feature-client-bill'))
-            .ClientBillPage,
-      },
-    ],
+    domain: 'platform/billing',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: BillingStore,
+    views: INVOICE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'client-bills',
+      title: 'Client bills',
+      intro: 'Every bill, with the ones that are late on top.',
+    },
+    {
+      page: 'detail',
+      name: 'client-bill',
+      title: 'Client bill',
+    },
+  ],
+);

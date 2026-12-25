@@ -1,12 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Checkbox } from '@marketplace/design-system/checkbox';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Progress } from '@marketplace/design-system/progress';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SetsStore } from '@marketplace/product/sets/data-access';
 import {
   MissingFromMySetOptions,
@@ -17,24 +15,11 @@ import { MissingFromMySetThing } from '../missing-from-my-set-thing';
 /** Tick off what somebody has, and see what is still missing. */
 @Component({
   selector: 'product-missing-from-my-set-widget',
-  imports: [
-    Checkbox,
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    Progress,
-    TextPipe,
-  ],
+  imports: [Checkbox, Progress, TextPipe, WidgetFrame],
   templateUrl: './missing-from-my-set-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .count {
       display: grid;
@@ -65,9 +50,6 @@ import { MissingFromMySetThing } from '../missing-from-my-set-thing';
       color: var(--color-text-muted);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
-  },
 })
 export class MissingFromMySetWidget {
   private readonly widget = injectWidget<MissingFromMySetOptions>();

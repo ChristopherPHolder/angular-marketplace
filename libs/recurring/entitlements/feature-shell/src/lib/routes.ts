@@ -1,80 +1,119 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { EntitlementsStore } from '@marketplace/recurring/entitlements/data-access';
+import { SUBSCRIPTION_VIEWS } from '@marketplace/entities/subscription/ui';
 
-/**
- * What subscribers may use.
- * Only for people with `recurring.entitlements.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What subscribers may use. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('recurring/entitlements'),
-      permissionGuard('recurring.entitlements.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Entitlements',
-        resolve: { page: pageLayout('recurring/entitlements/entitlements') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/entitlements/feature-entitlements'
-            )
-          ).EntitlementsPage,
-      },
-      {
-        path: 'entitlement/:id',
-        title: 'Entitlement',
-        resolve: { page: pageLayout('recurring/entitlements/entitlement') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/entitlements/feature-entitlement'
-            )
-          ).EntitlementPage,
-      },
-      {
-        path: 'grant-an-entitlement',
-        title: 'Grant an entitlement',
-        resolve: {
-          page: pageLayout('recurring/entitlements/grant-an-entitlement'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/entitlements/feature-grant-an-entitlement'
-            )
-          ).GrantAnEntitlementPage,
-      },
-      {
-        path: 'entitlement-usage',
-        title: 'Entitlement usage',
-        resolve: {
-          page: pageLayout('recurring/entitlements/entitlement-usage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/entitlements/feature-entitlement-usage'
-            )
-          ).EntitlementUsagePage,
-      },
-      {
-        path: 'revoke-access',
-        title: 'Revoke access',
-        resolve: { page: pageLayout('recurring/entitlements/revoke-access') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/entitlements/feature-revoke-access'
-            )
-          ).RevokeAccessPage,
-      },
-    ],
+    domain: 'recurring/entitlements',
+    access: 'permission',
+    store: EntitlementsStore,
+    views: SUBSCRIPTION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'entitlements',
+      title: 'Entitlements',
+      intro: 'Rights granted by subscriptions.',
+    },
+    {
+      page: 'detail',
+      name: 'entitlement',
+      title: 'Entitlement',
+      views: USER_VIEWS,
+      one: 'user',
+      all: 'users',
+    },
+    {
+      page: 'ask',
+      name: 'grant-an-entitlement',
+      title: 'Grant an entitlement',
+      intro: 'Give a person a right outside their plan.',
+      submit: 'Grant access',
+      done: 'Access is granted.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Grant',
+          schema: {
+            fields: [
+              {
+                name: 'personsEMail',
+                label: 'Person’s e-mail',
+                type: 'email',
+                required: true,
+              },
+              {
+                name: 'mayTheyUse',
+                label: 'What may they use?',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'seats',
+                label: 'Seats',
+                type: 'number',
+                min: 1,
+                max: 10000,
+              },
+              { name: 'until', label: 'Until', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'entitlement-usage',
+      title: 'Entitlement usage',
+      intro: 'Seats in use compared with seats bought.',
+      views: USER_VIEWS,
+      all: 'users',
+      notes: [
+        {
+          heading: 'Unused seats',
+          text: 'Offering to lower them earns trust.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'revoke-access',
+      title: 'Revoke access',
+      intro: 'Remove a right that should not be there.',
+      submit: 'Revoke',
+      done: 'Access is removed.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Revoke',
+          schema: {
+            fields: [
+              {
+                name: 'personsEMail',
+                label: 'Person’s e-mail',
+                type: 'email',
+                required: true,
+              },
+              {
+                name: 'rightRemove',
+                label: 'Right to remove',
+                type: 'text',
+                required: true,
+              },
+              { name: 'from', label: 'From', type: 'date' },
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

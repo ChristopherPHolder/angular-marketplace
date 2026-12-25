@@ -1,62 +1,50 @@
 # insights
 
-One library with these parts. Import each by its own path, such as `@marketplace/insights/summary/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/insights/ad-impact/data-access`.
 
-- `summary/feature-shell`: Understand how visible you are and what sells (summary). The routes.
-- `summary/feature-insights-home`: Understand how visible you are and what sells (summary). The "insights home" page.
-- `summary/widget-performance-score`: Understand how visible you are and what sells (summary). The "performance score" widget.
-- `summary/widget-what-changed`: Understand how visible you are and what sells (summary). The "what changed" widget.
-- `summary/data-access`: Understand how visible you are and what sells (summary). Loads, keeps and changes it.
-- `summary/testing`: Understand how visible you are and what sells (summary). Fakes and sample data for tests.
-- `visibility/feature-shell`: Understand how visible you are and what sells (visibility). The routes.
-- `visibility/widget-impressions-chart`: Understand how visible you are and what sells (visibility). The "impressions chart" widget.
-- `visibility/widget-search-position`: Understand how visible you are and what sells (visibility). The "search position" widget.
-- `visibility/widget-visibility-tips`: Understand how visible you are and what sells (visibility). The "visibility tips" widget.
-- `visibility/data-access`: Understand how visible you are and what sells (visibility). Loads, keeps and changes it.
-- `visibility/testing`: Understand how visible you are and what sells (visibility). Fakes and sample data for tests.
-- `search-terms/feature-shell`: Understand how visible you are and what sells (search terms). The routes.
-- `search-terms/feature-search-terms`: Understand how visible you are and what sells (search terms). The "search terms" page.
-- `search-terms/feature-search-term`: Understand how visible you are and what sells (search terms). The "search term" page.
-- `search-terms/widget-top-search-terms`: Understand how visible you are and what sells (search terms). The "top search terms" widget.
-- `search-terms/widget-missed-searches`: Understand how visible you are and what sells (search terms). The "missed searches" widget.
-- `search-terms/data-access`: Understand how visible you are and what sells (search terms). Loads, keeps and changes it.
-- `search-terms/testing`: Understand how visible you are and what sells (search terms). Fakes and sample data for tests.
-- `traffic/feature-shell`: Understand how visible you are and what sells (traffic). The routes.
-- `traffic/feature-traffic-sources`: Understand how visible you are and what sells (traffic). The "traffic sources" page.
-- `traffic/widget-views-chart`: Understand how visible you are and what sells (traffic). The "views chart" widget.
-- `traffic/data-access`: Understand how visible you are and what sells (traffic). Loads, keeps and changes it.
-- `engagement/feature-shell`: Understand how visible you are and what sells (engagement). The routes.
-- `engagement/widget-favourites-trend`: Understand how visible you are and what sells (engagement). The "favourites trend" widget.
-- `engagement/data-access`: Understand how visible you are and what sells (engagement). Loads, keeps and changes it.
-- `conversion/feature-shell`: Understand how visible you are and what sells (conversion). The routes.
-- `conversion/widget-conversion-chart`: Understand how visible you are and what sells (conversion). The "conversion chart" widget.
-- `conversion/data-access`: Understand how visible you are and what sells (conversion). Loads, keeps and changes it.
-- `revenue/feature-shell`: Understand how visible you are and what sells (revenue). The routes.
-- `revenue/widget-revenue-chart`: Understand how visible you are and what sells (revenue). The "revenue chart" widget.
-- `revenue/widget-best-sellers`: Understand how visible you are and what sells (revenue). The "best sellers" widget.
-- `revenue/data-access`: Understand how visible you are and what sells (revenue). Loads, keeps and changes it.
-- `customers/feature-shell`: Understand how visible you are and what sells (customers). The routes.
-- `customers/feature-customers`: Understand how visible you are and what sells (customers). The "customers" page.
-- `customers/feature-repeat-buyers`: Understand how visible you are and what sells (customers). The "repeat buyers" page.
-- `customers/widget-buyer-map`: Understand how visible you are and what sells (customers). The "buyer map" widget.
-- `customers/data-access`: Understand how visible you are and what sells (customers). Loads, keeps and changes it.
-- `benchmarks/feature-shell`: Understand how visible you are and what sells (benchmarks). The routes.
-- `benchmarks/widget-benchmark-card`: Understand how visible you are and what sells (benchmarks). The "benchmark card" widget.
-- `benchmarks/data-access`: Understand how visible you are and what sells (benchmarks). Loads, keeps and changes it.
+- `ad-impact/data-access`: Understand how visible you are and what sells (ad impact). Loads, keeps and changes it.
 - `ad-impact/feature-shell`: Understand how visible you are and what sells (ad impact). The routes.
 - `ad-impact/widget-ad-contribution`: Understand how visible you are and what sells (ad impact). The "ad contribution" widget.
-- `ad-impact/data-access`: Understand how visible you are and what sells (ad impact). Loads, keeps and changes it.
+- `alerts/data-access`: Understand how visible you are and what sells (alerts). Loads, keeps and changes it.
+- `alerts/feature-shell`: Understand how visible you are and what sells (alerts). The routes.
+- `benchmarks/data-access`: Understand how visible you are and what sells (benchmarks). Loads, keeps and changes it.
+- `benchmarks/feature-shell`: Understand how visible you are and what sells (benchmarks). The routes.
+- `benchmarks/widget-benchmark-card`: Understand how visible you are and what sells (benchmarks). The "benchmark card" widget.
+- `conversion/data-access`: Understand how visible you are and what sells (conversion). Loads, keeps and changes it.
+- `conversion/feature-shell`: Understand how visible you are and what sells (conversion). The routes.
+- `conversion/widget-conversion-chart`: Understand how visible you are and what sells (conversion). The "conversion chart" widget.
+- `customers/data-access`: Understand how visible you are and what sells (customers). Loads, keeps and changes it.
+- `customers/feature-shell`: Understand how visible you are and what sells (customers). The routes.
+- `customers/widget-buyer-map`: Understand how visible you are and what sells (customers). The "buyer map" widget.
+- `engagement/data-access`: Understand how visible you are and what sells (engagement). Loads, keeps and changes it.
+- `engagement/feature-shell`: Understand how visible you are and what sells (engagement). The routes.
+- `engagement/widget-favourites-trend`: Understand how visible you are and what sells (engagement). The "favourites trend" widget.
+- `exports/data-access`: Understand how visible you are and what sells (exports). Loads, keeps and changes it.
+- `exports/feature-shell`: Understand how visible you are and what sells (exports). The routes.
+- `forecasts/data-access`: Understand how visible you are and what sells (forecasts). Loads, keeps and changes it.
 - `forecasts/feature-shell`: Understand how visible you are and what sells (forecasts). The routes.
 - `forecasts/widget-demand-chart`: Understand how visible you are and what sells (forecasts). The "demand chart" widget.
-- `forecasts/data-access`: Understand how visible you are and what sells (forecasts). Loads, keeps and changes it.
-- `alerts/feature-shell`: Understand how visible you are and what sells (alerts). The routes.
-- `alerts/feature-insight-alerts`: Understand how visible you are and what sells (alerts). The "insight alerts" page.
-- `alerts/feature-create-an-alert`: Understand how visible you are and what sells (alerts). The "create an alert" page.
-- `alerts/widget-latest-insight-alerts`: Understand how visible you are and what sells (alerts). The "latest insight alerts" widget.
-- `alerts/data-access`: Understand how visible you are and what sells (alerts). Loads, keeps and changes it.
-- `alerts/testing`: Understand how visible you are and what sells (alerts). Fakes and sample data for tests.
-- `exports/feature-shell`: Understand how visible you are and what sells (exports). The routes.
-- `exports/feature-exports`: Understand how visible you are and what sells (exports). The "exports" page.
-- `exports/feature-scheduled-exports`: Understand how visible you are and what sells (exports). The "scheduled exports" page.
-- `exports/data-access`: Understand how visible you are and what sells (exports). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `revenue/data-access`: Understand how visible you are and what sells (revenue). Loads, keeps and changes it.
+- `revenue/feature-shell`: Understand how visible you are and what sells (revenue). The routes.
+- `revenue/widget-best-sellers`: Understand how visible you are and what sells (revenue). The "best sellers" widget.
+- `revenue/widget-revenue-chart`: Understand how visible you are and what sells (revenue). The "revenue chart" widget.
+- `search-terms/data-access`: Understand how visible you are and what sells (search terms). Loads, keeps and changes it.
+- `search-terms/feature-shell`: Understand how visible you are and what sells (search terms). The routes.
+- `search-terms/testing`: Understand how visible you are and what sells (search terms). Fakes and sample data for tests.
+- `search-terms/widget-missed-searches`: Understand how visible you are and what sells (search terms). The "missed searches" widget.
+- `search-terms/widget-top-search-terms`: Understand how visible you are and what sells (search terms). The "top search terms" widget.
+- `summary/data-access`: Understand how visible you are and what sells (summary). Loads, keeps and changes it.
+- `summary/feature-insights-home`: Understand how visible you are and what sells (summary). The "insights home" page.
+- `summary/feature-shell`: Understand how visible you are and what sells (summary). The routes.
+- `summary/testing`: Understand how visible you are and what sells (summary). Fakes and sample data for tests.
+- `summary/widget-performance-score`: Understand how visible you are and what sells (summary). The "performance score" widget.
+- `summary/widget-what-changed`: Understand how visible you are and what sells (summary). The "what changed" widget.
+- `traffic/data-access`: Understand how visible you are and what sells (traffic). Loads, keeps and changes it.
+- `traffic/feature-shell`: Understand how visible you are and what sells (traffic). The routes.
+- `traffic/widget-views-chart`: Understand how visible you are and what sells (traffic). The "views chart" widget.
+- `visibility/data-access`: Understand how visible you are and what sells (visibility). Loads, keeps and changes it.
+- `visibility/feature-shell`: Understand how visible you are and what sells (visibility). The routes.
+- `visibility/testing`: Understand how visible you are and what sells (visibility). Fakes and sample data for tests.
+- `visibility/widget-impressions-chart`: Understand how visible you are and what sells (visibility). The "impressions chart" widget.
+- `visibility/widget-search-position`: Understand how visible you are and what sells (visibility). The "search position" widget.

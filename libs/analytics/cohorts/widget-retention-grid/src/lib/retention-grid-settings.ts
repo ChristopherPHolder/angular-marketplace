@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readRetentionGridOptions } from './retention-grid-options';
 
 /** What the studio asks about “Retention grid”. */
-export const retentiongridSettings = widgetSettings(readRetentionGridOptions, [
+export const retentionGridSettings = widgetSettings(readRetentionGridOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'metric',

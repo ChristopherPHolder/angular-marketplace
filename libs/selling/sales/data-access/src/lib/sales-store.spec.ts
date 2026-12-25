@@ -14,31 +14,31 @@ describe(SalesStore, () => {
   it('offers only the steps that make sense now', () => {
     const { store } = createStore();
 
-    expect(store.steps(orderMother.build({ status: 'placed' }))).toContain(
+    expect(store.nextOf(orderMother.build({ status: 'placed' }))).toContain(
       'cancelled',
     );
-    expect(store.steps(orderMother.build({ status: 'shipped' }))).toEqual([]);
+    expect(store.nextOf(orderMother.build({ status: 'shipped' }))).toEqual([]);
   });
 
   it('takes a step', async () => {
     const { store, orderFake } = createStore();
     const order = orderMother.build({ status: 'placed' });
-    orderFake.setOrders([order]);
+    orderFake.set([order]);
 
     await expect(store.move(order, 'cancelled')).resolves.toMatchObject({
       status: 'cancelled',
     });
 
-    expect(orderFake.getOrders()).toMatchObject([{ status: 'cancelled' }]);
+    expect(orderFake.all()).toMatchObject([{ status: 'cancelled' }]);
   });
 
   it('loads again when it hears something', async () => {
     const { store, orderFake } = createStore();
-    orderFake.setOrders(orderMother.list(1));
+    orderFake.set(orderMother.list(1));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(1);
 
-    orderFake.setOrders(orderMother.list(2));
+    orderFake.set(orderMother.list(2));
     TestBed.inject(Notifications).push({
       topic: 'order.placed',
       text: 'Something happened',
@@ -49,11 +49,11 @@ describe(SalesStore, () => {
 
   it('keeps the old ones on screen until the new ones are there', async () => {
     const { store, orderFake } = createStore();
-    orderFake.setOrders(orderMother.list(1));
+    orderFake.set(orderMother.list(1));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(1);
 
-    orderFake.setOrders(orderMother.list(2));
+    orderFake.set(orderMother.list(2));
     store.refresh();
     TestBed.tick();
 
@@ -64,7 +64,7 @@ describe(SalesStore, () => {
 
   it('counts with everything since a day', async () => {
     const { store, orderFake } = createStore();
-    orderFake.setOrders([
+    orderFake.set([
       orderMother.build({ id: 'demo:1', placedAt: '2026-05-02T10:00:00Z' }),
       orderMother.build({ id: 'demo:2', placedAt: '2026-04-02T10:00:00Z' }),
     ]);

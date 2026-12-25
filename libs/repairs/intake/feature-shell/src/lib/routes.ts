@@ -1,37 +1,30 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { IntakeStore } from '@marketplace/repairs/intake/data-access';
+import { REPAIR_VIEWS } from '@marketplace/entities/repair/ui';
 
-/**
- * Taking things in.
- * Only for people with `repairs.intake.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Taking things in. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('repairs/intake'),
-      permissionGuard('repairs.intake.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Items taken in',
-        resolve: { page: pageLayout('repairs/intake/items-taken-in') },
-        loadComponent: async () =>
-          (await import('@marketplace/repairs/intake/feature-items-taken-in'))
-            .ItemsTakenInPage,
-      },
-      {
-        path: 'take-in-an-item',
-        title: 'Take in an item',
-        resolve: { page: pageLayout('repairs/intake/take-in-an-item') },
-        loadComponent: async () =>
-          (await import('@marketplace/repairs/intake/feature-take-in-an-item'))
-            .TakeInAnItemPage,
-      },
-    ],
+    domain: 'repairs/intake',
+    access: 'permission',
+    store: IntakeStore,
+    views: REPAIR_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'items-taken-in',
+      title: 'Items taken in',
+      intro: 'What arrived and waits to be looked at.',
+      always: { status: 'received' },
+    },
+    {
+      page: 'create',
+      name: 'take-in-an-item',
+      title: 'Take in an item',
+      intro: 'What is wrong, and when did you promise it?',
+      submit: 'Take it in',
+      done: 'It is registered. Print the ticket.',
+    },
+  ],
+);

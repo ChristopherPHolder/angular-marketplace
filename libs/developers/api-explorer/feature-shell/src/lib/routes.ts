@@ -1,40 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ApiExplorerStore } from '@marketplace/developers/api-explorer/data-access';
+import { API_KEY_VIEWS } from '@marketplace/entities/api-key/ui';
 
-/**
- * Trying a request before writing any code.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Trying a request before writing any code. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('developers/api-explorer'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Api explorer',
-        resolve: { page: pageLayout('developers/api-explorer/api-explorer') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/developers/api-explorer/feature-api-explorer'
-            )
-          ).ApiExplorerPage,
-      },
-      {
-        path: 'endpoint/:id',
-        title: 'Endpoint',
-        resolve: { page: pageLayout('developers/api-explorer/endpoint') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/developers/api-explorer/feature-endpoint'
-            )
-          ).EndpointPage,
-      },
-    ],
+    domain: 'developers/api-explorer',
+    access: 'signed-in',
+    store: ApiExplorerStore,
+    views: API_KEY_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'api-explorer',
+      title: 'Api explorer',
+      intro: 'Every request there is, to try with a test key.',
+    },
+    {
+      page: 'detail',
+      name: 'endpoint',
+      title: 'Endpoint',
+    },
+  ],
+);

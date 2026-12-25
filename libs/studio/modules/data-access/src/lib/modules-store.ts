@@ -85,7 +85,7 @@ type Modules = readonly ModuleBlock[];
 const neededFor = (name: string, modules: Modules) =>
   follow(
     name,
-    ({ uses }) => modules.filter((one) => uses.includes(one.name)),
+    ({ uses }) => modules.filter(({ name }) => uses?.includes(name)),
     modules,
   );
 
@@ -93,7 +93,7 @@ const neededFor = (name: string, modules: Modules) =>
 const needing = (name: string, modules: Modules) =>
   follow(
     name,
-    ({ name }) => modules.filter(({ uses }) => uses.includes(name)),
+    ({ name }) => modules.filter(({ uses }) => uses?.includes(name)),
     modules,
   );
 

@@ -8,32 +8,24 @@ export const blocks: AreaBlocks = {
       label: 'Today',
       area: 'compliance',
       about: 'The duties of today.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'compliance/recalls',
       label: 'Recalls',
       area: 'compliance',
       about: 'Taking unsafe things back.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'compliance/privacy-requests',
       label: 'Privacy requests',
       area: 'compliance',
       about: 'People asking about their data.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'compliance/records',
       label: 'Records',
       area: 'compliance',
       about: 'What has to be kept.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'compliance/retention',
@@ -41,7 +33,6 @@ export const blocks: AreaBlocks = {
       area: 'compliance',
       about: 'How long things are kept.',
       uses: ['compliance/records'],
-      isAlwaysOn: false,
     },
     {
       name: 'compliance/product-safety',
@@ -49,31 +40,24 @@ export const blocks: AreaBlocks = {
       area: 'compliance',
       about: 'Things that must be safe to sell.',
       uses: ['compliance/records'],
-      isAlwaysOn: false,
     },
     {
       name: 'compliance/name-checks',
       label: 'Name checks',
       area: 'compliance',
       about: 'Comparing names with lists of people we may not serve.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'compliance/data-incidents',
       label: 'Data incidents',
       area: 'compliance',
       about: 'When data went somewhere it should not.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'compliance/policies',
       label: 'Policies',
       area: 'compliance',
       about: 'Rules everybody should know.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'compliance/audits',
@@ -81,7 +65,6 @@ export const blocks: AreaBlocks = {
       area: 'compliance',
       about: 'Being checked, and being ready for it.',
       uses: ['compliance/records'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +74,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/today',
       path: 'compliance/today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'compliance/recalls/recalls',
@@ -99,7 +81,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/recalls',
       path: 'compliance/recalls',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'compliance/recalls/recall',
@@ -108,7 +89,6 @@ export const blocks: AreaBlocks = {
       path: 'compliance/recalls/recall',
       about: 'recalls',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'compliance/recalls/start-a-recall',
@@ -116,7 +96,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/recalls',
       path: 'compliance/recalls/start-a-recall',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'compliance/privacy-requests/privacy-requests',
@@ -124,7 +103,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/privacy-requests',
       path: 'compliance/privacy-requests',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'compliance/privacy-requests/privacy-request',
@@ -133,7 +111,6 @@ export const blocks: AreaBlocks = {
       path: 'compliance/privacy-requests/privacy-request',
       about: 'cases',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'compliance/records/records',
@@ -141,7 +118,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/records',
       path: 'compliance/records',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'compliance/records/record',
@@ -150,7 +126,6 @@ export const blocks: AreaBlocks = {
       path: 'compliance/records/record',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'compliance/records/keep-a-record',
@@ -158,7 +133,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/records',
       path: 'compliance/records/keep-a-record',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'compliance/retention/retention-rules',
@@ -166,7 +140,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/retention',
       path: 'compliance/retention',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'compliance/retention/edit-a-retention-rule',
@@ -174,7 +147,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/retention',
       path: 'compliance/retention/edit-a-retention-rule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'compliance/product-safety/safety-checks',
@@ -182,7 +154,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/product-safety',
       path: 'compliance/product-safety',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'compliance/product-safety/check-an-item',
@@ -190,7 +161,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/product-safety',
       path: 'compliance/product-safety/check-an-item',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'compliance/name-checks/name-checks',
@@ -198,7 +168,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/name-checks',
       path: 'compliance/name-checks',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'compliance/name-checks/name-check',
@@ -207,7 +176,6 @@ export const blocks: AreaBlocks = {
       path: 'compliance/name-checks/name-check',
       about: 'cases',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'compliance/data-incidents/data-incidents',
@@ -215,7 +183,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/data-incidents',
       path: 'compliance/data-incidents',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'compliance/data-incidents/data-incident',
@@ -224,7 +191,6 @@ export const blocks: AreaBlocks = {
       path: 'compliance/data-incidents/data-incident',
       about: 'cases',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'compliance/data-incidents/report-a-data-incident',
@@ -232,7 +198,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/data-incidents',
       path: 'compliance/data-incidents/report-a-data-incident',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'compliance/policies/policies',
@@ -240,7 +205,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/policies',
       path: 'compliance/policies',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'compliance/policies/policy',
@@ -249,7 +213,6 @@ export const blocks: AreaBlocks = {
       path: 'compliance/policies/policy',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'compliance/policies/confirm-a-policy',
@@ -257,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/policies',
       path: 'compliance/policies/confirm-a-policy',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'compliance/audits/audits',
@@ -265,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/audits',
       path: 'compliance/audits',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'compliance/audits/audit',
@@ -274,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'compliance/audits/audit',
       about: 'tasks',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'compliance/audits/prepare-an-audit',
@@ -282,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'compliance/audits',
       path: 'compliance/audits/prepare-an-audit',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -290,62 +249,49 @@ export const blocks: AreaBlocks = {
       name: 'compliance/today/open-duties',
       label: 'Open duties',
       module: 'compliance/today',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'compliance/recalls/recall-notice',
       label: 'Recall notice',
       module: 'compliance/recalls',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'compliance/privacy-requests/privacy-requests-due',
       label: 'Privacy requests due',
       module: 'compliance/privacy-requests',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'compliance/retention/records-to-delete',
       label: 'Records to delete',
       module: 'compliance/retention',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'compliance/product-safety/missing-certificates',
       label: 'Missing certificates',
       module: 'compliance/product-safety',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'compliance/name-checks/hits-to-check',
       label: 'Hits to check',
       module: 'compliance/name-checks',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'compliance/policies/policies-to-confirm',
       label: 'Policies to confirm',
       module: 'compliance/policies',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'compliance/audits/next-audit',
       label: 'Next audit',
       module: 'compliance/audits',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
   ],
   widgetSettings: {},

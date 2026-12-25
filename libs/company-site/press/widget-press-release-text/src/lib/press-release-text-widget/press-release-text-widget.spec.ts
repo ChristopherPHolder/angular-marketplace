@@ -53,7 +53,7 @@ describe(PressReleaseTextWidget, () => {
         provideWidget({ context: { articleId } }),
       ],
     });
-    TestBed.inject(ArticleRepositoryFake).setArticles([
+    TestBed.inject(ArticleRepositoryFake).set([
       releaseWith({ id: 'demo:1', title: 'A bridge' }),
     ]);
     TestBed.createComponent(PressReleaseTextWidget);

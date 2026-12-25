@@ -12,7 +12,7 @@ import { ResultsStore } from './results-store';
 describe(ResultsStore, () => {
   it('lists again after something was removed', async () => {
     const { store, listingFake } = createStore();
-    listingFake.setListings(listingMother.list(3));
+    listingFake.set(listingMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -25,7 +25,7 @@ describe(ResultsStore, () => {
 
   it('counts the ones that fit', async () => {
     const { store, listingFake } = createStore();
-    listingFake.setListings(listingMother.list(4));
+    listingFake.set(listingMother.list(4));
 
     const count = TestBed.runInInjectionContext(() => store.count());
 

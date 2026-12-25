@@ -31,7 +31,6 @@ import { Drawer } from '@marketplace/design-system/drawer';
 import { Icon } from '@marketplace/design-system/icon';
 import { Image } from '@marketplace/design-system/image';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { Offer } from '@marketplace/entities/offer/model';
 import { Money } from '@marketplace/toolkit/money';
 import { filter } from 'rxjs';
@@ -56,7 +55,6 @@ export const CHAT_TO_OPEN = new InjectionToken<ChatToOpen>('ChatToOpen');
     ErrorMessage,
     Icon,
     Image,
-    ListingTitlePipe,
     LoadingState,
     MarketLink,
     MessageComposer,

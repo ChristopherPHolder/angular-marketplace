@@ -56,7 +56,7 @@ describe(BidBoxWidget, () => {
     expect(await screen.findByText('Your bid of €210 is in')).toBeInstanceOf(
       HTMLElement,
     );
-    expect(TestBed.inject(BidRepositoryFake).getBids()).toMatchObject([
+    expect(TestBed.inject(BidRepositoryFake).all()).toMatchObject([
       { listingId: 'demo:1', bidderId: 'demo:9', amount: { amount: 210 } },
     ]);
   });
@@ -113,7 +113,7 @@ describe(BidBoxWidget, () => {
       await screen.findByText('You lead with €210');
 
       const higher = bid('demo:22', 'demo:3', 240);
-      TestBed.inject(BidRepositoryFake).setBids([higher, own]);
+      TestBed.inject(BidRepositoryFake).set([higher, own]);
       TestBed.inject(RealtimeFake).emit('changed', {
         kind: 'bid',
         id: higher.id,

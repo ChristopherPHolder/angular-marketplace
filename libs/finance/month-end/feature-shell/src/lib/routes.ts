@@ -1,43 +1,89 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { MonthEndStore } from '@marketplace/finance/month-end/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * Closing the books of a month.
- * Only for people with `finance.month-end.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Closing the books of a month. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('finance/month-end'),
-      permissionGuard('finance.month-end.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Closing checklist',
-        resolve: { page: pageLayout('finance/month-end/closing-checklist') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/finance/month-end/feature-closing-checklist'
-            )
-          ).ClosingChecklistPage,
-      },
-      {
-        path: 'close-the-month',
-        title: 'Close the month',
-        resolve: { page: pageLayout('finance/month-end/close-the-month') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/finance/month-end/feature-close-the-month'
-            )
-          ).CloseTheMonthPage,
-      },
-    ],
+    domain: 'finance/month-end',
+    access: 'permission',
+    store: MonthEndStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'closing-checklist',
+      title: 'Closing checklist',
+      intro: 'What is left to do before the month can be closed.',
+      notes: [
+        {
+          heading: 'The order that works',
+          text: 'Match the bank first, then post drafts, then check the tax accounts.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'close-the-month',
+      title: 'Close the month',
+      intro: 'Once closed, nothing in it can be changed.',
+      submit: 'Close the month',
+      done: 'The month is closed. Nothing can be changed in it now.',
+      steps: [
+        {
+          name: 'Month',
+          schema: {
+            fields: [
+              {
+                name: 'whichMonth',
+                label: 'Which month?',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'January',
+                  'February',
+                  'March',
+                  'April',
+                  'May',
+                  'June',
+                  'July',
+                  'August',
+                  'September',
+                  'October',
+                  'November',
+                  'December',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Checks',
+          schema: {
+            fields: [
+              {
+                name: 'bankMatched',
+                label: 'The bank is matched',
+                type: 'yes-no',
+                required: true,
+              },
+              {
+                name: 'draftsArePosted',
+                label: 'Drafts are posted',
+                type: 'yes-no',
+                required: true,
+              },
+              {
+                name: 'anythingRemember',
+                label: 'Anything to remember',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

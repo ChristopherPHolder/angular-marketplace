@@ -1,8 +1,0 @@
-{
-  "name": "recurring-revenue-schedules",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/recurring/revenue-schedules",
-  "prefix": "recurring",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:recurring"]
-}

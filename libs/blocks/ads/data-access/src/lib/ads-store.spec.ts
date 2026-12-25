@@ -79,8 +79,8 @@ describe(AdsStore, () => {
         provideListingRepositoryFake(),
       ],
     });
-    TestBed.inject(CampaignRepositoryFake).setCampaigns(campaigns);
-    TestBed.inject(ListingRepositoryFake).setListings(listings);
+    TestBed.inject(CampaignRepositoryFake).set(campaigns);
+    TestBed.inject(ListingRepositoryFake).set(listings);
     const store = TestBed.inject(AdsStore);
     const ads = new Map<string, ResourceRef<Ad | null | undefined>>();
     return (position: number, isFilmed = false) => {

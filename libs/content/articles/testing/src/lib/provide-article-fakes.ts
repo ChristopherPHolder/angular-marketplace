@@ -13,7 +13,7 @@ import {
 } from '@marketplace/core/activity/testing';
 import { RecordEntry } from '@marketplace/core/activity/util';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideMediaChoiceFake } from '@marketplace/core/media/testing';
 import { Picture } from '@marketplace/core/media/util';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
@@ -96,16 +96,10 @@ export function provideArticleFakes(
     provideTrackerFake(),
     provideWidgetRegistryFake(),
     provideWidgetChoiceFake(),
-    {
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
     provideArticleRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(ArticleRepositoryFake).setArticles(seed.articles ?? [article()]);
+      inject(ArticleRepositoryFake).set(seed.articles ?? [article()]);
       inject(RecordHistoriesFake).setEntries(
         { entities: 'articles', id: 'demo:1' },
         seed.history ?? [],

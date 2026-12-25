@@ -1,90 +1,119 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { CATEGORY_VIEWS } from '@marketplace/entities/category/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ValidationRulesStore } from '@marketplace/catalog-ops/validation-rules/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
 
-/**
- * Checks that stop bad product data.
- * Only for people with `catalog-ops.validation-rules.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Checks that stop bad product data. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('catalog-ops/validation-rules'),
-      permissionGuard('catalog-ops.validation-rules.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Validation rules',
-        resolve: {
-          page: pageLayout('catalog-ops/validation-rules/validation-rules'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/validation-rules/feature-validation-rules'
-            )
-          ).ValidationRulesPage,
-      },
-      {
-        path: 'validation-rule/:id',
-        title: 'Validation rule',
-        resolve: {
-          page: pageLayout('catalog-ops/validation-rules/validation-rule'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/validation-rules/feature-validation-rule'
-            )
-          ).ValidationRulePage,
-      },
-      {
-        path: 'write-a-validation-rule',
-        title: 'Write a validation rule',
-        resolve: {
-          page: pageLayout(
-            'catalog-ops/validation-rules/write-a-validation-rule',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/validation-rules/feature-write-a-validation-rule'
-            )
-          ).WriteAValidationRulePage,
-      },
-      {
-        path: 'rule-hit-rate',
-        title: 'Rule hit rate',
-        resolve: {
-          page: pageLayout('catalog-ops/validation-rules/rule-hit-rate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/validation-rules/feature-rule-hit-rate'
-            )
-          ).RuleHitRatePage,
-      },
-      {
-        path: 'try-a-rule-on-samples',
-        title: 'Try a rule on samples',
-        resolve: {
-          page: pageLayout(
-            'catalog-ops/validation-rules/try-a-rule-on-samples',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/validation-rules/feature-try-a-rule-on-samples'
-            )
-          ).TryARuleOnSamplesPage,
-      },
-    ],
+    domain: 'catalog-ops/validation-rules',
+    access: 'permission',
+    store: ValidationRulesStore,
+    views: BUSINESS_RULE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'validation-rules',
+      title: 'Validation rules',
+      intro: 'Rules by category.',
+      views: CATEGORY_VIEWS,
+      all: 'categories',
+    },
+    {
+      page: 'detail',
+      name: 'validation-rule',
+      title: 'Validation rule',
+    },
+    {
+      page: 'ask',
+      name: 'write-a-validation-rule',
+      title: 'Write a validation rule',
+      intro: 'Say what a valid product looks like.',
+      submit: 'Save the rule',
+      done: 'The rule runs on new data.',
+      steps: [
+        {
+          name: 'Rule',
+          schema: {
+            fields: [
+              {
+                name: 'name',
+                label: 'Name',
+                type: 'text',
+                required: true,
+                autocomplete: 'name',
+              },
+              {
+                name: 'category',
+                label: 'Category',
+                type: 'text',
+                required: true,
+              },
+              { name: 'field', label: 'Field', type: 'text', required: true },
+              {
+                name: 'condition',
+                label: 'Condition',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Required',
+                  'Within a range',
+                  'Matches a list',
+                ]),
+              },
+              {
+                name: 'severity',
+                label: 'Severity',
+                type: 'choice',
+                options: toOptions(['Block', 'Warn']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'rule-hit-rate',
+      title: 'Rule hit rate',
+      intro: 'Which rules stop the most rows.',
+      notes: [
+        {
+          heading: 'Noisy rules',
+          text: 'A rule that fails everything teaches people to ignore it.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'try-a-rule-on-samples',
+      title: 'Try a rule on samples',
+      intro: 'Check a rule against sample rows first.',
+      submit: 'Run it',
+      done: 'Here is what would fail.',
+      steps: [
+        {
+          name: 'Trial',
+          schema: {
+            fields: [
+              {
+                name: 'ruleName',
+                label: 'Rule name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'sampleRowsOne',
+                label: 'Sample rows, one per line',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

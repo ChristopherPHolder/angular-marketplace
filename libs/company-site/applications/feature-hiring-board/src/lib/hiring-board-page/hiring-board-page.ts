@@ -31,11 +31,11 @@ import {
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  averageScore,
+  isAnswerLate,
+  JOB_APPLICATION_KIND,
   JobApplication,
   JobApplicationStatus,
-  averageScore,
-  canJobApplicationBecome,
-  isAnswerLate,
 } from '@marketplace/entities/job-application/model';
 
 /**
@@ -140,7 +140,7 @@ export class HiringBoardPage {
     const value = to.column as JobApplicationStatus;
     // Within a column, the longest wait stays first.
     const isSame = value === card.status;
-    this.isTooFar.set(!isSame && !canJobApplicationBecome(card, value));
+    this.isTooFar.set(!isSame && !JOB_APPLICATION_KIND.canBecome(card, value));
     if (isSame || this.isTooFar()) return this.putBack();
     const isDone = await this.moving.run(() =>
       this.hiring.decide(card, { value }),

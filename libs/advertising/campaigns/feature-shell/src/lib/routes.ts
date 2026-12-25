@@ -1,56 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CampaignsStore } from '@marketplace/advertising/campaigns/data-access';
+import { CAMPAIGN_VIEWS } from '@marketplace/entities/campaign/ui';
 
-/**
- * Being seen for money.
- * Only for people with `advertising.campaigns.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Being seen for money. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('advertising/campaigns'),
-      permissionGuard('advertising.campaigns.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Ad campaigns',
-        resolve: { page: pageLayout('advertising/campaigns/ad-campaigns') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/advertising/campaigns/feature-ad-campaigns'
-            )
-          ).AdCampaignsPage,
-      },
-      {
-        path: 'ad-campaign/:id',
-        title: 'Ad campaign',
-        resolve: { page: pageLayout('advertising/campaigns/ad-campaign') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/advertising/campaigns/feature-ad-campaign'
-            )
-          ).AdCampaignPage,
-      },
-      {
-        path: 'create-a-campaign',
-        title: 'Create a campaign',
-        resolve: {
-          page: pageLayout('advertising/campaigns/create-a-campaign'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/advertising/campaigns/feature-create-a-campaign'
-            )
-          ).CreateACampaignPage,
-      },
-    ],
+    domain: 'advertising/campaigns',
+    access: 'permission',
+    store: CampaignsStore,
+    views: CAMPAIGN_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'ad-campaigns',
+      title: 'Ad campaigns',
+      intro: 'What runs, what it costs, and what it brings.',
+    },
+    {
+      page: 'detail',
+      name: 'ad-campaign',
+      title: 'Ad campaign',
+    },
+    {
+      page: 'create',
+      name: 'create-a-campaign',
+      title: 'Create a campaign',
+      intro: 'You only pay when somebody clicks.',
+      submit: 'Send it for review',
+      done: 'Sent. We look at it within a day.',
+    },
+  ],
+);

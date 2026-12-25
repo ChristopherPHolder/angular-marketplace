@@ -1,96 +1,129 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TriggeredMessagesStore } from '@marketplace/personalization/triggered-messages/data-access';
+import { MESSAGE_TEMPLATE_VIEWS } from '@marketplace/entities/message-template/ui';
 
-/**
- * Messages sent when something happens.
- * Only for people with `personalization.triggered-messages.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Messages sent when something happens. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('personalization/triggered-messages'),
-      permissionGuard('personalization.triggered-messages.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Triggered messages',
-        resolve: {
-          page: pageLayout(
-            'personalization/triggered-messages/triggered-messages',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/triggered-messages/feature-triggered-messages'
-            )
-          ).TriggeredMessagesPage,
-      },
-      {
-        path: 'triggered-message/:id',
-        title: 'Triggered message',
-        resolve: {
-          page: pageLayout(
-            'personalization/triggered-messages/triggered-message',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/triggered-messages/feature-triggered-message'
-            )
-          ).TriggeredMessagePage,
-      },
-      {
-        path: 'set-up-a-trigger',
-        title: 'Set up a trigger',
-        resolve: {
-          page: pageLayout(
-            'personalization/triggered-messages/set-up-a-trigger',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/triggered-messages/feature-set-up-a-trigger'
-            )
-          ).SetUpATriggerPage,
-      },
-      {
-        path: 'trigger-performance',
-        title: 'Trigger performance',
-        resolve: {
-          page: pageLayout(
-            'personalization/triggered-messages/trigger-performance',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/triggered-messages/feature-trigger-performance'
-            )
-          ).TriggerPerformancePage,
-      },
-      {
-        path: 'set-sending-limits',
-        title: 'Set sending limits',
-        resolve: {
-          page: pageLayout(
-            'personalization/triggered-messages/set-sending-limits',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/triggered-messages/feature-set-sending-limits'
-            )
-          ).SetSendingLimitsPage,
-      },
-    ],
+    domain: 'personalization/triggered-messages',
+    access: 'permission',
+    store: TriggeredMessagesStore,
+    views: MESSAGE_TEMPLATE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'triggered-messages',
+      title: 'Triggered messages',
+      intro: 'Messages that send themselves.',
+    },
+    {
+      page: 'detail',
+      name: 'triggered-message',
+      title: 'Triggered message',
+    },
+    {
+      page: 'ask',
+      name: 'set-up-a-trigger',
+      title: 'Set up a trigger',
+      intro: 'When this happens, send that.',
+      submit: 'Set it up',
+      done: 'The trigger is saved. Activate it after a test.',
+      steps: [
+        {
+          name: 'When',
+          schema: {
+            fields: [
+              {
+                name: 'event',
+                label: 'Event',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Basket left',
+                  'Price dropped',
+                  'Back in stock',
+                  'No visit in a month',
+                ]),
+              },
+              {
+                name: 'waitHours',
+                label: 'Wait hours',
+                type: 'number',
+                min: 0,
+                max: 720,
+              },
+            ],
+          },
+        },
+        {
+          name: 'What',
+          schema: {
+            fields: [
+              {
+                name: 'templateName',
+                label: 'Template name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'channel',
+                label: 'Channel',
+                type: 'choice',
+                required: true,
+                options: toOptions(['E-mail', 'Push', 'Text message']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'trigger-performance',
+      title: 'Trigger performance',
+      intro: 'Sends, opens and sales for each trigger.',
+    },
+    {
+      page: 'settings',
+      name: 'set-sending-limits',
+      title: 'Set sending limits',
+      intro: 'Too many messages make people leave.',
+      submit: 'Keep the limits',
+      done: 'No visitor gets more than this.',
+      steps: [
+        {
+          name: 'Limits',
+          schema: {
+            fields: [
+              {
+                name: 'mostMessagesWeek',
+                label: 'Most messages a week',
+                type: 'number',
+                min: 0,
+                max: 20,
+              },
+              {
+                name: 'mostPushMessages',
+                label: 'Most push messages a day',
+                type: 'number',
+                min: 0,
+                max: 5,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Quiet',
+          schema: {
+            fields: [
+              { name: 'quietFrom', label: 'Quiet from', type: 'time' },
+              { name: 'quietUntil', label: 'Quiet until', type: 'time' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

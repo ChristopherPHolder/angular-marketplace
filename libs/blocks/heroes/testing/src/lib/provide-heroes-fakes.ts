@@ -37,10 +37,8 @@ export function provideHeroesFakes(
     provideListingRepositoryFake(),
     provideGuideRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
-      );
-      inject(GuideRepositoryFake).setGuides(seed.guides ?? guideMother.list(5));
+      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
+      inject(GuideRepositoryFake).set(seed.guides ?? guideMother.list(5));
     }),
   ]);
 }

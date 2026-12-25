@@ -1,8 +1,0 @@
-{
-  "name": "organization-delegations",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/organization/delegations",
-  "prefix": "organization",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:organization"]
-}

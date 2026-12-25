@@ -1,8 +1,0 @@
-{
-  "name": "projects-meetings",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/projects/meetings",
-  "prefix": "projects",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:projects"]
-}

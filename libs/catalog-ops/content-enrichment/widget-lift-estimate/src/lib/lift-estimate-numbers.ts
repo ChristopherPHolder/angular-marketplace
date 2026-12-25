@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface LiftEstimateNumbers {
   readonly views: number;
@@ -40,6 +40,10 @@ export const LIFT_ESTIMATE_FIELDS: readonly PlayedNumber<
     step: 1,
   },
 ];
+
+export const LIFT_ESTIMATE_OUTCOMES: readonly Outcome<
+  keyof LiftEstimateResult
+>[] = [{ name: 'extra', label: 'Extra sales a month' }];
 
 /** Works out what the numbers come to. */
 export function workOutLiftEstimate({

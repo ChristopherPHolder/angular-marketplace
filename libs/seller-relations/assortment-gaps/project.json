@@ -1,8 +1,0 @@
-{
-  "name": "seller-relations-assortment-gaps",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/seller-relations/assortment-gaps",
-  "prefix": "seller-relations",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:seller-relations"]
-}

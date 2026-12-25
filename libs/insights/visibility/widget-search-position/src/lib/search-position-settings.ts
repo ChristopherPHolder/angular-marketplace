@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSearchPositionOptions } from './search-position-options';
 
 /** What the studio asks about “Search position”. */
-export const searchpositionSettings = widgetSettings(
+export const searchPositionSettings = widgetSettings(
   readSearchPositionOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

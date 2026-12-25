@@ -1,8 +1,0 @@
-{
-  "name": "field-service-technicians",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/field-service/technicians",
-  "prefix": "field-service",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:field-service"]
-}

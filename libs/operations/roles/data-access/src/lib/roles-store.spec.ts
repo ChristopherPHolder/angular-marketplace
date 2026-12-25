@@ -16,7 +16,7 @@ import { RolesStore } from './roles-store';
 describe(RolesStore, () => {
   it('lists again after something was removed', async () => {
     const { store, userFake } = createStore();
-    userFake.setUsers(userMother.list(3));
+    userFake.set(userMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -29,7 +29,7 @@ describe(RolesStore, () => {
 
   it('counts the ones that fit', async () => {
     const { store, userFake } = createStore();
-    userFake.setUsers(userMother.list(4));
+    userFake.set(userMother.list(4));
 
     const count = TestBed.runInInjectionContext(() => store.count());
 
@@ -39,12 +39,12 @@ describe(RolesStore, () => {
   it('tells others about a new role, once', async () => {
     const { store, userFake } = createStore();
     const user = userMother.build({ role: USER_ROLE_OPTIONS[0].value });
-    userFake.setUsers([user]);
+    userFake.set([user]);
 
     const assigned = await store.assign(user, USER_ROLE_OPTIONS[1].value);
     await store.assign(assigned, USER_ROLE_OPTIONS[1].value);
 
-    expect(userFake.getUsers()).toMatchObject([
+    expect(userFake.all()).toMatchObject([
       { role: USER_ROLE_OPTIONS[1].value },
     ]);
     expect(TestBed.inject(Notifications).open()).toMatchObject([

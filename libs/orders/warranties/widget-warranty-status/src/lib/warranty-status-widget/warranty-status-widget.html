@@ -1,15 +1,15 @@
-@if (!orderId) {
-  <ds-empty-state [heading]="'Open an order to see this' | text" [level]="3" />
-} @else if (order.hasValue()) {
-  @if (!standing()) {
-    <ds-empty-state
-      [heading]="'There is no warranty on this order' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="order"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!orderId"
+  missing="Open an order to see this"
+  [isEmpty]="!standing()"
+  empty="There is no warranty on this order"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this order"
+  like="bar"
+>
+  <ng-template>
     @if (standing(); as at) {
       <p class="value">{{ at.value | amount: 'months left' }}</p>
       <ds-scale
@@ -19,12 +19,5 @@
       />
       <p class="text">{{ at.text | text }}</p>
     }
-  }
-} @else if (order.error()) {
-  <core-error-message
-    message="We couldn’t load this order"
-    (retry)="order.reload()"
-  />
-} @else {
-  <ds-loading-state like="bar" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

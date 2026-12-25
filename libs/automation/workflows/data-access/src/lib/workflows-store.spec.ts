@@ -77,7 +77,7 @@ describe(WorkflowsStore, () => {
     await store.switchOff(flow);
     const run = await store.start(flow);
 
-    expect(repository.getWorkflows()[0].status).toBe('paused');
+    expect(repository.all()[0].status).toBe('paused');
     expect(run).toBe('demo:31');
   });
 
@@ -102,8 +102,8 @@ function setUpStore() {
       provideUserRepositoryFake(),
     ],
   });
-  TestBed.inject(WorkflowRepositoryFake).setWorkflows([flow, table]);
-  TestBed.inject(UserRepositoryFake).setUsers([
+  TestBed.inject(WorkflowRepositoryFake).set([flow, table]);
+  TestBed.inject(UserRepositoryFake).set([
     userMother.build({ id: 'demo:27', name: 'Tarek Moss', role: 'staff' }),
     userMother.build({ id: 'demo:3', name: 'Noor Vale', role: 'staff' }),
     userMother.build({ id: 'demo:7', name: 'Ada Buyer', role: 'member' }),

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSpendingSummaryOptions } from './spending-summary-options';
 
 /** What the studio asks about “Spending summary”. */
-export const spendingsummarySettings = widgetSettings(
+export const spendingSummarySettings = widgetSettings(
   readSpendingSummaryOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

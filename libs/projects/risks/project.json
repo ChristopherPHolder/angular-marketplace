@@ -1,8 +1,0 @@
-{
-  "name": "projects-risks",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/projects/risks",
-  "prefix": "projects",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:projects"]
-}

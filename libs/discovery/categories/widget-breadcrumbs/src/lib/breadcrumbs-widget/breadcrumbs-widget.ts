@@ -1,15 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { marketUrl } from '@marketplace/core/navigation/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import {
   Breadcrumb,
   BreadcrumbItem,
 } from '@marketplace/design-system/breadcrumb';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
 import {
   BreadcrumbsOptions,
@@ -20,33 +18,30 @@ import { BreadcrumbsStep } from '../breadcrumbs-step';
 /** Where somebody is, and the way back up. */
 @Component({
   selector: 'discovery-breadcrumbs-widget',
-  imports: [Breadcrumb, EmptyState, ErrorMessage, LoadingState, TextPipe],
-  template: `@if (!categoryId) {
-      <ds-empty-state
-        [heading]="'Open a category to see this' | text"
-        [level]="3"
-      />
-    } @else if (category.hasValue()) {
-      <ds-breadcrumb
-        [label]="options.title | text"
-        [moreLabel]="'Show the steps in between' | text"
-        [items]="items()"
-      />
-    } @else if (category.error()) {
-      <core-error-message
-        message="We couldn’t find the way back"
-        (retry)="category.reload()"
-      />
-    } @else {
-      <ds-loading-state like="bar" [label]="'Loading' | text" />
-    }`,
+  imports: [Breadcrumb, TextPipe, WidgetFrame],
+  template: `
+    <core-widget-frame
+      [of]="category"
+      [isMissing]="!categoryId"
+      missing="Open a category to see this"
+      [whenEmpty]="options.whenEmpty"
+      failure="We couldn’t find the way back"
+      like="bar"
+    >
+      <ng-template>
+        <ds-breadcrumb
+          [label]="options.title | text"
+          [moreLabel]="'Show the steps in between' | text"
+          [items]="items()"
+        />
+      </ng-template>
+    </core-widget-frame>
+  `,
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
   `,
-  host: { '[hidden]': `options.whenEmpty === 'hide' && (!categoryId)` },
 })
 export class BreadcrumbsWidget {
   private readonly widget = injectWidget<BreadcrumbsOptions>();

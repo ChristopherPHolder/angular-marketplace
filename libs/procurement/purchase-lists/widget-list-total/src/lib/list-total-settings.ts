@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readListTotalOptions } from './list-total-options';
 
 /** What the studio asks about “List total”. */
-export const listtotalSettings = widgetSettings(readListTotalOptions, [
+export const listTotalSettings = widgetSettings(readListTotalOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'items',

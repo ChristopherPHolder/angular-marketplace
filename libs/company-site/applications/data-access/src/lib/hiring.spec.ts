@@ -84,7 +84,6 @@ function setup() {
   return {
     hiring: TestBed.inject(Hiring),
     histories: TestBed.inject(RecordHistoriesFake),
-    first: () =>
-      TestBed.inject(JobApplicationRepositoryFake).getJobApplications()[0],
+    first: () => TestBed.inject(JobApplicationRepositoryFake).all()[0],
   };
 }

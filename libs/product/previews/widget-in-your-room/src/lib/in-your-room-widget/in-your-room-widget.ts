@@ -1,13 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { Picture } from '@marketplace/core/media/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Lightbox } from '@marketplace/design-system/lightbox';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { PreviewsStore } from '@marketplace/product/previews/data-access';
 import {
   InYourRoomOptions,
@@ -18,24 +16,11 @@ import { InYourRoomShot } from '../in-your-room-shot';
 /** How it looks among other furniture. */
 @Component({
   selector: 'product-in-your-room-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    Lightbox,
-    LoadingState,
-    MediaImage,
-    TextPipe,
-  ],
+  imports: [Lightbox, MediaImage, TextPipe, WidgetFrame],
   templateUrl: './in-your-room-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .strip {
       display: flex;
@@ -59,9 +44,6 @@ import { InYourRoomShot } from '../in-your-room-shot';
       block-size: 100%;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !shots().length))`,
-  },
 })
 export class InYourRoomWidget {
   private readonly widget = injectWidget<InYourRoomOptions>();

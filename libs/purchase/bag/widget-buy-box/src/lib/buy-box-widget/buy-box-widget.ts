@@ -6,12 +6,10 @@ import {
   priceFor,
   readPriceTerms,
 } from '@marketplace/core/configuration/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { readFromPage, shareWithPage } from '@marketplace/core/page-state/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   CHOSEN_QUANTITY,
   CHOSEN_VARIANT,
@@ -44,25 +42,13 @@ const ACTIONS = { buy: 'bag.add', ask: 'message.start' } as const;
  */
 @Component({
   selector: 'purchase-buy-box-widget',
-  imports: [
-    BuyBoxStacked,
-    BuyBoxStickyBar,
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    MoneyPipe,
-    TextPipe,
-  ],
+  imports: [BuyBoxStacked, BuyBoxStickyBar, MoneyPipe, TextPipe, WidgetFrame],
   templateUrl: './buy-box-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !way()))`,
-  },
 })
 export class BuyBoxWidget {
   private readonly widget = injectWidget<BuyBoxOptions>();

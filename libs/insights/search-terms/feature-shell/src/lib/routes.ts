@@ -1,43 +1,28 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SearchTermsStore } from '@marketplace/insights/search-terms/data-access';
+import { METRIC_VIEWS } from '@marketplace/entities/metric/ui';
 
-/**
- * What people typed before they came.
- * Only for people with `insights.search-terms.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What people typed before they came. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('insights/search-terms'),
-      permissionGuard('insights.search-terms.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Search terms',
-        resolve: { page: pageLayout('insights/search-terms/search-terms') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insights/search-terms/feature-search-terms'
-            )
-          ).SearchTermsPage,
-      },
-      {
-        path: 'search-term/:id',
-        title: 'Search term',
-        resolve: { page: pageLayout('insights/search-terms/search-term') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insights/search-terms/feature-search-term'
-            )
-          ).SearchTermPage,
-      },
-    ],
+    domain: 'insights/search-terms',
+    access: 'permission',
+    store: SearchTermsStore,
+    views: METRIC_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'search-terms',
+      title: 'Search terms',
+      intro: 'What people typed before they found you.',
+    },
+    {
+      page: 'detail',
+      name: 'search-term',
+      title: 'Search term',
+      related: { views: LISTING_VIEWS, all: 'listings' },
+    },
+  ],
+);

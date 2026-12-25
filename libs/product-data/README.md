@@ -1,53 +1,26 @@
 # product-data
 
-One library with these parts. Import each by its own path, such as `@marketplace/product-data/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/product-data/approvals/data-access`.
 
-- `today/feature-shell`: Say the right thing about every product (today). The routes.
-- `today/feature-product-data-today`: Say the right thing about every product (today). The "product data today" page.
-- `today/widget-completeness-of-products`: Say the right thing about every product (today). The "completeness of products" widget.
-- `today/data-access`: Say the right thing about every product (today). Loads, keeps and changes it.
-- `items/feature-shell`: Say the right thing about every product (items). The routes.
-- `items/feature-items`: Say the right thing about every product (items). The "items" page.
-- `items/feature-item`: Say the right thing about every product (items). The "item" page.
-- `items/feature-edit-an-item`: Say the right thing about every product (items). The "edit an item" page.
-- `items/widget-recently-changed-items`: Say the right thing about every product (items). The "recently changed items" widget.
-- `items/data-access`: Say the right thing about every product (items). Loads, keeps and changes it.
-- `missing-details/feature-shell`: Say the right thing about every product (missing details). The routes.
-- `missing-details/feature-missing-details`: Say the right thing about every product (missing details). The "missing details" page.
-- `missing-details/feature-fill-in-details`: Say the right thing about every product (missing details). The "fill in details" page.
-- `missing-details/widget-missing-details`: Say the right thing about every product (missing details). The "missing details" widget.
-- `missing-details/data-access`: Say the right thing about every product (missing details). Loads, keeps and changes it.
-- `translations/feature-shell`: Say the right thing about every product (translations). The routes.
-- `translations/feature-items-to-translate`: Say the right thing about every product (translations). The "items to translate" page.
-- `translations/feature-translate-an-item`: Say the right thing about every product (translations). The "translate an item" page.
-- `translations/widget-translation-progress`: Say the right thing about every product (translations). The "translation progress" widget.
-- `translations/data-access`: Say the right thing about every product (translations). Loads, keeps and changes it.
-- `pictures/feature-shell`: Say the right thing about every product (pictures). The routes.
-- `pictures/feature-item-pictures`: Say the right thing about every product (pictures). The "item pictures" page.
-- `pictures/feature-assign-pictures`: Say the right thing about every product (pictures). The "assign pictures" page.
-- `pictures/widget-items-without-pictures`: Say the right thing about every product (pictures). The "items without pictures" widget.
-- `pictures/data-access`: Say the right thing about every product (pictures). Loads, keeps and changes it.
-- `item-groups/feature-shell`: Say the right thing about every product (item groups). The routes.
-- `item-groups/feature-item-groups`: Say the right thing about every product (item groups). The "item groups" page.
-- `item-groups/feature-item-group`: Say the right thing about every product (item groups). The "item group" page.
-- `item-groups/feature-build-an-item-group`: Say the right thing about every product (item groups). The "build an item group" page.
-- `item-groups/data-access`: Say the right thing about every product (item groups). Loads, keeps and changes it.
-- `related-items/feature-shell`: Say the right thing about every product (related items). The routes.
-- `related-items/feature-related-items`: Say the right thing about every product (related items). The "related items" page.
-- `related-items/feature-relate-items`: Say the right thing about every product (related items). The "relate items" page.
-- `related-items/data-access`: Say the right thing about every product (related items). Loads, keeps and changes it.
-- `approvals/feature-shell`: Say the right thing about every product (approvals). The routes.
-- `approvals/feature-items-to-approve`: Say the right thing about every product (approvals). The "items to approve" page.
-- `approvals/feature-approve-an-item`: Say the right thing about every product (approvals). The "approve an item" page.
-- `approvals/widget-items-to-approve`: Say the right thing about every product (approvals). The "items to approve" widget.
 - `approvals/data-access`: Say the right thing about every product (approvals). Loads, keeps and changes it.
-- `duplicates/feature-shell`: Say the right thing about every product (duplicates). The routes.
-- `duplicates/feature-possible-duplicates`: Say the right thing about every product (duplicates). The "possible duplicates" page.
-- `duplicates/feature-merge-items`: Say the right thing about every product (duplicates). The "merge items" page.
+- `approvals/feature-shell`: Say the right thing about every product (approvals). The routes.
 - `duplicates/data-access`: Say the right thing about every product (duplicates). Loads, keeps and changes it.
-- `outlets/feature-shell`: Say the right thing about every product (outlets). The routes.
-- `outlets/feature-where-items-appear`: Say the right thing about every product (outlets). The "where items appear" page.
-- `outlets/feature-outlet-rules`: Say the right thing about every product (outlets). The "outlet rules" page.
-- `outlets/widget-outlet-errors`: Say the right thing about every product (outlets). The "outlet errors" widget.
+- `duplicates/feature-shell`: Say the right thing about every product (duplicates). The routes.
+- `item-groups/data-access`: Say the right thing about every product (item groups). Loads, keeps and changes it.
+- `item-groups/feature-shell`: Say the right thing about every product (item groups). The routes.
+- `items/data-access`: Say the right thing about every product (items). Loads, keeps and changes it.
+- `items/feature-shell`: Say the right thing about every product (items). The routes.
+- `missing-details/data-access`: Say the right thing about every product (missing details). Loads, keeps and changes it.
+- `missing-details/feature-shell`: Say the right thing about every product (missing details). The routes.
 - `outlets/data-access`: Say the right thing about every product (outlets). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `outlets/feature-shell`: Say the right thing about every product (outlets). The routes.
+- `pictures/data-access`: Say the right thing about every product (pictures). Loads, keeps and changes it.
+- `pictures/feature-shell`: Say the right thing about every product (pictures). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `related-items/data-access`: Say the right thing about every product (related items). Loads, keeps and changes it.
+- `related-items/feature-shell`: Say the right thing about every product (related items). The routes.
+- `today/data-access`: Say the right thing about every product (today). Loads, keeps and changes it.
+- `today/feature-shell`: Say the right thing about every product (today). The routes.
+- `today/widget-completeness-of-products`: Say the right thing about every product (today). The "completeness of products" widget.
+- `translations/data-access`: Say the right thing about every product (translations). Loads, keeps and changes it.
+- `translations/feature-shell`: Say the right thing about every product (translations). The routes.

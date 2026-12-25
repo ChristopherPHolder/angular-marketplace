@@ -26,13 +26,13 @@ describe(PaymentAdminStore, () => {
   it('takes a step and tells others', async () => {
     const { store, paymentFake } = createStore();
     const payment = paymentMother.build({ status: 'pending' });
-    paymentFake.setPayments([payment]);
+    paymentFake.set([payment]);
 
     await expect(store.move(payment, 'paid')).resolves.toMatchObject({
       status: 'paid',
     });
 
-    expect(paymentFake.getPayments()).toMatchObject([{ status: 'paid' }]);
+    expect(paymentFake.all()).toMatchObject([{ status: 'paid' }]);
     expect(TestBed.inject(Notifications).open()).toMatchObject([
       { topic: 'payout.sent' },
     ]);

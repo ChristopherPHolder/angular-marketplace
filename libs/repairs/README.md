@@ -1,51 +1,28 @@
 # repairs
 
-One library with these parts. Import each by its own path, such as `@marketplace/repairs/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/repairs/estimates/data-access`.
 
-- `today/feature-shell`: Fix it, grade it and sell it again (today). The routes.
-- `today/feature-workshop-today`: Fix it, grade it and sell it again (today). The "workshop today" page.
-- `today/data-access`: Fix it, grade it and sell it again (today). Loads, keeps and changes it.
-- `intake/feature-shell`: Fix it, grade it and sell it again (intake). The routes.
-- `intake/feature-items-taken-in`: Fix it, grade it and sell it again (intake). The "items taken in" page.
-- `intake/feature-take-in-an-item`: Fix it, grade it and sell it again (intake). The "take in an item" page.
-- `intake/data-access`: Fix it, grade it and sell it again (intake). Loads, keeps and changes it.
-- `grading/feature-shell`: Fix it, grade it and sell it again (grading). The routes.
-- `grading/feature-items-to-grade`: Fix it, grade it and sell it again (grading). The "items to grade" page.
-- `grading/feature-grade-an-item`: Fix it, grade it and sell it again (grading). The "grade an item" page.
-- `grading/widget-grades-this-month`: Fix it, grade it and sell it again (grading). The "grades this month" widget.
-- `grading/data-access`: Fix it, grade it and sell it again (grading). Loads, keeps and changes it.
-- `grading/testing`: Fix it, grade it and sell it again (grading). Fakes and sample data for tests.
-- `jobs/feature-shell`: Fix it, grade it and sell it again (jobs). The routes.
-- `jobs/feature-repairs`: Fix it, grade it and sell it again (jobs). The "repairs" page.
-- `jobs/feature-repair`: Fix it, grade it and sell it again (jobs). The "repair" page.
-- `jobs/feature-work-on-a-repair`: Fix it, grade it and sell it again (jobs). The "work on a repair" page.
-- `jobs/widget-repair-status`: Fix it, grade it and sell it again (jobs). The "repair status" widget.
-- `jobs/data-access`: Fix it, grade it and sell it again (jobs). Loads, keeps and changes it.
-- `estimates/feature-shell`: Fix it, grade it and sell it again (estimates). The routes.
-- `estimates/feature-repair-estimates`: Fix it, grade it and sell it again (estimates). The "repair estimates" page.
-- `estimates/feature-estimate-a-repair`: Fix it, grade it and sell it again (estimates). The "estimate a repair" page.
 - `estimates/data-access`: Fix it, grade it and sell it again (estimates). Loads, keeps and changes it.
-- `spare-parts/feature-shell`: Fix it, grade it and sell it again (spare parts). The routes.
-- `spare-parts/feature-spare-parts`: Fix it, grade it and sell it again (spare parts). The "spare parts" page.
-- `spare-parts/feature-order-a-spare-part`: Fix it, grade it and sell it again (spare parts). The "order a spare part" page.
-- `spare-parts/widget-missing-parts`: Fix it, grade it and sell it again (spare parts). The "missing parts" widget.
-- `spare-parts/data-access`: Fix it, grade it and sell it again (spare parts). Loads, keeps and changes it.
-- `final-checks/feature-shell`: Fix it, grade it and sell it again (final checks). The routes.
-- `final-checks/feature-items-to-check`: Fix it, grade it and sell it again (final checks). The "items to check" page.
-- `final-checks/feature-final-check`: Fix it, grade it and sell it again (final checks). The "final check" page.
+- `estimates/feature-shell`: Fix it, grade it and sell it again (estimates). The routes.
 - `final-checks/data-access`: Fix it, grade it and sell it again (final checks). Loads, keeps and changes it.
-- `resale/feature-shell`: Fix it, grade it and sell it again (resale). The routes.
-- `resale/feature-ready-to-sell`: Fix it, grade it and sell it again (resale). The "ready to sell" page.
-- `resale/feature-put-it-up-for-sale`: Fix it, grade it and sell it again (resale). The "put it up for sale" page.
-- `resale/widget-resale-value`: Fix it, grade it and sell it again (resale). The "resale value" widget.
-- `resale/data-access`: Fix it, grade it and sell it again (resale). Loads, keeps and changes it.
-- `trade-in/feature-shell`: Fix it, grade it and sell it again (trade in). The routes.
-- `trade-in/feature-trade-in-an-item`: Fix it, grade it and sell it again (trade in). The "trade in an item" page.
-- `trade-in/feature-my-trade-ins`: Fix it, grade it and sell it again (trade in). The "my trade ins" page.
-- `trade-in/widget-trade-in-value`: Fix it, grade it and sell it again (trade in). The "trade in value" widget.
-- `trade-in/data-access`: Fix it, grade it and sell it again (trade in). Loads, keeps and changes it.
-- `recycling/feature-shell`: Fix it, grade it and sell it again (recycling). The routes.
-- `recycling/feature-items-to-recycle`: Fix it, grade it and sell it again (recycling). The "items to recycle" page.
-- `recycling/feature-hand-over-for-recycling`: Fix it, grade it and sell it again (recycling). The "hand over for recycling" page.
+- `final-checks/feature-shell`: Fix it, grade it and sell it again (final checks). The routes.
+- `grading/data-access`: Fix it, grade it and sell it again (grading). Loads, keeps and changes it.
+- `grading/feature-shell`: Fix it, grade it and sell it again (grading). The routes.
+- `intake/data-access`: Fix it, grade it and sell it again (intake). Loads, keeps and changes it.
+- `intake/feature-shell`: Fix it, grade it and sell it again (intake). The routes.
+- `jobs/data-access`: Fix it, grade it and sell it again (jobs). Loads, keeps and changes it.
+- `jobs/feature-shell`: Fix it, grade it and sell it again (jobs). The routes.
+- `jobs/widget-repair-status`: Fix it, grade it and sell it again (jobs). The "repair status" widget.
 - `recycling/data-access`: Fix it, grade it and sell it again (recycling). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `recycling/feature-shell`: Fix it, grade it and sell it again (recycling). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `resale/data-access`: Fix it, grade it and sell it again (resale). Loads, keeps and changes it.
+- `resale/feature-shell`: Fix it, grade it and sell it again (resale). The routes.
+- `resale/widget-resale-value`: Fix it, grade it and sell it again (resale). The "resale value" widget.
+- `spare-parts/data-access`: Fix it, grade it and sell it again (spare parts). Loads, keeps and changes it.
+- `spare-parts/feature-shell`: Fix it, grade it and sell it again (spare parts). The routes.
+- `today/data-access`: Fix it, grade it and sell it again (today). Loads, keeps and changes it.
+- `today/feature-shell`: Fix it, grade it and sell it again (today). The routes.
+- `trade-in/data-access`: Fix it, grade it and sell it again (trade in). Loads, keeps and changes it.
+- `trade-in/feature-shell`: Fix it, grade it and sell it again (trade in). The routes.
+- `trade-in/widget-trade-in-value`: Fix it, grade it and sell it again (trade in). The "trade in value" widget.

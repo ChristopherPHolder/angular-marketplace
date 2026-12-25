@@ -1,23 +1,21 @@
-@if (reviews.hasValue()) {
-  @if (!pictures().length) {
-    <ds-empty-state
-      [heading]="'Nobody has added photos yet' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="reviews"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="!pictures().length"
+  empty="Nobody has added photos yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the reviews"
+  like="tile"
+  [count]="4"
+>
+  <ng-template>
     @switch (design) {
       @case ('mosaic') {
-        <listing-review-photos-mosaic
-          [pictures]="pictures()"
-          (opened)="open($event)"
-        />
+        <core-picture-mosaic [pictures]="pictures()" (opened)="open($event)" />
       }
       @default {
-        <listing-review-photos-strip
-          [options]="options"
+        <core-picture-strip
+          [label]="options.title"
           [pictures]="pictures()"
           (opened)="open($event)"
         />
@@ -32,12 +30,5 @@
       [previousLabel]="'Previous picture' | text"
       [nextLabel]="'Next picture' | text"
     />
-  }
-} @else if (reviews.error()) {
-  <core-error-message
-    message="We couldn’t load the reviews"
-    (retry)="reviews.reload()"
-  />
-} @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

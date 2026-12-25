@@ -28,7 +28,7 @@
                 [label]="module.block.label"
                 [about]="module.block.about"
                 [isOn]="module.isOn"
-                [isAlwaysOn]="module.block.isAlwaysOn"
+                [isAlwaysOn]="!!module.block.isAlwaysOn"
                 [isChanged]="module.isChanged"
                 [neededBy]="module.neededBy"
                 [locked]="!editing.canManage()"

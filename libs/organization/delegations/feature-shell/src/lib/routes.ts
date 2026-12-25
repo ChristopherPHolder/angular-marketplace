@@ -1,79 +1,115 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { APPROVAL_RULE_VIEWS } from '@marketplace/entities/approval-rule/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DelegationsStore } from '@marketplace/organization/delegations/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * Who approves while somebody is away.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Who approves while somebody is away. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('organization/delegations'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Delegations',
-        resolve: { page: pageLayout('organization/delegations/delegations') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/delegations/feature-delegations'
-            )
-          ).DelegationsPage,
-      },
-      {
-        path: 'delegation/:id',
-        title: 'Delegation',
-        resolve: { page: pageLayout('organization/delegations/delegation') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/delegations/feature-delegation'
-            )
-          ).DelegationPage,
-      },
-      {
-        path: 'hand-over-approvals',
-        title: 'Hand over approvals',
-        resolve: {
-          page: pageLayout('organization/delegations/hand-over-approvals'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/delegations/feature-hand-over-approvals'
-            )
-          ).HandOverApprovalsPage,
-      },
-      {
-        path: 'delegation-calendar',
-        title: 'Delegation calendar',
-        resolve: {
-          page: pageLayout('organization/delegations/delegation-calendar'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/delegations/feature-delegation-calendar'
-            )
-          ).DelegationCalendarPage,
-      },
-      {
-        path: 'end-a-delegation',
-        title: 'End a delegation',
-        resolve: {
-          page: pageLayout('organization/delegations/end-a-delegation'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/delegations/feature-end-a-delegation'
-            )
-          ).EndADelegationPage,
-      },
-    ],
+    domain: 'organization/delegations',
+    access: 'signed-in',
+    store: DelegationsStore,
+    views: USER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'delegations',
+      title: 'Delegations',
+      intro: 'Current and planned stand-ins.',
+      views: APPROVAL_RULE_VIEWS,
+      all: 'approvalRules',
+    },
+    {
+      page: 'detail',
+      name: 'delegation',
+      title: 'Delegation',
+    },
+    {
+      page: 'ask',
+      name: 'hand-over-approvals',
+      title: 'Hand over approvals',
+      intro: 'Choose who approves in your place.',
+      submit: 'Hand them over',
+      done: 'Your stand-in is set and told.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Cover',
+          schema: {
+            fields: [
+              {
+                name: 'stand',
+                label: 'Stand-in',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'firstDay',
+                label: 'First day',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'lastDay',
+                label: 'Last day',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'highestAmountThey',
+                label: 'Highest amount they may approve',
+                type: 'number',
+                min: 0,
+                max: 10000000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'delegation-calendar',
+      title: 'Delegation calendar',
+      intro: 'Who covers for whom over the coming weeks.',
+      notes: [
+        {
+          heading: 'Overlap',
+          text: 'Avoid two approvers of one team being away without cover.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'end-a-delegation',
+      title: 'End a delegation',
+      intro: 'Back early? Take your approvals back.',
+      submit: 'End it',
+      done: 'Ended. Approvals come to you again.',
+      about: 'user',
+      steps: [
+        {
+          name: 'End',
+          schema: {
+            fields: [
+              {
+                name: 'stand',
+                label: 'Stand-in',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'lastDayCover',
+                label: 'Last day of cover',
+                type: 'date',
+                required: true,
+              },
+              { name: 'tellThem', label: 'Tell them', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

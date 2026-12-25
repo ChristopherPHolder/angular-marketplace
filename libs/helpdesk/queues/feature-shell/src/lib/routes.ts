@@ -1,61 +1,118 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { QueuesStore } from '@marketplace/helpdesk/queues/data-access';
+import { ROLE_VIEWS } from '@marketplace/entities/role/ui';
 
-/**
- * Who takes which kind of question.
- * Only for people with `helpdesk.queues.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Who takes which kind of question. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('helpdesk/queues'),
-      permissionGuard('helpdesk.queues.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Support queues',
-        resolve: { page: pageLayout('helpdesk/queues/support-queues') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/queues/feature-support-queues'))
-            .SupportQueuesPage,
-      },
-      {
-        path: 'support-queue/:id',
-        title: 'Support queue',
-        resolve: { page: pageLayout('helpdesk/queues/support-queue') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/queues/feature-support-queue'))
-            .SupportQueuePage,
-      },
-      {
-        path: 'create-a-queue',
-        title: 'Create a queue',
-        resolve: { page: pageLayout('helpdesk/queues/create-a-queue') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/queues/feature-create-a-queue'))
-            .CreateAQueuePage,
-      },
-      {
-        path: 'queue-balance',
-        title: 'Queue balance',
-        resolve: { page: pageLayout('helpdesk/queues/queue-balance') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/queues/feature-queue-balance'))
-            .QueueBalancePage,
-      },
-      {
-        path: 'route-by-skill',
-        title: 'Route by skill',
-        resolve: { page: pageLayout('helpdesk/queues/route-by-skill') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/queues/feature-route-by-skill'))
-            .RouteBySkillPage,
-      },
-    ],
+    domain: 'helpdesk/queues',
+    access: 'permission',
+    store: QueuesStore,
+    views: ROLE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'support-queues',
+      title: 'Support queues',
+      intro: 'The queues, and how much waits in each.',
+    },
+    {
+      page: 'detail',
+      name: 'support-queue',
+      title: 'Support queue',
+    },
+    {
+      page: 'ask',
+      name: 'create-a-queue',
+      title: 'Create a queue',
+      intro: 'Give a topic its own line and its own people.',
+      submit: 'Create the queue',
+      done: 'The queue is ready.',
+      about: 'case',
+      steps: [
+        {
+          name: 'Queue',
+          schema: {
+            fields: [
+              {
+                name: 'queueName',
+                label: 'Queue name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'topic',
+                label: 'Topic',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Account',
+                  'Order',
+                  'Payment',
+                  'Listing',
+                  'Other',
+                ]),
+              },
+              {
+                name: 'longestWaitHours',
+                label: 'Longest wait in hours',
+                type: 'number',
+                min: 1,
+                max: 168,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'queue-balance',
+      title: 'Queue balance',
+      intro: 'Where work piles up and where hands are free.',
+      notes: [
+        {
+          heading: 'Move people, not tickets',
+          text: 'Lending an agent for an afternoon is faster than passing tickets on.',
+        },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'route-by-skill',
+      title: 'Route by skill',
+      intro: 'Send each ticket to somebody who knows the subject.',
+      submit: 'Save the routing',
+      done: 'The routing is saved.',
+      steps: [
+        {
+          name: 'Routing',
+          schema: {
+            fields: [
+              {
+                name: 'matchLanguageCustomer',
+                label: 'Match the language of the customer',
+                type: 'yes-no',
+              },
+              {
+                name: 'ticketsPerAgent',
+                label: 'Tickets per agent at once',
+                type: 'number',
+                min: 1,
+                max: 50,
+              },
+              {
+                name: 'ifNobodyFits',
+                label: 'If nobody fits',
+                type: 'choice',
+                options: toOptions(['Wait', 'Give to anyone', 'Tell the lead']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

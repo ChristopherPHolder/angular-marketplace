@@ -1,41 +1,32 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * Colours, corners and letters.
- * Only for people with `studio.themes.view`.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [permissionGuard('studio.themes.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Theme editor',
-        resolve: { page: pageLayout('studio/themes/theme-editor') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/themes/feature-theme-editor'))
-            .ThemeEditorPage,
-      },
-      {
-        path: 'theme-gallery',
-        title: 'Theme gallery',
-        resolve: { page: pageLayout('studio/themes/theme-gallery') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/themes/feature-theme-gallery'))
-            .ThemeGalleryPage,
-      },
-      {
-        path: 'style-guide',
-        title: 'Style guide',
-        resolve: { page: pageLayout('studio/themes/style-guide') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/themes/feature-style-guide'))
-            .StyleGuidePage,
-      },
-    ],
-  },
-];
+/** Colours, corners and letters. */
+export const routes = pagesOf(
+  { domain: 'studio/themes', access: 'permission', isAlwaysOn: true },
+  [
+    {
+      page: 'own',
+      name: 'theme-editor',
+      title: 'Theme editor',
+      load: async () =>
+        (await import('@marketplace/studio/themes/feature-theme-editor'))
+          .ThemeEditorPage,
+    },
+    {
+      page: 'own',
+      name: 'theme-gallery',
+      title: 'Theme gallery',
+      load: async () =>
+        (await import('@marketplace/studio/themes/feature-theme-gallery'))
+          .ThemeGalleryPage,
+    },
+    {
+      page: 'own',
+      name: 'style-guide',
+      title: 'Style guide',
+      load: async () =>
+        (await import('@marketplace/studio/themes/feature-style-guide'))
+          .StyleGuidePage,
+    },
+  ],
+);

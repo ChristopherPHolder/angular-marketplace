@@ -1,8 +1,0 @@
-{
-  "name": "rules-engine-rule-library",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/rules-engine/rule-library",
-  "prefix": "rules-engine",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:rules-engine"]
-}

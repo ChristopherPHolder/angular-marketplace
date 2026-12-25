@@ -1,8 +1,0 @@
-{
-  "name": "merchandising-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/merchandising/registration/src",
-  "prefix": "merchandising",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:merchandising"]
-}

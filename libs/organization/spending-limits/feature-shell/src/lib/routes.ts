@@ -1,85 +1,85 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SpendingLimitsStore } from '@marketplace/organization/spending-limits/data-access';
+import { BUDGET_VIEWS } from '@marketplace/entities/budget/ui';
 
-/**
- * How much people and units may spend.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** How much people and units may spend. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('organization/spending-limits'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Spending limits',
-        resolve: {
-          page: pageLayout('organization/spending-limits/spending-limits'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/spending-limits/feature-spending-limits'
-            )
-          ).SpendingLimitsPage,
-      },
-      {
-        path: 'spending-limit/:id',
-        title: 'Spending limit',
-        resolve: {
-          page: pageLayout('organization/spending-limits/spending-limit'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/spending-limits/feature-spending-limit'
-            )
-          ).SpendingLimitPage,
-      },
-      {
-        path: 'set-a-spending-limit',
-        title: 'Set a spending limit',
-        resolve: {
-          page: pageLayout('organization/spending-limits/set-a-spending-limit'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/spending-limits/feature-set-a-spending-limit'
-            )
-          ).SetASpendingLimitPage,
-      },
-      {
-        path: 'limit-usage',
-        title: 'Limit usage',
-        resolve: {
-          page: pageLayout('organization/spending-limits/limit-usage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/spending-limits/feature-limit-usage'
-            )
-          ).LimitUsagePage,
-      },
-      {
-        path: 'request-a-higher-limit',
-        title: 'Request a higher limit',
-        resolve: {
-          page: pageLayout(
-            'organization/spending-limits/request-a-higher-limit',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/spending-limits/feature-request-a-higher-limit'
-            )
-          ).RequestAHigherLimitPage,
-      },
-    ],
+    domain: 'organization/spending-limits',
+    access: 'signed-in',
+    store: SpendingLimitsStore,
+    views: BUDGET_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'spending-limits',
+      title: 'Spending limits',
+      intro: 'Limits by person and team, with what is used.',
+    },
+    {
+      page: 'detail',
+      name: 'spending-limit',
+      title: 'Spending limit',
+    },
+    {
+      page: 'create',
+      name: 'set-a-spending-limit',
+      title: 'Set a spending limit',
+      intro: 'Put a ceiling on a person or team.',
+      submit: 'Set the limit',
+      done: 'The limit is in place.',
+    },
+    {
+      page: 'overview',
+      name: 'limit-usage',
+      title: 'Limit usage',
+      intro: 'How close limits are to being used up.',
+      notes: [
+        {
+          heading: 'Early warning',
+          text: 'A warning at eighty percent leaves time to react.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'request-a-higher-limit',
+      title: 'Request a higher limit',
+      intro: 'Ask for more room, and say why.',
+      submit: 'Send the request',
+      done: 'Your request is with the budget owner.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Request',
+          schema: {
+            fields: [
+              {
+                name: 'limitConcerned',
+                label: 'Limit concerned',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newAmount',
+                label: 'New amount',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 10000000,
+              },
+              { name: 'until', label: 'Until', type: 'date' },
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

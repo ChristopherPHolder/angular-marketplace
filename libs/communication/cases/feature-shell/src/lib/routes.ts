@@ -1,42 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CasesStore } from '@marketplace/communication/cases/data-access';
+import { CASE_VIEWS } from '@marketplace/entities/case/ui';
 
-/**
- * When somebody needs a person.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** When somebody needs a person. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('communication/cases'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Contact us',
-        resolve: { page: pageLayout('communication/cases/contact-us') },
-        loadComponent: async () =>
-          (await import('@marketplace/communication/cases/feature-contact-us'))
-            .ContactUsPage,
-      },
-      {
-        path: 'my-cases',
-        title: 'My cases',
-        resolve: { page: pageLayout('communication/cases/my-cases') },
-        loadComponent: async () =>
-          (await import('@marketplace/communication/cases/feature-my-cases'))
-            .MyCasesPage,
-      },
-      {
-        path: 'case/:id',
-        title: 'Case',
-        resolve: { page: pageLayout('communication/cases/case') },
-        loadComponent: async () =>
-          (await import('@marketplace/communication/cases/feature-case'))
-            .CasePage,
-      },
-    ],
+    domain: 'communication/cases',
+    access: 'signed-in',
+    store: CasesStore,
+    views: CASE_VIEWS,
   },
-];
+  [
+    {
+      page: 'create',
+      name: 'contact-us',
+      title: 'Contact us',
+      intro: 'A person reads it, and answers within a day.',
+      submit: 'Send it',
+      done: 'We have your message, and answer within a day.',
+    },
+    {
+      page: 'list',
+      name: 'my-cases',
+      title: 'My cases',
+      intro: 'What you asked us, and what we said.',
+    },
+    {
+      page: 'detail',
+      name: 'case',
+      title: 'Case',
+    },
+  ],
+);

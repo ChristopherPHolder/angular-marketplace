@@ -1,34 +1,31 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * How the market behaves for somebody.
- * Every market has these pages.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    pathMatch: 'full',
-    title: 'Notification settings',
-    canMatch: [signedInGuard],
-    resolve: { page: pageLayout('account/preferences/notification-settings') },
-    loadComponent: async () =>
-      (
-        await import(
-          '@marketplace/account/preferences/feature-notification-settings'
-        )
-      ).NotificationSettingsPage,
-  },
-  {
-    path: 'reading-and-display',
-    title: 'Reading and display',
-    resolve: { page: pageLayout('account/preferences/reading-and-display') },
-    loadComponent: async () =>
-      (
-        await import(
-          '@marketplace/account/preferences/feature-reading-and-display'
-        )
-      ).ReadingAndDisplayPage,
-  },
-];
+/** How the market behaves for somebody. */
+export const routes = pagesOf(
+  { domain: 'account/preferences', isAlwaysOn: true },
+  [
+    {
+      page: 'own',
+      name: 'notification-settings',
+      title: 'Notification settings',
+      signedIn: true,
+      load: async () =>
+        (
+          await import(
+            '@marketplace/account/preferences/feature-notification-settings'
+          )
+        ).NotificationSettingsPage,
+    },
+    {
+      page: 'own',
+      name: 'reading-and-display',
+      title: 'Reading and display',
+      load: async () =>
+        (
+          await import(
+            '@marketplace/account/preferences/feature-reading-and-display'
+          )
+        ).ReadingAndDisplayPage,
+    },
+  ],
+);

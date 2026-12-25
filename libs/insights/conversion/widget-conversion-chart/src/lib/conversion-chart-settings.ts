@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readConversionChartOptions } from './conversion-chart-options';
 
 /** What the studio asks about “Conversion chart”. */
-export const conversionchartSettings = widgetSettings(
+export const conversionChartSettings = widgetSettings(
   readConversionChartOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

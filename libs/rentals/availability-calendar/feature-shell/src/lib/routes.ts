@@ -1,83 +1,85 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AvailabilityCalendarStore } from '@marketplace/rentals/availability-calendar/data-access';
+import { BOOKING_VIEWS } from '@marketplace/entities/booking/ui';
 
-/**
- * What is free, what is taken, and when.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What is free, what is taken, and when. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('rentals/availability-calendar'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Reservations ahead',
-        resolve: {
-          page: pageLayout('rentals/availability-calendar/reservations-ahead'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/availability-calendar/feature-reservations-ahead'
-            )
-          ).ReservationsAheadPage,
-      },
-      {
-        path: 'reservation/:id',
-        title: 'Reservation',
-        resolve: {
-          page: pageLayout('rentals/availability-calendar/reservation'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/availability-calendar/feature-reservation'
-            )
-          ).ReservationPage,
-      },
-      {
-        path: 'reserve-an-asset',
-        title: 'Reserve an asset',
-        resolve: {
-          page: pageLayout('rentals/availability-calendar/reserve-an-asset'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/availability-calendar/feature-reserve-an-asset'
-            )
-          ).ReserveAnAssetPage,
-      },
-      {
-        path: 'occupancy',
-        title: 'Occupancy',
-        resolve: {
-          page: pageLayout('rentals/availability-calendar/occupancy'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/availability-calendar/feature-occupancy'
-            )
-          ).OccupancyPage,
-      },
-      {
-        path: 'block-dates',
-        title: 'Block dates',
-        resolve: {
-          page: pageLayout('rentals/availability-calendar/block-dates'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/availability-calendar/feature-block-dates'
-            )
-          ).BlockDatesPage,
-      },
-    ],
+    domain: 'rentals/availability-calendar',
+    access: 'signed-in',
+    store: AvailabilityCalendarStore,
+    views: BOOKING_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'reservations-ahead',
+      title: 'Reservations ahead',
+      intro: 'The coming reservations, soonest first.',
+    },
+    {
+      page: 'detail',
+      name: 'reservation',
+      title: 'Reservation',
+    },
+    {
+      page: 'create',
+      name: 'reserve-an-asset',
+      title: 'Reserve an asset',
+      intro: 'Hold something for the days you need it.',
+      submit: 'Reserve',
+      done: 'It is reserved for you.',
+      about: 'listing',
+    },
+    {
+      page: 'overview',
+      name: 'occupancy',
+      title: 'Occupancy',
+      intro: 'How full the coming weeks are.',
+      notes: [
+        {
+          heading: 'Gaps of one day',
+          text: 'A single free day between two bookings seldom sells. Offer it to the renter before.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'block-dates',
+      title: 'Block dates',
+      intro: 'Keep an asset off the calendar, for repairs or your own use.',
+      submit: 'Block these days',
+      done: 'The days are blocked.',
+      steps: [
+        {
+          name: 'Block',
+          schema: {
+            fields: [
+              {
+                name: 'whichAsset',
+                label: 'Which asset?',
+                type: 'text',
+                required: true,
+              },
+              { name: 'from', label: 'From', type: 'date', required: true },
+              { name: 'until', label: 'Until', type: 'date', required: true },
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Repair',
+                  'Own use',
+                  'Inspection',
+                  'Other',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

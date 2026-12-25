@@ -96,7 +96,7 @@ export class ReturnForm {
     const reason = this.reason();
     if (this.missing() || !reason) return;
     await this.sending.run(async () => {
-      const { id } = await this.store.open({
+      const { id } = await this.store.add({
         orderId: this.order().id,
         openedById: this.session.user()?.id ?? '',
         subject: listReturned(this.order().lines, this.quantities()),

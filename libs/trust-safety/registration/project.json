@@ -1,8 +1,0 @@
-{
-  "name": "trust-safety-registration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/trust-safety/registration/src",
-  "prefix": "trust-safety",
-  "projectType": "library",
-  "tags": ["layer:area", "type:registration", "scope:trust-safety"]
-}

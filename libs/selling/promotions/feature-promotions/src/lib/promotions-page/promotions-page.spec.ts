@@ -57,21 +57,17 @@ describe(PromotionsPage, () => {
     await press('Pause');
     await press('Continue');
 
-    await expect
-      .poll(() => fake.getPromotions())
-      .toMatchObject([{ status: 'active' }]);
+    await expect.poll(() => fake.all()).toMatchObject([{ status: 'active' }]);
   });
 
   it('asks before it ends one for good', async () => {
     const fake = await openPage([promotion('demo:1', 'Clearance', 'active')]);
 
     await press('End it');
-    expect(fake.getPromotions()).toMatchObject([{ status: 'active' }]);
+    expect(fake.all()).toMatchObject([{ status: 'active' }]);
     await press('Yes, go on');
 
-    await expect
-      .poll(() => fake.getPromotions())
-      .toMatchObject([{ status: 'ended' }]);
+    await expect.poll(() => fake.all()).toMatchObject([{ status: 'ended' }]);
     expect(
       await screen.findByRole('link', { name: 'Do it again' }),
     ).toBeInstanceOf(HTMLElement);

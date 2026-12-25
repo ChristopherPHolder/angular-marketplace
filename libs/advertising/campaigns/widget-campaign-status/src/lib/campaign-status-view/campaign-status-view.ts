@@ -8,7 +8,6 @@ import {
   Campaign,
   CampaignStatus,
 } from '@marketplace/entities/campaign/model';
-import { CampaignTitlePipe } from '@marketplace/entities/campaign/ui';
 
 /** What happens now, in words. */
 const NEXT: Readonly<Partial<Record<CampaignStatus, string>>> = {
@@ -19,9 +18,9 @@ const NEXT: Readonly<Partial<Record<CampaignStatus, string>>> = {
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
   selector: 'advertising-campaign-status-view',
-  imports: [CampaignTitlePipe, Link, MarketLink, Moments, StatusWay, TextPipe],
+  imports: [Link, MarketLink, Moments, StatusWay, TextPipe],
   template: `<div class="head">
-      <strong>{{ one() | campaignTitle }}</strong>
+      <strong>{{ one().name }}</strong>
       <a dsLink [coreMarketLink]="'advertising/campaigns'">{{
         'All campaigns' | text
       }}</a>

@@ -1,12 +1,11 @@
-import type { Bid } from '@marketplace/entities/bid/model';
 import { Component, effect, inject, signal } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindCard, KindRow } from '@marketplace/core/kinds/ui';
 import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
-import { BidCard, BidRow } from '@marketplace/entities/bid/ui';
+import { Bid, BID_KIND } from '@marketplace/entities/bid/model';
+import { BID_VIEWS } from '@marketplace/entities/bid/ui';
 import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
 import {
   BidHistoryOptions,
@@ -16,26 +15,11 @@ import {
 /** Who bid what, the highest first. Or what comes in just now, in all auctions. */
 @Component({
   selector: 'purchase-bid-history-widget',
-  imports: [
-    Arrangement,
-    BidCard,
-    BidRow,
-    Each,
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    TextPipe,
-  ],
+  imports: [Arrangement, Each, KindCard, KindRow, TextPipe, WidgetFrame],
   templateUrl: './bid-history-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .comes {
       animation: comes calc(var(--motion) * 3) var(--ease-out);
@@ -48,11 +32,10 @@ import {
       }
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((bids.hasValue() && !bids.value().items.length))`,
-  },
 })
 export class BidHistoryWidget {
+  protected readonly bidViews = BID_VIEWS;
+  protected readonly bidKind = BID_KIND;
   private readonly widget = injectWidget<BidHistoryOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(AuctionsStore);

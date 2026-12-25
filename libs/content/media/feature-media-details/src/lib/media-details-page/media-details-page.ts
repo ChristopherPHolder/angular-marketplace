@@ -4,6 +4,7 @@ import { MediaPlayer } from '@marketplace/content/media/ui';
 import { LeaveQuestion } from '@marketplace/core/editor/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import {
@@ -16,10 +17,10 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  MEDIA_ASSET_KIND,
   MediaAsset,
   MediaAssetDraft,
 } from '@marketplace/entities/media-asset/model';
-import { MediaAssetLabel } from '@marketplace/entities/media-asset/ui';
 import { FileForm } from '../file-form/file-form';
 import { FileSteps } from '../file-steps/file-steps';
 import { FileUse } from '../file-use/file-use';
@@ -32,11 +33,11 @@ import { FileUse } from '../file-use/file-use';
     FileForm,
     FileSteps,
     FileUse,
+    KindLabel,
     LeaveQuestion,
     LoadFailure,
     LoadingState,
     MarketLink,
-    MediaAssetLabel,
     MediaPlayer,
     PageHeading,
     PageLayout,
@@ -47,6 +48,7 @@ import { FileUse } from '../file-use/file-use';
   styleUrl: './media-details-page.scss',
 })
 export class MediaDetailsPage {
+  protected readonly mediaAssetKind = MEDIA_ASSET_KIND;
   protected readonly id = injectRouteId();
   private readonly store = inject(MediaStore);
   private readonly navigation = inject(Navigation);

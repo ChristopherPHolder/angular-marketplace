@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readFeatureFinderOptions } from './feature-finder-options';
 
 /** What the studio asks about “Feature finder”. */
-export const featurefinderSettings = widgetSettings(readFeatureFinderOptions, [
+export const featureFinderSettings = widgetSettings(readFeatureFinderOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'questions',

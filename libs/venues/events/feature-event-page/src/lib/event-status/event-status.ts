@@ -5,10 +5,10 @@ import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { Dialog } from '@marketplace/design-system/dialog';
 import {
+  VENUE_EVENT_KIND,
   VenueEvent,
-  VenueEventStatus,
-  nextVenueEventStatuses,
   venueEventProblem,
+  VenueEventStatus,
 } from '@marketplace/entities/venue-event/model';
 import { EventsStore } from '@marketplace/venues/events/data-access';
 
@@ -103,7 +103,7 @@ export class EventStatus {
     const event = this.event();
     const hasBegun = Date.parse(event.startsAt) < Date.now();
     return (
-      nextVenueEventStatuses(event)
+      VENUE_EVENT_KIND.nextOf(event)
         // Nobody closes an evening that is still to come.
         .filter((status) => status !== 'over' || hasBegun)
         .map((status) => ({

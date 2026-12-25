@@ -1,86 +1,120 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DelegatedAdminStore } from '@marketplace/identity/delegated-admin/data-access';
+import { COMPANY_VIEWS } from '@marketplace/entities/company/ui';
 
-/**
- * Companies that manage their own people.
- * Only for people with `identity.delegated-admin.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Companies that manage their own people. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('identity/delegated-admin'),
-      permissionGuard('identity.delegated-admin.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Delegated administrators',
-        resolve: {
-          page: pageLayout('identity/delegated-admin/delegated-administrators'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/delegated-admin/feature-delegated-administrators'
-            )
-          ).DelegatedAdministratorsPage,
-      },
-      {
-        path: 'delegated-administrator/:id',
-        title: 'Delegated administrator',
-        resolve: {
-          page: pageLayout('identity/delegated-admin/delegated-administrator'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/delegated-admin/feature-delegated-administrator'
-            )
-          ).DelegatedAdministratorPage,
-      },
-      {
-        path: 'appoint-an-administrator',
-        title: 'Appoint an administrator',
-        resolve: {
-          page: pageLayout('identity/delegated-admin/appoint-an-administrator'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/delegated-admin/feature-appoint-an-administrator'
-            )
-          ).AppointAnAdministratorPage,
-      },
-      {
-        path: 'delegation-coverage',
-        title: 'Delegation coverage',
-        resolve: {
-          page: pageLayout('identity/delegated-admin/delegation-coverage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/delegated-admin/feature-delegation-coverage'
-            )
-          ).DelegationCoveragePage,
-      },
-      {
-        path: 'limit-an-administrator',
-        title: 'Limit an administrator',
-        resolve: {
-          page: pageLayout('identity/delegated-admin/limit-an-administrator'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/delegated-admin/feature-limit-an-administrator'
-            )
-          ).LimitAnAdministratorPage,
-      },
-    ],
+    domain: 'identity/delegated-admin',
+    access: 'permission',
+    store: DelegatedAdminStore,
+    views: COMPANY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'delegated-administrators',
+      title: 'Delegated administrators',
+      intro: 'Companies and who administers each.',
+    },
+    {
+      page: 'detail',
+      name: 'delegated-administrator',
+      title: 'Delegated administrator',
+    },
+    {
+      page: 'ask',
+      name: 'appoint-an-administrator',
+      title: 'Appoint an administrator',
+      intro: 'Hand the daily account work to the customer.',
+      submit: 'Appoint them',
+      done: 'They can now manage their company’s accounts.',
+      steps: [
+        {
+          name: 'Who',
+          schema: {
+            fields: [
+              {
+                name: 'company',
+                label: 'Company',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'administratorEMail',
+                label: 'Administrator e-mail',
+                type: 'email',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Rights',
+          schema: {
+            fields: [
+              {
+                name: 'may',
+                label: 'May',
+                type: 'choices',
+                required: true,
+                options: toOptions([
+                  'Invite people',
+                  'Remove people',
+                  'Assign roles',
+                  'See activity',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'delegation-coverage',
+      title: 'Delegation coverage',
+      intro: 'Companies with and without an administrator.',
+    },
+    {
+      page: 'ask',
+      name: 'limit-an-administrator',
+      title: 'Limit an administrator',
+      intro: 'Narrow what an administrator may do.',
+      submit: 'Apply the limits',
+      done: 'The limits apply right away.',
+      steps: [
+        {
+          name: 'Limit',
+          schema: {
+            fields: [
+              {
+                name: 'administratorEMail',
+                label: 'Administrator e-mail',
+                type: 'email',
+                required: true,
+              },
+              {
+                name: 'highestNumberAccounts',
+                label: 'Highest number of accounts',
+                type: 'number',
+                min: 1,
+                max: 10000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Reason',
+          schema: {
+            fields: [
+              { name: 'why', label: 'Why', type: 'long-text', required: true },
+              { name: 'until', label: 'Until', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

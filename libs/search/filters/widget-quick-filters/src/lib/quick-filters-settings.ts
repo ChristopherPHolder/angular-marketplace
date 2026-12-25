@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readQuickFiltersOptions } from './quick-filters-options';
 
 /** What the studio asks about “Quick filters”. */
-export const quickfiltersSettings = widgetSettings(readQuickFiltersOptions, [
+export const quickFiltersSettings = widgetSettings(readQuickFiltersOptions, [
   {
     name: 'whenEmpty',
     label: 'When there is nothing to show',

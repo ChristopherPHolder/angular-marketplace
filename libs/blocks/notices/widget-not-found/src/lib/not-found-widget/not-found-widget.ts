@@ -6,7 +6,6 @@ import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Link } from '@marketplace/design-system/link';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { NotFoundOptions, readNotFoundOptions } from '../not-found-options';
 
 /**
@@ -15,15 +14,7 @@ import { NotFoundOptions, readNotFoundOptions } from '../not-found-options';
  */
 @Component({
   selector: 'blocks-not-found-widget',
-  imports: [
-    BlockHeading,
-    BlockSearch,
-    Link,
-    ListingTitlePipe,
-    MarketLink,
-    MediaImage,
-    TextPipe,
-  ],
+  imports: [BlockHeading, BlockSearch, Link, MarketLink, MediaImage, TextPipe],
   templateUrl: './not-found-widget.html',
   styleUrl: './not-found-widget.scss',
 })

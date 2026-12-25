@@ -1,37 +1,33 @@
-@if (questions.hasValue()) {
-  @if (!questions.value().items.length) {
-    <ds-empty-state
-      [heading]="'Nobody has asked anything yet' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="questions"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="questions.hasValue() && !questions.value().items.length"
+  empty="Nobody has asked anything yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the questions"
+  like="tile"
+  [count]="4"
+>
+  <ng-template>
     @switch (design) {
       @case ('carousel') {
         <core-arrangement like="carousel" [label]="options.title | text">
-          <entity-question-card
-            *coreEach="let question of questions.value().items"
-            [question]="question"
+          <core-kind-card
+            [views]="questionViews"
+            *coreEach="let question of questions.value()!.items"
+            [one]="question"
           />
         </core-arrangement>
       }
       @default {
         <core-arrangement like="rows" [label]="options.title | text">
-          <entity-question-row
-            *coreEach="let question of questions.value().items"
-            [question]="question"
+          <core-kind-row
+            [kind]="questionKind"
+            *coreEach="let question of questions.value()!.items"
+            [one]="question"
           />
         </core-arrangement>
       }
     }
-  }
-} @else if (questions.error()) {
-  <core-error-message
-    message="We couldn’t load the questions"
-    (retry)="questions.reload()"
-  />
-} @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

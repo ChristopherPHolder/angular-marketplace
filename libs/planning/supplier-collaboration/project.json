@@ -1,8 +1,0 @@
-{
-  "name": "planning-supplier-collaboration",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/planning/supplier-collaboration",
-  "prefix": "planning",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:planning"]
-}

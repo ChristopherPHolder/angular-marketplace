@@ -1,86 +1,134 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { CLAIM_VIEWS } from '@marketplace/entities/claim/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { FraudScreeningStore } from '@marketplace/insurance/fraud-screening/data-access';
+import { ABUSE_REPORT_VIEWS } from '@marketplace/entities/abuse-report/ui';
 
-/**
- * Claims that don’t add up.
- * Only for people with `insurance.fraud-screening.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Claims that don’t add up. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('insurance/fraud-screening'),
-      permissionGuard('insurance.fraud-screening.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Suspicious claims',
-        resolve: {
-          page: pageLayout('insurance/fraud-screening/suspicious-claims'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/fraud-screening/feature-suspicious-claims'
-            )
-          ).SuspiciousClaimsPage,
-      },
-      {
-        path: 'suspicion-file/:id',
-        title: 'Suspicion file',
-        resolve: {
-          page: pageLayout('insurance/fraud-screening/suspicion-file'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/fraud-screening/feature-suspicion-file'
-            )
-          ).SuspicionFilePage,
-      },
-      {
-        path: 'investigate-a-claim',
-        title: 'Investigate a claim',
-        resolve: {
-          page: pageLayout('insurance/fraud-screening/investigate-a-claim'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/fraud-screening/feature-investigate-a-claim'
-            )
-          ).InvestigateAClaimPage,
-      },
-      {
-        path: 'fraud-signals',
-        title: 'Fraud signals',
-        resolve: {
-          page: pageLayout('insurance/fraud-screening/fraud-signals'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/fraud-screening/feature-fraud-signals'
-            )
-          ).FraudSignalsPage,
-      },
-      {
-        path: 'tune-a-signal',
-        title: 'Tune a signal',
-        resolve: {
-          page: pageLayout('insurance/fraud-screening/tune-a-signal'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/fraud-screening/feature-tune-a-signal'
-            )
-          ).TuneASignalPage,
-      },
-    ],
+    domain: 'insurance/fraud-screening',
+    access: 'permission',
+    store: FraudScreeningStore,
+    views: ABUSE_REPORT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'suspicious-claims',
+      title: 'Suspicious claims',
+      intro: 'What the signals picked out.',
+    },
+    {
+      page: 'detail',
+      name: 'suspicion-file',
+      title: 'Suspicion file',
+    },
+    {
+      page: 'ask',
+      name: 'investigate-a-claim',
+      title: 'Investigate a claim',
+      intro: 'Check the facts before anybody is accused.',
+      submit: 'Open the file',
+      done: 'The investigation is recorded.',
+      steps: [
+        {
+          name: 'File',
+          schema: {
+            fields: [
+              {
+                name: 'claimNumber',
+                label: 'Claim number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'suspicion',
+                label: 'Suspicion',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Staged damage',
+                  'Claimed twice',
+                  'Bought after the loss',
+                  'False documents',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Plan',
+          schema: {
+            fields: [
+              {
+                name: 'check',
+                label: 'What to check',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'holdPayment', label: 'Hold payment', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'fraud-signals',
+      title: 'Fraud signals',
+      intro: 'Which signals catch something and which only cry wolf.',
+      views: CLAIM_VIEWS,
+      all: 'claims',
+    },
+    {
+      page: 'settings',
+      name: 'tune-a-signal',
+      title: 'Tune a signal',
+      intro: 'Fewer false alarms, more real finds.',
+      submit: 'Save the signal',
+      done: 'New claims are scored this way.',
+      steps: [
+        {
+          name: 'Signal',
+          schema: {
+            fields: [
+              {
+                name: 'signalName',
+                label: 'Signal name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'thresholdScore',
+                label: 'Threshold score',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 100,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Action',
+          schema: {
+            fields: [
+              {
+                name: 'then',
+                label: 'Then',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Note it',
+                  'Ask for proof',
+                  'Hold for review',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

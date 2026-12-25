@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readBudgetLeftOptions } from './budget-left-options';
 
 /** What the studio asks about “Budget left”. */
-export const budgetleftSettings = widgetSettings(readBudgetLeftOptions, [
+export const budgetLeftSettings = widgetSettings(readBudgetLeftOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'target',

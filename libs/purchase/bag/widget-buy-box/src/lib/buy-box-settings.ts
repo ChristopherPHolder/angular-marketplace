@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readBuyBoxOptions } from './buy-box-options';
 
 /** What the studio asks about “Buy box”. */
-export const buyboxSettings = widgetSettings(readBuyBoxOptions, [
+export const buyBoxSettings = widgetSettings(readBuyBoxOptions, [
   { name: 'button', label: 'Text of the button', type: 'text' },
   { name: 'note', label: 'What it says below', type: 'text' },
   {

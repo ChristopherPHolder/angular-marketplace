@@ -131,7 +131,7 @@ async function mountEditor(seed: WorkflowsSeed = {}) {
       ),
     getSettings: (id: string) =>
       (
-        repository.getWorkflows()[0].definition['steps'] as readonly {
+        repository.all()[0].definition['steps'] as readonly {
           id: string;
           settings: unknown;
         }[]

@@ -1,9 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
-import { metricTitle } from '@marketplace/entities/metric/model';
+import { METRIC_KIND } from '@marketplace/entities/metric/model';
 import {
   MetricRepositoryFake,
   metricMother,
@@ -12,6 +10,8 @@ import {
   SummarySeed,
   provideSummaryFakes,
 } from '@marketplace/insights/summary/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { InsightsHomePage } from '../insights-home-page/insights-home-page';
 
 describe(InsightsHomePage, () => {
@@ -21,7 +21,7 @@ describe(InsightsHomePage, () => {
     expect(
       (
         await screen.findAllByText(
-          metricTitle(metricMother.build({ id: 'demo:3' })),
+          METRIC_KIND.titleOf(metricMother.build({ id: 'demo:3' })),
         )
       ).length,
     ).toBeGreaterThan(0);
@@ -43,7 +43,8 @@ describe(InsightsHomePage, () => {
     await userEvent.click(again);
 
     expect(
-      (await screen.findAllByText(metricTitle(metricMother.list(5)[0]))).length,
+      (await screen.findAllByText(METRIC_KIND.titleOf(metricMother.list(5)[0])))
+        .length,
     ).toBeGreaterThan(0);
   });
 

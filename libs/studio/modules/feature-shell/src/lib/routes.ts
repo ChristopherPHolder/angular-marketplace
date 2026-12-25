@@ -1,33 +1,24 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * What a market has.
- * Only for people with `studio.modules.view`.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [permissionGuard('studio.modules.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Modules',
-        resolve: { page: pageLayout('studio/modules/modules') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/modules/feature-modules'))
-            .ModulesPage,
-      },
-      {
-        path: 'module-settings',
-        title: 'Module settings',
-        resolve: { page: pageLayout('studio/modules/module-settings') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/modules/feature-module-settings'))
-            .ModuleSettingsPage,
-      },
-    ],
-  },
-];
+/** What a market has. */
+export const routes = pagesOf(
+  { domain: 'studio/modules', access: 'permission', isAlwaysOn: true },
+  [
+    {
+      page: 'own',
+      name: 'modules',
+      title: 'Modules',
+      load: async () =>
+        (await import('@marketplace/studio/modules/feature-modules'))
+          .ModulesPage,
+    },
+    {
+      page: 'own',
+      name: 'module-settings',
+      title: 'Module settings',
+      load: async () =>
+        (await import('@marketplace/studio/modules/feature-module-settings'))
+          .ModuleSettingsPage,
+    },
+  ],
+);

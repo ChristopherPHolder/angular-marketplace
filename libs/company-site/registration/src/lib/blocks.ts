@@ -8,8 +8,6 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'company-site',
       about: 'Tell the world who the company is.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/about',
@@ -17,7 +15,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'Tell the world who the company is.',
       uses: ['company-site/home'],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/press',
@@ -25,7 +22,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'Tell the world who the company is.',
       uses: ['company-site/home'],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/careers',
@@ -33,7 +29,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'Tell the world who the company is.',
       uses: ['company-site/home'],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/applications',
@@ -41,7 +36,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'Tell the world who the company is.',
       uses: ['company-site/careers', 'company-site/home'],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/investors',
@@ -49,7 +43,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'What owners of the company need to know.',
       uses: ['company-site/home'],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/responsibility',
@@ -57,7 +50,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'What the company does about its mark on the world.',
       uses: ['company-site/home'],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/product-tour',
@@ -65,7 +57,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'Showing what the market can do.',
       uses: ['company-site/home'],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/pricing',
@@ -73,7 +64,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'Tell the world who the company is.',
       uses: ['company-site/home'],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/customers-stories',
@@ -81,7 +71,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'What others did with the market.',
       uses: ['company-site/home'],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/partners',
@@ -89,7 +78,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'Companies that help you sell.',
       uses: ['company-site/home'],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/trust',
@@ -97,7 +85,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'How data and money are protected.',
       uses: ['company-site/home'],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/locations',
@@ -105,7 +92,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'Where to find the company.',
       uses: ['company-site/home'],
-      isAlwaysOn: false,
     },
     {
       name: 'company-site/contact',
@@ -113,7 +99,6 @@ export const blocks: AreaBlocks = {
       area: 'company-site',
       about: 'Tell the world who the company is.',
       uses: ['company-site/home'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -121,17 +106,15 @@ export const blocks: AreaBlocks = {
       name: 'company-site/home/company-home',
       label: 'Company home',
       module: 'company-site/home',
-      path: 'company-site/home/company-home',
+      path: 'company-site/home',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/about/about-us',
       label: 'About us',
       module: 'company-site/about',
-      path: 'company-site/about/about-us',
+      path: 'company-site/about',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/about/our-history',
@@ -139,7 +122,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/about',
       path: 'company-site/about/our-history',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/about/leadership',
@@ -147,15 +129,13 @@ export const blocks: AreaBlocks = {
       module: 'company-site/about',
       path: 'company-site/about/leadership',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/press/press-room',
       label: 'Press room',
       module: 'company-site/press',
-      path: 'company-site/press/press-room',
+      path: 'company-site/press',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'company-site/press/press-release',
@@ -163,7 +143,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/press',
       path: 'company-site/press/press-release',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'company-site/press/press-pictures',
@@ -171,15 +150,13 @@ export const blocks: AreaBlocks = {
       module: 'company-site/press',
       path: 'company-site/press/press-pictures',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'company-site/careers/open-jobs',
       label: 'Open jobs',
       module: 'company-site/careers',
-      path: 'company-site/careers/open-jobs',
+      path: 'company-site/careers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'company-site/careers/job',
@@ -187,7 +164,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/careers',
       path: 'company-site/careers/job',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'company-site/careers/apply',
@@ -195,7 +171,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/careers',
       path: 'company-site/careers/apply',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'company-site/careers/life-at-the-company',
@@ -203,15 +178,13 @@ export const blocks: AreaBlocks = {
       module: 'company-site/careers',
       path: 'company-site/careers/life-at-the-company',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/applications/applicants',
       label: 'Applicants',
       module: 'company-site/applications',
-      path: 'company-site/applications/applicants',
+      path: 'company-site/applications',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'company-site/applications/applicant',
@@ -219,7 +192,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/applications',
       path: 'company-site/applications/applicant',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'company-site/applications/hiring-board',
@@ -227,7 +199,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/applications',
       path: 'company-site/applications/hiring-board',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/applications/vacancies',
@@ -235,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/applications',
       path: 'company-site/applications/vacancies',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'company-site/applications/vacancy',
@@ -243,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/applications',
       path: 'company-site/applications/vacancy',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'company-site/investors/investors',
@@ -251,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/investors',
       path: 'company-site/investors',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/investors/financial-reports',
@@ -259,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/investors',
       path: 'company-site/investors/financial-reports',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'company-site/investors/share-price',
@@ -267,7 +234,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/investors',
       path: 'company-site/investors/share-price',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/responsibility/responsibility',
@@ -275,7 +241,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/responsibility',
       path: 'company-site/responsibility',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/responsibility/footprint-calculator',
@@ -283,7 +248,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/responsibility',
       path: 'company-site/responsibility/footprint-calculator',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'company-site/product-tour/product-tour',
@@ -291,7 +255,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/product-tour',
       path: 'company-site/product-tour',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/product-tour/features',
@@ -299,7 +262,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/product-tour',
       path: 'company-site/product-tour/features',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'company-site/product-tour/feature',
@@ -308,15 +270,13 @@ export const blocks: AreaBlocks = {
       path: 'company-site/product-tour/feature',
       about: 'articles',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'company-site/pricing/pricing',
       label: 'Pricing',
       module: 'company-site/pricing',
-      path: 'company-site/pricing/pricing',
+      path: 'company-site/pricing',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/customers-stories/customer-stories',
@@ -324,7 +284,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/customers-stories',
       path: 'company-site/customers-stories',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'company-site/customers-stories/customer-story',
@@ -333,7 +292,6 @@ export const blocks: AreaBlocks = {
       path: 'company-site/customers-stories/customer-story',
       about: 'articles',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'company-site/partners/find-a-partner',
@@ -341,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/partners',
       path: 'company-site/partners',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'company-site/partners/partner-profile',
@@ -350,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'company-site/partners/partner-profile',
       about: 'partners',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'company-site/trust/trust-center',
@@ -358,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/trust',
       path: 'company-site/trust',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/trust/security-questions',
@@ -366,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/trust',
       path: 'company-site/trust/security-questions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'company-site/locations/offices',
@@ -374,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/locations',
       path: 'company-site/locations',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'company-site/locations/office',
@@ -383,15 +336,13 @@ export const blocks: AreaBlocks = {
       path: 'company-site/locations/office',
       about: 'stores',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'company-site/contact/contact',
       label: 'Contact',
       module: 'company-site/contact',
-      path: 'company-site/contact/contact',
+      path: 'company-site/contact',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'company-site/contact/talk-to-sales',
@@ -399,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/contact',
       path: 'company-site/contact/talk-to-sales',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'company-site/contact/book-a-demo',
@@ -407,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'company-site/contact',
       path: 'company-site/contact/book-a-demo',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -416,217 +365,160 @@ export const blocks: AreaBlocks = {
       label: 'Opening',
       module: 'company-site/home',
       designs: ['name-in-large', 'picture-beside', 'picture-behind'],
-      isForStaff: false,
     },
     {
       name: 'company-site/home/what-we-do',
       label: 'What we do',
       module: 'company-site/home',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/home/company-in-numbers',
       label: 'Company in numbers',
       module: 'company-site/home',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/home/ways-on',
       label: 'Ways on',
       module: 'company-site/home',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/about/principles',
       label: 'Principles',
       module: 'company-site/about',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/about/where-the-money-goes',
       label: 'Where the money goes',
       module: 'company-site/about',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/about/milestones',
       label: 'Milestones',
       module: 'company-site/about',
       designs: ['ruler', 'chronicle'],
-      isForStaff: false,
     },
     {
       name: 'company-site/about/leadership-team',
       label: 'Leadership team',
       module: 'company-site/about',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/about/who-decides-what',
       label: 'Who decides what',
       module: 'company-site/about',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/press/latest-press-releases',
       label: 'Latest press releases',
       module: 'company-site/press',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/press/press-releases',
       label: 'Press releases',
       module: 'company-site/press',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/press/press-release-text',
       label: 'Press release text',
       module: 'company-site/press',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/press/press-pictures',
       label: 'Press pictures',
       module: 'company-site/press',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/press/press-contact',
       label: 'Press contact',
       module: 'company-site/press',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/careers/open-jobs',
       label: 'Open jobs',
       module: 'company-site/careers',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/careers/job-description',
       label: 'Job description',
       module: 'company-site/careers',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/careers/application-form',
       label: 'Application form',
       module: 'company-site/careers',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/careers/how-we-hire',
       label: 'How we hire',
       module: 'company-site/careers',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/careers/what-you-get',
       label: 'What you get',
       module: 'company-site/careers',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/careers/a-week-here',
       label: 'A week here',
       module: 'company-site/careers',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/careers/jobs-like-this',
       label: 'Jobs like this',
       module: 'company-site/careers',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/applications/new-applicants',
       label: 'New applicants',
       module: 'company-site/applications',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/investors/share-price',
       label: 'Share price',
       module: 'company-site/investors',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/numbers/chart-block',
     },
     {
       name: 'company-site/responsibility/climate-progress',
       label: 'Climate progress',
       module: 'company-site/responsibility',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/product-tour/feature-finder',
       label: 'Feature finder',
       module: 'company-site/product-tour',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/pricing/plans',
       label: 'Plans',
       module: 'company-site/pricing',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/customers-stories/story-of-the-week',
       label: 'Story of the week',
       module: 'company-site/customers-stories',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'company-site/trust/service-status-now',
       label: 'Service status now',
       module: 'company-site/trust',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/checklist',
     },
     {
       name: 'company-site/contact/ways-to-reach-us',
       label: 'Ways to reach us',
       module: 'company-site/contact',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/contact/talk-to-sales',
       label: 'Talk to sales',
       module: 'company-site/contact',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'company-site/contact/book-a-demo',
       label: 'Book a demo',
       module: 'company-site/contact',
-      designs: [],
-      isForStaff: false,
     },
   ],
   widgetSettings: {
@@ -718,6 +610,14 @@ export const blocks: AreaBlocks = {
       import(
         '@marketplace/company-site/applications/widget-new-applicants'
       ).then((m) => m.newApplicantsSettings),
+    'company-site/responsibility/climate-progress': () =>
+      import(
+        '@marketplace/company-site/responsibility/widget-climate-progress'
+      ).then((m) => m.climateProgressSettings),
+    'company-site/product-tour/feature-finder': () =>
+      import(
+        '@marketplace/company-site/product-tour/widget-feature-finder'
+      ).then((m) => m.featureFinderSettings),
     'company-site/pricing/plans': () =>
       import('@marketplace/company-site/pricing/widget-plans').then(
         (m) => m.plansSettings,

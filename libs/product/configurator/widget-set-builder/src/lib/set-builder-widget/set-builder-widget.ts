@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Attempt } from '@marketplace/core/errors/util';
 import { AmountPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
@@ -16,18 +17,17 @@ import {
 /** Add what goes with it, and see the total. */
 @Component({
   selector: 'product-set-builder-widget',
-  imports: [Alert, AmountPipe, Button, Radio, RadioOption, TextPipe],
+  imports: [
+    Alert,
+    AmountPipe,
+    Button,
+    Radio,
+    RadioOption,
+    TextPipe,
+    WidgetFrame,
+  ],
   templateUrl: './set-builder-widget.html',
   styles: `
-    :host {
-      display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
-    }
     .both {
       display: grid;
       gap: calc(var(--space) * 6);

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSavedForLaterOptions } from './saved-for-later-options';
 
 /** What the studio asks about “Saved for later”. */
-export const savedforlaterSettings = widgetSettings(readSavedForLaterOptions, [
+export const savedForLaterSettings = widgetSettings(readSavedForLaterOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'count', label: 'How many at most', type: 'number', min: 1, max: 24 },
   {

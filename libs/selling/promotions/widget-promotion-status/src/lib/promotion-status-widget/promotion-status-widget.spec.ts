@@ -52,7 +52,7 @@ describe(PromotionStatusWidget, () => {
     expect(await screen.findByText('No promotion is running')).toBeInstanceOf(
       HTMLElement,
     );
-    expect(fake.getPromotions()).toMatchObject([{ status: 'paused' }]);
+    expect(fake.all()).toMatchObject([{ status: 'paused' }]);
   });
 
   it('hides when nothing runs, if the market wants that', async () => {

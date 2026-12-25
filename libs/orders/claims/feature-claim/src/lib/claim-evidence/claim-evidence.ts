@@ -12,7 +12,7 @@ import { Uploads } from '@marketplace/core/media/data-access';
 import { MediaGallery, PictureUploads } from '@marketplace/core/media/ui';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
-import { Claim, isClaimOpen } from '@marketplace/entities/claim/model';
+import { Claim, CLAIM_KIND } from '@marketplace/entities/claim/model';
 import { ClaimsStore } from '@marketplace/orders/claims/data-access';
 
 /** The photos of what is wrong. While nobody decided, more can join them. */
@@ -95,7 +95,7 @@ export class ClaimEvidence {
   readonly claim = input.required<Claim>();
   readonly changed = output<Claim>();
 
-  protected readonly isOpen = computed(() => isClaimOpen(this.claim()));
+  protected readonly isOpen = computed(() => CLAIM_KIND.isOpen(this.claim()));
   protected readonly isAdding = signal(false);
   protected readonly adding = new Attempt();
 

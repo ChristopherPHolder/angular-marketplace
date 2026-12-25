@@ -70,7 +70,7 @@ describe(PressReleasesWidget, () => {
       providers: [providePressFakes(), provideWidget({ options })],
     });
     const fake = TestBed.inject(ArticleRepositoryFake);
-    fake.setArticles(
+    fake.set(
       [
         ['A bridge', '2026-02-01T12:00:00Z'],
         ['A pier', '2025-11-01T12:00:00Z'],

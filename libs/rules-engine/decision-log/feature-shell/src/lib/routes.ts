@@ -1,84 +1,114 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DecisionLogStore } from '@marketplace/rules-engine/decision-log/data-access';
+import { REPORT_VIEWS } from '@marketplace/entities/report/ui';
 
-/**
- * What the rules decided, and why.
- * Only for people with `rules-engine.decision-log.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What the rules decided, and why. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('rules-engine/decision-log'),
-      permissionGuard('rules-engine.decision-log.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Decisions',
-        resolve: { page: pageLayout('rules-engine/decision-log/decisions') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/decision-log/feature-decisions'
-            )
-          ).DecisionsPage,
-      },
-      {
-        path: 'decision-trace/:id',
-        title: 'Decision trace',
-        resolve: {
-          page: pageLayout('rules-engine/decision-log/decision-trace'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/decision-log/feature-decision-trace'
-            )
-          ).DecisionTracePage,
-      },
-      {
-        path: 'flag-a-wrong-decision',
-        title: 'Flag a wrong decision',
-        resolve: {
-          page: pageLayout('rules-engine/decision-log/flag-a-wrong-decision'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/decision-log/feature-flag-a-wrong-decision'
-            )
-          ).FlagAWrongDecisionPage,
-      },
-      {
-        path: 'decision-volume',
-        title: 'Decision volume',
-        resolve: {
-          page: pageLayout('rules-engine/decision-log/decision-volume'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/decision-log/feature-decision-volume'
-            )
-          ).DecisionVolumePage,
-      },
-      {
-        path: 'set-trace-retention',
-        title: 'Set trace retention',
-        resolve: {
-          page: pageLayout('rules-engine/decision-log/set-trace-retention'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/decision-log/feature-set-trace-retention'
-            )
-          ).SetTraceRetentionPage,
-      },
-    ],
+    domain: 'rules-engine/decision-log',
+    access: 'permission',
+    store: DecisionLogStore,
+    views: REPORT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'decisions',
+      title: 'Decisions',
+      intro: 'Every decision, newest first.',
+    },
+    {
+      page: 'detail',
+      name: 'decision-trace',
+      title: 'Decision trace',
+    },
+    {
+      page: 'ask',
+      name: 'flag-a-wrong-decision',
+      title: 'Flag a wrong decision',
+      intro: 'Say when the machine got it wrong.',
+      submit: 'Flag it',
+      done: 'Somebody will look and answer.',
+      steps: [
+        {
+          name: 'Decision',
+          schema: {
+            fields: [
+              {
+                name: 'decisionNumber',
+                label: 'Decision number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'shouldHaveHappened',
+                label: 'What should have happened',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'customerAffected',
+                label: 'A customer is affected',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'decision-volume',
+      title: 'Decision volume',
+      intro: 'How many decisions each set makes in a day.',
+      views: BUSINESS_RULE_VIEWS,
+      all: 'businessRules',
+    },
+    {
+      page: 'settings',
+      name: 'set-trace-retention',
+      title: 'Set trace retention',
+      intro: 'Keep records long enough to explain, and no longer.',
+      submit: 'Save',
+      done: 'Traces are kept as you set.',
+      steps: [
+        {
+          name: 'Keep',
+          schema: {
+            fields: [
+              {
+                name: 'keepFullTraces',
+                label: 'Keep full traces for days',
+                type: 'number',
+                required: true,
+                min: 7,
+                max: 3650,
+              },
+              {
+                name: 'keepSummariesMonths',
+                label: 'Keep summaries for months',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 120,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Privacy',
+          schema: {
+            fields: [
+              {
+                name: 'blankPersonalFacts',
+                label: 'Blank personal facts after the first period',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

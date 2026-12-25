@@ -1,86 +1,87 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PreventiveStore } from '@marketplace/facilities/preventive/data-access';
+import { PLAN_VIEWS } from '@marketplace/entities/plan/ui';
 
-/**
- * Service before things break.
- * Only for people with `facilities.preventive.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Service before things break. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('facilities/preventive'),
-      permissionGuard('facilities.preventive.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Maintenance schedules',
-        resolve: {
-          page: pageLayout('facilities/preventive/maintenance-schedules'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/preventive/feature-maintenance-schedules'
-            )
-          ).MaintenanceSchedulesPage,
-      },
-      {
-        path: 'maintenance-schedule/:id',
-        title: 'Maintenance schedule',
-        resolve: {
-          page: pageLayout('facilities/preventive/maintenance-schedule'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/preventive/feature-maintenance-schedule'
-            )
-          ).MaintenanceSchedulePage,
-      },
-      {
-        path: 'create-a-maintenance-schedule',
-        title: 'Create a maintenance schedule',
-        resolve: {
-          page: pageLayout(
-            'facilities/preventive/create-a-maintenance-schedule',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/preventive/feature-create-a-maintenance-schedule'
-            )
-          ).CreateAMaintenanceSchedulePage,
-      },
-      {
-        path: 'schedule-compliance',
-        title: 'Schedule compliance',
-        resolve: {
-          page: pageLayout('facilities/preventive/schedule-compliance'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/preventive/feature-schedule-compliance'
-            )
-          ).ScheduleCompliancePage,
-      },
-      {
-        path: 'skip-a-service',
-        title: 'Skip a service',
-        resolve: { page: pageLayout('facilities/preventive/skip-a-service') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/preventive/feature-skip-a-service'
-            )
-          ).SkipAServicePage,
-      },
-    ],
+    domain: 'facilities/preventive',
+    access: 'permission',
+    store: PreventiveStore,
+    views: PLAN_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'maintenance-schedules',
+      title: 'Maintenance schedules',
+      intro: 'What is serviced how often.',
+    },
+    {
+      page: 'detail',
+      name: 'maintenance-schedule',
+      title: 'Maintenance schedule',
+    },
+    {
+      page: 'create',
+      name: 'create-a-maintenance-schedule',
+      title: 'Create a maintenance schedule',
+      intro: 'Set what is checked and how often.',
+      submit: 'Create it',
+      done: 'The schedule is running.',
+    },
+    {
+      page: 'overview',
+      name: 'schedule-compliance',
+      title: 'Schedule compliance',
+      intro: 'How many services happened on time.',
+      notes: [
+        {
+          heading: 'Small neglect',
+          text: 'A skipped filter change shows up later as a broken compressor.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'skip-a-service',
+      title: 'Skip a service',
+      intro: 'Leave one visit out, and say why.',
+      submit: 'Skip it',
+      done: 'The service is skipped, with your reason.',
+      steps: [
+        {
+          name: 'Skip',
+          schema: {
+            fields: [
+              {
+                name: 'scheduleName',
+                label: 'Schedule name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'plannedDay',
+                label: 'Planned day',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Not in use',
+                  'Replaced soon',
+                  'Contractor unavailable',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

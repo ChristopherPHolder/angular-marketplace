@@ -1,37 +1,33 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BalanceStore } from '@marketplace/earnings/balance/data-access';
+import { PAYMENT_VIEWS } from '@marketplace/entities/payment/ui';
 
-/**
- * What a seller has in their account.
- * Only for people with `earnings.balance.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What a seller has in their account. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('earnings/balance'),
-      permissionGuard('earnings.balance.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Balance',
-        resolve: { page: pageLayout('earnings/balance/balance') },
-        loadComponent: async () =>
-          (await import('@marketplace/earnings/balance/feature-balance'))
-            .BalancePage,
-      },
-      {
-        path: 'transactions',
-        title: 'Transactions',
-        resolve: { page: pageLayout('earnings/balance/transactions') },
-        loadComponent: async () =>
-          (await import('@marketplace/earnings/balance/feature-transactions'))
-            .TransactionsPage,
-      },
-    ],
+    domain: 'earnings/balance',
+    access: 'permission',
+    store: BalanceStore,
+    views: PAYMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'balance',
+      title: 'Balance',
+      intro: 'What is yours, what is on hold, and what comes next.',
+      notes: [
+        {
+          heading: 'Why some of it waits',
+          text: 'We hold a payment until the buyer has had three days to look at what arrived.',
+        },
+      ],
+    },
+    {
+      page: 'list',
+      name: 'transactions',
+      title: 'Transactions',
+      intro: 'Every payment in and out.',
+    },
+  ],
+);

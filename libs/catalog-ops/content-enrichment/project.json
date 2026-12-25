@@ -1,8 +1,0 @@
-{
-  "name": "catalog-ops-content-enrichment",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/catalog-ops/content-enrichment",
-  "prefix": "catalog-ops",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:catalog-ops"]
-}

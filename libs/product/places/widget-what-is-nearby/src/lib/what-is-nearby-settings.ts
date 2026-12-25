@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readWhatIsNearbyOptions } from './what-is-nearby-options';
 
 /** What the studio asks about “What is nearby”. */
-export const whatisnearbySettings = widgetSettings(readWhatIsNearbyOptions, [
+export const whatIsNearbySettings = widgetSettings(readWhatIsNearbyOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'radius',

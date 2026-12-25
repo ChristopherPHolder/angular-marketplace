@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readRatingBarOptions } from './rating-bar-options';
 
 /** What the studio asks about “Rating bar”. */
-export const ratingbarSettings = widgetSettings(readRatingBarOptions, [
+export const ratingBarSettings = widgetSettings(readRatingBarOptions, [
   { name: 'link', label: 'Where all reviews are', type: 'text' },
   {
     name: 'whenEmpty',

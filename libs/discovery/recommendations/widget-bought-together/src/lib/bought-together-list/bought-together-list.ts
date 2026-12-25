@@ -3,20 +3,19 @@ import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Checkbox } from '@marketplace/design-system/checkbox';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { Money } from '@marketplace/toolkit/money';
 
 /** One line for each, with a box to tick, for the side of a page. */
 @Component({
   selector: 'discovery-bought-together-list',
-  imports: [Button, Checkbox, ListingTitlePipe, MoneyPipe, TextPipe],
+  imports: [Button, Checkbox, MoneyPipe, TextPipe],
   template: `<ul>
       @for (listing of listings(); track listing.id) {
         <li>
           <ds-checkbox
             [checked]="!leftOut().includes(listing.id)"
             (checkedChange)="toggled.emit(listing.id)"
-            [label]="listing | listingTitle"
+            [label]="listing.title"
           />
           <span>{{ listing.price | money }}</span>
         </li>

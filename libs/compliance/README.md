@@ -1,52 +1,25 @@
 # compliance
 
-One library with these parts. Import each by its own path, such as `@marketplace/compliance/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/compliance/audits/data-access`.
 
-- `today/feature-shell`: Keep the rules, and be able to prove it (today). The routes.
-- `today/feature-compliance-today`: Keep the rules, and be able to prove it (today). The "compliance today" page.
-- `today/data-access`: Keep the rules, and be able to prove it (today). Loads, keeps and changes it.
-- `recalls/feature-shell`: Keep the rules, and be able to prove it (recalls). The routes.
-- `recalls/feature-recalls`: Keep the rules, and be able to prove it (recalls). The "recalls" page.
-- `recalls/feature-recall`: Keep the rules, and be able to prove it (recalls). The "recall" page.
-- `recalls/feature-start-a-recall`: Keep the rules, and be able to prove it (recalls). The "start a recall" page.
-- `recalls/data-access`: Keep the rules, and be able to prove it (recalls). Loads, keeps and changes it.
-- `privacy-requests/feature-shell`: Keep the rules, and be able to prove it (privacy requests). The routes.
-- `privacy-requests/feature-privacy-requests`: Keep the rules, and be able to prove it (privacy requests). The "privacy requests" page.
-- `privacy-requests/feature-privacy-request`: Keep the rules, and be able to prove it (privacy requests). The "privacy request" page.
-- `privacy-requests/data-access`: Keep the rules, and be able to prove it (privacy requests). Loads, keeps and changes it.
-- `records/feature-shell`: Keep the rules, and be able to prove it (records). The routes.
-- `records/feature-records`: Keep the rules, and be able to prove it (records). The "records" page.
-- `records/feature-record`: Keep the rules, and be able to prove it (records). The "record" page.
-- `records/feature-keep-a-record`: Keep the rules, and be able to prove it (records). The "keep a record" page.
-- `records/data-access`: Keep the rules, and be able to prove it (records). Loads, keeps and changes it.
-- `retention/feature-shell`: Keep the rules, and be able to prove it (retention). The routes.
-- `retention/feature-retention-rules`: Keep the rules, and be able to prove it (retention). The "retention rules" page.
-- `retention/feature-edit-a-retention-rule`: Keep the rules, and be able to prove it (retention). The "edit a retention rule" page.
-- `retention/data-access`: Keep the rules, and be able to prove it (retention). Loads, keeps and changes it.
-- `product-safety/feature-shell`: Keep the rules, and be able to prove it (product safety). The routes.
-- `product-safety/feature-safety-checks`: Keep the rules, and be able to prove it (product safety). The "safety checks" page.
-- `product-safety/feature-check-an-item`: Keep the rules, and be able to prove it (product safety). The "check an item" page.
-- `product-safety/widget-missing-certificates`: Keep the rules, and be able to prove it (product safety). The "missing certificates" widget.
-- `product-safety/data-access`: Keep the rules, and be able to prove it (product safety). Loads, keeps and changes it.
-- `name-checks/feature-shell`: Keep the rules, and be able to prove it (name checks). The routes.
-- `name-checks/feature-name-checks`: Keep the rules, and be able to prove it (name checks). The "name checks" page.
-- `name-checks/feature-name-check`: Keep the rules, and be able to prove it (name checks). The "name check" page.
-- `name-checks/data-access`: Keep the rules, and be able to prove it (name checks). Loads, keeps and changes it.
-- `data-incidents/feature-shell`: Keep the rules, and be able to prove it (data incidents). The routes.
-- `data-incidents/feature-data-incidents`: Keep the rules, and be able to prove it (data incidents). The "data incidents" page.
-- `data-incidents/feature-data-incident`: Keep the rules, and be able to prove it (data incidents). The "data incident" page.
-- `data-incidents/feature-report-a-data-incident`: Keep the rules, and be able to prove it (data incidents). The "report a data incident" page.
-- `data-incidents/data-access`: Keep the rules, and be able to prove it (data incidents). Loads, keeps and changes it.
-- `policies/feature-shell`: Keep the rules, and be able to prove it (policies). The routes.
-- `policies/feature-policies`: Keep the rules, and be able to prove it (policies). The "policies" page.
-- `policies/feature-policy`: Keep the rules, and be able to prove it (policies). The "policy" page.
-- `policies/feature-confirm-a-policy`: Keep the rules, and be able to prove it (policies). The "confirm a policy" page.
-- `policies/widget-policies-to-confirm`: Keep the rules, and be able to prove it (policies). The "policies to confirm" widget.
-- `policies/data-access`: Keep the rules, and be able to prove it (policies). Loads, keeps and changes it.
-- `audits/feature-shell`: Keep the rules, and be able to prove it (audits). The routes.
-- `audits/feature-audits`: Keep the rules, and be able to prove it (audits). The "audits" page.
-- `audits/feature-audit`: Keep the rules, and be able to prove it (audits). The "audit" page.
-- `audits/feature-prepare-an-audit`: Keep the rules, and be able to prove it (audits). The "prepare an audit" page.
-- `audits/widget-next-audit`: Keep the rules, and be able to prove it (audits). The "next audit" widget.
 - `audits/data-access`: Keep the rules, and be able to prove it (audits). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `audits/feature-shell`: Keep the rules, and be able to prove it (audits). The routes.
+- `data-incidents/data-access`: Keep the rules, and be able to prove it (data incidents). Loads, keeps and changes it.
+- `data-incidents/feature-shell`: Keep the rules, and be able to prove it (data incidents). The routes.
+- `name-checks/data-access`: Keep the rules, and be able to prove it (name checks). Loads, keeps and changes it.
+- `name-checks/feature-shell`: Keep the rules, and be able to prove it (name checks). The routes.
+- `policies/data-access`: Keep the rules, and be able to prove it (policies). Loads, keeps and changes it.
+- `policies/feature-shell`: Keep the rules, and be able to prove it (policies). The routes.
+- `privacy-requests/data-access`: Keep the rules, and be able to prove it (privacy requests). Loads, keeps and changes it.
+- `privacy-requests/feature-shell`: Keep the rules, and be able to prove it (privacy requests). The routes.
+- `product-safety/data-access`: Keep the rules, and be able to prove it (product safety). Loads, keeps and changes it.
+- `product-safety/feature-shell`: Keep the rules, and be able to prove it (product safety). The routes.
+- `recalls/data-access`: Keep the rules, and be able to prove it (recalls). Loads, keeps and changes it.
+- `recalls/feature-shell`: Keep the rules, and be able to prove it (recalls). The routes.
+- `records/data-access`: Keep the rules, and be able to prove it (records). Loads, keeps and changes it.
+- `records/feature-shell`: Keep the rules, and be able to prove it (records). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `retention/data-access`: Keep the rules, and be able to prove it (retention). Loads, keeps and changes it.
+- `retention/feature-shell`: Keep the rules, and be able to prove it (retention). The routes.
+- `today/data-access`: Keep the rules, and be able to prove it (today). Loads, keeps and changes it.
+- `today/feature-shell`: Keep the rules, and be able to prove it (today). The routes.

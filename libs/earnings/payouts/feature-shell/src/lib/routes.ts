@@ -1,45 +1,80 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PayoutsStore } from '@marketplace/earnings/payouts/data-access';
+import { PAYOUT_VIEWS } from '@marketplace/entities/payout/ui';
 
-/**
- * Money on its way to the bank.
- * Only for people with `earnings.payouts.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Money on its way to the bank. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('earnings/payouts'),
-      permissionGuard('earnings.payouts.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Payouts',
-        resolve: { page: pageLayout('earnings/payouts/payouts') },
-        loadComponent: async () =>
-          (await import('@marketplace/earnings/payouts/feature-payouts'))
-            .PayoutsPage,
-      },
-      {
-        path: 'payout/:id',
-        title: 'Payout',
-        resolve: { page: pageLayout('earnings/payouts/payout') },
-        loadComponent: async () =>
-          (await import('@marketplace/earnings/payouts/feature-payout'))
-            .PayoutPage,
-      },
-      {
-        path: 'payout-account',
-        title: 'Payout account',
-        resolve: { page: pageLayout('earnings/payouts/payout-account') },
-        loadComponent: async () =>
-          (await import('@marketplace/earnings/payouts/feature-payout-account'))
-            .PayoutAccountPage,
-      },
+    domain: 'earnings/payouts',
+    access: 'permission',
+    store: PayoutsStore,
+    views: PAYOUT_VIEWS,
+    actions: [
+      { name: 'identity.confirm', label: 'Confirm it is you', icon: 'lock' },
     ],
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'payouts',
+      title: 'Payouts',
+      intro: 'What went to your bank, and what is next.',
+    },
+    {
+      page: 'detail',
+      name: 'payout',
+      title: 'Payout',
+    },
+    {
+      page: 'settings',
+      name: 'payout-account',
+      title: 'Payout account',
+      intro: 'Where your money goes.',
+      submit: 'Save the account',
+      done: 'Saved. We send one cent to check it.',
+      steps: [
+        {
+          name: 'Account',
+          schema: {
+            fields: [
+              {
+                name: 'nameOwner',
+                label: 'Name of the owner',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'accountNumber',
+                label: 'Account number',
+                type: 'text',
+                required: true,
+              },
+              { name: 'bank', label: 'Bank', type: 'text' },
+            ],
+          },
+        },
+        {
+          name: 'When',
+          schema: {
+            fields: [
+              {
+                name: 'often',
+                label: 'How often',
+                type: 'choice',
+                options: toOptions(['Every day', 'Every week', 'Every month']),
+              },
+              {
+                name: 'notBelow',
+                label: 'Not below',
+                type: 'number',
+                min: 1,
+                max: 1000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

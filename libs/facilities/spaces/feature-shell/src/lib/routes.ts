@@ -1,69 +1,100 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SpacesStore } from '@marketplace/facilities/spaces/data-access';
+import { ASSET_VIEWS } from '@marketplace/entities/asset/ui';
 
-/**
- * Rooms people can book and use.
- * Only for people with `facilities.spaces.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Rooms people can book and use. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('facilities/spaces'),
-      permissionGuard('facilities.spaces.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Rooms and spaces',
-        resolve: { page: pageLayout('facilities/spaces/rooms-and-spaces') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/spaces/feature-rooms-and-spaces'
-            )
-          ).RoomsAndSpacesPage,
-      },
-      {
-        path: 'space/:id',
-        title: 'Space',
-        resolve: { page: pageLayout('facilities/spaces/space') },
-        loadComponent: async () =>
-          (await import('@marketplace/facilities/spaces/feature-space'))
-            .SpacePage,
-      },
-      {
-        path: 'book-a-room',
-        title: 'Book a room',
-        resolve: { page: pageLayout('facilities/spaces/book-a-room') },
-        loadComponent: async () =>
-          (await import('@marketplace/facilities/spaces/feature-book-a-room'))
-            .BookARoomPage,
-      },
-      {
-        path: 'space-usage',
-        title: 'Space usage',
-        resolve: { page: pageLayout('facilities/spaces/space-usage') },
-        loadComponent: async () =>
-          (await import('@marketplace/facilities/spaces/feature-space-usage'))
-            .SpaceUsagePage,
-      },
-      {
-        path: 'report-a-space-problem',
-        title: 'Report a space problem',
-        resolve: {
-          page: pageLayout('facilities/spaces/report-a-space-problem'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/spaces/feature-report-a-space-problem'
-            )
-          ).ReportASpaceProblemPage,
-      },
-    ],
+    domain: 'facilities/spaces',
+    access: 'permission',
+    store: SpacesStore,
+    views: ASSET_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'rooms-and-spaces',
+      title: 'Rooms and spaces',
+      intro: 'All rooms, with size and state.',
+    },
+    {
+      page: 'detail',
+      name: 'space',
+      title: 'Space',
+    },
+    {
+      page: 'ask',
+      name: 'book-a-room',
+      title: 'Book a room',
+      intro: 'Find a free room for your meeting.',
+      submit: 'Book it',
+      done: 'The room is yours.',
+      steps: [
+        {
+          name: 'Room',
+          schema: {
+            fields: [
+              {
+                name: 'roomName',
+                label: 'Room name',
+                type: 'text',
+                required: true,
+              },
+              { name: 'day', label: 'Day', type: 'date', required: true },
+              { name: 'from', label: 'From', type: 'time', required: true },
+              { name: 'until', label: 'Until', type: 'time', required: true },
+              {
+                name: 'people',
+                label: 'People',
+                type: 'number',
+                min: 1,
+                max: 500,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'space-usage',
+      title: 'Space usage',
+      intro: 'Which rooms are used and which stand empty.',
+      notes: [
+        {
+          heading: 'Booked but empty',
+          text: 'Release rooms nobody enters within a quarter of an hour.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'report-a-space-problem',
+      title: 'Report a space problem',
+      intro: 'A lamp, a chair or the heating.',
+      submit: 'Report it',
+      done: 'The facilities team has it.',
+      steps: [
+        {
+          name: 'Problem',
+          schema: {
+            fields: [
+              {
+                name: 'whichRoom',
+                label: 'Which room?',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'wrong',
+                label: 'What is wrong?',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

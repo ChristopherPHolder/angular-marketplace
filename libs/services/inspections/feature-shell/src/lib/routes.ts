@@ -1,40 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * Having somebody look at it first.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Having somebody look at it first. */
+export const routes = pagesOf({ domain: 'services/inspections' }, [
   {
-    path: '',
-    canMatch: [moduleGuard('services/inspections')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Book an inspection',
-        resolve: {
-          page: pageLayout('services/inspections/book-an-inspection'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/services/inspections/feature-book-an-inspection'
-            )
-          ).BookAnInspectionPage,
-      },
-      {
-        path: 'inspection/:id',
-        title: 'Inspection',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('services/inspections/inspection') },
-        loadComponent: async () =>
-          (await import('@marketplace/services/inspections/feature-inspection'))
-            .InspectionPage,
-      },
-    ],
+    page: 'own',
+    name: 'book-an-inspection',
+    title: 'Book an inspection',
+    load: async () =>
+      (
+        await import(
+          '@marketplace/services/inspections/feature-book-an-inspection'
+        )
+      ).BookAnInspectionPage,
   },
-];
+  {
+    page: 'own',
+    name: 'inspection',
+    title: 'Inspection',
+    signedIn: true,
+    needsId: true,
+    load: async () =>
+      (await import('@marketplace/services/inspections/feature-inspection'))
+        .InspectionPage,
+  },
+]);

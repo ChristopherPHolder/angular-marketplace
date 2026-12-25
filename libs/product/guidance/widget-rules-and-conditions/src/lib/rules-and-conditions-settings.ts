@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readRulesAndConditionsOptions } from './rules-and-conditions-options';
 
 /** What the studio asks about “Rules and conditions”. */
-export const rulesandconditionsSettings = widgetSettings(
+export const rulesAndConditionsSettings = widgetSettings(
   readRulesAndConditionsOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

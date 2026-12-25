@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readNextTierOptions } from './next-tier-options';
 
 /** What the studio asks about “Next tier”. */
-export const nexttierSettings = widgetSettings(readNextTierOptions, [
+export const nextTierSettings = widgetSettings(readNextTierOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'rows',

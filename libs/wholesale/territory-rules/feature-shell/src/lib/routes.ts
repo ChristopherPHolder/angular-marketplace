@@ -1,88 +1,128 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TerritoryRulesStore } from '@marketplace/wholesale/territory-rules/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
 
-/**
- * Who may sell where.
- * Only for people with `wholesale.territory-rules.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Who may sell where. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('wholesale/territory-rules'),
-      permissionGuard('wholesale.territory-rules.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Dealer territories',
-        resolve: {
-          page: pageLayout('wholesale/territory-rules/dealer-territories'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/territory-rules/feature-dealer-territories'
-            )
-          ).DealerTerritoriesPage,
-      },
-      {
-        path: 'dealer-territory/:id',
-        title: 'Dealer territory',
-        resolve: {
-          page: pageLayout('wholesale/territory-rules/dealer-territory'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/territory-rules/feature-dealer-territory'
-            )
-          ).DealerTerritoryPage,
-      },
-      {
-        path: 'grant-a-territory',
-        title: 'Grant a territory',
-        resolve: {
-          page: pageLayout('wholesale/territory-rules/grant-a-territory'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/territory-rules/feature-grant-a-territory'
-            )
-          ).GrantATerritoryPage,
-      },
-      {
-        path: 'territory-overlap',
-        title: 'Territory overlap',
-        resolve: {
-          page: pageLayout('wholesale/territory-rules/territory-overlap'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/territory-rules/feature-territory-overlap'
-            )
-          ).TerritoryOverlapPage,
-      },
-      {
-        path: 'request-an-exclusive-area',
-        title: 'Request an exclusive area',
-        resolve: {
-          page: pageLayout(
-            'wholesale/territory-rules/request-an-exclusive-area',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/territory-rules/feature-request-an-exclusive-area'
-            )
-          ).RequestAnExclusiveAreaPage,
-      },
-    ],
+    domain: 'wholesale/territory-rules',
+    access: 'permission',
+    store: TerritoryRulesStore,
+    views: BUSINESS_RULE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'dealer-territories',
+      title: 'Dealer territories',
+      intro: 'Regions that are promised to a dealer.',
+    },
+    {
+      page: 'detail',
+      name: 'dealer-territory',
+      title: 'Dealer territory',
+    },
+    {
+      page: 'ask',
+      name: 'grant-a-territory',
+      title: 'Grant a territory',
+      intro: 'An exclusive region is a promise, so write down its limits.',
+      submit: 'Grant it',
+      done: 'The territory is granted and recorded.',
+      steps: [
+        {
+          name: 'Territory',
+          schema: {
+            fields: [
+              {
+                name: 'dealerNumber',
+                label: 'Dealer number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'postalCodeRanges',
+                label: 'Postal code ranges',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Terms',
+          schema: {
+            fields: [
+              {
+                name: 'exclusivity',
+                label: 'Exclusivity',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Exclusive', 'Preferred', 'Shared']),
+              },
+              { name: 'ends', label: 'Ends on', type: 'date' },
+              {
+                name: 'yearlySalesNeeded',
+                label: 'Yearly sales needed to keep it in euro',
+                type: 'number',
+                min: 0,
+                max: 10000000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'territory-overlap',
+      title: 'Territory overlap',
+      intro: 'Where two dealers claim the same customers, and where nobody is.',
+    },
+    {
+      page: 'ask',
+      name: 'request-an-exclusive-area',
+      title: 'Request an exclusive area',
+      intro: 'Ask to be the only dealer in your region.',
+      submit: 'Send the request',
+      done: 'Your request is filed. We check for overlaps first.',
+      steps: [
+        {
+          name: 'Area',
+          schema: {
+            fields: [
+              {
+                name: 'regionWant',
+                label: 'The region you want',
+                type: 'text',
+                required: true,
+              },
+              { name: 'postalCodes', label: 'Postal codes', type: 'long-text' },
+            ],
+          },
+        },
+        {
+          name: 'Your case',
+          schema: {
+            fields: [
+              {
+                name: 'whyShouldHave',
+                label: 'Why you should have it',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'plannedInvestmentEuro',
+                label: 'Planned investment in euro',
+                type: 'number',
+                min: 0,
+                max: 1000000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

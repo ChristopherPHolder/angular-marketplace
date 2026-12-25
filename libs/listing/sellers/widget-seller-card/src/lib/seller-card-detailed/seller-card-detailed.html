@@ -2,12 +2,12 @@
   <div class="head">
     <ds-avatar
       size="large"
-      [name]="seller() | sellerTitle"
+      [name]="seller().name"
       [image]="seller().logo?.src ?? ''"
     />
     <div>
       <a dsLink [coreMarketLink]="'listing/sellers/' + seller().id">{{
-        seller() | sellerTitle
+        seller().name
       }}</a>
       <span class="rating"
         ><ds-rating

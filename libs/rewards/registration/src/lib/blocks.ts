@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'rewards',
       about: 'Members who collect points, and what they hold.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rewards/earning-rules',
       label: 'Earning rules',
       area: 'rewards',
       about: 'What earns points, and how many.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rewards/catalog-of-rewards',
       label: 'Catalog of rewards',
       area: 'rewards',
       about: 'What points can buy.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rewards/redemptions',
       label: 'Redemptions',
       area: 'rewards',
       about: 'Points that were turned into something.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rewards/tiers-program',
       label: 'Tiers program',
       area: 'rewards',
       about: 'Levels members climb, and what each one gives.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rewards/challenges',
       label: 'Challenges',
       area: 'rewards',
       about: 'Small goals with a prize.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rewards/referral-program',
       label: 'Referral program',
       area: 'rewards',
       about: 'Members bringing their friends.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rewards/partner-rewards',
       label: 'Partner rewards',
       area: 'rewards',
       about: 'Other firms where points count too.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rewards/store-credit',
       label: 'Store credit',
       area: 'rewards',
       about: 'Money held on account, to be spent here.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rewards/gift-programs',
       label: 'Gift programs',
       area: 'rewards',
       about: 'Firms that send gifts to their people.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rewards/birthdays',
       label: 'Birthdays',
       area: 'rewards',
       about: 'Something small for a day that matters.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rewards/program-terms',
       label: 'Program terms',
       area: 'rewards',
       about: 'The rules of the programme, in words members accept.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/home',
       path: 'rewards/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rewards/home/reward-account',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'rewards/home/reward-account',
       about: 'users',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rewards/home/credit-points-by-hand',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/home',
       path: 'rewards/home/credit-points-by-hand',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/home/program-overview',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/home',
       path: 'rewards/home/program-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rewards/home/expire-points-in-bulk',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/home',
       path: 'rewards/home/expire-points-in-bulk',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/earning-rules/earning-rules',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/earning-rules',
       path: 'rewards/earning-rules',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rewards/earning-rules/earning-rule',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'rewards/earning-rules/earning-rule',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rewards/earning-rules/create-an-earning-rule',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/earning-rules',
       path: 'rewards/earning-rules/create-an-earning-rule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/earning-rules/points-issued',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/earning-rules',
       path: 'rewards/earning-rules/points-issued',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rewards/earning-rules/run-a-double-points-day',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/earning-rules',
       path: 'rewards/earning-rules/run-a-double-points-day',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/catalog-of-rewards/rewards',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/catalog-of-rewards',
       path: 'rewards/catalog-of-rewards',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rewards/catalog-of-rewards/reward-detail',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'rewards/catalog-of-rewards/reward-detail',
       about: 'rewards',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rewards/catalog-of-rewards/add-a-reward',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/catalog-of-rewards',
       path: 'rewards/catalog-of-rewards/add-a-reward',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/catalog-of-rewards/reward-popularity',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/catalog-of-rewards',
       path: 'rewards/catalog-of-rewards/reward-popularity',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rewards/catalog-of-rewards/restock-a-reward',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/catalog-of-rewards',
       path: 'rewards/catalog-of-rewards/restock-a-reward',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/redemptions/redemptions',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/redemptions',
       path: 'rewards/redemptions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rewards/redemptions/redemption',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'rewards/redemptions/redemption',
       about: 'orders',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rewards/redemptions/reverse-a-redemption',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/redemptions',
       path: 'rewards/redemptions/reverse-a-redemption',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/redemptions/redemption-patterns',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/redemptions',
       path: 'rewards/redemptions/redemption-patterns',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rewards/redemptions/set-redemption-limits',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/redemptions',
       path: 'rewards/redemptions/set-redemption-limits',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/tiers-program/loyalty-levels',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/tiers-program',
       path: 'rewards/tiers-program',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rewards/tiers-program/loyalty-level',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'rewards/tiers-program/loyalty-level',
       about: 'plans',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rewards/tiers-program/design-a-loyalty-level',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/tiers-program',
       path: 'rewards/tiers-program/design-a-loyalty-level',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/tiers-program/level-movement',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/tiers-program',
       path: 'rewards/tiers-program/level-movement',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rewards/tiers-program/grant-a-level',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/tiers-program',
       path: 'rewards/tiers-program/grant-a-level',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/challenges/challenges',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/challenges',
       path: 'rewards/challenges',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rewards/challenges/challenge',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'rewards/challenges/challenge',
       about: 'campaigns',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rewards/challenges/launch-a-challenge',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/challenges',
       path: 'rewards/challenges/launch-a-challenge',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/challenges/participation',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/challenges',
       path: 'rewards/challenges/participation',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rewards/challenges/award-a-badge',
@@ -345,7 +292,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/challenges',
       path: 'rewards/challenges/award-a-badge',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/referral-program/referrals',
@@ -353,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/referral-program',
       path: 'rewards/referral-program',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rewards/referral-program/referral',
@@ -362,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'rewards/referral-program/referral',
       about: 'users',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rewards/referral-program/set-referral-terms',
@@ -370,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/referral-program',
       path: 'rewards/referral-program/set-referral-terms',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/referral-program/referral-growth',
@@ -378,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/referral-program',
       path: 'rewards/referral-program/referral-growth',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rewards/referral-program/reject-a-referral',
@@ -386,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/referral-program',
       path: 'rewards/referral-program/reject-a-referral',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/partner-rewards/reward-partners',
@@ -394,7 +335,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/partner-rewards',
       path: 'rewards/partner-rewards',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rewards/partner-rewards/reward-partner',
@@ -403,7 +343,6 @@ export const blocks: AreaBlocks = {
       path: 'rewards/partner-rewards/reward-partner',
       about: 'rewards',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rewards/partner-rewards/add-a-reward-partner',
@@ -411,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/partner-rewards',
       path: 'rewards/partner-rewards/add-a-reward-partner',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/partner-rewards/partner-exchange',
@@ -419,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/partner-rewards',
       path: 'rewards/partner-rewards/partner-exchange',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rewards/partner-rewards/settle-with-a-partner',
@@ -427,7 +364,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/partner-rewards',
       path: 'rewards/partner-rewards/settle-with-a-partner',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/store-credit/credit-balances',
@@ -435,7 +371,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/store-credit',
       path: 'rewards/store-credit',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rewards/store-credit/credit-account',
@@ -444,7 +379,6 @@ export const blocks: AreaBlocks = {
       path: 'rewards/store-credit/credit-account',
       about: 'users',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rewards/store-credit/issue-store-credit',
@@ -452,7 +386,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/store-credit',
       path: 'rewards/store-credit/issue-store-credit',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/store-credit/credit-liability',
@@ -460,7 +393,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/store-credit',
       path: 'rewards/store-credit/credit-liability',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rewards/store-credit/merge-balances',
@@ -468,7 +400,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/store-credit',
       path: 'rewards/store-credit/merge-balances',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/gift-programs/corporate-gift-programs',
@@ -476,7 +407,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/gift-programs',
       path: 'rewards/gift-programs',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rewards/gift-programs/gift-program',
@@ -485,7 +415,6 @@ export const blocks: AreaBlocks = {
       path: 'rewards/gift-programs/gift-program',
       about: 'rewards',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rewards/gift-programs/set-up-a-gift-program',
@@ -493,7 +422,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/gift-programs',
       path: 'rewards/gift-programs/set-up-a-gift-program',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/gift-programs/gift-spend',
@@ -501,7 +429,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/gift-programs',
       path: 'rewards/gift-programs/gift-spend',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rewards/gift-programs/send-gifts-in-bulk',
@@ -509,7 +436,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/gift-programs',
       path: 'rewards/gift-programs/send-gifts-in-bulk',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/birthdays/milestone-rewards',
@@ -517,7 +443,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/birthdays',
       path: 'rewards/birthdays',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rewards/birthdays/milestone-reward',
@@ -526,7 +451,6 @@ export const blocks: AreaBlocks = {
       path: 'rewards/birthdays/milestone-reward',
       about: 'campaigns',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rewards/birthdays/create-a-milestone-reward',
@@ -534,7 +458,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/birthdays',
       path: 'rewards/birthdays/create-a-milestone-reward',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/birthdays/milestone-uptake',
@@ -542,7 +465,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/birthdays',
       path: 'rewards/birthdays/milestone-uptake',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rewards/birthdays/exclude-members',
@@ -550,7 +472,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/birthdays',
       path: 'rewards/birthdays/exclude-members',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/program-terms/program-terms',
@@ -558,7 +479,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/program-terms',
       path: 'rewards/program-terms',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rewards/program-terms/program-term',
@@ -567,7 +487,6 @@ export const blocks: AreaBlocks = {
       path: 'rewards/program-terms/program-term',
       about: 'policies',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rewards/program-terms/publish-new-terms',
@@ -575,7 +494,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/program-terms',
       path: 'rewards/program-terms/publish-new-terms',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rewards/program-terms/acceptance-rate',
@@ -583,7 +501,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/program-terms',
       path: 'rewards/program-terms/acceptance-rate',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rewards/program-terms/notify-members-of-a-change',
@@ -591,7 +508,6 @@ export const blocks: AreaBlocks = {
       module: 'rewards/program-terms',
       path: 'rewards/program-terms/notify-members-of-a-change',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -599,289 +515,218 @@ export const blocks: AreaBlocks = {
       name: 'rewards/home/points-liability',
       label: 'Points liability',
       module: 'rewards/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/home/active-members',
       label: 'Active members',
       module: 'rewards/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'rewards/home/redemptions-today',
       label: 'Redemptions today',
       module: 'rewards/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/earning-rules/cost-of-points',
       label: 'Cost of points',
       module: 'rewards/earning-rules',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/earning-rules/top-action',
       label: 'Top action',
       module: 'rewards/earning-rules',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'rewards/earning-rules/upcoming-bonus',
       label: 'Upcoming bonus',
       module: 'rewards/earning-rules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/catalog-of-rewards/most-wanted',
       label: 'Most wanted',
       module: 'rewards/catalog-of-rewards',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/catalog-of-rewards/stock-of-rewards',
       label: 'Stock of rewards',
       module: 'rewards/catalog-of-rewards',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/catalog-of-rewards/new-rewards',
       label: 'New rewards',
       module: 'rewards/catalog-of-rewards',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/redemptions/pending',
       label: 'Pending',
       module: 'rewards/redemptions',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/redemptions/unusual-activity',
       label: 'Unusual activity',
       module: 'rewards/redemptions',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/notices/notice',
     },
     {
       name: 'rewards/redemptions/average-value',
       label: 'Average value',
       module: 'rewards/redemptions',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/tiers-program/near-next-level',
       label: 'Near next level',
       module: 'rewards/tiers-program',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/tiers-program/downgrades',
       label: 'Downgrades',
       module: 'rewards/tiers-program',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/tiers-program/perk-use',
       label: 'Perk use',
       module: 'rewards/tiers-program',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/challenges/joined-today',
       label: 'Joined today',
       module: 'rewards/challenges',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/challenges/completions',
       label: 'Completions',
       module: 'rewards/challenges',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'rewards/challenges/ending-soon',
       label: 'Ending soon',
       module: 'rewards/challenges',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'rewards/referral-program/top-advocates',
       label: 'Top advocates',
       module: 'rewards/referral-program',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/referral-program/pending-rewards',
       label: 'Pending rewards',
       module: 'rewards/referral-program',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/referral-program/fraud-flags',
       label: 'Fraud flags',
       module: 'rewards/referral-program',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/partner-rewards/points-in',
       label: 'Points in',
       module: 'rewards/partner-rewards',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/partner-rewards/points-out',
       label: 'Points out',
       module: 'rewards/partner-rewards',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/partner-rewards/due-amount',
       label: 'Due amount',
       module: 'rewards/partner-rewards',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/store-credit/unused-credit',
       label: 'Unused credit',
       module: 'rewards/store-credit',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/store-credit/issued-today',
       label: 'Issued today',
       module: 'rewards/store-credit',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/store-credit/breakage',
       label: 'Breakage',
       module: 'rewards/store-credit',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'rewards/gift-programs/unopened-gifts',
       label: 'Unopened gifts',
       module: 'rewards/gift-programs',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/gift-programs/budget-used',
       label: 'Budget used',
       module: 'rewards/gift-programs',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'rewards/gift-programs/popular-choice',
       label: 'Popular choice',
       module: 'rewards/gift-programs',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'rewards/birthdays/celebrating-today',
       label: 'Celebrating today',
       module: 'rewards/birthdays',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/birthdays/redeemed',
       label: 'Redeemed',
       module: 'rewards/birthdays',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'rewards/birthdays/cost',
       label: 'Cost',
       module: 'rewards/birthdays',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rewards/program-terms/unaccepted',
       label: 'Unaccepted',
       module: 'rewards/program-terms',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rewards/program-terms/next-change',
       label: 'Next change',
       module: 'rewards/program-terms',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'rewards/program-terms/complaints',
       label: 'Complaints',
       module: 'rewards/program-terms',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/notices/notice',
     },
   ],
-  widgetSettings: {
-    'rewards/challenges/completions': () =>
-      import('@marketplace/rewards/challenges/widget-completions').then(
-        (m) => m.completionsSettings,
-      ),
-    'rewards/store-credit/breakage': () =>
-      import('@marketplace/rewards/store-credit/widget-breakage').then(
-        (m) => m.breakageSettings,
-      ),
-    'rewards/birthdays/redeemed': () =>
-      import('@marketplace/rewards/birthdays/widget-redeemed').then(
-        (m) => m.redeemedSettings,
-      ),
-    'rewards/program-terms/complaints': () =>
-      import('@marketplace/rewards/program-terms/widget-complaints').then(
-        (m) => m.complaintsSettings,
-      ),
-  },
+  widgetSettings: {},
 };

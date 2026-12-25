@@ -1,68 +1,68 @@
 # services
 
-One library with these parts. Import each by its own path, such as `@marketplace/services/overview/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/services/finance/data-access`.
 
-- `overview/feature-shell`: Finance, insure, inspect and move it (overview). The routes.
-- `overview/feature-my-services`: Finance, insure, inspect and move it (overview). The "my services" page.
-- `overview/feature-service-offer`: Finance, insure, inspect and move it (overview). The "service offer" page.
-- `overview/widget-open-service-offers`: Finance, insure, inspect and move it (overview). The "open service offers" widget.
-- `overview/ui`: Finance, insure, inspect and move it (overview). How it looks.
-- `overview/data-access`: Finance, insure, inspect and move it (overview). Loads, keeps and changes it.
-- `overview/testing`: Finance, insure, inspect and move it (overview). Fakes and sample data for tests.
-- `finance/util`: Finance, insure, inspect and move it (finance). Types and plain functions.
-- `finance/feature-shell`: Finance, insure, inspect and move it (finance). The routes.
-- `finance/feature-finance-calculator`: Finance, insure, inspect and move it (finance). The "finance calculator" page.
-- `finance/feature-finance-application`: Finance, insure, inspect and move it (finance). The "finance application" page.
-- `finance/feature-my-loan`: Finance, insure, inspect and move it (finance). The "my loan" page.
-- `finance/widget-monthly-cost`: Finance, insure, inspect and move it (finance). The "monthly cost" widget.
-- `finance/widget-affordable-price`: Finance, insure, inspect and move it (finance). The "affordable price" widget.
-- `finance/ui`: Finance, insure, inspect and move it (finance). How it looks.
 - `finance/data-access`: Finance, insure, inspect and move it (finance). Loads, keeps and changes it.
+- `finance/feature-finance-application`: Finance, insure, inspect and move it (finance). The "finance application" page.
+- `finance/feature-finance-calculator`: Finance, insure, inspect and move it (finance). The "finance calculator" page.
+- `finance/feature-my-loan`: Finance, insure, inspect and move it (finance). The "my loan" page.
+- `finance/feature-shell`: Finance, insure, inspect and move it (finance). The routes.
 - `finance/testing`: Finance, insure, inspect and move it (finance). Fakes and sample data for tests.
-- `insurance/util`: Finance, insure, inspect and move it (insurance). Types and plain functions.
-- `insurance/feature-shell`: Finance, insure, inspect and move it (insurance). The routes.
-- `insurance/feature-insurance-quote`: Finance, insure, inspect and move it (insurance). The "insurance quote" page.
-- `insurance/feature-my-policy`: Finance, insure, inspect and move it (insurance). The "my policy" page.
-- `insurance/widget-insurance-offer`: Finance, insure, inspect and move it (insurance). The "insurance offer" widget.
-- `insurance/ui`: Finance, insure, inspect and move it (insurance). How it looks.
-- `insurance/data-access`: Finance, insure, inspect and move it (insurance). Loads, keeps and changes it.
-- `insurance/testing`: Finance, insure, inspect and move it (insurance). Fakes and sample data for tests.
-- `inspections/util`: Finance, insure, inspect and move it (inspections). Types and plain functions.
-- `inspections/feature-shell`: Finance, insure, inspect and move it (inspections). The routes.
+- `finance/ui`: Finance, insure, inspect and move it (finance). How it looks.
+- `finance/util`: Finance, insure, inspect and move it (finance). Types and plain functions.
+- `finance/widget-affordable-price`: Finance, insure, inspect and move it (finance). The "affordable price" widget.
+- `finance/widget-monthly-cost`: Finance, insure, inspect and move it (finance). The "monthly cost" widget.
+- `inspections/data-access`: Finance, insure, inspect and move it (inspections). Loads, keeps and changes it.
 - `inspections/feature-book-an-inspection`: Finance, insure, inspect and move it (inspections). The "book an inspection" page.
 - `inspections/feature-inspection`: Finance, insure, inspect and move it (inspections). The "inspection" page.
-- `inspections/widget-inspection-offer`: Finance, insure, inspect and move it (inspections). The "inspection offer" widget.
-- `inspections/ui`: Finance, insure, inspect and move it (inspections). How it looks.
-- `inspections/data-access`: Finance, insure, inspect and move it (inspections). Loads, keeps and changes it.
+- `inspections/feature-shell`: Finance, insure, inspect and move it (inspections). The routes.
 - `inspections/testing`: Finance, insure, inspect and move it (inspections). Fakes and sample data for tests.
-- `transport/util`: Finance, insure, inspect and move it (transport). Types and plain functions.
+- `inspections/ui`: Finance, insure, inspect and move it (inspections). How it looks.
+- `inspections/util`: Finance, insure, inspect and move it (inspections). Types and plain functions.
+- `inspections/widget-inspection-offer`: Finance, insure, inspect and move it (inspections). The "inspection offer" widget.
+- `insurance/data-access`: Finance, insure, inspect and move it (insurance). Loads, keeps and changes it.
+- `insurance/feature-insurance-quote`: Finance, insure, inspect and move it (insurance). The "insurance quote" page.
+- `insurance/feature-my-policy`: Finance, insure, inspect and move it (insurance). The "my policy" page.
+- `insurance/feature-shell`: Finance, insure, inspect and move it (insurance). The routes.
+- `insurance/testing`: Finance, insure, inspect and move it (insurance). Fakes and sample data for tests.
+- `insurance/ui`: Finance, insure, inspect and move it (insurance). How it looks.
+- `insurance/util`: Finance, insure, inspect and move it (insurance). Types and plain functions.
+- `insurance/widget-insurance-offer`: Finance, insure, inspect and move it (insurance). The "insurance offer" widget.
+- `overview/data-access`: Finance, insure, inspect and move it (overview). Loads, keeps and changes it.
+- `overview/feature-my-services`: Finance, insure, inspect and move it (overview). The "my services" page.
+- `overview/feature-service-offer`: Finance, insure, inspect and move it (overview). The "service offer" page.
+- `overview/feature-shell`: Finance, insure, inspect and move it (overview). The routes.
+- `overview/testing`: Finance, insure, inspect and move it (overview). Fakes and sample data for tests.
+- `overview/ui`: Finance, insure, inspect and move it (overview). How it looks.
+- `overview/widget-open-service-offers`: Finance, insure, inspect and move it (overview). The "open service offers" widget.
+- `paperwork/data-access`: Finance, insure, inspect and move it (paperwork). Loads, keeps and changes it.
+- `paperwork/feature-my-paperwork`: Finance, insure, inspect and move it (paperwork). The "my paperwork" page.
+- `paperwork/feature-paperwork-help`: Finance, insure, inspect and move it (paperwork). The "paperwork help" page.
+- `paperwork/feature-shell`: Finance, insure, inspect and move it (paperwork). The routes.
+- `paperwork/testing`: Finance, insure, inspect and move it (paperwork). Fakes and sample data for tests.
+- `paperwork/ui`: Finance, insure, inspect and move it (paperwork). How it looks.
+- `paperwork/util`: Finance, insure, inspect and move it (paperwork). Types and plain functions.
+- `paperwork/widget-paperwork-checklist`: Finance, insure, inspect and move it (paperwork). The "paperwork checklist" widget.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `rentals/data-access`: Finance, insure, inspect and move it (rentals). Loads, keeps and changes it.
+- `rentals/feature-rental-handover`: Finance, insure, inspect and move it (rentals). The "rental handover" page.
+- `rentals/feature-shell`: Finance, insure, inspect and move it (rentals). The routes.
+- `rentals/testing`: Finance, insure, inspect and move it (rentals). Fakes and sample data for tests.
+- `rentals/ui`: Finance, insure, inspect and move it (rentals). How it looks.
+- `rentals/util`: Finance, insure, inspect and move it (rentals). Types and plain functions.
+- `rentals/widget-rental-price`: Finance, insure, inspect and move it (rentals). The "rental price" widget.
+- `transport/data-access`: Finance, insure, inspect and move it (transport). Loads, keeps and changes it.
+- `transport/feature-my-transport`: Finance, insure, inspect and move it (transport). The "my transport" page.
 - `transport/feature-shell`: Finance, insure, inspect and move it (transport). The routes.
 - `transport/feature-transport-quote`: Finance, insure, inspect and move it (transport). The "transport quote" page.
-- `transport/feature-my-transport`: Finance, insure, inspect and move it (transport). The "my transport" page.
-- `transport/widget-transport-estimate`: Finance, insure, inspect and move it (transport). The "transport estimate" widget.
-- `transport/ui`: Finance, insure, inspect and move it (transport). How it looks.
-- `transport/data-access`: Finance, insure, inspect and move it (transport). Loads, keeps and changes it.
 - `transport/testing`: Finance, insure, inspect and move it (transport). Fakes and sample data for tests.
-- `valuation/util`: Finance, insure, inspect and move it (valuation). Types and plain functions.
+- `transport/ui`: Finance, insure, inspect and move it (transport). How it looks.
+- `transport/util`: Finance, insure, inspect and move it (transport). Types and plain functions.
+- `transport/widget-transport-estimate`: Finance, insure, inspect and move it (transport). The "transport estimate" widget.
+- `valuation/data-access`: Finance, insure, inspect and move it (valuation). Loads, keeps and changes it.
 - `valuation/feature-shell`: Finance, insure, inspect and move it (valuation). The routes.
 - `valuation/feature-value-my-item`: Finance, insure, inspect and move it (valuation). The "value my item" page.
-- `valuation/widget-valuation-teaser`: Finance, insure, inspect and move it (valuation). The "valuation teaser" widget.
-- `valuation/ui`: Finance, insure, inspect and move it (valuation). How it looks.
-- `valuation/data-access`: Finance, insure, inspect and move it (valuation). Loads, keeps and changes it.
 - `valuation/testing`: Finance, insure, inspect and move it (valuation). Fakes and sample data for tests.
-- `paperwork/util`: Finance, insure, inspect and move it (paperwork). Types and plain functions.
-- `paperwork/feature-shell`: Finance, insure, inspect and move it (paperwork). The routes.
-- `paperwork/feature-paperwork-help`: Finance, insure, inspect and move it (paperwork). The "paperwork help" page.
-- `paperwork/feature-my-paperwork`: Finance, insure, inspect and move it (paperwork). The "my paperwork" page.
-- `paperwork/widget-paperwork-checklist`: Finance, insure, inspect and move it (paperwork). The "paperwork checklist" widget.
-- `paperwork/ui`: Finance, insure, inspect and move it (paperwork). How it looks.
-- `paperwork/data-access`: Finance, insure, inspect and move it (paperwork). Loads, keeps and changes it.
-- `paperwork/testing`: Finance, insure, inspect and move it (paperwork). Fakes and sample data for tests.
-- `rentals/util`: Finance, insure, inspect and move it (rentals). Types and plain functions.
-- `rentals/feature-shell`: Finance, insure, inspect and move it (rentals). The routes.
-- `rentals/feature-rental-handover`: Finance, insure, inspect and move it (rentals). The "rental handover" page.
-- `rentals/widget-rental-price`: Finance, insure, inspect and move it (rentals). The "rental price" widget.
-- `rentals/ui`: Finance, insure, inspect and move it (rentals). How it looks.
-- `rentals/data-access`: Finance, insure, inspect and move it (rentals). Loads, keeps and changes it.
-- `rentals/testing`: Finance, insure, inspect and move it (rentals). Fakes and sample data for tests.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `valuation/ui`: Finance, insure, inspect and move it (valuation). How it looks.
+- `valuation/util`: Finance, insure, inspect and move it (valuation). Types and plain functions.
+- `valuation/widget-valuation-teaser`: Finance, insure, inspect and move it (valuation). The "valuation teaser" widget.

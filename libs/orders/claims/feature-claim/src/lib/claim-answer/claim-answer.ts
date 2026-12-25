@@ -12,7 +12,7 @@ import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Textarea } from '@marketplace/design-system/textarea';
-import { Claim, canClaimBecome } from '@marketplace/entities/claim/model';
+import { Claim, CLAIM_KIND } from '@marketplace/entities/claim/model';
 import { ClaimsStore } from '@marketplace/orders/claims/data-access';
 import { turnOf } from '@marketplace/orders/claims/util';
 
@@ -37,7 +37,7 @@ export class ClaimAnswer {
     () => turnOf(this.claim()).canEscalate,
   );
   protected readonly canWithdraw = computed(() =>
-    canClaimBecome(this.claim(), 'withdrawn'),
+    CLAIM_KIND.canBecome(this.claim(), 'withdrawn'),
   );
   /** It can’t be opened again, so it asks first. */
   protected readonly isWithdrawing = signal(false);

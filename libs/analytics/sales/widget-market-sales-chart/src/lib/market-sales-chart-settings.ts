@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readMarketSalesChartOptions } from './market-sales-chart-options';
 
 /** What the studio asks about “Market sales chart”. */
-export const marketsaleschartSettings = widgetSettings(
+export const marketSalesChartSettings = widgetSettings(
   readMarketSalesChartOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

@@ -1,52 +1,26 @@
 # fleet
 
-One library with these parts. Import each by its own path, such as `@marketplace/fleet/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/fleet/costs/data-access`.
 
-- `today/feature-shell`: Bring it to the customer with vehicles of your own (today). The routes.
-- `today/feature-deliveries-today`: Bring it to the customer with vehicles of your own (today). The "deliveries today" page.
-- `today/data-access`: Bring it to the customer with vehicles of your own (today). Loads, keeps and changes it.
-- `routes/feature-shell`: Bring it to the customer with vehicles of your own (routes). The routes.
-- `routes/feature-routes`: Bring it to the customer with vehicles of your own (routes). The "routes" page.
-- `routes/feature-route`: Bring it to the customer with vehicles of your own (routes). The "route" page.
-- `routes/feature-plan-a-route`: Bring it to the customer with vehicles of your own (routes). The "plan a route" page.
-- `routes/widget-late-stops`: Bring it to the customer with vehicles of your own (routes). The "late stops" widget.
-- `routes/data-access`: Bring it to the customer with vehicles of your own (routes). Loads, keeps and changes it.
-- `my-tour/feature-shell`: Bring it to the customer with vehicles of your own (my tour). The routes.
-- `my-tour/feature-my-tour`: Bring it to the customer with vehicles of your own (my tour). The "my tour" page.
-- `my-tour/feature-stop`: Bring it to the customer with vehicles of your own (my tour). The "stop" page.
-- `my-tour/feature-proof-of-delivery`: Bring it to the customer with vehicles of your own (my tour). The "proof of delivery" page.
-- `my-tour/widget-next-stop`: Bring it to the customer with vehicles of your own (my tour). The "next stop" widget.
-- `my-tour/data-access`: Bring it to the customer with vehicles of your own (my tour). Loads, keeps and changes it.
-- `drivers/feature-shell`: Bring it to the customer with vehicles of your own (drivers). The routes.
-- `drivers/feature-drivers`: Bring it to the customer with vehicles of your own (drivers). The "drivers" page.
-- `drivers/feature-driver`: Bring it to the customer with vehicles of your own (drivers). The "driver" page.
-- `drivers/data-access`: Bring it to the customer with vehicles of your own (drivers). Loads, keeps and changes it.
-- `vehicles/feature-shell`: Bring it to the customer with vehicles of your own (vehicles). The routes.
-- `vehicles/feature-vehicles`: Bring it to the customer with vehicles of your own (vehicles). The "vehicles" page.
-- `vehicles/feature-vehicle`: Bring it to the customer with vehicles of your own (vehicles). The "vehicle" page.
-- `vehicles/feature-add-a-vehicle`: Bring it to the customer with vehicles of your own (vehicles). The "add a vehicle" page.
-- `vehicles/widget-vehicles-off-the-road`: Bring it to the customer with vehicles of your own (vehicles). The "vehicles off the road" widget.
-- `vehicles/data-access`: Bring it to the customer with vehicles of your own (vehicles). Loads, keeps and changes it.
-- `maintenance/feature-shell`: Bring it to the customer with vehicles of your own (maintenance). The routes.
-- `maintenance/feature-maintenance-plan`: Bring it to the customer with vehicles of your own (maintenance). The "maintenance plan" page.
-- `maintenance/feature-report-a-defect`: Bring it to the customer with vehicles of your own (maintenance). The "report a defect" page.
-- `maintenance/data-access`: Bring it to the customer with vehicles of your own (maintenance). Loads, keeps and changes it.
-- `delivery-areas/feature-shell`: Bring it to the customer with vehicles of your own (delivery areas). The routes.
-- `delivery-areas/feature-delivery-areas`: Bring it to the customer with vehicles of your own (delivery areas). The "delivery areas" page.
-- `delivery-areas/feature-delivery-area`: Bring it to the customer with vehicles of your own (delivery areas). The "delivery area" page.
-- `delivery-areas/feature-draw-a-delivery-area`: Bring it to the customer with vehicles of your own (delivery areas). The "draw a delivery area" page.
-- `delivery-areas/data-access`: Bring it to the customer with vehicles of your own (delivery areas). Loads, keeps and changes it.
-- `time-windows/feature-shell`: Bring it to the customer with vehicles of your own (time windows). The routes.
-- `time-windows/feature-time-windows`: Bring it to the customer with vehicles of your own (time windows). The "time windows" page.
-- `time-windows/feature-edit-time-windows`: Bring it to the customer with vehicles of your own (time windows). The "edit time windows" page.
-- `time-windows/widget-bookable-times`: Bring it to the customer with vehicles of your own (time windows). The "bookable times" widget.
-- `time-windows/data-access`: Bring it to the customer with vehicles of your own (time windows). Loads, keeps and changes it.
-- `failed-deliveries/feature-shell`: Bring it to the customer with vehicles of your own (failed deliveries). The routes.
-- `failed-deliveries/feature-failed-deliveries`: Bring it to the customer with vehicles of your own (failed deliveries). The "failed deliveries" page.
-- `failed-deliveries/feature-try-again`: Bring it to the customer with vehicles of your own (failed deliveries). The "try again" page.
-- `failed-deliveries/data-access`: Bring it to the customer with vehicles of your own (failed deliveries). Loads, keeps and changes it.
-- `costs/feature-shell`: Bring it to the customer with vehicles of your own (costs). The routes.
-- `costs/feature-cost-per-delivery`: Bring it to the customer with vehicles of your own (costs). The "cost per delivery" page.
-- `costs/widget-delivery-cost-trend`: Bring it to the customer with vehicles of your own (costs). The "delivery cost trend" widget.
 - `costs/data-access`: Bring it to the customer with vehicles of your own (costs). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `costs/feature-shell`: Bring it to the customer with vehicles of your own (costs). The routes.
+- `costs/widget-delivery-cost-trend`: Bring it to the customer with vehicles of your own (costs). The "delivery cost trend" widget.
+- `delivery-areas/data-access`: Bring it to the customer with vehicles of your own (delivery areas). Loads, keeps and changes it.
+- `delivery-areas/feature-shell`: Bring it to the customer with vehicles of your own (delivery areas). The routes.
+- `drivers/data-access`: Bring it to the customer with vehicles of your own (drivers). Loads, keeps and changes it.
+- `drivers/feature-shell`: Bring it to the customer with vehicles of your own (drivers). The routes.
+- `failed-deliveries/data-access`: Bring it to the customer with vehicles of your own (failed deliveries). Loads, keeps and changes it.
+- `failed-deliveries/feature-shell`: Bring it to the customer with vehicles of your own (failed deliveries). The routes.
+- `maintenance/data-access`: Bring it to the customer with vehicles of your own (maintenance). Loads, keeps and changes it.
+- `maintenance/feature-shell`: Bring it to the customer with vehicles of your own (maintenance). The routes.
+- `my-tour/data-access`: Bring it to the customer with vehicles of your own (my tour). Loads, keeps and changes it.
+- `my-tour/feature-shell`: Bring it to the customer with vehicles of your own (my tour). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `routes/data-access`: Bring it to the customer with vehicles of your own (routes). Loads, keeps and changes it.
+- `routes/feature-shell`: Bring it to the customer with vehicles of your own (routes). The routes.
+- `time-windows/data-access`: Bring it to the customer with vehicles of your own (time windows). Loads, keeps and changes it.
+- `time-windows/feature-shell`: Bring it to the customer with vehicles of your own (time windows). The routes.
+- `today/data-access`: Bring it to the customer with vehicles of your own (today). Loads, keeps and changes it.
+- `today/feature-shell`: Bring it to the customer with vehicles of your own (today). The routes.
+- `vehicles/data-access`: Bring it to the customer with vehicles of your own (vehicles). Loads, keeps and changes it.
+- `vehicles/feature-shell`: Bring it to the customer with vehicles of your own (vehicles). The routes.

@@ -1,8 +1,0 @@
-{
-  "name": "integrations-field-mappings",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/integrations/field-mappings",
-  "prefix": "integrations",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:integrations"]
-}

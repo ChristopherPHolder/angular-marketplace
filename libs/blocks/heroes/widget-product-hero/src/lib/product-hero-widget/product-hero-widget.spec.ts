@@ -1,17 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   HeroesSeed,
   provideHeroesFakes,
 } from '@marketplace/blocks/heroes/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import { Listing, listingTitle } from '@marketplace/entities/listing/model';
+import { Listing, LISTING_KIND } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
   listingMother,
 } from '@marketplace/entities/listing/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { ProductHeroWidget } from '../product-hero-widget/product-hero-widget';
 
 describe(ProductHeroWidget, () => {
@@ -73,14 +73,16 @@ describe(ProductHeroWidget, () => {
     });
 
     await userEvent.click(
-      await screen.findByRole('button', { name: listingTitle(second) }),
+      await screen.findByRole('button', { name: LISTING_KIND.titleOf(second) }),
     );
 
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
       'Checked by hand',
     );
     await expect
-      .poll(() => screen.getAllByRole('link', { name: listingTitle(second) }))
+      .poll(() =>
+        screen.getAllByRole('link', { name: LISTING_KIND.titleOf(second) }),
+      )
       .not.toHaveLength(0);
   });
 

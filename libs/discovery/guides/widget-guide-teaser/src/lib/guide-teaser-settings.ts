@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readGuideTeaserOptions } from './guide-teaser-options';
 
 /** What the studio asks about “Guide teaser”. */
-export const guideteaserSettings = widgetSettings(readGuideTeaserOptions, [
+export const guideTeaserSettings = widgetSettings(readGuideTeaserOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'link', label: 'Text of the link', type: 'text' },
   {

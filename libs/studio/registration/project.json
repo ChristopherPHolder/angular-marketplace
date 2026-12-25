@@ -1,7 +1,7 @@
 {
   "name": "studio-registration",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/studio/registration/src",
+  "sourceRoot": "libs/studio/registration",
   "prefix": "studio",
   "projectType": "library",
   "tags": ["layer:area", "type:registration", "scope:studio"]

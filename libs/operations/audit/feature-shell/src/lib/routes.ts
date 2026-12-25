@@ -1,25 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AuditStore } from '@marketplace/operations/audit/data-access';
 
-/**
- * Who did what.
- * Only for people with `operations.audit.view`.
- */
-export const routes: Routes = [
+/** Who did what. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('operations.audit.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Audit log',
-        resolve: { page: pageLayout('operations/audit/audit-log') },
-        loadComponent: async () =>
-          (await import('@marketplace/operations/audit/feature-audit-log'))
-            .AuditLogPage,
-      },
-    ],
+    domain: 'operations/audit',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: AuditStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'audit-log',
+      title: 'Audit log',
+      intro: 'Nothing here can be changed or removed.',
+      columns: [
+        { name: 'who', label: 'Who', type: 'text' },
+        { name: 'did', label: 'Did what', type: 'text' },
+        { name: 'toWhat', label: 'To what', type: 'text' },
+        { name: 'when', label: 'When', type: 'date' },
+      ],
+    },
+  ],
+);

@@ -24,7 +24,7 @@ describe(CancelAnOrderPage, () => {
     await stop();
 
     await expect
-      .poll(() => fake.getOrders())
+      .poll(() => fake.all())
       .toMatchObject([{ status: 'cancelled', note: 'It takes too long' }]);
     expect(
       await screen.findByText(
@@ -67,7 +67,7 @@ describe(CancelAnOrderPage, () => {
     expect((await screen.findByRole('alert')).textContent).toMatch(
       /That didn’t work/,
     );
-    expect(fake.getOrders()).toMatchObject([{ status: 'paid' }]);
+    expect(fake.all()).toMatchObject([{ status: 'paid' }]);
   });
 
   it('asks which order when it comes without one', async () => {

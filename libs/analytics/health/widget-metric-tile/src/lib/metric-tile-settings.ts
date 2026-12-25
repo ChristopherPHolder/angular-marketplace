@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readMetricTileOptions } from './metric-tile-options';
 
 /** What the studio asks about “Metric tile”. */
-export const metrictileSettings = widgetSettings(readMetricTileOptions, [
+export const metricTileSettings = widgetSettings(readMetricTileOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'period',

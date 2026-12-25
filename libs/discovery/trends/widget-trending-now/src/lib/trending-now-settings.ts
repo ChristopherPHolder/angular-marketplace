@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readTrendingNowOptions } from './trending-now-options';
 
 /** What the studio asks about “Trending now”. */
-export const trendingnowSettings = widgetSettings(readTrendingNowOptions, [
+export const trendingNowSettings = widgetSettings(readTrendingNowOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'count', label: 'How many at most', type: 'number', min: 1, max: 24 },
   {

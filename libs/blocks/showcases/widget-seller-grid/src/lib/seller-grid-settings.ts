@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSellerGridOptions } from './seller-grid-options';
 
 /** What the studio asks about “Seller grid”. */
-export const sellergridSettings = widgetSettings(readSellerGridOptions, [
+export const sellerGridSettings = widgetSettings(readSellerGridOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'count', label: 'How many', type: 'number', min: 2, max: 12 },
   { name: 'link', label: 'Where all of them are', type: 'text' },

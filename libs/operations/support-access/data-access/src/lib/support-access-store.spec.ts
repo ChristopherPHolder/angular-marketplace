@@ -16,7 +16,7 @@ import { SupportAccessStore } from './support-access-store';
 describe(SupportAccessStore, () => {
   it('lists again after something was removed', async () => {
     const { store, userFake } = createStore();
-    userFake.setUsers(userMother.list(3));
+    userFake.set(userMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -29,7 +29,7 @@ describe(SupportAccessStore, () => {
 
   it('counts the ones that fit', async () => {
     const { store, userFake } = createStore();
-    userFake.setUsers(userMother.list(4));
+    userFake.set(userMother.list(4));
 
     const count = TestBed.runInInjectionContext(() => store.count());
 

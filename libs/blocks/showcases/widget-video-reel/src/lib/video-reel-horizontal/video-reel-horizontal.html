@@ -7,11 +7,11 @@
       ratio="16 / 9"
       [src]="one.videoAddress ?? ''"
       [poster]="one.pictures[0]?.src"
-      [label]="one | listingTitle"
+      [label]="one.title"
       [playLabel]="'Play' | text"
     />
     <a class="about" [coreMarketLink]="'listing/details/' + one.id"
-      ><b>{{ one | listingTitle }}</b> {{ one.price | money }}
+      ><b>{{ one.title }}</b> {{ one.price | money }}
       <ds-icon name="arrow-right"
     /></a>
   }
@@ -37,7 +37,7 @@
         <button
           type="button"
           [attr.aria-pressed]="one === shown"
-          [attr.aria-label]="one | listingTitle"
+          [attr.aria-label]="one.title"
           (click)="chosen.set($index)"
         >
           @if (one.pictures[0]; as picture) {

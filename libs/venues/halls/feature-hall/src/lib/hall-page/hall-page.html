@@ -14,7 +14,7 @@
         }
       </core-page-heading>
       <p class="where">
-        <entity-venue-label [venue]="venue" />
+        <core-kind-label [kind]="venueKind" [one]="venue" />
         {{ kind() | text }} · {{ venue.city }}
       </p>
       @if (venue.plan.parts.length) {
@@ -41,7 +41,7 @@
                 } @else {
                   <span>{{ event.title }}</span>
                 }
-                <entity-venue-event-label [venueEvent]="event" />
+                <core-kind-label [kind]="venueEventKind" [one]="event" />
               </li>
             } @empty {
               <li>{{ 'Nothing planned' | text }}</li>

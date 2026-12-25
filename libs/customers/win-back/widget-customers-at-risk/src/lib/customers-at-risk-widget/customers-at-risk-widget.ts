@@ -1,11 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindRow } from '@marketplace/core/kinds/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { WinBackStore } from '@marketplace/customers/win-back/data-access';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
-import { UserRow } from '@marketplace/entities/user/ui';
+import { USER_KIND } from '@marketplace/entities/user/model';
 import {
   CustomersAtRiskOptions,
   readCustomersAtRiskOptions,
@@ -14,17 +13,11 @@ import {
 /** Customers who have not been here for the longest time. */
 @Component({
   selector: 'customers-customers-at-risk-widget',
-  imports: [EmptyState, ErrorMessage, LoadingState, TextPipe, UserRow],
+  imports: [KindRow, TextPipe, WidgetFrame],
   templateUrl: './customers-at-risk-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .items {
       display: grid;
@@ -42,11 +35,9 @@ import {
       border-block-end: 1px solid var(--color-border);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((users.hasValue() && !users.value().items.length))`,
-  },
 })
 export class CustomersAtRiskWidget {
+  protected readonly userKind = USER_KIND;
   private readonly widget = injectWidget<CustomersAtRiskOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(WinBackStore);

@@ -1,8 +1,0 @@
-{
-  "name": "personalization-consent-preferences",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/personalization/consent-preferences",
-  "prefix": "personalization",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:personalization"]
-}

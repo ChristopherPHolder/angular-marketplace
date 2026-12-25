@@ -1,13 +1,5 @@
-import {
-  ResourceRef,
-  Service,
-  computed,
-  inject,
-  resource,
-  signal,
-} from '@angular/core';
-import { ApiClient } from '@marketplace/core/api/util';
-import { MarketStore } from '@marketplace/core/configuration/util';
+import { Service, computed, inject, signal } from '@angular/core';
+import { DomainStore } from '@marketplace/core/kinds/data-access';
 import {
   MarketConfiguration,
   mergeConfiguration,
@@ -32,7 +24,8 @@ export const PRESET_SECTIONS = [
 
 /** Whole looks, and trying them on the draft. */
 @Service()
-export class PresetsStore {
+export class PresetsStore extends DomainStore {
+  protected readonly domain = 'studio/presets';
   private readonly draft = inject(StudioDraft);
   private readonly all = inject(MarketsStore).presets();
   /** Missing while they load. */
@@ -51,32 +44,6 @@ export class PresetsStore {
     const isTrying = tried && this.draft.isEdited(...PRESET_SECTIONS);
     return isTrying ? tried : presets.find((preset) => this.isInUse(preset));
   });
-
-  private readonly api = inject(ApiClient);
-  private readonly market = inject(MarketStore);
-
-  /** What was kept for a page. An empty object when nobody changed anything. */
-  settings(
-    page: string,
-  ): ResourceRef<Readonly<Record<string, unknown>> | undefined> {
-    const path = this.settingsPath(page);
-    return resource({
-      id: path,
-      loader: () => this.api.get<Readonly<Record<string, unknown>>>(path),
-    });
-  }
-
-  async keep(
-    page: string,
-    values: Readonly<Record<string, unknown>>,
-  ): Promise<void> {
-    await this.api.put(this.settingsPath(page), values);
-  }
-
-  private settingsPath(page: string): string {
-    const { market } = this.market.configuration();
-    return `markets/${market}/settings/studio/presets/${page}`;
-  }
 
   takes(part: PresetPart): boolean {
     return this.parts().includes(part);

@@ -1,25 +1,12 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * What costs less than it did.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What costs less than it did. */
+export const routes = pagesOf({ domain: 'discovery/deals' }, [
   {
-    path: '',
-    canMatch: [moduleGuard('discovery/deals')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Deals',
-        resolve: { page: pageLayout('discovery/deals/deals') },
-        loadComponent: async () =>
-          (await import('@marketplace/discovery/deals/feature-deals'))
-            .DealsPage,
-      },
-    ],
+    page: 'own',
+    name: 'deals',
+    title: 'Deals',
+    load: async () =>
+      (await import('@marketplace/discovery/deals/feature-deals')).DealsPage,
   },
-];
+]);

@@ -21,7 +21,7 @@ describe(mountOnListing, () => {
 
     repository.refuse(undefined);
 
-    expect(repository.getListings()).toHaveLength(1);
+    expect(repository.all()).toHaveLength(1);
   });
 });
 

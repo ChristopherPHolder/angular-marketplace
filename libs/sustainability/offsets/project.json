@@ -1,8 +1,0 @@
-{
-  "name": "sustainability-offsets",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/sustainability/offsets",
-  "prefix": "sustainability",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:sustainability"]
-}

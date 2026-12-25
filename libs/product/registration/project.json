@@ -1,7 +1,7 @@
 {
   "name": "product-registration",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/product/registration/src",
+  "sourceRoot": "libs/product/registration",
   "prefix": "product",
   "projectType": "library",
   "tags": ["layer:area", "type:registration", "scope:product"]

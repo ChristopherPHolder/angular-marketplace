@@ -13,18 +13,18 @@ describe(HistoryStore, () => {
   it('believes the buyer that it arrived', async () => {
     const { store, orderFake } = createStore();
     const order = orderMother.build({ status: 'ready' });
-    orderFake.setOrders([order]);
+    orderFake.set([order]);
 
     await expect(store.confirm(order)).resolves.toMatchObject({
       status: 'delivered',
     });
 
-    expect(orderFake.getOrders()).toMatchObject([{ status: 'delivered' }]);
+    expect(orderFake.all()).toMatchObject([{ status: 'delivered' }]);
   });
 
   it('counts the ones that fit', async () => {
     const { store, orderFake } = createStore();
-    orderFake.setOrders([
+    orderFake.set([
       orderMother.build({ id: 'demo:1', status: 'placed' }),
       orderMother.build({ id: 'demo:2', status: 'shipped' }),
       orderMother.build({ id: 'demo:3', status: 'delivered' }),
@@ -39,11 +39,11 @@ describe(HistoryStore, () => {
 
   it('loads again when it hears something', async () => {
     const { store, orderFake } = createStore();
-    orderFake.setOrders(orderMother.list(1));
+    orderFake.set(orderMother.list(1));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(1);
 
-    orderFake.setOrders(orderMother.list(2));
+    orderFake.set(orderMother.list(2));
     TestBed.inject(Notifications).push({
       topic: 'order.placed',
       text: 'Something happened',
@@ -54,11 +54,11 @@ describe(HistoryStore, () => {
 
   it('keeps the old ones on screen until the new ones are there', async () => {
     const { store, orderFake } = createStore();
-    orderFake.setOrders(orderMother.list(1));
+    orderFake.set(orderMother.list(1));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(1);
 
-    orderFake.setOrders(orderMother.list(2));
+    orderFake.set(orderMother.list(2));
     store.refresh();
     TestBed.tick();
 

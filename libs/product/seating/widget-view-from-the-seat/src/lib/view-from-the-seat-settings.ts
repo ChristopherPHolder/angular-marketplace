@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readViewFromTheSeatOptions } from './view-from-the-seat-options';
 
 /** What the studio asks about “View from the seat”. */
-export const viewfromtheseatSettings = widgetSettings(
+export const viewFromTheSeatSettings = widgetSettings(
   readViewFromTheSeatOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

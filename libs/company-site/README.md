@@ -1,95 +1,75 @@
 # company-site
 
-One library with these parts. Import each by its own path, such as `@marketplace/company-site/parts/ui`.
+One library with these parts. Import each by its own path, such as `@marketplace/company-site/about/feature-shell`.
 
-- `parts/ui`: Tell the world who the company is (parts). How it looks.
-- `parts/util`: Tell the world who the company is (parts). Types and plain functions.
-- `parts/feature-page`: Tell the world who the company is (parts). The "page" page.
-- `home/feature-shell`: Tell the world who the company is (home). The routes.
-- `home/widget-opening`: Tell the world who the company is (home). The "opening" widget.
-- `home/widget-what-we-do`: Tell the world who the company is (home). The "what we do" widget.
-- `home/widget-company-in-numbers`: Tell the world who the company is (home). The "company in numbers" widget.
-- `home/widget-ways-on`: Tell the world who the company is (home). The "ways on" widget.
-- `about/util`: Tell the world who the company is (about). Types and plain functions.
 - `about/feature-shell`: Tell the world who the company is (about). The routes.
+- `about/util`: Tell the world who the company is (about). Types and plain functions.
+- `about/widget-leadership-team`: Tell the world who the company is (about). The "leadership team" widget.
+- `about/widget-milestones`: Tell the world who the company is (about). The "milestones" widget.
 - `about/widget-principles`: Tell the world who the company is (about). The "principles" widget.
 - `about/widget-where-the-money-goes`: Tell the world who the company is (about). The "where the money goes" widget.
-- `about/widget-milestones`: Tell the world who the company is (about). The "milestones" widget.
-- `about/widget-leadership-team`: Tell the world who the company is (about). The "leadership team" widget.
 - `about/widget-who-decides-what`: Tell the world who the company is (about). The "who decides what" widget.
-- `press/feature-shell`: Tell the world who the company is (press). The routes.
-- `press/widget-latest-press-releases`: Tell the world who the company is (press). The "latest press releases" widget.
-- `press/widget-press-releases`: Tell the world who the company is (press). The "press releases" widget.
-- `press/widget-press-release-text`: Tell the world who the company is (press). The "press release text" widget.
-- `press/widget-press-pictures`: Tell the world who the company is (press). The "press pictures" widget.
-- `press/widget-press-contact`: Tell the world who the company is (press). The "press contact" widget.
-- `press/data-access`: Tell the world who the company is (press). Loads, keeps and changes it.
-- `press/testing`: Tell the world who the company is (press). Fakes and sample data for tests.
-- `careers/util`: Tell the world who the company is (careers). Types and plain functions.
-- `careers/feature-shell`: Tell the world who the company is (careers). The routes.
-- `careers/widget-open-jobs`: Tell the world who the company is (careers). The "open jobs" widget.
-- `careers/widget-job-description`: Tell the world who the company is (careers). The "job description" widget.
-- `careers/widget-application-form`: Tell the world who the company is (careers). The "application form" widget.
-- `careers/widget-how-we-hire`: Tell the world who the company is (careers). The "how we hire" widget.
-- `careers/widget-what-you-get`: Tell the world who the company is (careers). The "what you get" widget.
-- `careers/widget-a-week-here`: Tell the world who the company is (careers). The "a week here" widget.
-- `careers/widget-jobs-like-this`: Tell the world who the company is (careers). The "jobs like this" widget.
-- `careers/data-access`: Tell the world who the company is (careers). Loads, keeps and changes it.
-- `careers/testing`: Tell the world who the company is (careers). Fakes and sample data for tests.
-- `applications/util`: Tell the world who the company is (applications). Types and plain functions.
-- `applications/feature-shell`: Tell the world who the company is (applications). The routes.
-- `applications/feature-applicants`: Tell the world who the company is (applications). The "applicants" page.
+- `applications/data-access`: Tell the world who the company is (applications). Loads, keeps and changes it.
 - `applications/feature-applicant`: Tell the world who the company is (applications). The "applicant" page.
+- `applications/feature-applicants`: Tell the world who the company is (applications). The "applicants" page.
 - `applications/feature-hiring-board`: Tell the world who the company is (applications). The "hiring board" page.
+- `applications/feature-shell`: Tell the world who the company is (applications). The routes.
 - `applications/feature-vacancies`: Tell the world who the company is (applications). The "vacancies" page.
 - `applications/feature-vacancy`: Tell the world who the company is (applications). The "vacancy" page.
-- `applications/widget-new-applicants`: Tell the world who the company is (applications). The "new applicants" widget.
-- `applications/data-access`: Tell the world who the company is (applications). Loads, keeps and changes it.
 - `applications/testing`: Tell the world who the company is (applications). Fakes and sample data for tests.
-- `investors/feature-shell`: Tell the world who the company is (investors). The routes.
-- `investors/feature-investors`: Tell the world who the company is (investors). The "investors" page.
-- `investors/feature-financial-reports`: Tell the world who the company is (investors). The "financial reports" page.
-- `investors/feature-share-price`: Tell the world who the company is (investors). The "share price" page.
-- `investors/widget-share-price`: Tell the world who the company is (investors). The "share price" widget.
-- `investors/data-access`: Tell the world who the company is (investors). Loads, keeps and changes it.
-- `responsibility/feature-shell`: Tell the world who the company is (responsibility). The routes.
-- `responsibility/feature-responsibility`: Tell the world who the company is (responsibility). The "responsibility" page.
-- `responsibility/feature-footprint-calculator`: Tell the world who the company is (responsibility). The "footprint calculator" page.
-- `responsibility/widget-climate-progress`: Tell the world who the company is (responsibility). The "climate progress" widget.
-- `responsibility/data-access`: Tell the world who the company is (responsibility). Loads, keeps and changes it.
-- `responsibility/testing`: Tell the world who the company is (responsibility). Fakes and sample data for tests.
-- `product-tour/feature-shell`: Tell the world who the company is (product tour). The routes.
-- `product-tour/feature-product-tour`: Tell the world who the company is (product tour). The "product tour" page.
-- `product-tour/feature-features`: Tell the world who the company is (product tour). The "features" page.
-- `product-tour/feature-feature`: Tell the world who the company is (product tour). The "feature" page.
-- `product-tour/widget-feature-finder`: Tell the world who the company is (product tour). The "feature finder" widget.
-- `product-tour/data-access`: Tell the world who the company is (product tour). Loads, keeps and changes it.
-- `pricing/util`: Tell the world who the company is (pricing). Types and plain functions.
-- `pricing/feature-shell`: Tell the world who the company is (pricing). The routes.
-- `pricing/widget-plans`: Tell the world who the company is (pricing). The "plans" widget.
-- `customers-stories/feature-shell`: Tell the world who the company is (customers stories). The routes.
-- `customers-stories/feature-customer-stories`: Tell the world who the company is (customers stories). The "customer stories" page.
-- `customers-stories/feature-customer-story`: Tell the world who the company is (customers stories). The "customer story" page.
-- `customers-stories/widget-story-of-the-week`: Tell the world who the company is (customers stories). The "story of the week" widget.
-- `customers-stories/data-access`: Tell the world who the company is (customers stories). Loads, keeps and changes it.
-- `partners/feature-shell`: Tell the world who the company is (partners). The routes.
-- `partners/feature-find-a-partner`: Tell the world who the company is (partners). The "find a partner" page.
-- `partners/feature-partner-profile`: Tell the world who the company is (partners). The "partner profile" page.
-- `partners/data-access`: Tell the world who the company is (partners). Loads, keeps and changes it.
-- `trust/feature-shell`: Tell the world who the company is (trust). The routes.
-- `trust/feature-trust-center`: Tell the world who the company is (trust). The "trust center" page.
-- `trust/feature-security-questions`: Tell the world who the company is (trust). The "security questions" page.
-- `trust/widget-service-status-now`: Tell the world who the company is (trust). The "service status now" widget.
-- `trust/data-access`: Tell the world who the company is (trust). Loads, keeps and changes it.
-- `trust/testing`: Tell the world who the company is (trust). Fakes and sample data for tests.
-- `locations/feature-shell`: Tell the world who the company is (locations). The routes.
-- `locations/feature-offices`: Tell the world who the company is (locations). The "offices" page.
-- `locations/feature-office`: Tell the world who the company is (locations). The "office" page.
-- `locations/data-access`: Tell the world who the company is (locations). Loads, keeps and changes it.
-- `contact/util`: Tell the world who the company is (contact). Types and plain functions.
-- `contact/feature-shell`: Tell the world who the company is (contact). The routes.
-- `contact/widget-ways-to-reach-us`: Tell the world who the company is (contact). The "ways to reach us" widget.
-- `contact/widget-talk-to-sales`: Tell the world who the company is (contact). The "talk to sales" widget.
-- `contact/widget-book-a-demo`: Tell the world who the company is (contact). The "book a demo" widget.
+- `applications/util`: Tell the world who the company is (applications). Types and plain functions.
+- `applications/widget-new-applicants`: Tell the world who the company is (applications). The "new applicants" widget.
+- `careers/data-access`: Tell the world who the company is (careers). Loads, keeps and changes it.
+- `careers/feature-shell`: Tell the world who the company is (careers). The routes.
+- `careers/testing`: Tell the world who the company is (careers). Fakes and sample data for tests.
+- `careers/util`: Tell the world who the company is (careers). Types and plain functions.
+- `careers/widget-a-week-here`: Tell the world who the company is (careers). The "a week here" widget.
+- `careers/widget-application-form`: Tell the world who the company is (careers). The "application form" widget.
+- `careers/widget-how-we-hire`: Tell the world who the company is (careers). The "how we hire" widget.
+- `careers/widget-job-description`: Tell the world who the company is (careers). The "job description" widget.
+- `careers/widget-jobs-like-this`: Tell the world who the company is (careers). The "jobs like this" widget.
+- `careers/widget-open-jobs`: Tell the world who the company is (careers). The "open jobs" widget.
+- `careers/widget-what-you-get`: Tell the world who the company is (careers). The "what you get" widget.
 - `contact/data-access`: Tell the world who the company is (contact). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `contact/feature-shell`: Tell the world who the company is (contact). The routes.
+- `contact/util`: Tell the world who the company is (contact). Types and plain functions.
+- `contact/widget-book-a-demo`: Tell the world who the company is (contact). The "book a demo" widget.
+- `contact/widget-talk-to-sales`: Tell the world who the company is (contact). The "talk to sales" widget.
+- `contact/widget-ways-to-reach-us`: Tell the world who the company is (contact). The "ways to reach us" widget.
+- `customers-stories/data-access`: Tell the world who the company is (customers stories). Loads, keeps and changes it.
+- `customers-stories/feature-shell`: Tell the world who the company is (customers stories). The routes.
+- `home/feature-shell`: Tell the world who the company is (home). The routes.
+- `home/widget-company-in-numbers`: Tell the world who the company is (home). The "company in numbers" widget.
+- `home/widget-opening`: Tell the world who the company is (home). The "opening" widget.
+- `home/widget-ways-on`: Tell the world who the company is (home). The "ways on" widget.
+- `home/widget-what-we-do`: Tell the world who the company is (home). The "what we do" widget.
+- `investors/data-access`: Tell the world who the company is (investors). Loads, keeps and changes it.
+- `investors/feature-shell`: Tell the world who the company is (investors). The routes.
+- `locations/data-access`: Tell the world who the company is (locations). Loads, keeps and changes it.
+- `locations/feature-shell`: Tell the world who the company is (locations). The routes.
+- `partners/data-access`: Tell the world who the company is (partners). Loads, keeps and changes it.
+- `partners/feature-shell`: Tell the world who the company is (partners). The routes.
+- `parts/feature-page`: Tell the world who the company is (parts). The "page" page.
+- `parts/ui`: Tell the world who the company is (parts). How it looks.
+- `parts/util`: Tell the world who the company is (parts). Types and plain functions.
+- `press/data-access`: Tell the world who the company is (press). Loads, keeps and changes it.
+- `press/feature-shell`: Tell the world who the company is (press). The routes.
+- `press/testing`: Tell the world who the company is (press). Fakes and sample data for tests.
+- `press/widget-latest-press-releases`: Tell the world who the company is (press). The "latest press releases" widget.
+- `press/widget-press-contact`: Tell the world who the company is (press). The "press contact" widget.
+- `press/widget-press-pictures`: Tell the world who the company is (press). The "press pictures" widget.
+- `press/widget-press-release-text`: Tell the world who the company is (press). The "press release text" widget.
+- `press/widget-press-releases`: Tell the world who the company is (press). The "press releases" widget.
+- `pricing/feature-shell`: Tell the world who the company is (pricing). The routes.
+- `pricing/util`: Tell the world who the company is (pricing). Types and plain functions.
+- `pricing/widget-plans`: Tell the world who the company is (pricing). The "plans" widget.
+- `product-tour/data-access`: Tell the world who the company is (product tour). Loads, keeps and changes it.
+- `product-tour/feature-shell`: Tell the world who the company is (product tour). The routes.
+- `product-tour/widget-feature-finder`: Tell the world who the company is (product tour). The "feature finder" widget.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `responsibility/data-access`: Tell the world who the company is (responsibility). Loads, keeps and changes it.
+- `responsibility/feature-shell`: Tell the world who the company is (responsibility). The routes.
+- `responsibility/testing`: Tell the world who the company is (responsibility). Fakes and sample data for tests.
+- `responsibility/widget-climate-progress`: Tell the world who the company is (responsibility). The "climate progress" widget.
+- `trust/data-access`: Tell the world who the company is (trust). Loads, keeps and changes it.
+- `trust/feature-shell`: Tell the world who the company is (trust). The routes.

@@ -17,7 +17,7 @@
       [like]="like"
       [label]="options.title | text"
       link="listing/details"
-      [listings]="others()"
+      [all]="others()"
     />
   }
 } @else if (listings.error() || offered.error()) {

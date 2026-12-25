@@ -1,49 +1,102 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ConfiguratorStore } from '@marketplace/product/configurator/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * Putting something together from parts.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Putting something together from parts. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('product/configurator')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Build your own',
-        resolve: { page: pageLayout('product/configurator/build-your-own') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product/configurator/feature-build-your-own'
-            )
-          ).BuildYourOwnPage,
-      },
-      {
-        path: 'my-builds',
-        title: 'My builds',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('product/configurator/my-builds') },
-        loadComponent: async () =>
-          (await import('@marketplace/product/configurator/feature-my-builds'))
-            .MyBuildsPage,
-      },
-      {
-        path: 'shared-build/:id',
-        title: 'Shared build',
-        resolve: { page: pageLayout('product/configurator/shared-build') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product/configurator/feature-shared-build'
-            )
-          ).SharedBuildPage,
-      },
-    ],
+    domain: 'product/configurator',
+    store: ConfiguratorStore,
+    views: LISTING_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'ask',
+      name: 'build-your-own',
+      title: 'Build your own',
+      intro: 'Choose the base, the finish and the extras.',
+      submit: 'Save my build',
+      done: 'Your build is saved. Share it or order it.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Base',
+          schema: {
+            fields: [
+              {
+                name: 'model',
+                label: 'Model',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Compact', 'Standard', 'Large']),
+              },
+              {
+                name: 'widthCentimetres',
+                label: 'Width in centimetres',
+                type: 'number',
+                required: true,
+                min: 40,
+                max: 300,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Finish',
+          schema: {
+            fields: [
+              {
+                name: 'colour',
+                label: 'Colour',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Oak', 'Walnut', 'White', 'Graphite']),
+              },
+              {
+                name: 'surface',
+                label: 'Surface',
+                type: 'choice',
+                options: toOptions(['Matte', 'Glossy', 'Oiled']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Extras',
+          schema: {
+            fields: [
+              {
+                name: 'drawers',
+                label: 'Drawers',
+                type: 'number',
+                min: 0,
+                max: 8,
+              },
+              { name: 'wheels', label: 'With wheels', type: 'yes-no' },
+              {
+                name: 'anythingElse',
+                label: 'Anything else?',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'list',
+      name: 'my-builds',
+      title: 'My builds',
+      intro: 'What you put together so far.',
+      signedIn: true,
+      asCards: true,
+    },
+    {
+      page: 'detail',
+      name: 'shared-build',
+      title: 'Shared build',
+    },
+  ],
+);

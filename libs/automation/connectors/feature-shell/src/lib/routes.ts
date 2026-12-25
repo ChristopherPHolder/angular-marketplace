@@ -1,53 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ConnectorsStore } from '@marketplace/automation/connectors/data-access';
+import { SOURCE_CONNECTION_VIEWS } from '@marketplace/entities/source-connection/ui';
 
-/**
- * Other systems that workflows can use.
- * Only for people with `automation.connectors.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Other systems that workflows can use. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('automation/connectors'),
-      permissionGuard('automation.connectors.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Connectors',
-        resolve: { page: pageLayout('automation/connectors/connectors') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/automation/connectors/feature-connectors'
-            )
-          ).ConnectorsPage,
-      },
-      {
-        path: 'connector/:id',
-        title: 'Connector',
-        resolve: { page: pageLayout('automation/connectors/connector') },
-        loadComponent: async () =>
-          (await import('@marketplace/automation/connectors/feature-connector'))
-            .ConnectorPage,
-      },
-      {
-        path: 'connect-an-account',
-        title: 'Connect an account',
-        resolve: {
-          page: pageLayout('automation/connectors/connect-an-account'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/automation/connectors/feature-connect-an-account'
-            )
-          ).ConnectAnAccountPage,
-      },
-    ],
+    domain: 'automation/connectors',
+    access: 'permission',
+    store: ConnectorsStore,
+    views: SOURCE_CONNECTION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'connectors',
+      title: 'Connectors',
+      intro: 'Which systems are connected, and whether they answer.',
+    },
+    {
+      page: 'detail',
+      name: 'connector',
+      title: 'Connector',
+    },
+    {
+      page: 'create',
+      name: 'connect-an-account',
+      title: 'Connect an account',
+      intro: 'Say which system, where it is, and how often to ask.',
+      submit: 'Connect it',
+      done: 'It is connected. The first run starts now.',
+    },
+  ],
+);

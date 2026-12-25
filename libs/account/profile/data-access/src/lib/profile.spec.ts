@@ -26,7 +26,7 @@ describe(Profile, () => {
 
     await profile.save({ city: 'Low Harbour' });
 
-    expect(users.getUsers().map(({ city }) => city)).toEqual([
+    expect(users.all().map(({ city }) => city)).toEqual([
       'Low Harbour',
       'Fennmoor',
     ]);
@@ -41,7 +41,7 @@ describe(Profile, () => {
       ],
     });
     const users = TestBed.inject(UserRepositoryFake);
-    users.setUsers([
+    users.set([
       userMother.build({ id: 'demo:1', city: 'Port Alder' }),
       userMother.build({ id: 'demo:2', city: 'Fennmoor' }),
     ]);

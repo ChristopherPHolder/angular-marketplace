@@ -12,7 +12,7 @@ import { MessagesStore } from './messages-store';
 describe(MessagesStore, () => {
   it('lists again after something was removed', async () => {
     const { store, conversationFake } = createStore();
-    conversationFake.setConversations(conversationMother.list(3));
+    conversationFake.set(conversationMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
@@ -34,15 +34,13 @@ describe(MessagesStore, () => {
   it('takes a step', async () => {
     const { store, conversationFake } = createStore();
     const conversation = conversationMother.build({ status: 'open' });
-    conversationFake.setConversations([conversation]);
+    conversationFake.set([conversation]);
 
     await expect(store.move(conversation, 'archived')).resolves.toMatchObject({
       status: 'archived',
     });
 
-    expect(conversationFake.getConversations()).toMatchObject([
-      { status: 'archived' },
-    ]);
+    expect(conversationFake.all()).toMatchObject([{ status: 'archived' }]);
   });
 
   function createStore() {

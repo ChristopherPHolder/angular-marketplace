@@ -1,48 +1,35 @@
 # communication
 
-One library with these parts. Import each by its own path, such as `@marketplace/communication/messages/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/communication/abuse-reports/data-access`.
 
-- `messages/feature-shell`: Talk to people and get help (messages). The routes.
-- `messages/feature-conversations`: Talk to people and get help (messages). The "conversations" page.
-- `messages/feature-conversation`: Talk to people and get help (messages). The "conversation" page.
-- `messages/feature-blocked-people`: Talk to people and get help (messages). The "blocked people" page.
-- `messages/widget-contact-seller`: Talk to people and get help (messages). The "contact seller" widget.
-- `messages/widget-unread-messages`: Talk to people and get help (messages). The "unread messages" widget.
-- `messages/widget-quick-replies`: Talk to people and get help (messages). The "quick replies" widget.
-- `messages/ui`: Talk to people and get help (messages). How it looks.
-- `messages/data-access`: Talk to people and get help (messages). Loads, keeps and changes it.
-- `messages/testing`: Talk to people and get help (messages). Fakes and sample data for tests.
-- `inbox/feature-shell`: Talk to people and get help (inbox). The routes.
-- `inbox/feature-notifications`: Talk to people and get help (inbox). The "notifications" page.
-- `inbox/widget-notification-bell`: Talk to people and get help (inbox). The "notification bell" widget.
-- `inbox/data-access`: Talk to people and get help (inbox). Loads, keeps and changes it.
-- `announcements/feature-shell`: Talk to people and get help (announcements). The routes.
-- `announcements/feature-announcements`: Talk to people and get help (announcements). The "announcements" page.
-- `announcements/widget-announcement-bar`: Talk to people and get help (announcements). The "announcement bar" widget.
-- `announcements/data-access`: Talk to people and get help (announcements). Loads, keeps and changes it.
-- `help/feature-shell`: Talk to people and get help (help). The routes.
-- `help/feature-help-home`: Talk to people and get help (help). The "help home" page.
-- `help/feature-help-topic`: Talk to people and get help (help). The "help topic" page.
-- `help/feature-help-article`: Talk to people and get help (help). The "help article" page.
-- `help/widget-help-search`: Talk to people and get help (help). The "help search" widget.
-- `help/data-access`: Talk to people and get help (help). Loads, keeps and changes it.
-- `cases/feature-shell`: Talk to people and get help (cases). The routes.
-- `cases/feature-contact-us`: Talk to people and get help (cases). The "contact us" page.
-- `cases/feature-my-cases`: Talk to people and get help (cases). The "my cases" page.
-- `cases/feature-case`: Talk to people and get help (cases). The "case" page.
-- `cases/widget-case-status`: Talk to people and get help (cases). The "case status" widget.
-- `cases/data-access`: Talk to people and get help (cases). Loads, keeps and changes it.
-- `assistant/feature-shell`: Talk to people and get help (assistant). The routes.
-- `assistant/feature-assistant`: Talk to people and get help (assistant). The "assistant" page.
-- `assistant/widget-chat-button`: Talk to people and get help (assistant). The "chat button" widget.
-- `assistant/data-access`: Talk to people and get help (assistant). Loads, keeps and changes it.
-- `abuse-reports/feature-shell`: Talk to people and get help (abuse reports). The routes.
-- `abuse-reports/feature-report-a-listing`: Talk to people and get help (abuse reports). The "report a listing" page.
-- `abuse-reports/feature-report-a-person`: Talk to people and get help (abuse reports). The "report a person" page.
-- `abuse-reports/widget-report-button`: Talk to people and get help (abuse reports). The "report button" widget.
 - `abuse-reports/data-access`: Talk to people and get help (abuse reports). Loads, keeps and changes it.
-- `feedback/feature-shell`: Talk to people and get help (feedback). The routes.
-- `feedback/feature-give-feedback`: Talk to people and get help (feedback). The "give feedback" page.
-- `feedback/widget-feedback-prompt`: Talk to people and get help (feedback). The "feedback prompt" widget.
+- `abuse-reports/feature-shell`: Talk to people and get help (abuse reports). The routes.
+- `abuse-reports/widget-report-button`: Talk to people and get help (abuse reports). The "report button" widget.
+- `announcements/data-access`: Talk to people and get help (announcements). Loads, keeps and changes it.
+- `announcements/feature-shell`: Talk to people and get help (announcements). The routes.
+- `announcements/widget-announcement-bar`: Talk to people and get help (announcements). The "announcement bar" widget.
+- `assistant/data-access`: Talk to people and get help (assistant). Loads, keeps and changes it.
+- `assistant/feature-shell`: Talk to people and get help (assistant). The routes.
+- `assistant/widget-chat-button`: Talk to people and get help (assistant). The "chat button" widget.
+- `cases/data-access`: Talk to people and get help (cases). Loads, keeps and changes it.
+- `cases/feature-shell`: Talk to people and get help (cases). The routes.
+- `cases/widget-case-status`: Talk to people and get help (cases). The "case status" widget.
 - `feedback/data-access`: Talk to people and get help (feedback). Loads, keeps and changes it.
-- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `feedback/feature-shell`: Talk to people and get help (feedback). The routes.
+- `feedback/widget-feedback-prompt`: Talk to people and get help (feedback). The "feedback prompt" widget.
+- `help/data-access`: Talk to people and get help (help). Loads, keeps and changes it.
+- `help/feature-shell`: Talk to people and get help (help). The routes.
+- `help/widget-help-search`: Talk to people and get help (help). The "help search" widget.
+- `inbox/data-access`: Talk to people and get help (inbox). Loads, keeps and changes it.
+- `inbox/feature-shell`: Talk to people and get help (inbox). The routes.
+- `inbox/widget-notification-bell`: Talk to people and get help (inbox). The "notification bell" widget.
+- `messages/data-access`: Talk to people and get help (messages). Loads, keeps and changes it.
+- `messages/feature-conversation`: Talk to people and get help (messages). The "conversation" page.
+- `messages/feature-conversations`: Talk to people and get help (messages). The "conversations" page.
+- `messages/feature-shell`: Talk to people and get help (messages). The routes.
+- `messages/testing`: Talk to people and get help (messages). Fakes and sample data for tests.
+- `messages/ui`: Talk to people and get help (messages). How it looks.
+- `messages/widget-contact-seller`: Talk to people and get help (messages). The "contact seller" widget.
+- `messages/widget-quick-replies`: Talk to people and get help (messages). The "quick replies" widget.
+- `messages/widget-unread-messages`: Talk to people and get help (messages). The "unread messages" widget.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.

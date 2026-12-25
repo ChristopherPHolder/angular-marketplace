@@ -9,96 +9,72 @@ export const blocks: AreaBlocks = {
       area: 'merchandising',
       about:
         'What a merchandiser has to do today, and what the storefront shows.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'merchandising/category-curation',
       label: 'Category curation',
       area: 'merchandising',
       about: 'What shoppers find first inside a category.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'merchandising/ranking-rules',
       label: 'Ranking rules',
       area: 'merchandising',
       about: 'What moves up or down in search and category lists.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'merchandising/synonyms',
       label: 'Synonyms',
       area: 'merchandising',
       about: 'Words that mean the same, so no search comes back empty.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'merchandising/collections-planning',
       label: 'Collections planning',
       area: 'merchandising',
       about: 'What goes live together, and when.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'merchandising/assortment',
       label: 'Assortment',
       area: 'merchandising',
       about: 'Which goods are carried, and how much choice there is.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'merchandising/visual',
       label: 'Visual',
       area: 'merchandising',
       about: 'Pictures that sell, and the looks built from them.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'merchandising/slots',
       label: 'Slots',
       area: 'merchandising',
       about: 'Places on the storefront that somebody books for a while.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'merchandising/cross-sell',
       label: 'Cross sell',
       area: 'merchandising',
       about: 'What is offered next to what.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'merchandising/labels-badges',
       label: 'Labels badges',
       area: 'merchandising',
       about: 'Small marks on listings, and who earns them.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'merchandising/brand-stores',
       label: 'Brand stores',
       area: 'merchandising',
       about: 'A corner of the market that belongs to one brand.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'merchandising/launch-control',
       label: 'Launch control',
       area: 'merchandising',
       about: 'Sales that open at an exact minute.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -108,7 +84,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/home',
       path: 'merchandising/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'merchandising/home/merchandising-task',
@@ -117,7 +92,6 @@ export const blocks: AreaBlocks = {
       path: 'merchandising/home/merchandising-task',
       about: 'listings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'merchandising/home/create-a-merchandising-task',
@@ -125,7 +99,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/home',
       path: 'merchandising/home/create-a-merchandising-task',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/home/storefront-overview',
@@ -133,7 +106,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/home',
       path: 'merchandising/home/storefront-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'merchandising/home/plan-the-week',
@@ -141,7 +113,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/home',
       path: 'merchandising/home/plan-the-week',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/category-curation/curated-categories',
@@ -149,7 +120,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/category-curation',
       path: 'merchandising/category-curation',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'merchandising/category-curation/curated-category',
@@ -158,7 +128,6 @@ export const blocks: AreaBlocks = {
       path: 'merchandising/category-curation/curated-category',
       about: 'categories',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'merchandising/category-curation/pin-listings',
@@ -166,7 +135,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/category-curation',
       path: 'merchandising/category-curation/pin-listings',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/category-curation/category-performance',
@@ -174,7 +142,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/category-curation',
       path: 'merchandising/category-curation/category-performance',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'merchandising/category-curation/bury-listings',
@@ -182,7 +149,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/category-curation',
       path: 'merchandising/category-curation/bury-listings',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/ranking-rules/ranking-rules',
@@ -190,7 +156,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/ranking-rules',
       path: 'merchandising/ranking-rules',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'merchandising/ranking-rules/ranking-rule',
@@ -199,7 +164,6 @@ export const blocks: AreaBlocks = {
       path: 'merchandising/ranking-rules/ranking-rule',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'merchandising/ranking-rules/write-a-boost-rule',
@@ -207,7 +171,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/ranking-rules',
       path: 'merchandising/ranking-rules/write-a-boost-rule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/ranking-rules/ranking-effect',
@@ -215,7 +178,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/ranking-rules',
       path: 'merchandising/ranking-rules/ranking-effect',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'merchandising/ranking-rules/preview-a-ranking',
@@ -223,7 +185,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/ranking-rules',
       path: 'merchandising/ranking-rules/preview-a-ranking',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/synonyms/synonym-groups',
@@ -231,7 +192,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/synonyms',
       path: 'merchandising/synonyms',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'merchandising/synonyms/synonym-group',
@@ -240,7 +200,6 @@ export const blocks: AreaBlocks = {
       path: 'merchandising/synonyms/synonym-group',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'merchandising/synonyms/add-synonyms',
@@ -248,7 +207,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/synonyms',
       path: 'merchandising/synonyms/add-synonyms',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/synonyms/zero-result-searches',
@@ -256,7 +214,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/synonyms',
       path: 'merchandising/synonyms/zero-result-searches',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'merchandising/synonyms/redirect-a-search-term',
@@ -264,7 +221,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/synonyms',
       path: 'merchandising/synonyms/redirect-a-search-term',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/collections-planning/planned-collections',
@@ -272,7 +228,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/collections-planning',
       path: 'merchandising/collections-planning',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'merchandising/collections-planning/planned-collection',
@@ -281,7 +236,6 @@ export const blocks: AreaBlocks = {
       path: 'merchandising/collections-planning/planned-collection',
       about: 'collections',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'merchandising/collections-planning/plan-a-collection',
@@ -289,7 +243,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/collections-planning',
       path: 'merchandising/collections-planning/plan-a-collection',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/collections-planning/seasonal-calendar',
@@ -297,7 +250,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/collections-planning',
       path: 'merchandising/collections-planning/seasonal-calendar',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'merchandising/collections-planning/fill-a-collection-by-rules',
@@ -305,7 +257,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/collections-planning',
       path: 'merchandising/collections-planning/fill-a-collection-by-rules',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/assortment/assortment-plans',
@@ -313,7 +264,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/assortment',
       path: 'merchandising/assortment',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'merchandising/assortment/assortment-plan',
@@ -322,7 +272,6 @@ export const blocks: AreaBlocks = {
       path: 'merchandising/assortment/assortment-plan',
       about: 'plans',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'merchandising/assortment/build-an-assortment',
@@ -330,7 +279,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/assortment',
       path: 'merchandising/assortment/build-an-assortment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/assortment/assortment-breadth',
@@ -338,7 +286,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/assortment',
       path: 'merchandising/assortment/assortment-breadth',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'merchandising/assortment/drop-a-range',
@@ -346,7 +293,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/assortment',
       path: 'merchandising/assortment/drop-a-range',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/visual/lookbooks',
@@ -354,7 +300,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/visual',
       path: 'merchandising/visual',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'merchandising/visual/lookbook',
@@ -363,7 +308,6 @@ export const blocks: AreaBlocks = {
       path: 'merchandising/visual/lookbook',
       about: 'collections',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'merchandising/visual/compose-a-lookbook',
@@ -371,7 +315,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/visual',
       path: 'merchandising/visual/compose-a-lookbook',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/visual/image-engagement',
@@ -379,7 +322,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/visual',
       path: 'merchandising/visual/image-engagement',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'merchandising/visual/tag-shoppable-spots',
@@ -387,7 +329,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/visual',
       path: 'merchandising/visual/tag-shoppable-spots',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/slots/promotional-slots',
@@ -395,7 +336,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/slots',
       path: 'merchandising/slots',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'merchandising/slots/promotional-slot',
@@ -404,7 +344,6 @@ export const blocks: AreaBlocks = {
       path: 'merchandising/slots/promotional-slot',
       about: 'promotions',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'merchandising/slots/book-a-slot',
@@ -412,7 +351,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/slots',
       path: 'merchandising/slots/book-a-slot',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/slots/slot-yield',
@@ -420,7 +358,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/slots',
       path: 'merchandising/slots/slot-yield',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'merchandising/slots/price-a-slot',
@@ -428,7 +365,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/slots',
       path: 'merchandising/slots/price-a-slot',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/cross-sell/product-pairings',
@@ -436,7 +372,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/cross-sell',
       path: 'merchandising/cross-sell',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'merchandising/cross-sell/product-pairing',
@@ -445,7 +380,6 @@ export const blocks: AreaBlocks = {
       path: 'merchandising/cross-sell/product-pairing',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'merchandising/cross-sell/pair-products',
@@ -453,7 +387,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/cross-sell',
       path: 'merchandising/cross-sell/pair-products',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/cross-sell/basket-affinity',
@@ -461,7 +394,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/cross-sell',
       path: 'merchandising/cross-sell/basket-affinity',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'merchandising/cross-sell/import-pairings',
@@ -469,7 +401,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/cross-sell',
       path: 'merchandising/cross-sell/import-pairings',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/labels-badges/badges',
@@ -477,7 +408,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/labels-badges',
       path: 'merchandising/labels-badges',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'merchandising/labels-badges/badge',
@@ -486,7 +416,6 @@ export const blocks: AreaBlocks = {
       path: 'merchandising/labels-badges/badge',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'merchandising/labels-badges/design-a-badge',
@@ -494,7 +423,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/labels-badges',
       path: 'merchandising/labels-badges/design-a-badge',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/labels-badges/badge-effect',
@@ -502,7 +430,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/labels-badges',
       path: 'merchandising/labels-badges/badge-effect',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'merchandising/labels-badges/assign-badges-by-rule',
@@ -510,7 +437,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/labels-badges',
       path: 'merchandising/labels-badges/assign-badges-by-rule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/brand-stores/brand-stores',
@@ -518,7 +444,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/brand-stores',
       path: 'merchandising/brand-stores',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'merchandising/brand-stores/brand-store',
@@ -527,7 +452,6 @@ export const blocks: AreaBlocks = {
       path: 'merchandising/brand-stores/brand-store',
       about: 'companies',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'merchandising/brand-stores/open-a-brand-store',
@@ -535,7 +459,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/brand-stores',
       path: 'merchandising/brand-stores/open-a-brand-store',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/brand-stores/brand-traffic',
@@ -543,7 +466,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/brand-stores',
       path: 'merchandising/brand-stores/brand-traffic',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'merchandising/brand-stores/arrange-brand-modules',
@@ -551,7 +473,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/brand-stores',
       path: 'merchandising/brand-stores/arrange-brand-modules',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/launch-control/timed-launches',
@@ -559,7 +480,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/launch-control',
       path: 'merchandising/launch-control',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'merchandising/launch-control/timed-launch',
@@ -568,7 +488,6 @@ export const blocks: AreaBlocks = {
       path: 'merchandising/launch-control/timed-launch',
       about: 'releases',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'merchandising/launch-control/schedule-a-launch',
@@ -576,7 +495,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/launch-control',
       path: 'merchandising/launch-control/schedule-a-launch',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'merchandising/launch-control/launch-readiness',
@@ -584,7 +502,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/launch-control',
       path: 'merchandising/launch-control/launch-readiness',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'merchandising/launch-control/set-a-queue-for-demand',
@@ -592,7 +509,6 @@ export const blocks: AreaBlocks = {
       module: 'merchandising/launch-control',
       path: 'merchandising/launch-control/set-a-queue-for-demand',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -600,275 +516,218 @@ export const blocks: AreaBlocks = {
       name: 'merchandising/home/slots-empty',
       label: 'Slots empty',
       module: 'merchandising/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/home/today-s-launches',
       label: "Today's launches",
       module: 'merchandising/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/home/underperformers',
       label: 'Underperformers',
       module: 'merchandising/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'merchandising/category-curation/pinned-items',
       label: 'Pinned items',
       module: 'merchandising/category-curation',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/category-curation/dead-ends',
       label: 'Dead ends',
       module: 'merchandising/category-curation',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/category-curation/conversion-by-rank',
       label: 'Conversion by rank',
       module: 'merchandising/category-curation',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'merchandising/ranking-rules/active-boosts',
       label: 'Active boosts',
       module: 'merchandising/ranking-rules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/ranking-rules/clashing-rules',
       label: 'Clashing rules',
       module: 'merchandising/ranking-rules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'merchandising/ranking-rules/biggest-mover',
       label: 'Biggest mover',
       module: 'merchandising/ranking-rules',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'merchandising/synonyms/no-results-today',
       label: 'No results today',
       module: 'merchandising/synonyms',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/synonyms/new-terms',
       label: 'New terms',
       module: 'merchandising/synonyms',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/synonyms/helpful-synonyms',
       label: 'Helpful synonyms',
       module: 'merchandising/synonyms',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'merchandising/collections-planning/going-live',
       label: 'Going live',
       module: 'merchandising/collections-planning',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'merchandising/collections-planning/thin-collections',
       label: 'Thin collections',
       module: 'merchandising/collections-planning',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/collections-planning/sold-out-share',
       label: 'Sold out share',
       module: 'merchandising/collections-planning',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'merchandising/assortment/range-health',
       label: 'Range health',
       module: 'merchandising/assortment',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'merchandising/assortment/gaps',
       label: 'Gaps',
       module: 'merchandising/assortment',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/assortment/long-tail',
       label: 'Long tail',
       module: 'merchandising/assortment',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'merchandising/visual/top-image',
       label: 'Top image',
       module: 'merchandising/visual',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'merchandising/visual/spots-missing',
       label: 'Spots missing',
       module: 'merchandising/visual',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/visual/fresh-looks',
       label: 'Fresh looks',
       module: 'merchandising/visual',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/slots/unsold-slots',
       label: 'Unsold slots',
       module: 'merchandising/slots',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/slots/next-change',
       label: 'Next change',
       module: 'merchandising/slots',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'merchandising/slots/yield-today',
       label: 'Yield today',
       module: 'merchandising/slots',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'merchandising/cross-sell/suggested-pairs',
       label: 'Suggested pairs',
       module: 'merchandising/cross-sell',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/cross-sell/attach-rate',
       label: 'Attach rate',
       module: 'merchandising/cross-sell',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'merchandising/cross-sell/stale-pairs',
       label: 'Stale pairs',
       module: 'merchandising/cross-sell',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/labels-badges/over-badged',
       label: 'Over badged',
       module: 'merchandising/labels-badges',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'merchandising/labels-badges/expiring-badges',
       label: 'Expiring badges',
       module: 'merchandising/labels-badges',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/labels-badges/click-uplift',
       label: 'Click uplift',
       module: 'merchandising/labels-badges',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'merchandising/brand-stores/brand-visits',
       label: 'Brand visits',
       module: 'merchandising/brand-stores',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'merchandising/brand-stores/followers-gained',
       label: 'Followers gained',
       module: 'merchandising/brand-stores',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'merchandising/brand-stores/stale-stores',
       label: 'Stale stores',
       module: 'merchandising/brand-stores',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'merchandising/launch-control/countdown',
       label: 'Countdown',
       module: 'merchandising/launch-control',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'merchandising/launch-control/waiting-visitors',
       label: 'Waiting visitors',
       module: 'merchandising/launch-control',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/notices/notice',
     },
     {
       name: 'merchandising/launch-control/stock-for-launch',
       label: 'Stock for launch',
       module: 'merchandising/launch-control',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {
-    'merchandising/home/underperformers': () =>
-      import('@marketplace/merchandising/home/widget-underperformers').then(
-        (m) => m.underperformersSettings,
-      ),
-    'merchandising/launch-control/countdown': () =>
-      import('@marketplace/merchandising/launch-control/widget-countdown').then(
-        (m) => m.countdownSettings,
-      ),
-  },
+  widgetSettings: {},
 };

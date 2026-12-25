@@ -1,88 +1,110 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { MARKET_VIEWS } from '@marketplace/entities/market/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CurrenciesStore } from '@marketplace/contract-pricing/currencies/data-access';
+import { PRICE_LIST_VIEWS } from '@marketplace/entities/price-list/ui';
 
-/**
- * Prices kept in more than one currency.
- * Only for people with `contract-pricing.currencies.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Prices kept in more than one currency. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('contract-pricing/currencies'),
-      permissionGuard('contract-pricing.currencies.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Currency price books',
-        resolve: {
-          page: pageLayout('contract-pricing/currencies/currency-price-books'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/currencies/feature-currency-price-books'
-            )
-          ).CurrencyPriceBooksPage,
-      },
-      {
-        path: 'currency-price-book/:id',
-        title: 'Currency price book',
-        resolve: {
-          page: pageLayout('contract-pricing/currencies/currency-price-book'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/currencies/feature-currency-price-book'
-            )
-          ).CurrencyPriceBookPage,
-      },
-      {
-        path: 'add-a-currency-price-book',
-        title: 'Add a currency price book',
-        resolve: {
-          page: pageLayout(
-            'contract-pricing/currencies/add-a-currency-price-book',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/currencies/feature-add-a-currency-price-book'
-            )
-          ).AddACurrencyPriceBookPage,
-      },
-      {
-        path: 'exchange-exposure',
-        title: 'Exchange exposure',
-        resolve: {
-          page: pageLayout('contract-pricing/currencies/exchange-exposure'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/currencies/feature-exchange-exposure'
-            )
-          ).ExchangeExposurePage,
-      },
-      {
-        path: 'set-rounding-rules',
-        title: 'Set rounding rules',
-        resolve: {
-          page: pageLayout('contract-pricing/currencies/set-rounding-rules'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/currencies/feature-set-rounding-rules'
-            )
-          ).SetRoundingRulesPage,
-      },
-    ],
+    domain: 'contract-pricing/currencies',
+    access: 'permission',
+    store: CurrenciesStore,
+    views: PRICE_LIST_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'currency-price-books',
+      title: 'Currency price books',
+      intro: 'Price books for each currency and market.',
+      views: MARKET_VIEWS,
+      all: 'markets',
+    },
+    {
+      page: 'detail',
+      name: 'currency-price-book',
+      title: 'Currency price book',
+    },
+    {
+      page: 'ask',
+      name: 'add-a-currency-price-book',
+      title: 'Add a currency price book',
+      intro: 'Sell in a new currency with its own book.',
+      submit: 'Add it',
+      done: 'Added. Prices are converted overnight.',
+      steps: [
+        {
+          name: 'Book',
+          schema: {
+            fields: [
+              {
+                name: 'currency',
+                label: 'Currency',
+                type: 'choice',
+                required: true,
+                options: toOptions(['EUR', 'USD', 'GBP', 'CHF', 'SEK']),
+              },
+              {
+                name: 'basePriceList',
+                label: 'Base price list',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'refresh',
+                label: 'Refresh',
+                type: 'choice',
+                options: toOptions(['Daily', 'Weekly', 'Never']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'exchange-exposure',
+      title: 'Exchange exposure',
+      intro: 'How rate movements change your margin.',
+      notes: [
+        {
+          heading: 'Fixed prices',
+          text: 'Stable prices please buyers but shift the risk to you.',
+        },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'set-rounding-rules',
+      title: 'Set rounding rules',
+      intro: 'Decide how converted prices are rounded.',
+      submit: 'Save rounding',
+      done: 'Saved. The next refresh uses it.',
+      steps: [
+        {
+          name: 'Rounding',
+          schema: {
+            fields: [
+              {
+                name: 'round',
+                label: 'Round to',
+                type: 'choice',
+                options: toOptions([
+                  'Whole amounts',
+                  'Fifty cents',
+                  'Ninety-nine cents',
+                ]),
+              },
+              {
+                name: 'alwaysRoundUp',
+                label: 'Always round up',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

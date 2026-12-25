@@ -1,39 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PartnersStore } from '@marketplace/company-site/partners/data-access';
+import { PARTNER_VIEWS } from '@marketplace/entities/partner/ui';
 
-/**
- * Companies that help you sell.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Companies that help you sell. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('company-site/partners')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Find a partner',
-        resolve: { page: pageLayout('company-site/partners/find-a-partner') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/company-site/partners/feature-find-a-partner'
-            )
-          ).FindAPartnerPage,
-      },
-      {
-        path: 'partner-profile/:id',
-        title: 'Partner profile',
-        resolve: { page: pageLayout('company-site/partners/partner-profile') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/company-site/partners/feature-partner-profile'
-            )
-          ).PartnerProfilePage,
-      },
-    ],
+    domain: 'company-site/partners',
+    store: PartnersStore,
+    views: PARTNER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'find-a-partner',
+      title: 'Find a partner',
+      intro: 'Agencies and tool makers we work with.',
+      always: { status: 'active' },
+      asCards: true,
+    },
+    {
+      page: 'detail',
+      name: 'partner-profile',
+      title: 'Partner profile',
+    },
+  ],
+);

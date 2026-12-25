@@ -1,25 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { IncidentsStore } from '@marketplace/platform/incidents/data-access';
 
-/**
- * When something breaks.
- * Only for people with `platform.incidents.view`.
- */
-export const routes: Routes = [
+/** When something breaks. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('platform.incidents.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Incidents',
-        resolve: { page: pageLayout('platform/incidents/incidents') },
-        loadComponent: async () =>
-          (await import('@marketplace/platform/incidents/feature-incidents'))
-            .IncidentsPage,
-      },
-    ],
+    domain: 'platform/incidents',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: IncidentsStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'incidents',
+      title: 'Incidents',
+      intro: 'What went wrong, and what we did.',
+      columns: [
+        { name: 'what', label: 'What', type: 'text' },
+        { name: 'since', label: 'Since', type: 'date' },
+        { name: 'hit', label: 'Hit', type: 'number' },
+        { name: 'state', label: 'State', type: 'text' },
+      ],
+    },
+  ],
+);

@@ -1,86 +1,144 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CounterfeitsStore } from '@marketplace/trust-safety/counterfeits/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * Fakes, and the brands they copy.
- * Only for people with `trust-safety.counterfeits.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Fakes, and the brands they copy. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('trust-safety/counterfeits'),
-      permissionGuard('trust-safety.counterfeits.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Counterfeit reports',
-        resolve: {
-          page: pageLayout('trust-safety/counterfeits/counterfeit-reports'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/trust-safety/counterfeits/feature-counterfeit-reports'
-            )
-          ).CounterfeitReportsPage,
-      },
-      {
-        path: 'counterfeit-case/:id',
-        title: 'Counterfeit case',
-        resolve: {
-          page: pageLayout('trust-safety/counterfeits/counterfeit-case'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/trust-safety/counterfeits/feature-counterfeit-case'
-            )
-          ).CounterfeitCasePage,
-      },
-      {
-        path: 'report-a-fake',
-        title: 'Report a fake',
-        resolve: {
-          page: pageLayout('trust-safety/counterfeits/report-a-fake'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/trust-safety/counterfeits/feature-report-a-fake'
-            )
-          ).ReportAFakePage,
-      },
-      {
-        path: 'brand-protection',
-        title: 'Brand protection',
-        resolve: {
-          page: pageLayout('trust-safety/counterfeits/brand-protection'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/trust-safety/counterfeits/feature-brand-protection'
-            )
-          ).BrandProtectionPage,
-      },
-      {
-        path: 'submit-rights-proof',
-        title: 'Submit rights proof',
-        resolve: {
-          page: pageLayout('trust-safety/counterfeits/submit-rights-proof'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/trust-safety/counterfeits/feature-submit-rights-proof'
-            )
-          ).SubmitRightsProofPage,
-      },
-    ],
+    domain: 'trust-safety/counterfeits',
+    access: 'permission',
+    store: CounterfeitsStore,
+    views: LISTING_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'counterfeit-reports',
+      title: 'Counterfeit reports',
+      intro: 'Listings suspected of being fake.',
+    },
+    {
+      page: 'detail',
+      name: 'counterfeit-case',
+      title: 'Counterfeit case',
+    },
+    {
+      page: 'ask',
+      name: 'report-a-fake',
+      title: 'Report a fake',
+      intro: 'Point us to the copy and say how you can tell.',
+      submit: 'Report it',
+      done: 'Thank you. We check the listing and tell you the result.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Listing',
+          schema: {
+            fields: [
+              {
+                name: 'addressListing',
+                label: 'Address of the listing',
+                type: 'link',
+                required: true,
+              },
+              {
+                name: 'brandCopied',
+                label: 'Brand copied',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'How you know',
+          schema: {
+            fields: [
+              {
+                name: 'givesAway',
+                label: 'What gives it away',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'ownRights',
+                label: 'You own the rights',
+                type: 'yes-no',
+              },
+              {
+                name: 'eMail',
+                label: 'E-mail',
+                type: 'email',
+                required: true,
+                autocomplete: 'email',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'brand-protection',
+      title: 'Brand protection',
+      intro: 'Which brands are copied most and how fast fakes come down.',
+    },
+    {
+      page: 'ask',
+      name: 'submit-rights-proof',
+      title: 'Submit rights proof',
+      intro: 'Register once, and your later reports go faster.',
+      submit: 'Send the proof',
+      done: 'We check your documents and register your rights.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Right',
+          schema: {
+            fields: [
+              {
+                name: 'brandWork',
+                label: 'Brand or work',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'kindRight',
+                label: 'Kind of right',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Trademark',
+                  'Design',
+                  'Patent',
+                  'Copyright',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Proof',
+          schema: {
+            fields: [
+              {
+                name: 'registrationNumber',
+                label: 'Registration number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'linkCertificate',
+                label: 'Link to the certificate',
+                type: 'link',
+                required: true,
+              },
+              { name: 'validUntil', label: 'Valid until', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

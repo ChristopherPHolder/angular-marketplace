@@ -1,8 +1,0 @@
-{
-  "name": "sourcing-supplier-discovery",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/sourcing/supplier-discovery",
-  "prefix": "sourcing",
-  "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:sourcing"]
-}
