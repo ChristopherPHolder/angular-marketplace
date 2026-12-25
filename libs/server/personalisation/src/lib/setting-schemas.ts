@@ -7,5 +7,5 @@ export const subjectParams = {
   },
 } as const;
 
-/** What a page can show and set for one document. */
-export const SETTING_LIMIT = 16 * 1024;
+/** What a page can show and set for one document, or a long list of what is saved. */
+export const SETTING_LIMIT = 32 * 1024;

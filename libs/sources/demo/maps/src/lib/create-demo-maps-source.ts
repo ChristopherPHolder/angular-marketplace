@@ -1,9 +1,10 @@
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { MapSource } from '@marketplace/core/maps/contract';
 import type { FoundPlace, MapShape } from '@marketplace/core/maps/util';
-import type {
-  DemoConnection,
-  OwnRecords,
+import {
+  type DemoConnection,
+  type DemoMarket,
+  recordsOf,
 } from '@marketplace/sources/demo/connection';
 import {
   CITIES,
@@ -31,9 +32,10 @@ export function createDemoMapsSource(
   connection: DemoConnection,
 ): MapSource {
   // Streets are called what people there call them, whatever language somebody asks in.
-  const { own, world } = connection.market(market);
-  if (own) return ownTowns(own);
-  const { addresses, language } = world;
+  const demo = connection.market(market);
+  const towns = townsIn(demo);
+  if (towns) return onlyTowns(towns);
+  const { addresses, language } = demo.world;
 
   return {
     async findPlaces({ text, near }) {
@@ -75,19 +77,24 @@ export function createDemoMapsSource(
   };
 }
 
-/** Only the towns a market brought. Nobody has streets to draw for them. */
-function ownTowns({ towns = [], listings }: OwnRecords): MapSource {
-  const known = towns.length
-    ? towns
-    : listings.flatMap(({ location }) =>
-        location?.coordinates
-          ? {
-              id: `town:${location.city}`,
-              label: `${location.city}, ${location.country}`,
-              coordinates: location.coordinates,
-            }
-          : [],
-      );
+/** Those a market brought, or where its listings are. Otherwise there are made-up cities. */
+function townsIn({
+  seeds,
+  world,
+}: DemoMarket): readonly FoundPlace[] | undefined {
+  const towns = seeds?.towns;
+  if (towns === 'empty') return [];
+  if (towns) return towns === 'made-up' ? undefined : towns;
+  if (!recordsOf(seeds, 'listing')) return undefined;
+  return world.listings.flatMap(({ city: { name, country, coordinates } }) =>
+    coordinates
+      ? { id: `town:${name}`, label: `${name}, ${country}`, coordinates }
+      : [],
+  );
+}
+
+/** Nobody has streets to draw for them. */
+function onlyTowns(known: readonly FoundPlace[]): MapSource {
   return {
     findPlaces: async ({ text, near }) => bestOf(known, text, near),
     async nameOf({ coordinates }) {

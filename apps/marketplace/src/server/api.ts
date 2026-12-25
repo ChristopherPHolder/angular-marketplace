@@ -34,6 +34,8 @@ import {
   fileRoutes,
   uploadRoutes,
 } from '@marketplace/server/media';
+import { PersonalBook } from '@marketplace/server/personalisation';
+import type { Subjects } from '@marketplace/core/configuration/util';
 import { reportRoutes } from '@marketplace/server/reports';
 import { RequestStore } from '@marketplace/server/requests';
 import { sessionRoutes } from '@marketplace/server/sign-in';
@@ -55,6 +57,10 @@ export interface ApiOptions {
   /** Keeps what people did. In memory unless somebody says otherwise. */
   readonly storage?: Storage;
   readonly sessions?: Pick<SessionStoreOptions, 'length' | 'idle'>;
+  /** What people of a market have saved from the start, by their id. */
+  readonly personalOf?: (
+    market: string,
+  ) => ReadonlyMap<string, Subjects> | undefined;
   /** Gets every market, also those that open later. */
   readonly onOpen?: (markets: ReadonlyMap<string, OpenMarket>) => void;
 }
@@ -88,6 +94,7 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
     isLively = false,
     storage = memoryStorage(),
     sessions: sessionLimits,
+    personalOf,
     onOpen,
   },
 ) => {
@@ -183,6 +190,7 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
     prefix: '/markets/:market',
     markets: open,
     requests: new RequestStore(undefined, storage.records('requests')),
+    book: new PersonalBook(storage, personalOf),
     onChange,
     listeners,
     tell: (personId, notification, market) =>

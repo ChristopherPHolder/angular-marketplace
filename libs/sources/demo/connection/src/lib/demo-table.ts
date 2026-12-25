@@ -1,6 +1,7 @@
-const SOURCE = 'demo:';
-
 import type { Records } from '@marketplace/toolkit/storage';
+import type { SeedRecord } from './seeds';
+
+const SOURCE = 'demo:';
 
 /** Asked with `12` or `demo:12`, it is the same thing. */
 const numberOf = (id: string) => Number(id.slice(SOURCE.length)) || 0;
@@ -14,6 +15,8 @@ const ownId = (id: string) => (id.startsWith(SOURCE) ? id : SOURCE + id);
 export class DemoTable<T extends { readonly id: string }> {
   private readonly items: Map<string, T>;
   private last: number;
+  /** Still as the market brought them, without names and sums. */
+  private readonly raw = new Set<string>();
 
   constructor(
     items: readonly T[],
@@ -28,6 +31,27 @@ export class DemoTable<T extends { readonly id: string }> {
       // An id isn't given out again, not even after it was removed.
       this.last = Math.max(this.last, numberOf(id));
     }
+  }
+
+  /** Filled with what a market brought. Its source has to `settle` them. */
+  static ofSeeds<T extends SeedRecord>(
+    seeds: readonly SeedRecord[],
+    saved?: Records<T | null>,
+  ): DemoTable<T> {
+    const table = new DemoTable(seeds as readonly T[], saved);
+    for (const { id } of seeds) {
+      if (saved?.get(id) === undefined) table.raw.add(id);
+    }
+    return table;
+  }
+
+  /** Completes what a market brought, once. The rest is complete already. */
+  settle<Raw extends SeedRecord>(complete: (item: Raw) => T): void {
+    for (const id of this.raw) {
+      const item = this.items.get(id) as unknown as Raw;
+      this.items.set(id, complete(item));
+    }
+    this.raw.clear();
   }
 
   all(): readonly T[] {

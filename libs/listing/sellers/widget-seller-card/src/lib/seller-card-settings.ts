@@ -20,6 +20,12 @@ export const sellercardSettings = widgetSettings(readSellerCardOptions, [
     type: 'yes-no',
   },
   {
+    name: 'privacyAt',
+    label: 'Page with the privacy policy',
+    type: 'text',
+    help: 'With it, people accept it before they send that form',
+  },
+  {
     name: 'callingCode',
     label: 'Calling code of the country',
     type: 'text',
@@ -29,6 +35,11 @@ export const sellercardSettings = widgetSettings(readSellerCardOptions, [
     name: 'greeting',
     label: 'What a WhatsApp message starts with',
     type: 'text',
+  },
+  {
+    name: 'overlap',
+    label: 'Let the logo reach into the section above',
+    type: 'yes-no',
   },
   {
     name: 'whenEmpty',

@@ -294,6 +294,17 @@ import { PriceLabel } from '@marketplace/entities/price/ui';`,
       styles: `blockquote { display: grid; margin: 0; padding-inline-start: calc(var(--space) * 3); border-inline-start: 3px solid var(--color-border); }`,
     },
   },
+  comment: {
+    subtitle: 'guideName',
+    facts: ['writtenAt'],
+    text: 'text',
+    moment: 'writtenAt',
+    highlight: {
+      template: `<blockquote>{{ $.text }}</blockquote>
+<span class="line muted">{{ $.guideName }}</span>`,
+      styles: `blockquote { margin: 0; padding-inline-start: calc(var(--space) * 3); border-inline-start: 3px solid var(--color-border); }`,
+    },
+  },
   question: {
     subtitle: 'askedByName',
     facts: ['listingName', 'helpful', 'askedAt'],

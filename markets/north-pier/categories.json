@@ -1,0 +1,22 @@
+[
+  {
+    "id": "demo:1",
+    "name": "Sailing boats",
+    "type": "boat"
+  },
+  {
+    "id": "demo:2",
+    "name": "Motor boats",
+    "type": "boat"
+  },
+  {
+    "id": "demo:3",
+    "name": "Small boats",
+    "type": "boat"
+  },
+  {
+    "id": "demo:4",
+    "name": "Engines",
+    "type": "engine"
+  }
+]

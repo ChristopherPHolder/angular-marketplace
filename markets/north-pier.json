@@ -1,0 +1,94 @@
+{
+  "market": "north-pier",
+  "name": "North Pier",
+  "description": "Boats and engines, with things of its own instead of made-up ones.",
+  "language": "en",
+  "currency": "GBP",
+  "preset": "dense marketplace",
+  "like": "harbour-lane",
+  "seeds": {
+    "listings": "./north-pier/listings.json",
+    "sellers": "./north-pier/sellers.json",
+    "categories": "./north-pier/categories.json",
+    "users": "./north-pier/people.json",
+    "reviews": "./north-pier/reviews.json",
+    "conversations": "./north-pier/conversations.json",
+    "guides": "./north-pier/guides.json",
+    "comments": "./north-pier/comments.json",
+    "favourites": "./north-pier/favourites.json",
+    "towns": "./north-pier/towns.json",
+    "articles": "made-up"
+  },
+  "configuration": {
+    "catalog": {
+      "boat": {
+        "label": "Boat",
+        "attributes": [
+          {
+            "name": "kind",
+            "label": "Kind",
+            "type": "single-choice",
+            "options": ["Sailing boat", "Motor boat", "Rowing boat"],
+            "filter": "menu",
+            "onCard": true,
+            "required": true
+          },
+          {
+            "name": "condition",
+            "label": "Condition",
+            "type": "single-choice",
+            "options": ["New", "Used"],
+            "filter": "menu",
+            "onCard": true,
+            "required": true
+          },
+          {
+            "name": "length",
+            "label": "Length",
+            "type": "number",
+            "unit": "m",
+            "onCard": true
+          },
+          {
+            "name": "year",
+            "label": "Built",
+            "type": "number"
+          },
+          {
+            "name": "berths",
+            "label": "Berths",
+            "type": "number"
+          }
+        ]
+      },
+      "engine": {
+        "label": "Engine",
+        "attributes": [
+          {
+            "name": "condition",
+            "label": "Condition",
+            "type": "single-choice",
+            "options": ["New", "Used"],
+            "filter": "menu",
+            "onCard": true,
+            "required": true
+          },
+          {
+            "name": "power",
+            "label": "Power",
+            "type": "number",
+            "unit": "hp",
+            "onCard": true
+          },
+          {
+            "name": "fuel",
+            "label": "Fuel",
+            "type": "single-choice",
+            "options": ["Petrol", "Diesel", "Electric"],
+            "filter": "menu"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -9,6 +9,8 @@
  *   entityOf('listing').fields        // [{ name, label, kind, … }], without `id` and `status`
  *   entityOf('listing').statuses      // [{ value, label, tone, next, open }], or undefined
  *
+ * `also` names lists that a filter on another field looks in as well: `{ topic: 'moreTopics' }`.
+ *
  * A field has:
  *   name, label   the property, and what people read (goes through the `text` pipe)
  *   kind          text, long-text, number, percentage, rating, money, date, choice, flag,
@@ -662,7 +664,9 @@ const DESCRIPTIONS = {
     icon: 'file',
     title: 'title',
     sort: '-publishedAt',
-    search: ['title', 'summary', 'topic', 'authorName'],
+    search: ['title', 'summary', 'topic', 'tags', 'authorName'],
+    // Looking for a topic finds what is about it as well.
+    also: { topic: 'moreTopics' },
     count: 60,
     fields: [
       text('title', 'Title', {
@@ -695,6 +699,14 @@ const DESCRIPTIONS = {
       picture('cover', 'Cover picture', optional),
       text('topic', 'Topic', {
         examples: ['Buying', 'Selling', 'Safety', 'Events'],
+      }),
+      list('moreTopics', 'Further topics', {
+        ...optional,
+        examples: ['Safety', 'Events'],
+      }),
+      list('tags', 'Tags', {
+        ...optional,
+        examples: ['papers', 'winter', 'first time', 'delivery'],
       }),
       choice('kind', 'Kind', {
         article: 'Article',
@@ -770,6 +782,33 @@ const DESCRIPTIONS = {
       ['published', 'Published', 'success', 'hidden', false],
       ['hidden', 'Hidden', 'neutral', 'published', false],
       ['rejected', 'Rejected', 'danger'],
+    ),
+  },
+
+  comment: {
+    plural: 'comments',
+    label: 'Comment',
+    labelMany: 'Comments',
+    icon: 'message',
+    title: 'authorName',
+    sort: '-writtenAt',
+    search: ['text', 'authorName', 'guideName'],
+    count: 40,
+    fields: [
+      long('text', 'Comment', {
+        examples: [
+          'This saved me an afternoon. Thank you!',
+          'I would add one thing: ask for the papers first.',
+          'Is there a list of this to print?',
+        ],
+      }),
+      reference('authorId', 'Written by', 'user'),
+      reference('guideId', 'About', 'guide'),
+      date('writtenAt', 'Written', { ...system, ...past(200) }),
+    ],
+    statuses: status(
+      ['published', 'Published', 'success', 'hidden', false],
+      ['hidden', 'Hidden', 'neutral', 'published', false],
     ),
   },
 

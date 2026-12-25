@@ -264,6 +264,22 @@ What a seller is asked fits the goods: `selling.asks` leaves out how many there 
 
 Who may sell is a choice too. Somebody looks at every new shop, unless `selling.shops.review` is `false`: then a shop is open at once. With `withAccount` as well, every new account comes with one, so whoever opens an account can put something up right away. That suits a market of small ads, and nobody has looked at what is in it.
 
+Getting in has a few choices as well, in `rules` below `account/access`:
+
+```json
+"rules": {
+  "account/access": {
+    "rememberDays": 14,
+    "termsAt": "content/pages/page/terms",
+    "asksForNews": true
+  }
+}
+```
+
+- `rememberDays` adds "Remember me" to the sign-in form. Ticked, somebody stays signed in that long. Otherwise it ends with the browser, or after the usual time. The server decides, whatever a browser asks for.
+- `termsAt` is the page behind "I agree to the terms".
+- `asksForNews` adds a box for news by e-mail. The answer goes to the person's own notification settings, where they can take it back. Nobody gets any without it.
+
 Every process pays through the same checkout, which is told what is being paid for. A market without a bag can still take a deposit or settle an auction.
 
 The backend owns the state. `core/processes` shows the current step and what this person can do next.

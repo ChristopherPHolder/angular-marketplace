@@ -51,6 +51,8 @@ export interface FieldSchema {
   /** On the button for one more of a `group`, such as `Add a passenger`. */
   readonly addLabel?: string;
   readonly help?: string;
+  /** The page to read before ticking a `yes-no`, such as the terms. Opens in a new tab. */
+  readonly readMore?: string;
   /** Shown after the input, such as `m²`. */
   readonly unit?: string;
   /** What the two ends of a `scale` mean, such as "Not at all" and "Very". */

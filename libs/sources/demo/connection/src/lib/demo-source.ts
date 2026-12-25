@@ -45,6 +45,7 @@ export function demoSource<T extends Raw, Draft, Raw extends Kept>({
   problem = () => undefined,
   made,
 }: DemoRules<T, Draft, Raw>): DataSource<T, Draft> {
+  table.settle(settle);
   const get = (id: string): T => {
     const item = table.get(id);
     if (!item) throw new ApiError(404, `There is no ${label} ${id}`);

@@ -18,6 +18,8 @@ export interface Guide {
   readonly body?: readonly ContentBlock[];
   readonly cover?: Picture;
   readonly topic: string;
+  readonly moreTopics?: readonly string[];
+  readonly tags?: readonly string[];
   readonly kind: GuideKind;
   readonly authorName: string;
   /** In minutes. */

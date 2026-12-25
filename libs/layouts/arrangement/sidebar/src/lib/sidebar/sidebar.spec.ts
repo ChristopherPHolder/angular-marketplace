@@ -32,6 +32,17 @@ describe(Sidebar, () => {
     await expect.poll(readVisible).toEqual(['listing', 'price', 'seller']);
   });
 
+  it('keeps as many in the main part as the market says', async () => {
+    mountArrangement(Sidebar, ['guide', 'comments', 'seller'], {
+      options: { main: 2 },
+    });
+
+    await expect.poll(readVisible).toEqual(['guide', 'comments', 'seller']);
+    expect(
+      screen.getAllByRole('group').map(({ textContent }) => textContent),
+    ).toEqual([expect.stringContaining('seller')]);
+  });
+
   function getOpenLabels() {
     return screen
       .getAllByText(/^(price|seller)$/)

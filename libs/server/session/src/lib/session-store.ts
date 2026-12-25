@@ -3,12 +3,20 @@ import { Records } from '@marketplace/toolkit/storage';
 import { Device, readDevice } from './device';
 import { Person } from './person';
 
+/**
+ * How long somebody asked to stay: until the browser closes, or so many
+ * milliseconds.
+ */
+export type Stay = 'while-open' | number;
+
 export interface OpenSession {
   readonly id: string;
   readonly person: Person;
   /** The market whose accounts said who this is. */
   readonly signedInAt: string | undefined;
   readonly until: number;
+  /** Missing when nobody was asked. */
+  readonly stay?: Stay;
   /** What it runs on. Its own id stays a secret, so this one has another. */
   readonly device: Device & { readonly id: string; readonly openedAt: number };
   lastSeenAt: number;
@@ -57,6 +65,7 @@ export class SessionStore {
     person: Person,
     signedInAt: string | undefined,
     userAgent?: string,
+    stay?: Stay,
   ): OpenSession & { readonly token: string } {
     this.closeOld();
     const now = this.now();
@@ -65,7 +74,8 @@ export class SessionStore {
       id: hashOf(token),
       person,
       signedInAt,
-      until: now + this.length,
+      until: now + (typeof stay === 'number' ? stay : this.length),
+      stay,
       device: {
         ...readDevice(userAgent),
         id: randomBytes(9).toString('base64url'),

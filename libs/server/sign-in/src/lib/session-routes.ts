@@ -1,7 +1,10 @@
 import '@marketplace/server/open-market';
 import { FastifyPluginAsync } from 'fastify';
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
-import { Credentials } from '@marketplace/core/authentication/util';
+import {
+  Credentials,
+  accessRules,
+} from '@marketplace/core/authentication/util';
 import { HttpError, giveToken, nothing } from '@marketplace/server/http';
 import { Storage } from '@marketplace/toolkit/storage';
 import { accountRoutes } from './account-routes';
@@ -13,6 +16,7 @@ import { SecondSteps } from './second-steps';
 import { SMALL, admitted, bodyOf, password, user } from './session-schemas';
 import {
   SessionStore,
+  Stay,
   requireSignedIn,
   signedInOnly,
 } from '@marketplace/server/session';
@@ -30,6 +34,17 @@ export interface SessionOptions {
 export interface DoorOptions {
   readonly door: FrontDoor;
   readonly authentication: SessionOptions['authentication'];
+}
+
+const DAY = 24 * 60 * 60 * 1000;
+
+/** Only as long as the market allows, whatever a browser asks for. */
+function stayFor(
+  remember: boolean | undefined,
+  mostDays: number,
+): Stay | undefined {
+  if (!mostDays || remember === undefined) return undefined;
+  return remember ? mostDays * DAY : 'while-open';
 }
 
 /** `/session`: who is here, signing in and out, and "is it still you?". */
@@ -63,10 +78,13 @@ export const sessionRoutes: FastifyPluginAsync<SessionOptions> = async (
     {
       bodyLimit: SMALL,
       schema: {
-        body: bodyOf({
-          email: { type: 'string', minLength: 1, maxLength: 200 },
-          password,
-        }),
+        body: bodyOf(
+          {
+            email: { type: 'string', minLength: 1, maxLength: 200 },
+            password,
+          },
+          { remember: { type: 'boolean' } },
+        ),
         response: admitted,
       },
     },
@@ -87,7 +105,12 @@ export const sessionRoutes: FastifyPluginAsync<SessionOptions> = async (
         throw new HttpError(401, "That doesn't match");
       }
       guesses.clear(email);
-      return door.admit(request, reply, person, market);
+      const { rememberDays } = accessRules(
+        request.currentMarket?.configuration ?? {},
+      );
+      return door.admit(request, reply, person, market, {
+        stay: stayFor(request.body.remember, rememberDays),
+      });
     },
   );
 

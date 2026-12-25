@@ -1,0 +1,83 @@
+@if (!guideId) {
+  <ds-empty-state [heading]="'Open a guide to see this' | text" [level]="3" />
+} @else if (guide.hasValue()) {
+  @let shown = guide.value()!;
+  @if (options.trail || options.share.length) {
+    <div class="top">
+      @if (options.trail) {
+        <ds-breadcrumb
+          [label]="'Where you are' | text"
+          [moreLabel]="'Show the steps in between' | text"
+          [limit]="steps().length"
+          [items]="steps()"
+        />
+      }
+      <ng-container [ngTemplateOutlet]="share" />
+    </div>
+  }
+  <article>
+    @if (shown.cover; as cover) {
+      <ds-image
+        ratio="3 / 2"
+        [priority]="true"
+        [src]="cover.src"
+        [alt]="cover.alt"
+      />
+    }
+    <div class="words">
+      <p class="facts">
+        @if (shown.publishedAt; as day) {
+          <time [attr.datetime]="day">
+            <ds-icon name="calendar" [size]="18" /> {{ day | date }}
+          </time>
+        }
+        @if (shown.status !== 'published') {
+          <entity-guide-label [guide]="shown" />
+        }
+      </p>
+      <h1>{{ shown | guideTitle }}</h1>
+      <entity-guide-story [guide]="shown" [short]="options.summary" />
+    </div>
+  </article>
+  <footer>
+    <ds-avatar size="medium" [name]="shown.authorName" />
+    <strong>{{ shown.authorName }}</strong>
+    <ng-container [ngTemplateOutlet]="share" />
+    @if (topics().length) {
+      <p class="topics">
+        @for (topic of topics(); track topic) {
+          <a coreMarketLink="discovery/guides" [marketLinkParams]="{ topic }">{{
+            topic
+          }}</a>
+        }
+      </p>
+    }
+  </footer>
+} @else if (guide.error()) {
+  <core-error-message
+    message="We couldn’t load this guide"
+    (retry)="guide.reload()"
+  />
+} @else {
+  <ds-loading-state like="heading" [label]="'Loading' | text" />
+}
+
+<ng-template #share>
+  @if (options.share.length) {
+    <div class="share">
+      @for (target of targets(); track target.name) {
+        <a
+          dsButton
+          iconOnly
+          variant="secondary"
+          target="_blank"
+          rel="noopener"
+          [href]="target.url"
+          [attr.aria-label]="'Share on {name}' | text: { name: target.label }"
+        >
+          <ds-icon [name]="target.name" [size]="18" />
+        </a>
+      }
+    </div>
+  }
+</ng-template>

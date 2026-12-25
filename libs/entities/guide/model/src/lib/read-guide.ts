@@ -35,6 +35,8 @@ const read = object<Guide>(
   {
     body: (value) => (Array.isArray(value) ? cleanBlocks(value) : undefined),
     cover: picture,
+    moreTopics: listOf(text),
+    tags: listOf(text),
     startsAt: moment,
     place: text,
     publishedAt: moment,

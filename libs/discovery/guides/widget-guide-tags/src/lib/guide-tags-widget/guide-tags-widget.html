@@ -1,0 +1,19 @@
+@if (tags().length) {
+  @if (options.title) {
+    <h3>{{ options.title | text }}</h3>
+  }
+  <ul>
+    @for (tag of tags(); track tag.word) {
+      @let isChosen = tag.word === address.filters().tags;
+      <li>
+        <a
+          coreMarketLink="discovery/guides"
+          [marketLinkParams]="{ tags: isChosen ? undefined : tag.word }"
+          [attr.aria-current]="isChosen || null"
+          [style.font-size.rem]="tag.size"
+          >{{ tag.word }}</a
+        >
+      </li>
+    }
+  </ul>
+}

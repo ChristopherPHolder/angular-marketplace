@@ -1013,7 +1013,7 @@ textarea { inline-size: 100%; margin-block-start: calc(var(--space) * 3); }`,
     const row = (field) =>
       field.kind === 'list'
         ? `<dt>{{ ${quote(field.label)} | text }}</dt>
-<dd>@for (word of ${item}().${field.name}; track $index) {<span class="chip">{{ word }}</span>}</dd>`
+<dd>@for (word of ${item}().${field.name}${field.optional ? ' ?? []' : ''}; track $index) {<span class="chip">{{ word }}</span>}</dd>`
         : optionalValue(
             field,
             context,

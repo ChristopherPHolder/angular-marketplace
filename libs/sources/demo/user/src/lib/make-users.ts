@@ -1,7 +1,19 @@
-import type { DemoStart } from '@marketplace/sources/demo/connection';
-import type { Chance } from '@marketplace/sources/made-up/world';
+import {
+  type DemoStart,
+  type SeedRecord,
+  recordsOf,
+  seedOf,
+} from '@marketplace/sources/demo/connection';
+import type { Chance, WorldPerson } from '@marketplace/sources/made-up/world';
 import type { User } from '@marketplace/entities/user/model';
 
+interface SeedSeller extends SeedRecord {
+  readonly userId: string;
+  readonly joinedAt: string;
+}
+
+/** They come first in any world. After them, those a market brought. */
+const MADE_UP_PEOPLE = 80;
 const ABOUT = [
   'Collects old maps and answers within a day.',
   'Looking for things that last.',
@@ -13,8 +25,21 @@ const ABOUT = [
 /** People on the first day, the same ones every time the server starts. */
 export function makeUsers(demo: DemoStart, chance: Chance): readonly User[] {
   const { people } = demo.world;
-  if (demo.own) return ownUsers(demo);
-  return people.map(({ id, name, email, role, city }, index) => ({
+  if (seedOf(demo.seeds, 'user') !== 'made-up') return whoIsNeeded(demo);
+  return people.map((person, index) =>
+    index < MADE_UP_PEOPLE
+      ? madeUp(demo, chance, person, index)
+      : plain(demo, person),
+  );
+}
+
+function madeUp(
+  demo: DemoStart,
+  chance: Chance,
+  { id, name, email, role, city }: WorldPerson,
+  index: number,
+): User {
+  return {
     id,
     name,
     email,
@@ -31,26 +56,37 @@ export function makeUsers(demo: DemoStart, chance: Chance): readonly User[] {
     purchases: Math.round(chance.mostlyLow(0, 40)),
     joinedAt: demo.at(-chance.between(40, 1_500)),
     lastSeenAt: demo.at(-chance.mostlyLow(0, 30)),
-  }));
+  };
 }
 
-/** Who can be signed in as, and whoever sells there. Nothing about them is made up. */
-function ownUsers(demo: DemoStart): readonly User[] {
+/** Who can be signed in as, whoever sells there, and whoever the market names. */
+function whoIsNeeded(demo: DemoStart): readonly User[] {
   const { people, sellers } = demo.world;
+  const named = new Map(
+    recordsOf<User>(demo.seeds, 'user')?.map((one) => [one.id, one]),
+  );
   const selling = new Set(sellers.map(({ userId }) => userId));
   return people
-    .filter(({ id }, index) => index < 3 || selling.has(id))
-    .map(({ id, name, email, role, city }) => ({
-      id,
-      name,
-      email,
-      role,
-      status: 'active',
-      city: city.name,
-      language: demo.configuration.language,
-      verified: false,
-      joinedAt:
-        demo.own?.sellers.find(({ userId }) => userId === id)?.joinedAt ??
-        demo.at(-40),
-    }));
+    .filter(({ id }, index) => index < 3 || selling.has(id) || named.has(id))
+    .map((person) => named.get(person.id) ?? plain(demo, person));
+}
+
+/** Nothing about them is made up. */
+function plain(
+  demo: DemoStart,
+  { id, name, email, role, city }: WorldPerson,
+): User {
+  const sellers = recordsOf<SeedSeller>(demo.seeds, 'seller');
+  return {
+    id,
+    name,
+    email,
+    role,
+    status: 'active',
+    city: city.name,
+    language: demo.configuration.language,
+    verified: false,
+    joinedAt:
+      sellers?.find(({ userId }) => userId === id)?.joinedAt ?? demo.at(-40),
+  };
 }

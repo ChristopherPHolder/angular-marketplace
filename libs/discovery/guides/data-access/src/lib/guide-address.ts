@@ -9,10 +9,10 @@ import {
  */
 export function injectGuideAddress(
   pageSize = 24,
-): ListAddress<'kind' | 'topic'> {
+): ListAddress<'kind' | 'topic' | 'tags'> {
   return injectListAddress({
     sort: '-publishedAt',
-    filters: ['kind', 'topic'],
+    filters: ['kind', 'topic', 'tags'],
     always: { status: 'published' },
     pageSize,
   });

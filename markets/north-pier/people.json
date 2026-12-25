@@ -1,0 +1,24 @@
+[
+  {
+    "id": "demo:101",
+    "status": "active",
+    "name": "Wren Calder",
+    "email": "wren.calder@mail.invalid",
+    "role": "member",
+    "city": "Saltby",
+    "language": "en",
+    "verified": true,
+    "joinedAt": "2025-03-01T09:00:00.000Z"
+  },
+  {
+    "id": "demo:102",
+    "status": "active",
+    "name": "Idris Fenn",
+    "email": "idris.fenn@mail.invalid",
+    "role": "member",
+    "city": "Eastmere",
+    "language": "en",
+    "verified": true,
+    "joinedAt": "2025-03-01T09:00:00.000Z"
+  }
+]

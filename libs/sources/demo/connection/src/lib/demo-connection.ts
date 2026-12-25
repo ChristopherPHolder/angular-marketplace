@@ -8,7 +8,7 @@ import {
 } from '@marketplace/sources/made-up/world';
 import { Storage, memoryStorage } from '@marketplace/toolkit/storage';
 import { DemoTable } from './demo-table';
-import { OwnRecords, STILL_MADE_UP, thingsIn } from './own-records';
+import { SeedRecord, Seeds, recordsOf, seedOf, thingsIn } from './seeds';
 
 export interface DemoOptions {
   /** What time it is. Everything in the demo happened shortly before. */
@@ -17,7 +17,7 @@ export interface DemoOptions {
   readonly storage?: Storage;
   readonly signIn?: DemoSignIn;
   /** What a market starts with, by its address. Without it, all is made up. */
-  readonly recordsOf?: (market: string) => OwnRecords | undefined;
+  readonly seedsOf?: (market: string) => Seeds | undefined;
 }
 
 export interface DemoSignIn {
@@ -33,6 +33,8 @@ export interface DemoSignIn {
 }
 
 const DAY = 86_400_000;
+/** These say more than what is in the seeds, and see to it themselves. */
+const MADE_FROM_SEEDS: ReadonlySet<string> = new Set(['category', 'user']);
 
 /** What every kind of listing in here has. */
 export interface ListingFacts {
@@ -62,8 +64,8 @@ export class DemoStart {
     readonly configuration: MarketConfiguration,
     readonly world: World,
     readonly now: () => Date,
-    /** What this market brought itself. */
-    readonly own?: OwnRecords,
+    /** What this market says it starts with. */
+    readonly seeds?: Seeds,
   ) {}
 
   /** In what this market is paid in, without halves of a cent. */
@@ -101,12 +103,13 @@ export class DemoMarket extends DemoStart {
     configuration: MarketConfiguration,
     now: () => Date,
     private readonly storage: Storage = memoryStorage(),
-    own?: OwnRecords,
+    seeds?: Seeds,
   ) {
     const firstDay = now();
-    const things = own && thingsIn(own, configuration);
-    super(configuration, makeWorld(configuration, firstDay, things), now, own);
-    this.start = new DemoStart(configuration, this.world, () => firstDay, own);
+    const things = seeds && thingsIn(seeds, configuration);
+    const world = makeWorld(configuration, firstDay, things);
+    super(configuration, world, now, seeds);
+    this.start = new DemoStart(configuration, world, () => firstDay, seeds);
   }
 
   /**
@@ -120,10 +123,13 @@ export class DemoMarket extends DemoStart {
   ): DemoTable<T> {
     let drawer = this.drawers.get(kind);
     if (!drawer) {
-      // Nobody should find made-up reviews or orders next to real things.
-      const isEmpty = this.own && !STILL_MADE_UP.has(kind);
-      const items = isEmpty ? [] : fill(this.start, this.chanceFor(kind));
-      const table = new DemoTable(items, this.savedOf<T>(kind));
+      const saved = this.savedOf<T>(kind);
+      const own = MADE_FROM_SEEDS.has(kind)
+        ? undefined
+        : recordsOf<SeedRecord>(this.seeds, kind);
+      const table = own
+        ? DemoTable.ofSeeds<T>(own, saved)
+        : new DemoTable(this.firstDay(kind, fill), saved);
       drawer = { table, nameOf } as unknown as Drawer;
       this.drawers.set(kind, drawer);
     }
@@ -150,6 +156,15 @@ export class DemoMarket extends DemoStart {
     return saved ?? this.world.listings.find((one) => one.id === id);
   }
 
+  private firstDay<T>(
+    kind: string,
+    fill: (start: DemoStart, chance: Chance) => readonly T[],
+  ): readonly T[] {
+    const isEmpty =
+      !MADE_FROM_SEEDS.has(kind) && seedOf(this.seeds, kind) === 'empty';
+    return isEmpty ? [] : fill(this.start, this.chanceFor(kind));
+  }
+
   private savedOf<T>(kind: string) {
     const { market } = this.configuration;
     return this.storage.records<T | null>(`demo/${market}/${kind}`);
@@ -168,7 +183,8 @@ export class DemoConnection {
     private readonly now: () => Date,
     readonly storage: Storage = memoryStorage(),
     readonly signIn: DemoSignIn = { isOpen: true },
-    private readonly recordsOf: DemoOptions['recordsOf'] = () => undefined,
+    private readonly seedsOf: NonNullable<DemoOptions['seedsOf']> = () =>
+      undefined,
   ) {}
 
   /** Two sources that name the same market share what is in it. */
@@ -180,7 +196,7 @@ export class DemoConnection {
       configuration,
       this.now,
       this.storage,
-      this.recordsOf?.(market),
+      this.seedsOf(market),
     );
     this.markets.set(market, made);
     return made;
@@ -192,7 +208,7 @@ export function createDemoConnection({
   now = () => new Date(),
   storage,
   signIn,
-  recordsOf,
+  seedsOf,
 }: DemoOptions = {}): DemoConnection {
-  return new DemoConnection(now, storage, signIn, recordsOf);
+  return new DemoConnection(now, storage, signIn, seedsOf);
 }

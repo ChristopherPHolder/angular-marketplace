@@ -11,10 +11,21 @@
  * e-mail addresses are never copied, also not out of descriptions.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { Site } from './site.mjs';
 import { toRecords } from './to-records.mjs';
+
+/** The files that hold what the market starts with, and what `seeds` calls it. */
+const SEEDS = {
+  listings: 'listings',
+  sellers: 'sellers',
+  categories: 'categories',
+  guides: 'guides',
+  comments: 'comments',
+  people: 'users',
+  pages: 'articles',
+};
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -33,10 +44,11 @@ if (!planFile || !folder) {
 const plan = JSON.parse(readFileSync(planFile, 'utf8'));
 const site = new Site(plan.site, values.cache);
 
-const [listings, authors, posts] = await Promise.all([
+const [listings, authors, posts, comments] = await Promise.all([
   site.all('listings'),
   site.all('users'),
   site.all('posts', '_embed=wp:featuredmedia,wp:term'),
+  site.all('comments'),
 ]);
 const texts = await Promise.all(
   (plan.pages ?? []).map((slug) => site.all('pages', `slug=${slug}`)),
@@ -52,6 +64,7 @@ const { pictures, ...records } = toRecords(plan, {
   listings,
   authors,
   posts,
+  comments,
   texts: texts.flat(),
   pages,
   featured,
@@ -66,6 +79,22 @@ for (const [name, content] of Object.entries(records)) {
   );
   console.log(`${name}: ${content.length}`);
 }
+const seeds = Object.keys(records).filter((name) => name in SEEDS);
+console.log('For the market file:');
+console.log(
+  JSON.stringify(
+    {
+      seeds: Object.fromEntries(
+        seeds.map((name) => [
+          SEEDS[name],
+          `./${basename(folder)}/${name}.json`,
+        ]),
+      ),
+    },
+    null,
+    2,
+  ),
+);
 if (!values['without-pictures']) {
   const missing = await site.download(pictures, join(folder, 'files'));
   console.log(

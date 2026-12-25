@@ -70,6 +70,18 @@ export const loads: WidgetLoads = {
     import('@marketplace/discovery/guides/widget-guide-finder').then(
       (m) => m.GuideFinderWidget,
     ),
+  'guides/guide-article': () =>
+    import('@marketplace/discovery/guides/widget-guide-article').then(
+      (m) => m.GuideArticleWidget,
+    ),
+  'guides/guide-comments': () =>
+    import('@marketplace/discovery/guides/widget-guide-comments').then(
+      (m) => m.GuideCommentsWidget,
+    ),
+  'guides/guide-tags': () =>
+    import('@marketplace/discovery/guides/widget-guide-tags').then(
+      (m) => m.GuideTagsWidget,
+    ),
   'saved/favourites-strip': () =>
     import('@marketplace/discovery/saved/widget-favourites-strip').then(
       (m) => m.FavouritesStripWidget,

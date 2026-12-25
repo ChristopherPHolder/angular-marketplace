@@ -51,7 +51,7 @@ export const companyRoutes: FastifyPluginAsync<DoorOptions> = async (
     },
     async (request, reply) => {
       const { session } = requireSignedIn(request.visitor);
-      const { person, signedInAt, confirmedUntil } = session;
+      const { person, signedInAt, confirmedUntil, stay } = session;
       const { companies } = authentication(signedInAt);
       const next = await companies?.actFor(
         person.id,
@@ -63,7 +63,7 @@ export const companyRoutes: FastifyPluginAsync<DoorOptions> = async (
         reply,
         { ...next, secret: next.secret ?? person.secret },
         signedInAt,
-        { confirmedUntil },
+        { confirmedUntil, stay },
       );
     },
   );

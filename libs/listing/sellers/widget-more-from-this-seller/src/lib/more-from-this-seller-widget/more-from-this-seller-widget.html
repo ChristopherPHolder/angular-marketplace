@@ -11,7 +11,12 @@
     />
   } @else {
     @if (!label && options.title) {
-      <h2>{{ options.title | text }}</h2>
+      <h2>
+        {{ options.title | text }}
+        @if (options.counted) {
+          <span class="count">{{ total() | number }}</span>
+        }
+      </h2>
     }
     <entity-listing-collection
       [like]="like"

@@ -422,6 +422,7 @@ function selectFile(entity) {
     fields,
     sort,
     name,
+    also,
   } = entity;
   const all = withNames(fields);
   // What the search finds is called `items` already.
@@ -436,14 +437,20 @@ function selectFile(entity) {
         )
         .map((own) => `...${it}.${one}.map((one) => one.${own.name})`)
         .join(', ');
-    if (field?.kind === 'list') return `...${it}.${one}`;
+    if (field?.kind === 'list')
+      return field.optional ? `...(${it}.${one} ?? [])` : `...${it}.${one}`;
     if (field?.kind === 'format') return `${field.words}(${it}.${one})`;
     return `${it}.${one}`;
   };
   const values =
     name === 'listing'
       ? '{ ...listing.attributes, ...listing.location, ...listing }'
-      : `{ ...${it} }`;
+      : `{ ...${it}${Object.entries(also ?? {})
+          .map(
+            ([own, more]) =>
+              `, ${own}: [${it}.${own}, ...(${it}.${more} ?? [])]`,
+          )
+          .join('')} }`;
   return `import type { ListRequest, Page } from '@marketplace/core/api/util';
 import { askedFilters, searchWithin } from '@marketplace/core/search/util';
 import type { ${typeName} } from './${name}';

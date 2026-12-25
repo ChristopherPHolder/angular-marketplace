@@ -149,6 +149,7 @@ export function toRecords(plan, site, now = new Date()) {
   );
 
   const guides = site.posts.map((post) => toGuide(post, { people, picture }));
+  const { comments, users } = toComments(site.comments, sellers);
   const pages = site.texts.map((text) => toPage(text, plan, picture));
   const addresses = [
     ...site.listings.map(({ link, id }) => [
@@ -174,6 +175,8 @@ export function toRecords(plan, site, now = new Date()) {
     sellers: [...sellers.values()],
     categories,
     guides,
+    comments,
+    people: users,
     pictures: withFiles(pictures, plan),
   };
 }
@@ -186,12 +189,12 @@ function toGuide(post, { people, picture }) {
   const media = post._embedded?.['wp:featuredmedia']?.[0];
   const title = decode(post.title.rendered);
   const of = media?.media_details;
-  const topic = post._embedded?.['wp:term']
-    ?.flat()
-    .find(
-      ({ taxonomy, slug }) =>
-        taxonomy === 'category' && slug !== 'uncategorized',
-    );
+  const terms = post._embedded?.['wp:term']?.flat() ?? [];
+  const named = (taxonomy) =>
+    terms
+      .filter((one) => one.taxonomy === taxonomy)
+      .map(({ name }) => decode(name));
+  const [topic = 'Blog', ...moreTopics] = named('category');
   const { sections, body } = partsOf(post, picture);
   const [summary = title] = sections.map(({ text }) => text).filter(Boolean);
   return {
@@ -210,7 +213,9 @@ function toGuide(post, { people, picture }) {
         height: of.height,
         isOriginal: true,
       }),
-    topic: decode(topic?.name ?? 'Blog'),
+    topic,
+    moreTopics,
+    tags: named('post_tag'),
     kind: 'article',
     authorName: decode(people.get(post.author)?.name ?? ''),
     minutes: Math.max(
@@ -220,6 +225,39 @@ function toGuide(post, { people, picture }) {
     views: 0,
     publishedAt: `${post.date_gmt}.000Z`,
   };
+}
+
+/** What people said about the articles, and those of them who sell nothing. */
+function toComments(all, sellers) {
+  const users = new Map();
+  const writerOf = ({ id, author, author_name: name, date_gmt: date }) => {
+    const seller = sellers.get(author);
+    if (seller) return seller.userId;
+    // Whoever has no account there is somebody else each time.
+    const user = `demo:${author ? 1000 + author : 1_000_000 + id}`;
+    if (!users.has(user)) {
+      users.set(user, {
+        id: user,
+        status: 'active',
+        name: decode(name),
+        role: 'member',
+        city: '',
+        language: 'es',
+        verified: false,
+        joinedAt: `${date}.000Z`,
+      });
+    }
+    return user;
+  };
+  const comments = all.map((one) => ({
+    id: `demo:${one.id}`,
+    status: 'published',
+    text: withoutContacts(toText(one.content.rendered)),
+    authorId: writerOf(one),
+    guideId: `demo:${one.post}`,
+    writtenAt: `${one.date_gmt}.000Z`,
+  }));
+  return { comments, users: [...users.values()] };
 }
 
 /** Such as the terms. */

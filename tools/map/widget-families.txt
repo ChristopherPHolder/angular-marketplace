@@ -43,7 +43,7 @@
 discovery/landing: trust strip = explainer, market highlights = stat, newsletter signup = form
 discovery/categories: breadcrumbs = trail
 discovery/recommendations: recently viewed = collection
-discovery/guides: guide teaser = spotlight, guide finder = form
+discovery/guides: guide teaser = spotlight, guide finder = form, guide article = spotlight, guide comments = form, guide tags = collection
 discovery/saved: favourites strip = collection
 discovery/compare: compare tray = counter
 discovery/trends: trending now = collection, price index = chart

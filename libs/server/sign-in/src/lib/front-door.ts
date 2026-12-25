@@ -8,6 +8,7 @@ import {
   OpenSession,
   Person,
   SessionStore,
+  Stay,
   visitorOf,
 } from '@marketplace/server/session';
 import { SecondSteps } from './second-steps';
@@ -30,13 +31,15 @@ const COOKIE: CookieSerializeOptions = {
 interface Waiting {
   readonly person: Person;
   readonly market: string | undefined;
-  readonly confirmedUntil: number;
+  readonly admission: Admission;
   readonly until: number;
 }
 
 interface Admission {
   /** Until then sensitive changes don't ask for the password. */
   readonly confirmedUntil?: number;
+  /** What somebody asked for. Without it, the usual time. */
+  readonly stay?: Stay;
 }
 
 export type Admitted = SessionUser | { readonly needs: 'code' };
@@ -60,18 +63,18 @@ export class FrontDoor {
     reply: FastifyReply,
     person: Person,
     market: string | undefined,
-    { confirmedUntil = 0 }: Admission = {},
+    admission: Admission = {},
   ): Admitted {
     const isProtected = this.secondSteps.stateOf(
       accountOf(person, market),
     ).isOn;
     if (person.isShared || !isProtected) {
-      return this.open(request, reply, person, market, { confirmedUntil });
+      return this.open(request, reply, person, market, admission);
     }
     this.forgetOld();
     const id = randomBytes(32).toString('base64url');
     const until = Date.now() + TIME_FOR_THE_CODE;
-    this.waiting.set(id, { person, market, confirmedUntil, until });
+    this.waiting.set(id, { person, market, admission, until });
     reply.setCookie(WAITING_COOKIE, id, {
       ...COOKIE,
       maxAge: TIME_FOR_THE_CODE / 1000,
@@ -86,14 +89,14 @@ export class FrontDoor {
     const id = request.cookies[WAITING_COOKIE] ?? '';
     const waiting = this.waiting.get(id);
     if (!waiting) throw new HttpError(410, 'Start again with your password');
-    const { person, market, confirmedUntil } = waiting;
+    const { person, market, admission } = waiting;
     const account = accountOf(person, market);
     this.guard(`code:${account}`, () =>
       this.secondSteps.accepts(account, code),
     );
     this.waiting.delete(id);
     reply.clearCookie(WAITING_COOKIE, COOKIE);
-    return this.open(request, reply, person, market, { confirmedUntil });
+    return this.open(request, reply, person, market, admission);
   }
 
   /** Always a new session, which takes the place of the one this browser had. */
@@ -102,7 +105,7 @@ export class FrontDoor {
     reply: FastifyReply,
     person: Person,
     market: string | undefined,
-    { confirmedUntil = 0 }: Admission = {},
+    { confirmedUntil = 0, stay }: Admission = {},
   ): SessionUser {
     const { session: before } = request.visitor;
     if (before) this.end(before);
@@ -110,11 +113,15 @@ export class FrontDoor {
       person,
       market,
       request.headers['user-agent'],
+      stay,
     );
     session.confirmedUntil = confirmedUntil;
     reply.setCookie(SESSION_COOKIE, session.token, {
       ...COOKIE,
-      maxAge: this.sessions.length / 1000,
+      // Without an age, a cookie is gone when the browser closes.
+      ...(stay !== 'while-open' && {
+        maxAge: (stay ?? this.sessions.length) / 1000,
+      }),
     });
     reply.code(201);
     return visitorOf(session).user;

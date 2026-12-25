@@ -61,6 +61,7 @@ export const listing: Words = {
   'High price': 'Precio alto',
   'How good is this price?': '¿Qué tal es este precio?',
   'How we compare': 'Cómo comparamos',
+  'I accept the privacy policy': 'Acepto la política de privacidad',
   Inspected: 'Revisado',
   'Key facts': 'Lo más importante',
   'Link copied': 'Enlace copiado',

@@ -1,0 +1,40 @@
+<div role="tablist" [attr.aria-label]="'More about it' | text">
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'print-sheet'"
+    (click)="way.set('print-sheet')"
+  >
+    {{ 'Print' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'activity'"
+    (click)="way.set('activity')"
+  >
+    {{ 'Activity' | text }}
+  </button>
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="way() === 'flow'"
+    (click)="way.set('flow')"
+  >
+    {{ 'Progress' | text }}
+  </button>
+  @if (way()) {
+    <button type="button" (click)="way.set('')">{{ 'Close' | text }}</button>
+  }
+</div>
+@switch (way()) {
+  @case ('print-sheet') {
+    <entity-comment-print-sheet [comment]="comment()" />
+  }
+  @case ('activity') {
+    <entity-comment-activity [comment]="comment()" />
+  }
+  @case ('flow') {
+    <entity-comment-flow [comment]="comment()" />
+  }
+}

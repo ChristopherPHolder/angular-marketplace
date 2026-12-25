@@ -31,12 +31,14 @@ export interface MarketRoutesOptions {
   readonly listeners: ChangeListeners;
   readonly tell: TellPerson;
   readonly signOut: SignOutPerson;
+  /** What people chose for themselves so far, and from the start. */
+  readonly book: PersonalBook;
 }
 
 /** Everything under `/markets/:market`. */
 export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
   app,
-  { markets, requests, onChange, listeners, tell, signOut },
+  { markets, requests, onChange, listeners, tell, signOut, book },
 ) => {
   app.addHook('onRequest', marketInAddress(markets));
 
@@ -55,7 +57,6 @@ export const marketRoutes: FastifyPluginAsync<MarketRoutesOptions> = async (
     return known;
   };
   const checks = new ChangeChecks();
-  const book = new PersonalBook();
   checks.add('order', groupPriceCheck(book));
   await registerAreaPlugins(app, areaPlugins, {
     marketOf: ({ market }) => areaMarketOf(market),

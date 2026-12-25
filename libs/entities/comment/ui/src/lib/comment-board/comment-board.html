@@ -1,0 +1,32 @@
+<ol class="columns">
+  @for (column of columns(); track column.status.value) {
+    <li class="column">
+      <h3>
+        {{ column.status.label | text }}
+        <span class="muted">{{ column.all.length | number }}</span>
+      </h3>
+
+      <ul>
+        @for (one of column.all; track one.id) {
+          <li class="card">
+            <strong>
+              @if (link(); as path) {
+                <a [coreMarketLink]="path + '/' + one.id">{{
+                  one | commentTitle
+                }}</a>
+              } @else {
+                <span>{{ one | commentTitle }}</span>
+              }
+            </strong>
+
+            <span class="muted"
+              >{{ 'Written' | text }}: {{ one.writtenAt | date }}</span
+            >
+          </li>
+        } @empty {
+          <li class="muted">{{ 'No comments here' | text }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

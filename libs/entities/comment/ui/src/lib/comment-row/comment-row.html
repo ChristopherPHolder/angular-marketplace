@@ -1,0 +1,23 @@
+<span class="mark icon"><ds-icon name="message" [size]="24" /></span>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path">{{ comment() | commentTitle }}</a>
+  } @else {
+    <span>{{ comment() | commentTitle }}</span>
+  }
+  <span class="subtitle">{{ comment().guideName }}</span>
+</div>
+<dl>
+  <div>
+    <dt>{{ 'Written' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="comment().writtenAt">{{
+        comment().writtenAt | date
+      }}</time>
+    </dd>
+  </div>
+</dl>
+<div class="end">
+  <entity-comment-label [comment]="comment()" />
+</div>
+<ng-content select="[slot=actions]" />

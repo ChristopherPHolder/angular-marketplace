@@ -545,6 +545,27 @@ const FILM = { address: '/demo/workshop.mp4', seconds: 24, bytes: 260_497 };
       pictures: [],
     },
   },
+  comment: {
+    make: `return count(demo.world.guides.length && 60, (number) => ({
+      id: \`demo:\${number}\`,
+      status: chance.weighted({ published: 14, hidden: 1 }),
+      text: chance.pick(SAID),
+      authorId: demo.world.somebody(chance).id,
+      guideId: chance.pick(demo.world.guides).id,
+      writtenAt: demo.at(-chance.mostlyLow(0.1, 200)),
+    }));`,
+    before: `const SAID = [
+      'This saved me an afternoon. Thank you!',
+      'I would add one thing: ask for the papers first.',
+      'Is there a list of this to print?',
+      'I did it the other way round, and it cost me twice as much.',
+      'Good advice, also for somebody who has done it before.',
+      'The second part is the one people skip. Don’t.',
+    ];`,
+    problem: 'commentProblem(after)',
+    uses: ['commentProblem'],
+    draft: { text: 'Now I know.', authorId: 'demo:1', guideId: 'demo:4' },
+  },
   question: {
     make: `return count(90, (number) => {
       const listing = chance.pick(demo.world.listings);

@@ -15,6 +15,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [collection](collection/README.md): Provides collection from demo. Runs on the server only.
 - [guide](guide/README.md): Provides guide from demo. Runs on the server only.
 - [review](review/README.md): Provides review from demo. Runs on the server only.
+- [comment](comment/README.md): Provides comment from demo. Runs on the server only.
 - [question](question/README.md): Provides question from demo. Runs on the server only.
 - [booking](booking/README.md): Provides booking from demo. Runs on the server only.
 - [offer](offer/README.md): Provides offer from demo. Runs on the server only.

@@ -47,6 +47,7 @@
         <listing-seller-card-letter
           [sellerId]="seller().id"
           [listingId]="listingId()"
+          [privacyAt]="options().privacyAt"
         />
       } @else if (seller().contactEmail; as email) {
         <a dsButton wide [href]="'mailto:' + email">

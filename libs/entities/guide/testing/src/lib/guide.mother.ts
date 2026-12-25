@@ -26,6 +26,9 @@ const pick = <T>(all: readonly T[], n: number): T => all[n % all.length];
 const numbered = (all: readonly string[], n: number) =>
   n < all.length ? all[n] : `${pick(all, n)} ${Math.floor(n / all.length) + 1}`;
 
+const someOf = (all: readonly string[], n: number) =>
+  all.filter((_, index) => (index + n) % 2 === 0);
+
 /** Spread over the whole range, and the same every time. */
 const between = (low: number, high: number, n: number, digits = 0) =>
   Number((low + (high - low) * ((0.37 + n * 0.618) % 1)).toFixed(digits));
@@ -82,6 +85,11 @@ function create(n: number): Guide {
           ],
     cover: n % 4 === 3 ? undefined : drawing(n),
     topic: pick(['Buying', 'Selling', 'Safety', 'Events'], n),
+    moreTopics: n % 4 === 3 ? undefined : someOf(['Safety', 'Events'], n),
+    tags:
+      n % 4 === 3
+        ? undefined
+        : someOf(['papers', 'winter', 'first time', 'delivery'], n),
     kind: pick(['article', 'checklist', 'video', 'event'] as const, n),
     authorName: pick(['Noor Vale', 'The editors'], n),
     minutes: between(2, 14, n),

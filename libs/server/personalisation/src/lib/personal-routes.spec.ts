@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { createMarketServer } from '@marketplace/server/testing';
+import { memoryStorage } from '@marketplace/toolkit/storage';
 import { PersonalBook } from './personal-book';
 import { personalRoutes } from './personal-routes';
 
@@ -27,6 +28,21 @@ describe('personalRoutes', () => {
     });
     const ben = await server.signedIn('ben');
     expect((await ben.get(BASE)).json().person).toEqual({});
+  });
+
+  it('knows it again after a restart, and what somebody let go stays gone', () => {
+    const storage = memoryStorage();
+    const first = new Map([['demo:ada', { saved: { listings: ['demo:1'] } }]]);
+    const start = () => new PersonalBook(storage, () => first);
+    const ofAda = () => start().layersFor('sneakers', 'demo:ada').person;
+    expect(ofAda()).toEqual({ saved: { listings: ['demo:1'] } });
+
+    start().set('sneakers', 'person:demo:ada', 'display', { calm: true });
+    expect(ofAda()).toMatchObject({ display: { calm: true } });
+
+    start().set('sneakers', 'person:demo:ada', 'display', undefined);
+    start().set('sneakers', 'person:demo:ada', 'saved', undefined);
+    expect(ofAda()).toEqual({});
   });
 
   it('doesn’t let people set their own price', async () => {

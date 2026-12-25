@@ -334,7 +334,7 @@ export const blocks: AreaBlocks = {
       name: 'listing/sellers/seller-card',
       label: 'Seller card',
       module: 'listing/sellers',
-      designs: ['detailed', 'banner', 'contact-box'],
+      designs: ['detailed', 'banner', 'contact-box', 'centred', 'form'],
       isForStaff: false,
     },
     {

@@ -36,6 +36,15 @@ describe(GuideFinderWidget, () => {
     ]);
   });
 
+  it('counts a guide for everything it is about', async () => {
+    mountGuideFinder({}, ['Safety']);
+
+    await screen.findByRole('link', { name: 'Safety' });
+    expect(
+      screen.getAllByRole('listitem').map((one) => one.textContent.trim()),
+    ).toContainEqual(expect.stringMatching(/^Safety\s*3$/));
+  });
+
   it('takes a topic away again', async () => {
     mountGuideFinder();
     const link = await screen.findByRole('link', { name: 'Selling' });
@@ -54,9 +63,17 @@ describe(GuideFinderWidget, () => {
     expect(screen.queryByRole('searchbox')).toBeNull();
   });
 
-  function mountGuideFinder(placed: Partial<PlacedWidget> = {}) {
+  function mountGuideFinder(
+    placed: Partial<PlacedWidget> = {},
+    moreTopics: readonly string[] = [],
+  ) {
     const guides = ['Buying', 'Selling', 'Buying'].map((topic, n) =>
-      guideMother.build({ id: `demo:${n}`, topic, status: 'published' }),
+      guideMother.build({
+        id: `demo:${n}`,
+        topic,
+        moreTopics,
+        status: 'published',
+      }),
     );
     TestBed.configureTestingModule({
       providers: [

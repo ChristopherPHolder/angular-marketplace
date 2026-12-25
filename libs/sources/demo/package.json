@@ -36,6 +36,7 @@
     "@marketplace/entities/claim": "0.0.1",
     "@marketplace/entities/client": "0.0.1",
     "@marketplace/entities/collection": "0.0.1",
+    "@marketplace/entities/comment": "0.0.1",
     "@marketplace/entities/company": "0.0.1",
     "@marketplace/entities/consignment": "0.0.1",
     "@marketplace/entities/contract": "0.0.1",

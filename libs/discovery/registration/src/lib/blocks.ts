@@ -341,6 +341,27 @@ export const blocks: AreaBlocks = {
       isForStaff: false,
     },
     {
+      name: 'discovery/guides/guide-article',
+      label: 'Guide article',
+      module: 'discovery/guides',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'discovery/guides/guide-comments',
+      label: 'Guide comments',
+      module: 'discovery/guides',
+      designs: [],
+      isForStaff: false,
+    },
+    {
+      name: 'discovery/guides/guide-tags',
+      label: 'Guide tags',
+      module: 'discovery/guides',
+      designs: ['rows', 'carousel'],
+      isForStaff: false,
+    },
+    {
       name: 'discovery/saved/favourites-strip',
       label: 'Favourites strip',
       module: 'discovery/saved',

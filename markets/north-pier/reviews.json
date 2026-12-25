@@ -1,0 +1,59 @@
+[
+  {
+    "id": "demo:1",
+    "status": "published",
+    "rating": 5,
+    "title": "Exactly as described",
+    "text": "They took us out for an hour before we decided.",
+    "authorId": "demo:101",
+    "listingId": "demo:1",
+    "sellerId": "demo:1",
+    "pictures": [],
+    "verified": true,
+    "helpful": 1,
+    "writtenAt": "2026-05-01T12:00:00.000Z",
+    "answer": "Fair winds, and come back for the winter check."
+  },
+  {
+    "id": "demo:2",
+    "status": "published",
+    "rating": 4,
+    "title": "Good boat, slow papers",
+    "text": "The trailer papers took a week longer than promised.",
+    "authorId": "demo:102",
+    "listingId": "demo:2",
+    "sellerId": "demo:1",
+    "pictures": [],
+    "verified": true,
+    "helpful": 2,
+    "writtenAt": "2026-05-02T12:00:00.000Z"
+  },
+  {
+    "id": "demo:3",
+    "status": "published",
+    "rating": 5,
+    "title": "Runs like new",
+    "text": "Fitted it while I had a coffee.",
+    "authorId": "demo:102",
+    "listingId": "demo:7",
+    "sellerId": "demo:2",
+    "pictures": [],
+    "verified": true,
+    "helpful": 3,
+    "writtenAt": "2026-05-03T12:00:00.000Z"
+  },
+  {
+    "id": "demo:4",
+    "status": "published",
+    "rating": 4,
+    "title": "A lovely thing",
+    "text": "A bit of work left, as the text said.",
+    "authorId": "demo:101",
+    "listingId": "demo:5",
+    "sellerId": "demo:3",
+    "pictures": [],
+    "verified": true,
+    "helpful": 4,
+    "writtenAt": "2026-05-04T12:00:00.000Z"
+  }
+]

@@ -43,12 +43,15 @@ export const password = {
 export const newPassword = { ...password, minLength: 10 } as const;
 export const code = { type: 'string', minLength: 6, maxLength: 20 } as const;
 
-/** A small body in which everything is needed. */
-export const bodyOf = (properties: Readonly<Record<string, object>>) => ({
+/** A small body in which everything is needed, apart from what comes second. */
+export const bodyOf = (
+  properties: Readonly<Record<string, object>>,
+  optional: Readonly<Record<string, object>> = {},
+) => ({
   type: 'object',
   required: Object.keys(properties),
   additionalProperties: false,
-  properties,
+  properties: { ...properties, ...optional },
 });
 
 /** Nobody needs more to say who they are. */

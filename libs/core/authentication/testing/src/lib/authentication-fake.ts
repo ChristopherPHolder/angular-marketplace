@@ -42,6 +42,7 @@ export class AuthenticationFake
   );
   private needsCode = false;
   private readonly registered: NewAccount[] = [];
+  private tried?: Credentials;
   private isConfirmed = false;
   private problem: AuthenticationProblem | undefined;
 
@@ -57,11 +58,18 @@ export class AuthenticationFake
     this.needsCode = true;
   }
 
+  /** What somebody last tried to get in with. */
+  getLastCredentials(): Credentials | undefined {
+    return this.tried;
+  }
+
   getRegistered(): readonly NewAccount[] {
     return this.registered;
   }
 
-  async signIn({ email, password }: Credentials): Promise<SignInStep> {
+  async signIn(credentials: Credentials): Promise<SignInStep> {
+    const { email, password } = credentials;
+    this.tried = credentials;
     this.check(password, email);
     return this.admit();
   }

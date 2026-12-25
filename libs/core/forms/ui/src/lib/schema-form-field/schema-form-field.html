@@ -19,6 +19,11 @@
       />
       {{ field().label | text }}
     </label>
+    @if (field().readMore; as page) {
+      <a class="read" target="_blank" [coreMarketLink]="page">{{
+        'Read it first' | text
+      }}</a>
+    }
   } @else {
     <label class="name" [id]="id + '-label'" [attr.for]="isGroup() ? null : id">
       {{ field().label | text }}

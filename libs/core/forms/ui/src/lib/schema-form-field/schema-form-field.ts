@@ -9,6 +9,7 @@ import {
   fieldOf,
 } from '@marketplace/core/forms/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { ChoiceList } from '../choice-list/choice-list';
 import { CustomFieldContext } from '../custom-field/custom-field';
 import { GroupControl } from '../group-control/group-control';
@@ -34,6 +35,7 @@ const MOST_RADIOS = 5;
     ChoiceList,
     FormField,
     GroupControl,
+    MarketLink,
     NgTemplateOutlet,
     RankingControl,
     RowsControl,

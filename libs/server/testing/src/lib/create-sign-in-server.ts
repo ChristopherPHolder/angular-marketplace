@@ -1,5 +1,6 @@
 import { FastifyPluginAsync } from 'fastify';
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
+import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { SessionStore } from '@marketplace/server/session';
 import { Client } from './client';
 import { createMarketServer } from './create-market-server';
@@ -14,6 +15,8 @@ interface SignInOptions {
 /** The routes below `/session`, where people come in through the front door. */
 export async function createSignInServer(
   routes: FastifyPluginAsync<SignInOptions>,
+  /** How the market does things, by domain. */
+  rules?: MarketConfiguration['rules'],
 ) {
   const accounts = createAccounts();
   const { app } = await createMarketServer(
@@ -23,7 +26,7 @@ export async function createSignInServer(
         authentication: () => accounts,
         onEnd: () => undefined,
       }),
-    { prefix: '/session' },
+    { prefix: '/session', rules },
   );
   const visitor = () => new Client(app, { 'x-market': 'sneakers' });
   return {

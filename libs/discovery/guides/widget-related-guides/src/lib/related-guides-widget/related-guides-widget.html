@@ -1,5 +1,5 @@
 @if (guides.hasValue()) {
-  @if (!guides.value().items.length) {
+  @if (!others().length) {
     @if (address.isNarrowed() && options.found) {
       <ds-empty-state [heading]="'Nothing found' | text" [level]="3" />
     } @else {
@@ -15,20 +15,20 @@
     @switch (design) {
       @case ('magazine') {
         <discovery-related-guides-magazine
-          [guides]="guides.value().items"
+          [guides]="others()"
           [label]="options.title | text"
         />
       }
       @case ('panel') {
         <discovery-related-guides-panel
-          [guides]="guides.value().items"
+          [guides]="others()"
           [label]="options.title | text"
         />
       }
       @case ('carousel') {
         <core-arrangement like="carousel" [label]="options.title | text">
           <entity-guide-card
-            *coreEach="let guide of guides.value().items"
+            *coreEach="let guide of others()"
             [guide]="guide"
             [link]="'discovery/guides/guide/' + guide.id"
           />
@@ -37,7 +37,7 @@
       @default {
         <core-arrangement like="rows" [label]="options.title | text">
           <entity-guide-row
-            *coreEach="let guide of guides.value().items"
+            *coreEach="let guide of others()"
             [guide]="guide"
             [link]="'discovery/guides/guide/' + guide.id"
           />

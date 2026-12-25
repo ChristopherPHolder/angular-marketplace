@@ -16,16 +16,16 @@
       <h3>{{ options.title | text }}</h3>
     }
     <ul>
-      @for (one of topics(); track one.topic) {
-        @let isChosen = one.topic === address.filters().topic;
+      @for (one of topics(); track one.word) {
+        @let isChosen = one.word === address.filters().topic;
         <li>
           <a
             dsLink
             look="quiet"
             coreMarketLink="discovery/guides"
-            [marketLinkParams]="{ topic: isChosen ? undefined : one.topic }"
+            [marketLinkParams]="{ topic: isChosen ? undefined : one.word }"
             [attr.aria-current]="isChosen || null"
-            >{{ one.topic }}</a
+            >{{ one.word }}</a
           >
           <span class="count">{{ one.count | number }}</span>
         </li>

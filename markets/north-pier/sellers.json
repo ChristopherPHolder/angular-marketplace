@@ -1,0 +1,50 @@
+[
+  {
+    "id": "demo:1",
+    "userId": "demo:2",
+    "name": "Pier Seven Boats",
+    "kind": "professional",
+    "status": "active",
+    "city": "Eastmere",
+    "about": "Used boats with a full history, checked in our own yard.",
+    "specialties": [],
+    "rating": 4.5,
+    "reviews": 2,
+    "sales": 31,
+    "answersWithin": 12,
+    "verified": true,
+    "joinedAt": "2024-05-01T09:00:00.000Z"
+  },
+  {
+    "id": "demo:2",
+    "userId": "demo:103",
+    "name": "Hollin Marine",
+    "kind": "professional",
+    "status": "active",
+    "city": "Hollin Bay",
+    "about": "Engines, repairs and winter storage.",
+    "specialties": [],
+    "rating": 5,
+    "reviews": 1,
+    "sales": 18,
+    "answersWithin": 12,
+    "verified": true,
+    "joinedAt": "2024-05-01T09:00:00.000Z"
+  },
+  {
+    "id": "demo:3",
+    "userId": "demo:104",
+    "name": "Tamsin Rook",
+    "kind": "private",
+    "status": "active",
+    "city": "Saltby",
+    "about": "Selling what no longer fits the shed.",
+    "specialties": [],
+    "rating": 4,
+    "reviews": 1,
+    "sales": 2,
+    "answersWithin": 12,
+    "verified": false,
+    "joinedAt": "2024-05-01T09:00:00.000Z"
+  }
+]

@@ -73,19 +73,27 @@ export class RelatedGuidesWidget {
   private readonly store = inject(GuidesStore);
   protected readonly design = this.widget.design ?? 'rows';
   protected readonly options = readRelatedGuidesOptions(this.widget.options);
+  private readonly open =
+    this.design === 'panel' ? undefined : this.widget.context['guideId'];
   protected readonly address = injectGuideAddress(this.options.count);
   protected readonly guides = this.store.list(() => ({
     ...(this.options.found && this.address.request()),
     ...(!this.options.found && { filters: { status: 'published' } }),
     sort: this.options.order === 'newest first' ? '-publishedAt' : '-views',
-    pageSize: this.options.count,
+    pageSize: this.options.count + (this.open ? 1 : 0),
   }));
+  /** Without the one somebody is reading. The popular ones in a panel stay as they are. */
+  protected readonly others = computed(() =>
+    (this.guides.hasValue() ? this.guides.value().items : [])
+      .filter(({ id }) => id !== this.open)
+      .slice(0, this.options.count),
+  );
   /** Who looked for something hears that there is nothing. */
   protected readonly isHidden = computed(
     () =>
       this.options.whenEmpty === 'hide' &&
       !(this.options.found && this.address.isNarrowed()) &&
       this.guides.hasValue() &&
-      !this.guides.value().items.length,
+      !this.others().length,
   );
 }

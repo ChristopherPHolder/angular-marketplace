@@ -7,7 +7,13 @@ export const STANDARD_GUIDE_SORT = '-publishedAt';
 
 /** The words one is found by. */
 export function guideWords(guide: Guide): string {
-  return [guide.title, guide.summary, guide.topic, guide.authorName]
+  return [
+    guide.title,
+    guide.summary,
+    guide.topic,
+    ...(guide.tags ?? []),
+    guide.authorName,
+  ]
     .filter(Boolean)
     .join(' ');
 }
@@ -34,7 +40,14 @@ export function selectGuides(
       page,
       filters: askedFilters(filters),
     },
-    { text: guideWords, values: (guide) => ({ ...guide }), pageSize },
+    {
+      text: guideWords,
+      values: (guide) => ({
+        ...guide,
+        topic: [guide.topic, ...(guide.moreTopics ?? [])],
+      }),
+      pageSize,
+    },
   );
   return { items, total, page, pageSize };
 }

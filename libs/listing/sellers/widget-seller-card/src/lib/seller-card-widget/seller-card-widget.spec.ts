@@ -187,6 +187,63 @@ describe(SellerCardWidget, () => {
     });
   });
 
+  it('has the privacy policy accepted first where a market wants that', async () => {
+    mountSellerCard({
+      design: 'form',
+      context: { sellerId: 'demo:1' },
+      options: { privacyAt: 'help/privacy' },
+    });
+    const api = TestBed.inject(ApiClientFake);
+    api.onPost('markets/wheels/areas/selling/shops/demo%3A1/letters', {});
+    const letter = {
+      'Your name': 'Rune',
+      'E-mail address': 'rune@mail.invalid',
+      'Your message': 'Do you have more of these?',
+    };
+
+    await screen.findByRole('heading', { name: 'Contact' });
+    await fillInForm(letter);
+    await userEvent.click(screen.getByRole('button', { name: 'Send message' }));
+    await screen.findByText('Some answers need another look');
+    expect(api.writes).toEqual([]);
+    expect(
+      screen.getByRole('link', { name: 'Read it first' }).getAttribute('href'),
+    ).toBe('/wheels/help/privacy');
+
+    await fillInForm({ 'I accept the privacy policy': true });
+    await userEvent.click(screen.getByRole('button', { name: 'Send message' }));
+
+    await screen.findByText('Your message is on its way');
+  });
+
+  it('has the form right on their own page', async () => {
+    mountSellerCard({ design: 'form', context: { sellerId: 'demo:1' } });
+    const api = TestBed.inject(ApiClientFake);
+    api.onPost('markets/wheels/areas/selling/shops/demo%3A1/letters', {});
+
+    await screen.findByRole('heading', { name: 'Contact' });
+    await fillInForm({
+      'Your name': 'Rune',
+      'E-mail address': 'rune@mail.invalid',
+      'Your message': 'Do you have more of these?',
+    });
+    await userEvent.click(screen.getByRole('button', { name: 'Send message' }));
+
+    await screen.findByText('Your message is on its way');
+    expect(api.writes.at(-1)?.body).toMatchObject({
+      text: 'Do you have more of these?',
+    });
+  });
+
+  it('is the title of their own page, and a link everywhere else', async () => {
+    mountSellerCard({ design: 'centred', context: { sellerId: 'demo:1' } });
+
+    expect(
+      await screen.findByRole('heading', { name: 'Harbour & Pine', level: 1 }),
+    ).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByRole('link', { name: 'Harbour & Pine' })).toBeNull();
+  });
+
   it('needs a page that is about one', async () => {
     mountSellerCard({ context: {} });
 
@@ -207,7 +264,7 @@ describe(SellerCardWidget, () => {
       .toBeNull();
   });
 
-  it.each(['detailed', 'banner'])(
+  it.each(['detailed', 'banner', 'centred', 'contact-box'])(
     'says what matters as “%s”',
     async (design) => {
       mountSellerCard({ design });

@@ -2,7 +2,7 @@ import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { sellerMother } from '@marketplace/entities/seller/testing';
 import {
-  OwnRecords,
+  Seeds,
   createDemoConnection,
 } from '@marketplace/sources/demo/connection';
 import { fixedClock } from '@marketplace/toolkit/testing';
@@ -83,14 +83,14 @@ describe(createDemoMapsSource, () => {
 
 describe('with things of its own', () => {
   const paz = { latitude: 24.14, longitude: -110.31 };
-  const own: OwnRecords = {
-    listings: listingMother.list(1, {
+  const own = {
+    listing: listingMother.list(1, {
       sellerId: 'demo:1',
       categoryId: 'demo:1',
       location: { city: 'Loreto', country: 'MX', coordinates: paz },
     }),
-    sellers: sellerMother.list(1),
-    categories: [{ id: 'demo:1', name: 'Boats', type: 'boat' }],
+    seller: sellerMother.list(1),
+    category: [{ id: 'demo:1', name: 'Boats', type: 'boat' }],
   };
   const towns = [
     { id: 'town:paz', label: 'La Paz, MX', coordinates: paz },
@@ -102,7 +102,7 @@ describe('with things of its own', () => {
   ];
 
   it('knows the towns the market brought, and no made-up ones', async () => {
-    const source = setup(undefined, { ...own, towns });
+    const source = setup(undefined, { kinds: own, towns });
 
     expect(
       await source.findPlaces({ ...request, text: 'cancun' }),
@@ -114,7 +114,7 @@ describe('with things of its own', () => {
   });
 
   it('knows where the listings are when it brought no towns', async () => {
-    const source = setup(undefined, own);
+    const source = setup(undefined, { kinds: own });
 
     expect(
       await source.findPlaces({ ...request, text: 'loreto' }),
@@ -122,12 +122,9 @@ describe('with things of its own', () => {
   });
 });
 
-function setup(
-  market = { market: 'harbour', language: 'en' },
-  own?: OwnRecords,
-) {
+function setup(market = { market: 'harbour', language: 'en' }, seeds?: Seeds) {
   return createDemoMapsSource(
     mergeConfiguration(market),
-    createDemoConnection({ now: fixedClock().now, recordsOf: () => own }),
+    createDemoConnection({ now: fixedClock().now, seedsOf: () => seeds }),
   );
 }

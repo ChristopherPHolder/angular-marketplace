@@ -109,6 +109,8 @@ export const account: Words = {
   'I keep them somewhere safe': 'Ich bewahre sie sicher auf',
   'I know what goes, and that it can’t be brought back':
     'Ich weiß, was verschwindet und dass es nicht zurückgeholt werden kann',
+  'I would like news and offers by e-mail':
+    'Ich möchte Neuigkeiten und Angebote per E-Mail',
   'If something here isn’t yours, sign it out and choose a new password.':
     'Gehört Ihnen eines davon nicht, melden Sie es ab und wählen Sie ein neues Passwort.',
   Included: 'Inbegriffen',
@@ -213,6 +215,7 @@ export const account: Words = {
   'Reading and display': 'Lesen und Darstellung',
   'Recovery codes left: {count}': 'Übrige Notfallcodes: {count}',
   Regular: 'Stammgast',
+  'Remember me': 'Angemeldet bleiben',
   'Remove your picture': 'Bild entfernen',
   'Requests to our support': 'Anfragen an unsere Hilfe',
   'Reset your password': 'Passwort zurücksetzen',

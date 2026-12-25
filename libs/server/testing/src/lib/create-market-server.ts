@@ -1,4 +1,5 @@
 import fastify, { FastifyInstance } from 'fastify';
+import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { onTestFinished } from 'vitest';
 import { SourceRoutes } from '@marketplace/core/sources/util';
 import { sendError } from '@marketplace/server/http';
@@ -36,6 +37,8 @@ export interface MarketServerOptions {
   readonly prefix?: string;
   /** What comes with a module, where a test is about that. */
   readonly expandModules?: OpenMarketOptions['expandModules'];
+  /** How both markets do things, by domain. */
+  readonly rules?: MarketConfiguration['rules'];
 }
 
 /** What the real server shares between its parts. */
@@ -68,7 +71,7 @@ export async function createMarketServer(
   const start = (definition: MarketDefinition) =>
     openMarket(definition, { sourcesFor, expandModules, log: app.log });
   const markets = new Map(
-    madeUpMarkets(options.sources).map((one) => [
+    madeUpMarkets(options.sources, [], options.rules).map((one) => [
       one.configuration.market,
       start(one),
     ]),
@@ -115,6 +118,7 @@ export async function createMarketServer(
 export const madeUpMarkets = (
   sources?: SourceRoutes,
   modules: readonly string[] = [],
+  rules?: MarketConfiguration['rules'],
 ): MarketDefinition[] =>
   ['sneakers', 'homes'].map((market) => ({
     description: `Made up ${market}`,
@@ -124,6 +128,7 @@ export const madeUpMarkets = (
       name: market,
       modules: ['purchase/bag', ...modules],
       texts: { Bag: 'Basket' },
+      rules,
     },
     sources,
   }));

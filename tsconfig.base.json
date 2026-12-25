@@ -346,6 +346,9 @@
       "@marketplace/entities/collection/*": [
         "./libs/entities/collection/*/src/index.ts"
       ],
+      "@marketplace/entities/comment/*": [
+        "./libs/entities/comment/*/src/index.ts"
+      ],
       "@marketplace/entities/company/*": [
         "./libs/entities/company/*/src/index.ts"
       ],

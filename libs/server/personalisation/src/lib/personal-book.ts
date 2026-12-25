@@ -3,6 +3,7 @@ import {
   SettingDocument,
   Subjects,
 } from '@marketplace/core/configuration/util';
+import { type Storage, memoryStorage } from '@marketplace/toolkit/storage';
 import { firstGroups } from './first-groups';
 
 export interface Group {
@@ -31,14 +32,23 @@ interface Book {
 
 /** What one person has set for themselves. More is a mistake or an attack. */
 export const MOST_SUBJECTS = 100;
-const MOST_PEOPLE = 5000;
+const MOST_PEOPLE = 50_000;
 
 /**
  * Who belongs to which group, and what the market, the groups and people set,
- * for every market, in memory. A real one keeps it in a database.
+ * for every market. What people chose themselves is kept in `storage`.
+ *
+ * @param firstOf what people of a market have from the start, by their id
  */
 export class PersonalBook {
   private readonly books = new Map<string, Book>();
+
+  constructor(
+    private readonly storage: Storage = memoryStorage(),
+    private readonly firstOf: (
+      market: string,
+    ) => ReadonlyMap<string, Subjects> | undefined = () => undefined,
+  ) {}
 
   read(market: string): MarketBook {
     return this.bookOf(market);
@@ -105,11 +115,24 @@ export class PersonalBook {
     const next = changed(own, subject, values);
     if (Object.keys(next).length > MOST_SUBJECTS) return false;
     // Whoever saved last is at the end, so the oldest is the first to go.
-    book.people.delete(id);
-    if (Object.keys(next).length) book.people.set(id, next);
+    this.forget(market, id);
+    // Without anything left, somebody still doesn't get back what they started with.
+    if (Object.keys(next).length || this.firstOf(market)?.has(id)) {
+      book.people.set(id, next);
+      this.savedIn(market).set(id, next);
+    }
     const [oldest] = book.people.keys();
-    if (book.people.size > MOST_PEOPLE) book.people.delete(oldest);
+    if (book.people.size > MOST_PEOPLE) this.forget(market, oldest);
     return true;
+  }
+
+  private forget(market: string, id: string): void {
+    this.bookOf(market).people.delete(id);
+    this.savedIn(market).delete(id);
+  }
+
+  private savedIn(market: string) {
+    return this.storage.records<Subjects>(`${market}/personal`);
   }
 
   private bookOf(market: string): Book {
@@ -118,7 +141,10 @@ export class PersonalBook {
     const book: Book = {
       market: {},
       groups: [...firstGroups(market)],
-      people: new Map(),
+      people: new Map([
+        ...(this.firstOf(market) ?? []),
+        ...this.savedIn(market).entries(),
+      ]),
     };
     this.books.set(market, book);
     return book;

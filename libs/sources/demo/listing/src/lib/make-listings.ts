@@ -27,7 +27,6 @@ export function makeListings(
   demo: DemoStart,
   chance: Chance,
 ): readonly ListingRecord[] {
-  if (demo.own) return demo.own.listings;
   return demo.world.listings.map((listing, index) => {
     const {
       id,

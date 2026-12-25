@@ -26,6 +26,42 @@ describe('sessionRoutes', () => {
     expect(body).not.toContain('refresh-token');
   });
 
+  it('keeps somebody as long as they and the market want', async () => {
+    const server = await createSignInServer(sessionRoutes, {
+      'account/access': { rememberDays: 14 },
+    });
+    const ageFor = async (remember?: boolean) => {
+      const client = server.visitor();
+      await client.get('/api/session');
+      const { cookies } = await client.post('/api/session', {
+        email: 'ada@example.com',
+        password: 'demo',
+        remember,
+      });
+      return cookies.find(({ name }) => name === 'session')?.maxAge;
+    };
+
+    expect(await ageFor(true)).toBe(14 * 24 * 60 * 60);
+    // Gone when the browser closes.
+    expect(await ageFor(false)).toBeUndefined();
+    expect(await ageFor()).toBe(12 * 60 * 60);
+  });
+
+  it('decides itself how long, whatever a browser asks for', async () => {
+    const client = (await createSignInServer(sessionRoutes)).visitor();
+    await client.get('/api/session');
+
+    const { cookies } = await client.post('/api/session', {
+      email: 'ada@example.com',
+      password: 'demo',
+      remember: true,
+    });
+
+    expect(cookies.find(({ name }) => name === 'session')?.maxAge).toBe(
+      12 * 60 * 60,
+    );
+  });
+
   it('gives a session that scripts and other sites get nothing out of', async () => {
     const client = (await createSignInServer(sessionRoutes)).visitor();
 

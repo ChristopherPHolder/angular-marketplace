@@ -2,7 +2,7 @@ import fastify, { FastifyInstance, FastifyServerOptions } from 'fastify';
 import { ApiOptions, api } from './api';
 import { setSecurityHeaders } from '@marketplace/server/http';
 import { OpenMarket } from '@marketplace/server/open-market';
-import { oldAddressesIn, serveMarketFiles } from './markets/own-records';
+import { oldAddressesIn, serveMarketFiles } from './markets/market-folder';
 import { OldAddresses } from './old-addresses';
 import { PagesOptions, servePages } from './pages';
 
