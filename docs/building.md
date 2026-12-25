@@ -14,7 +14,7 @@ npm run libraries -- --check                # change nothing, fail if something 
 
 It never touches `src` once that exists. It fails when code imports a library that the map doesn't allow. `toolkit` and `design-system` are free to use everywhere above them, so the map doesn't list those imports.
 
-A part with `origin:generated` in its `README.md` has code written by the generator. Remove that line before changing it by hand, or your changes are overwritten.
+A part with `origin:generated` in the first line of its `src/index.ts` has code written by the generator. Remove that line before changing it by hand, or your changes are overwritten.
 
 ## Rules for the code
 
@@ -123,5 +123,5 @@ npx prettier --write libs/design-system/button
 - **Commit continuously, one topic per commit**, as soon as it passes its checks: one component family, one layout, one server plugin, one domain. If the message needs an "and", it is probably two commits.
 - Generated code is committed apart from the generator that wrote it, one domain, entity or source at a time.
 - Commit only your own folders: `git add libs/x && git commit -m "feat: …" -- libs/x`. If git says the index is locked, wait a second and try again.
-- Run `npm run libraries` before committing, so `package.json` and `project.json` match the code.
+- Run `npm run libraries` before committing, so `project.json` and the registrations match the code.
 - Never use `git stash`, `git reset`, `git checkout <file>` or `git add -A`: they touch other people's work.

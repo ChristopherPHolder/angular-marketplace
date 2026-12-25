@@ -37,7 +37,7 @@ Arrows are imports. A layer may import itself and every layer below it, never on
 
 ## Libraries and their parts
 
-**An area is one library**, such as `libs/purchase`. The two largest, `selling` and `studio`, have one per domain instead. An entity, a mechanism of the core and an outside system are one library each. The design system, the toolkit, the fields, the layouts, the interactions, the shell and the server are one each as well. That makes 162, and each is built, tested and linted in one go.
+**An area is one library**, such as `libs/purchase`. The two largest, `selling` and `studio`, have one per domain instead. An entity, a mechanism of the core and an outside system are one library each. The design system, the toolkit, the fields, the layouts, the interactions, the shell and the server are one each as well. That makes 162, and each is tested and linted in one go.
 
 **A library has parts**, in folders by domain and then by type, page or widget. Each part has an entry point of its own and is imported by its own path: `@marketplace/purchase/bag/data-access`. So a widget still loads on its own, and a part's `src/index.ts` is all the others see of it. [Decision 28](decisions/0028-one-library-per-area.md) has the reasons and the numbers.
 
@@ -177,7 +177,6 @@ The rules are the `depConstraints` in [`eslint.config.mjs`](../eslint.config.mjs
 - circular dependencies between libraries
 - a relative import into another library, instead of its `@marketplace/...` path
 - an npm package that isn't in `package.json`
-- `peerDependencies` out of step with a library's imports
 - reading the user agent, or a variable that all visitors on the server would share
 
 That no code of the server ends up in what visitors download is also checked after a build, in [`browser-files.test.mjs`](../apps/marketplace/ssr-tests/browser-files.test.mjs).
@@ -208,7 +207,7 @@ The scripts know this rule from the plan and create the right files. Don't use N
 
 ## When to split
 
-**A library**, when it is too large for one team or takes too long to build and test: `"split": true` makes an area one library per domain. `npm run libraries` says when, at 20,000 lines, and CI fails until it is done. More libraries aren't faster by themselves, because each one starts all the tools again.
+**A library**, when it is too large for one team or takes too long to test: `"split": true` makes an area one library per domain. `npm run libraries` says when, at 20,000 lines, and CI fails until it is done. More libraries aren't faster by themselves, because each one starts all the tools again.
 
 **A part**, when visitors shouldn't download both halves at once, or when one half is for others and the rest is private. Keep together what always changes together: a list and its detail page can share a feature, with [one line in the plan](decisions/0026-the-app-is-a-shell.md#pages-that-change-together).
 
@@ -221,7 +220,7 @@ We follow it in most things: folders by business domain and not by type, a shell
 | Nx says                                                                                                                                                                                          | What we do                                                                                                                                                     |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | "You should not just go and create a library for each component. That's probably too much." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications))         | We follow it since we measured what it costs: [decision 28](decisions/0028-one-library-per-area.md). The whole design system is one library, and so is an area |
-| The time saved "may not warrant using incremental builds with Esbuild for Angular" ([Incremental builds](https://nx.dev/docs/kb/setup-incremental-builds-angular.md))                            | They are right, so building from source is [our default](builds.md).                                                                                           |
+| The time saved "may not warrant using incremental builds with Esbuild for Angular" ([Incremental builds](https://nx.dev/docs/kb/setup-incremental-builds-angular.md))                            | They are right, so we [build from source](builds.md).                                                                                                          |
 | "Keep the number of library types low", with four of them as the example ([Dependency rules](https://nx.dev/docs/kb/project-dependency-rules.md))                                                | **We have ten.** Each stops an import that the others would let through, see [decision 26](decisions/0026-the-app-is-a-shell.md#fewer-types-of-library)        |
 | "A common mistake is to think too much about the ideal end goal and prepare things 'just in case'." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications)) | We follow it, with a check for libraries nobody uses. The first version of our plan didn't                                                                     |
 | "Don't split what always changes together." ([Project size](https://nx.dev/docs/kb/project-size.md))                                                                                             | We follow it: an area is one library                                                                                                                           |

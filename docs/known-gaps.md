@@ -1,6 +1,6 @@
 # Known gaps
 
-What the demo doesn't do, or not well. We stopped adding to it on December 23, 2026. Whole features that wait are in [Later](later.md).
+What the app doesn't do, or not well. Whole features that wait are in [Later](later.md).
 
 ## Kept only in memory
 

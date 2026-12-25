@@ -1,6 +1,6 @@
 # 28. One library per area
 
-Status: accepted. Replaces the size of libraries from [13](0013-size.md), and changes [4](0004-incremental-builds-without-webpack.md) and [26](0026-the-app-is-a-shell.md).
+Status: accepted. Changes [26](0026-the-app-is-a-shell.md). [31](0031-one-build-from-source.md) removed the builds of single libraries.
 
 ## Context
 
@@ -29,8 +29,7 @@ That makes 162. The plan says so in `"libraries"` and `"split"` of [`map.json`](
 - `npm run libraries` checks what the parts use of each other, because ESLint only sees libraries.
 - `npm run libraries` fails, on CI too, when an area grows beyond 20,000 lines without being split, or is split with less than 15,000. Tests don't count.
 - `tsconfig.base.json` has one path per library, with a `*` for its parts. TypeScript goes through that list again and again.
-- A library is only rebuilt when [the types it uses change](0021-rebuild-only-when-types-change.md).
-- **`build` and `serve` compile everything from source.** `build-incremental` and `serve-incremental` build the libraries first, for whoever wants to compare.
+- **`build` and `serve` compile everything from source.**
 
 ## Consequences
 

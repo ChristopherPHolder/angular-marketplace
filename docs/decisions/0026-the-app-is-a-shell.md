@@ -52,8 +52,7 @@ What a market names, such as widgets, layouts and sources, is checked by tests o
 
 ## Where we differ from Nx, on purpose
 
-- **One library per component of the design system.** _Not any more, see [28](0028-one-library-per-area.md)._ Nx says: "You should not just go and create a library for each component. That's probably too much." For most teams it is. We measure what incremental builds do with many small libraries, and the design system is what most of them depend on.
-- **Buildable libraries with esbuild.** Nx says that the time saved "may not warrant using incremental builds with Esbuild for Angular". That is the question this repo is for, so [both ways of building](../builds.md) keep working, and we compare them.
+- **One library per component of the design system.** _Not any more, see [28](0028-one-library-per-area.md)._ Nx says: "You should not just go and create a library for each component. That's probably too much." For most teams it is.
 
 ## Consequences
 

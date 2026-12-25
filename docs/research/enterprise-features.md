@@ -22,7 +22,7 @@ Notes for growing [the plan](../map.md), from public pages read through web sear
 
 ## From what we already planned
 
-`shipping-desk`, `insurance`, `rentals`, `wholesale` and `helpdesk` are the areas [Growth](../growth.md) named for when the plan falls short. `cross-border`, `projects`, `facilities`, `quality`, `sustainability`, `treasury` and `field-service` are ordinary work of a company that sells and ships goods. We didn't research these.
+`shipping-desk`, `insurance`, `rentals`, `wholesale` and `helpdesk` were planned from the start. `cross-border`, `projects`, `facilities`, `quality`, `sustainability`, `treasury` and `field-service` are ordinary work of a company that sells and ships goods. We didn't research these.
 
 ## What we don't take
 
