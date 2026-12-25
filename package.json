@@ -19,6 +19,7 @@
     "@angular/platform-server": "~22.3.0",
     "@angular/router": "~22.3.0",
     "@angular/ssr": "~22.3.0",
+    "@fastify/compress": "^9.4.3",
     "@fastify/cookie": "^11.1.6",
     "@fastify/static": "^11.0.0",
     "fastify": "^5.12.10",

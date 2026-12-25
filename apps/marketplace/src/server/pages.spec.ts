@@ -3,9 +3,12 @@ import { onTestFinished } from 'vitest';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { brotliDecompressSync } from 'node:zlib';
 import { createServer } from './create-server';
 
-describe('servePages', () => {
+const LONG_FILE = 'asset'.repeat(500);
+
+describe('pages', () => {
   it('keeps files with a hash in their name for a year, and others for an hour', async () => {
     const app = await setup();
 
@@ -59,6 +62,22 @@ describe('servePages', () => {
     expect([missing.statusCode, written.statusCode]).toEqual([404, 404]);
   });
 
+  it('sends pages and files packed to browsers that can unpack them', async () => {
+    const app = await setup();
+    const headers = { 'accept-encoding': 'gzip, br' };
+
+    const page = await app.inject({ url: `/${'long'.repeat(500)}`, headers });
+    const file = await app.inject({ url: '/assets/long-ABCD1234.js', headers });
+
+    for (const { headers, rawPayload } of [page, file]) {
+      expect(headers['content-encoding']).toBe('br');
+      expect(headers['vary']).toMatch(/accept-encoding/i);
+      expect(rawPayload.length).toBeLessThan(200);
+    }
+    expect(page.headers['vary']).toContain('Cookie');
+    expect(brotliDecompressSync(file.rawPayload).toString()).toBe(LONG_FILE);
+  });
+
   it('answers when a page breaks, and nobody keeps that', async () => {
     const app = await setup();
 
@@ -74,6 +93,7 @@ async function setup() {
   await writeFile(join(files, 'chunk-ABCD1234.js'), 'chunk');
   await mkdir(join(files, 'assets'));
   await writeFile(join(files, 'assets/index-xc_ZG-Yc.js'), 'asset');
+  await writeFile(join(files, 'assets/long-ABCD1234.js'), LONG_FILE);
   await writeFile(join(files, 'favicon.ico'), 'icon');
   await mkdir(join(files, 'media'));
   const app = createServer({
@@ -81,11 +101,12 @@ async function setup() {
     sourcesFor: () => [],
     pages: {
       files,
-      draw: async ({ url }, response) => {
-        if (url === '/nowhere') return false;
+      draw: async ({ url }) => {
+        if (url === '/nowhere') return null;
         if (url === '/broken') throw new Error('This page broke');
-        response.end(`Page ${url}`);
-        return true;
+        return new Response(`Page ${url}`, {
+          headers: { 'Content-Type': 'text/html' },
+        });
       },
     },
   });
