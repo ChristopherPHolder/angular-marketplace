@@ -1,82 +1,95 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AudiencesStore } from '@marketplace/personalization/audiences/data-access';
+import { SEGMENT_VIEWS } from '@marketplace/entities/segment/ui';
 
-/**
- * Groups of visitors with something in common.
- * Only for people with `personalization.audiences.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Groups of visitors with something in common. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('personalization/audiences'),
-      permissionGuard('personalization.audiences.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Audiences',
-        resolve: { page: pageLayout('personalization/audiences/audiences') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/audiences/feature-audiences'
-            )
-          ).AudiencesPage,
-      },
-      {
-        path: 'audience/:id',
-        title: 'Audience',
-        resolve: { page: pageLayout('personalization/audiences/audience') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/audiences/feature-audience'
-            )
-          ).AudiencePage,
-      },
-      {
-        path: 'define-an-audience',
-        title: 'Define an audience',
-        resolve: {
-          page: pageLayout('personalization/audiences/define-an-audience'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/audiences/feature-define-an-audience'
-            )
-          ).DefineAnAudiencePage,
-      },
-      {
-        path: 'audience-sizes',
-        title: 'Audience sizes',
-        resolve: {
-          page: pageLayout('personalization/audiences/audience-sizes'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/audiences/feature-audience-sizes'
-            )
-          ).AudienceSizesPage,
-      },
-      {
-        path: 'combine-audiences',
-        title: 'Combine audiences',
-        resolve: {
-          page: pageLayout('personalization/audiences/combine-audiences'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/audiences/feature-combine-audiences'
-            )
-          ).CombineAudiencesPage,
-      },
-    ],
+    domain: 'personalization/audiences',
+    access: 'permission',
+    store: AudiencesStore,
+    views: SEGMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'audiences',
+      title: 'Audiences',
+      intro: 'Every group and its size.',
+    },
+    {
+      page: 'detail',
+      name: 'audience',
+      title: 'Audience',
+    },
+    {
+      page: 'create',
+      name: 'define-an-audience',
+      title: 'Define an audience',
+      intro: 'Describe who belongs, in conditions.',
+      submit: 'Save the audience',
+      done: 'The audience is saved and being counted.',
+    },
+    {
+      page: 'overview',
+      name: 'audience-sizes',
+      title: 'Audience sizes',
+      intro: 'Which groups grow, shrink or stand empty.',
+    },
+    {
+      page: 'ask',
+      name: 'combine-audiences',
+      title: 'Combine audiences',
+      intro: 'Join, overlap or subtract two groups.',
+      submit: 'Combine them',
+      done: 'The new audience is being counted.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Groups',
+          schema: {
+            fields: [
+              {
+                name: 'firstAudience',
+                label: 'First audience',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'secondAudience',
+                label: 'Second audience',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'how',
+                label: 'How',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Either of them',
+                  'Both of them',
+                  'First without second',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Result',
+          schema: {
+            fields: [
+              {
+                name: 'nameNewAudience',
+                label: 'Name of the new audience',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

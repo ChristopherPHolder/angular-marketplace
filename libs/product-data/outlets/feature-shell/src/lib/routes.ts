@@ -1,45 +1,67 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { OutletsStore } from '@marketplace/product-data/outlets/data-access';
 
-/**
- * Where product data goes.
- * Only for people with `product-data.outlets.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [
-      moduleGuard('product-data/outlets'),
-      permissionGuard('product-data.outlets.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Where items appear',
-        resolve: {
-          page: pageLayout('product-data/outlets/where-items-appear'),
+/** Where product data goes. */
+export const routes = pagesOf(
+  { domain: 'product-data/outlets', access: 'permission', store: OutletsStore },
+  [
+    {
+      page: 'own-list',
+      name: 'where-items-appear',
+      title: 'Where items appear',
+      intro: 'Shops and feeds that receive your items.',
+      columns: [
+        { name: 'place', label: 'Place', type: 'text' },
+        { name: 'items', label: 'Items', type: 'number' },
+        { name: 'errors', label: 'Errors', type: 'number' },
+        { name: 'lastSent', label: 'Last sent', type: 'date' },
+        { name: 'on', label: 'On', type: 'yes' },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'outlet-rules',
+      title: 'Outlet rules',
+      intro: 'Rules keep unfinished items out of the shop.',
+      submit: 'Save the rules',
+      done: 'Saved. The next update follows them.',
+      steps: [
+        {
+          name: 'Quality',
+          schema: {
+            fields: [
+              {
+                name: 'smallestCompletenessPercent',
+                label: 'Smallest completeness in percent',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 100,
+              },
+              {
+                name: 'onlyPicture',
+                label: 'Only with a picture',
+                type: 'yes-no',
+              },
+            ],
+          },
         },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/outlets/feature-where-items-appear'
-            )
-          ).WhereItemsAppearPage,
-      },
-      {
-        path: 'outlet-rules',
-        title: 'Outlet rules',
-        resolve: { page: pageLayout('product-data/outlets/outlet-rules') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/outlets/feature-outlet-rules'
-            )
-          ).OutletRulesPage,
-      },
-    ],
-  },
-];
+        {
+          name: 'Timing',
+          schema: {
+            fields: [
+              {
+                name: 'often',
+                label: 'How often?',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Every hour', 'Every night', 'By hand']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

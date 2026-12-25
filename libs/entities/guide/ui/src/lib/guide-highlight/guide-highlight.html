@@ -1,8 +1,6 @@
-<div class="highlight">
-  @if (guide().startsAt; as startsAt) {
-    <span class="line good"
-      ><ds-icon name="calendar" [size]="18" /> {{ startsAt | date }} ·
-      {{ guide().place }}</span
-    >
-  }
-</div>
+@if (guide().startsAt; as startsAt) {
+  <span class="line good"
+    ><ds-icon name="calendar" [size]="18" /> {{ startsAt | date }} ·
+    {{ guide().place }}</span
+  >
+}

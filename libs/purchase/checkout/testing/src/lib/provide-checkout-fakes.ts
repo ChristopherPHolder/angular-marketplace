@@ -5,7 +5,7 @@ import {
   provideEnvironmentInitializer,
 } from '@angular/core';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import { Address } from '@marketplace/entities/address/model';
@@ -53,28 +53,19 @@ export function provideCheckoutFakes(
     provideMarket({ market: 'wheels', name: 'Wheels' }),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
     provideOrderRepositoryFake(),
     provideAddressRepositoryFake(),
     provideListingRepositoryFake(),
     provideOfferRepositoryFake(),
     providePaymentRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(OrderRepositoryFake).setOrders(seed.orders ?? orderMother.list(5));
-      inject(AddressRepositoryFake).setAddresses(
+      inject(OrderRepositoryFake).set(seed.orders ?? orderMother.list(5));
+      inject(AddressRepositoryFake).set(
         seed.addresses ?? addressMother.list(5),
       );
-      inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
-      );
-      inject(OfferRepositoryFake).setOffers(seed.offers ?? []);
+      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
+      inject(OfferRepositoryFake).set(seed.offers ?? []);
     }),
   ]);
 }

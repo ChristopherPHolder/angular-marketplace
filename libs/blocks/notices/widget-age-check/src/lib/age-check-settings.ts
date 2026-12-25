@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readAgeCheckOptions } from './age-check-options';
 
 /** What the studio asks about “Age check”. */
-export const agecheckSettings = widgetSettings(readAgeCheckOptions, [
+export const ageCheckSettings = widgetSettings(readAgeCheckOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'Text below it', type: 'text' },
   {

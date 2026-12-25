@@ -3,19 +3,13 @@ import { Words } from '../words';
 /** What the area `finance` says, in German. */
 export const finance: Words = {
   Accounts: 'Konten',
+  'All tax returns': 'Alle Steuererklärungen',
   'Entries: highest first': 'Buchungen: absteigend',
   'Every account with its balance.': 'Jedes Konto mit seinem Saldo.',
   'Ledger account': 'Sachkonto',
   'Ledger accounts': 'Sachkonten',
   Lock: 'Sperren',
-  'More accounts in the books': 'Weitere Konten in der Buchhaltung',
-  'New accounts in the books show up here by themselves.':
-    'Neue Konten in der Buchhaltung erscheinen hier von selbst.',
-  'No accounts in the books yet': 'Noch keine Konten in der Buchhaltung',
   'There are no accounts': 'Es gibt keine Konten',
-  'We couldn’t load the accounts in the books':
-    'Die Konten der Buchhaltung konnten nicht geladen werden',
-  'What it is for, and what is on it.': 'Wofür es da ist und was darauf liegt.',
   'Ask the customer': 'Kunden fragen',
   'Bank transactions': 'Bankumsätze',
   'Day it arrived': 'Eingangstag',
@@ -41,8 +35,6 @@ export const finance: Words = {
   'Plan a budget': 'Budget planen',
   'Say for whom, how much, and when to warn.':
     'Geben Sie an, für wen, wie viel und wann gewarnt wird.',
-  'What was planned, what is spent, and who watches over it.':
-    'Was geplant war, was ausgegeben ist und wer darüber wacht.',
   'Book an entry': 'Buchung erfassen',
   'Every entry, the newest first. Drafts wait to be posted.':
     'Jede Buchung, die neueste zuerst. Entwürfe warten auf die Verbuchung.',
@@ -51,8 +43,6 @@ export const finance: Words = {
   Ledger: 'Hauptbuch',
   'Ledger entry': 'Buchung',
   'Nothing is booked yet': 'Noch nichts gebucht',
-  'One line in the books, with its account and receipt.':
-    'Eine Zeile in den Büchern, mit Konto und Beleg.',
   'Say what it was for, which side it goes on, and when.':
     'Geben Sie an, wofür, auf welcher Seite und wann.',
   'Anything to remember': 'Etwas zum Merken',
@@ -96,8 +86,6 @@ export const finance: Words = {
   'Open invoice': 'Offene Rechnung',
   'Open invoices': 'Offene Rechnungen',
   'Overdue invoices': 'Überfällige Rechnungen',
-  'What it is for, when it is due, and what happened so far.':
-    'Wofür sie ist, wann sie fällig ist und was bisher passiert ist.',
   'Who owes what, and since when.': 'Wer was schuldet und seit wann.',
   'Account balance': 'Kontostand',
   'Asking kindly for money that is late.':

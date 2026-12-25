@@ -1,43 +1,71 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { WinBackStore } from '@marketplace/customers/win-back/data-access';
 
-/**
- * Customers who stopped coming.
- * Only for people with `customers.win-back.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [
-      moduleGuard('customers/win-back'),
-      permissionGuard('customers.win-back.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Customers at risk',
-        resolve: { page: pageLayout('customers/win-back/customers-at-risk') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/customers/win-back/feature-customers-at-risk'
-            )
-          ).CustomersAtRiskPage,
-      },
-      {
-        path: 'win-a-customer-back',
-        title: 'Win a customer back',
-        resolve: { page: pageLayout('customers/win-back/win-a-customer-back') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/customers/win-back/feature-win-a-customer-back'
-            )
-          ).WinACustomerBackPage,
-      },
-    ],
-  },
-];
+/** Customers who stopped coming. */
+export const routes = pagesOf(
+  { domain: 'customers/win-back', access: 'permission', store: WinBackStore },
+  [
+    {
+      page: 'own-list',
+      name: 'customers-at-risk',
+      title: 'Customers at risk',
+      intro: 'Once regulars, quiet for a while.',
+      columns: [
+        { name: 'customer', label: 'Customer', type: 'text' },
+        { name: 'lastOrder', label: 'Last order', type: 'date' },
+        { name: 'orders', label: 'Orders', type: 'number' },
+        { name: 'value', label: 'Value', type: 'number' },
+        { name: 'contacted', label: 'Contacted', type: 'yes' },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'win-a-customer-back',
+      title: 'Win a customer back',
+      intro: 'Say something true and personal, not a mass offer.',
+      submit: 'Send it',
+      done: 'Sent. We tell you if they come back.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Who',
+          schema: {
+            fields: [
+              {
+                name: 'customer',
+                label: 'Customer',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'What',
+          schema: {
+            fields: [
+              {
+                name: 'offer',
+                label: 'What do you offer?',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'A voucher',
+                  'Free delivery',
+                  'Just hello',
+                ]),
+              },
+              {
+                name: 'message',
+                label: 'Your message',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

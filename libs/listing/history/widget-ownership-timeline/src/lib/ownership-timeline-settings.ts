@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readOwnershipTimelineOptions } from './ownership-timeline-options';
 
 /** What the studio asks about “Ownership timeline”. */
-export const ownershiptimelineSettings = widgetSettings(
+export const ownershipTimelineSettings = widgetSettings(
   readOwnershipTimelineOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

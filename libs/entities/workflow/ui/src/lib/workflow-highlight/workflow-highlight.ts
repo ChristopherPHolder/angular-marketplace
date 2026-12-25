@@ -7,12 +7,11 @@ import {
 import { Icon } from '@marketplace/design-system/icon';
 import { Workflow, hoursSaved } from '@marketplace/entities/workflow/model';
 
-/** What people look for in a workflow. Every larger view has it in it. */
+/** What people look for in a workflow. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-workflow-highlight',
   imports: [DatePipe, Icon, NumberPipe, TextPipe],
   templateUrl: './workflow-highlight.html',
-  styleUrl: './workflow-highlight.scss',
 })
 export class WorkflowHighlight {
   readonly workflow = input.required<Workflow>();

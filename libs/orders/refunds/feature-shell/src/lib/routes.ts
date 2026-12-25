@@ -1,34 +1,24 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * Getting money back.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('orders/refunds'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Refunds',
-        resolve: { page: pageLayout('orders/refunds/refunds') },
-        loadComponent: async () =>
-          (await import('@marketplace/orders/refunds/feature-refunds'))
-            .RefundsPage,
-      },
-      {
-        path: 'refund/:id',
-        title: 'Refund',
-        resolve: { page: pageLayout('orders/refunds/refund') },
-        loadComponent: async () =>
-          (await import('@marketplace/orders/refunds/feature-refund'))
-            .RefundPage,
-      },
-    ],
-  },
-];
+/** Getting money back. */
+export const routes = pagesOf(
+  { domain: 'orders/refunds', access: 'signed-in' },
+  [
+    {
+      page: 'own',
+      name: 'refunds',
+      title: 'Refunds',
+      load: async () =>
+        (await import('@marketplace/orders/refunds/feature-refunds'))
+          .RefundsPage,
+    },
+    {
+      page: 'own',
+      name: 'refund',
+      title: 'Refund',
+      needsId: true,
+      load: async () =>
+        (await import('@marketplace/orders/refunds/feature-refund')).RefundPage,
+    },
+  ],
+);

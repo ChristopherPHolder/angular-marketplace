@@ -1,13 +1,13 @@
-@if (reviews.hasValue()) {
-  @if (!reviews.value().items.length) {
-    <ds-empty-state
-      [heading]="'Nobody has reviewed this yet' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="reviews"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="reviews.hasValue() && !reviews.value().items.length"
+  empty="Nobody has reviewed this yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the reviews"
+  like="bar"
+>
+  <ng-template>
     @switch (design) {
       @case ('breakdown') {
         <listing-rating-summary-breakdown [summary]="summary()" />
@@ -16,12 +16,5 @@
         <listing-rating-summary-stars [summary]="summary()" />
       }
     }
-  }
-} @else if (reviews.error()) {
-  <core-error-message
-    message="We couldn’t load the reviews"
-    (retry)="reviews.reload()"
-  />
-} @else {
-  <ds-loading-state like="bar" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

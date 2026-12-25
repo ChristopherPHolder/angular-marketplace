@@ -9,6 +9,35 @@ interface Shelf {
 }
 
 describe(demoSource, () => {
+  it('finds them in the order asked for, and leaves out what is missing', async () => {
+    const shelves = setup();
+    await shelves.create({ boxes: 1 });
+    await shelves.create({ boxes: 2 });
+
+    const found = await shelves.find(['demo:2', '1', 'demo:9999']);
+
+    expect(found.map(({ id }) => id)).toEqual(['demo:2', 'demo:1']);
+  });
+
+  it('forgets what was removed', async () => {
+    const shelves = setup();
+    const { id } = await shelves.create({ boxes: 2 });
+
+    await shelves.remove(id);
+
+    await expect(shelves.remove(id)).rejects.toMatchObject({ status: 404 });
+  });
+
+  it('refuses a step that makes no sense', async () => {
+    const shelves = setup();
+    const { id } = await shelves.create({ status: 'full' });
+
+    await expect(shelves.change(id, { status: 'open' })).rejects.toMatchObject({
+      status: 409,
+      message: "This shelf is full and can't become open",
+    });
+  });
+
   it('says why something can’t be like this, and leaves it as it was', async () => {
     const shelves = setup();
     const { id } = await shelves.create({ boxes: 2 });
@@ -42,14 +71,17 @@ describe(demoSource, () => {
 function setup() {
   const table = new DemoTable<Shelf>([]);
   return demoSource<Shelf, Partial<Shelf>, Shelf>({
-    label: 'shelf',
+    kind: {
+      label: 'Shelf',
+      canBecome: ({ status }, next) => status === next || next === 'full',
+      select: (items, { page = 1, pageSize = 24 }: ListRequest = {}) => ({
+        items,
+        total: items.length,
+        page,
+        pageSize,
+      }),
+    },
     table,
-    select: (items, { page = 1, pageSize = 24 }: ListRequest = {}) => ({
-      items,
-      total: items.length,
-      page,
-      pageSize,
-    }),
     begin: (draft, id) => ({ status: 'open', boxes: 0, ...draft, id }),
     settle: (item) => item,
     problem: (after, before) => {

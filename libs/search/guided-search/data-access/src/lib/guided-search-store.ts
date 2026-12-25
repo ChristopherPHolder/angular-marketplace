@@ -1,121 +1,20 @@
-import {
-  ResourceRef,
-  Service,
-  Signal,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import {
-  ApiClient,
-  ListRequest,
-  Page,
-  reloadOn,
-} from '@marketplace/core/api/util';
-import { MarketStore } from '@marketplace/core/configuration/util';
-import { CategoryLoader } from '@marketplace/entities/category/data-access';
-import { Category } from '@marketplace/entities/category/model';
+import { Service, inject } from '@angular/core';
+import { KindStore, moreOf, oneOf } from '@marketplace/core/kinds/data-access';
+import { Listing, ListingDraft } from '@marketplace/entities/listing/model';
 import {
   ListingLoader,
   ListingRepository,
 } from '@marketplace/entities/listing/data-access';
-import { Listing, ListingDraft } from '@marketplace/entities/listing/model';
 import { FiltersStore } from '@marketplace/search/filters/data-access';
-
-/** What became of a form somebody sent. */
-export interface SentForm {
-  readonly id: string;
-  readonly kind: string;
-  readonly about?: string;
-  readonly answers: Readonly<Record<string, unknown>>;
-  readonly status: string;
-  readonly sentAt: string;
-}
+import { CategoryLoader } from '@marketplace/entities/category/data-access';
 
 /** A few questions instead of a search field. */
 @Service()
-export class GuidedSearchStore {
-  private readonly listingsLoader = inject(ListingLoader);
-  private readonly categoriesLoader = inject(CategoryLoader);
-  private readonly repository = inject(ListingRepository);
-  private readonly api = inject(ApiClient);
-  private readonly market = inject(MarketStore);
-  private readonly filters = inject(FiltersStore);
-  private readonly version = signal(0);
-
-  /** Listings, a page at a time. Loads again when something changed here, and nothing while there is no request. */
-  list(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Listing> | undefined> {
-    const found = this.listingsLoader.list(request);
-    return reloadOn(found, this.version);
-  }
-
-  one(id: () => string | undefined): ResourceRef<Listing | undefined> {
-    return this.listingsLoader.one(id);
-  }
-
-  /** How many there are, such as `count({ status: 'draft' })`. */
-  count(
-    filters: Readonly<Record<string, string>> = {},
-  ): Signal<number | undefined> {
-    const page = this.list(() => ({ filters, pageSize: 1 }));
-    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
-  }
-
-  async publish(draft: ListingDraft): Promise<Listing> {
-    const listing = await this.repository.create(draft);
-    this.refresh();
-    return listing;
-  }
-
-  async change(id: string, changes: Partial<ListingDraft>): Promise<Listing> {
-    const listing = await this.repository.change(id, changes);
-    this.refresh();
-    return listing;
-  }
-
-  async remove(ids: Iterable<string>): Promise<void> {
-    await Promise.all([...ids].map((id) => this.repository.remove(id)));
-    this.refresh();
-  }
-
-  /** Lists that are open load again, also where this one leaves traces. */
-  refresh(): void {
-    this.version.update((version) => version + 1);
-    this.filters.refresh();
-  }
-
-  categories(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Category> | undefined> {
-    return this.categoriesLoader.list(request);
-  }
-
-  category(id: () => string | undefined): ResourceRef<Category | undefined> {
-    return this.categoriesLoader.one(id);
-  }
-
-  /**
-   * Sends what somebody filled in.
-   *
-   * @param what the form, such as `help-me-choose`
-   * @param about the id of what it is about, if anything
-   */
-  async send(
-    what: string,
-    answers: Readonly<Record<string, unknown>>,
-    about?: string,
-  ): Promise<SentForm> {
-    const sent = await this.api.post<SentForm>(
-      `markets/${this.market.configuration().market}/requests`,
-      {
-        kind: `search/guided-search/${what}`,
-        about,
-        answers,
-      },
-    );
-    this.refresh();
-    return sent;
-  }
+export class GuidedSearchStore extends KindStore<Listing, ListingDraft> {
+  protected readonly domain = 'search/guided-search';
+  protected readonly loader = inject(ListingLoader);
+  protected readonly repository = inject(ListingRepository);
+  protected override readonly leavesTracesIn = [inject(FiltersStore)];
+  readonly categories = moreOf(CategoryLoader);
+  readonly category = oneOf(CategoryLoader);
 }

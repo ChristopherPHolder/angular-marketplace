@@ -2,11 +2,9 @@ import { Component, computed, inject } from '@angular/core';
 import { BudgetsStore } from '@marketplace/advertising/budgets/data-access';
 import { budgetShare } from '@marketplace/advertising/budgets/util';
 import { Goal } from '@marketplace/core/charts/ui';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   BudgetLeftOptions,
   readBudgetLeftOptions,
@@ -15,17 +13,18 @@ import {
 /** How much of its budget the running campaign has used. */
 @Component({
   selector: 'advertising-budget-left-widget',
-  imports: [EmptyState, ErrorMessage, Goal, LoadingState, TextPipe],
-  template: `@if (campaigns.hasValue()) {
-      @if (!campaigns.value().items.length) {
-        <ds-empty-state
-          [heading]="'No campaign is running' | text"
-          [level]="3"
-        />
-      } @else {
-        @if (!label) {
-          <h2>{{ options.title | text }}</h2>
-        }
+  imports: [Goal, TextPipe, WidgetFrame],
+  template: `
+    <core-widget-frame
+      [of]="campaigns"
+      [heading]="label ? '' : options.title"
+      [isEmpty]="campaigns.hasValue() && !campaigns.value().items.length"
+      empty="No campaign is running"
+      [whenEmpty]="options.whenEmpty"
+      failure="We couldn’t load the campaigns"
+      like="bar"
+    >
+      <ng-template>
         <core-goal
           [label]="options.title | text"
           [value]="value() ?? 0"
@@ -33,29 +32,14 @@ import {
           reached="used"
           open="left"
         />
-      }
-    } @else if (campaigns.error()) {
-      <core-error-message
-        message="We couldn’t load the campaigns"
-        (retry)="campaigns.reload()"
-      />
-    } @else {
-      <ds-loading-state like="bar" [label]="'Loading' | text" />
-    }`,
+      </ng-template>
+    </core-widget-frame>
+  `,
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((campaigns.hasValue() && !campaigns.value().items.length))`,
-  },
 })
 export class BudgetLeftWidget {
   private readonly widget = injectWidget<BudgetLeftOptions>();

@@ -8,6 +8,7 @@ export const customers: Words = {
   'Call list': 'Anrufliste',
   'How did it go?': 'Wie lief es?',
   'Log a call': 'Anruf protokollieren',
+  'People in it: highest first': 'Personen darin: höchste zuerst',
   'Plan a follow-up': 'Wiedervorlage planen',
   'Save the call': 'Anruf speichern',
   'Saved to their history.': 'Im Verlauf gespeichert.',
@@ -97,10 +98,7 @@ export const customers: Words = {
   'A name that says who is in it saves questions later.':
     'Ein Name, der sagt, wer darin ist, erspart später Fragen.',
   'Build a segment': 'Segment erstellen',
-  'More segments': 'Weitere Segmente',
-  'No segments yet': 'Noch keine Segmente',
   'People a month ago': 'Personen vor einem Monat',
-  'People in it: highest first': 'Personen darin: höchste zuerst',
   'Save the segment': 'Segment speichern',
   'Saved. It fills itself from now on.':
     'Gespeichert. Es füllt sich ab jetzt von selbst.',
@@ -108,7 +106,6 @@ export const customers: Words = {
   Segments: 'Segmente',
   'Size of segments': 'Größe der Segmente',
   'There are no segments yet': 'Es gibt noch keine Segmente',
-  'We couldn’t load the segments': 'Die Segmente konnten nicht geladen werden',
   'Which groups there are, and how big each one is.':
     'Welche Gruppen es gibt und wie groß jede ist.',
   'Customer timeline': 'Kundenverlauf',

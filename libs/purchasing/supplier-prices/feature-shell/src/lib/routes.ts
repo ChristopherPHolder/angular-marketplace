@@ -1,47 +1,33 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SupplierPricesStore } from '@marketplace/purchasing/supplier-prices/data-access';
+import { SUPPLIER_PRICE_VIEWS } from '@marketplace/entities/supplier-price/ui';
 
-/**
- * What suppliers ask.
- * Only for people with `purchasing.supplier-prices.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What suppliers ask. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('purchasing/supplier-prices'),
-      permissionGuard('purchasing.supplier-prices.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Supplier prices',
-        resolve: {
-          page: pageLayout('purchasing/supplier-prices/supplier-prices'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchasing/supplier-prices/feature-supplier-prices'
-            )
-          ).SupplierPricesPage,
-      },
-      {
-        path: 'compare-suppliers',
-        title: 'Compare suppliers',
-        resolve: {
-          page: pageLayout('purchasing/supplier-prices/compare-suppliers'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchasing/supplier-prices/feature-compare-suppliers'
-            )
-          ).CompareSuppliersPage,
-      },
-    ],
+    domain: 'purchasing/supplier-prices',
+    access: 'permission',
+    store: SupplierPricesStore,
+    views: SUPPLIER_PRICE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'supplier-prices',
+      title: 'Supplier prices',
+      intro: 'Every offer, with minimum amounts and delivery times.',
+    },
+    {
+      page: 'overview',
+      name: 'compare-suppliers',
+      title: 'Compare suppliers',
+      intro: 'Price, delivery time and reliability next to each other.',
+      notes: [
+        {
+          heading: 'Cheapest is not best',
+          text: 'A low price with a long wait can leave the shelf empty.',
+        },
+      ],
+    },
+  ],
+);

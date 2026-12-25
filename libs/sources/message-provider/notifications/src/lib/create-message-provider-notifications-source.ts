@@ -14,7 +14,7 @@ export function createMessageProviderNotificationsSource(
     async deliver(delivery) {
       const { to, by, message } = delivery;
       // The same message can come twice, and nobody wants to read it twice.
-      await account.send(
+      await account.deliver(
         toOutgoingMessage(delivery, market),
         `${message.id}/${by}/${to}`,
       );

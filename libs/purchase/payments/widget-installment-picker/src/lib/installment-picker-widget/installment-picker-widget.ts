@@ -1,42 +1,27 @@
 import { Component, computed, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import {
+  OfferedPlan,
+  PlanColumns,
+  PlanTable,
+} from '@marketplace/core/catalog/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { PaymentsStore } from '@marketplace/purchase/payments/data-access';
-import { InstallmentPickerColumns } from '../installment-picker-columns/installment-picker-columns';
 import {
   InstallmentPickerOptions,
   readInstallmentPickerOptions,
 } from '../installment-picker-options';
-import { InstallmentPickerPlan } from '../installment-picker-plan';
-import { InstallmentPickerTable } from '../installment-picker-table/installment-picker-table';
 
 /** What it costs a month, for who would rather pay in parts. */
 @Component({
   selector: 'purchase-installment-picker-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    InstallmentPickerColumns,
-    InstallmentPickerTable,
-    LoadingState,
-    TextPipe,
-  ],
+  imports: [PlanColumns, PlanTable, WidgetFrame],
   templateUrl: './installment-picker-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
 export class InstallmentPickerWidget {
   private readonly widget = injectWidget<InstallmentPickerOptions>();
@@ -48,7 +33,7 @@ export class InstallmentPickerWidget {
     this.widget.options,
   );
   protected readonly listing = this.store.listing(() => this.listingId);
-  protected readonly plans = computed((): readonly InstallmentPickerPlan[] => {
+  protected readonly plans = computed((): readonly OfferedPlan[] => {
     const amount = this.listing.hasValue()
       ? (this.listing.value()?.price.amount ?? 0)
       : 0;

@@ -1,14 +1,9 @@
-<ds-form-field
-  [label]="'Sizes' | text"
-  [help]="'They are sorted for you' | text"
->
-  <ds-tag-input
-    [label]="'Sizes' | text"
-    [removeLabel]="'Remove' | text"
-    [value]="settings().options ?? []"
-    (valueChange)="change({ options: $event })"
-  />
-</ds-form-field>
+<field-options-setting
+  label="Sizes"
+  help="They are sorted for you"
+  [value]="settings().options"
+  (changed)="change({ options: $event })"
+/>
 
 <div class="charts">
   @for (chart of charts; track chart.name) {
@@ -22,24 +17,4 @@
     </button>
   }
 </div>
-<ds-switch
-  labelFirst
-  [checked]="settings().required ?? false"
-  (checkedChange)="change({ required: $event })"
->
-  {{ 'Sellers have to fill it in' | text }}
-</ds-switch>
-<ds-switch
-  labelFirst
-  [checked]="settings().onCard ?? false"
-  (checkedChange)="change({ onCard: $event })"
->
-  {{ 'Show it on cards' | text }}
-</ds-switch>
-<ds-switch
-  labelFirst
-  [checked]="!!settings().filter"
-  (checkedChange)="change({ filter: $event ? 'list' : undefined })"
->
-  {{ 'Let people filter by it' | text }}
-</ds-switch>
+<field-usage-settings [settings]="settings()" (changed)="change($event)" />

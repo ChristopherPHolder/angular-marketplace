@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readLicenceCheckOptions } from './licence-check-options';
 
 /** What the studio asks about “Licence check”. */
-export const licencecheckSettings = widgetSettings(readLicenceCheckOptions, [
+export const licenceCheckSettings = widgetSettings(readLicenceCheckOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

@@ -1,54 +1,59 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface QuoteOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type QuoteStatus =
-  | 'requested'
-  | 'offered'
-  | 'accepted'
-  | 'declined'
-  | 'expired';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const QUOTE_STATUSES: readonly QuoteOption<QuoteStatus>[] = [
-  { value: 'requested', label: 'Requested', tone: 'neutral' },
-  { value: 'offered', label: 'Offered', tone: 'primary' },
-  { value: 'accepted', label: 'Accepted', tone: 'success' },
-  { value: 'declined', label: 'Declined', tone: 'danger' },
-  { value: 'expired', label: 'Expired', tone: 'neutral' },
-];
+export const QUOTE_STATUSES = [
+  {
+    value: 'requested',
+    label: 'Requested',
+    tone: 'neutral',
+    next: ['offered', 'declined'],
+    isOpen: true,
+  },
+  {
+    value: 'offered',
+    label: 'Offered',
+    tone: 'primary',
+    next: ['accepted', 'declined', 'expired'],
+    isOpen: true,
+    step: 'Offer it',
+  },
+  {
+    value: 'accepted',
+    label: 'Accepted',
+    tone: 'success',
+    next: [],
+    step: 'Accept',
+  },
+  {
+    value: 'declined',
+    label: 'Declined',
+    tone: 'danger',
+    next: [],
+    step: 'Decline',
+    isFinal: true,
+  },
+  {
+    value: 'expired',
+    label: 'Expired',
+    tone: 'neutral',
+    next: ['requested'],
+    step: 'Mark as expired',
+  },
+] as const satisfies readonly KindStatus[];
 
-export type QuoteKind =
-  | 'loan'
-  | 'insurance'
-  | 'transport'
-  | 'inspection'
-  | 'valuation'
-  | 'paperwork';
+export type QuoteStatus = ChoiceIn<typeof QUOTE_STATUSES>;
 
-export const QUOTE_KIND_OPTIONS: readonly QuoteOption<QuoteKind>[] = [
+export const QUOTE_KIND_OPTIONS = [
   { value: 'loan', label: 'Loan', tone: 'primary' },
   { value: 'insurance', label: 'Insurance', tone: 'success' },
   { value: 'transport', label: 'Transport', tone: 'neutral' },
   { value: 'inspection', label: 'Inspection', tone: 'neutral' },
   { value: 'valuation', label: 'Valuation', tone: 'neutral' },
   { value: 'paperwork', label: 'Paperwork', tone: 'neutral' },
-];
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `quoteOption(QUOTE_STATUSES, quote.status)`. */
-export function quoteOption<Value extends string>(
-  options: readonly QuoteOption<Value>[],
-  value: Value,
-): QuoteOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type QuoteKind = ChoiceIn<typeof QUOTE_KIND_OPTIONS>;

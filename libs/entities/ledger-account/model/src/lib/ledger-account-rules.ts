@@ -1,42 +1,4 @@
 import type { LedgerAccount } from './ledger-account';
-import type { LedgerAccountStatus } from './ledger-account-options';
-
-/** What to call one, in a list or a page title. */
-export function ledgerAccountTitle(ledgerAccount: LedgerAccount): string {
-  return ledgerAccount.name;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<
-  Record<LedgerAccountStatus, readonly LedgerAccountStatus[]>
-> = {
-  open: ['locked', 'closed'],
-  locked: ['open', 'closed'],
-  closed: [],
-};
-
-const OPEN: readonly LedgerAccountStatus[] = ['open', 'locked'];
-
-export function nextLedgerAccountStatuses({
-  status,
-}: Pick<LedgerAccount, 'status'>): readonly LedgerAccountStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canLedgerAccountBecome(
-  { status }: Pick<LedgerAccount, 'status'>,
-  next: LedgerAccountStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isLedgerAccountOpen({
-  status,
-}: Pick<LedgerAccount, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 /** Whether it counts towards profit and loss, not towards what is owned and owed. */
 export function isProfitAccount({

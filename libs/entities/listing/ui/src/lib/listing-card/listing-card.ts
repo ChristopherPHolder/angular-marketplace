@@ -1,17 +1,14 @@
 import { Component, booleanAttribute, input, output } from '@angular/core';
-
+import { KindLabel } from '@marketplace/core/kinds/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Card, CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
-import { Listing } from '@marketplace/entities/listing/model';
-import { MarketLink } from '@marketplace/core/navigation/ui';
+import { Listing, LISTING_KIND } from '@marketplace/entities/listing/model';
 import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
-
 import { ListingHighlight } from '../listing-highlight/listing-highlight';
-import { ListingLabel } from '../listing-label/listing-label';
-import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** Listing for a grid or a page. The slot `actions` is for buttons. */
 @Component({
@@ -20,9 +17,8 @@ import { ListingTitlePipe } from '../listing-title-pipe';
     Card,
     CardLink,
     Image,
+    KindLabel,
     ListingHighlight,
-    ListingLabel,
-    ListingTitlePipe,
     MarketLink,
     Opening,
   ],
@@ -30,6 +26,7 @@ import { ListingTitlePipe } from '../listing-title-pipe';
   styleUrl: './listing-card.scss',
 })
 export class ListingCard {
+  protected readonly listingKind = LISTING_KIND;
   readonly listing = input.required<Listing>();
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();

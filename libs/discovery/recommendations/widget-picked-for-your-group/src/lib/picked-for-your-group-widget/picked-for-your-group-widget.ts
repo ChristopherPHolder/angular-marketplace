@@ -24,7 +24,7 @@ import { PickedOptions, readPickedOptions, readPicks } from '../picked-options';
       like="carousel"
       [label]="picks().heading | text"
       link="listing/details"
-      [listings]="shown()"
+      [all]="shown()"
     />
   }`,
   styles: `

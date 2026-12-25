@@ -1,17 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import {
   LandingSeed,
   provideLandingFakes,
 } from '@marketplace/discovery/landing/testing';
-import { listingTitle } from '@marketplace/entities/listing/model';
+import { LISTING_KIND } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
   listingMother,
 } from '@marketplace/entities/listing/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { LandingPage } from '../landing-page/landing-page';
 
 describe(LandingPage, () => {
@@ -21,7 +21,7 @@ describe(LandingPage, () => {
     expect(
       (
         await screen.findAllByText(
-          listingTitle(listingMother.build({ id: 'demo:3' })),
+          LISTING_KIND.titleOf(listingMother.build({ id: 'demo:3' })),
         )
       ).length,
     ).toBeGreaterThan(0);
@@ -43,8 +43,11 @@ describe(LandingPage, () => {
     await userEvent.click(again);
 
     expect(
-      (await screen.findAllByText(listingTitle(listingMother.list(5)[0])))
-        .length,
+      (
+        await screen.findAllByText(
+          LISTING_KIND.titleOf(listingMother.list(5)[0]),
+        )
+      ).length,
     ).toBeGreaterThan(0);
   });
 

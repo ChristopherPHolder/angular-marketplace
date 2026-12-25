@@ -17,7 +17,7 @@
         <li>
           <a
             [coreMarketLink]="'listing/details/' + listing.id"
-            [attr.aria-label]="listing | listingTitle"
+            [attr.aria-label]="listing.title"
           >
             @if (listing.pictures[0]; as picture) {
               <core-media-image

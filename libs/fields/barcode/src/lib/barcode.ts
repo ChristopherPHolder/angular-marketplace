@@ -1,3 +1,5 @@
+import { textIn } from '@marketplace/fields/shared';
+
 /** The kinds of barcode on products, by how many digits they have. */
 const KINDS: Readonly<Record<number, string>> = {
   8: 'EAN-8',
@@ -83,8 +85,4 @@ export function stripesOf(code: string): string | undefined {
 export function readChecked(value: unknown): string | undefined {
   const digits = readBarcode(value);
   return digits && hasRightCheckDigit(digits) ? digits : undefined;
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
 }

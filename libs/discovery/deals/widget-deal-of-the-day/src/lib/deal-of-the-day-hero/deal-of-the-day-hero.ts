@@ -4,30 +4,19 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Badge } from '@marketplace/design-system/badge';
 import { Button } from '@marketplace/design-system/button';
 import { Listing } from '@marketplace/entities/listing/model';
-import {
-  ListingPicture,
-  ListingTitlePipe,
-} from '@marketplace/entities/listing/ui';
+import { ListingPicture } from '@marketplace/entities/listing/ui';
 
 /** Half the width for the picture, half for the price. */
 @Component({
   selector: 'discovery-deal-of-the-day-hero',
-  imports: [
-    Badge,
-    Button,
-    ListingPicture,
-    ListingTitlePipe,
-    MarketLink,
-    MoneyPipe,
-    TextPipe,
-  ],
+  imports: [Badge, Button, ListingPicture, MarketLink, MoneyPipe, TextPipe],
   template: `<div class="hero">
     <entity-listing-picture [listing]="listing()" />
     <div class="words">
       <ds-badge tone="danger" variant="solid">{{
         '{percent}% off' | text: { percent: saved() }
       }}</ds-badge>
-      <h3>{{ listing() | listingTitle }}</h3>
+      <h3>{{ listing().title }}</h3>
       <p class="price">
         <strong>{{ listing().price | money }}</strong>
         @if (listing().previousPrice; as before) {

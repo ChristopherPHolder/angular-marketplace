@@ -1,43 +1,64 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PicturesStore } from '@marketplace/product-data/pictures/data-access';
+import { MEDIA_ASSET_VIEWS } from '@marketplace/entities/media-asset/ui';
 
-/**
- * Pictures of items.
- * Only for people with `product-data.pictures.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Pictures of items. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('product-data/pictures'),
-      permissionGuard('product-data.pictures.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Item pictures',
-        resolve: { page: pageLayout('product-data/pictures/item-pictures') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/pictures/feature-item-pictures'
-            )
-          ).ItemPicturesPage,
-      },
-      {
-        path: 'assign-pictures',
-        title: 'Assign pictures',
-        resolve: { page: pageLayout('product-data/pictures/assign-pictures') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/pictures/feature-assign-pictures'
-            )
-          ).AssignPicturesPage,
-      },
-    ],
+    domain: 'product-data/pictures',
+    access: 'permission',
+    store: PicturesStore,
+    views: MEDIA_ASSET_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'item-pictures',
+      title: 'Item pictures',
+      intro: 'Pictures that are ready to be used.',
+      always: { kind: 'image' },
+    },
+    {
+      page: 'ask',
+      name: 'assign-pictures',
+      title: 'Assign pictures',
+      intro: 'A plain background and good light sell best.',
+      submit: 'Assign them',
+      done: 'Assigned. The first one is the main picture.',
+      steps: [
+        {
+          name: 'Which',
+          schema: {
+            fields: [
+              {
+                name: 'itemNumber',
+                label: 'Item number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'fileNames',
+                label: 'File names',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Order',
+          schema: {
+            fields: [
+              { name: 'mainPicture', label: 'Main picture', type: 'text' },
+              {
+                name: 'replaceOldOnes',
+                label: 'Replace the old ones',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -5,7 +5,7 @@ import {
   provideEnvironmentInitializer,
 } from '@angular/core';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
@@ -39,19 +39,12 @@ export function provideOnboardingFakes({
     provideSignedInUser({ id: 'demo:1', name: 'Ada Buyer', permissions }),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
     provideSellerRepositoryFake(),
     provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(SellerRepositoryFake).setSellers(sellers);
-      inject(ListingRepositoryFake).setListings(listings);
+      inject(SellerRepositoryFake).set(sellers);
+      inject(ListingRepositoryFake).set(listings);
     }),
   ]);
 }

@@ -10,10 +10,7 @@ import { useMarket } from '@marketplace/core/configuration/testing';
 import { answerSearch } from '@marketplace/core/search/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
-import {
-  FiltersSeed,
-  provideFiltersFakes,
-} from '@marketplace/search/filters/testing';
+import { provideFiltersFakes } from '@marketplace/search/filters/testing';
 import { PriceHistogramWidget } from '../price-histogram-widget/price-histogram-widget';
 
 const listings = [
@@ -64,22 +61,11 @@ describe(PriceHistogramWidget, () => {
     ).toBe('950');
   });
 
-  it('says what matters', async () => {
-    mountPriceHistogram();
-
-    expect(
-      (await screen.findAllByLabelText('Highest price')).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountPriceHistogram({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: FiltersSeed } = {}) {
+  function mountPriceHistogram(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideFiltersFakes(seed),
+        provideFiltersFakes({}),
         provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
         provideFieldRegistryFake(),

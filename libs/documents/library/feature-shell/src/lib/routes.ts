@@ -1,48 +1,32 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LibraryStore } from '@marketplace/documents/library/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Every paper in one place.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Every paper in one place. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('documents/library'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Documents',
-        resolve: { page: pageLayout('documents/library/documents') },
-        loadComponent: async () =>
-          (await import('@marketplace/documents/library/feature-documents'))
-            .DocumentsPage,
-      },
-      {
-        path: 'document-viewer/:id',
-        title: 'Document viewer',
-        resolve: { page: pageLayout('documents/library/document-viewer') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/documents/library/feature-document-viewer'
-            )
-          ).DocumentViewerPage,
-      },
-      {
-        path: 'compare-documents',
-        title: 'Compare documents',
-        resolve: { page: pageLayout('documents/library/compare-documents') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/documents/library/feature-compare-documents'
-            )
-          ).CompareDocumentsPage,
-      },
-    ],
+    domain: 'documents/library',
+    access: 'signed-in',
+    store: LibraryStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'documents',
+      title: 'Documents',
+      intro: 'Find any paper by what it is or whom it is about.',
+    },
+    {
+      page: 'detail',
+      name: 'document-viewer',
+      title: 'Document viewer',
+    },
+    {
+      page: 'overview',
+      name: 'compare-documents',
+      title: 'Compare documents',
+      intro: 'Two papers side by side, to see what changed.',
+    },
+  ],
+);

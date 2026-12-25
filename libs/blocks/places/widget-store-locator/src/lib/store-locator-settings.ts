@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readStoreLocatorOptions } from './store-locator-options';
 
 /** What the studio asks about “Store locator”. */
-export const storelocatorSettings = widgetSettings(readStoreLocatorOptions, [
+export const storeLocatorSettings = widgetSettings(readStoreLocatorOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'Text below it', type: 'text' },
   {

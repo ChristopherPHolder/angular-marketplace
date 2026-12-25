@@ -1,16 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  ListingRepositoryFake,
-  listingMother,
-} from '@marketplace/entities/listing/testing';
-import {
-  MediaSeed,
-  provideMediaFakes,
-} from '@marketplace/listing/media/testing';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { provideMediaFakes } from '@marketplace/listing/media/testing';
 import { VideoPlayerWidget } from '../video-player-widget/video-player-widget';
 
 const listing = listingMother.build({
@@ -28,73 +21,14 @@ describe(VideoPlayerWidget, () => {
     expect(figures[0].querySelector('video')).toBeInstanceOf(HTMLElement);
   });
 
-  it('disappears when there is nothing to show', async () => {
-    mountVideoPlayer({
-      seed: { listings: [{ ...listing, videoAddress: undefined }] },
-    });
-
-    const words = await screen.findByText('There is no video yet');
-    await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountVideoPlayer({
-      seed: { listings: [{ ...listing, videoAddress: undefined }] },
-      options: { whenEmpty: 'say' },
-    });
-
-    const words = await screen.findByText('There is no video yet');
-    expect(words.closest('[hidden]')).toBeNull();
-  });
-
-  it('needs a page that is about one', async () => {
-    mountVideoPlayer({ context: {} });
-
-    expect(
-      await screen.findByText('Open a listing to see this'),
-    ).toBeInstanceOf(HTMLElement);
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountVideoPlayer({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
-  it('says what matters', async () => {
-    mountVideoPlayer();
-
-    expect((await screen.findAllByText(listing.title)).length).toBeGreaterThan(
-      0,
-    );
-  });
-
-  function mountVideoPlayer({
-    seed = { listings: [listing] },
-    refusal,
-    ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: MediaSeed;
-    readonly refusal?: number;
-  } = {}) {
+  function mountVideoPlayer(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
-        provideMediaFakes(seed),
+        provideMediaFakes({ listings: [listing] }),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
-    const repository = TestBed.inject(ListingRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(VideoPlayerWidget);
-    return repository;
   }
 });

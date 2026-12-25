@@ -1,37 +1,58 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PlansStore } from '@marketplace/selling/plans/data-access';
 
-/**
- * What selling costs.
- * Only for people with `selling.plans.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [
-      moduleGuard('selling/plans'),
-      permissionGuard('selling.plans.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Seller plans',
-        resolve: { page: pageLayout('selling/plans/seller-plans') },
-        loadComponent: async () =>
-          (await import('@marketplace/selling/plans/feature-seller-plans'))
-            .SellerPlansPage,
-      },
-      {
-        path: 'change-plan',
-        title: 'Change plan',
-        resolve: { page: pageLayout('selling/plans/change-plan') },
-        loadComponent: async () =>
-          (await import('@marketplace/selling/plans/feature-change-plan'))
-            .ChangePlanPage,
-      },
-    ],
-  },
-];
+/** What selling costs. */
+export const routes = pagesOf(
+  { domain: 'selling/plans', access: 'permission', store: PlansStore },
+  [
+    {
+      page: 'own-list',
+      name: 'seller-plans',
+      title: 'Seller plans',
+      intro: 'What each plan gives you.',
+      columns: [
+        { name: 'plan', label: 'Plan', type: 'text' },
+        { name: 'listings', label: 'Listings', type: 'number' },
+        { name: 'feePerSale', label: 'Fee per sale', type: 'text' },
+        { name: 'perMonth', label: 'Per month', type: 'number' },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'change-plan',
+      title: 'Change plan',
+      intro: 'You can go back at any time.',
+      submit: 'Change my plan',
+      done: 'Changed. It starts with the next month.',
+      steps: [
+        {
+          name: 'Plan',
+          schema: {
+            fields: [
+              {
+                name: 'plan',
+                label: 'Plan',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Starter', 'Regular', 'Large']),
+              },
+              {
+                name: 'pay',
+                label: 'Pay',
+                type: 'choice',
+                options: toOptions(['Every month', 'Once a year']),
+              },
+              {
+                name: 'iAgreeNew',
+                label: 'I agree to the new fees',
+                type: 'yes-no',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

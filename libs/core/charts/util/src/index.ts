@@ -18,3 +18,4 @@ export * from './lib/draw/radar';
 export * from './lib/draw/regions';
 export * from './lib/draw/spread';
 export * from './lib/draw/tiles';
+export * from './lib/time-until';

@@ -1,0 +1,8 @@
+{
+  "name": "quality",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/quality",
+  "prefix": "quality",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:quality"]
+}

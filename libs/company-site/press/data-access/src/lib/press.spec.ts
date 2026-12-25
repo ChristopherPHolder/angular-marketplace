@@ -15,7 +15,7 @@ import { Press } from './press';
 describe(Press, () => {
   it('knows what the press got, the newest first', async () => {
     const { press, articles } = setup();
-    articles.setArticles([
+    articles.set([
       release({ id: 'demo:1', publishedAt: '2026-01-01T00:00:00Z' }),
       release({ id: 'demo:2', publishedAt: '2026-02-01T00:00:00Z' }),
       release({ id: 'demo:3', status: 'draft' }),
@@ -31,7 +31,7 @@ describe(Press, () => {
 
   it('says what the page is about', async () => {
     const { press, articles } = setup();
-    articles.setArticles([
+    articles.set([
       release({ id: 'demo:1', title: 'A bridge', language: 'en' }),
     ]);
 
@@ -43,7 +43,7 @@ describe(Press, () => {
   it('only gives away what lies in the folder for the press', async () => {
     const { press, assets } = setup();
     const ready = { status: 'ready', kind: 'image' } as const;
-    assets.setMediaAssets([
+    assets.set([
       mediaAssetMother.build({ ...ready, id: 'demo:1', folder: 'Press' }),
       mediaAssetMother.build({ ...ready, id: 'demo:2', folder: 'Banners' }),
     ]);

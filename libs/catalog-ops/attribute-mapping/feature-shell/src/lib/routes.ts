@@ -1,86 +1,111 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { CATEGORY_VIEWS } from '@marketplace/entities/category/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AttributeMappingStore } from '@marketplace/catalog-ops/attribute-mapping/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
 
-/**
- * Turning suppliers' words into ours.
- * Only for people with `catalog-ops.attribute-mapping.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Turning suppliers' words into ours. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('catalog-ops/attribute-mapping'),
-      permissionGuard('catalog-ops.attribute-mapping.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Attribute maps',
-        resolve: {
-          page: pageLayout('catalog-ops/attribute-mapping/attribute-maps'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/attribute-mapping/feature-attribute-maps'
-            )
-          ).AttributeMapsPage,
-      },
-      {
-        path: 'attribute-map/:id',
-        title: 'Attribute map',
-        resolve: {
-          page: pageLayout('catalog-ops/attribute-mapping/attribute-map'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/attribute-mapping/feature-attribute-map'
-            )
-          ).AttributeMapPage,
-      },
-      {
-        path: 'map-an-attribute',
-        title: 'Map an attribute',
-        resolve: {
-          page: pageLayout('catalog-ops/attribute-mapping/map-an-attribute'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/attribute-mapping/feature-map-an-attribute'
-            )
-          ).MapAnAttributePage,
-      },
-      {
-        path: 'mapping-coverage',
-        title: 'Mapping coverage',
-        resolve: {
-          page: pageLayout('catalog-ops/attribute-mapping/mapping-coverage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/attribute-mapping/feature-mapping-coverage'
-            )
-          ).MappingCoveragePage,
-      },
-      {
-        path: 'test-a-mapping',
-        title: 'Test a mapping',
-        resolve: {
-          page: pageLayout('catalog-ops/attribute-mapping/test-a-mapping'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/attribute-mapping/feature-test-a-mapping'
-            )
-          ).TestAMappingPage,
-      },
-    ],
+    domain: 'catalog-ops/attribute-mapping',
+    access: 'permission',
+    store: AttributeMappingStore,
+    views: BUSINESS_RULE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'attribute-maps',
+      title: 'Attribute maps',
+      intro: 'Mappings for each category.',
+      views: CATEGORY_VIEWS,
+      all: 'categories',
+    },
+    {
+      page: 'detail',
+      name: 'attribute-map',
+      title: 'Attribute map',
+    },
+    {
+      page: 'ask',
+      name: 'map-an-attribute',
+      title: 'Map an attribute',
+      intro: 'Teach us what a supplier’s word means.',
+      submit: 'Save mapping',
+      done: 'Saved. Matching values convert now.',
+      steps: [
+        {
+          name: 'Mapping',
+          schema: {
+            fields: [
+              {
+                name: 'sourceName',
+                label: 'Source name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'ourAttribute',
+                label: 'Our attribute',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'sourceValue',
+                label: 'Source value',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'ourValue',
+                label: 'Our value',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'mapping-coverage',
+      title: 'Mapping coverage',
+      intro: 'How many values are mapped.',
+      notes: [
+        {
+          heading: 'New words',
+          text: 'Check unmapped values after every new feed.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'test-a-mapping',
+      title: 'Test a mapping',
+      intro: 'Try a sample before it changes real data.',
+      submit: 'Test it',
+      done: 'Here is what comes out.',
+      steps: [
+        {
+          name: 'Test',
+          schema: {
+            fields: [
+              {
+                name: 'attribute',
+                label: 'Attribute',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'sampleValuesOne',
+                label: 'Sample values, one per line',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

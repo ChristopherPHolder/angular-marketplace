@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readResultComparisonOptions } from './result-comparison-options';
 
 /** What the studio asks about “Result comparison”. */
-export const resultcomparisonSettings = widgetSettings(
+export const resultComparisonSettings = widgetSettings(
   readResultComparisonOptions,
   [
     {

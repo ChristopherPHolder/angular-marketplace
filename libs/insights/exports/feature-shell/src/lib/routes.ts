@@ -1,40 +1,33 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ExportsStore } from '@marketplace/insights/exports/data-access';
 
-/**
- * Numbers to take away.
- * Only for people with `insights.exports.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [
-      moduleGuard('insights/exports'),
-      permissionGuard('insights.exports.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Exports',
-        resolve: { page: pageLayout('insights/exports/exports') },
-        loadComponent: async () =>
-          (await import('@marketplace/insights/exports/feature-exports'))
-            .ExportsPage,
-      },
-      {
-        path: 'scheduled-exports',
-        title: 'Scheduled exports',
-        resolve: { page: pageLayout('insights/exports/scheduled-exports') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insights/exports/feature-scheduled-exports'
-            )
-          ).ScheduledExportsPage,
-      },
-    ],
-  },
-];
+/** Numbers to take away. */
+export const routes = pagesOf(
+  { domain: 'insights/exports', access: 'permission', store: ExportsStore },
+  [
+    {
+      page: 'own-list',
+      name: 'exports',
+      title: 'Exports',
+      intro: 'Files you made. We keep them for thirty days.',
+      columns: [
+        { name: 'file', label: 'File', type: 'text' },
+        { name: 'made', label: 'Made', type: 'date' },
+        { name: 'rows', label: 'Rows', type: 'number' },
+        { name: 'size', label: 'Size', type: 'text' },
+      ],
+    },
+    {
+      page: 'own-list',
+      name: 'scheduled-exports',
+      title: 'Scheduled exports',
+      intro: 'Files that come by themselves.',
+      columns: [
+        { name: 'name', label: 'Name', type: 'text' },
+        { name: 'every', label: 'Every', type: 'text' },
+        { name: 'next', label: 'Next', type: 'date' },
+        { name: 'goes', label: 'Goes to', type: 'text' },
+      ],
+    },
+  ],
+);

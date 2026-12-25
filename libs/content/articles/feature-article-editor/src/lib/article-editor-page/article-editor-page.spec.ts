@@ -34,7 +34,7 @@ describe(ArticleEditorPage, () => {
     await userEvent.keyboard('{Control>}s{/Control}');
 
     await screen.findByRole('button', { name: 'Saved' });
-    expect(fake.getArticles()[0].title).toBe('Winter wheels');
+    expect(fake.all()[0].title).toBe('Winter wheels');
     expect(unsaved.hasSome()).toBe(false);
   });
 
@@ -44,9 +44,7 @@ describe(ArticleEditorPage, () => {
     await press('Add a picture for the top');
     await press('Save');
 
-    await expect
-      .poll(() => fake.getArticles()[0].picture)
-      .toEqual(CHOSEN_PICTURE);
+    await expect.poll(() => fake.all()[0].picture).toEqual(CHOSEN_PICTURE);
   });
 
   it('publishes what is in front of somebody, saved or not', async () => {
@@ -56,8 +54,8 @@ describe(ArticleEditorPage, () => {
     await userEvent.type(summary, ' Before the first snow.');
     await press('Publish now');
 
-    await expect.poll(() => fake.getArticles()[0].status).toBe('published');
-    expect(fake.getArticles()[0].summary).toMatch(/first snow\.$/);
+    await expect.poll(() => fake.all()[0].status).toBe('published');
+    expect(fake.all()[0].summary).toMatch(/first snow\.$/);
     expect(
       await screen.findByRole('button', { name: 'Everything is online' }),
     ).toHaveProperty('disabled', true);
@@ -81,7 +79,7 @@ describe(ArticleEditorPage, () => {
     await press('Ask for approval');
 
     await screen.findByText('Somebody has to look at it first.');
-    expect(fake.getArticles()[0]).toMatchObject({
+    expect(fake.all()[0]).toMatchObject({
       status: 'draft',
       stage: 'review',
     });
@@ -99,7 +97,7 @@ describe(ArticleEditorPage, () => {
     await press('Schedule');
 
     await expect
-      .poll(() => fake.getArticles()[0])
+      .poll(() => fake.all()[0])
       .toMatchObject({
         status: 'scheduled',
         publishAt: new Date('2099-10-01T08:30').toISOString(),
@@ -113,7 +111,7 @@ describe(ArticleEditorPage, () => {
     await press('Take it from the title');
     await press('Save');
 
-    await expect.poll(() => fake.getArticles()[0].slug).toBe('winter-tyres');
+    await expect.poll(() => fake.all()[0].slug).toBe('winter-tyres');
   });
 
   it('shows how it looks in a list of results', async () => {

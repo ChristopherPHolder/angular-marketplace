@@ -1,85 +1,121 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { FeeEstimatorStore } from '@marketplace/seller-success/fee-estimator/data-access';
+import { CATEGORY_VIEWS } from '@marketplace/entities/category/ui';
 
-/**
- * Knowing the costs before selling.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Knowing the costs before selling. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('seller-success/fee-estimator'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Fee schedules',
-        resolve: {
-          page: pageLayout('seller-success/fee-estimator/fee-schedules'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/fee-estimator/feature-fee-schedules'
-            )
-          ).FeeSchedulesPage,
-      },
-      {
-        path: 'fee-schedule/:id',
-        title: 'Fee schedule',
-        resolve: {
-          page: pageLayout('seller-success/fee-estimator/fee-schedule'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/fee-estimator/feature-fee-schedule'
-            )
-          ).FeeSchedulePage,
-      },
-      {
-        path: 'estimate-my-fees',
-        title: 'Estimate my fees',
-        resolve: {
-          page: pageLayout('seller-success/fee-estimator/estimate-my-fees'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/fee-estimator/feature-estimate-my-fees'
-            )
-          ).EstimateMyFeesPage,
-      },
-      {
-        path: 'fee-breakdown',
-        title: 'Fee breakdown',
-        resolve: {
-          page: pageLayout('seller-success/fee-estimator/fee-breakdown'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/fee-estimator/feature-fee-breakdown'
-            )
-          ).FeeBreakdownPage,
-      },
-      {
-        path: 'compare-selling-plans',
-        title: 'Compare selling plans',
-        resolve: {
-          page: pageLayout(
-            'seller-success/fee-estimator/compare-selling-plans',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/fee-estimator/feature-compare-selling-plans'
-            )
-          ).CompareSellingPlansPage,
-      },
-    ],
+    domain: 'seller-success/fee-estimator',
+    access: 'signed-in',
+    store: FeeEstimatorStore,
+    views: CATEGORY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'fee-schedules',
+      title: 'Fee schedules',
+      intro: 'Fees for each category.',
+    },
+    {
+      page: 'detail',
+      name: 'fee-schedule',
+      title: 'Fee schedule',
+    },
+    {
+      page: 'ask',
+      name: 'estimate-my-fees',
+      title: 'Estimate my fees',
+      intro: 'Put in a price and see what remains.',
+      submit: 'Show the fees',
+      done: 'Here is what you would keep.',
+      steps: [
+        {
+          name: 'Sale',
+          schema: {
+            fields: [
+              {
+                name: 'category',
+                label: 'Category',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'sellingPrice',
+                label: 'Selling price',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 10000000,
+              },
+              {
+                name: 'shippingCharged',
+                label: 'Shipping charged',
+                type: 'number',
+                min: 0,
+                max: 100000,
+              },
+              {
+                name: 'itemsPerMonth',
+                label: 'Items per month',
+                type: 'number',
+                min: 1,
+                max: 100000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'fee-breakdown',
+      title: 'Fee breakdown',
+      intro: 'What each part of a fee pays for.',
+      notes: [
+        {
+          heading: 'Volume matters',
+          text: 'Higher plans lower the share once you sell enough.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'compare-selling-plans',
+      title: 'Compare selling plans',
+      intro: 'Find the plan that costs you least.',
+      submit: 'Compare plans',
+      done: 'This plan fits you best.',
+      steps: [
+        {
+          name: 'Volume',
+          schema: {
+            fields: [
+              {
+                name: 'salesPerMonth',
+                label: 'Sales per month',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 10000000,
+              },
+              {
+                name: 'listings',
+                label: 'Listings',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 1000000,
+              },
+              {
+                name: 'useAdvertising',
+                label: 'Use advertising',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

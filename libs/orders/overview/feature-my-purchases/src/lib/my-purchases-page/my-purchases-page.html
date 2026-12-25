@@ -32,8 +32,9 @@
           <h2>{{ 'Bought last' | text }}</h2>
           <div class="cards">
             @for (order of latest(); track order.id) {
-              <entity-order-card
-                [order]="order"
+              <core-kind-card
+                [views]="orderViews"
+                [one]="order"
                 [link]="'orders/history/order/' + order.id"
               />
             }

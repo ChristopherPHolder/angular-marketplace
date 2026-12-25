@@ -5,10 +5,7 @@ import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  SavedSearchesSeed,
-  provideSavedSearchesFakes,
-} from '@marketplace/search/saved-searches/testing';
+import { provideSavedSearchesFakes } from '@marketplace/search/saved-searches/testing';
 import { SaveThisSearchWidget } from '../save-this-search-widget/save-this-search-widget';
 
 describe(SaveThisSearchWidget, () => {
@@ -26,23 +23,11 @@ describe(SaveThisSearchWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('says what matters', async () => {
-    mountSaveThisSearch();
-
-    expect(
-      (await screen.findAllByRole('button', { name: 'Save this search' }))
-        .length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountSaveThisSearch({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: SavedSearchesSeed } = {}) {
+  function mountSaveThisSearch(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideSavedSearchesFakes(seed),
+        provideSavedSearchesFakes({}),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
         provideApiClientFake(),

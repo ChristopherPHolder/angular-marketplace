@@ -4,7 +4,9 @@ import { Words } from '../words';
 export const compliance: Words = {
   Audit: 'Audit',
   Audits: 'Audits',
+  'Came back: highest first': 'Zurückgekommen: höchste zuerst',
   'Every audit, planned and done.': 'Jedes Audit, geplant und erledigt.',
+  'in force': 'in Kraft',
   'It is on the list.': 'Es steht auf der Liste.',
   'Mark as done': 'Als erledigt markieren',
   'Name what is checked, who prepares it, and by when.':
@@ -12,6 +14,7 @@ export const compliance: Words = {
   'Next audit': 'Nächstes Audit',
   'No audit is planned': 'Es ist kein Audit geplant',
   'Prepare an audit': 'Audit vorbereiten',
+  'See what to prepare': 'Ansehen, was vorzubereiten ist',
   'Start on it': 'Damit anfangen',
   'Data incident': 'Datenvorfall',
   'Data incidents': 'Datenvorfälle',
@@ -33,13 +36,13 @@ export const compliance: Words = {
   'I have read it': 'Ich habe es gelesen',
   'Keep until': 'Aufbewahren bis',
   'Make final': 'Als endgültig festlegen',
-  'More documents': 'Weitere Dokumente',
   Policies: 'Richtlinien',
   'Policies in force': 'Geltende Richtlinien',
   Policy: 'Richtlinie',
   'Questions you still have': 'Fragen, die Sie noch haben',
   'Read it first. Your name is kept with the date.':
     'Lesen Sie sie zuerst. Ihr Name wird mit dem Datum gespeichert.',
+  'still being written': 'noch in Arbeit',
   'Thank you. Your name is on it.': 'Vielen Dank. Ihr Name steht darunter.',
   'The rules of the company.': 'Die Regeln des Unternehmens.',
   'There are no policies yet': 'Es gibt noch keine Richtlinien',
@@ -68,15 +71,12 @@ export const compliance: Words = {
   'The result is recorded.': 'Das Ergebnis ist festgehalten.',
   'What you saw': 'Was Sie gesehen haben',
   Batches: 'Chargen',
-  'Came back: highest first': 'Zurückgekommen: höchste zuerst',
   'Every recall, and how much came back.':
     'Alle Rückrufe und wie viel zurückgekommen ist.',
   'It is a draft. Open it when the notice is ready.':
     'Er ist ein Entwurf. Öffnen Sie ihn, wenn die Mitteilung fertig ist.',
-  'More recalls': 'Weitere Rückrufe',
   'Name the item, the danger and the remedy.':
     'Nennen Sie den Artikel, die Gefahr und die Abhilfe.',
-  'No recalls yet': 'Noch keine Rückrufe',
   'Nothing is being recalled': 'Nichts wird zurückgerufen',
   Recall: 'Rückruf',
   'Recall number': 'Rückrufnummer',
@@ -84,7 +84,6 @@ export const compliance: Words = {
   'Running recalls': 'Laufende Rückrufe',
   'Start a recall': 'Rückruf beginnen',
   'Start the recall': 'Rückruf starten',
-  'We couldn’t load the recalls': 'Die Rückrufe konnten nicht geladen werden',
   'Everything kept because the law or we ourselves ask for it.':
     'Alles, was aufbewahrt wird, weil das Gesetz oder wir selbst es verlangen.',
   'Give it a title, a kind and a date to keep it until.':

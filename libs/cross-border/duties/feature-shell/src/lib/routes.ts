@@ -1,69 +1,150 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { CATEGORY_VIEWS } from '@marketplace/entities/category/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DutiesStore } from '@marketplace/cross-border/duties/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
 
-/**
- * Charges at the border, and the price after them.
- * Only for people with `cross-border.duties.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Charges at the border, and the price after them. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('cross-border/duties'),
-      permissionGuard('cross-border.duties.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Duty rates',
-        resolve: { page: pageLayout('cross-border/duties/duty-rates') },
-        loadComponent: async () =>
-          (await import('@marketplace/cross-border/duties/feature-duty-rates'))
-            .DutyRatesPage,
-      },
-      {
-        path: 'duty-rate/:id',
-        title: 'Duty rate',
-        resolve: { page: pageLayout('cross-border/duties/duty-rate') },
-        loadComponent: async () =>
-          (await import('@marketplace/cross-border/duties/feature-duty-rate'))
-            .DutyRatePage,
-      },
-      {
-        path: 'add-a-duty-rate',
-        title: 'Add a duty rate',
-        resolve: { page: pageLayout('cross-border/duties/add-a-duty-rate') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/duties/feature-add-a-duty-rate'
-            )
-          ).AddADutyRatePage,
-      },
-      {
-        path: 'landed-cost',
-        title: 'Landed cost',
-        resolve: { page: pageLayout('cross-border/duties/landed-cost') },
-        loadComponent: async () =>
-          (await import('@marketplace/cross-border/duties/feature-landed-cost'))
-            .LandedCostPage,
-      },
-      {
-        path: 'simulate-a-landed-cost',
-        title: 'Simulate a landed cost',
-        resolve: {
-          page: pageLayout('cross-border/duties/simulate-a-landed-cost'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/duties/feature-simulate-a-landed-cost'
-            )
-          ).SimulateALandedCostPage,
-      },
-    ],
+    domain: 'cross-border/duties',
+    access: 'permission',
+    store: DutiesStore,
+    views: BUSINESS_RULE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'duty-rates',
+      title: 'Duty rates',
+      intro: 'Rates by category and country.',
+      views: CATEGORY_VIEWS,
+      all: 'categories',
+    },
+    {
+      page: 'detail',
+      name: 'duty-rate',
+      title: 'Duty rate',
+    },
+    {
+      page: 'ask',
+      name: 'add-a-duty-rate',
+      title: 'Add a duty rate',
+      intro: 'Enter a rate with where you found it.',
+      submit: 'Add it',
+      done: 'The rate is drafted for checking.',
+      steps: [
+        {
+          name: 'Rate',
+          schema: {
+            fields: [
+              {
+                name: 'country',
+                label: 'Country',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'category',
+                label: 'Category',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'ratePercent',
+                label: 'Rate in percent',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 200,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Source',
+          schema: {
+            fields: [
+              {
+                name: 'validFrom',
+                label: 'Valid from',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'whereComesFrom',
+                label: 'Where it comes from',
+                type: 'link',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'landed-cost',
+      title: 'Landed cost',
+      intro: 'What goods cost the buyer once everything is added.',
+      views: CATEGORY_VIEWS,
+      all: 'categories',
+    },
+    {
+      page: 'ask',
+      name: 'simulate-a-landed-cost',
+      title: 'Simulate a landed cost',
+      intro: 'Price, postage, duty and tax in one figure.',
+      submit: 'Work it out',
+      done: 'This is the price at the door.',
+      steps: [
+        {
+          name: 'Goods',
+          schema: {
+            fields: [
+              {
+                name: 'category',
+                label: 'Category',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'value',
+                label: 'Value',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 1000000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Route',
+          schema: {
+            fields: [
+              {
+                name: 'fromCountry',
+                label: 'From country',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'country',
+                label: 'To country',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'shippingCost',
+                label: 'Shipping cost',
+                type: 'number',
+                min: 0,
+                max: 10000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

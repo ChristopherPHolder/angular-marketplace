@@ -1,4 +1,5 @@
 import { Component, booleanAttribute, input, model } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   DatePipe,
   MoneyPipe,
@@ -13,13 +14,12 @@ import {
 } from '@marketplace/core/tables/util';
 import { Image } from '@marketplace/design-system/image';
 import { Link } from '@marketplace/design-system/link';
-import { Order, orderTitle } from '@marketplace/entities/order/model';
-import { OrderLabel } from '@marketplace/entities/order/ui';
+import { Order, ORDER_KIND } from '@marketplace/entities/order/model';
 import { Due } from '@marketplace/selling/parts/ui';
 import { sendBy } from '@marketplace/selling/sales/util';
 
 const COLUMNS: readonly TableColumn<Order>[] = [
-  { key: 'number', label: 'Order', value: orderTitle },
+  { key: 'number', label: 'Order', value: ORDER_KIND.titleOf },
   { key: 'things', label: 'Items', value: ({ lines }) => lines.length },
   { key: 'status', label: 'Status', value: ({ status }) => status },
   { key: 'due', label: 'Send by', value: sendBy },
@@ -39,10 +39,10 @@ const COLUMNS: readonly TableColumn<Order>[] = [
     DatePipe,
     Due,
     Image,
+    KindLabel,
     Link,
     MarketLink,
     MoneyPipe,
-    OrderLabel,
     TableCell,
     TextPipe,
   ],
@@ -78,7 +78,7 @@ const COLUMNS: readonly TableColumn<Order>[] = [
       }
     </ng-template>
     <ng-template coreTableCell="status" [coreTableCellOf]="orders()" let-order>
-      <entity-order-label [order]="order" />
+      <core-kind-label [kind]="orderKind" [one]="order" />
     </ng-template>
     <ng-template coreTableCell="due" [coreTableCellOf]="orders()" let-order>
       @if (sendBy(order); as by) {
@@ -112,12 +112,13 @@ const COLUMNS: readonly TableColumn<Order>[] = [
   `,
 })
 export class SalesTable {
+  protected readonly orderKind = ORDER_KIND;
   readonly orders = input.required<readonly Order[]>();
   readonly selectable = input(false, { transform: booleanAttribute });
   readonly chosen = model<Selection>(NOTHING_SELECTED);
 
   protected readonly columns = COLUMNS;
   protected readonly sendBy = sendBy;
-  protected readonly nameOf = orderTitle;
+  protected readonly nameOf = ORDER_KIND.titleOf;
   protected readonly idOf = ({ id }: Order) => id;
 }

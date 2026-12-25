@@ -1,70 +1,123 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { QUOTE_VIEWS } from '@marketplace/entities/quote/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RenewalsStore } from '@marketplace/quoting/renewals/data-access';
+import { CONTRACT_VIEWS } from '@marketplace/entities/contract/ui';
 
-/**
- * Contracts that come up for renewal.
- * Only for people with `quoting.renewals.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Contracts that come up for renewal. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('quoting/renewals'),
-      permissionGuard('quoting.renewals.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Upcoming renewals',
-        resolve: { page: pageLayout('quoting/renewals/upcoming-renewals') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quoting/renewals/feature-upcoming-renewals'
-            )
-          ).UpcomingRenewalsPage,
-      },
-      {
-        path: 'renewal-file/:id',
-        title: 'Renewal file',
-        resolve: { page: pageLayout('quoting/renewals/renewal-file') },
-        loadComponent: async () =>
-          (await import('@marketplace/quoting/renewals/feature-renewal-file'))
-            .RenewalFilePage,
-      },
-      {
-        path: 'prepare-a-renewal',
-        title: 'Prepare a renewal',
-        resolve: { page: pageLayout('quoting/renewals/prepare-a-renewal') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quoting/renewals/feature-prepare-a-renewal'
-            )
-          ).PrepareARenewalPage,
-      },
-      {
-        path: 'renewal-rate',
-        title: 'Renewal rate',
-        resolve: { page: pageLayout('quoting/renewals/renewal-rate') },
-        loadComponent: async () =>
-          (await import('@marketplace/quoting/renewals/feature-renewal-rate'))
-            .RenewalRatePage,
-      },
-      {
-        path: 'record-a-churn-reason',
-        title: 'Record a churn reason',
-        resolve: { page: pageLayout('quoting/renewals/record-a-churn-reason') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quoting/renewals/feature-record-a-churn-reason'
-            )
-          ).RecordAChurnReasonPage,
-      },
-    ],
+    domain: 'quoting/renewals',
+    access: 'permission',
+    store: RenewalsStore,
+    views: CONTRACT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'upcoming-renewals',
+      title: 'Upcoming renewals',
+      intro: 'Contracts ending soon, with their owner.',
+    },
+    {
+      page: 'detail',
+      name: 'renewal-file',
+      title: 'Renewal file',
+    },
+    {
+      page: 'ask',
+      name: 'prepare-a-renewal',
+      title: 'Prepare a renewal',
+      intro: 'Start early enough to talk, not to panic.',
+      submit: 'Prepare it',
+      done: 'A renewal quote is drafted.',
+      steps: [
+        {
+          name: 'Renewal',
+          schema: {
+            fields: [
+              {
+                name: 'contractNumber',
+                label: 'Contract number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'termMonths',
+                label: 'Term in months',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 60,
+              },
+              {
+                name: 'priceChangePercent',
+                label: 'Price change in percent',
+                type: 'number',
+                min: -30,
+                max: 50,
+              },
+              {
+                name: 'sendBy',
+                label: 'Send by',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'renewal-rate',
+      title: 'Renewal rate',
+      intro: 'How many customers stay, and why others leave.',
+      views: QUOTE_VIEWS,
+      all: 'quotes',
+      notes: [
+        {
+          heading: 'Ninety days',
+          text: 'Begin the conversation three months before the end.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'record-a-churn-reason',
+      title: 'Record a churn reason',
+      intro: 'Note why a customer did not renew.',
+      submit: 'Save the reason',
+      done: 'Saved. It shows up in the renewal figures.',
+      steps: [
+        {
+          name: 'Reason',
+          schema: {
+            fields: [
+              {
+                name: 'contractNumber',
+                label: 'Contract number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'mainReason',
+                label: 'Main reason',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Price',
+                  'Product fit',
+                  'Service',
+                  'Competitor',
+                  'No longer needed',
+                ]),
+              },
+              { name: 'details', label: 'Details', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

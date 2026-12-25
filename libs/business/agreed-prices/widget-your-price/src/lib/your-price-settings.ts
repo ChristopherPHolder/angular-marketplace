@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readYourPriceOptions } from './your-price-options';
 
 /** What the studio asks about “Your price”. */
-export const yourpriceSettings = widgetSettings(readYourPriceOptions, [
+export const yourPriceSettings = widgetSettings(readYourPriceOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

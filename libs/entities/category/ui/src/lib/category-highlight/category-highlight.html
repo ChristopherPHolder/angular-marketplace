@@ -1,12 +1,10 @@
-<div class="highlight">
-  <span class="line">
-    <strong>{{ category().listings | number }}</strong>
-    <span class="muted">{{ 'listings' | text }}</span>
-  </span>
-  @if (category().parentName) {
-    <span class="line muted"
-      ><ds-icon name="chevron-right" [size]="16" />
-      {{ category().parentName }}</span
-    >
-  }
-</div>
+<span class="line">
+  <strong>{{ category().listings | number }}</strong>
+  <span class="muted">{{ 'listings' | text }}</span>
+</span>
+@if (category().parentName) {
+  <span class="line muted"
+    ><ds-icon name="chevron-right" [size]="16" />
+    {{ category().parentName }}</span
+  >
+}

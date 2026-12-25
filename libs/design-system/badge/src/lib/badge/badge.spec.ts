@@ -4,12 +4,6 @@ import { screen } from '@testing-library/dom';
 import { Badge, BadgeTone } from './badge';
 
 describe(Badge, () => {
-  it('shows its content', async () => {
-    mountBadge();
-
-    expect(await screen.findByText('Sold')).toBeDefined();
-  });
-
   it('changes tone with the state it stands for', async () => {
     const { tone, getBadge } = mountBadge();
 

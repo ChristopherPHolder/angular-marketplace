@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { GoesWellWithRecord } from '../goes-well-with-record';
 
-/** One below the other. */
+/** One below the other, or beside each other and going on to the side. */
 @Component({
   selector: 'product-goes-well-with-rows',
   template: `<ul>
@@ -31,8 +31,20 @@ import { GoesWellWithRecord } from '../goes-well-with-record';
     span {
       color: var(--color-text-muted);
     }
+    :host(.carousel) ul {
+      grid-auto-flow: column;
+      grid-auto-columns: min(75%, 16rem);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-block-end: calc(var(--space) * 2);
+    }
+    :host(.carousel) li {
+      scroll-snap-align: start;
+    }
   `,
+  host: { '[class.carousel]': 'isCarousel()' },
 })
 export class GoesWellWithRows {
   readonly rows = input.required<readonly GoesWellWithRecord[]>();
+  readonly isCarousel = input(false);
 }

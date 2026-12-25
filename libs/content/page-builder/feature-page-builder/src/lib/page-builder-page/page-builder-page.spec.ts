@@ -160,7 +160,7 @@ describe(PageBuilderPage, () => {
     TestBed.createComponent(PageBuilderPage);
     const fake = TestBed.inject(ArticleRepositoryFake);
     return {
-      saved: () => fake.getArticles()[0],
+      saved: () => fake.all()[0],
       router: TestBed.inject(Router),
       unsaved: TestBed.inject(UnsavedWork),
     };

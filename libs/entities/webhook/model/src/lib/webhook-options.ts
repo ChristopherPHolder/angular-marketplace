@@ -1,30 +1,28 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface WebhookOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type WebhookStatus = 'active' | 'failing' | 'paused';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const WEBHOOK_STATUSES: readonly WebhookOption<WebhookStatus>[] = [
-  { value: 'active', label: 'Active', tone: 'success' },
-  { value: 'failing', label: 'Doesn’t answer', tone: 'danger' },
-  { value: 'paused', label: 'Paused', tone: 'neutral' },
-];
+export const WEBHOOK_STATUSES = [
+  {
+    value: 'active',
+    label: 'Active',
+    tone: 'success',
+    next: ['failing', 'paused'],
+    step: 'Make active',
+  },
+  {
+    value: 'failing',
+    label: 'Doesn’t answer',
+    tone: 'danger',
+    next: ['active', 'paused'],
+    isOpen: true,
+  },
+  {
+    value: 'paused',
+    label: 'Paused',
+    tone: 'neutral',
+    next: ['active'],
+    step: 'Pause',
+  },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `webhookOption(WEBHOOK_STATUSES, webhook.status)`. */
-export function webhookOption<Value extends string>(
-  options: readonly WebhookOption<Value>[],
-  value: Value,
-): WebhookOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type WebhookStatus = ChoiceIn<typeof WEBHOOK_STATUSES>;

@@ -1,43 +1,36 @@
-import { ApiError } from '@marketplace/core/api/util';
+import { ProviderAccount } from '@marketplace/core/sources/util';
 import type {
   ContentSystemInputs,
   ContentSystemRecords,
   ContentSystemResource,
 } from './content-system-records';
 
-/** How to get there. Replaced in tests, and by a stand-in in the demo. */
-export interface Reach {
-  readonly fetch: typeof globalThis.fetch;
-  readonly key: string;
-  readonly wait: (milliseconds: number) => Promise<void>;
-  readonly now: () => Date;
+interface Answer {
+  readonly data?: unknown;
+  readonly errors?: readonly [
+    {
+      readonly status: number;
+      readonly message: string;
+      readonly retryIn?: number;
+    },
+  ];
 }
-
-const ADDRESS = 'https://content.invalid/v4';
-/** Trying more often only makes a busy system busier. */
-const ATTEMPTS = 3;
-
-type Answer<T> =
-  | { readonly data: T; readonly errors?: undefined }
-  | {
-      readonly errors: readonly [
-        {
-          readonly status: number;
-          readonly message: string;
-          readonly retryIn?: number;
-        },
-      ];
-    };
 
 /**
  * Has a single address for everything, and always answers with a 200. Whether it worked
  * stands inside the answer.
  */
-export class ContentSystemAccount {
-  constructor(
-    private readonly market: string,
-    private readonly reach: Reach,
-  ) {}
+export class ContentSystemAccount extends ProviderAccount {
+  readonly provider = 'content system';
+  protected readonly address = 'https://content.invalid/v4';
+
+  protected headersOf() {
+    return { Authorization: `Bearer ${this.reach.key}` };
+  }
+
+  protected reasonIn({ message }: { message?: string }) {
+    return message;
+  }
 
   /** Everything of one kind, however many pages that takes. */
   async all<R extends ContentSystemResource>(
@@ -93,38 +86,23 @@ export class ContentSystemAccount {
     return this.ask({ action: 'texts', language });
   }
 
-  /** Waits when they ask for it, and tells what went wrong in our terms. */
   private async ask<T>(question: object): Promise<T> {
-    for (let attempt = 1; ; attempt++) {
-      const response = await this.reachOut(`/${this.market}`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${this.reach.key}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(question),
-      });
-      const answer = (await response.json()) as Answer<T>;
-      if (!answer.errors) return answer.data;
-      const [{ status, message, retryIn = 1 }] = answer.errors;
-      if (status !== 429 || attempt === ATTEMPTS)
-        throw new ApiError(ourStatus(status), message);
-      await this.reach.wait(retryIn * 1000);
-    }
+    const response = await this.send('POST', `/${this.market}`, question);
+    return (await response.json()) as T;
   }
 
-  private async reachOut(path: string, init: RequestInit): Promise<Response> {
-    try {
-      return await this.reach.fetch(ADDRESS + path, init);
-    } catch {
-      throw new ApiError(0, 'The content system doesn’t answer');
-    }
+  /** Brings what stands inside the answer out, where everybody else has it. */
+  protected override async reachOut(
+    path: string,
+    init: RequestInit,
+  ): Promise<Response> {
+    const response = await super.reachOut(path, init);
+    const { data, errors } = (await response.json()) as Answer;
+    if (!errors) return Response.json(data);
+    const [{ status, message, retryIn = 1 }] = errors;
+    return Response.json(
+      { message },
+      { status, headers: { 'Retry-After': String(retryIn) } },
+    );
   }
-}
-
-/** A wrong key is our problem, and nothing a visitor could solve by signing in. */
-function ourStatus(status: number): number {
-  if (status === 401 || status === 403 || status >= 500) return 502;
-  if (status === 429) return 503;
-  return status === 400 ? 422 : status;
 }

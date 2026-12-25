@@ -1,32 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TodayStore } from '@marketplace/purchasing/today/data-access';
+import { PURCHASE_ORDER_VIEWS } from '@marketplace/entities/purchase-order/ui';
 
-/**
- * What buyers have to do today.
- * Only for people with `purchasing.today.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What buyers have to do today. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('purchasing/today'),
-      permissionGuard('purchasing.today.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Purchasing today',
-        resolve: { page: pageLayout('purchasing/today/purchasing-today') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchasing/today/feature-purchasing-today'
-            )
-          ).PurchasingTodayPage,
-      },
-    ],
+    domain: 'purchasing/today',
+    access: 'permission',
+    store: TodayStore,
+    views: PURCHASE_ORDER_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'purchasing-today',
+      title: 'Purchasing today',
+      intro: 'Orders to approve, deliveries that are late and bills that wait.',
+    },
+  ],
+);

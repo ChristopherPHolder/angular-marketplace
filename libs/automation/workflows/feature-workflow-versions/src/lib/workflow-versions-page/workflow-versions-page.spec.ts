@@ -59,7 +59,7 @@ describe(WorkflowVersionsPage, () => {
     await expect
       .poll(() => decodeURIComponent(router.url))
       .toBe('/harbour/automation/workflows/demo:1');
-    expect(repository.getWorkflows()[0]).toMatchObject({
+    expect(repository.all()[0]).toMatchObject({
       definition: flow('Look'),
       version: 2,
     });

@@ -10,19 +10,23 @@ export const quoting: Words = {
   'Bundles your team can add to a quote.':
     'Pakete, die Ihr Team einem Angebot hinzufügen kann.',
   'Compose a bundle': 'Paket zusammenstellen',
+  Deal: 'Geschäft',
+  Dispute: 'Einspruch',
   'Every part can be sold': 'Jedes Teil ist verkäuflich',
   'Group things that belong together.':
     'Fassen Sie zusammen, was zusammengehört.',
   'Hidden costs': 'Versteckte Kosten',
-  'New price lists show up here by themselves.':
-    'Neue Preislisten erscheinen hier von selbst.',
   'No bundle is offered': 'Kein Paket wird angeboten',
+  'not won': 'nicht gewonnen',
+  'Open the quote': 'Angebot öffnen',
+  'Open the target': 'Ziel öffnen',
   'Packing several items together costs time too.':
     'Mehrere Artikel zusammen zu verpacken kostet auch Zeit.',
   'Parts still in review': 'Teile noch in Prüfung',
   'Price if bought one by one': 'Preis bei Einzelkauf',
   'Quote bundle': 'Angebotspaket',
   'Quote bundles': 'Angebotspakete',
+  Renewal: 'Verlängerung',
   'Replacement bundle': 'Ersatzpaket',
   'Retire a bundle': 'Paket einstellen',
   'Retired. Open quotes keep their price.':
@@ -149,8 +153,6 @@ export const quoting: Words = {
     'Viele Pläne zahlen erst, nachdem der Kunde bezahlt hat.',
   'Money earned and paid under incentive plans.':
     'Verdientes und gezahltes Geld aus Anreizplänen.',
-  'New payouts show up here by themselves.':
-    'Neue Auszahlungen erscheinen hier von selbst.',
   'No commission yet': 'Noch keine Provision',
   'Paid on payment': 'Bei Zahlung ausgezahlt',
   'Rate in %': 'Satz in %',
@@ -161,8 +163,6 @@ export const quoting: Words = {
   'Starts at percent of quota': 'Beginnt ab Prozent der Quote',
   'The plan is ready. Announce it next.':
     'Der Plan ist fertig. Kündigen Sie ihn als Nächstes an.',
-  'What is rewarded and what you have earned.':
-    'Was belohnt wird und was Sie verdient haben.',
   'What you stand to earn if the deals close.':
     'Was Sie verdienen könnten, wenn die Deals abschließen.',
   'Your dispute is filed.': 'Ihre Anfechtung ist eingereicht.',
@@ -284,8 +284,6 @@ export const quoting: Words = {
     'Ziele und Fortschritt für jede Person.',
   'The new target applies.': 'Das neue Ziel gilt.',
   'The quota is set.': 'Die Quote ist festgelegt.',
-  'The target, the period and the progress.':
-    'Das Ziel, der Zeitraum und der Fortschritt.',
   'Who is ahead and who needs help.': 'Wer vorn liegt und wer Hilfe braucht.',
   'You have no target': 'Sie haben kein Ziel',
   'Your quota': 'Ihre Quote',
@@ -377,8 +375,6 @@ export const quoting: Words = {
     'Gespeichert. Es erscheint in den Verlängerungszahlen.',
   'Start early enough to talk, not to panic.':
     'Fangen Sie früh genug an, um zu reden statt in Panik zu geraten.',
-  'The old terms, the history and the risk.':
-    'Die alten Konditionen, der Verlauf und das Risiko.',
   'Upcoming renewals': 'Anstehende Verlängerungen',
   'Value by kind of contract': 'Wert nach Vertragsart',
   'Add a legal block': 'Rechtlichen Textbaustein hinzufügen',

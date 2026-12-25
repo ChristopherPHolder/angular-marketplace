@@ -1,0 +1,22 @@
+@use '../view';
+
+[role='group'] {
+  display: flex;
+  gap: calc(var(--space) * 2);
+  margin-block: calc(var(--space) * 2);
+}
+ol {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  border-inline-start: 2px solid var(--color-primary);
+  padding-inline-start: calc(var(--space) * 4);
+}
+li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+}
+.ahead {
+  color: var(--color-text-muted);
+  font-style: italic;
+}

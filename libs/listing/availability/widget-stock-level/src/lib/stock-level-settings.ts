@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readStockLevelOptions } from './stock-level-options';
 
 /** What the studio asks about “Stock level”. */
-export const stocklevelSettings = widgetSettings(readStockLevelOptions, [
+export const stockLevelSettings = widgetSettings(readStockLevelOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'levels',

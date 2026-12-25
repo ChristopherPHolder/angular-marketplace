@@ -1,11 +1,9 @@
-<div class="highlight">
-  <span class="line">
-    <strong class="figure">{{ subscription().price | money }}</strong>
-    <span class="muted"
-      >{{ 'Next payment' | text }}
-      <time [attr.datetime]="subscription().nextAt">{{
-        subscription().nextAt | date
-      }}</time></span
-    >
-  </span>
-</div>
+<span class="line">
+  <strong class="figure">{{ subscription().price | money }}</strong>
+  <span class="muted"
+    >{{ 'Next payment' | text }}
+    <time [attr.datetime]="subscription().nextAt">{{
+      subscription().nextAt | date
+    }}</time></span
+  >
+</span>

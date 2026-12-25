@@ -1,90 +1,121 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { SHIPMENT_VIEWS } from '@marketplace/entities/shipment/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { VendorReturnsStore } from '@marketplace/returns-center/vendor-returns/data-access';
+import { SUPPLIER_VIEWS } from '@marketplace/entities/supplier/ui';
 
-/**
- * Sending faulty goods back to who made them.
- * Only for people with `returns-center.vendor-returns.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Sending faulty goods back to who made them. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('returns-center/vendor-returns'),
-      permissionGuard('returns-center.vendor-returns.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Vendor returns',
-        resolve: {
-          page: pageLayout('returns-center/vendor-returns/vendor-returns'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/vendor-returns/feature-vendor-returns'
-            )
-          ).VendorReturnsPage,
-      },
-      {
-        path: 'vendor-return/:id',
-        title: 'Vendor return',
-        resolve: {
-          page: pageLayout('returns-center/vendor-returns/vendor-return'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/vendor-returns/feature-vendor-return'
-            )
-          ).VendorReturnPage,
-      },
-      {
-        path: 'request-a-vendor-return',
-        title: 'Request a vendor return',
-        resolve: {
-          page: pageLayout(
-            'returns-center/vendor-returns/request-a-vendor-return',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/vendor-returns/feature-request-a-vendor-return'
-            )
-          ).RequestAVendorReturnPage,
-      },
-      {
-        path: 'vendor-credits',
-        title: 'Vendor credits',
-        resolve: {
-          page: pageLayout('returns-center/vendor-returns/vendor-credits'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/vendor-returns/feature-vendor-credits'
-            )
-          ).VendorCreditsPage,
-      },
-      {
-        path: 'record-a-credit-note',
-        title: 'Record a credit note',
-        resolve: {
-          page: pageLayout(
-            'returns-center/vendor-returns/record-a-credit-note',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/vendor-returns/feature-record-a-credit-note'
-            )
-          ).RecordACreditNotePage,
-      },
-    ],
+    domain: 'returns-center/vendor-returns',
+    access: 'permission',
+    store: VendorReturnsStore,
+    views: SUPPLIER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'vendor-returns',
+      title: 'Vendor returns',
+      intro: 'Goods on their way back to suppliers.',
+      views: SHIPMENT_VIEWS,
+      all: 'shipments',
+    },
+    {
+      page: 'detail',
+      name: 'vendor-return',
+      title: 'Vendor return',
+    },
+    {
+      page: 'ask',
+      name: 'request-a-vendor-return',
+      title: 'Request a vendor return',
+      intro: 'Claim for what they shouldn’t have sent.',
+      submit: 'Ask the supplier',
+      done: 'The request is with the supplier.',
+      steps: [
+        {
+          name: 'Request',
+          schema: {
+            fields: [
+              {
+                name: 'supplierName',
+                label: 'Supplier name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'itemNumbersQuantities',
+                label: 'Item numbers and quantities',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Ground',
+          schema: {
+            fields: [
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Faulty',
+                  'Wrong delivery',
+                  'Overstock agreement',
+                  'Recall',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'vendor-credits',
+      title: 'Vendor credits',
+      intro: 'Credit owed, credit received and what is overdue.',
+    },
+    {
+      page: 'ask',
+      name: 'record-a-credit-note',
+      title: 'Record a credit note',
+      intro: 'Tick off what a supplier has paid back.',
+      submit: 'Record it',
+      done: 'The credit is booked against the return.',
+      steps: [
+        {
+          name: 'Credit',
+          schema: {
+            fields: [
+              {
+                name: 'creditNoteNumber',
+                label: 'Credit note number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'amount',
+                label: 'Amount',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 1000000,
+              },
+              { name: 'dated', label: 'Dated', type: 'date', required: true },
+              {
+                name: 'vendorReturnNumber',
+                label: 'Vendor return number',
+                type: 'text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

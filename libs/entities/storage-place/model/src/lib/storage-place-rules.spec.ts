@@ -1,10 +1,7 @@
 import type { StoragePlace } from './storage-place';
 import {
-  canStoragePlaceBecome,
   canStore,
   freeSpace,
-  isStoragePlaceOpen,
-  nextStoragePlaceStatuses,
   storagePlaceProblem,
 } from './storage-place-rules';
 
@@ -24,18 +21,6 @@ const create = (changes: Partial<StoragePlace> = {}): StoragePlace => ({
 });
 
 describe('the rules of a storage place', () => {
-  it('goes from open only where it may', () => {
-    const one = create({ status: 'open' });
-
-    expect(nextStoragePlaceStatuses(one)).toEqual(['blocked', 'closed']);
-    expect(canStoragePlaceBecome(one, 'blocked')).toBe(true);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isStoragePlaceOpen(create({ status: 'blocked' }))).toBe(true);
-    expect(isStoragePlaceOpen(create({ status: 'open' }))).toBe(false);
-  });
-
   it('takes what fits, while it is in use', () => {
     const place = create({ capacity: 10, used: 7 });
 

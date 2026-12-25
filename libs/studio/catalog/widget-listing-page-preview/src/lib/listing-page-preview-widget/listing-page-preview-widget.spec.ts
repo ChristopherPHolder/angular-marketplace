@@ -31,7 +31,7 @@ describe(ListingPagePreviewWidget, () => {
       providers: [provideMarketsFakes(), provideListingRepositoryFake()],
     });
     const listings = listingMother.list(count, { type: 'sneaker' });
-    TestBed.inject(ListingRepositoryFake).setListings(listings);
+    TestBed.inject(ListingRepositoryFake).set(listings);
     TestBed.createComponent(ListingPagePreviewWidget);
     return listings;
   }

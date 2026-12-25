@@ -121,6 +121,8 @@ export const venues: Words = {
   'For resale': 'Im Wiederverkauf',
   'For wheelchairs': 'Für Rollstühle',
   'For who comes along': 'Für die Begleitung',
+  'From the left': 'Von links',
+  'From the top': 'Von oben',
   'From which age': 'Ab welchem Alter',
   'From {price}': 'Ab {price}',
   'Front and back': 'Vorne und hinten',
@@ -174,6 +176,8 @@ export const venues: Words = {
   'Less than one place of a hundred is for a wheelchair. Many cities ask for more.':
     'Weniger als einer von hundert Plätzen ist für einen Rollstuhl. Viele Städte verlangen mehr.',
   'Less than single tickets': 'Günstiger als Einzelkarten',
+  'Less than single tickets: highest first':
+    'Günstiger als Einzeltickets: höchste zuerst',
   'Let them go': 'Wieder freigeben',
   'Limited view': 'Eingeschränkte Sicht',
   'Loading halls': 'Säle werden geladen',
@@ -182,6 +186,7 @@ export const venues: Words = {
   'Mark seats': 'Plätze markieren',
   'Middles across': 'Mitten nebeneinander',
   'Middles down': 'Mitten untereinander',
+  'More or less': 'Mehr oder weniger',
   'Most sold first': 'Meistverkaufte zuerst',
   'Name of row {row}': 'Name der Reihe {row}',
   'Never sold': 'Nie im Verkauf',
@@ -250,6 +255,7 @@ export const venues: Words = {
   'Places without a price: {count}': 'Plätze ohne Preis: {count}',
   'Places without a price: {count}. Nobody can buy them.':
     'Plätze ohne Preis: {count}. Niemand kann sie kaufen.',
+  'Places: highest first': 'Plätze: höchste zuerst',
   'Plan an event': 'Veranstaltung planen',
   'Plan another evening': 'Weiteren Abend planen',
   'Plan it': 'Planen',
@@ -272,6 +278,7 @@ export const venues: Words = {
   Release: 'Freigeben',
   'Release {name}': '{name} freigeben',
   'Resale up to': 'Weiterverkauf bis',
+  'Resale up to: highest first': 'Weiterverkauf bis: höchste zuerst',
   'Right edges': 'Rechte Kanten',
   'Room for': 'Platz für',
   'Room for 100 or more': 'Platz für 100 oder mehr',
@@ -289,6 +296,8 @@ export const venues: Words = {
   'Same on the other side': 'Dasselbe auf der anderen Seite',
   'Say what people should know.': 'Schreib, was alle wissen sollten.',
   'Say when the doors open.': 'Sag, wann Einlass ist.',
+  'Search by name or city': 'Nach Name oder Stadt suchen',
+  'Search by name or hall': 'Nach Name oder Saal suchen',
   'Search by number, place or event':
     'Nach Nummer, Platz oder Veranstaltung suchen',
   'Season ticket': 'Abo',
@@ -320,6 +329,7 @@ export const venues: Words = {
   'Sold tickets': 'Verkaufte Karten',
   'Sold today': 'Heute verkauft',
   'Sold until': 'Verkauf bis',
+  'Sold: highest first': 'Verkauft: höchste zuerst',
   'Sold: {count}': 'Verkauft: {count}',
   'Somebody was faster. Choose other places for those.':
     'Jemand war schneller. Wähle dafür andere Plätze.',
@@ -348,9 +358,11 @@ export const venues: Words = {
   'The arrow keys go from place to place. Enter takes one, plus and minus zoom.':
     'Die Pfeiltasten gehen von Platz zu Platz. Enter wählt einen, Plus und Minus zoomen.',
   'The best ones': 'Die besten',
+  'The cheapest place': 'Der günstigste Platz',
   'The discount makes no sense': 'Der Rabatt ergibt keinen Sinn',
   'The doors open after it starts': 'Der Einlass beginnt erst nach dem Anfang',
   'The first one is': 'Die erste heißt',
+  'The hall and its held places': 'Der Saal und seine reservierten Plätze',
   'The hall and its prices': 'Der Saal und seine Preise',
   'The hall from above': 'Der Saal von oben',
   'The plan is saved.': 'Der Plan ist gespeichert.',
@@ -375,6 +387,7 @@ export const venues: Words = {
     'Dieser Saal hat noch keine Plätze. Zeichne ihn zuerst.',
   Tickets: 'Tickets',
   'Tickets for one person': 'Karten pro Person',
+  'Tickets per person: highest first': 'Tickets pro Person: höchste zuerst',
   'Tickets sold so far: {count}. They keep the price they were bought for.':
     'Bisher verkaufte Karten: {count}. Sie behalten den Preis, zu dem sie gekauft wurden.',
   'Tickets sold so far: {count}. This can’t be taken back.':
@@ -383,6 +396,7 @@ export const venues: Words = {
   'To come': 'Anstehend',
   Tools: 'Werkzeuge',
   'Top edges': 'Oberkanten',
+  Turned: 'Gedreht',
   'Twenty round tables of eight': 'Zwanzig runde Tische für je acht',
   'Two parts are called {part} on tickets.':
     'Zwei Teile heißen auf Tickets {part}.',
@@ -480,15 +494,9 @@ export const venues: Words = {
     'Wer einen Stand hat, was bestellt wurde und was noch offen ist.',
   'Invite guests': 'Gäste einladen',
   'Invite them': 'Einladen',
-  'New events show up here by themselves.':
-    'Neue Veranstaltungen erscheinen hier von selbst.',
-  'No events yet': 'Noch keine Veranstaltungen',
   'Paste names, one for each line, or add them one by one.':
     'Namen einfügen, einen pro Zeile, oder einzeln hinzufügen.',
-  'Places: highest first': 'Plätze: höchste zuerst',
-  'Resale up to: highest first': 'Weiterverkauf bis: höchste zuerst',
   'They are invited.': 'Sie sind eingeladen.',
-  'Tickets per person: highest first': 'Tickets pro Person: höchste zuerst',
   'Who is invited, who said yes, and who is here already.':
     'Wer eingeladen ist, wer zugesagt hat und wer schon da ist.',
   'Events today': 'Veranstaltungen heute',
@@ -532,9 +540,6 @@ export const venues: Words = {
     'Von Leuten, die nicht kommen können. Nie mehr als das Limit der Veranstaltung.',
   'It is on offer. We tell you when somebody buys it.':
     'Es ist angeboten. Wir sagen Ihnen, wenn jemand es kauft.',
-  'New tickets show up here by themselves.':
-    'Neue Tickets erscheinen hier von selbst.',
-  'No tickets yet': 'Noch keine Tickets',
   'Offer my ticket': 'Mein Ticket anbieten',
   'Say what you want for it. The limit keeps it fair.':
     'Sagen Sie, was Sie dafür wollen. Das Limit hält es fair.',
@@ -542,21 +547,13 @@ export const venues: Words = {
   'Choose the evenings, and what somebody saves.':
     'Wählen Sie die Abende und was man spart.',
   'It is on sale.': 'Es ist im Verkauf.',
-  'Less than single tickets: highest first':
-    'Günstiger als Einzeltickets: höchste zuerst',
-  'More season tickets': 'Weitere Dauerkarten',
-  'New season tickets show up here by themselves.':
-    'Neue Dauerkarten erscheinen hier von selbst.',
-  'No season tickets yet': 'Noch keine Dauerkarten',
   'Set up a season ticket': 'Dauerkarte einrichten',
-  'Sold: highest first': 'Verkauft: höchste zuerst',
   'What is on sale for the whole season, and who renewed.':
     'Was für die ganze Saison im Verkauf ist und wer verlängert hat.',
   'Call for talks': 'Call for Talks',
   'Everybody who speaks or plays, and what they still need.':
     'Alle, die sprechen oder spielen, und was sie noch brauchen.',
   'It is with the programme team.': 'Es liegt beim Programmteam.',
-  'More events': 'Weitere Veranstaltungen',
   Speaker: 'Sprecher',
   Speakers: 'Sprecher',
   'What people propose, and what others think of it.':

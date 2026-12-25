@@ -1,7 +1,10 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { loadsOf } from '@marketplace/core/widgets/util';
+import { presets } from './presets';
 
 export const loads: WidgetLoads = {
+  ...loadsOf(presets),
   'facts/fact-table': () =>
     import('@marketplace/product/facts/widget-fact-table').then(
       (m) => m.FactTableWidget,
@@ -137,10 +140,6 @@ export const loads: WidgetLoads = {
   'advice/needs-quiz': () =>
     import('@marketplace/product/advice/widget-needs-quiz').then(
       (m) => m.NeedsQuizWidget,
-    ),
-  'advice/match-score': () =>
-    import('@marketplace/product/advice/widget-match-score').then(
-      (m) => m.MatchScoreWidget,
     ),
   'configurator/option-picker': () =>
     import('@marketplace/product/configurator/widget-option-picker').then(

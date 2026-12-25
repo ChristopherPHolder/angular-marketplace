@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readRevenueChartOptions } from './revenue-chart-options';
 
 /** What the studio asks about “Revenue chart”. */
-export const revenuechartSettings = widgetSettings(readRevenueChartOptions, [
+export const revenueChartSettings = widgetSettings(readRevenueChartOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'metric',

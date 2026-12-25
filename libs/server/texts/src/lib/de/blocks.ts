@@ -2,18 +2,23 @@ import { Words } from '../words';
 
 /** What only `blocks` says, in German. */
 export const blocks: Words = {
+  '09:00 to 18:00': '09:00 bis 18:00',
+  '10:00 to 14:00': '10:00 bis 14:00',
   'A few pages to read later, or to print.':
     'Ein paar Seiten zum späteren Lesen oder Ausdrucken.',
+  'A question': 'Eine Frage',
   'A reward with your order': 'Ein Dankeschön zu Ihrer Bestellung',
   Ad: 'Anzeige',
   'Ad from {name}': 'Anzeige von {name}',
   'Add to my calendar': 'In meinen Kalender',
   'Add {name} to the bag': '{name} in den Warenkorb legen',
   'All stores': 'Alle Läden',
+  'And its answer.': 'Und die Antwort darauf.',
   'Ask about it': 'Nachfragen',
   'Ask us something': 'Fragen Sie uns',
   'Ask whatever you want to know.': 'Fragen Sie alles, was Sie wissen möchten.',
   'Be there when the doors open.': 'Seien Sie dabei, wenn wir öffnen.',
+  'Behind the heart in the menu': 'Hinter dem Herz im Menü',
   'Bought here, repaired here, passed on here.':
     'Hier gekauft, hier repariert, hier weitergegeben.',
   'Can I ask something before I decide?':
@@ -80,6 +85,9 @@ export const blocks: Words = {
     'Nichts ist verloren: Was Sie gemerkt und bestellt haben, ist gleich wieder da.',
   'Nothing planned right now': 'Gerade ist nichts geplant',
   'Nothing to read yet': 'Noch nichts zu lesen',
+  'On its page, below the name': 'Auf der Seite, unter dem Namen',
+  'On its page, with what others say about them':
+    'Auf der Seite, mit dem, was andere sagen',
   'Open again in': 'Wieder geöffnet in',
   'Open until {time}': 'Geöffnet bis {time}',
   'Opening hours': 'Öffnungszeiten',
@@ -113,6 +121,9 @@ export const blocks: Words = {
   'Sell something': 'Etwas verkaufen',
   'Some of what we sell is only for adults.':
     'Einiges von dem, was wir verkaufen, ist nur für Erwachsene.',
+  Something: 'Etwas',
+  'Something everybody here should know.':
+    'Etwas, das hier alle wissen sollten.',
   'Something new opens here': 'Hier öffnet etwas Neues',
   'Something to sell?': 'Etwas zu verkaufen?',
   Sound: 'Ton',
@@ -144,8 +155,11 @@ export const blocks: Words = {
   'What if I don’t find it?': 'Was, wenn ich es nicht finde?',
   'What it costs | On its page, below the name':
     'Was es kostet | Auf seiner Seite, unter dem Namen',
+  'What it takes': 'Was man dafür braucht',
   'What people save most': 'Was am häufigsten gemerkt wird',
+  'What were you looking for?': 'Wonach haben Sie gesucht?',
   'What you need there': 'Was Sie dort brauchen',
+  'What you saved': 'Was Sie gemerkt haben',
   'What you saved | Behind the heart in the menu':
     'Was Sie gemerkt haben | Hinter dem Herz im Menü',
   'What {name} wrote': 'Was {name} schrieb',
@@ -153,6 +167,7 @@ export const blocks: Words = {
   'Where to find what': 'Wo Sie was finden',
   'Where to next?': 'Wohin als Nächstes?',
   'Who am I dealing with?': 'Mit wem habe ich es zu tun?',
+  'Who offers it': 'Wer es anbietet',
   'Who offers it | On its page, with what others say about them':
     'Wer es anbietet | Auf seiner Seite, mit dem, was andere sagen',
   'Who sells here': 'Wer hier verkauft',

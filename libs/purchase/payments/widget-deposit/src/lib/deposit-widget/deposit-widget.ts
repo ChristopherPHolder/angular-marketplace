@@ -72,7 +72,7 @@ export class DepositWidget {
       const { price } = this.listing.value() ?? {
         price: { amount: 0, currency: 'EUR' },
       };
-      await this.store.pay({
+      await this.store.add({
         payerId: this.session.user()?.id ?? '',
         purpose: 'deposit',
         amount: { ...price, amount: Math.round(price.amount / 10) },

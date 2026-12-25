@@ -2,6 +2,9 @@ import { Words } from '../words';
 
 /** What the area `seller-relations` says, in Spanish. */
 export const sellerRelations: Words = {
+  '2 December': '2 de diciembre',
+  '24 November': '24 de noviembre',
+  '9 November': '9 de noviembre',
   'A review counts for what happens afterwards.':
     'Una revisión cuenta por lo que pasa después.',
   'Accounts behind': 'Cuentas rezagadas',
@@ -14,9 +17,12 @@ export const sellerRelations: Words = {
   'Business review': 'Revisión de negocio',
   'Business reviews': 'Revisiones de negocio',
   'Check again on': 'Volver a revisar el',
+  Designed: 'Diseñado',
   'Growth against plan': 'Crecimiento frente al plan',
+  Happy: 'Contento',
   'Keep the actions': 'Guardar las acciones',
   Meeting: 'Reunión',
+  Mixed: 'Variado',
   'No review has actions': 'Ninguna revisión tiene acciones',
   'No review is due': 'No hay revisiones pendientes',
   'Pick a date and what to talk about.': 'Elige una fecha y de qué hablar.',
@@ -26,10 +32,16 @@ export const sellerRelations: Words = {
   'Reviews due': 'Revisiones pendientes',
   'Reviews prepared, held and due.':
     'Revisiones preparadas, celebradas y pendientes.',
+  'Searches without a match': 'Búsquedas sin coincidencias',
+  'Sellers asking': 'Vendedores que preguntan',
   'So far this year': 'En lo que va de año',
+  'still watched': 'aún en seguimiento',
+  Summer: 'Verano',
   'The review is planned and the seller is invited.':
     'La revisión está planificada y el vendedor, invitado.',
+  'Times asked': 'Veces preguntado',
   Topics: 'Temas',
+  Unhappy: 'Descontento',
   Warnings: 'Advertencias',
   'What the seller does': 'Qué hace el vendedor',
   'Which important sellers had a review lately.':
@@ -44,8 +56,6 @@ export const sellerRelations: Words = {
   'Messages by channel': 'Mensajes por canal',
   'Narrow down': 'Acotar',
   'New fee schedule': 'Nueva lista de tarifas',
-  'New messages show up here by themselves.':
-    'Los mensajes nuevos aparecen aquí solos.',
   'Next to send': 'Siguiente envío',
   'Nothing is waiting to go out': 'No hay nada pendiente de envío',
   'Nothing was sent yet': 'Aún no se ha enviado nada',
@@ -66,8 +76,6 @@ export const sellerRelations: Words = {
     'La audiencia de este boletín está definida.',
   'The bulletin is saved. Choose who gets it.':
     'El boletín está guardado. Elige quién lo recibe.',
-  'The text, its audience and how it was read.':
-    'El texto, su audiencia y cómo se leyó.',
   'Unread bulletins': 'Boletines sin leer',
   'What should they do?': '¿Qué deben hacer?',
   'Who opened and who acted.': 'Quién lo abrió y quién actuó.',
@@ -146,8 +154,6 @@ export const sellerRelations: Words = {
   'Markets sellers can be invited into.':
     'Mercados a los que se puede invitar a vendedores.',
   'Months without commission': 'Meses sin comisión',
-  'New markets show up here by themselves.':
-    'Los mercados nuevos aparecen aquí solos.',
   'Nobody is ready yet': 'Aún no hay nadie preparado',
   'Personal note': 'Nota personal',
   'Ready to expand': 'Listos para expandirse',
@@ -229,8 +235,6 @@ export const sellerRelations: Words = {
     'Añade a alguien que ayude a los vendedores a vender.',
   'Both have each other’s contact now.':
     'Ambos tienen ya el contacto del otro.',
-  "Connect a seller's problem with someone who solves it.":
-    'Conecta el problema de un vendedor con quien lo resuelva.',
   'Connect a seller’s problem with someone who solves it.':
     'Conecta el problema de un vendedor con quien lo resuelva.',
   'Help needed with': 'Necesita ayuda con',
@@ -282,8 +286,6 @@ export const sellerRelations: Words = {
   'Publish a first listing': 'Publicar un primer anuncio',
   'Save the checklist': 'Guardar la lista',
   'Sellers onboarding': 'Vendedores en incorporación',
-  "Sellers who joined and aren't selling yet.":
-    'Vendedores que se han unido y aún no venden.',
   'Sellers who joined and aren’t selling yet.':
     'Vendedores que se han unido y aún no venden.',
   'Set up delivery': 'Configurar el envío',

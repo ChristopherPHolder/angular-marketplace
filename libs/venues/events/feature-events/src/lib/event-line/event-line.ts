@@ -1,16 +1,19 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   MoneyPipe,
   TextPipe,
   TimePipe,
 } from '@marketplace/core/localization/ui';
+import { Texts } from '@marketplace/core/localization/util';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
 import { Progress } from '@marketplace/design-system/progress';
-import { Texts } from '@marketplace/core/localization/util';
-import { VenueEvent } from '@marketplace/entities/venue-event/model';
-import { VenueEventLabel } from '@marketplace/entities/venue-event/ui';
+import {
+  VENUE_EVENT_KIND,
+  VenueEvent,
+} from '@marketplace/entities/venue-event/model';
 
 /** One evening: when, what, where, and how full it is. */
 @Component({
@@ -18,12 +21,12 @@ import { VenueEventLabel } from '@marketplace/entities/venue-event/ui';
   imports: [
     CardLink,
     Icon,
+    KindLabel,
     MarketLink,
     MoneyPipe,
     Progress,
     TextPipe,
     TimePipe,
-    VenueEventLabel,
   ],
   template: `
     <time [attr.datetime]="event().startsAt">{{
@@ -61,11 +64,12 @@ import { VenueEventLabel } from '@marketplace/entities/venue-event/ui';
         <span>{{ 'No prices yet' | text }}</span>
       }
     </div>
-    <entity-venue-event-label [venueEvent]="event()" />
+    <core-kind-label [kind]="venueEventKind" [one]="event()" />
   `,
   styleUrl: './event-line.scss',
 })
 export class EventLine {
+  protected readonly venueEventKind = VENUE_EVENT_KIND;
   readonly event = input.required<VenueEvent>();
   readonly clash = input(false);
 

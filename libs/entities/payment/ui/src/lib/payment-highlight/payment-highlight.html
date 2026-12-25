@@ -1,19 +1,17 @@
-<div class="highlight">
-  <span class="line">
-    <strong class="figure">{{ payment().amount | money }}</strong>
-    @if (payment().refunded; as refunded) {
-      <span class="muted">{{
-        '{amount} went back' | text: { amount: (refunded | money) }
-      }}</span>
-    }
-  </span>
-  <span class="line muted"
-    ><ds-icon name="credit-card" [size]="18" /> {{ payment().methodText }}</span
-  >
-  @if (isRisky()) {
-    <span class="line warn"
-      ><ds-icon name="warning" [size]="18" />
-      {{ 'Look at this one before it goes on' | text }}</span
-    >
+<span class="line">
+  <strong class="figure">{{ payment().amount | money }}</strong>
+  @if (payment().refunded; as refunded) {
+    <span class="muted">{{
+      '{amount} went back' | text: { amount: (refunded | money) }
+    }}</span>
   }
-</div>
+</span>
+<span class="line muted"
+  ><ds-icon name="credit-card" [size]="18" /> {{ payment().methodText }}</span
+>
+@if (isRisky()) {
+  <span class="line warn"
+    ><ds-icon name="warning" [size]="18" />
+    {{ 'Look at this one before it goes on' | text }}</span
+  >
+}

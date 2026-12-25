@@ -108,14 +108,12 @@ export function makeJobApplications(
             : [],
         scores: met
           ? [manager, ...(other === manager ? [] : [other])].flatMap((byId) =>
-              ANSWERS[language].about
-                .slice(0, 2)
-                .map((about) => ({
-                  byId,
-                  byName: '',
-                  about,
-                  score: chance.between(2, 5),
-                })),
+              ANSWERS[language].about.slice(0, 2).map((about) => ({
+                byId,
+                byName: '',
+                about,
+                score: chance.between(2, 5),
+              })),
             )
           : [],
         reason:

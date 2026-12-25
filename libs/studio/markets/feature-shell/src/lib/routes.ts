@@ -1,41 +1,32 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * The markets of a client.
- * Only for people with `studio.markets.view`.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [permissionGuard('studio.markets.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Markets',
-        resolve: { page: pageLayout('studio/markets/markets') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/markets/feature-markets'))
-            .MarketsPage,
-      },
-      {
-        path: 'market-settings',
-        title: 'Market settings',
-        resolve: { page: pageLayout('studio/markets/market-settings') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/markets/feature-market-settings'))
-            .MarketSettingsPage,
-      },
-      {
-        path: 'create-a-market',
-        title: 'Create a market',
-        resolve: { page: pageLayout('studio/markets/create-a-market') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/markets/feature-create-a-market'))
-            .CreateAMarketPage,
-      },
-    ],
-  },
-];
+/** The markets of a client. */
+export const routes = pagesOf(
+  { domain: 'studio/markets', access: 'permission', isAlwaysOn: true },
+  [
+    {
+      page: 'own',
+      name: 'markets',
+      title: 'Markets',
+      load: async () =>
+        (await import('@marketplace/studio/markets/feature-markets'))
+          .MarketsPage,
+    },
+    {
+      page: 'own',
+      name: 'market-settings',
+      title: 'Market settings',
+      load: async () =>
+        (await import('@marketplace/studio/markets/feature-market-settings'))
+          .MarketSettingsPage,
+    },
+    {
+      page: 'own',
+      name: 'create-a-market',
+      title: 'Create a market',
+      load: async () =>
+        (await import('@marketplace/studio/markets/feature-create-a-market'))
+          .CreateAMarketPage,
+    },
+  ],
+);

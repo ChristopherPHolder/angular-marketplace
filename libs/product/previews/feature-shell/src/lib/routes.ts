@@ -1,28 +1,31 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PreviewsStore } from '@marketplace/product/previews/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * Seeing something before it is there.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Seeing something before it is there. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('product/previews')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Try it in your room',
-        resolve: { page: pageLayout('product/previews/try-it-in-your-room') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product/previews/feature-try-it-in-your-room'
-            )
-          ).TryItInYourRoomPage,
-      },
-    ],
+    domain: 'product/previews',
+    store: PreviewsStore,
+    views: LISTING_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'try-it-in-your-room',
+      title: 'Try it in your room',
+      intro: 'See the size and colour at your own place, with your camera.',
+      notes: [
+        {
+          heading: 'For a good picture',
+          text: 'Stand two or three steps away, in daylight. Point at the floor first, so the size is right.',
+        },
+        {
+          heading: 'Your pictures stay with you',
+          text: 'The camera picture never leaves your device.',
+        },
+      ],
+    },
+  ],
+);

@@ -1,10 +1,10 @@
-import { Component, computed, signal } from '@angular/core';
-import { NumberPlay } from '@marketplace/core/forms/ui';
-import { AmountPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { Component } from '@angular/core';
+import { Calculator } from '@marketplace/core/forms/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import {
   TRADE_IN_VALUE_FIELDS,
-  TradeInValueNumbers,
+  TRADE_IN_VALUE_OUTCOMES,
   workOutTradeInValue,
 } from '../trade-in-value-numbers';
 import {
@@ -15,31 +15,26 @@ import {
 /** About what the market gives for something used. */
 @Component({
   selector: 'repairs-trade-in-value-widget',
-  imports: [AmountPipe, NumberPlay, TextPipe],
-  templateUrl: './trade-in-value-widget.html',
-  styleUrl: './trade-in-value-widget.scss',
+  imports: [Calculator, WidgetFrame],
+  template: `
+    <core-widget-frame [heading]="label ? '' : options.title">
+      <ng-template>
+        <core-calculator
+          [fields]="fields"
+          [start]="options"
+          [workOut]="workOut"
+          [outcomes]="outcomes"
+          hint="The exact offer comes after we have seen it."
+        />
+      </ng-template>
+    </core-widget-frame>
+  `,
 })
 export class TradeInValueWidget {
   private readonly widget = injectWidget<TradeInValueOptions>();
   protected readonly label = this.widget.label;
   protected readonly options = readTradeInValueOptions(this.widget.options);
-  private readonly typed = signal<Partial<TradeInValueNumbers>>({});
-  protected readonly numbers = computed((): TradeInValueNumbers => {
-    const { price, years, condition } = this.options;
-    return { price, years, condition, ...this.typed() };
-  });
-  protected readonly result = computed(() =>
-    workOutTradeInValue(this.numbers()),
-  );
-
-  protected change({
-    name,
-    value,
-  }: {
-    readonly name: keyof TradeInValueNumbers;
-    readonly value: number;
-  }): void {
-    this.typed.update((typed) => ({ ...typed, [name]: value }));
-  }
   protected readonly fields = TRADE_IN_VALUE_FIELDS;
+  protected readonly outcomes = TRADE_IN_VALUE_OUTCOMES;
+  protected readonly workOut = workOutTradeInValue;
 }

@@ -15,10 +15,13 @@ export const discovery: Words = {
   'Anyone who sells here can announce an event. We look at each before it appears.':
     'Quien vende aquí puede anunciar un evento. Miramos cada uno antes de publicarlo.',
   April: 'abril',
+  'Because of what you looked at': 'Por lo que has visto',
   'Before you decide': 'Antes de decidirte',
   Categories: 'Categorías',
   'Choose “Compare” on two things you like, and see them side by side.':
     'Elige «Comparar» en dos cosas que te gusten y míralas lado a lado.',
+  'Chosen from what you looked at and saved. Hide what doesn’t fit, and it gets better.':
+    'Elegido según lo que has visto y guardado. Oculta lo que no encaje y mejorará.',
   Collection: 'Colección',
   Collections: 'Colecciones',
   'Collections people follow': 'Colecciones que la gente sigue',
@@ -32,6 +35,7 @@ export const discovery: Words = {
     'Ferias, puertas abiertas y talleres de las próximas semanas.',
   February: 'febrero',
   'Followers: highest first': 'Con más seguidores primero',
+  'Forget what I looked at': 'Olvidar lo que he visto',
   'Good to know before you buy': 'Lo que conviene saber antes de comprar',
   Guide: 'Guía',
   'Guide topic': 'Tema de la guía',
@@ -46,7 +50,6 @@ export const discovery: Words = {
   'Look around': 'Echar un vistazo',
   March: 'marzo',
   May: 'mayo',
-  'More categories': 'Más categorías',
   'More guides': 'Más guías',
   'New collections show up here by themselves.':
     'Las nuevas colecciones aparecen aquí solas.',
@@ -120,6 +123,10 @@ export const discovery: Words = {
   'To compare': 'Para comparar',
   'Usual price': 'Precio habitual',
   'Views: highest first': 'Más vistas primero',
+  'We compare the last things you opened with everything else here: the kind, the price and the details. This happens in your browser, and the list stays there.':
+    'Comparamos lo último que has abierto con todo lo demás: el tipo, el precio y los detalles. Ocurre en tu navegador, y la lista se queda ahí.',
+  'We compare what you opened this month with what others liked. We never use your messages.':
+    'Comparamos lo que has abierto este mes con lo que gustó a otros. Nunca usamos tus mensajes.',
   'We couldn’t find the way back': 'No encontramos el camino de vuelta',
   'We couldn’t load the collections': 'No pudimos cargar las colecciones',
   'We couldn’t load what you compare': 'No pudimos cargar tu comparación',
@@ -142,7 +149,6 @@ export const discovery: Words = {
   collections: 'colecciones',
   guides: 'guías',
   '{count} minutes to read': '{count} minutos de lectura',
-  '{count} saved': '{count} guardados',
   '{count} side by side': '{count} lado a lado',
   '{percent}% off': '{percent} % de descuento',
   'A few listings side by side.': 'Varios anuncios uno al lado del otro.',
@@ -178,13 +184,9 @@ export const discovery: Words = {
   'What people see first in a market.': 'Lo primero que se ve en un mercado.',
   'What somebody wants to find again.':
     'Lo que alguien quiere volver a encontrar.',
-  'Because of what you looked at': 'Por lo que has visto',
   'Because you looked at': 'Porque has visto',
-  'Forget what I looked at': 'Olvidar lo que he visto',
   'Many people like these': 'Gustan a mucha gente',
   'Chosen from what you looked at. The more you look around, the better it fits.':
     'Elegido según lo que has visto. Cuanto más mires, mejor encajará.',
-  'We compare the last things you opened with everything else here: the kind, the price and the details. This happens in your browser, and the list stays there.':
-    'Comparamos lo último que has abierto con todo lo demás: el tipo, el precio y los detalles. Ocurre en tu navegador, y la lista se queda ahí.',
   'Which categories': 'Qué categorías',
 };

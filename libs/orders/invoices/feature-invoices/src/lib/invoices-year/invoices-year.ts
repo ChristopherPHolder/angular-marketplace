@@ -1,4 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -12,8 +13,7 @@ import {
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
-import { Invoice } from '@marketplace/entities/invoice/model';
-import { InvoiceLabel } from '@marketplace/entities/invoice/ui';
+import { Invoice, INVOICE_KIND } from '@marketplace/entities/invoice/model';
 import { InvoiceYear, invoiceTable } from '@marketplace/orders/invoices/util';
 import { InvoicePapers } from '../invoice-papers/invoice-papers';
 
@@ -41,8 +41,8 @@ const COLUMNS: readonly TableColumn<Invoice>[] = [
     Button,
     DataTable,
     Icon,
-    InvoiceLabel,
     InvoicePapers,
+    KindLabel,
     Link,
     MarketLink,
     MoneyPipe,
@@ -53,6 +53,7 @@ const COLUMNS: readonly TableColumn<Invoice>[] = [
   styleUrl: './invoices-year.scss',
 })
 export class InvoicesYear {
+  protected readonly invoiceKind = INVOICE_KIND;
   private readonly texts = inject(Texts);
   private readonly saver = inject(FileSaver);
 

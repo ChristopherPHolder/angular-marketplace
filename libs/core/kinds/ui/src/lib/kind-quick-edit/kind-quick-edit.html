@@ -1,0 +1,77 @@
+<form (submit)="save($event)">
+  @for (field of fields(); track field.name) {
+    @let value = draft()[field.name];
+    @let id = prefix + field.name;
+    <div class="field">
+      <label [for]="id">{{ field.label | text }}</label>
+      @switch (field.kind) {
+        @case ('long-text') {
+          <textarea
+            [id]="id"
+            rows="3"
+            [value]="value"
+            (input)="set(field.name, $any($event.target).value)"
+          ></textarea>
+        }
+        @case ('flag') {
+          <input
+            [id]="id"
+            type="checkbox"
+            [checked]="value"
+            (change)="set(field.name, $any($event.target).checked)"
+          />
+        }
+        @case ('choice') {
+          <select
+            [id]="id"
+            (change)="set(field.name, $any($event.target).value)"
+          >
+            @for (option of field.options; track option.value) {
+              <option
+                [value]="option.value"
+                [selected]="option.value === value"
+              >
+                {{ option.label | text }}
+              </option>
+            }
+          </select>
+        }
+        @case ('date') {
+          <input
+            [id]="id"
+            type="date"
+            [value]="value"
+            (input)="set(field.name, $any($event.target).value)"
+          />
+        }
+        @case ('text') {
+          <input
+            [id]="id"
+            type="text"
+            [value]="value"
+            (input)="set(field.name, $any($event.target).value)"
+          />
+        }
+        @default {
+          <input
+            [id]="id"
+            type="number"
+            [value]="value"
+            (input)="set(field.name, $any($event.target).valueAsNumber)"
+          />
+        }
+      }
+    </div>
+  }
+  <div class="actions">
+    <button type="submit" [disabled]="!changed().length">
+      {{ 'Save changes' | text }}
+    </button>
+    <button type="button" [disabled]="!changed().length" (click)="reset()">
+      {{ 'Undo' | text }}
+    </button>
+    <span class="muted" aria-live="polite"
+      >{{ changed().length | number }} {{ 'changed' | text }}</span
+    >
+  </div>
+</form>

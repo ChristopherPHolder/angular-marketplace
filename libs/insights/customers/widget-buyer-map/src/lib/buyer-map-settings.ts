@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readBuyerMapOptions } from './buyer-map-options';
 
 /** What the studio asks about “Buyer map”. */
-export const buyermapSettings = widgetSettings(readBuyerMapOptions, [
+export const buyerMapSettings = widgetSettings(readBuyerMapOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'period',

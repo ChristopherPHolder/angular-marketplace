@@ -55,7 +55,7 @@ describe(ReturnLabelPage, () => {
         'You took this return back. You keep what you have.',
       ),
     ).toBeInstanceOf(HTMLElement);
-    expect(fake.getClaims()).toMatchObject([{ status: 'withdrawn' }]);
+    expect(fake.all()).toMatchObject([{ status: 'withdrawn' }]);
   });
 
   it('says what was decided', async () => {

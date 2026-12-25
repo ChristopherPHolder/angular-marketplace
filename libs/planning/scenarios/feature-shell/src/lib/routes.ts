@@ -1,76 +1,111 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ScenariosStore } from '@marketplace/planning/scenarios/data-access';
+import { EXPERIMENT_VIEWS } from '@marketplace/entities/experiment/ui';
 
-/**
- * Trying a decision on paper first.
- * Only for people with `planning.scenarios.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Trying a decision on paper first. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('planning/scenarios'),
-      permissionGuard('planning.scenarios.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'What-if scenarios',
-        resolve: { page: pageLayout('planning/scenarios/what-if-scenarios') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/scenarios/feature-what-if-scenarios'
-            )
-          ).WhatIfScenariosPage,
-      },
-      {
-        path: 'what-if-scenario/:id',
-        title: 'What-if scenario',
-        resolve: { page: pageLayout('planning/scenarios/what-if-scenario') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/scenarios/feature-what-if-scenario'
-            )
-          ).WhatIfScenarioPage,
-      },
-      {
-        path: 'build-a-scenario',
-        title: 'Build a scenario',
-        resolve: { page: pageLayout('planning/scenarios/build-a-scenario') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/scenarios/feature-build-a-scenario'
-            )
-          ).BuildAScenarioPage,
-      },
-      {
-        path: 'scenario-comparison',
-        title: 'Scenario comparison',
-        resolve: { page: pageLayout('planning/scenarios/scenario-comparison') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/scenarios/feature-scenario-comparison'
-            )
-          ).ScenarioComparisonPage,
-      },
-      {
-        path: 'adopt-a-scenario',
-        title: 'Adopt a scenario',
-        resolve: { page: pageLayout('planning/scenarios/adopt-a-scenario') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/scenarios/feature-adopt-a-scenario'
-            )
-          ).AdoptAScenarioPage,
-      },
-    ],
+    domain: 'planning/scenarios',
+    access: 'permission',
+    store: ScenariosStore,
+    views: EXPERIMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'what-if-scenarios',
+      title: 'What-if scenarios',
+      intro: 'Scenarios built so far.',
+    },
+    {
+      page: 'detail',
+      name: 'what-if-scenario',
+      title: 'What-if scenario',
+    },
+    {
+      page: 'ask',
+      name: 'build-a-scenario',
+      title: 'Build a scenario',
+      intro: 'Change an assumption and see what follows.',
+      submit: 'Build it',
+      done: 'The scenario is calculated.',
+      steps: [
+        {
+          name: 'Scenario',
+          schema: {
+            fields: [
+              {
+                name: 'scenarioName',
+                label: 'Scenario name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'changes',
+                label: 'What changes?',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Demand',
+                  'Price',
+                  'Lead time',
+                  'Capacity',
+                ]),
+              },
+              {
+                name: 'byManyPercent',
+                label: 'By how many percent',
+                type: 'number',
+                required: true,
+                min: -100,
+                max: 500,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'scenario-comparison',
+      title: 'Scenario comparison',
+      intro: 'Scenarios side by side.',
+      notes: [
+        {
+          heading: 'One thing at a time',
+          text: 'Change two assumptions and you cannot tell which made the difference.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'adopt-a-scenario',
+      title: 'Adopt a scenario',
+      intro: 'Make the chosen version the real plan.',
+      submit: 'Adopt it',
+      done: 'The plan now follows this scenario.',
+      steps: [
+        {
+          name: 'Adoption',
+          schema: {
+            fields: [
+              {
+                name: 'nameScenario',
+                label: 'Name of the scenario',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'whyThisOne',
+                label: 'Why this one?',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

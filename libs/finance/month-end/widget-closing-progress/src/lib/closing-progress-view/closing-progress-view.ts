@@ -6,7 +6,6 @@ import {
   Task,
   TaskStatus,
 } from '@marketplace/entities/task/model';
-import { TaskTitlePipe } from '@marketplace/entities/task/ui';
 
 /** What happens now, in words. */
 const NEXT: Readonly<Partial<Record<TaskStatus, string>>> = {
@@ -16,9 +15,9 @@ const NEXT: Readonly<Partial<Record<TaskStatus, string>>> = {
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
   selector: 'finance-closing-progress-view',
-  imports: [Moments, StatusWay, TaskTitlePipe, TextPipe],
+  imports: [Moments, StatusWay, TextPipe],
   template: `<div class="head">
-      <strong>{{ one() | taskTitle }}</strong>
+      <strong>{{ one().title }}</strong>
     </div>
     <core-status-way
       [status]="one().status"

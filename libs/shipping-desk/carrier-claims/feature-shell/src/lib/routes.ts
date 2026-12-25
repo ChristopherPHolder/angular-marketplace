@@ -1,86 +1,112 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { CARRIER_VIEWS } from '@marketplace/entities/carrier/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CarrierClaimsStore } from '@marketplace/shipping-desk/carrier-claims/data-access';
+import { CLAIM_VIEWS } from '@marketplace/entities/claim/ui';
 
-/**
- * Getting money back for lost or broken parcels.
- * Only for people with `shipping-desk.carrier-claims.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Getting money back for lost or broken parcels. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('shipping-desk/carrier-claims'),
-      permissionGuard('shipping-desk.carrier-claims.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Carrier claims',
-        resolve: {
-          page: pageLayout('shipping-desk/carrier-claims/carrier-claims'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/carrier-claims/feature-carrier-claims'
-            )
-          ).CarrierClaimsPage,
-      },
-      {
-        path: 'carrier-claim/:id',
-        title: 'Carrier claim',
-        resolve: {
-          page: pageLayout('shipping-desk/carrier-claims/carrier-claim'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/carrier-claims/feature-carrier-claim'
-            )
-          ).CarrierClaimPage,
-      },
-      {
-        path: 'file-a-carrier-claim',
-        title: 'File a carrier claim',
-        resolve: {
-          page: pageLayout('shipping-desk/carrier-claims/file-a-carrier-claim'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/carrier-claims/feature-file-a-carrier-claim'
-            )
-          ).FileACarrierClaimPage,
-      },
-      {
-        path: 'claim-recovery',
-        title: 'Claim recovery',
-        resolve: {
-          page: pageLayout('shipping-desk/carrier-claims/claim-recovery'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/carrier-claims/feature-claim-recovery'
-            )
-          ).ClaimRecoveryPage,
-      },
-      {
-        path: 'add-claim-evidence',
-        title: 'Add claim evidence',
-        resolve: {
-          page: pageLayout('shipping-desk/carrier-claims/add-claim-evidence'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/shipping-desk/carrier-claims/feature-add-claim-evidence'
-            )
-          ).AddClaimEvidencePage,
-      },
-    ],
+    domain: 'shipping-desk/carrier-claims',
+    access: 'permission',
+    store: CarrierClaimsStore,
+    views: CLAIM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'carrier-claims',
+      title: 'Carrier claims',
+      intro: 'Claims filed with carriers.',
+    },
+    {
+      page: 'detail',
+      name: 'carrier-claim',
+      title: 'Carrier claim',
+    },
+    {
+      page: 'ask',
+      name: 'file-a-carrier-claim',
+      title: 'File a carrier claim',
+      intro: 'Claim before the deadline passes.',
+      submit: 'File it',
+      done: 'The carrier has the claim.',
+      steps: [
+        {
+          name: 'Claim',
+          schema: {
+            fields: [
+              {
+                name: 'trackingNumber',
+                label: 'Tracking number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'happened',
+                label: 'What happened',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Lost', 'Damaged', 'Late', 'Stolen']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Value',
+          schema: {
+            fields: [
+              {
+                name: 'valueClaimed',
+                label: 'Value claimed',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 100000,
+              },
+              { name: 'description', label: 'Description', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'claim-recovery',
+      title: 'Claim recovery',
+      intro: 'How much carriers pay back, and how slowly.',
+      views: CARRIER_VIEWS,
+      all: 'carriers',
+    },
+    {
+      page: 'ask',
+      name: 'add-claim-evidence',
+      title: 'Add claim evidence',
+      intro: 'Pictures and receipts make the difference.',
+      submit: 'Attach it',
+      done: 'The evidence is with the claim.',
+      steps: [
+        {
+          name: 'Evidence',
+          schema: {
+            fields: [
+              {
+                name: 'claimNumber',
+                label: 'Claim number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'linkFiles',
+                label: 'Link to the files',
+                type: 'link',
+                required: true,
+              },
+              { name: 'theyShow', label: 'What they show', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

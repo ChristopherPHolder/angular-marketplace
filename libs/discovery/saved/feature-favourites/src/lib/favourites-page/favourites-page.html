@@ -14,7 +14,11 @@
             [text]="words()"
             (textChange)="words.set($event)"
           />
-          <entity-listing-ways [listings]="all" link="listing/details">
+          <core-kind-ways
+            [kind]="listingKind"
+            [all]="all"
+            link="listing/details"
+          >
             <core-arrangement [label]="'Favourites' | text" small>
               <div class="one" *coreEach="let listing of all">
                 <entity-listing-minimal-card
@@ -33,7 +37,7 @@
                 </button>
               </div>
             </core-arrangement>
-          </entity-listing-ways>
+          </core-kind-ways>
         } @else {
           <ds-empty-state icon="heart" [heading]="'Nothing saved yet' | text">
             <p>

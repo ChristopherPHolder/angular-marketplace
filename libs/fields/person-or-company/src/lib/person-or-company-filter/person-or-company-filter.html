@@ -14,23 +14,11 @@
     >
   }
 } @else {
-  @for (option of attribute().options; track option) {
-    <ds-checkbox
-      [checked]="value().includes(option)"
-      (checkedChange)="toggle(option)"
-      >{{ option | text }}</ds-checkbox
-    >
-  } @empty {
-    <input
-      dsInput
-      #name
-      type="search"
-      enterkeyhint="search"
-      autocomplete="off"
-      [attr.aria-label]="attribute().label | text"
-      [placeholder]="'The whole name' | text"
-      value="{{ value()[0] }}"
-      (change)="search(name.value())"
-    />
-  }
+  <field-choices
+    [label]="attribute().label"
+    [options]="attribute().options"
+    placeholder="The whole name"
+    [value]="value()"
+    (chosen)="valueChange.emit($event)"
+  />
 }

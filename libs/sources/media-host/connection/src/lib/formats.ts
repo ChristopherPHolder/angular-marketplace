@@ -1,3 +1,4 @@
+import { ownIds } from '@marketplace/core/sources/util';
 import type { Picture } from '@marketplace/core/media/util';
 
 export interface Image {
@@ -27,18 +28,4 @@ export const fromMillis = (milliseconds: number): string =>
 export const toMillis = (moment: string): number => Date.parse(moment);
 
 /** Their `812` is `media-host:812` everywhere else. */
-export const fromOwnId = (id: string): string => `media-host:${id}`;
-/** Theirs again. Without the name of the source it already is. */
-export const toOwnId = (id: string): string => id.replace(/^media-host:/, '');
-
-/** Reads their word for something. What the media host invents later becomes `otherwise`. */
-export function ourWord<Ours extends string>(
-  theirs: Readonly<Record<Ours, string>>,
-  word: string,
-  otherwise: Ours,
-): Ours {
-  return (
-    (Object.keys(theirs) as Ours[]).find((ours) => theirs[ours] === word) ??
-    otherwise
-  );
-}
+export const { fromOwnId, toOwnId } = ownIds('media-host');

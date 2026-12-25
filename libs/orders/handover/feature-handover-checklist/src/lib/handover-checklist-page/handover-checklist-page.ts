@@ -8,7 +8,7 @@ import { injectRemembered } from '@marketplace/core/storage/util';
 import { Alert } from '@marketplace/design-system/alert';
 import { Progress } from '@marketplace/design-system/progress';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { Order, canOrderBecome } from '@marketplace/entities/order/model';
+import { Order, ORDER_KIND } from '@marketplace/entities/order/model';
 import { OrderHighlight } from '@marketplace/entities/order/ui';
 import { HandoverStore } from '@marketplace/orders/handover/data-access';
 import {
@@ -74,7 +74,8 @@ export class HandoverChecklistPage {
   protected readonly progress = computed(() => handoverProgress(this.record()));
   protected readonly isReady = computed(
     () =>
-      this.order.hasValue() && canOrderBecome(this.order.value(), 'delivered'),
+      this.order.hasValue() &&
+      ORDER_KIND.canBecome(this.order.value(), 'delivered'),
   );
   protected readonly signing = new Attempt();
 

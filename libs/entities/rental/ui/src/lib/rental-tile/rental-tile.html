@@ -1,7 +1,0 @@
-<span class="mark icon"><ds-icon name="calendar" [size]="24" /></span>
-@if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{ rental() | rentalTitle }}</a>
-} @else {
-  <span>{{ rental() | rentalTitle }}</span>
-}
-<span class="main">{{ rental().price | money }}</span>

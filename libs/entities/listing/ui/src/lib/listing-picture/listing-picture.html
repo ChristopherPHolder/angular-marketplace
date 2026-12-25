@@ -30,7 +30,7 @@
       <ds-badge size="small">{{ 'Sponsored' | text }}</ds-badge>
     }
     @if (listing().status !== 'live') {
-      <entity-listing-label [listing]="listing()" />
+      <core-kind-label [kind]="listingKind" [one]="listing()" />
     }
   </span>
 }

@@ -55,11 +55,11 @@ describe(FlowEditing, () => {
     const { editing, repository, getSteps } = openWorkflow();
     editing.change((flow) => addStep(flow, { type: 'end' }));
 
-    repository.setWorkflows([]);
+    repository.set([]);
     await expect(editing.saveNow()).resolves.toBe(false);
     expect(editing.state()).toBe('failed');
 
-    repository.setWorkflows([workflow]);
+    repository.set([workflow]);
     await expect(editing.saveNow()).resolves.toBe(true);
     expect(getSteps()).toHaveLength(2);
   });
@@ -87,6 +87,6 @@ function openWorkflow() {
   return {
     editing,
     repository,
-    getSteps: () => repository.getWorkflows()[0].definition['steps'],
+    getSteps: () => repository.all()[0].definition['steps'],
   };
 }

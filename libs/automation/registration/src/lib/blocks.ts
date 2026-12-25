@@ -9,15 +9,12 @@ export const blocks: AreaBlocks = {
       area: 'automation',
       about: 'What runs on its own, and what it saves.',
       uses: ['automation/workflows'],
-      isAlwaysOn: false,
     },
     {
       name: 'automation/workflows',
       label: 'Workflows',
       area: 'automation',
       about: 'Let routine work happen by itself.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'automation/templates',
@@ -25,7 +22,6 @@ export const blocks: AreaBlocks = {
       area: 'automation',
       about: 'Workflows ready to copy.',
       uses: ['automation/workflows'],
-      isAlwaysOn: false,
     },
     {
       name: 'automation/runs',
@@ -33,7 +29,6 @@ export const blocks: AreaBlocks = {
       area: 'automation',
       about: 'Let routine work happen by itself.',
       uses: ['automation/workflows'],
-      isAlwaysOn: false,
     },
     {
       name: 'automation/approvals',
@@ -41,7 +36,6 @@ export const blocks: AreaBlocks = {
       area: 'automation',
       about: 'Who has to say yes.',
       uses: ['automation/workflows'],
-      isAlwaysOn: false,
     },
     {
       name: 'automation/schedules',
@@ -49,7 +43,6 @@ export const blocks: AreaBlocks = {
       area: 'automation',
       about: 'Things that run at a time.',
       uses: ['automation/workflows'],
-      isAlwaysOn: false,
     },
     {
       name: 'automation/decision-tables',
@@ -57,15 +50,12 @@ export const blocks: AreaBlocks = {
       area: 'automation',
       about: 'Rules as rows, that anybody can read.',
       uses: ['automation/workflows'],
-      isAlwaysOn: false,
     },
     {
       name: 'automation/connectors',
       label: 'Connectors',
       area: 'automation',
       about: 'Other systems that workflows can use.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'automation/data-flows',
@@ -73,7 +63,6 @@ export const blocks: AreaBlocks = {
       area: 'automation',
       about: 'Moving data from one place to another.',
       uses: ['automation/connectors', 'automation/workflows'],
-      isAlwaysOn: false,
     },
     {
       name: 'automation/robots',
@@ -81,7 +70,6 @@ export const blocks: AreaBlocks = {
       area: 'automation',
       about: 'Assistants that answer and sort for you.',
       uses: ['automation/workflows'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,15 +79,13 @@ export const blocks: AreaBlocks = {
       module: 'automation/home',
       path: 'automation/home',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'automation/workflows/workflows',
       label: 'Workflows',
       module: 'automation/workflows',
-      path: 'automation/workflows/workflows',
+      path: 'automation/workflows',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'automation/workflows/workflow-editor',
@@ -107,7 +93,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/workflows',
       path: 'automation/workflows/workflow-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'automation/workflows/workflow-versions',
@@ -115,7 +100,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/workflows',
       path: 'automation/workflows/workflow-versions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'automation/templates/workflow-templates',
@@ -123,7 +107,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/templates',
       path: 'automation/templates',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'automation/templates/workflow-template',
@@ -132,15 +115,13 @@ export const blocks: AreaBlocks = {
       path: 'automation/templates/workflow-template',
       about: 'workflows',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'automation/runs/runs',
       label: 'Runs',
       module: 'automation/runs',
-      path: 'automation/runs/runs',
+      path: 'automation/runs',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'automation/runs/run',
@@ -148,7 +129,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/runs',
       path: 'automation/runs/run',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'automation/approvals/approval-chains',
@@ -156,7 +136,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/approvals',
       path: 'automation/approvals',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'automation/approvals/approval-chain-editor',
@@ -164,7 +143,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/approvals',
       path: 'automation/approvals/approval-chain-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'automation/approvals/my-approvals',
@@ -172,7 +150,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/approvals',
       path: 'automation/approvals/my-approvals',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'automation/schedules/schedules',
@@ -180,7 +157,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/schedules',
       path: 'automation/schedules',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'automation/schedules/schedule-editor',
@@ -188,7 +164,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/schedules',
       path: 'automation/schedules/schedule-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'automation/decision-tables/decision-tables',
@@ -196,7 +171,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/decision-tables',
       path: 'automation/decision-tables',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'automation/decision-tables/decision-table-editor',
@@ -204,7 +178,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/decision-tables',
       path: 'automation/decision-tables/decision-table-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'automation/connectors/connectors',
@@ -212,7 +185,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/connectors',
       path: 'automation/connectors',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'automation/connectors/connector',
@@ -221,7 +193,6 @@ export const blocks: AreaBlocks = {
       path: 'automation/connectors/connector',
       about: 'source-connections',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'automation/connectors/connect-an-account',
@@ -229,7 +200,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/connectors',
       path: 'automation/connectors/connect-an-account',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'automation/data-flows/data-flows',
@@ -237,7 +207,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/data-flows',
       path: 'automation/data-flows',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'automation/data-flows/data-flow-editor',
@@ -245,7 +214,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/data-flows',
       path: 'automation/data-flows/data-flow-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'automation/robots/assistants-at-work',
@@ -253,7 +221,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/robots',
       path: 'automation/robots',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'automation/robots/assistant-setup',
@@ -261,7 +228,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/robots',
       path: 'automation/robots/assistant-setup',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'automation/robots/try-the-assistant',
@@ -269,7 +235,6 @@ export const blocks: AreaBlocks = {
       module: 'automation/robots',
       path: 'automation/robots/try-the-assistant',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -277,38 +242,29 @@ export const blocks: AreaBlocks = {
       name: 'automation/home/time-saved',
       label: 'Time saved',
       module: 'automation/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'automation/runs/failed-runs',
       label: 'Failed runs',
       module: 'automation/runs',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'automation/approvals/my-approvals',
       label: 'My approvals',
       module: 'automation/approvals',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'automation/schedules/next-runs',
       label: 'Next runs',
       module: 'automation/schedules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'automation/connectors/connector-health',
       label: 'Connector health',
       module: 'automation/connectors',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
   ],

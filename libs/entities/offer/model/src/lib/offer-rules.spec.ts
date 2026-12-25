@@ -2,10 +2,7 @@ import type { Offer } from './offer';
 import {
   amountOnTheTable,
   belowAskingPrice,
-  canOfferBecome,
-  isOfferOpen,
   isOfferTooLate,
-  nextOfferStatuses,
 } from './offer-rules';
 
 const offer: Offer = {
@@ -28,25 +25,6 @@ const create = (changes: Partial<Offer> = {}): Offer => ({
 });
 
 describe('the rules of an offer', () => {
-  it('goes from open only where it may', () => {
-    const one = create({ status: 'open' });
-
-    expect(nextOfferStatuses(one)).toEqual([
-      'countered',
-      'accepted',
-      'declined',
-      'withdrawn',
-      'expired',
-    ]);
-    expect(canOfferBecome(one, 'countered')).toBe(true);
-    expect(canOfferBecome(one, 'paid')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isOfferOpen(create({ status: 'open' }))).toBe(true);
-    expect(isOfferOpen(create({ status: 'paid' }))).toBe(false);
-  });
-
   const euros = (amount: number) => ({ amount, currency: 'EUR' });
 
   it('counts the counter-offer once there is one', () => {

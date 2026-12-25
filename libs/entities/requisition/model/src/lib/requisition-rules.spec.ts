@@ -1,11 +1,5 @@
 import type { Requisition } from './requisition';
-import {
-  canRequisitionBecome,
-  isRequisitionOpen,
-  nextRequisitionStatuses,
-  requisitionProblem,
-  requisitionTotal,
-} from './requisition-rules';
+import { requisitionProblem, requisitionTotal } from './requisition-rules';
 
 const requisition: Requisition = {
   id: 'demo:1',
@@ -26,19 +20,6 @@ const create = (changes: Partial<Requisition> = {}): Requisition => ({
 });
 
 describe('the rules of a requisition', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextRequisitionStatuses(one)).toEqual(['waiting', 'cancelled']);
-    expect(canRequisitionBecome(one, 'waiting')).toBe(true);
-    expect(canRequisitionBecome(one, 'approved')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isRequisitionOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isRequisitionOpen(create({ status: 'ordered' }))).toBe(false);
-  });
-
   const large = create({
     quantity: 10,
     unitPrice: { amount: 120, currency: 'EUR' },

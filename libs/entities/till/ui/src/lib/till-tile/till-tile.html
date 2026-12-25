@@ -1,7 +1,0 @@
-<span class="mark icon"><ds-icon name="wallet" [size]="24" /></span>
-@if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{ till() | tillTitle }}</a>
-} @else {
-  <span>{{ till() | tillTitle }}</span>
-}
-<span class="main">{{ till().expected | money }}</span>

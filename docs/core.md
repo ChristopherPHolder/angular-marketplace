@@ -9,7 +9,7 @@ It isn't one thing but a set of mechanisms:
 ```mermaid
 flowchart TB
   market["<b>Decides what this market is</b><br/>configuration, modules, theming, localization, experiments, catalog, selling, processes"]
-  page["<b>Builds the page</b><br/>navigation, layout, interactions, motion, widgets, preview, page-state, areas, actions, forms, search, media, charts, maps, reporting, activity, tables, editor, documents, seo"]
+  page["<b>Builds the page</b><br/>navigation, layout, interactions, motion, widgets, preview, page-state, areas, actions, forms, search, media, charts, maps, reporting, activity, tables, kinds, editor, documents, seo"]
   live["<b>Keeps people informed</b><br/>notifications, realtime, offline"]
   base["<b>Everything relies on</b><br/>authentication, session, permissions, consent, tracking, errors, storage, api, sources"]
   market --> page & live --> base
@@ -42,6 +42,7 @@ flowchart TB
 | `reporting`      | Metrics, date ranges, breakdowns and exports                                                |
 | `activity`       | What happened to a record, and notes about it                                               |
 | `tables`         | Sorting, paging and bulk selection                                                          |
+| `kinds`          | One set of views for every kind of thing, from a description of its fields                  |
 | `editor`         | Writing text and content made of blocks, and showing it                                     |
 | `documents`      | Printable pages, such as invoices, tickets and labels                                       |
 | `seo`            | Titles, descriptions and structured data                                                    |
@@ -156,14 +157,16 @@ A widget:
 Most lists and counts of records differ only in what they show. They are **presets**: a name, and options for `records/explorer/record-list` or `records/explorer/record-breakdown`.
 
 ```ts
-'seller-plans/plan-revenue': preset('records/explorer/record-breakdown', {
-  kind: 'plan',
-  by: 'period',
-  sum: 'price',
-}),
+// libs/analytics/registration/src/lib/presets.ts
+export const presets: WidgetPresets = {
+  'seller-plans/plan-revenue': {
+    like: 'records/explorer/record-breakdown',
+    options: { kind: 'plan', by: 'period', sum: 'price' },
+  },
+};
 ```
 
-A layout uses a preset like any other widget, and its own options win over those of the preset. In the studio it has the settings of the widget behind it. `"presets"` in [`map.json`](../tools/map/map.json) says which widgets are presets, and `npm run libraries` writes them.
+A layout uses a preset like any other widget, and its own options win over those of the preset. In the studio it has the settings of the widget behind it. Any widget can be the one behind: a notice, a checklist, steps, a chart.
 
 A preset loads in the browser after the page, and doesn't reload when something else on the page changes its records. A widget that needs more than that keeps its own code.
 

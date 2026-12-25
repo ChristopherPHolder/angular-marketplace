@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readListingCarouselOptions } from './listing-carousel-options';
 
 /** What the studio asks about “Listing carousel”. */
-export const listingcarouselSettings = widgetSettings(
+export const listingCarouselSettings = widgetSettings(
   readListingCarouselOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

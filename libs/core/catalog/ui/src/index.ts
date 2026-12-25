@@ -5,3 +5,6 @@ export * from './lib/comparison-table/comparison-table';
 export * from './lib/field/field';
 export * from './lib/field/plain-text';
 export * from './lib/specifications/specifications';
+export * from './lib/plan-table/plan-table';
+export * from './lib/plan-columns/plan-columns';
+export type { OfferedPlan } from './lib/offered-plan';

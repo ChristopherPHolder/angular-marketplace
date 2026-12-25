@@ -26,7 +26,7 @@ describe(RepricingStore, () => {
 
     await store.changePrice(lamp, 90);
 
-    expect(listings.getListings()).toMatchObject([
+    expect(listings.all()).toMatchObject([
       { price: { amount: 90 }, previousPrice: { amount: 100 } },
     ]);
   });
@@ -36,7 +36,7 @@ describe(RepricingStore, () => {
     const mine = TestBed.runInInjectionContext(() => store.listings());
     await expect.poll(() => mine.value()).toHaveLength(1);
 
-    listings.setListings([{ ...lamp, price: { amount: 80, currency: 'EUR' } }]);
+    listings.set([{ ...lamp, price: { amount: 80, currency: 'EUR' } }]);
     await store.saveRules([{ ...newRule('r1'), name: 'Follow' }]);
 
     await expect
@@ -57,7 +57,7 @@ describe(RepricingStore, () => {
       ({ body }) => body,
     );
     const listings = TestBed.inject(ListingRepositoryFake);
-    listings.setListings([lamp]);
+    listings.set([lamp]);
     return { store: TestBed.inject(RepricingStore), listings };
   }
 });

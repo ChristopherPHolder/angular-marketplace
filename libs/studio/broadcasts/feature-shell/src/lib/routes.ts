@@ -1,36 +1,30 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BroadcastsStore } from '@marketplace/studio/broadcasts/data-access';
+import { NOTIFICATION_VIEWS } from '@marketplace/entities/notification/ui';
 
-/**
- * Messages to many.
- * Only for people with `studio.broadcasts.view`.
- */
-export const routes: Routes = [
+/** Messages to many. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('studio.broadcasts.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Broadcasts',
-        resolve: { page: pageLayout('studio/broadcasts/broadcasts') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/broadcasts/feature-broadcasts'))
-            .BroadcastsPage,
-      },
-      {
-        path: 'create-a-broadcast',
-        title: 'Create a broadcast',
-        resolve: { page: pageLayout('studio/broadcasts/create-a-broadcast') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/studio/broadcasts/feature-create-a-broadcast'
-            )
-          ).CreateABroadcastPage,
-      },
-    ],
+    domain: 'studio/broadcasts',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: BroadcastsStore,
+    views: NOTIFICATION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'broadcasts',
+      title: 'Broadcasts',
+      intro: 'What you sent, and who read it.',
+    },
+    {
+      page: 'create',
+      name: 'create-a-broadcast',
+      title: 'Create a broadcast',
+      intro: 'Say one thing, and say why it matters today.',
+      submit: 'Send it',
+      done: 'It goes out in ten minutes. Until then you can stop it.',
+    },
+  ],
+);

@@ -6,8 +6,7 @@ import { Maps } from '@marketplace/core/maps/data-access';
 import { PlaceMap } from '@marketplace/core/maps/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
-import { Listing, listingTitle } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
+import { Listing, LISTING_KIND } from '@marketplace/entities/listing/model';
 import { Bounds } from '@marketplace/toolkit/geometry';
 import { SearchHeroOptions } from '../search-hero-options';
 
@@ -17,7 +16,6 @@ import { SearchHeroOptions } from '../search-hero-options';
   imports: [
     BlockHeading,
     BlockSearch,
-    ListingTitlePipe,
     MarketLink,
     MediaImage,
     MoneyPipe,
@@ -37,7 +35,7 @@ export class SearchHeroWithMap {
   protected readonly places = computed(() =>
     this.listings().map((listing) => ({
       id: listing.id,
-      label: listingTitle(listing),
+      label: LISTING_KIND.titleOf(listing),
       text: this.texts.money(listing.price),
       coordinates: listing.location.coordinates,
     })),

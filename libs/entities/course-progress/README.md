@@ -1,9 +1,8 @@
 # entities-course-progress
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/course-progress/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/course-progress/data-access`.
 
-- [model](model/README.md): Course progress. What it is: types and the rules that only need its own data.
-- [contract](contract/README.md): Course progress. What the app asks of whoever provides it.
-- [data-access](data-access/README.md): Course progress. Loads, keeps and changes it.
-- [ui](ui/README.md): Course progress. How it looks.
-- [testing](testing/README.md): Course progress. Fakes and sample data for tests.
+- `data-access`: Course progress. Loads, keeps and changes it.
+- `model`: Course progress. What it is: types and the rules that only need its own data.
+- `testing`: Course progress. Fakes and sample data for tests.
+- `ui`: Course progress. How it looks.

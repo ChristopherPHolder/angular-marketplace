@@ -48,7 +48,7 @@ describe(ListingCollection, () => {
     TestBed.createComponent(ListingCollection, {
       bindings: [
         inputBinding('label', () => 'Homes'),
-        inputBinding('listings', () => listings),
+        inputBinding('all', () => listings),
         ...bindings,
       ],
     });

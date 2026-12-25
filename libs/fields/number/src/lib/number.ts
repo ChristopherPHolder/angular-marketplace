@@ -1,3 +1,5 @@
+import { partsOf } from '@marketplace/fields/shared';
+
 /**
  * What kind of number a market asks for: `percent` is 40 for 40%, `year` has four
  * digits and nothing between them, and `count` is how many of something there are.
@@ -37,11 +39,4 @@ export function readAs(
       : undefined;
   }
   return number;
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
 }

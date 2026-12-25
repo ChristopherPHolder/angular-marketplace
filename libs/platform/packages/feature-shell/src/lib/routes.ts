@@ -1,33 +1,33 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PackagesStore } from '@marketplace/platform/packages/data-access';
+import { CLIENT_VIEWS } from '@marketplace/entities/client/ui';
 
-/**
- * What clients pay for.
- * Only for people with `platform.packages.view`.
- */
-export const routes: Routes = [
+/** What clients pay for. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('platform.packages.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Packages',
-        resolve: { page: pageLayout('platform/packages/packages') },
-        loadComponent: async () =>
-          (await import('@marketplace/platform/packages/feature-packages'))
-            .PackagesPage,
-      },
-      {
-        path: 'package/:id',
-        title: 'Package',
-        resolve: { page: pageLayout('platform/packages/package') },
-        loadComponent: async () =>
-          (await import('@marketplace/platform/packages/feature-package'))
-            .PackagePage,
-      },
-    ],
+    domain: 'platform/packages',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: PackagesStore,
+    views: CLIENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'packages',
+      title: 'Packages',
+      intro: 'What clients can choose from.',
+      columns: [
+        { name: 'answerPackage', label: 'Package', type: 'text' },
+        { name: 'markets', label: 'Markets', type: 'number' },
+        { name: 'listings', label: 'Listings', type: 'number' },
+        { name: 'perMonth', label: 'Per month', type: 'number' },
+      ],
+    },
+    {
+      page: 'detail',
+      name: 'package',
+      title: 'Package',
+    },
+  ],
+);

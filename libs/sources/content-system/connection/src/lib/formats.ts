@@ -1,3 +1,4 @@
+import { ownIds } from '@marketplace/core/sources/util';
 import type { Picture } from '@marketplace/core/media/util';
 
 /** Only where it is. Every picture they send has the same size. */
@@ -16,19 +17,4 @@ export const fromLocalized = (texts: Localized): string =>
 export const toLocalized = (text: string): Localized => ({ en: text });
 
 /** Their `812` is `content-system:812` everywhere else. */
-export const fromOwnId = (id: string): string => `content-system:${id}`;
-/** Theirs again. Without the name of the source it already is. */
-export const toOwnId = (id: string): string =>
-  id.replace(/^content-system:/, '');
-
-/** Reads their word for something. What the content system invents later becomes `otherwise`. */
-export function ourWord<Ours extends string>(
-  theirs: Readonly<Record<Ours, string>>,
-  word: string,
-  otherwise: Ours,
-): Ours {
-  return (
-    (Object.keys(theirs) as Ours[]).find((ours) => theirs[ours] === word) ??
-    otherwise
-  );
-}
+export const { fromOwnId, toOwnId } = ownIds('content-system');

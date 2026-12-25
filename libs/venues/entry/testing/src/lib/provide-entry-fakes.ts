@@ -7,7 +7,7 @@ import {
 import { provideActionsFake } from '@marketplace/core/actions/testing';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
@@ -42,21 +42,12 @@ export function provideEntryFakes(seed: EntrySeed = {}): EnvironmentProviders {
     provideActionsFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
     provideTicketRepositoryFake(),
     provideVenueEventRepositoryFake(),
     provideVenueRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(TicketRepositoryFake).setTickets(
-        seed.tickets ?? ticketMother.list(5),
-      );
+      inject(TicketRepositoryFake).set(seed.tickets ?? ticketMother.list(5));
     }),
   ]);
 }

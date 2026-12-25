@@ -1,12 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
 import { Progress } from '@marketplace/design-system/progress';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ProgressStore } from '@marketplace/product/progress/data-access';
 import {
   StageTrackerOptions,
@@ -17,17 +15,11 @@ import { StageTrackerThing } from '../stage-tracker-thing';
 /** The stages it goes through before it is ready. */
 @Component({
   selector: 'product-stage-tracker-widget',
-  imports: [EmptyState, ErrorMessage, Icon, LoadingState, Progress, TextPipe],
+  imports: [Icon, Progress, TextPipe, WidgetFrame],
   templateUrl: './stage-tracker-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .count {
       display: grid;
@@ -60,9 +52,6 @@ import { StageTrackerThing } from '../stage-tracker-thing';
       color: var(--color-success);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
-  },
 })
 export class StageTrackerWidget {
   private readonly widget = injectWidget<StageTrackerOptions>();

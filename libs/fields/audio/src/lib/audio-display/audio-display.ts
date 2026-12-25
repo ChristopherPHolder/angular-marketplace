@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { LengthPipe } from '@marketplace/fields/shared';
 import { AudioValue, readAudio } from '../audio';
-import { LengthPipe } from '../length-pipe';
 
 /** Audio on the page of a listing. */
 @Component({

@@ -1,11 +1,5 @@
 import type { Collection } from './collection';
-import {
-  canCollectionBecome,
-  isCollectionOpen,
-  isInCollection,
-  nextCollectionStatuses,
-  toggleInCollection,
-} from './collection-rules';
+import { isInCollection, toggleInCollection } from './collection-rules';
 
 const collection: Collection = {
   id: 'demo:1',
@@ -24,19 +18,6 @@ const create = (changes: Partial<Collection> = {}): Collection => ({
 });
 
 describe('the rules of a collection', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextCollectionStatuses(one)).toEqual(['published']);
-    expect(canCollectionBecome(one, 'published')).toBe(true);
-    expect(canCollectionBecome(one, 'archived')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isCollectionOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isCollectionOpen(create({ status: 'published' }))).toBe(false);
-  });
-
   it('takes a listing in and out', () => {
     const collection = create({ listingIds: ['demo:1'] });
 

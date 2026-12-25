@@ -91,6 +91,7 @@ export const content: Words = {
   'Choose the part of a film that people see.':
     'Elige la parte de un vídeo que se ve.',
   Circle: 'Círculo',
+  'Clicked: highest first': 'Con clic: de mayor a menor',
   'Code of the color': 'Código del color',
   Color: 'Color',
   Colors: 'Colores',
@@ -179,10 +180,6 @@ export const content: Words = {
   'Listings, a map, a form or something else that lives':
     'Anuncios, un mapa, un formulario u otra cosa con vida',
   'Listings, forms, maps and more': 'Anuncios, formularios, mapas y más',
-  'Loading answers': 'Cargando respuestas',
-  'Loading articles': 'Cargando artículos',
-  'Loading forms': 'Cargando formularios',
-  'Loading messages': 'Cargando mensajes',
   'Look at it': 'Verlo',
   'Look closer': 'Acercar',
   'Look from further away': 'Alejar',
@@ -249,6 +246,7 @@ export const content: Words = {
   'Only you and your colleagues see it like this.':
     'Solo tú y tu equipo la veis así.',
   'Open {name}': 'Abrir {name}',
+  'Opened: highest first': 'Abiertos: de mayor a menor',
   optional: 'opcional',
   'Or later': 'O más tarde',
   'Page builder': 'Creador de páginas',
@@ -304,12 +302,15 @@ export const content: Words = {
   Scheduled: 'Programado',
   Screen: 'Pantalla',
   'Search in articles': 'Buscar en los artículos',
+  'Search in files': 'Buscar en los archivos',
+  'Search in pages': 'Buscar en las páginas',
   Section: 'Sección',
   'Section {count}': 'Sección {count}',
   'See what changed in an article, and go back.':
     'Mira qué ha cambiado en un artículo y vuelve atrás.',
   'See what changed, and go back when it was better before.':
     'Mira qué ha cambiado y vuelve atrás si antes estaba mejor.',
+  'Sent: highest first': 'Enviados: de mayor a menor',
   'Several of them at once': 'Varios a la vez',
   'Several pictures side by side': 'Varias imágenes juntas',
   'Short texts side by side': 'Textos cortos uno al lado de otro',
@@ -367,6 +368,7 @@ export const content: Words = {
   'Three reasons': 'Tres razones',
   Tiles: 'Mosaico',
   'Time taken': 'Tiempo empleado',
+  'Time taken: highest first': 'Tiempo empleado: de mayor a menor',
   'Title in results': 'Título en los resultados',
   'To unfold': 'Para desplegar',
   'Too long for a text message': 'Demasiado largo para un SMS',
@@ -480,27 +482,23 @@ export const content: Words = {
   'Fewer fields get filled in better.':
     'Cuantos menos campos, mejor se rellenan.',
   Introduction: 'Introducción',
-  'No forms yet': 'Todavía no hay formularios',
   'Only once per person': 'Solo una vez por persona',
   'Only with an account': 'Solo con cuenta',
   'Save the content type': 'Guardar el tipo de contenido',
   'Saved. New content of this type asks for these fields.':
     'Guardado. El contenido nuevo de este tipo pedirá estos campos.',
   'The shapes content can take.': 'Las formas que puede tomar el contenido.',
-  'We couldn’t load the forms': 'No hemos podido cargar los formularios',
   'A new buyer': 'Un comprador nuevo',
   'A regular': 'Un cliente habitual',
   'A seller': 'Un vendedor',
   'Answers go to': 'Las respuestas van a',
   'Change the words, and see the subject as readers will.':
     'Cambia las palabras y mira el asunto tal como lo verá quien lo lea.',
-  'Clicked: highest first': 'Con clic: de mayor a menor',
   'Email editor': 'Editor de correos',
   'Email templates': 'Plantillas de correo',
   'Every email the market sends, and whether it is in use.':
     'Todos los correos que envía el mercado y si están en uso.',
   'No messages yet': 'Todavía no hay mensajes',
-  'Opened: highest first': 'Abiertos: de mayor a menor',
   'Pretend the reader is': 'Simular que quien lee es',
   'Preview line': 'Línea de vista previa',
   'Save the email': 'Guardar el correo',
@@ -511,7 +509,6 @@ export const content: Words = {
   'Sent when': 'Se envía cuando',
   'Sent. Look into your inbox in a minute.':
     'Enviado. Mira tu bandeja de entrada en un minuto.',
-  'Sent: highest first': 'Enviados: de mayor a menor',
   'Test an email': 'Probar un correo',
   'We couldn’t load the messages': 'No hemos podido cargar los mensajes',
   'Which email': 'Qué correo',
@@ -524,13 +521,9 @@ export const content: Words = {
   'Form builder': 'Creador de formularios',
   Forms: 'Formularios',
   'Latest answers': 'Últimas respuestas',
-  'New answers show up here by themselves.':
-    'Las respuestas nuevas aparecen aquí solas.',
   'No answers yet': 'Todavía no hay respuestas',
   'The form is ready. It collects nothing until you open it.':
     'El formulario está listo. No recoge nada hasta que lo abras.',
-  'Time taken: highest first': 'Tiempo empleado: de mayor a menor',
-  'We couldn’t load the answers': 'No hemos podido cargar las respuestas',
   'What people sent in, newest first.':
     'Lo que ha enviado la gente, lo más reciente primero.',
   'Content home': 'Inicio de contenidos',

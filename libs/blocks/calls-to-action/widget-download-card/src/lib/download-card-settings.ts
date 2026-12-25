@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readDownloadCardOptions } from './download-card-options';
 
 /** What the studio asks about “Download card”. */
-export const downloadcardSettings = widgetSettings(readDownloadCardOptions, [
+export const downloadCardSettings = widgetSettings(readDownloadCardOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'Text below it', type: 'text' },
   { name: 'label', label: 'Text of the button', type: 'text' },

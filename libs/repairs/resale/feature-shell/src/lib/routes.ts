@@ -1,40 +1,74 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ResaleStore } from '@marketplace/repairs/resale/data-access';
+import { REPAIR_VIEWS } from '@marketplace/entities/repair/ui';
 
-/**
- * Selling what was repaired or taken back.
- * Only for people with `repairs.resale.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Selling what was repaired or taken back. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('repairs/resale'),
-      permissionGuard('repairs.resale.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Ready to sell',
-        resolve: { page: pageLayout('repairs/resale/ready-to-sell') },
-        loadComponent: async () =>
-          (await import('@marketplace/repairs/resale/feature-ready-to-sell'))
-            .ReadyToSellPage,
-      },
-      {
-        path: 'put-it-up-for-sale',
-        title: 'Put it up for sale',
-        resolve: { page: pageLayout('repairs/resale/put-it-up-for-sale') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/repairs/resale/feature-put-it-up-for-sale'
-            )
-          ).PutItUpForSalePage,
-      },
-    ],
+    domain: 'repairs/resale',
+    access: 'permission',
+    store: ResaleStore,
+    views: REPAIR_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'ready-to-sell',
+      title: 'Ready to sell',
+      intro: 'Graded things that can go on sale.',
+      always: { status: 'ready' },
+    },
+    {
+      page: 'ask',
+      name: 'put-it-up-for-sale',
+      title: 'Put it up for sale',
+      intro: 'A title, a price and the grade it got.',
+      submit: 'Put it on sale',
+      done: 'It goes on sale after a look.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Offer',
+          schema: {
+            fields: [
+              { name: 'title', label: 'Title', type: 'text', required: true },
+              {
+                name: 'price',
+                label: 'Price',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 1000000,
+              },
+              {
+                name: 'grade',
+                label: 'Grade',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Like new', 'Very good', 'Good', 'Fair']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Text',
+          schema: {
+            fields: [
+              {
+                name: 'buyerShouldKnow',
+                label: 'What a buyer should know',
+                type: 'long-text',
+              },
+              {
+                name: 'sellWarranty',
+                label: 'Sell with warranty',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

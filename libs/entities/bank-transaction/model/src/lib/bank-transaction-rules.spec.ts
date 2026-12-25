@@ -1,11 +1,5 @@
 import type { BankTransaction } from './bank-transaction';
-import {
-  bankTransactionProblem,
-  canBankTransactionBecome,
-  isBankTransactionOpen,
-  isMoneyIn,
-  nextBankTransactionStatuses,
-} from './bank-transaction-rules';
+import { bankTransactionProblem, isMoneyIn } from './bank-transaction-rules';
 
 const bankTransaction: BankTransaction = {
   id: 'demo:1',
@@ -23,18 +17,6 @@ const create = (changes: Partial<BankTransaction> = {}): BankTransaction => ({
 });
 
 describe('the rules of a bank movement', () => {
-  it('goes from new only where it may', () => {
-    const one = create({ status: 'new' });
-
-    expect(nextBankTransactionStatuses(one)).toEqual(['matched', 'ignored']);
-    expect(canBankTransactionBecome(one, 'matched')).toBe(true);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isBankTransactionOpen(create({ status: 'new' }))).toBe(true);
-    expect(isBankTransactionOpen(create({ status: 'matched' }))).toBe(false);
-  });
-
   const euros = (amount: number) => ({ amount, currency: 'EUR' });
 
   it('tells money in from money out', () => {

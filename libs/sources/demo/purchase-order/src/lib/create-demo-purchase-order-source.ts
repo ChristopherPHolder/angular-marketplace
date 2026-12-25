@@ -1,20 +1,16 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  PURCHASE_ORDER_KIND,
+  PurchaseOrder,
+  PurchaseOrderDraft,
+  purchaseOrderProblem,
+  purchaseOrderTotal,
+} from '@marketplace/entities/purchase-order/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { PurchaseOrderSource } from '@marketplace/entities/purchase-order/contract';
-import {
-  PurchaseOrder,
-  PurchaseOrderDraft,
-  canPurchaseOrderBecome,
-  purchaseOrderTitle,
-  selectPurchaseOrders,
-  purchaseOrderProblem,
-  purchaseOrderTotal,
-} from '@marketplace/entities/purchase-order/model';
-
 import {
   PurchaseOrderRecord,
   makePurchaseOrders,
@@ -24,7 +20,7 @@ import {
 export function createDemoPurchaseOrderSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): PurchaseOrderSource {
+): DataSource<PurchaseOrder, PurchaseOrderDraft> {
   const demo = connection.market(market);
 
   const settle = (item: PurchaseOrderRecord): PurchaseOrder => ({
@@ -43,16 +39,11 @@ export function createDemoPurchaseOrderSource(
     receivedAt:
       item.receivedAt ?? (item.status === 'received' ? demo.at(0) : undefined),
   });
-  const table = demo.table<PurchaseOrder>(
-    'purchase-order',
-    purchaseOrderTitle,
-    (start, chance) => makePurchaseOrders(start, chance).map(settle),
-  );
+  const table = demo.tableOf(PURCHASE_ORDER_KIND, makePurchaseOrders, settle);
 
   return demoSource<PurchaseOrder, PurchaseOrderDraft, PurchaseOrderRecord>({
-    label: 'purchase order',
+    kind: PURCHASE_ORDER_KIND,
     table,
-    select: selectPurchaseOrders,
     begin: (draft, id) => {
       const number = Number(id.slice('demo:'.length));
       return {
@@ -64,8 +55,6 @@ export function createDemoPurchaseOrderSource(
       };
     },
     settle,
-
-    canBecome: canPurchaseOrderBecome,
     problem: (after, before) => purchaseOrderProblem(after, before),
   });
 }

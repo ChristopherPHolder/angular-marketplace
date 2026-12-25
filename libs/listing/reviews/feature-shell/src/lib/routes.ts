@@ -1,35 +1,32 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
+import { REVIEW_VIEWS } from '@marketplace/entities/review/ui';
 
-/**
- * What buyers say afterwards.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What buyers say afterwards. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('listing/reviews')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'All reviews',
-        resolve: { page: pageLayout('listing/reviews/all-reviews') },
-        loadComponent: async () =>
-          (await import('@marketplace/listing/reviews/feature-all-reviews'))
-            .AllReviewsPage,
-      },
-      {
-        path: 'write-a-review',
-        title: 'Write a review',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('listing/reviews/write-a-review') },
-        loadComponent: async () =>
-          (await import('@marketplace/listing/reviews/feature-write-a-review'))
-            .WriteAReviewPage,
-      },
-    ],
+    domain: 'listing/reviews',
+    store: ReviewsStore,
+    views: REVIEW_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'all-reviews',
+      title: 'All reviews',
+      intro: 'From people who really bought it.',
+      always: { status: 'published' },
+    },
+    {
+      page: 'create',
+      name: 'write-a-review',
+      title: 'Write a review',
+      intro: 'Tell others what you would have liked to know.',
+      submit: 'Post the review',
+      done: 'Thank you. It appears as soon as we have read it.',
+      signedIn: true,
+      about: 'listing',
+    },
+  ],
+);

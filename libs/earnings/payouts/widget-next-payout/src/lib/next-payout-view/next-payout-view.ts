@@ -8,7 +8,6 @@ import {
   Payout,
   PayoutStatus,
 } from '@marketplace/entities/payout/model';
-import { PayoutTitlePipe } from '@marketplace/entities/payout/ui';
 
 /** What happens now, in words. */
 const NEXT: Readonly<Partial<Record<PayoutStatus, string>>> = {
@@ -19,9 +18,9 @@ const NEXT: Readonly<Partial<Record<PayoutStatus, string>>> = {
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
   selector: 'earnings-next-payout-view',
-  imports: [Link, MarketLink, Moments, PayoutTitlePipe, StatusWay, TextPipe],
+  imports: [Link, MarketLink, Moments, StatusWay, TextPipe],
   template: `<div class="head">
-      <strong>{{ one() | payoutTitle }}</strong>
+      <strong>{{ one().reference }}</strong>
       <a dsLink [coreMarketLink]="'earnings/payouts/payout/' + one().id">{{
         'All about it' | text
       }}</a>

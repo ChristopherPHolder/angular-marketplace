@@ -1,13 +1,13 @@
-@if (addresses.hasValue()) {
-  @if (!addresses.value().items.length) {
-    <ds-empty-state
-      [heading]="'Save an address, and you can look from there' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="addresses"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="addresses.hasValue() && !addresses.value().items.length"
+  empty="Save an address, and you can look from there"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the addresses"
+  like="picture"
+>
+  <ng-template>
     <div class="beside">
       <ul>
         @for (place of places(); track place.id) {
@@ -29,12 +29,5 @@
         [(selected)]="selected"
       />
     </div>
-  }
-} @else if (addresses.error()) {
-  <core-error-message
-    message="We couldn’t load the addresses"
-    (retry)="addresses.reload()"
-  />
-} @else {
-  <ds-loading-state like="picture" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

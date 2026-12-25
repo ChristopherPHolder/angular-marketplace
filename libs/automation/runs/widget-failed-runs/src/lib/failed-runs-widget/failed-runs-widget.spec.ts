@@ -35,6 +35,6 @@ function mountWidget(runs: readonly WorkflowRun[]) {
       provideRouter([]),
     ],
   });
-  TestBed.inject(WorkflowRunRepositoryFake).setWorkflowRuns(runs);
+  TestBed.inject(WorkflowRunRepositoryFake).set(runs);
   TestBed.createComponent(FailedRunsWidget);
 }

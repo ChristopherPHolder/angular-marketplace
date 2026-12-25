@@ -1,36 +1,32 @@
-@if (listings.hasValue()) {
-  @if (!listings.value().items.length) {
-    <ds-empty-state
-      [heading]="'Nothing for sale right now' | text"
-      [level]="3"
-    />
-  } @else {
+<core-widget-frame
+  [of]="listings"
+  [isEmpty]="listings.hasValue() && !listings.value().items.length"
+  empty="Nothing for sale right now"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the listings"
+  like="tile"
+  [count]="4"
+>
+  <ng-template>
     @switch (design) {
       @case ('masonry') {
         <blocks-listing-grid-masonry
           [options]="options"
-          [listings]="listings.value().items"
+          [listings]="listings.value()!.items"
         />
       }
       @case ('featured-first') {
         <blocks-listing-grid-featured-first
           [options]="options"
-          [listings]="listings.value().items"
+          [listings]="listings.value()!.items"
         />
       }
       @default {
         <blocks-listing-grid-even
           [options]="options"
-          [listings]="listings.value().items"
+          [listings]="listings.value()!.items"
         />
       }
     }
-  }
-} @else if (listings.error()) {
-  <core-error-message
-    message="We couldn’t load the listings"
-    (retry)="listings.reload()"
-  />
-} @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

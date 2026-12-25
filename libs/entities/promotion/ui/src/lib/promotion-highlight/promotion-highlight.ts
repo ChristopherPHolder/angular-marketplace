@@ -7,7 +7,7 @@ import {
 import { Icon } from '@marketplace/design-system/icon';
 import { Promotion } from '@marketplace/entities/promotion/model';
 
-/** What people look for in a promotion. Every larger view has it in it. */
+/** What people look for in a promotion. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-promotion-highlight',
   imports: [Icon, MoneyPipe, NumberPipe, TextPipe],

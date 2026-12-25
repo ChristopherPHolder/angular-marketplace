@@ -34,3 +34,4 @@ export * from './lib/bullet-chart/bullet-chart';
 export * from './lib/progress-ring/progress-ring';
 export * from './lib/goal/goal';
 export * from './lib/score/score';
+export * from './lib/time-left/time-left';

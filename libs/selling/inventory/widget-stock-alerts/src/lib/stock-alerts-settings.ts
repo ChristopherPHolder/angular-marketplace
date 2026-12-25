@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readStockAlertsOptions } from './stock-alerts-options';
 
 /** What the studio asks about “Stock alerts”. */
-export const stockalertsSettings = widgetSettings(readStockAlertsOptions, [
+export const stockAlertsSettings = widgetSettings(readStockAlertsOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'atMost',

@@ -1,11 +1,9 @@
-<div class="highlight">
-  <span class="line"
-    ><ds-icon name="shield" [size]="18" /> {{ certificate().issuer }}</span
-  >
-  <span class="line muted"
-    >{{ 'Expires' | text }}
-    <time [attr.datetime]="certificate().expiresAt">{{
-      certificate().expiresAt | date
-    }}</time></span
-  >
-</div>
+<span class="line"
+  ><ds-icon name="shield" [size]="18" /> {{ certificate().issuer }}</span
+>
+<span class="line muted"
+  >{{ 'Expires' | text }}
+  <time [attr.datetime]="certificate().expiresAt">{{
+    certificate().expiresAt | date
+  }}</time></span
+>

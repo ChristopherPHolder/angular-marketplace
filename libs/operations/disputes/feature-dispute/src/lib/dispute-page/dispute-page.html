@@ -7,7 +7,7 @@
         back="operations/disputes"
         backLabel="Disputes"
       >
-        <entity-claim-label state [claim]="one" />
+        <core-kind-label [kind]="claimKind" state [one]="one" />
         <p summary>
           {{ one.amount | money }} · {{ one.reason | choice: reasons }} ·
           {{ one.orderName }}

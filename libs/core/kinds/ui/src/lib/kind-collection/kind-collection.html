@@ -1,0 +1,24 @@
+@if (views().collection; as collection) {
+  <ng-container *ngComponentOutlet="collection; inputs: inputs()" />
+} @else {
+  <core-arrangement
+    [like]="like()"
+    [label]="label()"
+    [even]="even()"
+    [small]="view() === 'tile'"
+  >
+    <ng-container *coreEach="let one of all()">
+      @switch (view()) {
+        @case ('row') {
+          <core-kind-row [kind]="kind()" [one]="one" [link]="linkTo(one)" />
+        }
+        @case ('tile') {
+          <core-kind-tile [kind]="kind()" [one]="one" [link]="linkTo(one)" />
+        }
+        @default {
+          <core-kind-card [views]="views()" [one]="one" [link]="linkTo(one)" />
+        }
+      }
+    </ng-container>
+  </core-arrangement>
+}

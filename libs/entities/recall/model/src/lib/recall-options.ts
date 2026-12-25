@@ -1,47 +1,58 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface RecallOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type RecallStatus = 'draft' | 'open' | 'done' | 'cancelled';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const RECALL_STATUSES: readonly RecallOption<RecallStatus>[] = [
-  { value: 'draft', label: 'Draft', tone: 'neutral' },
-  { value: 'open', label: 'Running', tone: 'danger' },
-  { value: 'done', label: 'Done', tone: 'success' },
-  { value: 'cancelled', label: 'Cancelled', tone: 'neutral' },
-];
+export const RECALL_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['open', 'cancelled'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'open',
+    label: 'Running',
+    tone: 'danger',
+    next: ['done'],
+    isOpen: true,
+    step: 'Open again',
+  },
+  {
+    value: 'done',
+    label: 'Done',
+    tone: 'success',
+    next: [],
+    step: 'Mark as done',
+  },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'neutral',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type RecallRisk = 'low' | 'serious' | 'dangerous';
+export type RecallStatus = ChoiceIn<typeof RECALL_STATUSES>;
 
-export const RECALL_RISK_OPTIONS: readonly RecallOption<RecallRisk>[] = [
+export const RECALL_RISK_OPTIONS = [
   { value: 'low', label: 'Low', tone: 'neutral' },
   { value: 'serious', label: 'Serious', tone: 'warning' },
   { value: 'dangerous', label: 'Dangerous', tone: 'danger' },
-];
+] as const satisfies readonly KindChoice[];
 
-export type RecallRemedy = 'refund' | 'replace' | 'repair';
+export type RecallRisk = ChoiceIn<typeof RECALL_RISK_OPTIONS>;
 
-export const RECALL_REMEDY_OPTIONS: readonly RecallOption<RecallRemedy>[] = [
+export const RECALL_REMEDY_OPTIONS = [
   { value: 'refund', label: 'Money back', tone: 'neutral' },
   { value: 'replace', label: 'A new one', tone: 'neutral' },
   { value: 'repair', label: 'Repair', tone: 'neutral' },
-];
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `recallOption(RECALL_STATUSES, recall.status)`. */
-export function recallOption<Value extends string>(
-  options: readonly RecallOption<Value>[],
-  value: Value,
-): RecallOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type RecallRemedy = ChoiceIn<typeof RECALL_REMEDY_OPTIONS>;

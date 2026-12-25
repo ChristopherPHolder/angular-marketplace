@@ -3,12 +3,11 @@ import { NumberPipe } from '@marketplace/core/localization/ui';
 
 import { TimeEntry, workedHours } from '@marketplace/entities/time-entry/model';
 
-/** What people look for in a time entry. Every larger view has it in it. */
+/** What people look for in a time entry. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-time-entry-highlight',
   imports: [NumberPipe],
   templateUrl: './time-entry-highlight.html',
-  styleUrl: './time-entry-highlight.scss',
 })
 export class TimeEntryHighlight {
   readonly timeEntry = input.required<TimeEntry>();

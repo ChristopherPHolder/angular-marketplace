@@ -1,38 +1,48 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface SegmentOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type SegmentStatus = 'draft' | 'active' | 'paused' | 'archived';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const SEGMENT_STATUSES: readonly SegmentOption<SegmentStatus>[] = [
-  { value: 'draft', label: 'Draft', tone: 'neutral' },
-  { value: 'active', label: 'In use', tone: 'success' },
-  { value: 'paused', label: 'Paused', tone: 'warning' },
-  { value: 'archived', label: 'Archived', tone: 'neutral' },
-];
+export const SEGMENT_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['active', 'archived'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'active',
+    label: 'In use',
+    tone: 'success',
+    next: ['paused', 'archived'],
+    step: 'Make active',
+  },
+  {
+    value: 'paused',
+    label: 'Paused',
+    tone: 'warning',
+    next: ['active', 'archived'],
+    isOpen: true,
+    step: 'Pause',
+  },
+  {
+    value: 'archived',
+    label: 'Archived',
+    tone: 'neutral',
+    next: [],
+    step: 'Archive',
+  },
+] as const satisfies readonly KindStatus[];
 
-export type SegmentMatch = 'all' | 'any';
+export type SegmentStatus = ChoiceIn<typeof SEGMENT_STATUSES>;
 
-export const SEGMENT_MATCH_OPTIONS: readonly SegmentOption<SegmentMatch>[] = [
+export const SEGMENT_MATCH_OPTIONS = [
   { value: 'all', label: 'Whoever meets all conditions', tone: 'primary' },
   { value: 'any', label: 'Whoever meets one condition', tone: 'neutral' },
-];
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `segmentOption(SEGMENT_STATUSES, segment.status)`. */
-export function segmentOption<Value extends string>(
-  options: readonly SegmentOption<Value>[],
-  value: Value,
-): SegmentOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type SegmentMatch = ChoiceIn<typeof SEGMENT_MATCH_OPTIONS>;

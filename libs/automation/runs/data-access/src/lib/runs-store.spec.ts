@@ -16,7 +16,7 @@ describe(RunsStore, () => {
     const run = TestBed.runInInjectionContext(() => store.one(() => 'demo:4'));
     await expect.poll(() => run.value()?.status).toBe('failed');
 
-    repository.setWorkflowRuns([{ ...failed, status: 'running' }]);
+    repository.set([{ ...failed, status: 'running' }]);
     await store.retry(failed);
 
     await expect.poll(() => run.value()?.status).toBe('running');
@@ -57,6 +57,6 @@ function setUp(refusal?: ApiError) {
     ],
   });
   const repository = TestBed.inject(WorkflowRunRepositoryFake);
-  repository.setWorkflowRuns([failed]);
+  repository.set([failed]);
   return { store: TestBed.inject(RunsStore), repository, asked };
 }

@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Charge,
   ChargeInput,
   fromOwnId,
-  ourWord,
   fromMinor,
   toMinor,
   fromSeconds,

@@ -1,13 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { Picture } from '@marketplace/core/media/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Lightbox } from '@marketplace/design-system/lightbox';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SamplesStore } from '@marketplace/product/samples/data-access';
 import { CloseUpOptions, readCloseUpOptions } from '../close-up-options';
 import { CloseUpShot } from '../close-up-shot';
@@ -15,24 +13,11 @@ import { CloseUpShot } from '../close-up-shot';
 /** The details up close, with every mark. */
 @Component({
   selector: 'product-close-up-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    Lightbox,
-    LoadingState,
-    MediaImage,
-    TextPipe,
-  ],
+  imports: [Lightbox, MediaImage, TextPipe, WidgetFrame],
   templateUrl: './close-up-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .strip {
       display: flex;
@@ -56,9 +41,6 @@ import { CloseUpShot } from '../close-up-shot';
       block-size: 100%;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !shots().length))`,
-  },
 })
 export class CloseUpWidget {
   private readonly widget = injectWidget<CloseUpOptions>();

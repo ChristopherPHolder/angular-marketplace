@@ -1,35 +1,23 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { MembersStore } from '@marketplace/community/members/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * The people of a market.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('community/members')],
-    children: [
-      {
-        path: 'member-directory',
-        title: 'Member directory',
-        resolve: { page: pageLayout('community/members/member-directory') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/community/members/feature-member-directory'
-            )
-          ).MemberDirectoryPage,
-      },
-      {
-        path: ':id',
-        title: 'Member',
-        resolve: { page: pageLayout('community/members/member') },
-        loadComponent: async () =>
-          (await import('@marketplace/community/members/feature-member'))
-            .MemberPage,
-      },
-    ],
-  },
-];
+/** The people of a market. */
+export const routes = pagesOf(
+  { domain: 'community/members', store: MembersStore, views: USER_VIEWS },
+  [
+    {
+      page: 'detail',
+      name: 'member',
+      title: 'Member',
+    },
+    {
+      page: 'list',
+      name: 'member-directory',
+      title: 'Member directory',
+      intro: 'Everyone who said hello.',
+      always: { status: 'active' },
+      asCards: true,
+    },
+  ],
+);

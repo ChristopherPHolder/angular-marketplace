@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'commissions',
       about: 'What the marketplace earns on each sale.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'commissions/schedules',
       label: 'Schedules',
       area: 'commissions',
       about: 'Rates by category.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'commissions/seller-plans',
       label: 'Seller plans',
       area: 'commissions',
       about: 'Monthly plans that sellers choose from.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'commissions/listing-fees',
       label: 'Listing fees',
       area: 'commissions',
       about: 'What sellers pay to list.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'commissions/incentive-offers',
       label: 'Incentive offers',
       area: 'commissions',
       about: 'Fees we give up to win sellers.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'commissions/seller-invoices',
       label: 'Seller invoices',
       area: 'commissions',
       about: 'What we bill sellers each cycle.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'commissions/payout-runs',
       label: 'Payout runs',
       area: 'commissions',
       about: 'Money going out to sellers.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'commissions/reserves-holds',
       label: 'Reserves holds',
       area: 'commissions',
       about: 'Money kept back for returns and disputes.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'commissions/reconciliation',
       label: 'Reconciliation',
       area: 'commissions',
       about: 'Bank lines and payments, matched up.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'commissions/tax-collection',
       label: 'Tax collection',
       area: 'commissions',
       about: 'Tax we collect as the marketplace.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'commissions/negotiated-terms',
       label: 'Negotiated terms',
       area: 'commissions',
       about: 'Special agreements with single sellers.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'commissions/revenue-planning',
       label: 'Revenue planning',
       area: 'commissions',
       about: 'What we expect to earn, and what would change it.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/home',
       path: 'commissions/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'commissions/home/commission-line',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'commissions/home/commission-line',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'commissions/home/adjust-a-commission',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/home',
       path: 'commissions/home/adjust-a-commission',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/home/take-rate-overview',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/home',
       path: 'commissions/home/take-rate-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'commissions/home/correct-commissions-in-bulk',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/home',
       path: 'commissions/home/correct-commissions-in-bulk',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/schedules/commission-schedules',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/schedules',
       path: 'commissions/schedules',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'commissions/schedules/commission-schedule',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'commissions/schedules/commission-schedule',
       about: 'rate-cards',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'commissions/schedules/create-a-commission-schedule',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/schedules',
       path: 'commissions/schedules/create-a-commission-schedule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/schedules/rate-coverage',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/schedules',
       path: 'commissions/schedules/rate-coverage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'commissions/schedules/simulate-a-schedule',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/schedules',
       path: 'commissions/schedules/simulate-a-schedule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/seller-plans/seller-plans',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/seller-plans',
       path: 'commissions/seller-plans',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'commissions/seller-plans/seller-plan',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'commissions/seller-plans/seller-plan',
       about: 'plans',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'commissions/seller-plans/design-a-seller-plan',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/seller-plans',
       path: 'commissions/seller-plans/design-a-seller-plan',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/seller-plans/plan-adoption',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/seller-plans',
       path: 'commissions/seller-plans/plan-adoption',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'commissions/seller-plans/move-sellers-to-a-plan',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/seller-plans',
       path: 'commissions/seller-plans/move-sellers-to-a-plan',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/listing-fees/listing-fees',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/listing-fees',
       path: 'commissions/listing-fees',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'commissions/listing-fees/listing-fee',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'commissions/listing-fees/listing-fee',
       about: 'invoices',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'commissions/listing-fees/set-a-listing-fee',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/listing-fees',
       path: 'commissions/listing-fees/set-a-listing-fee',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/listing-fees/fee-revenue',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/listing-fees',
       path: 'commissions/listing-fees/fee-revenue',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'commissions/listing-fees/refund-a-fee',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/listing-fees',
       path: 'commissions/listing-fees/refund-a-fee',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/incentive-offers/fee-waivers',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/incentive-offers',
       path: 'commissions/incentive-offers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'commissions/incentive-offers/fee-waiver',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'commissions/incentive-offers/fee-waiver',
       about: 'promotions',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'commissions/incentive-offers/grant-a-fee-waiver',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/incentive-offers',
       path: 'commissions/incentive-offers/grant-a-fee-waiver',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/incentive-offers/waiver-cost',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/incentive-offers',
       path: 'commissions/incentive-offers/waiver-cost',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'commissions/incentive-offers/target-new-sellers',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/incentive-offers',
       path: 'commissions/incentive-offers/target-new-sellers',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/seller-invoices/seller-invoices',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/seller-invoices',
       path: 'commissions/seller-invoices',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'commissions/seller-invoices/seller-invoice',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'commissions/seller-invoices/seller-invoice',
       about: 'invoices',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'commissions/seller-invoices/issue-a-manual-invoice',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/seller-invoices',
       path: 'commissions/seller-invoices/issue-a-manual-invoice',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/seller-invoices/invoicing-cycle',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/seller-invoices',
       path: 'commissions/seller-invoices/invoicing-cycle',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'commissions/seller-invoices/credit-a-seller',
@@ -345,7 +292,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/seller-invoices',
       path: 'commissions/seller-invoices/credit-a-seller',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/payout-runs/payout-runs',
@@ -353,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/payout-runs',
       path: 'commissions/payout-runs',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'commissions/payout-runs/payout-run',
@@ -362,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'commissions/payout-runs/payout-run',
       about: 'payouts',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'commissions/payout-runs/schedule-a-payout-run',
@@ -370,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/payout-runs',
       path: 'commissions/payout-runs/schedule-a-payout-run',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/payout-runs/cash-flow',
@@ -378,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/payout-runs',
       path: 'commissions/payout-runs/cash-flow',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'commissions/payout-runs/hold-a-payout',
@@ -386,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/payout-runs',
       path: 'commissions/payout-runs/hold-a-payout',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/reserves-holds/rolling-reserves',
@@ -394,7 +335,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/reserves-holds',
       path: 'commissions/reserves-holds',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'commissions/reserves-holds/rolling-reserve',
@@ -403,7 +343,6 @@ export const blocks: AreaBlocks = {
       path: 'commissions/reserves-holds/rolling-reserve',
       about: 'payments',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'commissions/reserves-holds/set-a-reserve',
@@ -411,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/reserves-holds',
       path: 'commissions/reserves-holds/set-a-reserve',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/reserves-holds/reserve-exposure',
@@ -419,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/reserves-holds',
       path: 'commissions/reserves-holds/reserve-exposure',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'commissions/reserves-holds/release-a-reserve',
@@ -427,7 +364,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/reserves-holds',
       path: 'commissions/reserves-holds/release-a-reserve',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/reconciliation/provider-transactions',
@@ -435,7 +371,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/reconciliation',
       path: 'commissions/reconciliation',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'commissions/reconciliation/transaction-match',
@@ -444,7 +379,6 @@ export const blocks: AreaBlocks = {
       path: 'commissions/reconciliation/transaction-match',
       about: 'bank-transactions',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'commissions/reconciliation/match-by-hand',
@@ -452,7 +386,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/reconciliation',
       path: 'commissions/reconciliation/match-by-hand',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/reconciliation/unmatched-money',
@@ -460,7 +393,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/reconciliation',
       path: 'commissions/reconciliation/unmatched-money',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'commissions/reconciliation/import-a-settlement-file',
@@ -468,7 +400,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/reconciliation',
       path: 'commissions/reconciliation/import-a-settlement-file',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/tax-collection/marketplace-tax-lines',
@@ -476,7 +407,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/tax-collection',
       path: 'commissions/tax-collection',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'commissions/tax-collection/tax-line',
@@ -485,7 +415,6 @@ export const blocks: AreaBlocks = {
       path: 'commissions/tax-collection/tax-line',
       about: 'ledger-entries',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'commissions/tax-collection/set-a-tax-responsibility',
@@ -493,7 +422,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/tax-collection',
       path: 'commissions/tax-collection/set-a-tax-responsibility',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/tax-collection/collected-tax',
@@ -501,7 +429,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/tax-collection',
       path: 'commissions/tax-collection/collected-tax',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'commissions/tax-collection/file-a-marketplace-return',
@@ -509,7 +436,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/tax-collection',
       path: 'commissions/tax-collection/file-a-marketplace-return',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/negotiated-terms/seller-agreements',
@@ -517,7 +443,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/negotiated-terms',
       path: 'commissions/negotiated-terms',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'commissions/negotiated-terms/seller-agreement',
@@ -526,7 +451,6 @@ export const blocks: AreaBlocks = {
       path: 'commissions/negotiated-terms/seller-agreement',
       about: 'contracts',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'commissions/negotiated-terms/negotiate-seller-terms',
@@ -534,7 +458,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/negotiated-terms',
       path: 'commissions/negotiated-terms/negotiate-seller-terms',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/negotiated-terms/special-rate-impact',
@@ -542,7 +465,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/negotiated-terms',
       path: 'commissions/negotiated-terms/special-rate-impact',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'commissions/negotiated-terms/renew-seller-terms',
@@ -550,7 +472,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/negotiated-terms',
       path: 'commissions/negotiated-terms/renew-seller-terms',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/revenue-planning/revenue-scenarios',
@@ -558,7 +479,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/revenue-planning',
       path: 'commissions/revenue-planning',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'commissions/revenue-planning/revenue-scenario',
@@ -567,7 +487,6 @@ export const blocks: AreaBlocks = {
       path: 'commissions/revenue-planning/revenue-scenario',
       about: 'goals',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'commissions/revenue-planning/model-a-scenario',
@@ -575,7 +494,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/revenue-planning',
       path: 'commissions/revenue-planning/model-a-scenario',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'commissions/revenue-planning/revenue-forecast',
@@ -583,7 +501,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/revenue-planning',
       path: 'commissions/revenue-planning/revenue-forecast',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'commissions/revenue-planning/set-revenue-targets',
@@ -591,7 +508,6 @@ export const blocks: AreaBlocks = {
       module: 'commissions/revenue-planning',
       path: 'commissions/revenue-planning/set-revenue-targets',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -599,287 +515,218 @@ export const blocks: AreaBlocks = {
       name: 'commissions/home/earned-today',
       label: 'Earned today',
       module: 'commissions/home',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/numbers/chart-block',
     },
     {
       name: 'commissions/home/effective-rate',
       label: 'Effective rate',
       module: 'commissions/home',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/numbers/figure-row',
     },
     {
       name: 'commissions/home/disputes-open',
       label: 'Disputes open',
       module: 'commissions/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/schedules/unrated-categories',
       label: 'Unrated categories',
       module: 'commissions/schedules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/schedules/upcoming-change',
       label: 'Upcoming change',
       module: 'commissions/schedules',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'commissions/schedules/average-rate',
       label: 'Average rate',
       module: 'commissions/schedules',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/text-table',
     },
     {
       name: 'commissions/seller-plans/upgrades',
       label: 'Upgrades',
       module: 'commissions/seller-plans',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/numbers/chart-block',
     },
     {
       name: 'commissions/seller-plans/downgrade-risk',
       label: 'Downgrade risk',
       module: 'commissions/seller-plans',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/seller-plans/plan-revenue',
       label: 'Plan revenue',
       module: 'commissions/seller-plans',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'commissions/listing-fees/fees-today',
       label: 'Fees today',
       module: 'commissions/listing-fees',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'commissions/listing-fees/free-allowance',
       label: 'Free allowance',
       module: 'commissions/listing-fees',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/numbers/score',
     },
     {
       name: 'commissions/listing-fees/unpaid-fees',
       label: 'Unpaid fees',
       module: 'commissions/listing-fees',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/incentive-offers/cost-this-month',
       label: 'Cost this month',
       module: 'commissions/incentive-offers',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'commissions/incentive-offers/expiring-waivers',
       label: 'Expiring waivers',
       module: 'commissions/incentive-offers',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/incentive-offers/activation',
       label: 'Activation',
       module: 'commissions/incentive-offers',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'commissions/seller-invoices/cycle-status',
       label: 'Cycle status',
       module: 'commissions/seller-invoices',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'commissions/seller-invoices/unpaid-invoices',
       label: 'Unpaid invoices',
       module: 'commissions/seller-invoices',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/seller-invoices/disputed-lines',
       label: 'Disputed lines',
       module: 'commissions/seller-invoices',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/text-table',
     },
     {
       name: 'commissions/payout-runs/next-payout',
       label: 'Next payout',
       module: 'commissions/payout-runs',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'commissions/payout-runs/held-amount',
       label: 'Held amount',
       module: 'commissions/payout-runs',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'commissions/payout-runs/failed-transfers',
       label: 'Failed transfers',
       module: 'commissions/payout-runs',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/reserves-holds/negative-balances',
       label: 'Negative balances',
       module: 'commissions/reserves-holds',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/reserves-holds/release-queue',
       label: 'Release queue',
       module: 'commissions/reserves-holds',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/reserves-holds/exposure',
       label: 'Exposure',
       module: 'commissions/reserves-holds',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/numbers/chart-block',
     },
     {
       name: 'commissions/reconciliation/difference-today',
       label: 'Difference today',
       module: 'commissions/reconciliation',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/numbers/figure-row',
     },
     {
       name: 'commissions/reconciliation/unmatched-lines',
       label: 'Unmatched lines',
       module: 'commissions/reconciliation',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/reconciliation/last-file',
       label: 'Last file',
       module: 'commissions/reconciliation',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/tax-collection/due-to-authorities',
       label: 'Due to authorities',
       module: 'commissions/tax-collection',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'commissions/tax-collection/missing-tax-ids',
       label: 'Missing tax ids',
       module: 'commissions/tax-collection',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/checklist',
     },
     {
       name: 'commissions/tax-collection/next-filing',
       label: 'Next filing',
       module: 'commissions/tax-collection',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/text-table',
     },
     {
       name: 'commissions/negotiated-terms/terms-expiring',
       label: 'Terms expiring',
       module: 'commissions/negotiated-terms',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/negotiated-terms/rate-exceptions',
       label: 'Rate exceptions',
       module: 'commissions/negotiated-terms',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/text-table',
     },
     {
       name: 'commissions/negotiated-terms/approval-queue',
       label: 'Approval queue',
       module: 'commissions/negotiated-terms',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/revenue-planning/forecast-gap',
       label: 'Forecast gap',
       module: 'commissions/revenue-planning',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'commissions/revenue-planning/best-scenario',
       label: 'Best scenario',
       module: 'commissions/revenue-planning',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/numbers/chart-block',
     },
     {
       name: 'commissions/revenue-planning/driver-changes',
       label: 'Driver changes',
       module: 'commissions/revenue-planning',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {
-    'commissions/seller-plans/upgrades': () =>
-      import('@marketplace/commissions/seller-plans/widget-upgrades').then(
-        (m) => m.upgradesSettings,
-      ),
-    'commissions/incentive-offers/activation': () =>
-      import(
-        '@marketplace/commissions/incentive-offers/widget-activation'
-      ).then((m) => m.activationSettings),
-    'commissions/reserves-holds/exposure': () =>
-      import('@marketplace/commissions/reserves-holds/widget-exposure').then(
-        (m) => m.exposureSettings,
-      ),
-  },
+  widgetSettings: {},
 };

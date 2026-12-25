@@ -1,31 +1,37 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface CoverOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type CoverStatus = 'quoted' | 'active' | 'expired' | 'cancelled';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const COVER_STATUSES: readonly CoverOption<CoverStatus>[] = [
-  { value: 'quoted', label: 'Offered', tone: 'neutral' },
-  { value: 'active', label: 'Covered', tone: 'success' },
-  { value: 'expired', label: 'Ran out', tone: 'warning' },
-  { value: 'cancelled', label: 'Cancelled', tone: 'neutral' },
-];
+export const COVER_STATUSES = [
+  {
+    value: 'quoted',
+    label: 'Offered',
+    tone: 'neutral',
+    next: ['active', 'cancelled'],
+    isOpen: true,
+  },
+  {
+    value: 'active',
+    label: 'Covered',
+    tone: 'success',
+    next: ['expired', 'cancelled'],
+    isOpen: true,
+    step: 'Make active',
+  },
+  {
+    value: 'expired',
+    label: 'Ran out',
+    tone: 'warning',
+    next: ['active'],
+    step: 'Mark as expired',
+  },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'neutral',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `coverOption(COVER_STATUSES, cover.status)`. */
-export function coverOption<Value extends string>(
-  options: readonly CoverOption<Value>[],
-  value: Value,
-): CoverOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type CoverStatus = ChoiceIn<typeof COVER_STATUSES>;

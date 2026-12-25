@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readClimateProgressOptions } from './climate-progress-options';
 
 /** What the studio asks about “Climate progress”. */
-export const climateprogressSettings = widgetSettings(
+export const climateProgressSettings = widgetSettings(
   readClimateProgressOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

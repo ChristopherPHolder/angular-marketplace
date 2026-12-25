@@ -31,10 +31,8 @@ describe(ContentPagesPage, () => {
       within(dialog).getByRole('button', { name: 'Start building' }),
     );
 
-    await expect.poll(() => fake.getArticles()).toHaveLength(3);
-    const started = fake
-      .getArticles()
-      .find(({ slug }) => slug === 'spring-sale');
+    await expect.poll(() => fake.all()).toHaveLength(3);
+    const started = fake.all().find(({ slug }) => slug === 'spring-sale');
     expect(started).toMatchObject({ kind: 'page', status: 'draft' });
     expect(
       started?.body.filter(({ kind }) => kind === 'section').length,
@@ -56,9 +54,7 @@ describe(ContentPagesPage, () => {
     await expect
       .poll(() => router.url)
       .toContain('/page-builder/page-builder/');
-    expect(fake.getArticles().map(({ title }) => title)).toContain(
-      'Copy of About us',
-    );
+    expect(fake.all().map(({ title }) => title)).toContain('Copy of About us');
   });
 
   it('removes one that nobody sees', async () => {
@@ -68,7 +64,7 @@ describe(ContentPagesPage, () => {
       await screen.findByRole('button', { name: 'Remove About us' }),
     );
 
-    await expect.poll(() => fake.getArticles()).toHaveLength(1);
+    await expect.poll(() => fake.all()).toHaveLength(1);
     expect(await screen.findByText('No pages here')).toBeTruthy();
   });
 

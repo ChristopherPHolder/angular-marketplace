@@ -1,6 +1,6 @@
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
 
-import { ownNumber } from './book';
+import { ownNumber } from '@marketplace/sources/made-up/stand-in';
 import { Image, toOwnId } from './formats';
 
 /** Products somebody put together. */

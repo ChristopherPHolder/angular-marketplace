@@ -1,90 +1,125 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SupplierDiscoveryStore } from '@marketplace/sourcing/supplier-discovery/data-access';
+import { SUPPLIER_VIEWS } from '@marketplace/entities/supplier/ui';
 
-/**
- * Finding companies you do not buy from yet.
- * Only for people with `sourcing.supplier-discovery.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Finding companies you do not buy from yet. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('sourcing/supplier-discovery'),
-      permissionGuard('sourcing.supplier-discovery.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Supplier search results',
-        resolve: {
-          page: pageLayout(
-            'sourcing/supplier-discovery/supplier-search-results',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/supplier-discovery/feature-supplier-search-results'
-            )
-          ).SupplierSearchResultsPage,
-      },
-      {
-        path: 'supplier-candidate/:id',
-        title: 'Supplier candidate',
-        resolve: {
-          page: pageLayout('sourcing/supplier-discovery/supplier-candidate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/supplier-discovery/feature-supplier-candidate'
-            )
-          ).SupplierCandidatePage,
-      },
-      {
-        path: 'describe-what-you-need',
-        title: 'Describe what you need',
-        resolve: {
-          page: pageLayout(
-            'sourcing/supplier-discovery/describe-what-you-need',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/supplier-discovery/feature-describe-what-you-need'
-            )
-          ).DescribeWhatYouNeedPage,
-      },
-      {
-        path: 'market-coverage',
-        title: 'Market coverage',
-        resolve: {
-          page: pageLayout('sourcing/supplier-discovery/market-coverage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/supplier-discovery/feature-market-coverage'
-            )
-          ).MarketCoveragePage,
-      },
-      {
-        path: 'invite-a-candidate',
-        title: 'Invite a candidate',
-        resolve: {
-          page: pageLayout('sourcing/supplier-discovery/invite-a-candidate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/supplier-discovery/feature-invite-a-candidate'
-            )
-          ).InviteACandidatePage,
-      },
-    ],
+    domain: 'sourcing/supplier-discovery',
+    access: 'permission',
+    store: SupplierDiscoveryStore,
+    views: SUPPLIER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'supplier-search-results',
+      title: 'Supplier search results',
+      intro: 'Companies that might deliver what you need.',
+    },
+    {
+      page: 'detail',
+      name: 'supplier-candidate',
+      title: 'Supplier candidate',
+    },
+    {
+      page: 'ask',
+      name: 'describe-what-you-need',
+      title: 'Describe what you need',
+      intro: 'Tell us what you want made or delivered.',
+      submit: 'Search',
+      done: 'These companies come closest.',
+      steps: [
+        {
+          name: 'Need',
+          schema: {
+            fields: [
+              {
+                name: 'need',
+                label: 'What do you need?',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'region', label: 'Region', type: 'text' },
+              {
+                name: 'yearlyVolume',
+                label: 'Yearly volume',
+                type: 'number',
+                min: 0,
+                max: 100000000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Demands',
+          schema: {
+            fields: [
+              {
+                name: 'certificationsRequired',
+                label: 'Certifications required',
+                type: 'text',
+              },
+              {
+                name: 'deliveryWithinDays',
+                label: 'Delivery within days',
+                type: 'number',
+                min: 1,
+                max: 365,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'market-coverage',
+      title: 'Market coverage',
+      intro: 'Where you have choice and where you depend on one.',
+      notes: [
+        {
+          heading: 'Single source',
+          text: 'One supplier for a critical item is a risk worth naming.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'invite-a-candidate',
+      title: 'Invite a candidate',
+      intro: 'Ask a company to join and be assessed.',
+      submit: 'Send the invitation',
+      done: 'Invited. You will see when they register.',
+      steps: [
+        {
+          name: 'Company',
+          schema: {
+            fields: [
+              {
+                name: 'companyName',
+                label: 'Company name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'contactPerson',
+                label: 'Contact person',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'eMail',
+                label: 'E-mail',
+                type: 'email',
+                required: true,
+                autocomplete: 'email',
+              },
+              { name: 'whyThem', label: 'Why them?', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

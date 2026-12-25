@@ -8,6 +8,7 @@ export const returnsCenter: Words = {
   'Block new returns': 'Bloquear nuevas devoluciones',
   'Blocked from returning': 'Bloqueados para devolver',
   'Check by hand': 'Revisar a mano',
+  Criteria: 'Criterios',
   'Flagged returners': 'Devolvedores señalados',
   'High risk': 'Riesgo alto',
   'Look before you judge.': 'Mira antes de juzgar.',
@@ -15,7 +16,9 @@ export const returnsCenter: Words = {
   'No free label': 'Sin etiqueta gratuita',
   'No high risk today': 'Hoy no hay riesgos altos',
   'Nobody is blocked': 'No hay nadie bloqueado',
+  'not sellable': 'no vendible',
   Patterns: 'Patrones',
+  'Read the policy': 'Leer la política',
   'Return number': 'Número de devolución',
   'Return risk case': 'Caso de riesgo de devolución',
   'Returns allowed in ninety days': 'Devoluciones permitidas en noventa días',
@@ -58,8 +61,6 @@ export const returnsCenter: Words = {
   'Send to a liquidator': 'Enviar a un liquidador',
   'The goods move where you decided.': 'Los artículos van adonde decidiste.',
   'The liquidator gets the list.': 'El liquidador recibe la lista.',
-  'What is in the lot and its expected value.':
-    'Qué contiene el lote y su valor esperado.',
   'Write off': 'Dar de baja',
   'Accepts parcels without a box': 'Acepta paquetes sin caja',
   'Add a drop-off location': 'Añadir un punto de entrega',
@@ -79,8 +80,6 @@ export const returnsCenter: Words = {
     'Aparece en el mapa tras una revisión.',
   'More places make returning painless.':
     'Más puntos hacen que devolver sea fácil.',
-  'New addresses show up here by themselves.':
-    'Las nuevas direcciones aparecen aquí solas.',
   'Next collection': 'Próxima recogida',
   'No places to drop off': 'No hay puntos de entrega',
   'Parcels taken in by place and week.':
@@ -200,9 +199,6 @@ export const returnsCenter: Words = {
   'Return labels': 'Etiquetas de devolución',
   'Set label rules': 'Fijar reglas de etiquetas',
   'The label is sent to the buyer.': 'La etiqueta se envía al comprador.',
-  'The route, the carrier, the price and its state.':
-    'El trayecto, el transportista, el precio y su estado.',
-  'We couldn’t load the carriers': 'No hemos podido cargar los transportistas',
   'What return postage costs, by carrier and weight.':
     'Cuánto cuesta el envío de devolución, por transportista y peso.',
   'Categories without a policy': 'Categorías sin política',
@@ -286,8 +282,6 @@ export const returnsCenter: Words = {
   'Unmatched parcels': 'Paquetes sin identificar',
   'What is on the way back, and due when.':
     'Qué está de vuelta y cuándo se espera.',
-  'What should be inside, and what was found.':
-    'Qué debería haber dentro y qué se encontró.',
   'What was inside': 'Qué había dentro',
   'When the box holds something else.': 'Cuando la caja contiene otra cosa.',
   'Agreed with the buyer': 'Acordado con el comprador',

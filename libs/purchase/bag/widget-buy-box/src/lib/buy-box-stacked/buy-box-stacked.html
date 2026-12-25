@@ -1,6 +1,6 @@
 @if (plain()) {
   <div class="words">
-    <strong>{{ listing() | listingTitle }}</strong>
+    <strong>{{ listing().title }}</strong>
     <entity-price-label [price]="price()" />
   </div>
 } @else {

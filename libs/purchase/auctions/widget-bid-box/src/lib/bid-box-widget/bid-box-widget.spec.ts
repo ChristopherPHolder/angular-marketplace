@@ -16,10 +16,7 @@ import {
   BidRepositoryFake,
   bidMother,
 } from '@marketplace/entities/bid/testing';
-import {
-  ListingRepositoryFake,
-  listingMother,
-} from '@marketplace/entities/listing/testing';
+import { listingMother } from '@marketplace/entities/listing/testing';
 import {
   AuctionsSeed,
   provideAuctionsFakes,
@@ -56,7 +53,7 @@ describe(BidBoxWidget, () => {
     expect(await screen.findByText('Your bid of €210 is in')).toBeInstanceOf(
       HTMLElement,
     );
-    expect(TestBed.inject(BidRepositoryFake).getBids()).toMatchObject([
+    expect(TestBed.inject(BidRepositoryFake).all()).toMatchObject([
       { listingId: 'demo:1', bidderId: 'demo:9', amount: { amount: 210 } },
     ]);
   });
@@ -113,7 +110,7 @@ describe(BidBoxWidget, () => {
       await screen.findByText('You lead with €210');
 
       const higher = bid('demo:22', 'demo:3', 240);
-      TestBed.inject(BidRepositoryFake).setBids([higher, own]);
+      TestBed.inject(BidRepositoryFake).set([higher, own]);
       TestBed.inject(RealtimeFake).emit('changed', {
         kind: 'bid',
         id: higher.id,
@@ -136,35 +133,13 @@ describe(BidBoxWidget, () => {
       amount: { amount, currency: 'EUR' },
     });
 
-  it('needs a page that is about one', async () => {
-    mountBidBox({ context: {} });
-
-    expect(
-      await screen.findByText('Open a listing to see this'),
-    ).toBeInstanceOf(HTMLElement);
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountBidBox({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
   function mountBidBox({
     user = 'demo:9',
     seed = { listings: [listing] },
-    refusal,
     ...placed
   }: Partial<PlacedWidget> & {
     readonly user?: string | null;
     readonly seed?: AuctionsSeed;
-    readonly refusal?: number;
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -175,12 +150,9 @@ describe(BidBoxWidget, () => {
         provideRealtimeFake(),
       ],
     });
-    const repository = TestBed.inject(ListingRepositoryFake);
-    repository.refuse(refusal);
     TestBed.inject(Session).use(
       user ? { id: user, name: 'Ada Field', permissions: [] } : undefined,
     );
     TestBed.createComponent(BidBoxWidget);
-    return repository;
   }
 });

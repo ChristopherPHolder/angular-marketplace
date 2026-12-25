@@ -1,83 +1,129 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PurchaseCardsStore } from '@marketplace/procurement/purchase-cards/data-access';
+import { PAYMENT_VIEWS } from '@marketplace/entities/payment/ui';
 
-/**
- * Company cards for small purchases.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Company cards for small purchases. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('procurement/purchase-cards'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Purchase cards',
-        resolve: {
-          page: pageLayout('procurement/purchase-cards/purchase-cards'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/procurement/purchase-cards/feature-purchase-cards'
-            )
-          ).PurchaseCardsPage,
-      },
-      {
-        path: 'purchase-card/:id',
-        title: 'Purchase card',
-        resolve: {
-          page: pageLayout('procurement/purchase-cards/purchase-card'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/procurement/purchase-cards/feature-purchase-card'
-            )
-          ).PurchaseCardPage,
-      },
-      {
-        path: 'request-a-card',
-        title: 'Request a card',
-        resolve: {
-          page: pageLayout('procurement/purchase-cards/request-a-card'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/procurement/purchase-cards/feature-request-a-card'
-            )
-          ).RequestACardPage,
-      },
-      {
-        path: 'card-spending',
-        title: 'Card spending',
-        resolve: {
-          page: pageLayout('procurement/purchase-cards/card-spending'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/procurement/purchase-cards/feature-card-spending'
-            )
-          ).CardSpendingPage,
-      },
-      {
-        path: 'change-a-card-limit',
-        title: 'Change a card limit',
-        resolve: {
-          page: pageLayout('procurement/purchase-cards/change-a-card-limit'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/procurement/purchase-cards/feature-change-a-card-limit'
-            )
-          ).ChangeACardLimitPage,
-      },
-    ],
+    domain: 'procurement/purchase-cards',
+    access: 'signed-in',
+    store: PurchaseCardsStore,
+    views: PAYMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'purchase-cards',
+      title: 'Purchase cards',
+      intro: 'Every card, who holds it and what is left this month.',
+    },
+    {
+      page: 'detail',
+      name: 'purchase-card',
+      title: 'Purchase card',
+    },
+    {
+      page: 'ask',
+      name: 'request-a-card',
+      title: 'Request a card',
+      intro: 'For small purchases that are not worth an order.',
+      submit: 'Request it',
+      done: 'Your request went to your manager.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Card',
+          schema: {
+            fields: [
+              {
+                name: 'who',
+                label: 'Who is it for?',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'monthlyLimit',
+                label: 'Monthly limit',
+                type: 'number',
+                required: true,
+                min: 50,
+                max: 50000,
+              },
+              {
+                name: 'cardType',
+                label: 'Card type',
+                type: 'choice',
+                options: toOptions(['Physical', 'Virtual']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Purpose',
+          schema: {
+            fields: [
+              {
+                name: 'willBeUsed',
+                label: 'What will it be used for?',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'card-spending',
+      title: 'Card spending',
+      intro: 'Where card money goes, month by month.',
+      notes: [
+        {
+          heading: 'Receipts',
+          text: 'Add them within two weeks, while you still have the paper.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'change-a-card-limit',
+      title: 'Change a card limit',
+      intro: 'Raise or lower what a card may spend.',
+      submit: 'Ask for the change',
+      done: 'The request is with the card owner.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Limit',
+          schema: {
+            fields: [
+              {
+                name: 'cardEnding',
+                label: 'Card ending in',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newMonthlyLimit',
+                label: 'New monthly limit',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 100000,
+              },
+              { name: 'untilWhen', label: 'Until when?', type: 'date' },
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

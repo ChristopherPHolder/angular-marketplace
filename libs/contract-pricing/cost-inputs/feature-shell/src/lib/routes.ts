@@ -1,86 +1,123 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { SUPPLIER_PRICE_VIEWS } from '@marketplace/entities/supplier-price/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CostInputsStore } from '@marketplace/contract-pricing/cost-inputs/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
 
-/**
- * What products cost you, the base of every margin.
- * Only for people with `contract-pricing.cost-inputs.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What products cost you, the base of every margin. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('contract-pricing/cost-inputs'),
-      permissionGuard('contract-pricing.cost-inputs.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Cost records',
-        resolve: {
-          page: pageLayout('contract-pricing/cost-inputs/cost-records'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/cost-inputs/feature-cost-records'
-            )
-          ).CostRecordsPage,
-      },
-      {
-        path: 'cost-record/:id',
-        title: 'Cost record',
-        resolve: {
-          page: pageLayout('contract-pricing/cost-inputs/cost-record'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/cost-inputs/feature-cost-record'
-            )
-          ).CostRecordPage,
-      },
-      {
-        path: 'update-costs',
-        title: 'Update costs',
-        resolve: {
-          page: pageLayout('contract-pricing/cost-inputs/update-costs'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/cost-inputs/feature-update-costs'
-            )
-          ).UpdateCostsPage,
-      },
-      {
-        path: 'margin-by-item',
-        title: 'Margin by item',
-        resolve: {
-          page: pageLayout('contract-pricing/cost-inputs/margin-by-item'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/cost-inputs/feature-margin-by-item'
-            )
-          ).MarginByItemPage,
-      },
-      {
-        path: 'upload-a-cost-file',
-        title: 'Upload a cost file',
-        resolve: {
-          page: pageLayout('contract-pricing/cost-inputs/upload-a-cost-file'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/cost-inputs/feature-upload-a-cost-file'
-            )
-          ).UploadACostFilePage,
-      },
-    ],
+    domain: 'contract-pricing/cost-inputs',
+    access: 'permission',
+    store: CostInputsStore,
+    views: ITEM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'cost-records',
+      title: 'Cost records',
+      intro: 'Purchase prices by product and supplier.',
+      views: SUPPLIER_PRICE_VIEWS,
+      all: 'supplierPrices',
+    },
+    {
+      page: 'detail',
+      name: 'cost-record',
+      title: 'Cost record',
+      views: SUPPLIER_PRICE_VIEWS,
+      one: 'supplierPrice',
+      all: 'supplierPrices',
+    },
+    {
+      page: 'ask',
+      name: 'update-costs',
+      title: 'Update costs',
+      intro: 'Change what a product costs you.',
+      submit: 'Update',
+      done: 'Updated. Margins are recalculated.',
+      steps: [
+        {
+          name: 'Cost',
+          schema: {
+            fields: [
+              {
+                name: 'productNumber',
+                label: 'Product number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newCost',
+                label: 'New cost',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 1000000,
+              },
+              {
+                name: 'validFrom',
+                label: 'Valid from',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'source',
+                label: 'Source',
+                type: 'choice',
+                options: toOptions(['Quote', 'Invoice', 'Estimate']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'margin-by-item',
+      title: 'Margin by item',
+      intro: 'Margin for each product, the thinnest first.',
+      notes: [
+        {
+          heading: 'Old costs',
+          text: 'A stale cost makes every margin figure wrong.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'upload-a-cost-file',
+      title: 'Upload a cost file',
+      intro: 'Bring new costs from a supplier list.',
+      submit: 'Start the upload',
+      done: 'We are reading the file.',
+      steps: [
+        {
+          name: 'File',
+          schema: {
+            fields: [
+              {
+                name: 'supplier',
+                label: 'Supplier',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'linkFile',
+                label: 'Link to the file',
+                type: 'link',
+                required: true,
+              },
+              {
+                name: 'validFrom',
+                label: 'Valid from',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

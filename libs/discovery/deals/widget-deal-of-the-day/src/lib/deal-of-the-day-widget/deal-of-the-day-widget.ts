@@ -1,9 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { DealsStore } from '@marketplace/discovery/deals/data-access';
 import { DealOfTheDayHero } from '../deal-of-the-day-hero/deal-of-the-day-hero';
 import {
@@ -16,29 +13,13 @@ import { savedOn } from '../saved-on';
 /** What costs least compared to before, for one day. */
 @Component({
   selector: 'discovery-deal-of-the-day-widget',
-  imports: [
-    DealOfTheDayHero,
-    DealOfTheDayTile,
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    TextPipe,
-  ],
+  imports: [DealOfTheDayHero, DealOfTheDayTile, WidgetFrame],
   templateUrl: './deal-of-the-day-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((listings.hasValue() && !listing()))`,
-  },
 })
 export class DealOfTheDayWidget {
   private readonly widget = injectWidget<DealOfTheDayOptions>();

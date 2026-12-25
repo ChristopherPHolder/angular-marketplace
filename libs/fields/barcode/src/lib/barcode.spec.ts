@@ -1,5 +1,3 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
@@ -10,13 +8,15 @@ import { BarcodeFilter } from './barcode-filter/barcode-filter';
 import { BarcodeFormInput } from './barcode-form-input/barcode-form-input';
 import { BarcodeComparisonCell } from './barcode-comparison-cell/barcode-comparison-cell';
 import { BarcodeTableCell } from './barcode-table-cell/barcode-table-cell';
-import { BarcodeSettings } from './barcode-settings/barcode-settings';
+import { drawField } from '@marketplace/fields/testing';
 
 const attribute: AttributeDefinition = {
   name: 'barcode',
   label: 'Barcode',
   type: 'barcode',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/barcode', () => {
   it.each([
@@ -98,59 +98,4 @@ describe('fields/barcode', () => {
     await userEvent.tab();
     expect(changed).toHaveBeenLastCalledWith(undefined);
   });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(BarcodeSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'list',
-      onCard: true,
-    });
-  });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

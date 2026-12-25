@@ -5,6 +5,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -12,10 +13,10 @@ import { Badge } from '@marketplace/design-system/badge';
 import { Checkbox } from '@marketplace/design-system/checkbox';
 import { Icon, IconName } from '@marketplace/design-system/icon';
 import {
+  MEDIA_ASSET_KIND,
   MediaAsset,
   MediaAssetKind,
 } from '@marketplace/entities/media-asset/model';
-import { MediaAssetLabel } from '@marketplace/entities/media-asset/ui';
 
 const ICONS: Readonly<Record<MediaAssetKind, IconName>> = {
   image: 'image',
@@ -31,15 +32,7 @@ const ICONS: Readonly<Record<MediaAssetKind, IconName>> = {
  */
 @Component({
   selector: 'content-media-tile',
-  imports: [
-    Badge,
-    Checkbox,
-    Icon,
-    MediaAssetLabel,
-    MarketLink,
-    MediaImage,
-    TextPipe,
-  ],
+  imports: [Badge, Checkbox, Icon, KindLabel, MarketLink, MediaImage, TextPipe],
   template: `
     @let one = file();
     <span class="picture">
@@ -77,7 +70,7 @@ const ICONS: Readonly<Record<MediaAssetKind, IconName>> = {
     }
     <span class="facts">
       @if (one.status !== 'ready') {
-        <entity-media-asset-label [mediaAsset]="one" />
+        <core-kind-label [kind]="mediaAssetKind" [one]="one" />
       } @else if (needsWords()) {
         <ds-badge size="small" tone="warning">{{
           'No description' | text
@@ -91,6 +84,7 @@ const ICONS: Readonly<Record<MediaAssetKind, IconName>> = {
   host: { '[class.chosen]': 'chosen()' },
 })
 export class MediaTile {
+  protected readonly mediaAssetKind = MEDIA_ASSET_KIND;
   readonly file = input.required<MediaAsset>();
   /** The page about it, inside of the market. */
   readonly link = input<string>();

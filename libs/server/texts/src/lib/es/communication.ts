@@ -6,6 +6,8 @@ export const communication: Words = {
   'Report a listing': 'Denunciar un anuncio',
   'Report a person': 'Denunciar a una persona',
   'Report this listing': 'Denunciar este anuncio',
+  'Say it': 'Dilo',
+  'Search in conversations': 'Buscar en las conversaciones',
   'Somebody reported {what}': 'Alguien ha denunciado {what}',
   'Thank you. We look at it today.': 'Gracias. Lo revisamos hoy.',
   'The seller won’t know who told us.':
@@ -24,10 +26,8 @@ export const communication: Words = {
     'Una persona lo lee y responde en el plazo de un día.',
   Case: 'Caso',
   'Mark as solved': 'Marcar como resuelto',
-  'More cases': 'Más casos',
   'My cases': 'Mis casos',
   'New case: {what}': 'Caso nuevo: {what}',
-  'No cases yet': 'Aún no hay casos',
   'See the case': 'Ver el caso',
   'Send it': 'Enviarlo',
   'Somebody takes it on shortly.': 'Alguien se ocupará en breve.',
@@ -96,7 +96,6 @@ export const communication: Words = {
   'Keep it here, and we can help if something goes wrong.':
     'Quédate aquí y podremos ayudarte si algo sale mal.',
   'More conversations': 'Más conversaciones',
-  'New messages': 'Mensajes nuevos',
   'No conversations yet': 'Todavía no hay conversaciones',
   'Question about a listing': 'Pregunta sobre un anuncio',
   'Quick replies': 'Respuestas rápidas',

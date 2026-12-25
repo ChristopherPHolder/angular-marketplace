@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Selection,
   SelectionInput,
   fromOwnId,
-  ourWord,
   fromLocalized,
   toLocalized,
   fromAddress,

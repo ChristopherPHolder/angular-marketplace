@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'rules-engine',
       about: 'Sets of rules that steer the market without a release.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rules-engine/fact-models',
       label: 'Fact models',
       area: 'rules-engine',
       about: 'The things a rule is allowed to know about.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rules-engine/simulation',
       label: 'Simulation',
       area: 'rules-engine',
       about: 'Trying a change on old data before real people meet it.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rules-engine/rule-approvals',
       label: 'Rule approvals',
       area: 'rules-engine',
       about: 'A second pair of eyes before a rule takes effect.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rules-engine/rule-releases',
       label: 'Rule releases',
       area: 'rules-engine',
       about: 'Putting approved rules to work, and taking them back.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rules-engine/eligibility',
       label: 'Eligibility',
       area: 'rules-engine',
       about: 'Who may use an offer, a service or a way to pay.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rules-engine/fees-rules',
       label: 'Fees rules',
       area: 'rules-engine',
       about: 'Extra charges, and who is spared them.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rules-engine/limits',
       label: 'Limits',
       area: 'rules-engine',
       about: 'How much one shopper may buy.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rules-engine/routing-rules',
       label: 'Routing rules',
       area: 'rules-engine',
       about: 'Which team gets which case.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rules-engine/notifications-logic',
       label: 'Notifications logic',
       area: 'rules-engine',
       about: 'When the market writes to somebody, and when it holds back.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rules-engine/rule-library',
       label: 'Rule library',
       area: 'rules-engine',
       about: 'Rule patterns others already got right.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'rules-engine/decision-log',
       label: 'Decision log',
       area: 'rules-engine',
       about: 'What the rules decided, and why.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/home',
       path: 'rules-engine/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/home/rule-set',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'rules-engine/home/rule-set',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/home/create-a-rule-set',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/home',
       path: 'rules-engine/home/create-a-rule-set',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/home/rules-overview',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/home',
       path: 'rules-engine/home/rules-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/home/clone-a-rule-set',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/home',
       path: 'rules-engine/home/clone-a-rule-set',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/fact-models/fact-types',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fact-models',
       path: 'rules-engine/fact-models',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/fact-models/fact-type',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'rules-engine/fact-models/fact-type',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/fact-models/define-a-fact-type',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fact-models',
       path: 'rules-engine/fact-models/define-a-fact-type',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/fact-models/fact-usage',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fact-models',
       path: 'rules-engine/fact-models/fact-usage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/fact-models/import-fact-samples',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fact-models',
       path: 'rules-engine/fact-models/import-fact-samples',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/simulation/simulations',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/simulation',
       path: 'rules-engine/simulation',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/simulation/simulation-result',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'rules-engine/simulation/simulation-result',
       about: 'experiments',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/simulation/run-a-simulation',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/simulation',
       path: 'rules-engine/simulation/run-a-simulation',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/simulation/simulation-accuracy',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/simulation',
       path: 'rules-engine/simulation/simulation-accuracy',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/simulation/replay-past-traffic',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/simulation',
       path: 'rules-engine/simulation/replay-past-traffic',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-approvals/rules-awaiting-approval',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-approvals',
       path: 'rules-engine/rule-approvals',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-approvals/change-review',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'rules-engine/rule-approvals/change-review',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-approvals/submit-a-rule-change',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-approvals',
       path: 'rules-engine/rule-approvals/submit-a-rule-change',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-approvals/review-throughput',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-approvals',
       path: 'rules-engine/rule-approvals/review-throughput',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-approvals/comment-on-a-rule',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-approvals',
       path: 'rules-engine/rule-approvals/comment-on-a-rule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-releases/rule-releases',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-releases',
       path: 'rules-engine/rule-releases',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-releases/rule-release',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'rules-engine/rule-releases/rule-release',
       about: 'releases',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-releases/schedule-a-rule-release',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-releases',
       path: 'rules-engine/rule-releases/schedule-a-rule-release',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-releases/release-outcomes',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-releases',
       path: 'rules-engine/rule-releases/release-outcomes',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-releases/roll-back-a-release',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-releases',
       path: 'rules-engine/rule-releases/roll-back-a-release',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/eligibility/eligibility-rules',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/eligibility',
       path: 'rules-engine/eligibility',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/eligibility/eligibility-rule',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'rules-engine/eligibility/eligibility-rule',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/eligibility/define-who-qualifies',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/eligibility',
       path: 'rules-engine/eligibility/define-who-qualifies',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/eligibility/eligibility-hit-rate',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/eligibility',
       path: 'rules-engine/eligibility/eligibility-hit-rate',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/eligibility/check-one-customer',
@@ -345,7 +292,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/eligibility',
       path: 'rules-engine/eligibility/check-one-customer',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/fees-rules/surcharge-rules',
@@ -353,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fees-rules',
       path: 'rules-engine/fees-rules',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/fees-rules/surcharge-rule',
@@ -362,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'rules-engine/fees-rules/surcharge-rule',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/fees-rules/add-a-surcharge',
@@ -370,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fees-rules',
       path: 'rules-engine/fees-rules/add-a-surcharge',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/fees-rules/surcharge-income',
@@ -378,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fees-rules',
       path: 'rules-engine/fees-rules/surcharge-income',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/fees-rules/exempt-a-group',
@@ -386,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/fees-rules',
       path: 'rules-engine/fees-rules/exempt-a-group',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/limits/purchase-limits',
@@ -394,7 +335,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/limits',
       path: 'rules-engine/limits',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/limits/purchase-limit',
@@ -403,7 +343,6 @@ export const blocks: AreaBlocks = {
       path: 'rules-engine/limits/purchase-limit',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/limits/set-a-purchase-limit',
@@ -411,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/limits',
       path: 'rules-engine/limits/set-a-purchase-limit',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/limits/limit-effect',
@@ -419,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/limits',
       path: 'rules-engine/limits/limit-effect',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/limits/unblock-a-shopper',
@@ -427,7 +364,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/limits',
       path: 'rules-engine/limits/unblock-a-shopper',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/routing-rules/routing-rules',
@@ -435,7 +371,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/routing-rules',
       path: 'rules-engine/routing-rules',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/routing-rules/routing-rule',
@@ -444,7 +379,6 @@ export const blocks: AreaBlocks = {
       path: 'rules-engine/routing-rules/routing-rule',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/routing-rules/write-a-routing-rule',
@@ -452,7 +386,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/routing-rules',
       path: 'rules-engine/routing-rules/write-a-routing-rule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/routing-rules/routing-balance',
@@ -460,7 +393,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/routing-rules',
       path: 'rules-engine/routing-rules/routing-balance',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/routing-rules/set-a-fallback-queue',
@@ -468,7 +400,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/routing-rules',
       path: 'rules-engine/routing-rules/set-a-fallback-queue',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/notifications-logic/sending-conditions',
@@ -476,7 +407,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/notifications-logic',
       path: 'rules-engine/notifications-logic',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/notifications-logic/sending-condition',
@@ -485,7 +415,6 @@ export const blocks: AreaBlocks = {
       path: 'rules-engine/notifications-logic/sending-condition',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/notifications-logic/define-when-to-notify',
@@ -493,7 +422,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/notifications-logic',
       path: 'rules-engine/notifications-logic/define-when-to-notify',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/notifications-logic/suppression-figures',
@@ -501,7 +429,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/notifications-logic',
       path: 'rules-engine/notifications-logic/suppression-figures',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/notifications-logic/test-a-condition',
@@ -509,7 +436,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/notifications-logic',
       path: 'rules-engine/notifications-logic/test-a-condition',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-library/rule-templates',
@@ -517,7 +443,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-library',
       path: 'rules-engine/rule-library',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-library/rule-template',
@@ -526,7 +451,6 @@ export const blocks: AreaBlocks = {
       path: 'rules-engine/rule-library/rule-template',
       about: 'apps',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-library/publish-a-rule-template',
@@ -534,7 +458,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-library',
       path: 'rules-engine/rule-library/publish-a-rule-template',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-library/template-adoption',
@@ -542,7 +465,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-library',
       path: 'rules-engine/rule-library/template-adoption',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/rule-library/use-a-template',
@@ -550,7 +472,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/rule-library',
       path: 'rules-engine/rule-library/use-a-template',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/decision-log/decisions',
@@ -558,7 +479,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/decision-log',
       path: 'rules-engine/decision-log',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/decision-log/decision-trace',
@@ -567,7 +487,6 @@ export const blocks: AreaBlocks = {
       path: 'rules-engine/decision-log/decision-trace',
       about: 'reports',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/decision-log/flag-a-wrong-decision',
@@ -575,7 +494,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/decision-log',
       path: 'rules-engine/decision-log/flag-a-wrong-decision',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/decision-log/decision-volume',
@@ -583,7 +501,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/decision-log',
       path: 'rules-engine/decision-log/decision-volume',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'rules-engine/decision-log/set-trace-retention',
@@ -591,7 +508,6 @@ export const blocks: AreaBlocks = {
       module: 'rules-engine/decision-log',
       path: 'rules-engine/decision-log/set-trace-retention',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -599,282 +515,218 @@ export const blocks: AreaBlocks = {
       name: 'rules-engine/home/recently-changed',
       label: 'Recently changed',
       module: 'rules-engine/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/home/errors-in-rules',
       label: 'Errors in rules',
       module: 'rules-engine/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/home/evaluations-today',
       label: 'Evaluations today',
       module: 'rules-engine/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/fact-models/unused-facts',
       label: 'Unused facts',
       module: 'rules-engine/fact-models',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/fact-models/missing-values',
       label: 'Missing values',
       module: 'rules-engine/fact-models',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/fact-models/schema-changes',
       label: 'Schema changes',
       module: 'rules-engine/fact-models',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/simulation/changed-outcomes',
       label: 'Changed outcomes',
       module: 'rules-engine/simulation',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/simulation/run-time',
       label: 'Run time',
       module: 'rules-engine/simulation',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/simulation/coverage',
       label: 'Coverage',
       module: 'rules-engine/simulation',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'rules-engine/rule-approvals/waiting-for-me',
       label: 'Waiting for me',
       module: 'rules-engine/rule-approvals',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/rule-approvals/stale-reviews',
       label: 'Stale reviews',
       module: 'rules-engine/rule-approvals',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/rule-approvals/rejected-changes',
       label: 'Rejected changes',
       module: 'rules-engine/rule-approvals',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/rule-releases/next-release',
       label: 'Next release',
       module: 'rules-engine/rule-releases',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'rules-engine/rule-releases/live-version',
       label: 'Live version',
       module: 'rules-engine/rule-releases',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'rules-engine/rule-releases/failed-checks',
       label: 'Failed checks',
       module: 'rules-engine/rule-releases',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/eligibility/refused-today',
       label: 'Refused today',
       module: 'rules-engine/eligibility',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/eligibility/borderline-cases',
       label: 'Borderline cases',
       module: 'rules-engine/eligibility',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/eligibility/rule-reach',
       label: 'Rule reach',
       module: 'rules-engine/eligibility',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/fees-rules/applied-today',
       label: 'Applied today',
       module: 'rules-engine/fees-rules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/fees-rules/complaints',
       label: 'Complaints',
       module: 'rules-engine/fees-rules',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/notices/notice',
     },
     {
       name: 'rules-engine/fees-rules/stacked-charges',
       label: 'Stacked charges',
       module: 'rules-engine/fees-rules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/limits/limits-hit',
       label: 'Limits hit',
       module: 'rules-engine/limits',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/limits/bot-suspicion',
       label: 'Bot suspicion',
       module: 'rules-engine/limits',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/limits/top-item',
       label: 'Top item',
       module: 'rules-engine/limits',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'rules-engine/routing-rules/misrouted',
       label: 'Misrouted',
       module: 'rules-engine/routing-rules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/routing-rules/rule-order',
       label: 'Rule order',
       module: 'rules-engine/routing-rules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/routing-rules/queue-share',
       label: 'Queue share',
       module: 'rules-engine/routing-rules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/notifications-logic/muted-by-rule',
       label: 'Muted by rule',
       module: 'rules-engine/notifications-logic',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/notifications-logic/duplicate-risk',
       label: 'Duplicate risk',
       module: 'rules-engine/notifications-logic',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/notifications-logic/channel-mix',
       label: 'Channel mix',
       module: 'rules-engine/notifications-logic',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/rule-library/popular-templates',
       label: 'Popular templates',
       module: 'rules-engine/rule-library',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/rule-library/new-this-month',
       label: 'New this month',
       module: 'rules-engine/rule-library',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/rule-library/outdated-copies',
       label: 'Outdated copies',
       module: 'rules-engine/rule-library',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/decision-log/unexpected-results',
       label: 'Unexpected results',
       module: 'rules-engine/decision-log',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'rules-engine/decision-log/slow-rules',
       label: 'Slow rules',
       module: 'rules-engine/decision-log',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'rules-engine/decision-log/traces-stored',
       label: 'Traces stored',
       module: 'rules-engine/decision-log',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
   ],
-  widgetSettings: {
-    'rules-engine/simulation/coverage': () =>
-      import('@marketplace/rules-engine/simulation/widget-coverage').then(
-        (m) => m.coverageSettings,
-      ),
-    'rules-engine/fees-rules/complaints': () =>
-      import('@marketplace/rules-engine/fees-rules/widget-complaints').then(
-        (m) => m.complaintsSettings,
-      ),
-  },
+  widgetSettings: {},
 };

@@ -1,38 +1,38 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface WorkflowRunOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type WorkflowRunStatus =
-  | 'running'
-  | 'waiting'
-  | 'done'
-  | 'failed'
-  | 'stopped';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const WORKFLOW_RUN_STATUSES: readonly WorkflowRunOption<WorkflowRunStatus>[] =
-  [
-    { value: 'running', label: 'Running', tone: 'primary' },
-    { value: 'waiting', label: 'Waiting', tone: 'warning' },
-    { value: 'done', label: 'Done', tone: 'success' },
-    { value: 'failed', label: 'Failed', tone: 'danger' },
-    { value: 'stopped', label: 'Stopped', tone: 'neutral' },
-  ];
+export const WORKFLOW_RUN_STATUSES = [
+  {
+    value: 'running',
+    label: 'Running',
+    tone: 'primary',
+    next: ['waiting', 'done', 'failed', 'stopped'],
+    isOpen: true,
+    step: 'Start',
+  },
+  {
+    value: 'waiting',
+    label: 'Waiting',
+    tone: 'warning',
+    next: ['running', 'done', 'failed', 'stopped'],
+    isOpen: true,
+    step: 'Wait for an answer',
+  },
+  {
+    value: 'done',
+    label: 'Done',
+    tone: 'success',
+    next: [],
+    step: 'Mark as done',
+  },
+  {
+    value: 'failed',
+    label: 'Failed',
+    tone: 'danger',
+    next: ['running', 'stopped'],
+    isOpen: true,
+  },
+  { value: 'stopped', label: 'Stopped', tone: 'neutral', next: [] },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `workflowRunOption(WORKFLOW_RUN_STATUSES, workflowRun.status)`. */
-export function workflowRunOption<Value extends string>(
-  options: readonly WorkflowRunOption<Value>[],
-  value: Value,
-): WorkflowRunOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type WorkflowRunStatus = ChoiceIn<typeof WORKFLOW_RUN_STATUSES>;

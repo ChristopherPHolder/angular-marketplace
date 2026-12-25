@@ -1,37 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { EntryStore } from '@marketplace/venues/entry/data-access';
+import { TICKET_VIEWS } from '@marketplace/entities/ticket/ui';
 
-/**
- * Letting people in, each ticket once.
- * Only for people with `venues.entry.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Letting people in, each ticket once. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('venues/entry'),
-      permissionGuard('venues.entry.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Ticket check',
-        resolve: { page: pageLayout('venues/entry/ticket-check') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/entry/feature-ticket-check'))
-            .TicketCheckPage,
-      },
-      {
-        path: 'entry-gates',
-        title: 'Entry gates',
-        resolve: { page: pageLayout('venues/entry/entry-gates') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/entry/feature-entry-gates'))
-            .EntryGatesPage,
-      },
-    ],
+    domain: 'venues/entry',
+    access: 'permission',
+    store: EntryStore,
+    views: TICKET_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'ticket-check',
+      title: 'Ticket check',
+      intro: 'Scan or type a code. It works without a connection too.',
+    },
+    {
+      page: 'overview',
+      name: 'entry-gates',
+      title: 'Entry gates',
+      intro: 'How quickly people get in, and where they wait.',
+    },
+  ],
+);

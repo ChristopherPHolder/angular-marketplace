@@ -15,7 +15,7 @@
           [label]="'What we found' | text"
           card="detailed"
           link="listing/details"
-          [listings]="search.shown().items"
+          [all]="search.shown().items"
         />
       }
       @case ('table') {
@@ -27,7 +27,7 @@
           [label]="'What we found' | text"
           card="horizontal"
           link="listing/details"
-          [listings]="search.shown().items"
+          [all]="search.shown().items"
         />
       }
     }

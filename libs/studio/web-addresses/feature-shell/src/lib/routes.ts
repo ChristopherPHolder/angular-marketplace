@@ -1,28 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { WebAddressesStore } from '@marketplace/studio/web-addresses/data-access';
 
-/**
- * Where a market lives.
- * Only for people with `studio.web-addresses.view`.
- */
-export const routes: Routes = [
+/** Where a market lives. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('studio.web-addresses.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Web addresses',
-        resolve: { page: pageLayout('studio/web-addresses/web-addresses') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/studio/web-addresses/feature-web-addresses'
-            )
-          ).WebAddressesPage,
-      },
-    ],
+    domain: 'studio/web-addresses',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: WebAddressesStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'web-addresses',
+      title: 'Web addresses',
+      intro: 'The addresses people type.',
+      columns: [
+        { name: 'address', label: 'Address', type: 'text' },
+        { name: 'market', label: 'Market', type: 'text' },
+        { name: 'certificateUntil', label: 'Certificate until', type: 'date' },
+        { name: 'mainOne', label: 'Main one', type: 'yes' },
+      ],
+    },
+  ],
+);

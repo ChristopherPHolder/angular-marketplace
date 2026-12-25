@@ -8,8 +8,11 @@ import { Texts } from '@marketplace/core/localization/util';
 import { Chip } from '@marketplace/design-system/chip';
 import { Combobox, ComboboxOption } from '@marketplace/design-system/combobox';
 import { toggleItem } from '@marketplace/toolkit/collections';
-import { countryOptions } from '../country';
-import { CountryPipe } from '../country-pipe';
+import {
+  countryOptions,
+  CountryPipe,
+  readChosen,
+} from '@marketplace/fields/shared';
 
 /** Country beside the search results. */
 @Component({
@@ -67,11 +70,4 @@ export class CountryFilter {
     const next = toggleItem(this.value(), one);
     this.valueChange.emit(next.length ? next : undefined);
   }
-}
-
-/** Filters come from an address, where anybody can write anything. */
-function readChosen(value: unknown): readonly string[] {
-  return Array.isArray(value)
-    ? value.filter((one) => typeof one === 'string')
-    : [];
 }

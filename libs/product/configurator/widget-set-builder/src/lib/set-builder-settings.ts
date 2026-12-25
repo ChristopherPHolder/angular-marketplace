@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSetBuilderOptions } from './set-builder-options';
 
 /** What the studio asks about “Set builder”. */
-export const setbuilderSettings = widgetSettings(readSetBuilderOptions, [
+export const setBuilderSettings = widgetSettings(readSetBuilderOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'parts',

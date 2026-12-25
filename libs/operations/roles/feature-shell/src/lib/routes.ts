@@ -1,32 +1,33 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RolesStore } from '@marketplace/operations/roles/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * Who on the team may do what.
- * Only for people with `operations.roles.view`.
- */
-export const routes: Routes = [
+/** Who on the team may do what. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('operations.roles.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Roles',
-        resolve: { page: pageLayout('operations/roles/roles') },
-        loadComponent: async () =>
-          (await import('@marketplace/operations/roles/feature-roles'))
-            .RolesPage,
-      },
-      {
-        path: 'role/:id',
-        title: 'Role',
-        resolve: { page: pageLayout('operations/roles/role') },
-        loadComponent: async () =>
-          (await import('@marketplace/operations/roles/feature-role')).RolePage,
-      },
-    ],
+    domain: 'operations/roles',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: RolesStore,
+    views: USER_VIEWS,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'roles',
+      title: 'Roles',
+      intro: 'What each role may do. Give as little as needed.',
+      columns: [
+        { name: 'role', label: 'Role', type: 'text' },
+        { name: 'people', label: 'People', type: 'number' },
+        { name: 'maySee', label: 'May see', type: 'text' },
+        { name: 'mayChange', label: 'May change', type: 'text' },
+      ],
+    },
+    {
+      page: 'detail',
+      name: 'role',
+      title: 'Role',
+    },
+  ],
+);

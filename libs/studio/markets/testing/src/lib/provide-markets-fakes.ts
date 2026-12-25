@@ -14,7 +14,7 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { ErrorReporter } from '@marketplace/core/errors/util';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
@@ -97,14 +97,7 @@ export function provideMarketsFakes({
     StudioBackendFake,
     BuildingBlocksFake,
     { provide: BuildingBlocks, useExisting: BuildingBlocksFake },
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
     provideEnvironmentInitializer(() => {
       inject(StudioBackendFake).start(market);
       inject(ApiClientFake).onGet('markets', MARKETS).onGet('presets', PRESETS);

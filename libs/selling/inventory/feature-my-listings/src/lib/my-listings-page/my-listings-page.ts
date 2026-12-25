@@ -129,6 +129,6 @@ export class MyListingsPage {
   }
 
   private stepsOf(listing: Listing) {
-    return listingSteps(this.store.steps(listing));
+    return listingSteps(this.store.nextOf(listing));
   }
 }

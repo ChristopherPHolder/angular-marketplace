@@ -1,64 +1,84 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/reporting/home/data-access';
+import { REPORT_VIEWS } from '@marketplace/entities/report/ui';
 
-/**
- * Every report, in one place.
- * Only for people with `reporting.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Every report, in one place. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('reporting/home'),
-      permissionGuard('reporting.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Report library',
-        resolve: { page: pageLayout('reporting/home/report-library') },
-        loadComponent: async () =>
-          (await import('@marketplace/reporting/home/feature-report-library'))
-            .ReportLibraryPage,
-      },
-      {
-        path: 'report-view/:id',
-        title: 'Report view',
-        resolve: { page: pageLayout('reporting/home/report-view') },
-        loadComponent: async () =>
-          (await import('@marketplace/reporting/home/feature-report-view'))
-            .ReportViewPage,
-      },
-      {
-        path: 'create-a-report',
-        title: 'Create a report',
-        resolve: { page: pageLayout('reporting/home/create-a-report') },
-        loadComponent: async () =>
-          (await import('@marketplace/reporting/home/feature-create-a-report'))
-            .CreateAReportPage,
-      },
-      {
-        path: 'reporting-overview',
-        title: 'Reporting overview',
-        resolve: { page: pageLayout('reporting/home/reporting-overview') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/home/feature-reporting-overview'
-            )
-          ).ReportingOverviewPage,
-      },
-      {
-        path: 'organise-folders',
-        title: 'Organise folders',
-        resolve: { page: pageLayout('reporting/home/organise-folders') },
-        loadComponent: async () =>
-          (await import('@marketplace/reporting/home/feature-organise-folders'))
-            .OrganiseFoldersPage,
-      },
-    ],
+    domain: 'reporting/home',
+    access: 'permission',
+    store: HomeStore,
+    views: REPORT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'report-library',
+      title: 'Report library',
+      intro: 'Saved reports, your favourites first.',
+    },
+    {
+      page: 'detail',
+      name: 'report-view',
+      title: 'Report view',
+    },
+    {
+      page: 'create',
+      name: 'create-a-report',
+      title: 'Create a report',
+      intro: 'Start with a name and the figures you want.',
+      submit: 'Create it',
+      done: 'The report is saved in your library.',
+    },
+    {
+      page: 'overview',
+      name: 'reporting-overview',
+      title: 'Reporting overview',
+      intro: 'Which reports are used and which gather dust.',
+    },
+    {
+      page: 'ask',
+      name: 'organise-folders',
+      title: 'Organise folders',
+      intro: 'Put related reports where people look for them.',
+      submit: 'Tidy up',
+      done: 'The reports are moved.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Folder',
+          schema: {
+            fields: [
+              {
+                name: 'folderName',
+                label: 'Folder name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'reportsMove',
+                label: 'Reports to move',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Access',
+          schema: {
+            fields: [
+              {
+                name: 'whoMayOpen',
+                label: 'Who may open it',
+                type: 'choice',
+                options: toOptions(['Only me', 'My team', 'Everyone']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

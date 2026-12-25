@@ -61,9 +61,9 @@ describe(ReportPage, () => {
     await userEvent.click(screen.getByRole('button', { name: 'Take it down' }));
 
     await expect
-      .poll(() => reports.getAbuseReports().map(({ status }) => status))
+      .poll(() => reports.all().map(({ status }) => status))
       .toEqual(['action-taken', 'action-taken']);
-    expect(listings.getListings()).toMatchObject([{ status: 'rejected' }]);
+    expect(listings.all()).toMatchObject([{ status: 'rejected' }]);
     await expect(
       screen.findAllByText(/It was taken down/),
     ).resolves.not.toHaveLength(0);

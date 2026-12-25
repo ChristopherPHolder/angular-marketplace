@@ -3,19 +3,13 @@ import { Words } from '../words';
 /** What the area `finance` says, in Spanish. */
 export const finance: Words = {
   Accounts: 'Cuentas',
+  'All tax returns': 'Todas las declaraciones',
   'Entries: highest first': 'Asientos: de mayor a menor',
   'Every account with its balance.': 'Cada cuenta con su saldo.',
   'Ledger account': 'Cuenta contable',
   'Ledger accounts': 'Cuentas contables',
   Lock: 'Bloquear',
-  'More accounts in the books': 'Más cuentas en la contabilidad',
-  'New accounts in the books show up here by themselves.':
-    'Las cuentas nuevas de la contabilidad aparecen aquí solas.',
-  'No accounts in the books yet': 'Aún no hay cuentas en la contabilidad',
   'There are no accounts': 'No hay cuentas',
-  'We couldn’t load the accounts in the books':
-    'No pudimos cargar las cuentas de la contabilidad',
-  'What it is for, and what is on it.': 'Para qué sirve y qué tiene.',
   'Ask the customer': 'Preguntar al cliente',
   'Bank transactions': 'Movimientos bancarios',
   'Day it arrived': 'Día de llegada',
@@ -41,8 +35,6 @@ export const finance: Words = {
   'Plan a budget': 'Planificar un presupuesto',
   'Say for whom, how much, and when to warn.':
     'Di para quién, cuánto y cuándo avisar.',
-  'What was planned, what is spent, and who watches over it.':
-    'Lo que se planificó, lo que se ha gastado y quién lo vigila.',
   'Book an entry': 'Registrar un asiento',
   'Every entry, the newest first. Drafts wait to be posted.':
     'Todos los asientos, del más reciente al más antiguo. Los borradores esperan a contabilizarse.',
@@ -51,8 +43,6 @@ export const finance: Words = {
   Ledger: 'Libro mayor',
   'Ledger entry': 'Asiento contable',
   'Nothing is booked yet': 'Aún no hay nada contabilizado',
-  'One line in the books, with its account and receipt.':
-    'Una línea de la contabilidad, con su cuenta y justificante.',
   'Say what it was for, which side it goes on, and when.':
     'Di para qué fue, en qué lado va y cuándo.',
   'Anything to remember': 'Algo que recordar',
@@ -95,8 +85,6 @@ export const finance: Words = {
   'Open invoice': 'Factura pendiente',
   'Open invoices': 'Facturas pendientes',
   'Overdue invoices': 'Facturas vencidas',
-  'What it is for, when it is due, and what happened so far.':
-    'Para qué es, cuándo vence y qué ha pasado hasta ahora.',
   'Who owes what, and since when.': 'Quién debe qué y desde cuándo.',
   'Account balance': 'Saldo de la cuenta',
   'Asking kindly for money that is late.':

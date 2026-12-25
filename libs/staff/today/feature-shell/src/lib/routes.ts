@@ -1,26 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TodayStore } from '@marketplace/staff/today/data-access';
+import { SHIFT_VIEWS } from '@marketplace/entities/shift/ui';
 
-/**
- * Your day at work.
- * Only for people with `staff.today.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Your day at work. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('staff/today'), permissionGuard('staff.today.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'My work day',
-        resolve: { page: pageLayout('staff/today/my-work-day') },
-        loadComponent: async () =>
-          (await import('@marketplace/staff/today/feature-my-work-day'))
-            .MyWorkDayPage,
-      },
-    ],
+    domain: 'staff/today',
+    access: 'permission',
+    store: TodayStore,
+    views: SHIFT_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'my-work-day',
+      title: 'My work day',
+      intro: 'Your shift, your tasks, and what changed since yesterday.',
+      notes: [
+        {
+          heading: 'Arriving late?',
+          text: 'Tell your team before the shift starts, so somebody can cover.',
+        },
+      ],
+    },
+  ],
+);

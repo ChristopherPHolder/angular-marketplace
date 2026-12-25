@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readActivityTickerOptions } from './activity-ticker-options';
 
 /** What the studio asks about “Activity ticker”. */
-export const activitytickerSettings = widgetSettings(
+export const activityTickerSettings = widgetSettings(
   readActivityTickerOptions,
   [
     { name: 'title', label: 'What it is about', type: 'text' },

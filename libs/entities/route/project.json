@@ -4,22 +4,5 @@
   "sourceRoot": "libs/entities/route",
   "prefix": "entity",
   "projectType": "library",
-  "tags": ["layer:entities", "type:domain"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/entities/route/ng-package.json",
-        "tsConfig": "libs/entities/route/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/entities/route/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:entities", "type:domain"]
 }

@@ -16,7 +16,7 @@
         backLabel="All jobs"
         [heading]="one.title"
       >
-        <entity-job-label state [job]="one" />
+        <core-kind-label [kind]="jobKind" state [one]="one" />
       </core-record-heading>
       <company-site-vacancy-form [job]="one" (again)="job.reload()" />
     } @else if (job.error()) {

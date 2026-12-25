@@ -6,8 +6,10 @@ export const stores: Words = {
     'Ten los artículos listos antes de que lleguen.',
   'Next appointment': 'Próxima cita',
   'Nobody has an appointment': 'Nadie tiene cita',
+  'Sales today: highest first': 'Ventas de hoy: de mayor a menor',
   'Store appointment': 'Cita en tienda',
   'Store appointments': 'Citas en tienda',
+  Way: 'Vía',
   'Who is coming, when and what for.': 'Quién viene, cuándo y para qué.',
   'A small store in a village is not a flagship. Look at the change, not only the total.':
     'Una tienda pequeña de pueblo no es una tienda insignia. Mira la variación, no solo el total.',
@@ -43,8 +45,6 @@ export const stores: Words = {
     'Todas las tiendas, dónde están y si están abiertas.',
   'Keep the opening hours and the phone number current.':
     'Mantén al día el horario y el número de teléfono.',
-  'New stores show up here by themselves.':
-    'Las tiendas nuevas aparecen aquí solas.',
   'Save the store': 'Guardar la tienda',
   'Saved. Visitors see it right away.':
     'Guardado. Los visitantes lo ven al momento.',
@@ -118,13 +118,7 @@ export const stores: Words = {
   'Count twice. Then count once more if it does not add up.':
     'Cuenta dos veces. Si no cuadra, vuelve a contar.',
   'Money taken to the safe': 'Dinero llevado a la caja fuerte',
-  'More tills': 'Más cajas',
-  'New tills show up here by themselves.':
-    'Las cajas nuevas aparecen aquí solas.',
-  'No tills yet': 'Aún no hay cajas',
-  'Sales today: highest first': 'Ventas de hoy: de mayor a menor',
   'There are no tills': 'No hay cajas',
-  'We couldn’t load the tills': 'No hemos podido cargar las cajas',
   'Which tills are open, and what should be in each.':
     'Qué cajas están abiertas y cuánto debería haber en cada una.',
   'Why does it differ?': '¿Por qué no cuadra?',

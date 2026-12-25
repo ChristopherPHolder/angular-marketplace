@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPhotoSearchButtonOptions } from './photo-search-button-options';
 
 /** What the studio asks about “Photo search button”. */
-export const photosearchbuttonSettings = widgetSettings(
+export const photoSearchButtonSettings = widgetSettings(
   readPhotoSearchButtonOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

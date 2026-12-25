@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { CountryPipe } from '@marketplace/fields/shared';
 import { Address, readAddress } from '../address';
-import { CountryPipe } from '../country-pipe';
 
 /** Address next to other listings. */
 @Component({

@@ -1,62 +1,26 @@
 # staff
 
-One library with these parts. Import each by its own path, such as `@marketplace/staff/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/staff/absences/data-access`.
 
-- [today/feature-shell](today/feature-shell/README.md): Plan the work and look after the team (today). The routes.
-- [today/feature-my-work-day](today/feature-my-work-day/README.md): Plan the work and look after the team (today). The "my work day" page.
-- [today/widget-my-next-shift](today/widget-my-next-shift/README.md): Plan the work and look after the team (today). The "my next shift" widget.
-- [today/data-access](today/data-access/README.md): Plan the work and look after the team (today). Loads, keeps and changes it.
-- [today/testing](today/testing/README.md): Plan the work and look after the team (today). Fakes and sample data for tests.
-- [shifts/feature-shell](shifts/feature-shell/README.md): Plan the work and look after the team (shifts). The routes.
-- [shifts/feature-shift-plan](shifts/feature-shift-plan/README.md): Plan the work and look after the team (shifts). The "shift plan" page.
-- [shifts/feature-shift](shifts/feature-shift/README.md): Plan the work and look after the team (shifts). The "shift" page.
-- [shifts/feature-plan-a-shift](shifts/feature-plan-a-shift/README.md): Plan the work and look after the team (shifts). The "plan a shift" page.
-- [shifts/data-access](shifts/data-access/README.md): Plan the work and look after the team (shifts). Loads, keeps and changes it.
-- [shifts/testing](shifts/testing/README.md): Plan the work and look after the team (shifts). Fakes and sample data for tests.
-- [swaps/feature-shell](swaps/feature-shell/README.md): Plan the work and look after the team (swaps). The routes.
-- [swaps/feature-shifts-to-swap](swaps/feature-shifts-to-swap/README.md): Plan the work and look after the team (swaps). The "shifts to swap" page.
-- [swaps/feature-offer-a-shift](swaps/feature-offer-a-shift/README.md): Plan the work and look after the team (swaps). The "offer a shift" page.
-- [swaps/data-access](swaps/data-access/README.md): Plan the work and look after the team (swaps). Loads, keeps and changes it.
-- [swaps/testing](swaps/testing/README.md): Plan the work and look after the team (swaps). Fakes and sample data for tests.
-- [time-clock/feature-shell](time-clock/feature-shell/README.md): Plan the work and look after the team (time clock). The routes.
-- [time-clock/feature-my-hours](time-clock/feature-my-hours/README.md): Plan the work and look after the team (time clock). The "my hours" page.
-- [time-clock/feature-correct-my-hours](time-clock/feature-correct-my-hours/README.md): Plan the work and look after the team (time clock). The "correct my hours" page.
-- [time-clock/widget-clock-in](time-clock/widget-clock-in/README.md): Plan the work and look after the team (time clock). The "clock in" widget.
-- [time-clock/data-access](time-clock/data-access/README.md): Plan the work and look after the team (time clock). Loads, keeps and changes it.
-- [time-clock/testing](time-clock/testing/README.md): Plan the work and look after the team (time clock). Fakes and sample data for tests.
-- [absences/feature-shell](absences/feature-shell/README.md): Plan the work and look after the team (absences). The routes.
-- [absences/feature-absences](absences/feature-absences/README.md): Plan the work and look after the team (absences). The "absences" page.
-- [absences/feature-absence](absences/feature-absence/README.md): Plan the work and look after the team (absences). The "absence" page.
-- [absences/feature-ask-for-time-off](absences/feature-ask-for-time-off/README.md): Plan the work and look after the team (absences). The "ask for time off" page.
-- [absences/widget-days-off-left](absences/widget-days-off-left/README.md): Plan the work and look after the team (absences). The "days off left" widget.
-- [absences/data-access](absences/data-access/README.md): Plan the work and look after the team (absences). Loads, keeps and changes it.
-- [absences/testing](absences/testing/README.md): Plan the work and look after the team (absences). Fakes and sample data for tests.
-- [training/feature-shell](training/feature-shell/README.md): Plan the work and look after the team (training). The routes.
-- [training/feature-courses](training/feature-courses/README.md): Plan the work and look after the team (training). The "courses" page.
-- [training/feature-course](training/feature-course/README.md): Plan the work and look after the team (training). The "course" page.
-- [training/data-access](training/data-access/README.md): Plan the work and look after the team (training). Loads, keeps and changes it.
-- [training/testing](training/testing/README.md): Plan the work and look after the team (training). Fakes and sample data for tests.
-- [tasks/feature-shell](tasks/feature-shell/README.md): Plan the work and look after the team (tasks). The routes.
-- [tasks/feature-my-tasks](tasks/feature-my-tasks/README.md): Plan the work and look after the team (tasks). The "my tasks" page.
-- [tasks/feature-task](tasks/feature-task/README.md): Plan the work and look after the team (tasks). The "task" page.
-- [tasks/feature-hand-out-a-task](tasks/feature-hand-out-a-task/README.md): Plan the work and look after the team (tasks). The "hand out a task" page.
-- [tasks/widget-my-tasks](tasks/widget-my-tasks/README.md): Plan the work and look after the team (tasks). The "my tasks" widget.
-- [tasks/data-access](tasks/data-access/README.md): Plan the work and look after the team (tasks). Loads, keeps and changes it.
-- [tasks/testing](tasks/testing/README.md): Plan the work and look after the team (tasks). Fakes and sample data for tests.
-- [handbook/feature-shell](handbook/feature-shell/README.md): Plan the work and look after the team (handbook). The routes.
-- [handbook/feature-handbook](handbook/feature-handbook/README.md): Plan the work and look after the team (handbook). The "handbook" page.
-- [handbook/feature-handbook-page](handbook/feature-handbook-page/README.md): Plan the work and look after the team (handbook). The "handbook page" page.
-- [handbook/data-access](handbook/data-access/README.md): Plan the work and look after the team (handbook). Loads, keeps and changes it.
-- [handbook/testing](handbook/testing/README.md): Plan the work and look after the team (handbook). Fakes and sample data for tests.
-- [colleagues/feature-shell](colleagues/feature-shell/README.md): Plan the work and look after the team (colleagues). The routes.
-- [colleagues/feature-colleagues](colleagues/feature-colleagues/README.md): Plan the work and look after the team (colleagues). The "colleagues" page.
-- [colleagues/feature-colleague](colleagues/feature-colleague/README.md): Plan the work and look after the team (colleagues). The "colleague" page.
-- [colleagues/data-access](colleagues/data-access/README.md): Plan the work and look after the team (colleagues). Loads, keeps and changes it.
-- [colleagues/testing](colleagues/testing/README.md): Plan the work and look after the team (colleagues). Fakes and sample data for tests.
-- [first-days/feature-shell](first-days/feature-shell/README.md): Plan the work and look after the team (first days). The routes.
-- [first-days/feature-first-days](first-days/feature-first-days/README.md): Plan the work and look after the team (first days). The "first days" page.
-- [first-days/feature-first-days-plan](first-days/feature-first-days-plan/README.md): Plan the work and look after the team (first days). The "first days plan" page.
-- [first-days/widget-first-days-progress](first-days/widget-first-days-progress/README.md): Plan the work and look after the team (first days). The "first days progress" widget.
-- [first-days/data-access](first-days/data-access/README.md): Plan the work and look after the team (first days). Loads, keeps and changes it.
-- [first-days/testing](first-days/testing/README.md): Plan the work and look after the team (first days). Fakes and sample data for tests.
-- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `absences/data-access`: Plan the work and look after the team (absences). Loads, keeps and changes it.
+- `absences/feature-shell`: Plan the work and look after the team (absences). The routes.
+- `colleagues/data-access`: Plan the work and look after the team (colleagues). Loads, keeps and changes it.
+- `colleagues/feature-shell`: Plan the work and look after the team (colleagues). The routes.
+- `first-days/data-access`: Plan the work and look after the team (first days). Loads, keeps and changes it.
+- `first-days/feature-shell`: Plan the work and look after the team (first days). The routes.
+- `handbook/data-access`: Plan the work and look after the team (handbook). Loads, keeps and changes it.
+- `handbook/feature-shell`: Plan the work and look after the team (handbook). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `shifts/data-access`: Plan the work and look after the team (shifts). Loads, keeps and changes it.
+- `shifts/feature-shell`: Plan the work and look after the team (shifts). The routes.
+- `swaps/data-access`: Plan the work and look after the team (swaps). Loads, keeps and changes it.
+- `swaps/feature-shell`: Plan the work and look after the team (swaps). The routes.
+- `tasks/data-access`: Plan the work and look after the team (tasks). Loads, keeps and changes it.
+- `tasks/feature-shell`: Plan the work and look after the team (tasks). The routes.
+- `time-clock/data-access`: Plan the work and look after the team (time clock). Loads, keeps and changes it.
+- `time-clock/feature-shell`: Plan the work and look after the team (time clock). The routes.
+- `time-clock/widget-clock-in`: Plan the work and look after the team (time clock). The "clock in" widget.
+- `today/data-access`: Plan the work and look after the team (today). Loads, keeps and changes it.
+- `today/feature-shell`: Plan the work and look after the team (today). The routes.
+- `training/data-access`: Plan the work and look after the team (training). Loads, keeps and changes it.
+- `training/feature-shell`: Plan the work and look after the team (training). The routes.

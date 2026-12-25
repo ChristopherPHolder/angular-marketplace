@@ -1,25 +1,21 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Offer,
+  OFFER_KIND,
+  OfferDraft,
+} from '@marketplace/entities/offer/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { OfferSource } from '@marketplace/entities/offer/contract';
-import {
-  Offer,
-  OfferDraft,
-  canOfferBecome,
-  offerTitle,
-  selectOffers,
-} from '@marketplace/entities/offer/model';
-
 import { OfferRecord, makeOffers } from './make-offers';
 
 /** Offers that live in memory. What people change stays until the server stops. */
 export function createDemoOfferSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): OfferSource {
+): DataSource<Offer, OfferDraft> {
   const demo = connection.market(market);
 
   const settle = (item: OfferRecord): Offer => ({
@@ -28,14 +24,11 @@ export function createDemoOfferSource(
     buyerName: demo.nameOf('user', item.buyerId),
     sellerName: demo.nameOf('seller', item.sellerId),
   });
-  const table = demo.table<Offer>('offer', offerTitle, (start, chance) =>
-    makeOffers(start, chance).map(settle),
-  );
+  const table = demo.tableOf(OFFER_KIND, makeOffers, settle);
 
   return demoSource<Offer, OfferDraft, OfferRecord>({
-    label: 'offer',
+    kind: OFFER_KIND,
     table,
-    select: selectOffers,
     begin: (draft, id) => ({
       status: 'open',
       askingPrice: demo.listing(draft.listingId)?.price ?? draft.amount,
@@ -44,7 +37,5 @@ export function createDemoOfferSource(
       id,
     }),
     settle,
-
-    canBecome: canOfferBecome,
   });
 }

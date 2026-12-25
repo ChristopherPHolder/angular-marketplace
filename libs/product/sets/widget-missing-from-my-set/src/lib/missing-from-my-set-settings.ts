@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readMissingFromMySetOptions } from './missing-from-my-set-options';
 
 /** What the studio asks about “Missing from my set”. */
-export const missingfrommysetSettings = widgetSettings(
+export const missingFromMySetSettings = widgetSettings(
   readMissingFromMySetOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

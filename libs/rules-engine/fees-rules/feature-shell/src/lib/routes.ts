@@ -1,82 +1,135 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { FeesRulesStore } from '@marketplace/rules-engine/fees-rules/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
 
-/**
- * Extra charges, and who is spared them.
- * Only for people with `rules-engine.fees-rules.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Extra charges, and who is spared them. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('rules-engine/fees-rules'),
-      permissionGuard('rules-engine.fees-rules.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Surcharge rules',
-        resolve: {
-          page: pageLayout('rules-engine/fees-rules/surcharge-rules'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/fees-rules/feature-surcharge-rules'
-            )
-          ).SurchargeRulesPage,
-      },
-      {
-        path: 'surcharge-rule/:id',
-        title: 'Surcharge rule',
-        resolve: { page: pageLayout('rules-engine/fees-rules/surcharge-rule') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/fees-rules/feature-surcharge-rule'
-            )
-          ).SurchargeRulePage,
-      },
-      {
-        path: 'add-a-surcharge',
-        title: 'Add a surcharge',
-        resolve: {
-          page: pageLayout('rules-engine/fees-rules/add-a-surcharge'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/fees-rules/feature-add-a-surcharge'
-            )
-          ).AddASurchargePage,
-      },
-      {
-        path: 'surcharge-income',
-        title: 'Surcharge income',
-        resolve: {
-          page: pageLayout('rules-engine/fees-rules/surcharge-income'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/fees-rules/feature-surcharge-income'
-            )
-          ).SurchargeIncomePage,
-      },
-      {
-        path: 'exempt-a-group',
-        title: 'Exempt a group',
-        resolve: { page: pageLayout('rules-engine/fees-rules/exempt-a-group') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/fees-rules/feature-exempt-a-group'
-            )
-          ).ExemptAGroupPage,
-      },
-    ],
+    domain: 'rules-engine/fees-rules',
+    access: 'permission',
+    store: FeesRulesStore,
+    views: BUSINESS_RULE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'surcharge-rules',
+      title: 'Surcharge rules',
+      intro: 'Fees added to a sale, and when.',
+    },
+    {
+      page: 'detail',
+      name: 'surcharge-rule',
+      title: 'Surcharge rule',
+    },
+    {
+      page: 'ask',
+      name: 'add-a-surcharge',
+      title: 'Add a surcharge',
+      intro: 'Charge for what costs more to serve.',
+      submit: 'Add it',
+      done: 'The surcharge is drafted for approval.',
+      steps: [
+        {
+          name: 'Fee',
+          schema: {
+            fields: [
+              {
+                name: 'nameShownBuyer',
+                label: 'Name shown to the buyer',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'kind',
+                label: 'Kind',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Fixed amount', 'Percentage']),
+              },
+              {
+                name: 'value',
+                label: 'Value',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 1000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'When',
+          schema: {
+            fields: [
+              {
+                name: 'applies',
+                label: 'Applies to',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Heavy goods',
+                  'Remote places',
+                  'Express orders',
+                  'Small baskets',
+                ]),
+              },
+              { name: 'from', label: 'From', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'surcharge-income',
+      title: 'Surcharge income',
+      intro: 'What the surcharges brought, and what buyers abandoned.',
+    },
+    {
+      page: 'ask',
+      name: 'exempt-a-group',
+      title: 'Exempt a group',
+      intro: 'Spare somebody a fee, with a date it ends.',
+      submit: 'Exempt them',
+      done: 'The group no longer pays this fee.',
+      steps: [
+        {
+          name: 'Exemption',
+          schema: {
+            fields: [
+              {
+                name: 'surcharge',
+                label: 'Surcharge',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'group',
+                label: 'Group',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Business accounts',
+                  'Loyalty members',
+                  'Charities',
+                  'Staff',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Term',
+          schema: {
+            fields: [
+              { name: 'until', label: 'Until', type: 'date' },
+              { name: 'why', label: 'Why', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

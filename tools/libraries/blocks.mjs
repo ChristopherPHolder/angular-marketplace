@@ -1,15 +1,13 @@
 /** What the studio can build a market from: names and words, no code. */
-import { DOMAINS } from '../generate/areas/content.mjs';
-import { entityOf } from '../generate/entities.mjs';
-import { pascal, sentence, slug } from '../generate/names.mjs';
 import {
   accessTo,
   designsOf,
   isAlwaysOn,
   kindOfPage,
-  needsAnId,
   map,
-} from '../map/libraries.mjs';
+  subjectOfPage,
+} from '../map/plan.mjs';
+import { pascal, sentence, slug } from './names.mjs';
 
 const STAFF = ['studio', 'analytics', 'operations', 'platform'];
 
@@ -34,7 +32,7 @@ export function studioBlocks({ exportsOf, standardOf, sharedBy, presetIn }) {
         name: path,
         label: sentence(domain.name),
         area: area.name,
-        about: DOMAINS.get(path)?.purpose ?? `${area.purpose}.`,
+        about: domain.purpose ?? `${area.purpose}.`,
         uses: domain.uses.map((used) => `${area.name}/${used}`),
         isAlwaysOn: isAlwaysOn(area, domain),
       })),
@@ -69,7 +67,8 @@ export function studioBlocks({ exportsOf, standardOf, sharedBy, presetIn }) {
               name: `${area.name}/${domain.name}/${slug(widget)}`,
               label: sentence(widget),
               module: `${area.name}/${domain.name}`,
-              designs: designsOf(area, domain, widget).map(slug),
+              // What a preset looks like is one of the options it has.
+              designs: like ? [] : designsOf(area, domain, widget).map(slug),
               isForStaff: STAFF.includes(area.name),
               ...(onPage && { onPage }),
               ...(like && { like }),
@@ -102,19 +101,15 @@ export function studioBlocks({ exportsOf, standardOf, sharedBy, presetIn }) {
 const addressOf = (path) => (path === 'discovery/landing' ? '' : path);
 
 function pageBlock(area, domain, path, page) {
-  const told = DOMAINS.get(path);
-  const isFirst = told?.pages.keys().next().value === slug(page);
-  const does = told?.pages.get(slug(page));
-  const kind = kindOfPage(page, path);
-  const needsId = needsAnId(kind) || does?.does === 'change';
-  const entity = does?.entity ?? told?.entity;
+  const isFirst = page === domain.pages[0];
+  const about = subjectOfPage(page, path);
   return {
     name: `${path}/${slug(page)}`,
     label: sentence(page),
     module: path,
     path: isFirst ? addressOf(path) : `${path}/${slug(page)}`,
-    ...(needsId && entity && { about: entityOf(entity).plural }),
-    kind: templateFor(area, path, kind),
+    ...(about && { about }),
+    kind: templateFor(area, path, kindOfPage(page, path)),
     isForStaff:
       accessTo(area, domain) === 'permission' && STAFF.includes(area.name),
   };

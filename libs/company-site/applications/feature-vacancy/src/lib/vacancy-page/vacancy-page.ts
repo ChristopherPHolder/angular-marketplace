@@ -1,11 +1,12 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { Hiring } from '@marketplace/company-site/applications/data-access';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { JobLabel } from '@marketplace/entities/job/ui';
+import { JOB_KIND } from '@marketplace/entities/job/model';
 import { VacancyForm } from '../vacancy-form/vacancy-form';
 
 /** Writes a job, or changes one: `vacancy/new` or `vacancy/demo:4`. */
@@ -13,7 +14,7 @@ import { VacancyForm } from '../vacancy-form/vacancy-form';
   selector: 'company-site-vacancy-page',
   imports: [
     ErrorMessage,
-    JobLabel,
+    KindLabel,
     LoadingState,
     PageLayout,
     RecordHeading,
@@ -24,6 +25,7 @@ import { VacancyForm } from '../vacancy-form/vacancy-form';
   templateUrl: './vacancy-page.html',
 })
 export class VacancyPage {
+  protected readonly jobKind = JOB_KIND;
   readonly id = input<string>();
 
   protected readonly isNew = computed(() => this.id() === 'new');

@@ -1,83 +1,86 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { SELLER_VIEWS } from '@marketplace/entities/seller/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SellerSupportStore } from '@marketplace/seller-success/seller-support/data-access';
+import { CASE_VIEWS } from '@marketplace/entities/case/ui';
 
-/**
- * Help from the people who run the market.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Help from the people who run the market. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('seller-success/seller-support'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'My support cases',
-        resolve: {
-          page: pageLayout('seller-success/seller-support/my-support-cases'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/seller-support/feature-my-support-cases'
-            )
-          ).MySupportCasesPage,
-      },
-      {
-        path: 'my-support-case/:id',
-        title: 'My support case',
-        resolve: {
-          page: pageLayout('seller-success/seller-support/my-support-case'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/seller-support/feature-my-support-case'
-            )
-          ).MySupportCasePage,
-      },
-      {
-        path: 'open-a-support-case',
-        title: 'Open a support case',
-        resolve: {
-          page: pageLayout('seller-success/seller-support/open-a-support-case'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/seller-support/feature-open-a-support-case'
-            )
-          ).OpenASupportCasePage,
-      },
-      {
-        path: 'support-response',
-        title: 'Support response',
-        resolve: {
-          page: pageLayout('seller-success/seller-support/support-response'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/seller-support/feature-support-response'
-            )
-          ).SupportResponsePage,
-      },
-      {
-        path: 'escalate-a-case',
-        title: 'Escalate a case',
-        resolve: {
-          page: pageLayout('seller-success/seller-support/escalate-a-case'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/seller-support/feature-escalate-a-case'
-            )
-          ).EscalateACasePage,
-      },
-    ],
+    domain: 'seller-success/seller-support',
+    access: 'signed-in',
+    store: SellerSupportStore,
+    views: CASE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'my-support-cases',
+      title: 'My support cases',
+      intro: 'Your questions and their answers.',
+    },
+    {
+      page: 'detail',
+      name: 'my-support-case',
+      title: 'My support case',
+    },
+    {
+      page: 'create',
+      name: 'open-a-support-case',
+      title: 'Open a support case',
+      intro: 'Tell us what went wrong.',
+      submit: 'Send it',
+      done: 'We received your case.',
+    },
+    {
+      page: 'overview',
+      name: 'support-response',
+      title: 'Support response',
+      intro: 'How fast answers arrive and what solves most cases.',
+      views: SELLER_VIEWS,
+      all: 'sellers',
+      notes: [
+        {
+          heading: 'Details help',
+          text: 'An order number and a screenshot save a round of questions.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'escalate-a-case',
+      title: 'Escalate a case',
+      intro: 'Not solved? Ask for another pair of eyes.',
+      submit: 'Escalate',
+      done: 'A senior colleague will look at it.',
+      about: 'case',
+      steps: [
+        {
+          name: 'Escalate',
+          schema: {
+            fields: [
+              {
+                name: 'caseNumber',
+                label: 'Case number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'whyNow',
+                label: 'Why now?',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'businessImpact',
+                label: 'Business impact',
+                type: 'choice',
+                options: toOptions(['Sales blocked', 'Money held', 'Minor']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPersonCardOptions } from './person-card-options';
 
 /** What the studio asks about “Person card”. */
-export const personcardSettings = widgetSettings(readPersonCardOptions, [
+export const personCardSettings = widgetSettings(readPersonCardOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

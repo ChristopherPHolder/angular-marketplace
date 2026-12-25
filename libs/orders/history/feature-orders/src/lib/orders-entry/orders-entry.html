@@ -1,11 +1,11 @@
 <header>
   <div>
     <a dsLink [coreMarketLink]="'orders/history/order/' + order().id">{{
-      order() | orderTitle
+      order().number
     }}</a>
     <span class="muted">{{ order().sellerName }}</span>
   </div>
-  <entity-order-label [order]="order()" />
+  <core-kind-label [kind]="orderKind" [one]="order()" />
   <strong>{{ order().total | money }}</strong>
 </header>
 <div class="things">

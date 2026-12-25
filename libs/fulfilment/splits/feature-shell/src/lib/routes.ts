@@ -1,64 +1,110 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { ORDER_VIEWS } from '@marketplace/entities/order/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SplitsStore } from '@marketplace/fulfilment/splits/data-access';
+import { SHIPMENT_VIEWS } from '@marketplace/entities/shipment/ui';
 
-/**
- * Orders that travel in more than one parcel.
- * Only for people with `fulfilment.splits.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Orders that travel in more than one parcel. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('fulfilment/splits'),
-      permissionGuard('fulfilment.splits.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Split orders',
-        resolve: { page: pageLayout('fulfilment/splits/split-orders') },
-        loadComponent: async () =>
-          (await import('@marketplace/fulfilment/splits/feature-split-orders'))
-            .SplitOrdersPage,
-      },
-      {
-        path: 'split-plan/:id',
-        title: 'Split plan',
-        resolve: { page: pageLayout('fulfilment/splits/split-plan') },
-        loadComponent: async () =>
-          (await import('@marketplace/fulfilment/splits/feature-split-plan'))
-            .SplitPlanPage,
-      },
-      {
-        path: 'split-an-order',
-        title: 'Split an order',
-        resolve: { page: pageLayout('fulfilment/splits/split-an-order') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fulfilment/splits/feature-split-an-order'
-            )
-          ).SplitAnOrderPage,
-      },
-      {
-        path: 'split-cost',
-        title: 'Split cost',
-        resolve: { page: pageLayout('fulfilment/splits/split-cost') },
-        loadComponent: async () =>
-          (await import('@marketplace/fulfilment/splits/feature-split-cost'))
-            .SplitCostPage,
-      },
-      {
-        path: 'merge-parcels',
-        title: 'Merge parcels',
-        resolve: { page: pageLayout('fulfilment/splits/merge-parcels') },
-        loadComponent: async () =>
-          (await import('@marketplace/fulfilment/splits/feature-merge-parcels'))
-            .MergeParcelsPage,
-      },
-    ],
+    domain: 'fulfilment/splits',
+    access: 'permission',
+    store: SplitsStore,
+    views: SHIPMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'split-orders',
+      title: 'Split orders',
+      intro: 'Orders that need two or more parcels.',
+      views: ORDER_VIEWS,
+      all: 'orders',
+    },
+    {
+      page: 'detail',
+      name: 'split-plan',
+      title: 'Split plan',
+    },
+    {
+      page: 'ask',
+      name: 'split-an-order',
+      title: 'Split an order',
+      intro: 'When one place can’t send it all.',
+      submit: 'Split it',
+      done: 'Two parcels are planned instead of one.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Split',
+          schema: {
+            fields: [
+              {
+                name: 'orderNumber',
+                label: 'Order number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'linesSecondParcel',
+                label: 'Lines for the second parcel',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Cost',
+          schema: {
+            fields: [
+              {
+                name: 'customerPaysExtra',
+                label: 'Customer pays the extra',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'split-cost',
+      title: 'Split cost',
+      intro: 'What splitting added in postage and packing.',
+      views: ORDER_VIEWS,
+      all: 'orders',
+    },
+    {
+      page: 'ask',
+      name: 'merge-parcels',
+      title: 'Merge parcels',
+      intro: 'Put together what goes to the same door.',
+      submit: 'Merge them',
+      done: 'They leave as one parcel.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Parcels',
+          schema: {
+            fields: [
+              {
+                name: 'trackingNumbers',
+                label: 'Tracking numbers',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'waitMostDays',
+                label: 'Wait at most days',
+                type: 'number',
+                min: 0,
+                max: 7,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

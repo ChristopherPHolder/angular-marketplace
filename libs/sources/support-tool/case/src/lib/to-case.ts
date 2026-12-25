@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Ticket,
   TicketInput,
   fromOwnId,
-  ourWord,
   toOwnId,
 } from '@marketplace/sources/support-tool/connection';
 import type { Case, CaseDraft } from '@marketplace/entities/case/model';

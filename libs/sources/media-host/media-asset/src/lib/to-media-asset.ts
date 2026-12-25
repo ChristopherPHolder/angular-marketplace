@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Asset,
   AssetInput,
   fromOwnId,
-  ourWord,
   fromImage,
   toImage,
   fromMillis,

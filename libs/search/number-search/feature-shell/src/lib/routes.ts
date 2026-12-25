@@ -1,28 +1,47 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { NumberSearchStore } from '@marketplace/search/number-search/data-access';
 
-/**
- * Finding one thing by its number.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('search/number-search')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Look up by number',
-        resolve: { page: pageLayout('search/number-search/look-up-by-number') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/search/number-search/feature-look-up-by-number'
-            )
-          ).LookUpByNumberPage,
-      },
-    ],
-  },
-];
+/** Finding one thing by its number. */
+export const routes = pagesOf(
+  { domain: 'search/number-search', store: NumberSearchStore, isOnShow: true },
+  [
+    {
+      page: 'ask',
+      name: 'look-up-by-number',
+      title: 'Look up by number',
+      intro:
+        'For a part number, a licence plate, an ISBN or an article number.',
+      submit: 'Look it up',
+      done: 'We found it.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Number',
+          schema: {
+            fields: [
+              {
+                name: 'kindNumber',
+                label: 'Kind of number',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Article number',
+                  'Part number',
+                  'Licence plate',
+                  'ISBN',
+                ]),
+              },
+              {
+                name: 'number',
+                label: 'The number',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

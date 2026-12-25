@@ -7,6 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindCard } from '@marketplace/core/kinds/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -15,26 +16,19 @@ import { Button } from '@marketplace/design-system/button';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Textarea } from '@marketplace/design-system/textarea';
 import { Review } from '@marketplace/entities/review/model';
-import { ReviewCard } from '@marketplace/entities/review/ui';
+import { REVIEW_VIEWS } from '@marketplace/entities/review/ui';
 import { ReputationStore } from '@marketplace/selling/reputation/data-access';
 import { answerIdeas, firstName } from '@marketplace/selling/reputation/util';
 
 /** One review, and what its seller says to it for everybody to read. */
 @Component({
   selector: 'selling-received-review',
-  imports: [
-    Alert,
-    Button,
-    FormField,
-    MarketLink,
-    ReviewCard,
-    TextPipe,
-    Textarea,
-  ],
+  imports: [Alert, Button, FormField, KindCard, MarketLink, TextPipe, Textarea],
   templateUrl: './received-review.html',
   styleUrl: './received-review.scss',
 })
 export class ReceivedReview {
+  protected readonly reviewViews = REVIEW_VIEWS;
   private readonly store = inject(ReputationStore);
   private readonly texts = inject(Texts);
 

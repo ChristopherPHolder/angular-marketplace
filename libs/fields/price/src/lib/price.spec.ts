@@ -1,5 +1,3 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
@@ -11,12 +9,15 @@ import { PriceFormInput } from './price-form-input/price-form-input';
 import { PriceComparisonCell } from './price-comparison-cell/price-comparison-cell';
 import { PriceTableCell } from './price-table-cell/price-table-cell';
 import { PriceSettings } from './price-settings/price-settings';
+import { drawField } from '@marketplace/fields/testing';
 
 const attribute: AttributeDefinition = {
   name: 'price',
   label: 'Price',
   type: 'price',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/price', () => {
   it.each([
@@ -305,44 +306,4 @@ describe('fields/price', () => {
       settings: { per: ['kg', 'bunch'], range: true },
     });
   });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

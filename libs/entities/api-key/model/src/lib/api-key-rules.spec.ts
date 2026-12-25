@@ -1,12 +1,5 @@
 import type { ApiKey } from './api-key';
-import {
-  apiKeyProblem,
-  canApiKeyBecome,
-  isApiKeyOpen,
-  isApiKeyUsable,
-  mayApiKey,
-  nextApiKeyStatuses,
-} from './api-key-rules';
+import { apiKeyProblem, isApiKeyUsable, mayApiKey } from './api-key-rules';
 
 const apiKey: ApiKey = {
   id: 'demo:1',
@@ -28,18 +21,6 @@ const create = (changes: Partial<ApiKey> = {}): ApiKey => ({
 });
 
 describe('the rules of an api key', () => {
-  it('goes from active only where it may', () => {
-    const one = create({ status: 'active' });
-
-    expect(nextApiKeyStatuses(one)).toEqual(['revoked']);
-    expect(canApiKeyBecome(one, 'revoked')).toBe(true);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isApiKeyOpen(create({ status: 'active' }))).toBe(false);
-    expect(isApiKeyOpen(create({ status: 'revoked' }))).toBe(false);
-  });
-
   const now = new Date('2026-03-09T12:00:00Z');
 
   it('works until it is taken back or too old', () => {

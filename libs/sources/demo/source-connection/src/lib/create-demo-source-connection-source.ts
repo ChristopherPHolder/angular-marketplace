@@ -1,18 +1,14 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  SOURCE_CONNECTION_KIND,
+  SourceConnection,
+  SourceConnectionDraft,
+} from '@marketplace/entities/source-connection/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { SourceConnectionSource } from '@marketplace/entities/source-connection/contract';
-import {
-  SourceConnection,
-  SourceConnectionDraft,
-  canSourceConnectionBecome,
-  sourceConnectionTitle,
-  selectSourceConnections,
-} from '@marketplace/entities/source-connection/model';
-
 import {
   SourceConnectionRecord,
   makeSourceConnections,
@@ -22,17 +18,17 @@ import {
 export function createDemoSourceConnectionSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): SourceConnectionSource {
+): DataSource<SourceConnection, SourceConnectionDraft> {
   const demo = connection.market(market);
 
   const settle = (item: SourceConnectionRecord): SourceConnection => ({
     ...item,
     marketName: demo.nameOf('market', item.marketId),
   });
-  const table = demo.table<SourceConnection>(
-    'source-connection',
-    sourceConnectionTitle,
-    (start, chance) => makeSourceConnections(start, chance).map(settle),
+  const table = demo.tableOf(
+    SOURCE_CONNECTION_KIND,
+    makeSourceConnections,
+    settle,
   );
 
   return demoSource<
@@ -40,9 +36,8 @@ export function createDemoSourceConnectionSource(
     SourceConnectionDraft,
     SourceConnectionRecord
   >({
-    label: 'connected source',
+    kind: SOURCE_CONNECTION_KIND,
     table,
-    select: selectSourceConnections,
     begin: (draft, id) => ({
       status: 'setup',
       items: 0,
@@ -52,7 +47,5 @@ export function createDemoSourceConnectionSource(
       id,
     }),
     settle,
-
-    canBecome: canSourceConnectionBecome,
   });
 }

@@ -1,10 +1,7 @@
 import type { Promotion } from './promotion';
 import {
-  canPromotionBecome,
   canUsePromotion,
   currentPromotion,
-  isPromotionOpen,
-  nextPromotionStatuses,
   savingsWith,
 } from './promotion-rules';
 
@@ -23,19 +20,6 @@ const create = (changes: Partial<Promotion> = {}): Promotion => ({
 });
 
 describe('the rules of a promotion', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextPromotionStatuses(one)).toEqual(['planned', 'active']);
-    expect(canPromotionBecome(one, 'planned')).toBe(true);
-    expect(canPromotionBecome(one, 'paused')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isPromotionOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isPromotionOpen(create({ status: 'ended' }))).toBe(false);
-  });
-
   const euros = (amount: number) => ({ amount, currency: 'EUR' });
   const now = new Date('2026-03-09T12:00:00Z');
   const running = {

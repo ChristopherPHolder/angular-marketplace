@@ -25,23 +25,27 @@ export const contractPricing: Words = {
     'Kataloge und die Konten, die sie bekommen.',
   'Catalogs for customers': 'Kundenkataloge',
   Companies: 'Unternehmen',
+  'Delivers within: highest first': 'Lieferzeit: höchste zuerst',
   'Empty views': 'Leere Ansichten',
   'Every account has a catalog': 'Jedes Konto hat einen Katalog',
+  'From this many: highest first': 'Ab dieser Menge: höchste zuerst',
   'Give accounts their range of products.':
     'Geben Sie Konten ihr Produktsortiment.',
   'Hide products without stock': 'Produkte ohne Bestand ausblenden',
   Lists: 'Listen',
   'Made for': 'Erstellt für',
-  'More catalogs': 'Weitere Kataloge',
   'No catalog is published': 'Kein Katalog ist veröffentlicht',
-  'No catalogs yet': 'Noch keine Kataloge',
   'No draft is open': 'Kein Entwurf ist offen',
+  'Off the list price: highest first':
+    'Rabatt auf den Listenpreis: höchste zuerst',
+  'Open the list': 'Liste öffnen',
   'Pick what a group of accounts may buy.':
     'Wählen Sie, was eine Gruppe von Konten kaufen darf.',
+  Rounding: 'Rundung',
   'Start from': 'Ausgehen von',
   'The catalog is built. Assign it next.':
     'Der Katalog ist erstellt. Weisen Sie ihn als Nächstes zu.',
-  'We couldn’t load the catalogs': 'Die Kataloge konnten nicht geladen werden',
+  'to the rebate': 'bis zum Rabatt',
   'Which accounts see what, and who has none.':
     'Welche Konten was sehen und wer keinen hat.',
   Act: 'Handeln',
@@ -77,6 +81,7 @@ export const contractPricing: Words = {
   'Watched offers live': 'Beobachtete Angebote online',
   'Where you are cheaper and where you are not.':
     'Wo Sie günstiger sind und wo nicht.',
+  'without a floor': 'ohne Untergrenze',
   'Your product number': 'Ihre Produktnummer',
   'A stale cost makes every margin figure wrong.':
     'Veraltete Kosten machen jede Margenzahl falsch.',
@@ -88,19 +93,15 @@ export const contractPricing: Words = {
   'Cost records': 'Kosteneinträge',
   'Costs to confirm': 'Zu bestätigende Kosten',
   'Delivers within': 'Liefert innerhalb von',
-  'Delivers within: highest first': 'Lieferzeit: höchste zuerst',
   'From this many': 'Ab dieser Menge',
-  'From this many: highest first': 'Ab dieser Menge: höchste zuerst',
   Margin: 'Marge',
   'Margin by item': 'Marge je Artikel',
   'Margin check': 'Margenprüfung',
   'Margin for each product, the thinnest first.':
     'Marge je Produkt, die dünnste zuerst.',
   'Margin in percent': 'Marge in Prozent',
-  'More supplier prices': 'Weitere Lieferantenpreise',
   'New cost': 'Neue Kosten',
   'No new price was offered': 'Kein neuer Preis wurde angeboten',
-  'No supplier prices yet': 'Noch keine Lieferantenpreise',
   'Offers from suppliers': 'Angebote von Lieferanten',
   'Old costs': 'Veraltete Kosten',
   'Purchase prices by product and supplier.':
@@ -115,8 +116,6 @@ export const contractPricing: Words = {
     'Aktualisiert. Die Margen werden neu berechnet.',
   'Upload a cost file': 'Kostendatei hochladen',
   'We are reading the file.': 'Wir lesen die Datei.',
-  'We couldn’t load the supplier prices':
-    'Die Lieferantenpreise konnten nicht geladen werden',
   'Add a currency price book': 'Preisbuch in einer Währung hinzufügen',
   'Add it': 'Hinzufügen',
   'Added. Prices are converted overnight.':
@@ -134,11 +133,8 @@ export const contractPricing: Words = {
   'Fixed prices': 'Feste Preise',
   'How rate movements change your margin.':
     'Wie Kursbewegungen Ihre Marge verändern.',
-  'Its prices, rate and next refresh.':
-    'Preise, Kurs und nächste Aktualisierung.',
   'Lists without a market': 'Listen ohne Markt',
   'Markets and currencies': 'Märkte und Währungen',
-  'More price lists': 'Weitere Preislisten',
   'Ninety-nine cents': 'Neunundneunzig Cent',
   'No market is live': 'Kein Markt ist aktiv',
   'No markets yet': 'Noch keine Märkte',
@@ -157,8 +153,6 @@ export const contractPricing: Words = {
   'Stable prices please buyers but shift the risk to you.':
     'Stabile Preise freuen Käufer, verlagern das Risiko aber auf Sie.',
   'We couldn’t load the markets': 'Die Märkte konnten nicht geladen werden',
-  'We couldn’t load the price lists':
-    'Die Preislisten konnten nicht geladen werden',
   'What a rate change does': 'Was eine Kursänderung bewirkt',
   'Add a customer price': 'Kundenpreis hinzufügen',
   'Check the floor': 'Untergrenze prüfen',
@@ -190,8 +184,6 @@ export const contractPricing: Words = {
   'The price applies to their next order.':
     'Der Preis gilt für die nächste Bestellung.',
   'We are checking the rows.': 'Wir prüfen die Zeilen.',
-  'What this customer pays for each product.':
-    'Was dieser Kunde für jedes Produkt zahlt.',
   'A promotion on top of an agreed discount can sink the margin.':
     'Eine Aktion zusätzlich zu einem vereinbarten Rabatt kann die Marge auffressen.',
   'Agreements that end': 'Auslaufende Vereinbarungen',
@@ -219,8 +211,6 @@ export const contractPricing: Words = {
   'Save the draft': 'Entwurf speichern',
   Stacking: 'Kombinieren von Rabatten',
   'The draft is saved for review.': 'Der Entwurf ist zur Prüfung gespeichert.',
-  'The terms, the periods and what was given so far.':
-    'Die Bedingungen, die Laufzeiten und was bisher gewährt wurde.',
   'A clear name saves mistakes when assigning them.':
     'Ein klarer Name verhindert Fehler beim Zuweisen.',
   'Change all prices by percent': 'Alle Preise um Prozent ändern',
@@ -232,8 +222,6 @@ export const contractPricing: Words = {
     'Rabatte über 25 % sollten gegen die Kosten geprüft werden.',
   'Every list, who it applies to and when it is valid.':
     'Jede Liste, für wen sie gilt und wann sie gültig ist.',
-  'Its prices, its customers and its changes.':
-    'Preise, Kunden und Änderungen.',
   'List to copy': 'Zu kopierende Liste',
   'Lists going live, running out and contracts behind them.':
     'Listen, die live gehen, auslaufen, und die Verträge dahinter.',
@@ -241,9 +229,6 @@ export const contractPricing: Words = {
   'New name': 'Neuer Name',
   'Next list goes live': 'Nächste Liste geht live',
   'No price list is waiting': 'Keine Preisliste wartet',
-  'No price lists yet': 'Noch keine Preislisten',
-  'Off the list price: highest first':
-    'Rabatt auf den Listenpreis: höchste zuerst',
   'Price lists': 'Preislisten',
   'Price lists by state': 'Preislisten nach Status',
   'Pricing overview': 'Preisübersicht',
@@ -274,8 +259,6 @@ export const contractPricing: Words = {
     'Viele Verträge verlangen einen Monat Vorankündigung vor einer Erhöhung.',
   'No list is affected': 'Keine Liste ist betroffen',
   'Not before a holiday': 'Nicht vor einem Feiertag',
-  'Old and new prices, and who is affected.':
-    'Alte und neue Preise und wer betroffen ist.',
   'Planned price changes': 'Geplante Preisänderungen',
   'Price change': 'Preisänderung',
   'Price changes to do': 'Anstehende Preisänderungen',
@@ -317,8 +300,6 @@ export const contractPricing: Words = {
   'Rules that block': 'Blockierende Regeln',
   'Set a price floor': 'Preisuntergrenze festlegen',
   'Set the floor': 'Untergrenze festlegen',
-  'The limit, its reason and its exceptions.':
-    'Die Grenze, ihr Grund und ihre Ausnahmen.',
   'The request is with the pricing lead.':
     'Die Anfrage liegt bei der Preisleitung.',
   'Why it is worth it': 'Warum es sich lohnt',
@@ -349,8 +330,6 @@ export const contractPricing: Words = {
     'Geld von einer ruhigen in eine gefragte Kampagne umschichten.',
   'Spending most of a budget early leaves the season thin.':
     'Wer das Budget früh weitgehend ausgibt, hat in der Saison wenig übrig.',
-  'The amount, the campaigns and the burn.':
-    'Der Betrag, die Kampagnen und der Verbrauch.',
   'The budget is open for campaigns.': 'Das Budget ist für Kampagnen offen.',
   'To budget': 'In Budget',
   'Booking it as you go avoids a surprise at year end.':
@@ -380,8 +359,6 @@ export const contractPricing: Words = {
   'Settled. The payout is scheduled.':
     'Abgerechnet. Die Auszahlung ist eingeplant.',
   'Target amount': 'Zielbetrag',
-  'The levels, the progress and what is owed.':
-    'Die Stufen, der Fortschritt und was geschuldet wird.',
   'The program is ready. Sales count from the start date.':
     'Das Programm ist fertig. Verkäufe zählen ab dem Startdatum.',
   'Towards the rebate': 'Bis zum Bonus',
@@ -471,16 +448,12 @@ export const contractPricing: Words = {
   'Second step quantity': 'Menge der zweiten Stufe',
   Simulate: 'Simulieren',
   'Simulate a tier change': 'Staffeländerung simulieren',
-  'The quantity steps and the price at each.':
-    'Die Mengenstufen und der Preis je Stufe.',
   'The tiers apply from the start date.':
     'Die Staffeln gelten ab dem Startdatum.',
   Tier: 'Stufe',
   'Tier table': 'Staffeltabelle',
   'Tier uptake': 'Nutzung der Staffeln',
   'Tiers and what they give': 'Stufen und was sie bringen',
-  "Try new steps on last year's orders first.":
-    'Testen Sie neue Stufen zuerst an den Bestellungen des Vorjahres.',
   'Try new steps on last year’s orders first.':
     'Testen Sie neue Stufen zuerst an den Bestellungen des Vorjahres.',
   'Volume tiers': 'Mengenstaffeln',

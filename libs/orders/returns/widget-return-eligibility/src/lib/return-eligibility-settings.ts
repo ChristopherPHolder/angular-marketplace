@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readReturnEligibilityOptions } from './return-eligibility-options';
 
 /** What the studio asks about “Return eligibility”. */
-export const returneligibilitySettings = widgetSettings(
+export const returnEligibilitySettings = widgetSettings(
   readReturnEligibilityOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

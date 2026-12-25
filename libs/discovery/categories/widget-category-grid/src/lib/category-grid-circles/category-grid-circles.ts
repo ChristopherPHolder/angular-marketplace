@@ -3,12 +3,11 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Image } from '@marketplace/design-system/image';
 import { Link } from '@marketplace/design-system/link';
 import { Category } from '@marketplace/entities/category/model';
-import { CategoryTitlePipe } from '@marketplace/entities/category/ui';
 
 /** Round pictures with the name below. */
 @Component({
   selector: 'discovery-category-grid-circles',
-  imports: [CategoryTitlePipe, Image, Link, MarketLink],
+  imports: [Image, Link, MarketLink],
   template: `<ul>
     @for (item of categories(); track item.id) {
       <li>
@@ -17,7 +16,7 @@ import { CategoryTitlePipe } from '@marketplace/entities/category/ui';
           dsLink
           look="quiet"
           [coreMarketLink]="'discovery/categories/category/' + item.id"
-          >{{ item | categoryTitle }}</a
+          >{{ item.name }}</a
         >
       </li>
     }

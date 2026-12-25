@@ -1,86 +1,123 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SingleSignOnStore } from '@marketplace/identity/single-sign-on/data-access';
+import { SOURCE_CONNECTION_VIEWS } from '@marketplace/entities/source-connection/ui';
 
-/**
- * Signing in with a company account.
- * Only for people with `identity.single-sign-on.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Signing in with a company account. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('identity/single-sign-on'),
-      permissionGuard('identity.single-sign-on.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Identity providers',
-        resolve: {
-          page: pageLayout('identity/single-sign-on/identity-providers'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/single-sign-on/feature-identity-providers'
-            )
-          ).IdentityProvidersPage,
-      },
-      {
-        path: 'identity-provider/:id',
-        title: 'Identity provider',
-        resolve: {
-          page: pageLayout('identity/single-sign-on/identity-provider'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/single-sign-on/feature-identity-provider'
-            )
-          ).IdentityProviderPage,
-      },
-      {
-        path: 'add-an-identity-provider',
-        title: 'Add an identity provider',
-        resolve: {
-          page: pageLayout('identity/single-sign-on/add-an-identity-provider'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/single-sign-on/feature-add-an-identity-provider'
-            )
-          ).AddAnIdentityProviderPage,
-      },
-      {
-        path: 'sign-on-success',
-        title: 'Sign-on success',
-        resolve: {
-          page: pageLayout('identity/single-sign-on/sign-on-success'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/single-sign-on/feature-sign-on-success'
-            )
-          ).SignOnSuccessPage,
-      },
-      {
-        path: 'map-sign-on-claims',
-        title: 'Map sign-on claims',
-        resolve: {
-          page: pageLayout('identity/single-sign-on/map-sign-on-claims'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/single-sign-on/feature-map-sign-on-claims'
-            )
-          ).MapSignOnClaimsPage,
-      },
-    ],
+    domain: 'identity/single-sign-on',
+    access: 'permission',
+    store: SingleSignOnStore,
+    views: SOURCE_CONNECTION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'identity-providers',
+      title: 'Identity providers',
+      intro: 'Directories people may sign in through.',
+    },
+    {
+      page: 'detail',
+      name: 'identity-provider',
+      title: 'Identity provider',
+    },
+    {
+      page: 'ask',
+      name: 'add-an-identity-provider',
+      title: 'Add an identity provider',
+      intro: 'Let a company use its own sign-in.',
+      submit: 'Add it',
+      done: 'The provider is added. Test it with one account first.',
+      steps: [
+        {
+          name: 'Provider',
+          schema: {
+            fields: [
+              {
+                name: 'company',
+                label: 'Company',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'protocol',
+                label: 'Protocol',
+                type: 'choice',
+                required: true,
+                options: toOptions(['OpenID Connect', 'SAML']),
+              },
+              {
+                name: 'metadataAddress',
+                label: 'Metadata address',
+                type: 'link',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Rules',
+          schema: {
+            fields: [
+              {
+                name: 'emailDomain',
+                label: 'Email domain',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'requireEveryoneThere',
+                label: 'Require it for everyone there',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'sign-on-success',
+      title: 'Sign-on success',
+      intro: 'How often it works and why it fails.',
+    },
+    {
+      page: 'ask',
+      name: 'map-sign-on-claims',
+      title: 'Map sign-on claims',
+      intro: 'Turn what the provider says into name, mail and role.',
+      submit: 'Save the claims',
+      done: 'The claims are used at the next sign-in.',
+      steps: [
+        {
+          name: 'Claims',
+          schema: {
+            fields: [
+              {
+                name: 'providerName',
+                label: 'Provider name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'claimEMail',
+                label: 'Claim for the e-mail',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'claimName',
+                label: 'Claim for the name',
+                type: 'text',
+                required: true,
+              },
+              { name: 'claimGroups', label: 'Claim for groups', type: 'text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readReviewListOptions } from './review-list-options';
 
 /** What the studio asks about “Review list”. */
-export const reviewlistSettings = widgetSettings(readReviewListOptions, [
+export const reviewListSettings = widgetSettings(readReviewListOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'count', label: 'How many at most', type: 'number', min: 1, max: 24 },
   {

@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readImportDutiesOptions } from './import-duties-options';
 
 /** What the studio asks about “Import duties”. */
-export const importdutiesSettings = widgetSettings(readImportDutiesOptions, [
+export const importDutiesSettings = widgetSettings(readImportDutiesOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'value',

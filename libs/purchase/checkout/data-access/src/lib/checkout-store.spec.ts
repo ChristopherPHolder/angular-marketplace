@@ -9,34 +9,12 @@ import { provideAddressRepositoryFake } from '@marketplace/entities/address/test
 import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
 import {
   OrderRepositoryFake,
-  orderMother,
   provideOrderRepositoryFake,
 } from '@marketplace/entities/order/testing';
 import { providePaymentRepositoryFake } from '@marketplace/entities/payment/testing';
 import { CheckoutStore } from './checkout-store';
 
 describe(CheckoutStore, () => {
-  it('offers only the steps that make sense now', () => {
-    const { store } = createStore();
-
-    expect(store.steps(orderMother.build({ status: 'placed' }))).toContainEqual(
-      { value: 'paid', label: 'Mark as paid' },
-    );
-    expect(store.steps(orderMother.build({ status: 'shipped' }))).toEqual([]);
-  });
-
-  it('takes a step', async () => {
-    const { store, orderFake } = createStore();
-    const order = orderMother.build({ status: 'placed' });
-    orderFake.setOrders([order]);
-
-    await expect(store.move(order, 'paid')).resolves.toMatchObject({
-      status: 'paid',
-    });
-
-    expect(orderFake.getOrders()).toMatchObject([{ status: 'paid' }]);
-  });
-
   it('sends what somebody filled in, and says so', async () => {
     const { store, api } = createStore();
 

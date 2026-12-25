@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { CheckAnswer, QuickCheck } from '@marketplace/core/forms/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import {
   HelpSearchOptions,
@@ -10,29 +11,19 @@ import {
 /** Says where to look before somebody has to write to us. */
 @Component({
   selector: 'communication-help-search-widget',
-  imports: [QuickCheck, TextPipe],
-  template: `@if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
-    <div class="view">
-      <core-quick-check
-        [question]="options.question | text"
-        [submitLabel]="'Search' | text"
-        [examples]="examples()"
-        [answer]="answer()"
-        (asked)="check($event)"
-      />
-    </div>`,
+  imports: [QuickCheck, TextPipe, WidgetFrame],
+  template: `<core-widget-frame [heading]="label ? '' : options.title"
+    ><ng-template>
+      <div class="view">
+        <core-quick-check
+          [question]="options.question | text"
+          [submitLabel]="'Search' | text"
+          [examples]="examples()"
+          [answer]="answer()"
+          (asked)="check($event)"
+        /></div></ng-template
+  ></core-widget-frame>`,
   styles: `
-    :host {
-      display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
-    }
     .view {
       display: block;
       max-inline-size: 40rem;

@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindRow } from '@marketplace/core/kinds/ui';
 import {
   PageHeading,
   PageLayout,
@@ -12,7 +13,7 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { ListEmpty } from '@marketplace/core/tables/ui';
 import { Button } from '@marketplace/design-system/button';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { ReviewRow } from '@marketplace/entities/review/ui';
+import { REVIEW_KIND } from '@marketplace/entities/review/model';
 import { ReputationStore } from '@marketplace/selling/reputation/data-access';
 import { ReputationOverview } from '../reputation-overview/reputation-overview';
 
@@ -24,6 +25,7 @@ const RECEIVED = 'selling/reputation/reviews-received';
   imports: [
     Button,
     ErrorMessage,
+    KindRow,
     ListEmpty,
     LoadingState,
     MarketLink,
@@ -31,7 +33,6 @@ const RECEIVED = 'selling/reputation/reviews-received';
     PageLayout,
     PageSection,
     ReputationOverview,
-    ReviewRow,
     Slot,
     TextPipe,
   ],
@@ -39,6 +40,7 @@ const RECEIVED = 'selling/reputation/reviews-received';
   styleUrl: './reputation-page.scss',
 })
 export class ReputationPage {
+  protected readonly reviewKind = REVIEW_KIND;
   private readonly store = inject(ReputationStore);
 
   protected readonly received = RECEIVED;

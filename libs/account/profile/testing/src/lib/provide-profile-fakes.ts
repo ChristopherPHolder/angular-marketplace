@@ -34,7 +34,7 @@ export function provideProfileFakes(
     provideNoLayouts(),
     provideUserRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(UserRepositoryFake).setUsers([
+      inject(UserRepositoryFake).set([
         userMother.build({ id: 'demo:1', name: 'Ada Buyer', ...profile }),
       ]);
     }),

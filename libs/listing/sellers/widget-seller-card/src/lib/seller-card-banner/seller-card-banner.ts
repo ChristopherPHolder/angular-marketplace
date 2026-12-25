@@ -7,21 +7,11 @@ import { Image } from '@marketplace/design-system/image';
 import { Link } from '@marketplace/design-system/link';
 import { Rating } from '@marketplace/design-system/rating';
 import { Seller } from '@marketplace/entities/seller/model';
-import { SellerTitlePipe } from '@marketplace/entities/seller/ui';
 
 /** Their own picture across the whole width, with the name on top. */
 @Component({
   selector: 'listing-seller-card-banner',
-  imports: [
-    Avatar,
-    Button,
-    Image,
-    Link,
-    MarketLink,
-    Rating,
-    SellerTitlePipe,
-    TextPipe,
-  ],
+  imports: [Avatar, Button, Image, Link, MarketLink, Rating, TextPipe],
   template: `<article>
     @if (seller().cover; as cover) {
       <ds-image [src]="cover.src" alt="" />
@@ -29,12 +19,12 @@ import { SellerTitlePipe } from '@marketplace/entities/seller/ui';
     <div class="words">
       <ds-avatar
         size="large"
-        [name]="seller() | sellerTitle"
+        [name]="seller().name"
         [image]="seller().logo?.src ?? ''"
       />
       <div>
         <a dsLink [coreMarketLink]="'listing/sellers/' + seller().id">{{
-          seller() | sellerTitle
+          seller().name
         }}</a>
         <span class="rating"
           ><ds-rating

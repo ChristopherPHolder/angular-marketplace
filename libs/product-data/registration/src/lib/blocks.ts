@@ -8,16 +8,12 @@ export const blocks: AreaBlocks = {
       label: 'Today',
       area: 'product-data',
       about: 'What product data needs today.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'product-data/items',
       label: 'Items',
       area: 'product-data',
       about: 'The catalogue.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'product-data/missing-details',
@@ -25,7 +21,6 @@ export const blocks: AreaBlocks = {
       area: 'product-data',
       about: 'Items that are not finished.',
       uses: ['product-data/items'],
-      isAlwaysOn: false,
     },
     {
       name: 'product-data/translations',
@@ -33,7 +28,6 @@ export const blocks: AreaBlocks = {
       area: 'product-data',
       about: 'Items in other languages.',
       uses: ['product-data/items'],
-      isAlwaysOn: false,
     },
     {
       name: 'product-data/pictures',
@@ -41,7 +35,6 @@ export const blocks: AreaBlocks = {
       area: 'product-data',
       about: 'Pictures of items.',
       uses: ['product-data/items'],
-      isAlwaysOn: false,
     },
     {
       name: 'product-data/item-groups',
@@ -49,7 +42,6 @@ export const blocks: AreaBlocks = {
       area: 'product-data',
       about: 'Items that belong together.',
       uses: ['product-data/items'],
-      isAlwaysOn: false,
     },
     {
       name: 'product-data/related-items',
@@ -57,7 +49,6 @@ export const blocks: AreaBlocks = {
       area: 'product-data',
       about: 'What goes with what.',
       uses: ['product-data/items'],
-      isAlwaysOn: false,
     },
     {
       name: 'product-data/approvals',
@@ -65,7 +56,6 @@ export const blocks: AreaBlocks = {
       area: 'product-data',
       about: 'A second look before it goes out.',
       uses: ['product-data/items'],
-      isAlwaysOn: false,
     },
     {
       name: 'product-data/duplicates',
@@ -73,7 +63,6 @@ export const blocks: AreaBlocks = {
       area: 'product-data',
       about: 'The same thing twice.',
       uses: ['product-data/items'],
-      isAlwaysOn: false,
     },
     {
       name: 'product-data/outlets',
@@ -81,7 +70,6 @@ export const blocks: AreaBlocks = {
       area: 'product-data',
       about: 'Where product data goes.',
       uses: ['product-data/items'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +79,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/today',
       path: 'product-data/today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'product-data/items/items',
@@ -99,7 +86,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/items',
       path: 'product-data/items',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'product-data/items/item',
@@ -108,7 +94,6 @@ export const blocks: AreaBlocks = {
       path: 'product-data/items/item',
       about: 'items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'product-data/items/edit-an-item',
@@ -117,7 +102,6 @@ export const blocks: AreaBlocks = {
       path: 'product-data/items/edit-an-item',
       about: 'items',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'product-data/missing-details/missing-details',
@@ -125,7 +109,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/missing-details',
       path: 'product-data/missing-details',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'product-data/missing-details/fill-in-details',
@@ -133,7 +116,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/missing-details',
       path: 'product-data/missing-details/fill-in-details',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'product-data/translations/items-to-translate',
@@ -141,7 +123,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/translations',
       path: 'product-data/translations',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'product-data/translations/translate-an-item',
@@ -149,7 +130,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/translations',
       path: 'product-data/translations/translate-an-item',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'product-data/pictures/item-pictures',
@@ -157,7 +137,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/pictures',
       path: 'product-data/pictures',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'product-data/pictures/assign-pictures',
@@ -165,7 +144,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/pictures',
       path: 'product-data/pictures/assign-pictures',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'product-data/item-groups/item-groups',
@@ -173,7 +151,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/item-groups',
       path: 'product-data/item-groups',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'product-data/item-groups/item-group',
@@ -182,7 +159,6 @@ export const blocks: AreaBlocks = {
       path: 'product-data/item-groups/item-group',
       about: 'items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'product-data/item-groups/build-an-item-group',
@@ -190,7 +166,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/item-groups',
       path: 'product-data/item-groups/build-an-item-group',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'product-data/related-items/related-items',
@@ -198,7 +173,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/related-items',
       path: 'product-data/related-items',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'product-data/related-items/relate-items',
@@ -206,7 +180,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/related-items',
       path: 'product-data/related-items/relate-items',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'product-data/approvals/items-to-approve',
@@ -214,7 +187,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/approvals',
       path: 'product-data/approvals',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'product-data/approvals/approve-an-item',
@@ -223,7 +195,6 @@ export const blocks: AreaBlocks = {
       path: 'product-data/approvals/approve-an-item',
       about: 'items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'product-data/duplicates/possible-duplicates',
@@ -231,7 +202,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/duplicates',
       path: 'product-data/duplicates',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'product-data/duplicates/merge-items',
@@ -239,7 +209,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/duplicates',
       path: 'product-data/duplicates/merge-items',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'product-data/outlets/where-items-appear',
@@ -247,7 +216,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/outlets',
       path: 'product-data/outlets',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'product-data/outlets/outlet-rules',
@@ -255,7 +223,6 @@ export const blocks: AreaBlocks = {
       module: 'product-data/outlets',
       path: 'product-data/outlets/outlet-rules',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -263,51 +230,48 @@ export const blocks: AreaBlocks = {
       name: 'product-data/today/completeness-of-products',
       label: 'Completeness of products',
       module: 'product-data/today',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'product-data/items/recently-changed-items',
       label: 'Recently changed items',
       module: 'product-data/items',
-      designs: ['rows', 'cards'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'product-data/missing-details/missing-details',
       label: 'Missing details',
       module: 'product-data/missing-details',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'product-data/translations/translation-progress',
       label: 'Translation progress',
       module: 'product-data/translations',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'product-data/pictures/items-without-pictures',
       label: 'Items without pictures',
       module: 'product-data/pictures',
-      designs: ['cards', 'compact-rows'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'product-data/approvals/items-to-approve',
       label: 'Items to approve',
       module: 'product-data/approvals',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'product-data/outlets/outlet-errors',
       label: 'Outlet errors',
       module: 'product-data/outlets',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'product-data/today/completeness-of-products': () =>
+      import(
+        '@marketplace/product-data/today/widget-completeness-of-products'
+      ).then((m) => m.completenessOfProductsSettings),
+  },
 };

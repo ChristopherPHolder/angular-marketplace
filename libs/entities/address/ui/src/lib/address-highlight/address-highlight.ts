@@ -3,7 +3,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Address, addressLines } from '@marketplace/entities/address/model';
 
-/** What people look for in an address. Every larger view has it in it. */
+/** What people look for in an address. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-address-highlight',
   imports: [Icon, TextPipe],

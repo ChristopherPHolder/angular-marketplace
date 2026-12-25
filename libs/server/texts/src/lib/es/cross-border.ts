@@ -19,7 +19,11 @@ export const crossBorder: Words = {
   'Firm name': 'Nombre de la empresa',
   Instruction: 'Instrucción',
   'No brokers yet': 'Todavía no hay agentes',
+  'Open the entry': 'Abrir la entrada',
+  'Open the proof': 'Abrir la prueba',
+  'Open the rule': 'Abrir la regla',
   Partner: 'Socio',
+  'Read the restriction': 'Leer la restricción',
   'Send broker instructions': 'Enviar instrucciones al agente',
   'Send the appointment': 'Enviar el nombramiento',
   'Send them': 'Enviarlas',
@@ -76,7 +80,6 @@ export const crossBorder: Words = {
   'Simulate a landed cost': 'Simular el coste en destino',
   'The rate is drafted for checking.':
     'El tipo está en borrador para revisarlo.',
-  'The rate, its source and since when.': 'El tipo, su fuente y desde cuándo.',
   'This is the price at the door.': 'Este es el precio puesto en la puerta.',
   'To country': 'País de destino',
   'Unclassified goods': 'Mercancías sin clasificar',
@@ -88,8 +91,6 @@ export const crossBorder: Words = {
   'A currency moved more than usual. Check the open amounts.':
     'Una divisa se ha movido más de lo habitual. Revisa los importes pendientes.',
   'Agreed rate': 'Tipo acordado',
-  'Amount, rate then, rate now and the difference.':
-    'Importe, tipo de entonces, tipo actual y la diferencia.',
   Bank: 'Banco',
   'Choose what sellers are paid in.':
     'Elige en qué divisa cobran los vendedores.',
@@ -126,7 +127,6 @@ export const crossBorder: Words = {
   'Expected orders per month': 'Pedidos previstos al mes',
   'High returns': 'Muchas devoluciones',
   'Markets ready': 'Mercados listos',
-  'More markets': 'Más mercados',
   'New restrictions': 'Restricciones nuevas',
   'No countries yet': 'Todavía no hay países',
   'No new orders are taken for that country.':
@@ -210,8 +210,6 @@ export const crossBorder: Words = {
     'El método se muestra tras un pago de prueba.',
   'Volume per method': 'Volumen por método',
   'What each country can use.': 'Qué puede usar cada país.',
-  'Where it is offered, what it costs and how often it works.':
-    'Dónde se ofrece, cuánto cuesta y con qué frecuencia funciona.',
   'Which methods go through, and which fail.':
     'Qué métodos funcionan y cuáles fallan.',
   'Assess a new market': 'Evaluar un mercado nuevo',
@@ -225,7 +223,6 @@ export const crossBorder: Words = {
   'Local selling rules': 'Normas locales de venta',
   'Look at it again': 'Volver a revisar',
   'Markets and their owners': 'Mercados y sus responsables',
-  'More policies': 'Más políticas',
   'Next deadline': 'Próximo plazo',
   'No deadline ahead': 'No hay plazos a la vista',
   'No gaps are open': 'No hay carencias abiertas',
@@ -235,7 +232,6 @@ export const crossBorder: Words = {
   'The checklist is being worked through.':
     'Se está repasando la lista de comprobación.',
   'The rule is noted for review.': 'La norma queda anotada para revisión.',
-  'We couldn’t load the policies': 'No hemos podido cargar las políticas',
   'What each country asks of a seller.':
     'Lo que cada país exige a un vendedor.',
   'What it requires': 'Lo que exige',
@@ -345,8 +341,6 @@ export const crossBorder: Words = {
   'Test a conversion': 'Probar una conversión',
   'The chart shows on matching listings.':
     'La tabla aparece en los anuncios que correspondan.',
-  'The rows of sizes, and where they apply.':
-    'Las filas de tallas y dónde se aplican.',
   'This is what a buyer would see.': 'Esto es lo que vería un comprador.',
   'To system': 'Sistema de destino',
   'Try one size before buyers do.':

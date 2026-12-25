@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readReportButtonOptions } from './report-button-options';
 
 /** What the studio asks about “Report button”. */
-export const reportbuttonSettings = widgetSettings(readReportButtonOptions, [
+export const reportButtonSettings = widgetSettings(readReportButtonOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'whenEmpty',

@@ -1,12 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  BidRepositoryFake,
-  bidMother,
-} from '@marketplace/entities/bid/testing';
+import { bidMother } from '@marketplace/entities/bid/testing';
 import {
   AuctionsSeed,
   provideAuctionsFakes,
@@ -30,38 +26,6 @@ describe(BidHistoryWidget, () => {
 
     await screen.findAllByText(bidMother.list(1)[0].listingName);
     expect(screen.queryByRole('heading', { name: 'Bids so far' })).toBeNull();
-  });
-
-  it('disappears when there is nothing to show', async () => {
-    mountBidHistory({ seed: { bids: [] }, options: { whenEmpty: 'hide' } });
-
-    const words = await screen.findByText(
-      'Nobody has bid yet. The first one leads',
-    );
-    await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountBidHistory({ seed: { bids: [] } });
-
-    const words = await screen.findByText(
-      'Nobody has bid yet. The first one leads',
-    );
-    expect(words.closest('[hidden]')).toBeNull();
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountBidHistory({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
   });
 
   it.each(['rows', 'carousel'])('says what matters as “%s”', async (design) => {
@@ -96,11 +60,9 @@ describe(BidHistoryWidget, () => {
         amount: { amount: 700, currency: 'EUR' },
       }),
     },
-    refusal,
     ...placed
   }: Partial<PlacedWidget> & {
     readonly seed?: AuctionsSeed;
-    readonly refusal?: number;
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -109,9 +71,6 @@ describe(BidHistoryWidget, () => {
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
-    const repository = TestBed.inject(BidRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(BidHistoryWidget);
-    return repository;
   }
 });

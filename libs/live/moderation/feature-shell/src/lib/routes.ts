@@ -1,29 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ModerationStore } from '@marketplace/live/moderation/data-access';
+import { ABUSE_REPORT_VIEWS } from '@marketplace/entities/abuse-report/ui';
 
-/**
- * Keeping the chat friendly.
- * Only for people with `live.moderation.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Keeping the chat friendly. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('live/moderation'),
-      permissionGuard('live.moderation.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Show moderation',
-        resolve: { page: pageLayout('live/moderation/show-moderation') },
-        loadComponent: async () =>
-          (await import('@marketplace/live/moderation/feature-show-moderation'))
-            .ShowModerationPage,
-      },
-    ],
+    domain: 'live/moderation',
+    access: 'permission',
+    store: ModerationStore,
+    views: ABUSE_REPORT_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'show-moderation',
+      title: 'Show moderation',
+      intro: 'Reports from the chat, and what was done about them.',
+    },
+  ],
+);

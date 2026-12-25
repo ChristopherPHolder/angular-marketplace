@@ -8,6 +8,11 @@ import { WrittenRangePipe } from '../written-range-pipe';
   selector: 'field-number-range-display',
   imports: [WrittenRangePipe],
   template: ` {{ value() | writtenRange: attribute() }} `,
+  styles: `
+    :host {
+      font-variant-numeric: tabular-nums;
+    }
+  `,
 })
 export class NumberRangeDisplay {
   readonly attribute = input.required<AttributeDefinition>();

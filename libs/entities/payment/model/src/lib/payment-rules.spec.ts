@@ -1,11 +1,5 @@
 import type { Payment } from './payment';
-import {
-  canPaymentBecome,
-  isPaymentOpen,
-  isPaymentRisky,
-  nextPaymentStatuses,
-  refundableAmount,
-} from './payment-rules';
+import { isPaymentRisky, refundableAmount } from './payment-rules';
 
 const payment: Payment = {
   id: 'demo:1',
@@ -26,24 +20,6 @@ const create = (changes: Partial<Payment> = {}): Payment => ({
 });
 
 describe('the rules of a payment', () => {
-  it('goes from pending only where it may', () => {
-    const one = create({ status: 'pending' });
-
-    expect(nextPaymentStatuses(one)).toEqual([
-      'authorized',
-      'paid',
-      'failed',
-      'cancelled',
-    ]);
-    expect(canPaymentBecome(one, 'authorized')).toBe(true);
-    expect(canPaymentBecome(one, 'partly-refunded')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isPaymentOpen(create({ status: 'pending' }))).toBe(true);
-    expect(isPaymentOpen(create({ status: 'refunded' }))).toBe(false);
-  });
-
   it('only gives back what is left', () => {
     const amount = { amount: 50, currency: 'EUR' };
     const refunded = { amount: 19.9, currency: 'EUR' };

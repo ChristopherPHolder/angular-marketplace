@@ -1,80 +1,140 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { ORDER_VIEWS } from '@marketplace/entities/order/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PreordersStore } from '@marketplace/fulfilment/preorders/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
 
-/**
- * Selling what hasn’t arrived yet.
- * Only for people with `fulfilment.preorders.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Selling what hasn’t arrived yet. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('fulfilment/preorders'),
-      permissionGuard('fulfilment.preorders.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Preorder campaigns',
-        resolve: {
-          page: pageLayout('fulfilment/preorders/preorder-campaigns'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fulfilment/preorders/feature-preorder-campaigns'
-            )
-          ).PreorderCampaignsPage,
-      },
-      {
-        path: 'preorder-campaign/:id',
-        title: 'Preorder campaign',
-        resolve: { page: pageLayout('fulfilment/preorders/preorder-campaign') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fulfilment/preorders/feature-preorder-campaign'
-            )
-          ).PreorderCampaignPage,
-      },
-      {
-        path: 'open-a-preorder',
-        title: 'Open a preorder',
-        resolve: { page: pageLayout('fulfilment/preorders/open-a-preorder') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fulfilment/preorders/feature-open-a-preorder'
-            )
-          ).OpenAPreorderPage,
-      },
-      {
-        path: 'preorder-demand',
-        title: 'Preorder demand',
-        resolve: { page: pageLayout('fulfilment/preorders/preorder-demand') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fulfilment/preorders/feature-preorder-demand'
-            )
-          ).PreorderDemandPage,
-      },
-      {
-        path: 'allocate-arriving-stock',
-        title: 'Allocate arriving stock',
-        resolve: {
-          page: pageLayout('fulfilment/preorders/allocate-arriving-stock'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fulfilment/preorders/feature-allocate-arriving-stock'
-            )
-          ).AllocateArrivingStockPage,
-      },
-    ],
+    domain: 'fulfilment/preorders',
+    access: 'permission',
+    store: PreordersStore,
+    views: ITEM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'preorder-campaigns',
+      title: 'Preorder campaigns',
+      intro: 'Goods people can order ahead.',
+      views: ORDER_VIEWS,
+      all: 'orders',
+    },
+    {
+      page: 'detail',
+      name: 'preorder-campaign',
+      title: 'Preorder campaign',
+    },
+    {
+      page: 'ask',
+      name: 'open-a-preorder',
+      title: 'Open a preorder',
+      intro: 'Sell ahead, without promising more than will come.',
+      submit: 'Open it',
+      done: 'Customers can order from the start day.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Goods',
+          schema: {
+            fields: [
+              {
+                name: 'itemNumber',
+                label: 'Item number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'piecesExpected',
+                label: 'Pieces expected',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 100000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Dates',
+          schema: {
+            fields: [
+              {
+                name: 'ordersOpen',
+                label: 'Orders open',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'goodsArrive',
+                label: 'Goods arrive',
+                type: 'date',
+                required: true,
+              },
+              { name: 'takeDeposit', label: 'Take a deposit', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'preorder-demand',
+      title: 'Preorder demand',
+      intro: 'Orders against expected supply.',
+      views: ORDER_VIEWS,
+      all: 'orders',
+    },
+    {
+      page: 'ask',
+      name: 'allocate-arriving-stock',
+      title: 'Allocate arriving stock',
+      intro: 'Decide who is served first when the truck is short.',
+      submit: 'Allocate',
+      done: 'The arriving pieces are assigned.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Arrival',
+          schema: {
+            fields: [
+              {
+                name: 'itemNumber',
+                label: 'Item number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'piecesArrived',
+                label: 'Pieces arrived',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 100000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Order',
+          schema: {
+            fields: [
+              {
+                name: 'serveFirst',
+                label: 'Serve first',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Earliest orders',
+                  'Loyalty members',
+                  'Largest orders',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

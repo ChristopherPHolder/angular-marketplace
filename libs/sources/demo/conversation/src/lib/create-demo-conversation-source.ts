@@ -1,25 +1,21 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Conversation,
+  CONVERSATION_KIND,
+  ConversationDraft,
+} from '@marketplace/entities/conversation/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { ConversationSource } from '@marketplace/entities/conversation/contract';
-import {
-  Conversation,
-  ConversationDraft,
-  canConversationBecome,
-  conversationTitle,
-  selectConversations,
-} from '@marketplace/entities/conversation/model';
-
 import { ConversationRecord, makeConversations } from './make-conversations';
 
 /** Conversations that live in memory. What people change stays until the server stops. */
 export function createDemoConversationSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): ConversationSource {
+): DataSource<Conversation, ConversationDraft> {
   const demo = connection.market(market);
 
   const settle = (item: ConversationRecord): Conversation => ({
@@ -35,19 +31,12 @@ export function createDemoConversationSource(
     })),
     lastMessageAt: item.messages.at(-1)?.sentAt ?? demo.at(0),
   });
-  const table = demo.table<Conversation>(
-    'conversation',
-    conversationTitle,
-    (start, chance) => makeConversations(start, chance).map(settle),
-  );
+  const table = demo.tableOf(CONVERSATION_KIND, makeConversations, settle);
 
   return demoSource<Conversation, ConversationDraft, ConversationRecord>({
-    label: 'conversation',
+    kind: CONVERSATION_KIND,
     table,
-    select: selectConversations,
     begin: (draft, id) => ({ status: 'open', unread: 0, ...draft, id }),
     settle,
-
-    canBecome: canConversationBecome,
   });
 }

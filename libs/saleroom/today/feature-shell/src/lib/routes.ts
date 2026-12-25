@@ -1,29 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TodayStore } from '@marketplace/saleroom/today/data-access';
+import { LOT_VIEWS } from '@marketplace/entities/lot/ui';
 
-/**
- * The saleroom today.
- * Only for people with `saleroom.today.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The saleroom today. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('saleroom/today'),
-      permissionGuard('saleroom.today.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Saleroom today',
-        resolve: { page: pageLayout('saleroom/today/saleroom-today') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/today/feature-saleroom-today'))
-            .SaleroomTodayPage,
-      },
-    ],
+    domain: 'saleroom/today',
+    access: 'permission',
+    store: TodayStore,
+    views: LOT_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'saleroom-today',
+      title: 'Saleroom today',
+      intro: 'The next sale, and what is not ready for it yet.',
+      notes: [
+        {
+          heading: 'The evening before',
+          text: 'Check that every lot has a picture and every bidder is approved.',
+        },
+      ],
+    },
+  ],
+);

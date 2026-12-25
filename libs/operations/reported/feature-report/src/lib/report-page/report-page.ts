@@ -3,6 +3,7 @@ import { RecordHistory } from '@marketplace/core/activity/ui';
 import { RecordFields } from '@marketplace/core/activity/util';
 import { ErrorMessage, LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
@@ -15,8 +16,10 @@ import {
 } from '@marketplace/core/processes/ui';
 import { Session } from '@marketplace/core/session/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { ABUSE_REPORT_STATUSES } from '@marketplace/entities/abuse-report/model';
-import { AbuseReportLabel } from '@marketplace/entities/abuse-report/ui';
+import {
+  ABUSE_REPORT_KIND,
+  ABUSE_REPORT_STATUSES,
+} from '@marketplace/entities/abuse-report/model';
 import { ReportedStore } from '@marketplace/operations/reported/data-access';
 import {
   Measure,
@@ -37,9 +40,9 @@ const LABELS: Readonly<Record<Measure, string>> = {
 @Component({
   selector: 'operations-report-page',
   imports: [
-    AbuseReportLabel,
     DecisionForm,
     ErrorMessage,
+    KindLabel,
     LoadFailure,
     LoadingState,
     PageLayout,
@@ -55,6 +58,7 @@ const LABELS: Readonly<Record<Measure, string>> = {
   styleUrl: './report-page.scss',
 })
 export class ReportPage {
+  protected readonly abuseReportKind = ABUSE_REPORT_KIND;
   private readonly store = inject(ReportedStore);
   private readonly session = inject(Session);
   private readonly permissions = inject(Permissions);

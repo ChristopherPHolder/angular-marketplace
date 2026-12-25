@@ -1,29 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BudgetsStore } from '@marketplace/advertising/budgets/data-access';
+import { CAMPAIGN_VIEWS } from '@marketplace/entities/campaign/ui';
 
-/**
- * What ads may cost.
- * Only for people with `advertising.budgets.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What ads may cost. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('advertising/budgets'),
-      permissionGuard('advertising.budgets.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Budgets',
-        resolve: { page: pageLayout('advertising/budgets/budgets') },
-        loadComponent: async () =>
-          (await import('@marketplace/advertising/budgets/feature-budgets'))
-            .BudgetsPage,
-      },
-    ],
+    domain: 'advertising/budgets',
+    access: 'permission',
+    store: BudgetsStore,
+    views: CAMPAIGN_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'budgets',
+      title: 'Budgets',
+      intro: 'How much is left, and how long it lasts.',
+    },
+  ],
+);

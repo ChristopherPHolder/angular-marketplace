@@ -1,28 +1,13 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * What something is worth.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What something is worth. */
+export const routes = pagesOf({ domain: 'services/valuation' }, [
   {
-    path: '',
-    canMatch: [moduleGuard('services/valuation')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Value my item',
-        resolve: { page: pageLayout('services/valuation/value-my-item') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/services/valuation/feature-value-my-item'
-            )
-          ).ValueMyItemPage,
-      },
-    ],
+    page: 'own',
+    name: 'value-my-item',
+    title: 'Value my item',
+    load: async () =>
+      (await import('@marketplace/services/valuation/feature-value-my-item'))
+        .ValueMyItemPage,
   },
-];
+]);

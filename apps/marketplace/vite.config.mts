@@ -10,7 +10,7 @@ export default defineConfig({
   root: app,
   cacheDir: join(workspace, 'node_modules/.vite/marketplace'),
   build: { outDir: out, emptyOutDir: true },
-  // Where `server.ts` and the Angular CLI have it. The plugin says `client`.
+  // Where `server.ts` looks for it. The plugin says `client`.
   environments: {
     client: { build: { outDir: join(out, 'browser') } },
   },

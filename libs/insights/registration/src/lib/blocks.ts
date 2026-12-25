@@ -9,15 +9,12 @@ export const blocks: AreaBlocks = {
       area: 'insights',
       about: 'How a seller is doing, in one page.',
       uses: ['insights/visibility', 'insights/traffic', 'insights/revenue'],
-      isAlwaysOn: false,
     },
     {
       name: 'insights/visibility',
       label: 'Visibility',
       area: 'insights',
       about: 'How often listings are seen.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insights/search-terms',
@@ -25,23 +22,18 @@ export const blocks: AreaBlocks = {
       area: 'insights',
       about: 'What people typed before they came.',
       uses: ['insights/visibility'],
-      isAlwaysOn: false,
     },
     {
       name: 'insights/traffic',
       label: 'Traffic',
       area: 'insights',
       about: 'Who comes by.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insights/engagement',
       label: 'Engagement',
       area: 'insights',
       about: 'What people do on a listing.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insights/conversion',
@@ -49,23 +41,18 @@ export const blocks: AreaBlocks = {
       area: 'insights',
       about: 'How many visitors buy.',
       uses: ['insights/traffic'],
-      isAlwaysOn: false,
     },
     {
       name: 'insights/revenue',
       label: 'Revenue',
       area: 'insights',
       about: 'What comes in.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insights/customers',
       label: 'Customers',
       area: 'insights',
       about: 'Who buys.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'insights/benchmarks',
@@ -73,7 +60,6 @@ export const blocks: AreaBlocks = {
       area: 'insights',
       about: 'How a seller compares.',
       uses: ['insights/visibility', 'insights/revenue'],
-      isAlwaysOn: false,
     },
     {
       name: 'insights/ad-impact',
@@ -81,7 +67,6 @@ export const blocks: AreaBlocks = {
       area: 'insights',
       about: 'What ads bring.',
       uses: ['insights/visibility', 'insights/conversion'],
-      isAlwaysOn: false,
     },
     {
       name: 'insights/forecasts',
@@ -89,7 +74,6 @@ export const blocks: AreaBlocks = {
       area: 'insights',
       about: 'What people will want next.',
       uses: ['insights/revenue'],
-      isAlwaysOn: false,
     },
     {
       name: 'insights/alerts',
@@ -97,15 +81,12 @@ export const blocks: AreaBlocks = {
       area: 'insights',
       about: 'Being told when a number moves.',
       uses: ['insights/visibility', 'insights/traffic'],
-      isAlwaysOn: false,
     },
     {
       name: 'insights/exports',
       label: 'Exports',
       area: 'insights',
       about: 'Numbers to take away.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -115,7 +96,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/summary',
       path: 'insights/summary',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/visibility/visibility',
@@ -123,7 +103,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/visibility',
       path: 'insights/visibility',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/visibility/listing-visibility',
@@ -132,7 +111,6 @@ export const blocks: AreaBlocks = {
       path: 'insights/visibility/listing-visibility',
       about: 'listings',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/search-terms/search-terms',
@@ -140,7 +118,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/search-terms',
       path: 'insights/search-terms',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/search-terms/search-term',
@@ -149,7 +126,6 @@ export const blocks: AreaBlocks = {
       path: 'insights/search-terms/search-term',
       about: 'metrics',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/traffic/traffic',
@@ -157,7 +133,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/traffic',
       path: 'insights/traffic',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/traffic/traffic-sources',
@@ -165,7 +140,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/traffic',
       path: 'insights/traffic/traffic-sources',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/engagement/engagement',
@@ -173,7 +147,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/engagement',
       path: 'insights/engagement',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/conversion/sales-funnel',
@@ -181,7 +154,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/conversion',
       path: 'insights/conversion',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/conversion/drop-off',
@@ -189,7 +161,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/conversion',
       path: 'insights/conversion/drop-off',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/revenue/revenue',
@@ -197,7 +168,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/revenue',
       path: 'insights/revenue',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/revenue/revenue-by-listing',
@@ -205,7 +175,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/revenue',
       path: 'insights/revenue/revenue-by-listing',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/customers/customers',
@@ -213,7 +182,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/customers',
       path: 'insights/customers',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/customers/repeat-buyers',
@@ -221,7 +189,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/customers',
       path: 'insights/customers/repeat-buyers',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/benchmarks/compare-with-similar-sellers',
@@ -229,7 +196,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/benchmarks',
       path: 'insights/benchmarks',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/benchmarks/price-position',
@@ -237,7 +203,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/benchmarks',
       path: 'insights/benchmarks/price-position',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/ad-impact/ad-impact',
@@ -245,7 +210,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/ad-impact',
       path: 'insights/ad-impact',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/forecasts/demand-forecast',
@@ -253,7 +217,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/forecasts',
       path: 'insights/forecasts',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/alerts/insight-alerts',
@@ -261,7 +224,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/alerts',
       path: 'insights/alerts',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/alerts/create-an-alert',
@@ -269,7 +231,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/alerts',
       path: 'insights/alerts/create-an-alert',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/exports/exports',
@@ -277,7 +238,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/exports',
       path: 'insights/exports',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'insights/exports/scheduled-exports',
@@ -285,7 +245,6 @@ export const blocks: AreaBlocks = {
       module: 'insights/exports',
       path: 'insights/exports/scheduled-exports',
       kind: 'workspace',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -293,121 +252,150 @@ export const blocks: AreaBlocks = {
       name: 'insights/summary/performance-score',
       label: 'Performance score',
       module: 'insights/summary',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/summary/what-changed',
       label: 'What changed',
       module: 'insights/summary',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/visibility/impressions-chart',
       label: 'Impressions chart',
       module: 'insights/visibility',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/visibility/search-position',
       label: 'Search position',
       module: 'insights/visibility',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/visibility/visibility-tips',
       label: 'Visibility tips',
       module: 'insights/visibility',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/topics',
     },
     {
       name: 'insights/search-terms/top-search-terms',
       label: 'Top search terms',
       module: 'insights/search-terms',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/search-terms/missed-searches',
       label: 'Missed searches',
       module: 'insights/search-terms',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/traffic/views-chart',
       label: 'Views chart',
       module: 'insights/traffic',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/engagement/favourites-trend',
       label: 'Favourites trend',
       module: 'insights/engagement',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/conversion/conversion-chart',
       label: 'Conversion chart',
       module: 'insights/conversion',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/revenue/revenue-chart',
       label: 'Revenue chart',
       module: 'insights/revenue',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/revenue/best-sellers',
       label: 'Best sellers',
       module: 'insights/revenue',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/customers/buyer-map',
       label: 'Buyer map',
       module: 'insights/customers',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/benchmarks/benchmark-card',
       label: 'Benchmark card',
       module: 'insights/benchmarks',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/ad-impact/ad-contribution',
       label: 'Ad contribution',
       module: 'insights/ad-impact',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/forecasts/demand-chart',
       label: 'Demand chart',
       module: 'insights/forecasts',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'insights/alerts/latest-insight-alerts',
       label: 'Latest insight alerts',
       module: 'insights/alerts',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'insights/summary/performance-score': () =>
+      import('@marketplace/insights/summary/widget-performance-score').then(
+        (m) => m.performanceScoreSettings,
+      ),
+    'insights/summary/what-changed': () =>
+      import('@marketplace/insights/summary/widget-what-changed').then(
+        (m) => m.whatChangedSettings,
+      ),
+    'insights/visibility/impressions-chart': () =>
+      import('@marketplace/insights/visibility/widget-impressions-chart').then(
+        (m) => m.impressionsChartSettings,
+      ),
+    'insights/visibility/search-position': () =>
+      import('@marketplace/insights/visibility/widget-search-position').then(
+        (m) => m.searchPositionSettings,
+      ),
+    'insights/search-terms/top-search-terms': () =>
+      import('@marketplace/insights/search-terms/widget-top-search-terms').then(
+        (m) => m.topSearchTermsSettings,
+      ),
+    'insights/search-terms/missed-searches': () =>
+      import('@marketplace/insights/search-terms/widget-missed-searches').then(
+        (m) => m.missedSearchesSettings,
+      ),
+    'insights/traffic/views-chart': () =>
+      import('@marketplace/insights/traffic/widget-views-chart').then(
+        (m) => m.viewsChartSettings,
+      ),
+    'insights/engagement/favourites-trend': () =>
+      import('@marketplace/insights/engagement/widget-favourites-trend').then(
+        (m) => m.favouritesTrendSettings,
+      ),
+    'insights/conversion/conversion-chart': () =>
+      import('@marketplace/insights/conversion/widget-conversion-chart').then(
+        (m) => m.conversionChartSettings,
+      ),
+    'insights/revenue/revenue-chart': () =>
+      import('@marketplace/insights/revenue/widget-revenue-chart').then(
+        (m) => m.revenueChartSettings,
+      ),
+    'insights/revenue/best-sellers': () =>
+      import('@marketplace/insights/revenue/widget-best-sellers').then(
+        (m) => m.bestSellersSettings,
+      ),
+    'insights/customers/buyer-map': () =>
+      import('@marketplace/insights/customers/widget-buyer-map').then(
+        (m) => m.buyerMapSettings,
+      ),
+    'insights/benchmarks/benchmark-card': () =>
+      import('@marketplace/insights/benchmarks/widget-benchmark-card').then(
+        (m) => m.benchmarkCardSettings,
+      ),
+    'insights/ad-impact/ad-contribution': () =>
+      import('@marketplace/insights/ad-impact/widget-ad-contribution').then(
+        (m) => m.adContributionSettings,
+      ),
+    'insights/forecasts/demand-chart': () =>
+      import('@marketplace/insights/forecasts/widget-demand-chart').then(
+        (m) => m.demandChartSettings,
+      ),
+  },
 };

@@ -5,7 +5,7 @@ import {
   provideEnvironmentInitializer,
 } from '@angular/core';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import { Article } from '@marketplace/entities/article/model';
@@ -39,23 +39,12 @@ export function provideResponsibilityFakes(
     provideMarket({ market: 'wheels', name: 'Wheels' }),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
     provideMetricRepositoryFake(),
     provideArticleRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(MetricRepositoryFake).setMetrics(
-        seed.metrics ?? metricMother.list(5),
-      );
-      inject(ArticleRepositoryFake).setArticles(
-        seed.articles ?? articleMother.list(5),
-      );
+      inject(MetricRepositoryFake).set(seed.metrics ?? metricMother.list(5));
+      inject(ArticleRepositoryFake).set(seed.articles ?? articleMother.list(5));
     }),
   ]);
 }

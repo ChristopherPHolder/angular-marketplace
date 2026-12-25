@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readAdContributionOptions } from './ad-contribution-options';
 
 /** What the studio asks about “Ad contribution”. */
-export const adcontributionSettings = widgetSettings(
+export const adContributionSettings = widgetSettings(
   readAdContributionOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

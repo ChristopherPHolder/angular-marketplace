@@ -38,7 +38,7 @@ describe(PriceSuggestionsPage, () => {
     expect(await screen.findByText('Prices changed: 1')).toBeInstanceOf(
       HTMLElement,
     );
-    expect(fake.getListings()).toMatchObject([
+    expect(fake.all()).toMatchObject([
       { price: { amount: 93 }, previousPrice: { amount: 115 } },
     ]);
   });
@@ -52,7 +52,7 @@ describe(PriceSuggestionsPage, () => {
     await press('Change the price of Harbour lamp');
 
     await expect
-      .poll(() => fake.getListings())
+      .poll(() => fake.all())
       .toMatchObject([{ price: { amount: 99 } }]);
   });
 

@@ -1,10 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
 import { Score } from '@marketplace/core/charts/ui';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { PlacesStore } from '@marketplace/warehouse/places/data-access';
 import { FreeSpaceOptions, readFreeSpaceOptions } from '../free-space-options';
 import { FreeSpacePart } from '../free-space-part';
@@ -12,46 +10,32 @@ import { FreeSpacePart } from '../free-space-part';
 /** How much room is left, place by place. */
 @Component({
   selector: 'warehouse-free-space-widget',
-  imports: [EmptyState, ErrorMessage, LoadingState, Score, TextPipe],
-  template: `@if (storagePlaces.hasValue()) {
-      @if (!parts().length) {
-        <ds-empty-state
-          [heading]="'No storage places are set up yet' | text"
-          [level]="3"
-        />
-      } @else {
-        @if (!label) {
-          <h2>{{ options.title | text }}</h2>
-        }
+  imports: [Score, TextPipe, WidgetFrame],
+  template: `
+    <core-widget-frame
+      [of]="storagePlaces"
+      [heading]="label ? '' : options.title"
+      [isEmpty]="!parts().length"
+      empty="No storage places are set up yet"
+      [whenEmpty]="options.whenEmpty"
+      failure="We couldn’t load the storage places"
+      like="row"
+    >
+      <ng-template>
         <core-score
           [label]="options.title | text"
           [score]="score()"
           [verdict]="verdict()"
           [parts]="parts()"
         />
-      }
-    } @else if (storagePlaces.error()) {
-      <core-error-message
-        message="We couldn’t load the storage places"
-        (retry)="storagePlaces.reload()"
-      />
-    } @else {
-      <ds-loading-state like="row" [label]="'Loading' | text" />
-    }`,
+      </ng-template>
+    </core-widget-frame>
+  `,
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((storagePlaces.hasValue() && !parts().length))`,
-  },
 })
 export class FreeSpaceWidget {
   private readonly widget = injectWidget<FreeSpaceOptions>();

@@ -73,9 +73,9 @@ export function provideDisputesFakes({
     provideShipmentRepositoryFake(),
     provideEnvironmentInitializer(() => {
       const kept = inject(ClaimRepositoryFake);
-      kept.setClaims(claims);
-      inject(OrderRepositoryFake).setOrders(orders);
-      inject(ShipmentRepositoryFake).setShipments(shipments);
+      kept.set(claims);
+      inject(OrderRepositoryFake).set(orders);
+      inject(ShipmentRepositoryFake).set(shipments);
       const api = inject(ApiClientFake);
       api.onGet(DISPUTE_RULES_PATH, rules ?? {});
       api.onPut(DISPUTE_RULES_PATH, ({ body }: { body: unknown }) => body);

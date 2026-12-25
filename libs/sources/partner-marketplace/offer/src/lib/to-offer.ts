@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   PartnerBid,
   PartnerBidInput,
   fromOwnId,
-  ourWord,
   toOwnId,
   fromDecimal,
   toDecimal,

@@ -1,0 +1,36 @@
+<core-widget-frame [heading]="label ? '' : options.title"
+  ><ng-template
+    ><div class="count">
+      <ds-progress
+        [label]="options.title | text"
+        [value]="done()"
+        [max]="things().length"
+      />
+      <span>{{
+        '{done} of {total}' | text: { done: done(), total: things().length }
+      }}</span>
+    </div>
+    <ul>
+      @for (thing of things(); track thing.name) {
+        <li [class.there]="thing.there">
+          @if (options.canTick) {
+            <ds-checkbox
+              [checked]="thing.there"
+              (checkedChange)="toggle(thing.name)"
+              >{{ thing.name | text }}</ds-checkbox
+            >
+          } @else {
+            <ds-icon
+              [name]="thing.there ? 'check' : 'close'"
+              [label]="(thing.there ? options.there : options.missing) | text"
+            />
+            {{ thing.name | text }}
+          }
+          @if (thing.text) {
+            <small>{{ thing.text | text }}</small>
+          }
+        </li>
+      }
+    </ul>
+  </ng-template></core-widget-frame
+>

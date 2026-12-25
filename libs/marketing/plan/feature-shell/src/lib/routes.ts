@@ -1,40 +1,39 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PlanStore } from '@marketplace/marketing/plan/data-access';
+import { MARKETING_CAMPAIGN_VIEWS } from '@marketplace/entities/marketing-campaign/ui';
 
-/**
- * The year of the marketing team, in time and in money.
- * Only for people with `marketing.plan.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The year of the marketing team, in time and in money. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('marketing/plan'),
-      permissionGuard('marketing.plan.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Marketing calendar',
-        resolve: { page: pageLayout('marketing/plan/marketing-calendar') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/marketing/plan/feature-marketing-calendar'
-            )
-          ).MarketingCalendarPage,
-      },
-      {
-        path: 'marketing-budget',
-        title: 'Marketing budget',
-        resolve: { page: pageLayout('marketing/plan/marketing-budget') },
-        loadComponent: async () =>
-          (await import('@marketplace/marketing/plan/feature-marketing-budget'))
-            .MarketingBudgetPage,
-      },
-    ],
+    domain: 'marketing/plan',
+    access: 'permission',
+    store: PlanStore,
+    views: MARKETING_CAMPAIGN_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'marketing-calendar',
+      title: 'Marketing calendar',
+      intro: 'What runs now, and what comes next.',
+      notes: [
+        {
+          heading: 'Seasons',
+          text: 'Plan the big weeks two months ahead. Pictures and words take longer than you think.',
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'marketing-budget',
+      title: 'Marketing budget',
+      intro: 'What campaigns may spend, and what they have spent.',
+      notes: [
+        {
+          heading: 'Money left over',
+          text: 'What a campaign doesn’t spend goes back to the plan at the end of the month.',
+        },
+      ],
+    },
+  ],
+);

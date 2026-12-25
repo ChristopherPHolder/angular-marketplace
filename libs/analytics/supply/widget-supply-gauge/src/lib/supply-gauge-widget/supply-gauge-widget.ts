@@ -1,12 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
 import { SupplyStore } from '@marketplace/analytics/supply/data-access';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
 import { MetricTile } from '@marketplace/core/reporting/ui';
 import { metricFormat, rangeOf, toDay } from '@marketplace/core/reporting/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   SupplyGaugeOptions,
   readSupplyGaugeOptions,
@@ -15,25 +13,25 @@ import {
 /** How much new there is to buy. */
 @Component({
   selector: 'analytics-supply-gauge-widget',
-  imports: [ErrorMessage, LoadingState, MetricTile, TextPipe],
-  template: `@if (report.hasValue()) {
-      <core-metric-tile
-        [label]="options.title"
-        [report]="report.value()"
-        [format]="format()"
-      />
-    } @else if (report.error()) {
-      <core-error-message
-        message="We couldn’t count this"
-        (retry)="report.reload()"
-      />
-    } @else {
-      <ds-loading-state like="chart" [label]="'Loading' | text" />
-    }`,
+  imports: [MetricTile, WidgetFrame],
+  template: `
+    <core-widget-frame
+      [of]="report"
+      failure="We couldn’t count this"
+      like="chart"
+    >
+      <ng-template>
+        <core-metric-tile
+          [label]="options.title"
+          [report]="report.value()"
+          [format]="format()"
+        />
+      </ng-template>
+    </core-widget-frame>
+  `,
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
   `,
 })

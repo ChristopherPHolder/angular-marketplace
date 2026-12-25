@@ -1,3 +1,0 @@
-export type { ShipOnTimeOptions } from './lib/ship-on-time-options';
-export * from './lib/ship-on-time-widget/ship-on-time-widget';
-export * from './lib/ship-on-time-settings';

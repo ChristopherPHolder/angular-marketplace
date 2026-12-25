@@ -1,12 +1,13 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!way()) {
-    <ds-empty-state
-      [heading]="'This one is sold in another way' | text"
-      [level]="3"
-    />
-  } @else {
+<core-widget-frame
+  [of]="listing"
+  [isMissing]="!listingId"
+  [isEmpty]="!way()"
+  empty="This one is sold in another way"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="form"
+>
+  <ng-template>
     @if (ownPrice(); as own) {
       <p class="own-price">
         {{ own.label | text }}: <strong>{{ own.price | money }}</strong>
@@ -19,7 +20,7 @@
           #bar
           [picture]="picture()"
           [options]="options"
-          [listing]="priced() ?? listing.value()"
+          [listing]="priced() ?? listing.value()!"
           [way]="way()"
           [isAvailable]="isAvailable()"
           (pressed)="press(bar)"
@@ -31,8 +32,8 @@
           [picture]="picture()"
           [plain]="design === 'plain'"
           [options]="options"
-          [listing]="priced() ?? listing.value()"
-          [inStock]="listing.value().quantity"
+          [listing]="priced() ?? listing.value()!"
+          [inStock]="listing.value()!.quantity"
           [way]="way()"
           [isAvailable]="isAvailable()"
           [quantity]="quantity()"
@@ -41,12 +42,5 @@
         />
       }
     }
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="form" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

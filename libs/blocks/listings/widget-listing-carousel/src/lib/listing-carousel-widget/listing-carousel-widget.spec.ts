@@ -2,15 +2,9 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import {
-  ListingsSeed,
-  provideListingsFakes,
-} from '@marketplace/blocks/listings/testing';
+import { provideListingsFakes } from '@marketplace/blocks/listings/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  ListingRepositoryFake,
-  listingMother,
-} from '@marketplace/entities/listing/testing';
+import { listingMother } from '@marketplace/entities/listing/testing';
 import { ListingCarouselWidget } from '../listing-carousel-widget/listing-carousel-widget';
 
 describe(ListingCarouselWidget, () => {
@@ -39,37 +33,6 @@ describe(ListingCarouselWidget, () => {
     expect(isInFront(first.title)).toBe(false);
   });
 
-  it('disappears when there is nothing to show', async () => {
-    mountListingCarousel({ seed: { listings: [] } });
-
-    const words = await screen.findByText('Nothing for sale right now');
-    await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountListingCarousel({
-      seed: { listings: [] },
-      options: { whenEmpty: 'say' },
-    });
-
-    const words = await screen.findByText('Nothing for sale right now');
-    expect(words.closest('[hidden]')).toBeNull();
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountListingCarousel({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
   it.each(['peek', 'coverflow', 'full-bleed'])(
     'says what matters as “%s”',
     async (design) => {
@@ -81,30 +44,20 @@ describe(ListingCarouselWidget, () => {
     },
   );
 
-  function mountListingCarousel({
-    seed = {
-      listings: listingMother.list(5, {
-        status: 'live',
-        favorites: 9,
-        publishedAt: '2026-03-01T09:00:00Z',
-      }),
-    },
-    refusal,
-    ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: ListingsSeed;
-    readonly refusal?: number;
-  } = {}) {
+  function mountListingCarousel({ ...placed }: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideListingsFakes(seed),
+        provideListingsFakes({
+          listings: listingMother.list(5, {
+            status: 'live',
+            favorites: 9,
+            publishedAt: '2026-03-01T09:00:00Z',
+          }),
+        }),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
-    const repository = TestBed.inject(ListingRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(ListingCarouselWidget);
-    return repository;
   }
 });

@@ -9,7 +9,7 @@ import {
   ConfigurationLayer,
   Options,
 } from '@marketplace/core/configuration/util';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import {
   BrowserStorageFake,
   provideBrowserStorageFake,
@@ -82,14 +82,7 @@ export async function openOnListing(
     ],
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged this page, so it shows only its own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
   );
   const { routeNativeElement: host } = await RouterTestingHarness.create(
     `/page/${ID}${query}`,
@@ -140,7 +133,7 @@ function setUp(
     ],
   });
   const repository = TestBed.inject(ListingRepositoryFake);
-  repository.setListings([
+  repository.set([
     listingMother.build({
       type: 'thing',
       ...listing,

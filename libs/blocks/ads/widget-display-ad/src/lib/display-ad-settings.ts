@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readDisplayAdOptions } from './display-ad-options';
 
 /** What the studio asks about “Display ad”. */
-export const displayadSettings = widgetSettings(readDisplayAdOptions, [
+export const displayAdSettings = widgetSettings(readDisplayAdOptions, [
   {
     name: 'placement',
     label: 'Which campaigns, by the place they were booked for',

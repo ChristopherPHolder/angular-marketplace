@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readDeliveryEstimateOptions } from './delivery-estimate-options';
 
 /** What the studio asks about “Delivery estimate”. */
-export const deliveryestimateSettings = widgetSettings(
+export const deliveryEstimateSettings = widgetSettings(
   readDeliveryEstimateOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

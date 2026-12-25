@@ -1,85 +1,124 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { ORDER_VIEWS } from '@marketplace/entities/order/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ServiceLevelsStore } from '@marketplace/seller-success/service-levels/data-access';
+import { METRIC_VIEWS } from '@marketplace/entities/metric/ui';
 
-/**
- * Shipping and answering on time.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Shipping and answering on time. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('seller-success/service-levels'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Late orders report',
-        resolve: {
-          page: pageLayout('seller-success/service-levels/late-orders-report'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/service-levels/feature-late-orders-report'
-            )
-          ).LateOrdersReportPage,
-      },
-      {
-        path: 'order-breach/:id',
-        title: 'Order breach',
-        resolve: {
-          page: pageLayout('seller-success/service-levels/order-breach'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/service-levels/feature-order-breach'
-            )
-          ).OrderBreachPage,
-      },
-      {
-        path: 'explain-a-late-order',
-        title: 'Explain a late order',
-        resolve: {
-          page: pageLayout(
-            'seller-success/service-levels/explain-a-late-order',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/service-levels/feature-explain-a-late-order'
-            )
-          ).ExplainALateOrderPage,
-      },
-      {
-        path: 'service-levels',
-        title: 'Service levels',
-        resolve: {
-          page: pageLayout('seller-success/service-levels/service-levels'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/service-levels/feature-service-levels'
-            )
-          ).ServiceLevelsPage,
-      },
-      {
-        path: 'set-handling-times',
-        title: 'Set handling times',
-        resolve: {
-          page: pageLayout('seller-success/service-levels/set-handling-times'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/service-levels/feature-set-handling-times'
-            )
-          ).SetHandlingTimesPage,
-      },
-    ],
+    domain: 'seller-success/service-levels',
+    access: 'signed-in',
+    store: ServiceLevelsStore,
+    views: METRIC_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'late-orders-report',
+      title: 'Late orders report',
+      intro: 'Orders that missed their ship date.',
+      views: ORDER_VIEWS,
+      all: 'orders',
+    },
+    {
+      page: 'detail',
+      name: 'order-breach',
+      title: 'Order breach',
+      views: ORDER_VIEWS,
+      one: 'order',
+      all: 'orders',
+    },
+    {
+      page: 'ask',
+      name: 'explain-a-late-order',
+      title: 'Explain a late order',
+      intro: 'Tell us why an order was late.',
+      submit: 'Send the explanation',
+      done: 'Recorded. Good reasons are taken into account.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Why',
+          schema: {
+            fields: [
+              {
+                name: 'orderNumber',
+                label: 'Order number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Stock error',
+                  'Carrier delay',
+                  'Holiday',
+                  'Illness',
+                  'Other',
+                ]),
+              },
+              {
+                name: 'happened',
+                label: 'What happened?',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'service-levels',
+      title: 'Service levels',
+      intro: 'On-time shipping, response time and cancellations.',
+      notes: [
+        {
+          heading: 'Promise what you keep',
+          text: 'A longer handling time beats a broken promise.',
+        },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'set-handling-times',
+      title: 'Set handling times',
+      intro: 'How long you need before sending.',
+      submit: 'Save times',
+      done: 'Saved. Buyers see the new promise.',
+      steps: [
+        {
+          name: 'Times',
+          schema: {
+            fields: [
+              {
+                name: 'handlingDays',
+                label: 'Handling days',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 30,
+              },
+              {
+                name: 'cutOffTime',
+                label: 'Cut-off time',
+                type: 'time',
+                required: true,
+              },
+              {
+                name: 'shipSaturdays',
+                label: 'Ship on Saturdays',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

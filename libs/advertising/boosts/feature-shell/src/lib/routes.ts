@@ -1,32 +1,63 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BoostsStore } from '@marketplace/advertising/boosts/data-access';
 
-/**
- * A push for one listing.
- * Only for people with `advertising.boosts.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [
-      moduleGuard('advertising/boosts'),
-      permissionGuard('advertising.boosts.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Boost a listing',
-        resolve: { page: pageLayout('advertising/boosts/boost-a-listing') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/advertising/boosts/feature-boost-a-listing'
-            )
-          ).BoostAListingPage,
-      },
-    ],
-  },
-];
+/** A push for one listing. */
+export const routes = pagesOf(
+  { domain: 'advertising/boosts', access: 'permission', store: BoostsStore },
+  [
+    {
+      page: 'ask',
+      name: 'boost-a-listing',
+      title: 'Boost a listing',
+      intro: 'Moves your listing to the top of matching searches.',
+      submit: 'Boost it',
+      done: 'It moves up within the hour.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'How',
+          schema: {
+            fields: [
+              {
+                name: 'manyDays',
+                label: 'For how many days',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 30,
+              },
+              {
+                name: 'spendPerDay',
+                label: 'Spend per day',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 500,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Where',
+          schema: {
+            fields: [
+              {
+                name: 'where',
+                label: 'Where',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Search', 'Similar listings', 'Both']),
+              },
+              {
+                name: 'stopWhenSold',
+                label: 'Stop when it is sold',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

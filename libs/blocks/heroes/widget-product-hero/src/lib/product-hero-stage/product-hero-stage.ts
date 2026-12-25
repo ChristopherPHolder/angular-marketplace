@@ -13,7 +13,6 @@ import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { Turns } from '@marketplace/design-system/turns';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { SharedPicture } from '@marketplace/interactions/changing-page';
 import { mix } from '@marketplace/toolkit/colors';
 import { ProductHeroOptions } from '../product-hero-options';
@@ -42,7 +41,6 @@ export function inDifferentColors(
   imports: [
     Button,
     Icon,
-    ListingTitlePipe,
     MarketLink,
     MediaImage,
     MoneyPipe,

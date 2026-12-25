@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readFunnelChartOptions } from './funnel-chart-options';
 
 /** What the studio asks about “Funnel chart”. */
-export const funnelchartSettings = widgetSettings(readFunnelChartOptions, [
+export const funnelChartSettings = widgetSettings(readFunnelChartOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'period',

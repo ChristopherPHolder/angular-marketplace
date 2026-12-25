@@ -1,26 +1,22 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Workflow,
+  WORKFLOW_KIND,
+  WorkflowDraft,
+  workflowProblem,
+} from '@marketplace/entities/workflow/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { WorkflowSource } from '@marketplace/entities/workflow/contract';
-import {
-  Workflow,
-  WorkflowDraft,
-  canWorkflowBecome,
-  workflowTitle,
-  selectWorkflows,
-  workflowProblem,
-} from '@marketplace/entities/workflow/model';
-
 import { WorkflowRecord, makeWorkflows } from './make-workflows';
 
 /** Workflows that live in memory. What people change stays until the server stops. */
 export function createDemoWorkflowSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): WorkflowSource {
+): DataSource<Workflow, WorkflowDraft> {
   const demo = connection.market(market);
 
   const settle = (item: WorkflowRecord): Workflow => ({
@@ -31,16 +27,11 @@ export function createDemoWorkflowSource(
       publishedByName: demo.nameOf('user', one.publishedById),
     })),
   });
-  const table = demo.table<Workflow>(
-    'workflow',
-    workflowTitle,
-    (start, chance) => makeWorkflows(start, chance).map(settle),
-  );
+  const table = demo.tableOf(WORKFLOW_KIND, makeWorkflows, settle);
 
   return demoSource<Workflow, WorkflowDraft, WorkflowRecord>({
-    label: 'workflow',
+    kind: WORKFLOW_KIND,
     table,
-    select: selectWorkflows,
     begin: (draft, id) => ({
       status: 'draft',
       version: 0,
@@ -54,7 +45,6 @@ export function createDemoWorkflowSource(
     settle,
     touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
 
-    canBecome: canWorkflowBecome,
     problem: (after) => workflowProblem(after),
   });
 }

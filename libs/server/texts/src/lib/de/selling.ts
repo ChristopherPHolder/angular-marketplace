@@ -8,6 +8,17 @@ export const selling: Words = {
   'Not possible in this market': 'In diesem Markt nicht möglich',
   Computer: 'Computer',
   'Late since {day}': 'Zu spät seit {day}',
+  'Picture at the top': 'Bild ganz oben',
+  'Search by item or buyer': 'Nach Artikel oder Käufer suchen',
+  'Search by number, buyer or item': 'Nach Nummer, Käufer oder Artikel suchen',
+  'Search by order, buyer or words':
+    'Nach Bestellung, Käufer oder Wörtern suchen',
+  'Search in the archive': 'Archiv durchsuchen',
+  'Search in your listings': 'Eigene Angebote durchsuchen',
+  'Square, such as your logo or you at work':
+    'Quadratisch, etwa Ihr Logo oder Sie bei der Arbeit',
+  'Wide, such as your shop or your best things':
+    'Breit, etwa Ihr Laden oder Ihre schönsten Stücke',
   'Within a day': 'Binnen eines Tages',
   '{count} of {most} chosen': '{count} von {most} gewählt',
   'Find a listing': 'Angebot finden',

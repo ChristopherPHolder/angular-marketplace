@@ -3,12 +3,11 @@ import { DatePipe, NumberPipe } from '@marketplace/core/localization/ui';
 
 import { Shift, shiftHours } from '@marketplace/entities/shift/model';
 
-/** What people look for in a shift. Every larger view has it in it. */
+/** What people look for in a shift. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-shift-highlight',
   imports: [DatePipe, NumberPipe],
   templateUrl: './shift-highlight.html',
-  styleUrl: './shift-highlight.scss',
 })
 export class ShiftHighlight {
   readonly shift = input.required<Shift>();

@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   ProviderReview,
   ProviderReviewInput,
   fromOwnId,
-  ourWord,
   fromTen,
   toTen,
   fromAddress,

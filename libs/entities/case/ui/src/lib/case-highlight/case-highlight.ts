@@ -4,12 +4,11 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Rating } from '@marketplace/design-system/rating';
 import { Case } from '@marketplace/entities/case/model';
 
-/** What people look for in a case. Every larger view has it in it. */
+/** What people look for in a case. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-case-highlight',
   imports: [DatePipe, Icon, Rating, TextPipe],
   templateUrl: './case-highlight.html',
-  styleUrl: './case-highlight.scss',
 })
 export class CaseHighlight {
   readonly case = input.required<Case>();

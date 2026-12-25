@@ -1,14 +1,15 @@
-@if (!label) {
-  <h2>{{ options.title | text }}</h2>
-}
-<ul>
-  @for (check of options.checks; track check.name) {
-    <li>
-      <ds-icon name="shield" [size]="28" />
-      <div>
-        <strong>{{ check.name | text }}</strong>
-        <p>{{ check.text | text }}</p>
-      </div>
-    </li>
-  }
-</ul>
+<core-widget-frame [heading]="label ? '' : options.title"
+  ><ng-template
+    ><ul>
+      @for (check of options.checks; track check.name) {
+        <li>
+          <ds-icon name="shield" [size]="28" />
+          <div>
+            <strong>{{ check.name | text }}</strong>
+            <p>{{ check.text | text }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </ng-template></core-widget-frame
+>

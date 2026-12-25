@@ -1,36 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SellerAdminStore } from '@marketplace/operations/seller-admin/data-access';
+import { SELLER_VIEWS } from '@marketplace/entities/seller/ui';
 
-/**
- * Looking after sellers.
- * Only for people with `operations.seller-admin.view`.
- */
-export const routes: Routes = [
+/** Looking after sellers. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('operations.seller-admin.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Sellers',
-        resolve: { page: pageLayout('operations/seller-admin/sellers') },
-        loadComponent: async () =>
-          (await import('@marketplace/operations/seller-admin/feature-sellers'))
-            .SellersPage,
-      },
-      {
-        path: 'seller-review/:id',
-        title: 'Seller review',
-        resolve: { page: pageLayout('operations/seller-admin/seller-review') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/operations/seller-admin/feature-seller-review'
-            )
-          ).SellerReviewPage,
-      },
-    ],
+    domain: 'operations/seller-admin',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: SellerAdminStore,
+    views: SELLER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'sellers',
+      title: 'Sellers',
+      intro: 'Everyone who sells here.',
+    },
+    {
+      page: 'detail',
+      name: 'seller-review',
+      title: 'Seller review',
+    },
+  ],
+);

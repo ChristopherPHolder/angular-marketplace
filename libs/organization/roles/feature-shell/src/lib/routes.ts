@@ -1,74 +1,81 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RolesStore } from '@marketplace/organization/roles/data-access';
+import { ROLE_VIEWS } from '@marketplace/entities/role/ui';
 
-/**
- * Bundles of rights people are given.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Bundles of rights people are given. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('organization/roles'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Company roles',
-        resolve: { page: pageLayout('organization/roles/company-roles') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/roles/feature-company-roles'
-            )
-          ).CompanyRolesPage,
-      },
-      {
-        path: 'company-role/:id',
-        title: 'Company role',
-        resolve: { page: pageLayout('organization/roles/company-role') },
-        loadComponent: async () =>
-          (await import('@marketplace/organization/roles/feature-company-role'))
-            .CompanyRolePage,
-      },
-      {
-        path: 'create-a-company-role',
-        title: 'Create a company role',
-        resolve: {
-          page: pageLayout('organization/roles/create-a-company-role'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/roles/feature-create-a-company-role'
-            )
-          ).CreateACompanyRolePage,
-      },
-      {
-        path: 'permission-coverage',
-        title: 'Permission coverage',
-        resolve: { page: pageLayout('organization/roles/permission-coverage') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/roles/feature-permission-coverage'
-            )
-          ).PermissionCoveragePage,
-      },
-      {
-        path: 'assign-a-role-in-bulk',
-        title: 'Assign a role in bulk',
-        resolve: {
-          page: pageLayout('organization/roles/assign-a-role-in-bulk'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/roles/feature-assign-a-role-in-bulk'
-            )
-          ).AssignARoleInBulkPage,
-      },
-    ],
+    domain: 'organization/roles',
+    access: 'signed-in',
+    store: RolesStore,
+    views: ROLE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'company-roles',
+      title: 'Company roles',
+      intro: 'Every role and how many people have it.',
+    },
+    {
+      page: 'detail',
+      name: 'company-role',
+      title: 'Company role',
+    },
+    {
+      page: 'create',
+      name: 'create-a-company-role',
+      title: 'Create a company role',
+      intro: 'Combine rights into one name that fits your company.',
+      submit: 'Create it',
+      done: 'The role is ready to assign.',
+    },
+    {
+      page: 'overview',
+      name: 'permission-coverage',
+      title: 'Permission coverage',
+      intro: 'Which rights are held by nobody or by too many.',
+      notes: [
+        {
+          heading: 'Separate duties',
+          text: 'Whoever orders should not also approve.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'assign-a-role-in-bulk',
+      title: 'Assign a role in bulk',
+      intro: 'Give many people the same role in one go.',
+      submit: 'Assign the role',
+      done: 'Assigned. They see the change at once.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Assignment',
+          schema: {
+            fields: [
+              {
+                name: 'roleName',
+                label: 'Role name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'eMailAddresses',
+                label: 'E-mail addresses, one per line',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'replaceTheirOld',
+                label: 'Replace their old roles',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readDealOfTheDayOptions } from './deal-of-the-day-options';
 
 /** What the studio asks about “Deal of the day”. */
-export const dealofthedaySettings = widgetSettings(readDealOfTheDayOptions, [
+export const dealOfTheDaySettings = widgetSettings(readDealOfTheDayOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'whenEmpty',

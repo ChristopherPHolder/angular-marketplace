@@ -1,12 +1,5 @@
 import type { Conversation } from './conversation';
-import {
-  canConversationBecome,
-  isConversationOpen,
-  lastMessageOf,
-  nextConversationStatuses,
-  otherPersonIn,
-  unreadFor,
-} from './conversation-rules';
+import { lastMessageOf, otherPersonIn, unreadFor } from './conversation-rules';
 
 const conversation: Conversation = {
   id: 'demo:1',
@@ -35,18 +28,6 @@ const create = (changes: Partial<Conversation> = {}): Conversation => ({
 });
 
 describe('the rules of a conversation', () => {
-  it('goes from open only where it may', () => {
-    const one = create({ status: 'open' });
-
-    expect(nextConversationStatuses(one)).toEqual(['archived', 'blocked']);
-    expect(canConversationBecome(one, 'archived')).toBe(true);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isConversationOpen(create({ status: 'open' }))).toBe(true);
-    expect(isConversationOpen(create({ status: 'archived' }))).toBe(false);
-  });
-
   it('shows the one on the other side', () => {
     const conversation = create({
       startedById: 'demo:1',

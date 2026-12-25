@@ -1,21 +1,21 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { ChoicesFilter as AddressFilter } from '@marketplace/fields/shared';
 import { AddressDisplay } from './address-display/address-display';
 import { AddressCardLabel } from './address-card-label/address-card-label';
-import { AddressFilter } from './address-filter/address-filter';
 import { AddressFormInput } from './address-form-input/address-form-input';
 import { AddressComparisonCell } from './address-comparison-cell/address-comparison-cell';
 import { AddressTableCell } from './address-table-cell/address-table-cell';
-import { AddressSettings } from './address-settings/address-settings';
+import { drawField } from '@marketplace/fields/testing';
 
 const attribute: AttributeDefinition = {
   name: 'address',
   label: 'Address',
   type: 'address',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/address', () => {
   it.each([
@@ -103,19 +103,6 @@ describe('fields/address', () => {
       .toBe('Ringstraße 1, 8010 Graz, AT');
   });
 
-  it('filters by some of the options', async () => {
-    const changed = edit(AddressFilter, undefined, {
-      options: ['Graz', 'Linz', 'Vienna'],
-    });
-
-    await userEvent.click(await screen.findByLabelText('Graz'));
-    await userEvent.click(screen.getByLabelText('Linz'));
-    expect(changed).toHaveBeenLastCalledWith(['Graz', 'Linz']);
-
-    await userEvent.click(screen.getByLabelText('Graz'));
-    expect(changed).toHaveBeenLastCalledWith(['Linz']);
-  });
-
   it('lets people type what to filter by when the market lists nothing', async () => {
     const changed = edit(AddressFilter);
 
@@ -146,59 +133,4 @@ describe('fields/address', () => {
       country: 'AT',
     });
   });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(AddressSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'list',
-      onCard: true,
-    });
-  });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

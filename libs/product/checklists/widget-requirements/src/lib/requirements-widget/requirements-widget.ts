@@ -5,7 +5,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { Checkbox } from '@marketplace/design-system/checkbox';
 import { Link } from '@marketplace/design-system/link';
 import { Progress } from '@marketplace/design-system/progress';
-import { listingTitle } from '@marketplace/entities/listing/model';
+import { LISTING_KIND } from '@marketplace/entities/listing/model';
 import { injectListing } from '@marketplace/product/basics/data-access';
 import { Frame } from '@marketplace/product/basics/ui';
 import { MyChecklists } from '@marketplace/product/checklists/data-access';
@@ -63,7 +63,7 @@ export class RequirementsWidget {
     if (!listing) return;
     this.checklists.keep({
       listingId: listing.id,
-      title: listingTitle(listing),
+      title: LISTING_KIND.titleOf(listing),
       tasks: this.tasks().map((task) =>
         task.name === name ? { ...task, isDone } : task,
       ),

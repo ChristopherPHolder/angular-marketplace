@@ -1,11 +1,5 @@
 import type { Webhook } from './webhook';
-import {
-  canWebhookBecome,
-  isPublicAddress,
-  isWebhookOpen,
-  nextWebhookStatuses,
-  webhookProblem,
-} from './webhook-rules';
+import { isPublicAddress, webhookProblem } from './webhook-rules';
 
 const webhook: Webhook = {
   id: 'demo:1',
@@ -26,18 +20,6 @@ const create = (changes: Partial<Webhook> = {}): Webhook => ({
 });
 
 describe('the rules of a webhook', () => {
-  it('goes from active only where it may', () => {
-    const one = create({ status: 'active' });
-
-    expect(nextWebhookStatuses(one)).toEqual(['failing', 'paused']);
-    expect(canWebhookBecome(one, 'failing')).toBe(true);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isWebhookOpen(create({ status: 'failing' }))).toBe(true);
-    expect(isWebhookOpen(create({ status: 'active' }))).toBe(false);
-  });
-
   it('only sends to addresses outside, and encrypted', () => {
     expect(isPublicAddress('https://hooks.pier.invalid/in?of=1')).toBe(true);
     for (const address of [

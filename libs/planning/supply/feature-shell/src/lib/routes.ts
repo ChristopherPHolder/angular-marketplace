@@ -1,67 +1,107 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SupplyStore } from '@marketplace/planning/supply/data-access';
+import { PURCHASE_ORDER_VIEWS } from '@marketplace/entities/purchase-order/ui';
 
-/**
- * Getting goods in before they are needed.
- * Only for people with `planning.supply.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Getting goods in before they are needed. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('planning/supply'),
-      permissionGuard('planning.supply.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Supply plans',
-        resolve: { page: pageLayout('planning/supply/supply-plans') },
-        loadComponent: async () =>
-          (await import('@marketplace/planning/supply/feature-supply-plans'))
-            .SupplyPlansPage,
-      },
-      {
-        path: 'supply-plan/:id',
-        title: 'Supply plan',
-        resolve: { page: pageLayout('planning/supply/supply-plan') },
-        loadComponent: async () =>
-          (await import('@marketplace/planning/supply/feature-supply-plan'))
-            .SupplyPlanPage,
-      },
-      {
-        path: 'propose-purchases',
-        title: 'Propose purchases',
-        resolve: { page: pageLayout('planning/supply/propose-purchases') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/supply/feature-propose-purchases'
-            )
-          ).ProposePurchasesPage,
-      },
-      {
-        path: 'inbound-coverage',
-        title: 'Inbound coverage',
-        resolve: { page: pageLayout('planning/supply/inbound-coverage') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/supply/feature-inbound-coverage'
-            )
-          ).InboundCoveragePage,
-      },
-      {
-        path: 'expedite-supply',
-        title: 'Expedite supply',
-        resolve: { page: pageLayout('planning/supply/expedite-supply') },
-        loadComponent: async () =>
-          (await import('@marketplace/planning/supply/feature-expedite-supply'))
-            .ExpediteSupplyPage,
-      },
-    ],
+    domain: 'planning/supply',
+    access: 'permission',
+    store: SupplyStore,
+    views: PURCHASE_ORDER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'supply-plans',
+      title: 'Supply plans',
+      intro: 'Orders planned and on the way.',
+    },
+    {
+      page: 'detail',
+      name: 'supply-plan',
+      title: 'Supply plan',
+    },
+    {
+      page: 'ask',
+      name: 'propose-purchases',
+      title: 'Propose purchases',
+      intro: 'Let the forecast suggest what to buy.',
+      submit: 'Make a proposal',
+      done: 'The proposal is ready to review.',
+      steps: [
+        {
+          name: 'Proposal',
+          schema: {
+            fields: [
+              {
+                name: 'weeksCover',
+                label: 'Weeks to cover',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 52,
+              },
+              {
+                name: 'supplierInclude',
+                label: 'Supplier to include',
+                type: 'text',
+              },
+              {
+                name: 'respectMinimumOrder',
+                label: 'Respect minimum order',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'inbound-coverage',
+      title: 'Inbound coverage',
+      intro: 'Whether what is coming meets what is expected.',
+      notes: [
+        {
+          heading: 'Late is normal',
+          text: 'Plan with the real delivery time, not the promised one.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'expedite-supply',
+      title: 'Expedite supply',
+      intro: 'Push an order that will arrive too late.',
+      submit: 'Ask to expedite',
+      done: 'The supplier is asked to hurry.',
+      steps: [
+        {
+          name: 'Urgency',
+          schema: {
+            fields: [
+              {
+                name: 'purchaseOrderNumber',
+                label: 'Purchase order number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'neededLatest',
+                label: 'Needed at the latest',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'payExtraSpeed',
+                label: 'Pay extra for speed',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

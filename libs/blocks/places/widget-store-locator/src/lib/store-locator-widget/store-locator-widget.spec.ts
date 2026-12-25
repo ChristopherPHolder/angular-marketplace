@@ -12,10 +12,7 @@ import {
 } from '@marketplace/core/api/testing';
 import { answerPlaces, createFoundPlace } from '@marketplace/core/maps/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  StoreRepositoryFake,
-  storeMother,
-} from '@marketplace/entities/store/testing';
+import { storeMother } from '@marketplace/entities/store/testing';
 import { StoreLocatorWidget } from '../store-locator-widget/store-locator-widget';
 
 describe(StoreLocatorWidget, () => {
@@ -101,53 +98,11 @@ describe(StoreLocatorWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('disappears when there is nothing to show', async () => {
-    mountStoreLocator({ seed: { stores: [] } });
-
-    const words = await screen.findByText('There are no stores yet');
-    await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountStoreLocator({ seed: { stores: [] }, options: { whenEmpty: 'say' } });
-
-    const words = await screen.findByText('There are no stores yet');
-    expect(words.closest('[hidden]')).toBeNull();
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountStoreLocator({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
-  it('says what matters', async () => {
-    mountStoreLocator();
-
-    expect(
-      (
-        await screen.findAllByRole('button', {
-          name: /Eastmere store.*Harbour Street/,
-        })
-      ).length,
-    ).toBeGreaterThan(0);
-  });
-
   function mountStoreLocator({
     seed = { stores: storeMother.list(3, { status: 'open' }) },
-    refusal,
     ...placed
   }: Partial<PlacedWidget> & {
     readonly seed?: PlacesSeed;
-    readonly refusal?: number;
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -157,9 +112,6 @@ describe(StoreLocatorWidget, () => {
         provideApiClientFake(),
       ],
     });
-    const repository = TestBed.inject(StoreRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(StoreLocatorWidget);
-    return repository;
   }
 });

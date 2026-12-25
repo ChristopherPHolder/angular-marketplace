@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readBidHistoryOptions } from './bid-history-options';
 
 /** What the studio asks about “Bid history”. */
-export const bidhistorySettings = widgetSettings(readBidHistoryOptions, [
+export const bidHistorySettings = widgetSettings(readBidHistoryOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'count', label: 'How many at most', type: 'number', min: 1, max: 24 },
   {

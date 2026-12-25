@@ -7,7 +7,6 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CLAIM_WISH_OPTIONS } from '@marketplace/entities/claim/model';
-import { ClaimTitlePipe } from '@marketplace/entities/claim/ui';
 import { Due } from '@marketplace/selling/parts/ui';
 import { ReturnsReceivedStore } from '@marketplace/selling/returns-received/data-access';
 import { claimStatusesOf } from '@marketplace/selling/returns-received/util';
@@ -21,7 +20,6 @@ import {
   selector: 'selling-open-returns-widget',
   imports: [
     ChoicePipe,
-    ClaimTitlePipe,
     Due,
     EmptyState,
     ErrorMessage,
@@ -44,7 +42,7 @@ import {
                   [coreMarketLink]="
                     'selling/returns-received/return-decision/' + claim.id
                   "
-                  >{{ claim | claimTitle }}</a
+                  >{{ claim.subject }}</a
                 >
               </dt>
               <dd>

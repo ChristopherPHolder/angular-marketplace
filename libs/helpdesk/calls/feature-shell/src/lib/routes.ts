@@ -1,64 +1,109 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CallsStore } from '@marketplace/helpdesk/calls/data-access';
+import { CONVERSATION_VIEWS } from '@marketplace/entities/conversation/ui';
 
-/**
- * Phone calls, what was said, and who calls back.
- * Only for people with `helpdesk.calls.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Phone calls, what was said, and who calls back. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('helpdesk/calls'),
-      permissionGuard('helpdesk.calls.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Call log',
-        resolve: { page: pageLayout('helpdesk/calls/call-log') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/calls/feature-call-log'))
-            .CallLogPage,
-      },
-      {
-        path: 'call-record/:id',
-        title: 'Call record',
-        resolve: { page: pageLayout('helpdesk/calls/call-record') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/calls/feature-call-record'))
-            .CallRecordPage,
-      },
-      {
-        path: 'log-a-call',
-        title: 'Log a call',
-        resolve: { page: pageLayout('helpdesk/calls/log-a-call') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/calls/feature-log-a-call'))
-            .LogACallPage,
-      },
-      {
-        path: 'call-volume',
-        title: 'Call volume',
-        resolve: { page: pageLayout('helpdesk/calls/call-volume') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/calls/feature-call-volume'))
-            .CallVolumePage,
-      },
-      {
-        path: 'schedule-a-callback',
-        title: 'Schedule a callback',
-        resolve: { page: pageLayout('helpdesk/calls/schedule-a-callback') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/calls/feature-schedule-a-callback'
-            )
-          ).ScheduleACallbackPage,
-      },
-    ],
+    domain: 'helpdesk/calls',
+    access: 'permission',
+    store: CallsStore,
+    views: CONVERSATION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'call-log',
+      title: 'Call log',
+      intro: 'Calls in and out, newest first.',
+    },
+    {
+      page: 'detail',
+      name: 'call-record',
+      title: 'Call record',
+    },
+    {
+      page: 'ask',
+      name: 'log-a-call',
+      title: 'Log a call',
+      intro: 'Note a call while it is fresh in your mind.',
+      submit: 'Save the call',
+      done: 'The call is logged.',
+      about: 'case',
+      steps: [
+        {
+          name: 'Call',
+          schema: {
+            fields: [
+              { name: 'caller', label: 'Caller', type: 'text', required: true },
+              { name: 'phoneNumber', label: 'Phone number', type: 'phone' },
+              {
+                name: 'direction',
+                label: 'Direction',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Incoming', 'Outgoing']),
+              },
+              {
+                name: 'wasSaid',
+                label: 'What was said',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'call-volume',
+      title: 'Call volume',
+      intro: 'When the phone rings most.',
+      notes: [
+        {
+          heading: 'Staff the peak',
+          text: 'Mondays before noon are busy almost everywhere. Keep meetings away from them.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'schedule-a-callback',
+      title: 'Schedule a callback',
+      intro: 'Promise a time, and keep it.',
+      submit: 'Plan the callback',
+      done: 'The callback is planned.',
+      about: 'case',
+      steps: [
+        {
+          name: 'Callback',
+          schema: {
+            fields: [
+              {
+                name: 'whoCall',
+                label: 'Who to call',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'numberDial',
+                label: 'Number to dial',
+                type: 'phone',
+                required: true,
+              },
+              {
+                name: 'dayCall',
+                label: 'Day of the call',
+                type: 'date',
+                required: true,
+              },
+              { name: 'time', label: 'Time', type: 'time' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

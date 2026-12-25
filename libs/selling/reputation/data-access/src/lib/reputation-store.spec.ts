@@ -12,7 +12,7 @@ import { ReputationStore } from './reputation-store';
 describe(ReputationStore, () => {
   it('leaves out what isn’t public', async () => {
     const { store, fake } = createStore();
-    fake.setReviews([
+    fake.set([
       reviewMother.build({ id: 'demo:1', status: 'published' }),
       reviewMother.build({ id: 'demo:2', status: 'hidden' }),
     ]);
@@ -30,7 +30,7 @@ describe(ReputationStore, () => {
       status: 'published',
       answer: undefined,
     });
-    fake.setReviews([review]);
+    fake.set([review]);
     const open = TestBed.runInInjectionContext(() =>
       store.count({ answer: '-' }),
     );
@@ -39,7 +39,7 @@ describe(ReputationStore, () => {
     await store.answer(review, 'Thank you!');
 
     await expect.poll(() => open()).toBe(0);
-    expect(fake.getReviews()).toMatchObject([{ answer: 'Thank you!' }]);
+    expect(fake.all()).toMatchObject([{ answer: 'Thank you!' }]);
   });
 
   function createStore() {

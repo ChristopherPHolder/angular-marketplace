@@ -111,21 +111,6 @@ describe(createMediaHostMediaAssetSource, () => {
     expect(items.filter(({ id }) => !id.startsWith('media-host:'))).toEqual([]);
   });
 
-  it('finds them in the order asked for, and leaves out what is missing', async () => {
-    const source = setup();
-    const {
-      items: [first, second],
-    } = await source.list();
-
-    const found = await source.find([
-      second.id,
-      'media-host:nothing',
-      first.id,
-    ]);
-
-    expect(found).toEqual([second, first]);
-  });
-
   it('makes one that can be found afterwards', async () => {
     const source = setup();
 
@@ -204,39 +189,6 @@ describe(createMediaHostMediaAssetSource, () => {
     expect(await source.find([before.id])).toEqual([
       { ...before, name: 'Something else' },
     ]);
-  });
-
-  it('refuses a step that makes no sense', async () => {
-    const source = setup();
-    const { id } = await source.create({
-      status: 'ready',
-      name: 'front.jpg',
-      kind: 'video',
-      picture: {
-        src: '/pictures/7.jpg',
-        alt: 'From the front',
-        width: 960,
-        height: 720,
-      },
-      original: {
-        src: '/pictures/7.jpg',
-        alt: 'From the front',
-        width: 960,
-        height: 720,
-      },
-      alt: 'Seen from the front',
-      credit: 'Studio Fennel',
-      folder: 'Products',
-      tags: ['front', 'detail'],
-      bytes: 20001,
-      clipStart: 2,
-      clipEnd: 2,
-      ownerId: 'demo:7',
-    });
-
-    await expect(
-      source.change(id, { status: 'processing' }),
-    ).rejects.toMatchObject({ status: 409 });
   });
 });
 

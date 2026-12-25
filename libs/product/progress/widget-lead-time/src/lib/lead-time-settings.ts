@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readLeadTimeOptions } from './lead-time-options';
 
 /** What the studio asks about “Lead time”. */
-export const leadtimeSettings = widgetSettings(readLeadTimeOptions, [
+export const leadTimeSettings = widgetSettings(readLeadTimeOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the value', type: 'text' },
   {

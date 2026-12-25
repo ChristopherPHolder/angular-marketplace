@@ -1,29 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TodayStore } from '@marketplace/business/today/data-access';
+import { ORDER_VIEWS } from '@marketplace/entities/order/ui';
 
-/**
- * Buying for a company, at a glance.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Buying for a company, at a glance. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('business/today'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Company purchasing',
-        resolve: { page: pageLayout('business/today/company-purchasing') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/business/today/feature-company-purchasing'
-            )
-          ).CompanyPurchasingPage,
-      },
-    ],
+    domain: 'business/today',
+    access: 'signed-in',
+    store: TodayStore,
+    views: ORDER_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'company-purchasing',
+      title: 'Company purchasing',
+      intro: 'What your company bought, and what waits for a yes.',
+      notes: [
+        {
+          heading: 'Good to know',
+          text: 'Orders above your limit go to somebody to approve first.',
+        },
+      ],
+    },
+  ],
+);

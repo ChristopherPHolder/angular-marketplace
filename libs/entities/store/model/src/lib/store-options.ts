@@ -1,31 +1,38 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface StoreOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type StoreStatus = 'planned' | 'open' | 'on-a-break' | 'closed';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const STORE_STATUSES: readonly StoreOption<StoreStatus>[] = [
-  { value: 'planned', label: 'Planned', tone: 'primary' },
-  { value: 'open', label: 'Open', tone: 'success' },
-  { value: 'on-a-break', label: 'Closed for now', tone: 'warning' },
-  { value: 'closed', label: 'Closed for good', tone: 'neutral' },
-];
+export const STORE_STATUSES = [
+  {
+    value: 'planned',
+    label: 'Planned',
+    tone: 'primary',
+    next: ['open', 'closed'],
+    isOpen: true,
+    step: 'Plan it',
+  },
+  {
+    value: 'open',
+    label: 'Open',
+    tone: 'success',
+    next: ['on-a-break', 'closed'],
+    step: 'Open again',
+  },
+  {
+    value: 'on-a-break',
+    label: 'Closed for now',
+    tone: 'warning',
+    next: ['open', 'closed'],
+    isOpen: true,
+    step: 'Take a break',
+  },
+  {
+    value: 'closed',
+    label: 'Closed for good',
+    tone: 'neutral',
+    next: [],
+    step: 'Close',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `storeOption(STORE_STATUSES, store.status)`. */
-export function storeOption<Value extends string>(
-  options: readonly StoreOption<Value>[],
-  value: Value,
-): StoreOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type StoreStatus = ChoiceIn<typeof STORE_STATUSES>;

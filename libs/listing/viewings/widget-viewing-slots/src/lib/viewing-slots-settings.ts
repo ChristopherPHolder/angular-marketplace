@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readViewingSlotsOptions } from './viewing-slots-options';
 
 /** What the studio asks about “Viewing slots”. */
-export const viewingslotsSettings = widgetSettings(readViewingSlotsOptions, [
+export const viewingSlotsSettings = widgetSettings(readViewingSlotsOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

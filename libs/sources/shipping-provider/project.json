@@ -4,22 +4,5 @@
   "sourceRoot": "libs/sources/shipping-provider",
   "prefix": "source",
   "projectType": "library",
-  "tags": ["layer:sources", "type:server"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/sources/shipping-provider/ng-package.json",
-        "tsConfig": "libs/sources/shipping-provider/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/sources/shipping-provider/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:sources", "type:server"]
 }

@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readComingSoonOptions } from './coming-soon-options';
 
 /** What the studio asks about “Coming soon”. */
-export const comingsoonSettings = widgetSettings(readComingSoonOptions, [
+export const comingSoonSettings = widgetSettings(readComingSoonOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'Text below it', type: 'text' },
   { name: 'label', label: 'Text of the button', type: 'text' },

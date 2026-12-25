@@ -1,88 +1,114 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RuleReleasesStore } from '@marketplace/rules-engine/rule-releases/data-access';
+import { RELEASE_VIEWS } from '@marketplace/entities/release/ui';
 
-/**
- * Putting approved rules to work, and taking them back.
- * Only for people with `rules-engine.rule-releases.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Putting approved rules to work, and taking them back. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('rules-engine/rule-releases'),
-      permissionGuard('rules-engine.rule-releases.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Rule releases',
-        resolve: {
-          page: pageLayout('rules-engine/rule-releases/rule-releases'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/rule-releases/feature-rule-releases'
-            )
-          ).RuleReleasesPage,
-      },
-      {
-        path: 'rule-release/:id',
-        title: 'Rule release',
-        resolve: {
-          page: pageLayout('rules-engine/rule-releases/rule-release'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/rule-releases/feature-rule-release'
-            )
-          ).RuleReleasePage,
-      },
-      {
-        path: 'schedule-a-rule-release',
-        title: 'Schedule a rule release',
-        resolve: {
-          page: pageLayout(
-            'rules-engine/rule-releases/schedule-a-rule-release',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/rule-releases/feature-schedule-a-rule-release'
-            )
-          ).ScheduleARuleReleasePage,
-      },
-      {
-        path: 'release-outcomes',
-        title: 'Release outcomes',
-        resolve: {
-          page: pageLayout('rules-engine/rule-releases/release-outcomes'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/rule-releases/feature-release-outcomes'
-            )
-          ).ReleaseOutcomesPage,
-      },
-      {
-        path: 'roll-back-a-release',
-        title: 'Roll back a release',
-        resolve: {
-          page: pageLayout('rules-engine/rule-releases/roll-back-a-release'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/rule-releases/feature-roll-back-a-release'
-            )
-          ).RollBackAReleasePage,
-      },
-    ],
+    domain: 'rules-engine/rule-releases',
+    access: 'permission',
+    store: RuleReleasesStore,
+    views: RELEASE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'rule-releases',
+      title: 'Rule releases',
+      intro: 'What went out, what is planned and what was rolled back.',
+    },
+    {
+      page: 'detail',
+      name: 'rule-release',
+      title: 'Rule release',
+    },
+    {
+      page: 'ask',
+      name: 'schedule-a-rule-release',
+      title: 'Schedule a rule release',
+      intro: 'Choose when approved rules start to count.',
+      submit: 'Schedule it',
+      done: 'It goes live at the time you chose.',
+      steps: [
+        {
+          name: 'Release',
+          schema: {
+            fields: [
+              {
+                name: 'ruleSet',
+                label: 'Rule set',
+                type: 'text',
+                required: true,
+              },
+              { name: 'day', label: 'Day', type: 'date', required: true },
+              {
+                name: 'timeDay',
+                label: 'Time of day',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Rollout',
+          schema: {
+            fields: [
+              {
+                name: 'startSharePercent',
+                label: 'Start with share in percent',
+                type: 'number',
+                min: 1,
+                max: 100,
+              },
+              {
+                name: 'rollBackBy',
+                label: 'Roll back by itself if errors rise',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'release-outcomes',
+      title: 'Release outcomes',
+      intro: 'What each release changed in decisions and complaints.',
+      views: BUSINESS_RULE_VIEWS,
+      all: 'businessRules',
+    },
+    {
+      page: 'ask',
+      name: 'roll-back-a-release',
+      title: 'Roll back a release',
+      intro: 'Return to what worked, and note why.',
+      submit: 'Roll it back',
+      done: 'The previous version is running again.',
+      steps: [
+        {
+          name: 'Release',
+          schema: {
+            fields: [
+              {
+                name: 'releaseName',
+                label: 'Release name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'wentWrong',
+                label: 'What went wrong',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'tellTeam', label: 'Tell the team', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,25 +1,23 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HistoryStore } from '@marketplace/listing/history/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * What happened to a listing before today.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What happened to a listing before today. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('listing/history')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Listing history',
-        resolve: { page: pageLayout('listing/history/listing-history') },
-        loadComponent: async () =>
-          (await import('@marketplace/listing/history/feature-listing-history'))
-            .ListingHistoryPage,
-      },
-    ],
+    domain: 'listing/history',
+    store: HistoryStore,
+    views: LISTING_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'listing-history',
+      title: 'Listing history',
+      intro: 'Earlier listings like this one, and what they went for.',
+      always: { status: 'sold' },
+      asCards: true,
+    },
+  ],
+);

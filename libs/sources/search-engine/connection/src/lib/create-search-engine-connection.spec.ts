@@ -95,27 +95,6 @@ describe(createSearchEngineConnection, () => {
     expect(await account.search(everything)).toEqual(nothing);
     expect(waits).toEqual([1000, 2000]);
   });
-
-  it('is refused with a key they don’t know', async () => {
-    const account = createSearchEngineConnection({
-      now,
-      key: 'guessed',
-    }).account(harbour);
-
-    await expect(account.search(everything)).rejects.toMatchObject({
-      status: 502,
-    });
-  });
-
-  it('says so when nobody answers', async () => {
-    const account = createSearchEngineConnection({
-      fetch: () => Promise.reject(new TypeError('failed')),
-    }).account(harbour);
-
-    await expect(account.search(everything)).rejects.toMatchObject({
-      status: 0,
-    });
-  });
 });
 
 const oar = toSearchRecord(

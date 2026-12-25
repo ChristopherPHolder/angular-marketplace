@@ -1,78 +1,125 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PayoutRunsStore } from '@marketplace/commissions/payout-runs/data-access';
+import { PAYOUT_VIEWS } from '@marketplace/entities/payout/ui';
 
-/**
- * Money going out to sellers.
- * Only for people with `commissions.payout-runs.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Money going out to sellers. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('commissions/payout-runs'),
-      permissionGuard('commissions.payout-runs.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Payout runs',
-        resolve: { page: pageLayout('commissions/payout-runs/payout-runs') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/commissions/payout-runs/feature-payout-runs'
-            )
-          ).PayoutRunsPage,
-      },
-      {
-        path: 'payout-run/:id',
-        title: 'Payout run',
-        resolve: { page: pageLayout('commissions/payout-runs/payout-run') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/commissions/payout-runs/feature-payout-run'
-            )
-          ).PayoutRunPage,
-      },
-      {
-        path: 'schedule-a-payout-run',
-        title: 'Schedule a payout run',
-        resolve: {
-          page: pageLayout('commissions/payout-runs/schedule-a-payout-run'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/commissions/payout-runs/feature-schedule-a-payout-run'
-            )
-          ).ScheduleAPayoutRunPage,
-      },
-      {
-        path: 'cash-flow',
-        title: 'Cash flow',
-        resolve: { page: pageLayout('commissions/payout-runs/cash-flow') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/commissions/payout-runs/feature-cash-flow'
-            )
-          ).CashFlowPage,
-      },
-      {
-        path: 'hold-a-payout',
-        title: 'Hold a payout',
-        resolve: { page: pageLayout('commissions/payout-runs/hold-a-payout') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/commissions/payout-runs/feature-hold-a-payout'
-            )
-          ).HoldAPayoutPage,
-      },
-    ],
+    domain: 'commissions/payout-runs',
+    access: 'permission',
+    store: PayoutRunsStore,
+    views: PAYOUT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'payout-runs',
+      title: 'Payout runs',
+      intro: 'Payouts scheduled, sent and held.',
+    },
+    {
+      page: 'detail',
+      name: 'payout-run',
+      title: 'Payout run',
+    },
+    {
+      page: 'ask',
+      name: 'schedule-a-payout-run',
+      title: 'Schedule a payout run',
+      intro: 'Pay everybody who is due, in one go.',
+      submit: 'Schedule it',
+      done: 'The run is planned. You see its total the day before.',
+      steps: [
+        {
+          name: 'Run',
+          schema: {
+            fields: [
+              { name: 'pay', label: 'Pay on', type: 'date', required: true },
+              {
+                name: 'includeSalesUp',
+                label: 'Include sales up to',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Filter',
+          schema: {
+            fields: [
+              {
+                name: 'smallestPayoutEuro',
+                label: 'Smallest payout in euro',
+                type: 'number',
+                min: 0,
+                max: 10000,
+              },
+              {
+                name: 'skipSellersUnder',
+                label: 'Skip sellers under review',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'cash-flow',
+      title: 'Cash flow',
+      intro: 'Money in, money held and money about to leave.',
+    },
+    {
+      page: 'ask',
+      name: 'hold-a-payout',
+      title: 'Hold a payout',
+      intro: 'Stop a payment while something is unclear.',
+      submit: 'Hold the money',
+      done: 'The payout is held and the seller is told.',
+      steps: [
+        {
+          name: 'Payout',
+          schema: {
+            fields: [
+              {
+                name: 'payoutReference',
+                label: 'Payout reference',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Open dispute',
+                  'Missing tax number',
+                  'Suspected fraud',
+                  'Negative balance',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Note',
+          schema: {
+            fields: [
+              {
+                name: 'messageSeller',
+                label: 'Message to the seller',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'lookAgain', label: 'Look again on', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

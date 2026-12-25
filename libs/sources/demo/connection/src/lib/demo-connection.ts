@@ -1,4 +1,5 @@
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
+import type { Kind, Thing } from '@marketplace/core/kinds/util';
 import type { Money } from '@marketplace/toolkit/money';
 import {
   Chance,
@@ -116,6 +117,17 @@ export class DemoMarket extends DemoStart {
       this.drawers.set(kind, drawer);
     }
     return drawer.table as unknown as DemoTable<T>;
+  }
+
+  /** The table for a kind of thing. `settle` adds the names of what it belongs to. */
+  tableOf<T extends Thing, Raw>(
+    { name, titleOf }: Pick<Kind<T>, 'name' | 'titleOf'>,
+    first: (start: DemoStart, chance: Chance) => readonly Raw[],
+    settle: (item: Raw) => T,
+  ): DemoTable<T> {
+    return this.table<T>(name, titleOf, (start, chance) =>
+      first(start, chance).map(settle),
+    );
   }
 
   /** What is kept so far, or nothing when nobody asked for this kind yet. */

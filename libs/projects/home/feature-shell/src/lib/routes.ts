@@ -1,61 +1,74 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/projects/home/data-access';
+import { PROJECT_VIEWS } from '@marketplace/entities/project/ui';
 
-/**
- * Every project, its state and its people.
- * Only for people with `projects.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Every project, its state and its people. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('projects/home'),
-      permissionGuard('projects.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Projects',
-        resolve: { page: pageLayout('projects/home/projects') },
-        loadComponent: async () =>
-          (await import('@marketplace/projects/home/feature-projects'))
-            .ProjectsPage,
-      },
-      {
-        path: 'project-page/:id',
-        title: 'Project page',
-        resolve: { page: pageLayout('projects/home/project-page') },
-        loadComponent: async () =>
-          (await import('@marketplace/projects/home/feature-project-page'))
-            .ProjectPagePage,
-      },
-      {
-        path: 'start-a-project',
-        title: 'Start a project',
-        resolve: { page: pageLayout('projects/home/start-a-project') },
-        loadComponent: async () =>
-          (await import('@marketplace/projects/home/feature-start-a-project'))
-            .StartAProjectPage,
-      },
-      {
-        path: 'project-portfolio',
-        title: 'Project portfolio',
-        resolve: { page: pageLayout('projects/home/project-portfolio') },
-        loadComponent: async () =>
-          (await import('@marketplace/projects/home/feature-project-portfolio'))
-            .ProjectPortfolioPage,
-      },
-      {
-        path: 'archive-projects',
-        title: 'Archive projects',
-        resolve: { page: pageLayout('projects/home/archive-projects') },
-        loadComponent: async () =>
-          (await import('@marketplace/projects/home/feature-archive-projects'))
-            .ArchiveProjectsPage,
-      },
-    ],
+    domain: 'projects/home',
+    access: 'permission',
+    store: HomeStore,
+    views: PROJECT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'projects',
+      title: 'Projects',
+      intro: 'What is running, what waits, and what is done.',
+    },
+    {
+      page: 'detail',
+      name: 'project-page',
+      title: 'Project page',
+    },
+    {
+      page: 'create',
+      name: 'start-a-project',
+      title: 'Start a project',
+      intro: 'Name it, give it a goal and an owner.',
+      submit: 'Start the project',
+      done: 'The project is set up.',
+    },
+    {
+      page: 'overview',
+      name: 'project-portfolio',
+      title: 'Project portfolio',
+      intro: 'All projects at a glance, and where trouble is.',
+      notes: [
+        {
+          heading: 'Too many at once',
+          text: 'A team with five projects finishes none quickly. Pause before you add.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'archive-projects',
+      title: 'Archive projects',
+      intro: 'Clear finished work out of the daily view.',
+      submit: 'Archive them',
+      done: 'The projects are put away.',
+      steps: [
+        {
+          name: 'Archive',
+          schema: {
+            fields: [
+              {
+                name: 'projectNames',
+                label: 'Project names',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'keepTheirTasks',
+                label: 'Keep their tasks readable',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

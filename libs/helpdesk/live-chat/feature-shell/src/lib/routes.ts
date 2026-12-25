@@ -1,75 +1,97 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LiveChatStore } from '@marketplace/helpdesk/live-chat/data-access';
+import { CONVERSATION_VIEWS } from '@marketplace/entities/conversation/ui';
 
-/**
- * Questions answered while the customer waits.
- * Only for people with `helpdesk.live-chat.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Questions answered while the customer waits. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('helpdesk/live-chat'),
-      permissionGuard('helpdesk.live-chat.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Chat sessions',
-        resolve: { page: pageLayout('helpdesk/live-chat/chat-sessions') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/live-chat/feature-chat-sessions'
-            )
-          ).ChatSessionsPage,
-      },
-      {
-        path: 'chat-transcript/:id',
-        title: 'Chat transcript',
-        resolve: { page: pageLayout('helpdesk/live-chat/chat-transcript') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/live-chat/feature-chat-transcript'
-            )
-          ).ChatTranscriptPage,
-      },
-      {
-        path: 'configure-chat-hours',
-        title: 'Configure chat hours',
-        resolve: {
-          page: pageLayout('helpdesk/live-chat/configure-chat-hours'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/live-chat/feature-configure-chat-hours'
-            )
-          ).ConfigureChatHoursPage,
-      },
-      {
-        path: 'chat-load',
-        title: 'Chat load',
-        resolve: { page: pageLayout('helpdesk/live-chat/chat-load') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/live-chat/feature-chat-load'))
-            .ChatLoadPage,
-      },
-      {
-        path: 'write-a-greeting',
-        title: 'Write a greeting',
-        resolve: { page: pageLayout('helpdesk/live-chat/write-a-greeting') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/live-chat/feature-write-a-greeting'
-            )
-          ).WriteAGreetingPage,
-      },
-    ],
+    domain: 'helpdesk/live-chat',
+    access: 'permission',
+    store: LiveChatStore,
+    views: CONVERSATION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'chat-sessions',
+      title: 'Chat sessions',
+      intro: 'Chats going on and just finished.',
+    },
+    {
+      page: 'detail',
+      name: 'chat-transcript',
+      title: 'Chat transcript',
+    },
+    {
+      page: 'settings',
+      name: 'configure-chat-hours',
+      title: 'Configure chat hours',
+      intro: 'Show the chat only when somebody is there to answer.',
+      submit: 'Save the hours',
+      done: 'The chat hours are saved.',
+      steps: [
+        {
+          name: 'Hours',
+          schema: {
+            fields: [
+              { name: 'chatOpens', label: 'Chat opens at', type: 'time' },
+              { name: 'chatCloses', label: 'Chat closes at', type: 'time' },
+              {
+                name: 'offerMessageForm',
+                label: 'Offer a message form outside',
+                type: 'yes-no',
+              },
+              {
+                name: 'chatsPerAgent',
+                label: 'Chats per agent',
+                type: 'number',
+                min: 1,
+                max: 10,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'chat-load',
+      title: 'Chat load',
+      intro: 'How many chats run at once, hour by hour.',
+      notes: [
+        {
+          heading: 'Waiting feels long',
+          text: 'After a minute people leave. Add a helper before the peak starts.',
+        },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'write-a-greeting',
+      title: 'Write a greeting',
+      intro: 'The first words a visitor reads in the chat.',
+      submit: 'Save the greeting',
+      done: 'The greeting is saved.',
+      steps: [
+        {
+          name: 'Greeting',
+          schema: {
+            fields: [
+              { name: 'welcomeText', label: 'Welcome text', type: 'text' },
+              {
+                name: 'textWhileNobody',
+                label: 'Text while nobody is free',
+                type: 'text',
+              },
+              {
+                name: 'askOrderNumber',
+                label: 'Ask for the order number first',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,29 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ResultsStore } from '@marketplace/live/results/data-access';
+import { METRIC_VIEWS } from '@marketplace/entities/metric/ui';
 
-/**
- * How shows sell.
- * Only for people with `live.results.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** How shows sell. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('live/results'),
-      permissionGuard('live.results.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Show results',
-        resolve: { page: pageLayout('live/results/show-results') },
-        loadComponent: async () =>
-          (await import('@marketplace/live/results/feature-show-results'))
-            .ShowResultsPage,
-      },
-    ],
+    domain: 'live/results',
+    access: 'permission',
+    store: ResultsStore,
+    views: METRIC_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'show-results',
+      title: 'Show results',
+      intro: 'Viewers, sales and money of every show, set against the last.',
+    },
+  ],
+);

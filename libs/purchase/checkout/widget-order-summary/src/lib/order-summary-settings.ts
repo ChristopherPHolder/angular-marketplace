@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readOrderSummaryOptions } from './order-summary-options';
 
 /** What the studio asks about “Order summary”. */
-export const ordersummarySettings = widgetSettings(readOrderSummaryOptions, [
+export const orderSummarySettings = widgetSettings(readOrderSummaryOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'whenEmpty',

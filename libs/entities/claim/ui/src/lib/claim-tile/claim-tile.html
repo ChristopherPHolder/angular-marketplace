@@ -1,7 +1,0 @@
-<span class="mark icon"><ds-icon name="shield" [size]="24" /></span>
-@if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{ claim() | claimTitle }}</a>
-} @else {
-  <span>{{ claim() | claimTitle }}</span>
-}
-<span class="main">{{ claim().amount | money }}</span>

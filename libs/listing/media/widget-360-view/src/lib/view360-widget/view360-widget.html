@@ -1,15 +1,14 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!pictures().length) {
-    <ds-empty-state
-      [heading]="'There are no pictures from all sides yet' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [isEmpty]="!pictures().length"
+  empty="There are no pictures from all sides yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="picture"
+>
+  <ng-template>
     <div
       class="frame"
       [listing360ViewTurning]="pictures().length"
@@ -33,12 +32,5 @@
         {{ 'Turn right' | text }}
       </button>
     </div>
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="picture" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

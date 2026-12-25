@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readFeePreviewOptions } from './fee-preview-options';
 
 /** What the studio asks about “Fee preview”. */
-export const feepreviewSettings = widgetSettings(readFeePreviewOptions, [
+export const feePreviewSettings = widgetSettings(readFeePreviewOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'price',

@@ -1,7 +1,7 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   StockRow,
   fromOwnId,
-  ourWord,
   fromComma,
   fromJson,
   fromPiped,

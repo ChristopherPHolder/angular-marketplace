@@ -1,30 +1,19 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * How a market reacts.
- * Only for people with `studio.interactions.view`.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [permissionGuard('studio.interactions.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Interaction settings',
-        resolve: {
-          page: pageLayout('studio/interactions/interaction-settings'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/studio/interactions/feature-interaction-settings'
-            )
-          ).InteractionSettingsPage,
-      },
-    ],
-  },
-];
+/** How a market reacts. */
+export const routes = pagesOf(
+  { domain: 'studio/interactions', access: 'permission', isAlwaysOn: true },
+  [
+    {
+      page: 'own',
+      name: 'interaction-settings',
+      title: 'Interaction settings',
+      load: async () =>
+        (
+          await import(
+            '@marketplace/studio/interactions/feature-interaction-settings'
+          )
+        ).InteractionSettingsPage,
+    },
+  ],
+);

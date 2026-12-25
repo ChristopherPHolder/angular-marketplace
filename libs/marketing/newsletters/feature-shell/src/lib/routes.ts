@@ -1,56 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { NewslettersStore } from '@marketplace/marketing/newsletters/data-access';
+import { MESSAGE_TEMPLATE_VIEWS } from '@marketplace/entities/message-template/ui';
 
-/**
- * Letters to the people who asked for them.
- * Only for people with `marketing.newsletters.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Letters to the people who asked for them. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('marketing/newsletters'),
-      permissionGuard('marketing.newsletters.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Newsletters',
-        resolve: { page: pageLayout('marketing/newsletters/newsletters') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/marketing/newsletters/feature-newsletters'
-            )
-          ).NewslettersPage,
-      },
-      {
-        path: 'newsletter/:id',
-        title: 'Newsletter',
-        resolve: { page: pageLayout('marketing/newsletters/newsletter') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/marketing/newsletters/feature-newsletter'
-            )
-          ).NewsletterPage,
-      },
-      {
-        path: 'write-a-newsletter',
-        title: 'Write a newsletter',
-        resolve: {
-          page: pageLayout('marketing/newsletters/write-a-newsletter'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/marketing/newsletters/feature-write-a-newsletter'
-            )
-          ).WriteANewsletterPage,
-      },
-    ],
+    domain: 'marketing/newsletters',
+    access: 'permission',
+    store: NewslettersStore,
+    views: MESSAGE_TEMPLATE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'newsletters',
+      title: 'Newsletters',
+      intro: 'Written, waiting and sent letters.',
+    },
+    {
+      page: 'detail',
+      name: 'newsletter',
+      title: 'Newsletter',
+    },
+    {
+      page: 'create',
+      name: 'write-a-newsletter',
+      title: 'Write a newsletter',
+      intro: 'Write to one person, even if thousands read it.',
+      submit: 'Save the newsletter',
+      done: 'Saved. It is not sent before you say so.',
+    },
+  ],
+);

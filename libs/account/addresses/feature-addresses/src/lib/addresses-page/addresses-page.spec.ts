@@ -30,7 +30,7 @@ describe(AddressesPage, () => {
     );
 
     await expect.poll(() => screen.queryByRole('dialog')).toBeNull();
-    expect(fake.getAddresses()).toMatchObject([
+    expect(fake.all()).toMatchObject([
       { label: 'Home', country: 'ES', userId: 'demo:1', use: 'delivery' },
     ]);
   });
@@ -47,7 +47,7 @@ describe(AddressesPage, () => {
     );
 
     await expect
-      .poll(() => fake.getAddresses().map(({ city }) => city))
+      .poll(() => fake.all().map(({ city }) => city))
       .toEqual([HOME.city, 'Northford']);
   });
 

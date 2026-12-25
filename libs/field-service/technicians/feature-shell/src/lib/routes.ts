@@ -1,81 +1,108 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TechniciansStore } from '@marketplace/field-service/technicians/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * The people who do the work on site.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The people who do the work on site. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('field-service/technicians'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Technicians',
-        resolve: { page: pageLayout('field-service/technicians/technicians') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/technicians/feature-technicians'
-            )
-          ).TechniciansPage,
-      },
-      {
-        path: 'technician-profile/:id',
-        title: 'Technician profile',
-        resolve: {
-          page: pageLayout('field-service/technicians/technician-profile'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/technicians/feature-technician-profile'
-            )
-          ).TechnicianProfilePage,
-      },
-      {
-        path: 'add-a-technician',
-        title: 'Add a technician',
-        resolve: {
-          page: pageLayout('field-service/technicians/add-a-technician'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/technicians/feature-add-a-technician'
-            )
-          ).AddATechnicianPage,
-      },
-      {
-        path: 'skill-coverage',
-        title: 'Skill coverage',
-        resolve: {
-          page: pageLayout('field-service/technicians/skill-coverage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/technicians/feature-skill-coverage'
-            )
-          ).SkillCoveragePage,
-      },
-      {
-        path: 'record-a-certification',
-        title: 'Record a certification',
-        resolve: {
-          page: pageLayout('field-service/technicians/record-a-certification'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/technicians/feature-record-a-certification'
-            )
-          ).RecordACertificationPage,
-      },
-    ],
+    domain: 'field-service/technicians',
+    access: 'signed-in',
+    store: TechniciansStore,
+    views: USER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'technicians',
+      title: 'Technicians',
+      intro: 'Technicians and where they work.',
+    },
+    {
+      page: 'detail',
+      name: 'technician-profile',
+      title: 'Technician profile',
+    },
+    {
+      page: 'ask',
+      name: 'add-a-technician',
+      title: 'Add a technician',
+      intro: 'Set up a new colleague with their trades.',
+      submit: 'Add them',
+      done: 'An invitation is on its way.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Technician',
+          schema: {
+            fields: [
+              {
+                name: 'nameTechnician',
+                label: 'Name of the technician',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'contactEMail',
+                label: 'Contact e-mail',
+                type: 'email',
+                required: true,
+              },
+              {
+                name: 'mainTrade',
+                label: 'Main trade',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Electrical',
+                  'Plumbing',
+                  'Appliances',
+                  'Network',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'skill-coverage',
+      title: 'Skill coverage',
+      intro: 'Which skills are thin on the ground.',
+      notes: [
+        {
+          heading: 'Cover holidays',
+          text: 'One person with a rare skill is a gap waiting to happen.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'record-a-certification',
+      title: 'Record a certification',
+      intro: 'Note a licence somebody earned.',
+      submit: 'Record it',
+      done: 'The certificate is on file.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Certificate',
+          schema: {
+            fields: [
+              { name: 'holder', label: 'Holder', type: 'text', required: true },
+              {
+                name: 'certificateTitle',
+                label: 'Certificate title',
+                type: 'text',
+                required: true,
+              },
+              { name: 'expires', label: 'Expires', type: 'date' },
+              { name: 'scanLink', label: 'Scan link', type: 'link' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

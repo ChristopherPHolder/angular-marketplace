@@ -1,34 +1,37 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
+import { BID_VIEWS } from '@marketplace/entities/bid/ui';
 
-/**
- * Bidding until the time is up.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Bidding until the time is up. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('purchase/auctions')],
-    children: [
+    domain: 'purchase/auctions',
+    store: AuctionsStore,
+    views: BID_VIEWS,
+    oneByOne: true,
+    actions: [
       {
-        path: 'my-bids',
-        title: 'My bids',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('purchase/auctions/my-bids') },
-        loadComponent: async () =>
-          (await import('@marketplace/purchase/auctions/feature-my-bids'))
-            .MyBidsPage,
-      },
-      {
-        path: ':id',
-        title: 'Auction',
-        resolve: { page: pageLayout('purchase/auctions/auction') },
-        loadComponent: async () =>
-          (await import('@marketplace/purchase/auctions/feature-auction'))
-            .AuctionPage,
+        name: 'checkout.start',
+        label: 'Go to checkout',
+        icon: 'credit-card',
+        isMain: true,
       },
     ],
   },
-];
+  [
+    {
+      page: 'detail',
+      name: 'auction',
+      title: 'Auction',
+      related: { views: LISTING_VIEWS, all: 'listings' },
+    },
+    {
+      page: 'list',
+      name: 'my-bids',
+      title: 'My bids',
+      intro: 'Where you lead, and where somebody was quicker.',
+      signedIn: true,
+    },
+  ],
+);

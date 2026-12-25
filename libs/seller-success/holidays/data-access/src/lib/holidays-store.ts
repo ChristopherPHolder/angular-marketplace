@@ -1,166 +1,19 @@
-import {
-  ResourceRef,
-  Service,
-  Signal,
-  computed,
-  inject,
-  resource,
-  signal,
-} from '@angular/core';
-import {
-  ApiClient,
-  ListRequest,
-  Page,
-  reloadOn,
-} from '@marketplace/core/api/util';
-import { MarketStore } from '@marketplace/core/configuration/util';
-import { NextStep } from '@marketplace/core/processes/util';
-import { ListingLoader } from '@marketplace/entities/listing/data-access';
-import { Listing } from '@marketplace/entities/listing/model';
+import { Service, inject } from '@angular/core';
+import { KindStore, moreOf, oneOf } from '@marketplace/core/kinds/data-access';
+import { Seller, SellerDraft } from '@marketplace/entities/seller/model';
 import {
   SellerLoader,
   SellerRepository,
 } from '@marketplace/entities/seller/data-access';
-import {
-  Seller,
-  SellerDraft,
-  SellerStatus,
-  nextSellerStatuses,
-} from '@marketplace/entities/seller/model';
-
-/** What can be done here. Others may do more elsewhere. */
-const STEPS: readonly NextStep<SellerStatus>[] = [
-  { value: 'active', label: 'Make active' },
-  { value: 'away', label: 'Close for a while' },
-];
-
-/** What became of a form somebody sent. */
-export interface SentForm {
-  readonly id: string;
-  readonly kind: string;
-  readonly about?: string;
-  readonly answers: Readonly<Record<string, unknown>>;
-  readonly status: string;
-  readonly sentAt: string;
-}
+import { ListingLoader } from '@marketplace/entities/listing/data-access';
 
 /** Time off without unhappy buyers. */
 @Service()
-export class HolidaysStore {
-  private readonly sellersLoader = inject(SellerLoader);
-  private readonly listingsLoader = inject(ListingLoader);
-  private readonly repository = inject(SellerRepository);
-  private readonly api = inject(ApiClient);
-  private readonly market = inject(MarketStore);
-  private readonly version = signal(0);
-
-  /** Sellers, a page at a time. Loads again when something changed here, and nothing while there is no request. */
-  list(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Seller> | undefined> {
-    const found = this.sellersLoader.list(request);
-    return reloadOn(found, this.version);
-  }
-
-  one(id: () => string | undefined): ResourceRef<Seller | undefined> {
-    return this.sellersLoader.one(id);
-  }
-
-  /** How many there are, such as `count({ status: 'pending' })`. */
-  count(
-    filters: Readonly<Record<string, string>> = {},
-  ): Signal<number | undefined> {
-    const page = this.list(() => ({ filters, pageSize: 1 }));
-    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
-  }
-
-  /** What can be done with this one now. */
-  steps(seller: Seller): readonly NextStep<SellerStatus>[] {
-    const next = nextSellerStatuses(seller);
-    return STEPS.filter(({ value }) => next.includes(value));
-  }
-
-  async move(seller: Seller, status: SellerStatus): Promise<Seller> {
-    const moved = await this.repository.change(seller.id, { status });
-    this.refresh();
-    return moved;
-  }
-
-  async apply(draft: SellerDraft): Promise<Seller> {
-    const seller = await this.repository.create(draft);
-    this.refresh();
-    return seller;
-  }
-
-  async change(id: string, changes: Partial<SellerDraft>): Promise<Seller> {
-    const seller = await this.repository.change(id, changes);
-    this.refresh();
-    return seller;
-  }
-
-  async remove(ids: Iterable<string>): Promise<void> {
-    await Promise.all([...ids].map((id) => this.repository.remove(id)));
-    this.refresh();
-  }
-
-  /** Lists that are open load again. */
-  refresh(): void {
-    this.version.update((version) => version + 1);
-  }
-
-  listings(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Listing> | undefined> {
-    return this.listingsLoader.list(request);
-  }
-
-  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
-    return this.listingsLoader.one(id);
-  }
-
-  /**
-   * Sends what somebody filled in.
-   *
-   * @param what the form, such as `plan-a-closure`
-   * @param about the id of what it is about, if anything
-   */
-  async send(
-    what: string,
-    answers: Readonly<Record<string, unknown>>,
-    about?: string,
-  ): Promise<SentForm> {
-    const sent = await this.api.post<SentForm>(
-      `markets/${this.market.configuration().market}/requests`,
-      {
-        kind: `seller-success/holidays/${what}`,
-        about,
-        answers,
-      },
-    );
-    this.refresh();
-    return sent;
-  }
-
-  /** What was kept for a page. An empty object when nobody changed anything. */
-  settings(
-    page: string,
-  ): ResourceRef<Readonly<Record<string, unknown>> | undefined> {
-    const path = this.settingsPath(page);
-    return resource({
-      id: path,
-      loader: () => this.api.get<Readonly<Record<string, unknown>>>(path),
-    });
-  }
-
-  async keep(
-    page: string,
-    values: Readonly<Record<string, unknown>>,
-  ): Promise<void> {
-    await this.api.put(this.settingsPath(page), values);
-  }
-
-  private settingsPath(page: string): string {
-    const { market } = this.market.configuration();
-    return `markets/${market}/settings/seller-success/holidays/${page}`;
-  }
+export class HolidaysStore extends KindStore<Seller, SellerDraft> {
+  protected readonly domain = 'seller-success/holidays';
+  protected readonly loader = inject(SellerLoader);
+  protected readonly repository = inject(SellerRepository);
+  protected override readonly moves = ['active', 'away'] as const;
+  readonly listings = moreOf(ListingLoader);
+  readonly listing = oneOf(ListingLoader);
 }

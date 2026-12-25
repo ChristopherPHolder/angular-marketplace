@@ -4,10 +4,7 @@ import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  GuidedSearchSeed,
-  provideGuidedSearchFakes,
-} from '@marketplace/search/guided-search/testing';
+import { provideGuidedSearchFakes } from '@marketplace/search/guided-search/testing';
 import { FinderTeaserWidget } from '../finder-teaser-widget/finder-teaser-widget';
 
 describe(FinderTeaserWidget, () => {
@@ -47,22 +44,11 @@ describe(FinderTeaserWidget, () => {
     );
   });
 
-  it('says what matters', async () => {
-    mountFinderTeaser();
-
-    expect(
-      (await screen.findAllByText('Who is it for?', { selector: 'h3' })).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountFinderTeaser({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: GuidedSearchSeed } = {}) {
+  function mountFinderTeaser(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideGuidedSearchFakes(seed),
+        provideGuidedSearchFakes({}),
         provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
       ],

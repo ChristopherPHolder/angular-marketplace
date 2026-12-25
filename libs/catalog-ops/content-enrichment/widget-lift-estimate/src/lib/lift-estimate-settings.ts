@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readLiftEstimateOptions } from './lift-estimate-options';
 
 /** What the studio asks about “Lift estimate”. */
-export const liftestimateSettings = widgetSettings(readLiftEstimateOptions, [
+export const liftEstimateSettings = widgetSettings(readLiftEstimateOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'views',

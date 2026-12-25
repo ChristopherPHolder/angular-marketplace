@@ -1,82 +1,134 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/seller-relations/home/data-access';
+import { SELLER_VIEWS } from '@marketplace/entities/seller/ui';
 
-/**
- * The sellers each manager looks after.
- * Only for people with `seller-relations.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The sellers each manager looks after. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('seller-relations/home'),
-      permissionGuard('seller-relations.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Seller portfolio',
-        resolve: { page: pageLayout('seller-relations/home/seller-portfolio') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-relations/home/feature-seller-portfolio'
-            )
-          ).SellerPortfolioPage,
-      },
-      {
-        path: 'seller-account-file/:id',
-        title: 'Seller account file',
-        resolve: {
-          page: pageLayout('seller-relations/home/seller-account-file'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-relations/home/feature-seller-account-file'
-            )
-          ).SellerAccountFilePage,
-      },
-      {
-        path: 'add-a-seller-lead',
-        title: 'Add a seller lead',
-        resolve: {
-          page: pageLayout('seller-relations/home/add-a-seller-lead'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-relations/home/feature-add-a-seller-lead'
-            )
-          ).AddASellerLeadPage,
-      },
-      {
-        path: 'seller-base',
-        title: 'Seller base',
-        resolve: { page: pageLayout('seller-relations/home/seller-base') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-relations/home/feature-seller-base'
-            )
-          ).SellerBasePage,
-      },
-      {
-        path: 'assign-account-managers',
-        title: 'Assign account managers',
-        resolve: {
-          page: pageLayout('seller-relations/home/assign-account-managers'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-relations/home/feature-assign-account-managers'
-            )
-          ).AssignAccountManagersPage,
-      },
-    ],
+    domain: 'seller-relations/home',
+    access: 'permission',
+    store: HomeStore,
+    views: SELLER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'seller-portfolio',
+      title: 'Seller portfolio',
+      intro: 'Your sellers, those at risk first.',
+    },
+    {
+      page: 'detail',
+      name: 'seller-account-file',
+      title: 'Seller account file',
+    },
+    {
+      page: 'ask',
+      name: 'add-a-seller-lead',
+      title: 'Add a seller lead',
+      intro: 'Somebody worth winning? Write it down before you forget.',
+      submit: 'Add the lead',
+      done: 'The lead is noted and assigned.',
+      steps: [
+        {
+          name: 'Lead',
+          schema: {
+            fields: [
+              {
+                name: 'businessName',
+                label: 'Business name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'theySell',
+                label: 'What they sell',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Contact',
+          schema: {
+            fields: [
+              { name: 'contactPerson', label: 'Contact person', type: 'text' },
+              {
+                name: 'eMail',
+                label: 'E-mail',
+                type: 'email',
+                autocomplete: 'email',
+              },
+              {
+                name: 'met',
+                label: 'How you met',
+                type: 'choice',
+                options: toOptions([
+                  'Fair',
+                  'Referral',
+                  'Search',
+                  'They asked',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'seller-base',
+      title: 'Seller base',
+      intro: 'How many sellers we have, how active and how concentrated.',
+    },
+    {
+      page: 'ask',
+      name: 'assign-account-managers',
+      title: 'Assign account managers',
+      intro: 'Give every important seller one name to call.',
+      submit: 'Assign',
+      done: 'The sellers have their manager and are told.',
+      steps: [
+        {
+          name: 'Assignment',
+          schema: {
+            fields: [
+              {
+                name: 'sellerNumbers',
+                label: 'Seller numbers',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'managerEMail',
+                label: 'Manager e-mail',
+                type: 'email',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Handover',
+          schema: {
+            fields: [
+              {
+                name: 'starting',
+                label: 'Starting',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'notesHandover',
+                label: 'Notes for the handover',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

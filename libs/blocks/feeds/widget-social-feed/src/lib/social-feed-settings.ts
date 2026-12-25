@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSocialFeedOptions } from './social-feed-options';
 
 /** What the studio asks about “Social feed”. */
-export const socialfeedSettings = widgetSettings(readSocialFeedOptions, [
+export const socialFeedSettings = widgetSettings(readSocialFeedOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'count', label: 'How many at most', type: 'number', min: 1, max: 24 },
   {

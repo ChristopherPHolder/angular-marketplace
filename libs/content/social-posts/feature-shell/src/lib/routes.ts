@@ -1,45 +1,29 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SocialPostsStore } from '@marketplace/content/social-posts/data-access';
+import { ARTICLE_VIEWS } from '@marketplace/entities/article/ui';
 
-/**
- * What the market says on social networks.
- * Only for people with `content.social-posts.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What the market says on social networks. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('content/social-posts'),
-      permissionGuard('content.social-posts.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Social posts',
-        resolve: { page: pageLayout('content/social-posts/social-posts') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/content/social-posts/feature-social-posts'
-            )
-          ).SocialPostsPage,
-      },
-      {
-        path: 'write-a-social-post',
-        title: 'Write a social post',
-        resolve: {
-          page: pageLayout('content/social-posts/write-a-social-post'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/content/social-posts/feature-write-a-social-post'
-            )
-          ).WriteASocialPostPage,
-      },
-    ],
+    domain: 'content/social-posts',
+    access: 'permission',
+    store: SocialPostsStore,
+    views: ARTICLE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'social-posts',
+      title: 'Social posts',
+      intro: 'Planned and published posts.',
+    },
+    {
+      page: 'create',
+      name: 'write-a-social-post',
+      title: 'Write a social post',
+      intro: 'One thought, one picture, one link.',
+      submit: 'Save the post',
+      done: 'Saved. It goes out when its time comes.',
+    },
+  ],
+);

@@ -1,0 +1,30 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<article>
+  <header>
+    <p class="muted">{{ kind().label | text }} · {{ one().id }}</p>
+    <h2>{{ kind().titleOf(one()) }}</h2>
+    @if (kind().statuses) {
+      <core-kind-label [kind]="kind()" [one]="one()" />
+    }
+  </header>
+  <table>
+    <tbody>
+      @for (field of short(); track field.name) {
+        <tr>
+          <th scope="row">{{ field.label | text }}</th>
+          <td>{{ one() | kindValue: field }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  @for (field of long(); track field.name) {
+    <section>
+      <h3>{{ field.label | text }}</h3>
+      <p>{{ one() | kindValue: field }}</p>
+    </section>
+  }
+  <footer>
+    <span>{{ 'Date' | text }}</span>
+    <span>{{ 'Signature' | text }}</span>
+  </footer>
+</article>

@@ -39,7 +39,7 @@ describe(HandoverChecklistPage, () => {
     expect(await screen.findByText('It is yours now')).toBeInstanceOf(
       HTMLElement,
     );
-    expect(TestBed.inject(OrderRepositoryFake).getOrders()).toMatchObject([
+    expect(TestBed.inject(OrderRepositoryFake).all()).toMatchObject([
       { status: 'delivered' },
     ]);
     expect(TestBed.inject(ApiClientFake).writes).toMatchObject([

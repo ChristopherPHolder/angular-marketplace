@@ -1,15 +1,14 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!rows().length) {
-    <ds-empty-state
-      [heading]="'There is nothing to warn about' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [isEmpty]="!rows().length"
+  empty="There is nothing to warn about"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="list"
+>
+  <ng-template>
     <div class="count">
       <ds-progress
         [label]="options.title | text"
@@ -31,12 +30,5 @@
         </li>
       }
     </ul>
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="list" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

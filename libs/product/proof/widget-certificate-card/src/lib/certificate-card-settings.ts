@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readCertificateCardOptions } from './certificate-card-options';
 
 /** What the studio asks about “Certificate card”. */
-export const certificatecardSettings = widgetSettings(
+export const certificateCardSettings = widgetSettings(
   readCertificateCardOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

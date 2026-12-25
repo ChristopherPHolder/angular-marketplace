@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readTeamListOptions } from './team-list-options';
 
 /** What the studio asks about “Team list”. */
-export const teamlistSettings = widgetSettings(readTeamListOptions, [
+export const teamListSettings = widgetSettings(readTeamListOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

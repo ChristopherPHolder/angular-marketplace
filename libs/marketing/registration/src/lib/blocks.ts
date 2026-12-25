@@ -8,16 +8,12 @@ export const blocks: AreaBlocks = {
       label: 'Plan',
       area: 'marketing',
       about: 'The year of the marketing team, in time and in money.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/campaigns',
       label: 'Campaigns',
       area: 'marketing',
       about: 'Messages with a goal, a budget and an end.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/landing-pages',
@@ -25,7 +21,6 @@ export const blocks: AreaBlocks = {
       area: 'marketing',
       about: 'Pages that a campaign leads to.',
       uses: ['marketing/campaigns'],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/newsletters',
@@ -33,7 +28,6 @@ export const blocks: AreaBlocks = {
       area: 'marketing',
       about: 'Letters to the people who asked for them.',
       uses: ['marketing/campaigns'],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/customer-journeys',
@@ -41,39 +35,30 @@ export const blocks: AreaBlocks = {
       area: 'marketing',
       about: 'Messages that follow what somebody does.',
       uses: ['marketing/campaigns'],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/coupons',
       label: 'Coupons',
       area: 'marketing',
       about: 'Codes that take something off the price.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/contests',
       label: 'Contests',
       area: 'marketing',
       about: 'Draws and competitions.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/launches',
       label: 'Launches',
       area: 'marketing',
       about: 'Bringing something new into the market.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/partners',
       label: 'Partners',
       area: 'marketing',
       about: 'People and companies who bring buyers.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/creators',
@@ -81,39 +66,30 @@ export const blocks: AreaBlocks = {
       area: 'marketing',
       about: 'People who make pictures and videos about what is sold here.',
       uses: ['marketing/partners'],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/recommendations',
       label: 'Recommendations',
       area: 'marketing',
       about: 'Which listings are suggested to whom.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/spin-and-win',
       label: 'Spin and win',
       area: 'marketing',
       about: 'Little games that hand out offers.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/price-comparison',
       label: 'Price comparison',
       area: 'marketing',
       about: 'Sending listings to price comparison sites.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'marketing/brand-kit',
       label: 'Brand kit',
       area: 'marketing',
       about: 'Logos, colours and pictures everyone should use.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -123,7 +99,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/plan',
       path: 'marketing/plan',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'marketing/plan/marketing-budget',
@@ -131,7 +106,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/plan',
       path: 'marketing/plan/marketing-budget',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'marketing/campaigns/campaigns',
@@ -139,7 +113,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/campaigns',
       path: 'marketing/campaigns',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/campaigns/campaign',
@@ -148,7 +121,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/campaigns/campaign',
       about: 'marketing-campaigns',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'marketing/campaigns/campaign-planner',
@@ -156,7 +128,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/campaigns',
       path: 'marketing/campaigns/campaign-planner',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/landing-pages/landing-pages',
@@ -164,7 +135,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/landing-pages',
       path: 'marketing/landing-pages',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/landing-pages/landing-page',
@@ -173,7 +143,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/landing-pages/landing-page',
       about: 'marketing-campaigns',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'marketing/landing-pages/landing-page-editor',
@@ -182,7 +151,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/landing-pages/landing-page-editor',
       about: 'marketing-campaigns',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/newsletters/newsletters',
@@ -190,7 +158,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/newsletters',
       path: 'marketing/newsletters',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/newsletters/newsletter',
@@ -199,7 +166,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/newsletters/newsletter',
       about: 'message-templates',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'marketing/newsletters/write-a-newsletter',
@@ -207,7 +173,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/newsletters',
       path: 'marketing/newsletters/write-a-newsletter',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/customer-journeys/customer-journeys',
@@ -215,7 +180,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/customer-journeys',
       path: 'marketing/customer-journeys',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/customer-journeys/journey-canvas',
@@ -224,7 +188,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/customer-journeys/journey-canvas',
       about: 'marketing-campaigns',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/customer-journeys/journey-result',
@@ -233,7 +196,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/customer-journeys/journey-result',
       about: 'marketing-campaigns',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'marketing/coupons/coupon-codes',
@@ -241,7 +203,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/coupons',
       path: 'marketing/coupons',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/coupons/coupon',
@@ -250,7 +211,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/coupons/coupon',
       about: 'promotions',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'marketing/coupons/create-coupons',
@@ -258,7 +218,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/coupons',
       path: 'marketing/coupons/create-coupons',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/contests/contests',
@@ -266,7 +225,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/contests',
       path: 'marketing/contests',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/contests/contest',
@@ -275,7 +233,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/contests/contest',
       about: 'marketing-campaigns',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'marketing/contests/set-up-a-contest',
@@ -283,7 +240,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/contests',
       path: 'marketing/contests/set-up-a-contest',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/contests/take-part',
@@ -291,7 +247,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/contests',
       path: 'marketing/contests/take-part',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/launches/product-launches',
@@ -299,7 +254,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/launches',
       path: 'marketing/launches',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/launches/launch-room',
@@ -308,7 +262,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/launches/launch-room',
       about: 'marketing-campaigns',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'marketing/launches/plan-a-launch',
@@ -316,7 +269,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/launches',
       path: 'marketing/launches/plan-a-launch',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/partners/partner-program',
@@ -324,7 +276,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/partners',
       path: 'marketing/partners',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'marketing/partners/partners',
@@ -332,7 +283,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/partners',
       path: 'marketing/partners/partners',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/partners/partner',
@@ -341,7 +291,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/partners/partner',
       about: 'partners',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'marketing/partners/become-a-partner',
@@ -349,7 +298,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/partners',
       path: 'marketing/partners/become-a-partner',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/creators/creators',
@@ -357,7 +305,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/creators',
       path: 'marketing/creators',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/creators/creator',
@@ -366,7 +313,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/creators/creator',
       about: 'partners',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'marketing/creators/creator-brief',
@@ -374,7 +320,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/creators',
       path: 'marketing/creators/creator-brief',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/recommendations/recommendation-rules',
@@ -382,7 +327,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/recommendations',
       path: 'marketing/recommendations',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/recommendations/recommendation-editor',
@@ -390,7 +334,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/recommendations',
       path: 'marketing/recommendations/recommendation-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/spin-and-win/games',
@@ -398,7 +341,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/spin-and-win',
       path: 'marketing/spin-and-win',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/spin-and-win/game-editor',
@@ -407,7 +349,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/spin-and-win/game-editor',
       about: 'promotions',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/price-comparison/product-feeds',
@@ -415,7 +356,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/price-comparison',
       path: 'marketing/price-comparison',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/price-comparison/feed-editor',
@@ -423,7 +363,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/price-comparison',
       path: 'marketing/price-comparison/feed-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'marketing/price-comparison/feed-errors',
@@ -431,7 +370,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/price-comparison',
       path: 'marketing/price-comparison/feed-errors',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'marketing/brand-kit/brand-kit',
@@ -439,7 +377,6 @@ export const blocks: AreaBlocks = {
       module: 'marketing/brand-kit',
       path: 'marketing/brand-kit',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'marketing/brand-kit/brand-guidelines',
@@ -448,7 +385,6 @@ export const blocks: AreaBlocks = {
       path: 'marketing/brand-kit/brand-guidelines',
       about: 'media-assets',
       kind: 'details',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -456,84 +392,75 @@ export const blocks: AreaBlocks = {
       name: 'marketing/plan/running-campaigns',
       label: 'Running campaigns',
       module: 'marketing/plan',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'marketing/campaigns/campaign-result',
       label: 'Campaign result',
       module: 'marketing/campaigns',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'marketing/newsletters/newsletter-result',
       label: 'Newsletter result',
       module: 'marketing/newsletters',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'marketing/coupons/coupons-used',
       label: 'Coupons used',
       module: 'marketing/coupons',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'marketing/contests/running-contest',
       label: 'Running contest',
       module: 'marketing/contests',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'marketing/launches/launch-countdown',
       label: 'Launch countdown',
       module: 'marketing/launches',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'marketing/partners/partner-link',
       label: 'Partner link',
       module: 'marketing/partners',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'marketing/spin-and-win/wheel-of-offers',
       label: 'Wheel of offers',
       module: 'marketing/spin-and-win',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'marketing/spin-and-win/scratch-card',
       label: 'Scratch card',
       module: 'marketing/spin-and-win',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'marketing/spin-and-win/advent-calendar',
       label: 'Advent calendar',
       module: 'marketing/spin-and-win',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/checklist',
     },
     {
       name: 'marketing/price-comparison/feed-health',
       label: 'Feed health',
       module: 'marketing/price-comparison',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'marketing/spin-and-win/wheel-of-offers': () =>
+      import('@marketplace/marketing/spin-and-win/widget-wheel-of-offers').then(
+        (m) => m.wheelOfOffersSettings,
+      ),
+    'marketing/spin-and-win/scratch-card': () =>
+      import('@marketplace/marketing/spin-and-win/widget-scratch-card').then(
+        (m) => m.scratchCardSettings,
+      ),
+  },
 };

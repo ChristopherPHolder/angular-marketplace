@@ -1,80 +1,88 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SellerPlansStore } from '@marketplace/commissions/seller-plans/data-access';
+import { PLAN_VIEWS } from '@marketplace/entities/plan/ui';
 
-/**
- * Monthly plans that sellers choose from.
- * Only for people with `commissions.seller-plans.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Monthly plans that sellers choose from. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('commissions/seller-plans'),
-      permissionGuard('commissions.seller-plans.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Seller plans',
-        resolve: { page: pageLayout('commissions/seller-plans/seller-plans') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/commissions/seller-plans/feature-seller-plans'
-            )
-          ).SellerPlansPage,
-      },
-      {
-        path: 'seller-plan/:id',
-        title: 'Seller plan',
-        resolve: { page: pageLayout('commissions/seller-plans/seller-plan') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/commissions/seller-plans/feature-seller-plan'
-            )
-          ).SellerPlanPage,
-      },
-      {
-        path: 'design-a-seller-plan',
-        title: 'Design a seller plan',
-        resolve: {
-          page: pageLayout('commissions/seller-plans/design-a-seller-plan'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/commissions/seller-plans/feature-design-a-seller-plan'
-            )
-          ).DesignASellerPlanPage,
-      },
-      {
-        path: 'plan-adoption',
-        title: 'Plan adoption',
-        resolve: { page: pageLayout('commissions/seller-plans/plan-adoption') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/commissions/seller-plans/feature-plan-adoption'
-            )
-          ).PlanAdoptionPage,
-      },
-      {
-        path: 'move-sellers-to-a-plan',
-        title: 'Move sellers to a plan',
-        resolve: {
-          page: pageLayout('commissions/seller-plans/move-sellers-to-a-plan'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/commissions/seller-plans/feature-move-sellers-to-a-plan'
-            )
-          ).MoveSellersToAPlanPage,
-      },
-    ],
+    domain: 'commissions/seller-plans',
+    access: 'permission',
+    store: SellerPlansStore,
+    views: PLAN_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'seller-plans',
+      title: 'Seller plans',
+      intro: 'The plans, their price and what they include.',
+    },
+    {
+      page: 'detail',
+      name: 'seller-plan',
+      title: 'Seller plan',
+    },
+    {
+      page: 'create',
+      name: 'design-a-seller-plan',
+      title: 'Design a seller plan',
+      intro: 'Decide what sellers get for what they pay.',
+      submit: 'Save the plan',
+      done: 'The plan is saved as a draft.',
+    },
+    {
+      page: 'overview',
+      name: 'plan-adoption',
+      title: 'Plan adoption',
+      intro: 'Who is on which plan and who moved lately.',
+    },
+    {
+      page: 'ask',
+      name: 'move-sellers-to-a-plan',
+      title: 'Move sellers to a plan',
+      intro: 'Change plans for a group, with fair notice.',
+      submit: 'Move them',
+      done: 'The sellers are told and switch at the next invoice.',
+      steps: [
+        {
+          name: 'Sellers',
+          schema: {
+            fields: [
+              {
+                name: 'sellerNumbers',
+                label: 'Seller numbers',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'newPlan',
+                label: 'New plan',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Timing',
+          schema: {
+            fields: [
+              {
+                name: 'answerSwitch',
+                label: 'Switch on',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'noticeSellers',
+                label: 'Notice to sellers',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

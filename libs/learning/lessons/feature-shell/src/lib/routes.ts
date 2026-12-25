@@ -1,25 +1,18 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { COURSE_VIEWS } from '@marketplace/entities/course/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LessonsStore } from '@marketplace/learning/lessons/data-access';
 
-/**
- * One lesson at a time.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('learning/lessons'), signedInGuard],
-    children: [
-      {
-        path: ':id',
-        title: 'Lesson',
-        resolve: { page: pageLayout('learning/lessons/lesson') },
-        loadComponent: async () =>
-          (await import('@marketplace/learning/lessons/feature-lesson'))
-            .LessonPage,
-      },
-    ],
-  },
-];
+/** One lesson at a time. */
+export const routes = pagesOf(
+  { domain: 'learning/lessons', access: 'signed-in', store: LessonsStore },
+  [
+    {
+      page: 'detail',
+      name: 'lesson',
+      title: 'Lesson',
+      views: COURSE_VIEWS,
+      one: 'course',
+      all: 'courses',
+    },
+  ],
+);

@@ -1,143 +1,19 @@
-import {
-  ResourceRef,
-  Service,
-  Signal,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import {
-  ApiClient,
-  ListRequest,
-  Page,
-  reloadOn,
-} from '@marketplace/core/api/util';
-import { MarketStore } from '@marketplace/core/configuration/util';
-import { NextStep } from '@marketplace/core/processes/util';
-import { PartnerLoader } from '@marketplace/entities/partner/data-access';
-import { Partner } from '@marketplace/entities/partner/model';
+import { Service, inject } from '@angular/core';
+import { KindStore, moreOf, oneOf } from '@marketplace/core/kinds/data-access';
+import { Seller, SellerDraft } from '@marketplace/entities/seller/model';
 import {
   SellerLoader,
   SellerRepository,
 } from '@marketplace/entities/seller/data-access';
-import {
-  Seller,
-  SellerDraft,
-  SellerStatus,
-  nextSellerStatuses,
-} from '@marketplace/entities/seller/model';
-
-/** What can be done here. Others may do more elsewhere. */
-const STEPS: readonly NextStep<SellerStatus>[] = [
-  { value: 'active', label: 'Make active' },
-  { value: 'blocked', label: 'Block', isFinal: true },
-  { value: 'away', label: 'Close for a while' },
-];
-
-/** What became of a form somebody sent. */
-export interface SentForm {
-  readonly id: string;
-  readonly kind: string;
-  readonly about?: string;
-  readonly answers: Readonly<Record<string, unknown>>;
-  readonly status: string;
-  readonly sentAt: string;
-}
+import { PartnerLoader } from '@marketplace/entities/partner/data-access';
 
 /** The sellers each manager looks after. */
 @Service()
-export class HomeStore {
-  private readonly sellersLoader = inject(SellerLoader);
-  private readonly partnersLoader = inject(PartnerLoader);
-  private readonly repository = inject(SellerRepository);
-  private readonly api = inject(ApiClient);
-  private readonly market = inject(MarketStore);
-  private readonly version = signal(0);
-
-  /** Sellers, a page at a time. Loads again when something changed here, and nothing while there is no request. */
-  list(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Seller> | undefined> {
-    const found = this.sellersLoader.list(request);
-    return reloadOn(found, this.version);
-  }
-
-  one(id: () => string | undefined): ResourceRef<Seller | undefined> {
-    return this.sellersLoader.one(id);
-  }
-
-  /** How many there are, such as `count({ status: 'pending' })`. */
-  count(
-    filters: Readonly<Record<string, string>> = {},
-  ): Signal<number | undefined> {
-    const page = this.list(() => ({ filters, pageSize: 1 }));
-    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
-  }
-
-  /** What can be done with this one now. */
-  steps(seller: Seller): readonly NextStep<SellerStatus>[] {
-    const next = nextSellerStatuses(seller);
-    return STEPS.filter(({ value }) => next.includes(value));
-  }
-
-  async move(seller: Seller, status: SellerStatus): Promise<Seller> {
-    const moved = await this.repository.change(seller.id, { status });
-    this.refresh();
-    return moved;
-  }
-
-  async apply(draft: SellerDraft): Promise<Seller> {
-    const seller = await this.repository.create(draft);
-    this.refresh();
-    return seller;
-  }
-
-  async change(id: string, changes: Partial<SellerDraft>): Promise<Seller> {
-    const seller = await this.repository.change(id, changes);
-    this.refresh();
-    return seller;
-  }
-
-  async remove(ids: Iterable<string>): Promise<void> {
-    await Promise.all([...ids].map((id) => this.repository.remove(id)));
-    this.refresh();
-  }
-
-  /** Lists that are open load again. */
-  refresh(): void {
-    this.version.update((version) => version + 1);
-  }
-
-  partners(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Partner> | undefined> {
-    return this.partnersLoader.list(request);
-  }
-
-  partner(id: () => string | undefined): ResourceRef<Partner | undefined> {
-    return this.partnersLoader.one(id);
-  }
-
-  /**
-   * Sends what somebody filled in.
-   *
-   * @param what the form, such as `add-a-seller-lead`
-   * @param about the id of what it is about, if anything
-   */
-  async send(
-    what: string,
-    answers: Readonly<Record<string, unknown>>,
-    about?: string,
-  ): Promise<SentForm> {
-    const sent = await this.api.post<SentForm>(
-      `markets/${this.market.configuration().market}/requests`,
-      {
-        kind: `seller-relations/home/${what}`,
-        about,
-        answers,
-      },
-    );
-    this.refresh();
-    return sent;
-  }
+export class HomeStore extends KindStore<Seller, SellerDraft> {
+  protected readonly domain = 'seller-relations/home';
+  protected readonly loader = inject(SellerLoader);
+  protected readonly repository = inject(SellerRepository);
+  protected override readonly moves = ['active', 'blocked', 'away'] as const;
+  readonly partners = moreOf(PartnerLoader);
+  readonly partner = oneOf(PartnerLoader);
 }

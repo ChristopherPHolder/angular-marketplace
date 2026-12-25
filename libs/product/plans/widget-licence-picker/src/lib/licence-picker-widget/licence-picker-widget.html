@@ -1,27 +1,26 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!rows().length) {
-    <ds-empty-state
-      [heading]="'There is one licence for everything' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [isEmpty]="!rows().length"
+  empty="There is one licence for everything"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="list"
+>
+  <ng-template>
     @switch (design) {
       @case ('tiles') {
-        <product-licence-picker-tiles
-          [options]="options"
+        <product-choice-tiles
+          [label]="options.title"
           [choices]="choices()"
           [chosen]="chosen()"
           (picked)="pick($event)"
         />
       }
       @default {
-        <product-licence-picker-list
-          [options]="options"
+        <product-choice-list
+          [label]="options.title"
           [choices]="choices()"
           [chosen]="chosen()"
           (picked)="pick($event)"
@@ -36,12 +35,5 @@
         >{{ 'Buy this licence' | text }}</a
       >
     </p>
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="list" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

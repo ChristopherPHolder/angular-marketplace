@@ -73,7 +73,7 @@ async function mountRuns(url = '/', all = runs) {
       provideRouter([{ path: '**', children: [] }]),
     ],
   });
-  TestBed.inject(WorkflowRunRepositoryFake).setWorkflowRuns(all);
+  TestBed.inject(WorkflowRunRepositoryFake).set(all);
   await TestBed.inject(Router).navigateByUrl(url);
   TestBed.createComponent(RunsPage);
 }

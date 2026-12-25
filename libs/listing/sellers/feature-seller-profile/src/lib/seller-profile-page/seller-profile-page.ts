@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
@@ -8,12 +9,8 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { Image } from '@marketplace/design-system/image';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ListingCollection } from '@marketplace/entities/listing/ui';
-import { sellerTitle } from '@marketplace/entities/seller/model';
-import {
-  SellerHighlight,
-  SellerLabel,
-  SellerTitlePipe,
-} from '@marketplace/entities/seller/ui';
+import { SELLER_KIND } from '@marketplace/entities/seller/model';
+import { SellerHighlight } from '@marketplace/entities/seller/ui';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
 import { SellerProfilePageFacts } from '../seller-profile-page-facts/seller-profile-page-facts';
 import { SellerProfilePageStory } from '../seller-profile-page-story/seller-profile-page-story';
@@ -33,16 +30,15 @@ const ACTIONS: readonly MenuAction[] = [
   imports: [
     ActionsMenu,
     Image,
+    KindLabel,
     ListingCollection,
     LoadFailure,
     LoadingState,
     PageLayout,
     RecordHeading,
     SellerHighlight,
-    SellerLabel,
     SellerProfilePageFacts,
     SellerProfilePageStory,
-    SellerTitlePipe,
     Slot,
     TextPipe,
   ],
@@ -63,6 +59,7 @@ const ACTIONS: readonly MenuAction[] = [
   `,
 })
 export class SellerProfilePage {
+  protected readonly sellerKind = SELLER_KIND;
   private readonly store = inject(SellersStore);
 
   protected readonly id = injectRouteId();
@@ -99,7 +96,7 @@ export class SellerProfilePage {
     describePage(() => {
       const seller = this.found();
       return {
-        title: seller ? sellerTitle(seller) : 'Seller profile',
+        title: seller ? SELLER_KIND.titleOf(seller) : 'Seller profile',
         description: seller?.about,
         image: seller?.logo?.src,
       };

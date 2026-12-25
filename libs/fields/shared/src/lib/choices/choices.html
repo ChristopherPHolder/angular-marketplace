@@ -1,0 +1,26 @@
+@for (option of shown(); track option) {
+  <ds-checkbox
+    [checked]="value().includes(option)"
+    (checkedChange)="toggle(option)"
+    >{{ write()(option) | text }}</ds-checkbox
+  >
+} @empty {
+  @if (placeholder()) {
+    <input
+      dsInput
+      #word
+      type="search"
+      enterkeyhint="search"
+      autocomplete="off"
+      [attr.aria-label]="label() | text"
+      [placeholder]="placeholder() | text"
+      value="{{ value()[0] }}"
+      (change)="search(word.value())"
+    />
+  }
+}
+@if (hidden(); as count) {
+  <button dsButton type="button" variant="ghost" (click)="showAll.set(true)">
+    {{ 'Show {count} more' | text: { count } }}
+  </button>
+}

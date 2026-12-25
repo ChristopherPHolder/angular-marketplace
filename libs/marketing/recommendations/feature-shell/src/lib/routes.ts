@@ -1,47 +1,67 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RecommendationsStore } from '@marketplace/marketing/recommendations/data-access';
 
-/**
- * Which listings are suggested to whom.
- * Only for people with `marketing.recommendations.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Which listings are suggested to whom. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('marketing/recommendations'),
-      permissionGuard('marketing.recommendations.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Recommendation rules',
-        resolve: {
-          page: pageLayout('marketing/recommendations/recommendation-rules'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/marketing/recommendations/feature-recommendation-rules'
-            )
-          ).RecommendationRulesPage,
-      },
-      {
-        path: 'recommendation-editor',
-        title: 'Recommendation editor',
-        resolve: {
-          page: pageLayout('marketing/recommendations/recommendation-editor'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/marketing/recommendations/feature-recommendation-editor'
-            )
-          ).RecommendationEditorPage,
-      },
-    ],
+    domain: 'marketing/recommendations',
+    access: 'permission',
+    store: RecommendationsStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'recommendation-rules',
+      title: 'Recommendation rules',
+      intro: 'What is suggested where. The first rule that fits wins.',
+      columns: [
+        { name: 'rule', label: 'Rule', type: 'text' },
+        { name: 'shown', label: 'Shown to', type: 'text' },
+        { name: 'shows', label: 'Shows', type: 'text' },
+        { name: 'clicks', label: 'Clicks', type: 'number' },
+        { name: 'active', label: 'Active', type: 'yes' },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'recommendation-editor',
+      title: 'Recommendation editor',
+      intro: 'How suggestions are chosen.',
+      submit: 'Save the rules',
+      done: 'Saved.',
+      steps: [
+        {
+          name: 'Choice',
+          schema: {
+            fields: [
+              {
+                name: 'based',
+                label: 'Based on',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'What was viewed',
+                  'What was bought',
+                  'What is new',
+                ]),
+              },
+              {
+                name: 'listingsPerRow',
+                label: 'Listings per row',
+                type: 'number',
+                min: 2,
+                max: 12,
+              },
+              {
+                name: 'neverShowSomebody',
+                label: 'Never show what somebody already bought',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,94 +1,114 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { COVER_VIEWS } from '@marketplace/entities/cover/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CertificatesOfCoverStore } from '@marketplace/insurance/certificates-of-cover/data-access';
+import { CERTIFICATE_VIEWS } from '@marketplace/entities/certificate/ui';
 
-/**
- * Papers that prove somebody is covered.
- * Only for people with `insurance.certificates-of-cover.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Papers that prove somebody is covered. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('insurance/certificates-of-cover'),
-      permissionGuard('insurance.certificates-of-cover.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Cover certificates',
-        resolve: {
-          page: pageLayout(
-            'insurance/certificates-of-cover/cover-certificates',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/certificates-of-cover/feature-cover-certificates'
-            )
-          ).CoverCertificatesPage,
-      },
-      {
-        path: 'cover-certificate/:id',
-        title: 'Cover certificate',
-        resolve: {
-          page: pageLayout('insurance/certificates-of-cover/cover-certificate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/certificates-of-cover/feature-cover-certificate'
-            )
-          ).CoverCertificatePage,
-      },
-      {
-        path: 'issue-a-certificate',
-        title: 'Issue a certificate',
-        resolve: {
-          page: pageLayout(
-            'insurance/certificates-of-cover/issue-a-certificate',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/certificates-of-cover/feature-issue-a-certificate'
-            )
-          ).IssueACertificatePage,
-      },
-      {
-        path: 'certificate-delivery',
-        title: 'Certificate delivery',
-        resolve: {
-          page: pageLayout(
-            'insurance/certificates-of-cover/certificate-delivery',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/certificates-of-cover/feature-certificate-delivery'
-            )
-          ).CertificateDeliveryPage,
-      },
-      {
-        path: 'reissue-certificates',
-        title: 'Reissue certificates',
-        resolve: {
-          page: pageLayout(
-            'insurance/certificates-of-cover/reissue-certificates',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/certificates-of-cover/feature-reissue-certificates'
-            )
-          ).ReissueCertificatesPage,
-      },
-    ],
+    domain: 'insurance/certificates-of-cover',
+    access: 'permission',
+    store: CertificatesOfCoverStore,
+    views: CERTIFICATE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'cover-certificates',
+      title: 'Cover certificates',
+      intro: 'Certificates issued and still valid.',
+    },
+    {
+      page: 'detail',
+      name: 'cover-certificate',
+      title: 'Cover certificate',
+    },
+    {
+      page: 'ask',
+      name: 'issue-a-certificate',
+      title: 'Issue a certificate',
+      intro: 'A paper for a landlord, a fair or a border.',
+      submit: 'Issue it',
+      done: 'The certificate is sent to the holder.',
+      steps: [
+        {
+          name: 'Certificate',
+          schema: {
+            fields: [
+              {
+                name: 'coverNumber',
+                label: 'Cover number',
+                type: 'text',
+                required: true,
+              },
+              { name: 'send', label: 'Send to', type: 'text', required: true },
+            ],
+          },
+        },
+        {
+          name: 'Form',
+          schema: {
+            fields: [
+              {
+                name: 'language',
+                label: 'Language',
+                type: 'choice',
+                required: true,
+                options: toOptions(['English', 'German', 'French', 'Spanish']),
+              },
+              {
+                name: 'addSumInsured',
+                label: 'Add the sum insured',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'certificate-delivery',
+      title: 'Certificate delivery',
+      intro: 'Sent, opened and bounced.',
+      views: COVER_VIEWS,
+      all: 'covers',
+    },
+    {
+      page: 'ask',
+      name: 'reissue-certificates',
+      title: 'Reissue certificates',
+      intro: 'After a change of name, address or terms.',
+      submit: 'Reissue',
+      done: 'Corrected certificates are on their way.',
+      steps: [
+        {
+          name: 'Which',
+          schema: {
+            fields: [
+              {
+                name: 'coverNumbers',
+                label: 'Cover numbers',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'why',
+                label: 'Why',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Wrong name',
+                  'New address',
+                  'Changed terms',
+                ]),
+              },
+              { name: 'voidOldOne', label: 'Void the old one', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

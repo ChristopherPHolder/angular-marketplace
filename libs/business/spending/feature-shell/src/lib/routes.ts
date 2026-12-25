@@ -1,29 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SpendingStore } from '@marketplace/business/spending/data-access';
+import { COMPANY_VIEWS } from '@marketplace/entities/company/ui';
 
-/**
- * Where the money of a company goes.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Where the money of a company goes. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('business/spending'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Spending report',
-        resolve: { page: pageLayout('business/spending/spending-report') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/business/spending/feature-spending-report'
-            )
-          ).SpendingReportPage,
-      },
-    ],
+    domain: 'business/spending',
+    access: 'signed-in',
+    store: SpendingStore,
+    views: COMPANY_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'spending-report',
+      title: 'Spending report',
+      intro: 'What each team spent, and on what.',
+      notes: [
+        {
+          heading: 'Reading it',
+          text: 'A team near its limit shows up first in the team budgets.',
+        },
+      ],
+    },
+  ],
+);

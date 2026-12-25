@@ -1,26 +1,22 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Document,
+  DOCUMENT_KIND,
+  DocumentDraft,
+  documentProblem,
+} from '@marketplace/entities/document/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { DocumentSource } from '@marketplace/entities/document/contract';
-import {
-  Document,
-  DocumentDraft,
-  canDocumentBecome,
-  documentTitle,
-  selectDocuments,
-  documentProblem,
-} from '@marketplace/entities/document/model';
-
 import { DocumentRecord, makeDocuments } from './make-documents';
 
 /** Documents that live in memory. What people change stays until the server stops. */
 export function createDemoDocumentSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): DocumentSource {
+): DataSource<Document, DocumentDraft> {
   const demo = connection.market(market);
 
   const settle = (item: DocumentRecord): Document => ({
@@ -32,16 +28,11 @@ export function createDemoDocumentSource(
         ? demo.nameOf(item.aboutKind, item.aboutId)
         : undefined,
   });
-  const table = demo.table<Document>(
-    'document',
-    documentTitle,
-    (start, chance) => makeDocuments(start, chance).map(settle),
-  );
+  const table = demo.tableOf(DOCUMENT_KIND, makeDocuments, settle);
 
   return demoSource<Document, DocumentDraft, DocumentRecord>({
-    label: 'document',
+    kind: DOCUMENT_KIND,
     table,
-    select: selectDocuments,
     begin: (draft, id) => {
       const number = Number(id.slice('demo:'.length));
       return {
@@ -57,7 +48,6 @@ export function createDemoDocumentSource(
     settle,
     touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
 
-    canBecome: canDocumentBecome,
     problem: (after, before) =>
       documentProblem(after, before, new Date(demo.at(0))),
   });

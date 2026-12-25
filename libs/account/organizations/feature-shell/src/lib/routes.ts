@@ -1,48 +1,119 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { OrganizationsStore } from '@marketplace/account/organizations/data-access';
 
-/**
- * Buying for a company.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Buying for a company. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('account/organizations'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Company account',
-        resolve: { page: pageLayout('account/organizations/company-account') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/account/organizations/feature-company-account'
-            )
-          ).CompanyAccountPage,
-      },
-      {
-        path: 'company-members',
-        title: 'Company members',
-        resolve: { page: pageLayout('account/organizations/company-members') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/account/organizations/feature-company-members'
-            )
-          ).CompanyMembersPage,
-      },
-      {
-        path: 'approvals',
-        title: 'Approvals',
-        resolve: { page: pageLayout('account/organizations/approvals') },
-        loadComponent: async () =>
-          (await import('@marketplace/account/organizations/feature-approvals'))
-            .ApprovalsPage,
-      },
-    ],
+    domain: 'account/organizations',
+    access: 'signed-in',
+    store: OrganizationsStore,
   },
-];
+  [
+    {
+      page: 'ask',
+      name: 'company-account',
+      title: 'Company account',
+      intro: 'One account for the whole company, with one invoice.',
+      submit: 'Open the account',
+      done: 'The company account is open. Invite your people next.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Company',
+          schema: {
+            fields: [
+              {
+                name: 'companyName',
+                label: 'Company name',
+                type: 'text',
+                required: true,
+              },
+              { name: 'taxNumber', label: 'Tax number', type: 'text' },
+              {
+                name: 'manyPeopleWill',
+                label: 'How many people will buy?',
+                type: 'number',
+                min: 1,
+                max: 10000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Invoices',
+          schema: {
+            fields: [
+              {
+                name: 'eMailInvoices',
+                label: 'E-mail for invoices',
+                type: 'email',
+                required: true,
+              },
+              {
+                name: 'streetNumber',
+                label: 'Street and number',
+                type: 'text',
+                required: true,
+                autocomplete: 'street-address',
+              },
+              {
+                name: 'postalCode',
+                label: 'Postal code',
+                type: 'text',
+                required: true,
+                autocomplete: 'postal-code',
+              },
+              {
+                name: 'city',
+                label: 'City',
+                type: 'text',
+                required: true,
+                autocomplete: 'address-level2',
+              },
+            ],
+          },
+        },
+        {
+          name: 'Rules',
+          schema: {
+            fields: [
+              {
+                name: 'approveOrdersAbove',
+                label: 'Approve orders above',
+                type: 'number',
+                min: 0,
+                max: 1000000,
+              },
+              { name: 'whoApproves', label: 'Who approves?', type: 'email' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'own-list',
+      name: 'company-members',
+      title: 'Company members',
+      intro: 'Who buys for the company, and up to how much.',
+      columns: [
+        { name: 'name', label: 'Name', type: 'text' },
+        { name: 'role', label: 'Role', type: 'text' },
+        { name: 'spendingLimit', label: 'Spending limit', type: 'number' },
+        { name: 'mayApprove', label: 'May approve', type: 'yes' },
+      ],
+    },
+    {
+      page: 'own-list',
+      name: 'approvals',
+      title: 'Approvals',
+      intro: 'Orders of your people that wait for a yes.',
+      columns: [
+        { name: 'what', label: 'What', type: 'text' },
+        { name: 'askedBy', label: 'Asked by', type: 'text' },
+        { name: 'amount', label: 'Amount', type: 'number' },
+        { name: 'neededBy', label: 'Needed by', type: 'text' },
+        { name: 'approved', label: 'Approved', type: 'yes' },
+      ],
+    },
+  ],
+);

@@ -1,78 +1,115 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { OrderGridsStore } from '@marketplace/wholesale/order-grids/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
 
-/**
- * Sizes and colours ordered side by side.
- * Only for people with `wholesale.order-grids.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Sizes and colours ordered side by side. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('wholesale/order-grids'),
-      permissionGuard('wholesale.order-grids.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Order grids',
-        resolve: { page: pageLayout('wholesale/order-grids/order-grids') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/order-grids/feature-order-grids'
-            )
-          ).OrderGridsPage,
-      },
-      {
-        path: 'order-grid/:id',
-        title: 'Order grid',
-        resolve: { page: pageLayout('wholesale/order-grids/order-grid') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/order-grids/feature-order-grid'
-            )
-          ).OrderGridPage,
-      },
-      {
-        path: 'build-an-order-grid',
-        title: 'Build an order grid',
-        resolve: {
-          page: pageLayout('wholesale/order-grids/build-an-order-grid'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/order-grids/feature-build-an-order-grid'
-            )
-          ).BuildAnOrderGridPage,
-      },
-      {
-        path: 'grid-ordering',
-        title: 'Grid ordering',
-        resolve: { page: pageLayout('wholesale/order-grids/grid-ordering') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/order-grids/feature-grid-ordering'
-            )
-          ).GridOrderingPage,
-      },
-      {
-        path: 'paste-an-order',
-        title: 'Paste an order',
-        resolve: { page: pageLayout('wholesale/order-grids/paste-an-order') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/order-grids/feature-paste-an-order'
-            )
-          ).PasteAnOrderPage,
-      },
-    ],
+    domain: 'wholesale/order-grids',
+    access: 'permission',
+    store: OrderGridsStore,
+    views: ITEM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'order-grids',
+      title: 'Order grids',
+      intro: 'The articles that dealers order as a matrix of variants.',
+    },
+    {
+      page: 'detail',
+      name: 'order-grid',
+      title: 'Order grid',
+    },
+    {
+      page: 'ask',
+      name: 'build-an-order-grid',
+      title: 'Build an order grid',
+      intro: 'Say which variants go across and which go down.',
+      submit: 'Build the grid',
+      done: 'The grid is ready for dealers to fill in.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Article',
+          schema: {
+            fields: [
+              {
+                name: 'articleNumber',
+                label: 'Article number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'across',
+                label: 'Across',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Sizes', 'Colours', 'Lengths']),
+              },
+              {
+                name: 'down',
+                label: 'Down',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Colours', 'Widths', 'Materials']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Rules',
+          schema: {
+            fields: [
+              {
+                name: 'smallestQuantityPer',
+                label: 'Smallest quantity per cell',
+                type: 'number',
+                min: 0,
+                max: 1000,
+              },
+              {
+                name: 'orderFullCartons',
+                label: 'Order in full cartons only',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'grid-ordering',
+      title: 'Grid ordering',
+      intro: 'Which variants move and which are left on the shelf.',
+    },
+    {
+      page: 'ask',
+      name: 'paste-an-order',
+      title: 'Paste an order',
+      intro: 'Copy rows from your spreadsheet instead of typing them.',
+      submit: 'Check the lines',
+      done: 'We read your lines. Look over the result before you confirm.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Your lines',
+          schema: {
+            fields: [
+              {
+                name: 'articleVariantQuantity',
+                label: 'Article, variant and quantity on each row',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'reference', label: 'Your reference', type: 'text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

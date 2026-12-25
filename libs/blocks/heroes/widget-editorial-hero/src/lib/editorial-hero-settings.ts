@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readEditorialHeroOptions } from './editorial-hero-options';
 
 /** What the studio asks about “Editorial hero”. */
-export const editorialheroSettings = widgetSettings(readEditorialHeroOptions, [
+export const editorialHeroSettings = widgetSettings(readEditorialHeroOptions, [
   {
     name: 'topic',
     label: 'Only about this topic, or empty for all',

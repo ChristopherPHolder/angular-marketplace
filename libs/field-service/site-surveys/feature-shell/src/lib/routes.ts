@@ -1,81 +1,119 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SiteSurveysStore } from '@marketplace/field-service/site-surveys/data-access';
+import { FORM_VIEWS } from '@marketplace/entities/form/ui';
 
-/**
- * Looking at a place before the work.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Looking at a place before the work. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('field-service/site-surveys'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Site surveys',
-        resolve: {
-          page: pageLayout('field-service/site-surveys/site-surveys'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/site-surveys/feature-site-surveys'
-            )
-          ).SiteSurveysPage,
-      },
-      {
-        path: 'site-survey/:id',
-        title: 'Site survey',
-        resolve: { page: pageLayout('field-service/site-surveys/site-survey') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/site-surveys/feature-site-survey'
-            )
-          ).SiteSurveyPage,
-      },
-      {
-        path: 'fill-in-a-site-survey',
-        title: 'Fill in a site survey',
-        resolve: {
-          page: pageLayout('field-service/site-surveys/fill-in-a-site-survey'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/site-surveys/feature-fill-in-a-site-survey'
-            )
-          ).FillInASiteSurveyPage,
-      },
-      {
-        path: 'survey-outcomes',
-        title: 'Survey outcomes',
-        resolve: {
-          page: pageLayout('field-service/site-surveys/survey-outcomes'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/site-surveys/feature-survey-outcomes'
-            )
-          ).SurveyOutcomesPage,
-      },
-      {
-        path: 'attach-site-photos',
-        title: 'Attach site photos',
-        resolve: {
-          page: pageLayout('field-service/site-surveys/attach-site-photos'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/site-surveys/feature-attach-site-photos'
-            )
-          ).AttachSitePhotosPage,
-      },
-    ],
+    domain: 'field-service/site-surveys',
+    access: 'signed-in',
+    store: SiteSurveysStore,
+    views: FORM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'site-surveys',
+      title: 'Site surveys',
+      intro: 'Surveys and their answers.',
+    },
+    {
+      page: 'detail',
+      name: 'site-survey',
+      title: 'Site survey',
+    },
+    {
+      page: 'ask',
+      name: 'fill-in-a-site-survey',
+      title: 'Fill in a site survey',
+      intro: 'Note what the installer will need to know.',
+      submit: 'Save the survey',
+      done: 'The survey is saved.',
+      steps: [
+        {
+          name: 'Place',
+          schema: {
+            fields: [
+              {
+                name: 'siteAddress',
+                label: 'Site address',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'floor',
+                label: 'Floor',
+                type: 'number',
+                min: -3,
+                max: 80,
+              },
+              {
+                name: 'liftAvailable',
+                label: 'Lift available',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+        {
+          name: 'Findings',
+          schema: {
+            fields: [
+              {
+                name: 'powerSupply',
+                label: 'Power supply',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Adequate', 'Needs upgrade', 'Unknown']),
+              },
+              { name: 'obstacles', label: 'Obstacles', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'survey-outcomes',
+      title: 'Survey outcomes',
+      intro: 'How many surveys lead to jobs.',
+      notes: [
+        {
+          heading: 'Measure twice',
+          text: 'A wrong wall length costs a second visit.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'attach-site-photos',
+      title: 'Attach site photos',
+      intro: 'Pictures tell the installer what words cannot.',
+      submit: 'Attach them',
+      done: 'The photos are with the survey.',
+      steps: [
+        {
+          name: 'Photos',
+          schema: {
+            fields: [
+              {
+                name: 'surveyReference',
+                label: 'Survey reference',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'linkPictures',
+                label: 'Link to the pictures',
+                type: 'link',
+                required: true,
+              },
+              { name: 'theyShow', label: 'What they show', type: 'text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

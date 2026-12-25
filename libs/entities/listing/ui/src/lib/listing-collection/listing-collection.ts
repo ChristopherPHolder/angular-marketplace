@@ -41,7 +41,7 @@ const SMALL_CARDS: readonly ListingCardName[] = ['minimal', 'overlay'];
  *   like="carousel"
  *   link="listing/details"
  *   [label]="'Similar listings' | text"
- *   [listings]="listings()"
+ *   [all]="listings()"
  * />
  * ```
  */
@@ -65,7 +65,7 @@ const SMALL_CARDS: readonly ListingCardName[] = ['minimal', 'overlay'];
   `,
 })
 export class ListingCollection {
-  readonly listings = input.required<readonly Listing[]>();
+  readonly all = input.required<readonly Listing[]>();
   /** What they are together, for people who can't see them. */
   readonly label = input.required<string>();
   readonly like = input<ArrangementName>('grid');

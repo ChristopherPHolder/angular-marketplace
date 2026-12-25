@@ -1,44 +1,38 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { FORM_ANSWER_VIEWS } from '@marketplace/entities/form-answer/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { FormsStore } from '@marketplace/content/forms/data-access';
+import { FORM_VIEWS } from '@marketplace/entities/form/ui';
 
-/**
- * Questions people fill in, and what they answered.
- * Only for people with `content.forms.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Questions people fill in, and what they answered. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('content/forms'),
-      permissionGuard('content.forms.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Forms',
-        resolve: { page: pageLayout('content/forms/forms') },
-        loadComponent: async () =>
-          (await import('@marketplace/content/forms/feature-forms')).FormsPage,
-      },
-      {
-        path: 'form-builder',
-        title: 'Form builder',
-        resolve: { page: pageLayout('content/forms/form-builder') },
-        loadComponent: async () =>
-          (await import('@marketplace/content/forms/feature-form-builder'))
-            .FormBuilderPage,
-      },
-      {
-        path: 'form-answers',
-        title: 'Form answers',
-        resolve: { page: pageLayout('content/forms/form-answers') },
-        loadComponent: async () =>
-          (await import('@marketplace/content/forms/feature-form-answers'))
-            .FormAnswersPage,
-      },
-    ],
+    domain: 'content/forms',
+    access: 'permission',
+    store: FormsStore,
+    views: FORM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'forms',
+      title: 'Forms',
+      intro: 'Every form, how often it was opened, and how often answered.',
+    },
+    {
+      page: 'create',
+      name: 'form-builder',
+      title: 'Form builder',
+      intro: 'Ask only what you will really use.',
+      submit: 'Create the form',
+      done: 'The form is ready. It collects nothing until you open it.',
+    },
+    {
+      page: 'list',
+      name: 'form-answers',
+      title: 'Form answers',
+      intro: 'What people sent in, newest first.',
+      views: FORM_ANSWER_VIEWS,
+      all: 'formAnswers',
+    },
+  ],
+);

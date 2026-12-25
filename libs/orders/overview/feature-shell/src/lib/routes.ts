@@ -1,26 +1,16 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * Everything somebody bought, at a glance.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('orders/overview'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'My purchases',
-        resolve: { page: pageLayout('orders/overview/my-purchases') },
-        loadComponent: async () =>
-          (await import('@marketplace/orders/overview/feature-my-purchases'))
-            .MyPurchasesPage,
-      },
-    ],
-  },
-];
+/** Everything somebody bought, at a glance. */
+export const routes = pagesOf(
+  { domain: 'orders/overview', access: 'signed-in' },
+  [
+    {
+      page: 'own',
+      name: 'my-purchases',
+      title: 'My purchases',
+      load: async () =>
+        (await import('@marketplace/orders/overview/feature-my-purchases'))
+          .MyPurchasesPage,
+    },
+  ],
+);

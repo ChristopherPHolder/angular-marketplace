@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   DatePipe,
   MoneyPipe,
@@ -6,7 +7,7 @@ import {
 } from '@marketplace/core/localization/ui';
 import { DataTable, TableCell } from '@marketplace/core/tables/ui';
 import { TableColumn } from '@marketplace/core/tables/util';
-import { PaymentLabel } from '@marketplace/entities/payment/ui';
+import { PAYMENT_KIND } from '@marketplace/entities/payment/model';
 import { ScoredPayment } from '@marketplace/operations/fraud/util';
 
 const COLUMNS: readonly TableColumn<ScoredPayment>[] = [
@@ -29,7 +30,7 @@ const COLUMNS: readonly TableColumn<ScoredPayment>[] = [
 /** What somebody paid, and what our rules said about each of them. */
 @Component({
   selector: 'operations-scored-payments',
-  imports: [DataTable, DatePipe, MoneyPipe, PaymentLabel, TableCell, TextPipe],
+  imports: [DataTable, DatePipe, KindLabel, MoneyPipe, TableCell, TextPipe],
   template: `<core-data-table
     [label]="'Their payments' | text"
     [columns]="columns"
@@ -52,7 +53,7 @@ const COLUMNS: readonly TableColumn<ScoredPayment>[] = [
       >{{ one.payment.amount | money }}</ng-template
     >
     <ng-template coreTableCell="status" [coreTableCellOf]="payments()" let-one
-      ><entity-payment-label [payment]="one.payment"
+      ><core-kind-label [kind]="paymentKind" [one]="one.payment"
     /></ng-template>
   </core-data-table>`,
   styles: `
@@ -65,6 +66,7 @@ const COLUMNS: readonly TableColumn<ScoredPayment>[] = [
   `,
 })
 export class ScoredPayments {
+  protected readonly paymentKind = PAYMENT_KIND;
   /** The newest first. */
   readonly payments = input.required<readonly ScoredPayment[]>();
   protected readonly columns = COLUMNS;

@@ -1,0 +1,106 @@
+<core-page-layout [page]="open.configName" [context]="context()">
+  @if (shown(); as shown) {
+    @if (views.page?.media; as media) {
+      <ng-template coreSlot="media" use="default">
+        <ng-container *ngComponentOutlet="media; inputs: inputs()" />
+      </ng-template>
+    } @else if (look.isLarge && picture()) {
+      <ng-template coreSlot="media" use="default">
+        <ds-image
+          ratio="16 / 9"
+          [priority]="true"
+          [src]="picture()!.src"
+          [alt]="picture()!.alt ?? ''"
+        />
+      </ng-template>
+    }
+    <ng-template coreSlot="summary">
+      <core-record-heading
+        [heading]="kind.titleOf(shown)"
+        [back]="open.back?.path"
+        [backLabel]="open.back?.label ?? ''"
+        [cover]="look.isLarge || views.page?.media ? undefined : picture()"
+        [mark]="mark()"
+      >
+        @if (kind.statuses && (isStaff || shown.status !== look.usual)) {
+          <core-kind-label state [kind]="kind" [one]="shown" />
+        }
+        @if (views.page?.summary; as summary) {
+          <div summary>
+            <ng-container *ngComponentOutlet="summary; inputs: inputs()" />
+          </div>
+        } @else if (heading) {
+          <core-kind-highlight summary [views]="views" [one]="shown" />
+        } @else if (amount) {
+          <p summary class="amount">{{ $any(shown)[amount.name] | money }}</p>
+        }
+        <core-next-steps
+          [steps]="steps()"
+          [busy]="work.isBusy()"
+          (chosen)="move($event)"
+        />
+        <core-actions-menu [actions]="actions" [params]="context()" />
+      </core-record-heading>
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+    </ng-template>
+    <ng-template coreSlot="main" [use]="fallback">
+      @if (views.page?.story; as story) {
+        <ng-container *ngComponentOutlet="story; inputs: inputs()" />
+      } @else {
+        <core-kind-story [views]="views" [one]="shown" />
+      }
+      @if (hasHistory) {
+        <section>
+          <h2>{{ 'What happened when' | text }}</h2>
+          <core-moments [moments]="moments()" />
+        </section>
+      }
+      <core-kind-inspector
+        [kind]="kind"
+        [one]="shown"
+        [editable]="canEdit()"
+        (saved)="save($event)"
+      />
+    </ng-template>
+    <ng-template [coreSlot]="factsSlot" use="default">
+      @if (views.page?.facts; as facts) {
+        <ng-container *ngComponentOutlet="facts; inputs: inputs()" />
+      } @else {
+        <core-kind-facts
+          [views]="views"
+          [one]="shown"
+          [isStaff]="isStaff"
+          [isMine]="open.about.access === 'signed-in'"
+          [hasDates]="hasHistory"
+        />
+      }
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        @let more =
+          isMoreOfIt
+            ? ('More {things}' | text: { things: (kind | things) })
+            : (relatedViews.kind.labelMany | text);
+        <h2>{{ more }}</h2>
+        <core-kind-collection
+          view="tile"
+          even
+          [views]="relatedViews"
+          [all]="others()"
+          [label]="more"
+          [link]="relatedLink"
+        />
+      }
+    </ng-template>
+  } @else if (one.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="one.error()" (retry)="one.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

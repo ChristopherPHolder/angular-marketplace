@@ -1,21 +1,19 @@
-<div class="highlight">
-  <dl class="sum">
-    @for (line of purchaseOrder().lines.slice(0, 3); track $index) {
-      <dt>{{ line.quantity }} × {{ line.itemName }}</dt>
-      <dd>{{ line.price | money }}</dd>
-    }
-  </dl>
-  <span class="line">
-    <strong class="figure">{{ purchaseOrder().total | money }}</strong>
-    @if (open(); as count) {
-      <span class="muted">{{
-        '{count} not here yet' | text: { count: count }
-      }}</span>
-    }
-  </span>
-  @if (isLate()) {
-    <span class="line warn"
-      ><ds-icon name="warning" [size]="18" /> {{ 'This is late' | text }}</span
-    >
+<dl class="sum">
+  @for (line of purchaseOrder().lines.slice(0, 3); track $index) {
+    <dt>{{ line.quantity }} × {{ line.itemName }}</dt>
+    <dd>{{ line.price | money }}</dd>
   }
-</div>
+</dl>
+<span class="line">
+  <strong class="figure">{{ purchaseOrder().total | money }}</strong>
+  @if (open(); as count) {
+    <span class="muted">{{
+      '{count} not here yet' | text: { count: count }
+    }}</span>
+  }
+</span>
+@if (isLate()) {
+  <span class="line warn"
+    ><ds-icon name="warning" [size]="18" /> {{ 'This is late' | text }}</span
+  >
+}

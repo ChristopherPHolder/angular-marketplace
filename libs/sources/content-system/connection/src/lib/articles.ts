@@ -1,7 +1,7 @@
 import { draw, guideAbout } from '@marketplace/sources/made-up/world';
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
 
-import { optional } from './book';
+import { optional } from '@marketplace/sources/made-up/stand-in';
 import { Localized, toLocalized, toAddress } from './formats';
 export interface ArticleSection {
   readonly heading: string;

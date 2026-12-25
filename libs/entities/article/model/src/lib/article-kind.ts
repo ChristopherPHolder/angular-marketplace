@@ -1,0 +1,181 @@
+import { describeKind } from '@marketplace/core/kinds/util';
+import { cleanBlocks, wordsOfBlocks } from '@marketplace/core/editor/util';
+import type { Article } from './article';
+import {
+  ARTICLE_KIND_OPTIONS,
+  ARTICLE_STAGE_OPTIONS,
+  ARTICLE_STATUSES,
+} from './article-options';
+
+/** Everything the shared views, pages, stores and sources know about articles. */
+export const ARTICLE_KIND = describeKind<Article>({
+  name: 'article',
+  plural: 'articles',
+  label: 'Article',
+  labelMany: 'Articles',
+  icon: 'file',
+  title: 'title',
+  sort: '-updatedAt',
+  search: ['title', 'summary', 'topic', 'tags', 'body'],
+  statuses: ARTICLE_STATUSES,
+  look: {
+    image: 'picture',
+    subtitle: 'topic',
+    facts: ['kind', 'authorName', 'updatedAt'],
+    text: 'summary',
+    moment: 'updatedAt',
+    highlighted: ['customerName', 'publishAt'],
+    usual: 'published',
+  },
+  fields: [
+    {
+      name: 'kind',
+      label: 'Kind',
+      kind: 'choice',
+      options: ARTICLE_KIND_OPTIONS,
+    },
+    { name: 'title', label: 'Title', kind: 'text' },
+    { name: 'slug', label: 'Address', kind: 'text' },
+    { name: 'summary', label: 'In short', kind: 'long-text' },
+    { name: 'picture', label: 'Picture', kind: 'picture', optional: true },
+    {
+      name: 'body',
+      label: 'Text',
+      kind: 'format',
+      read: (value: unknown) =>
+        Array.isArray(value) ? cleanBlocks(value) : undefined,
+      words: wordsOfBlocks,
+    },
+    { name: 'topic', label: 'Topic', kind: 'text' },
+    { name: 'tags', label: 'Tags', kind: 'list' },
+    { name: 'language', label: 'Language', kind: 'text' },
+    {
+      name: 'authorId',
+      label: 'Written by',
+      kind: 'reference',
+      to: 'user',
+      nameField: 'authorName',
+      isOwner: true,
+    },
+    {
+      name: 'editorId',
+      label: 'Last changed by',
+      kind: 'reference',
+      optional: true,
+      to: 'user',
+      nameField: 'editorName',
+      isOwner: true,
+    },
+    {
+      name: 'reviewerId',
+      label: 'Reviewed by',
+      kind: 'reference',
+      optional: true,
+      to: 'user',
+      nameField: 'reviewerName',
+      isOwner: true,
+    },
+    {
+      name: 'stage',
+      label: 'Stage',
+      kind: 'choice',
+      optional: true,
+      options: ARTICLE_STAGE_OPTIONS,
+    },
+    {
+      name: 'changes',
+      label: 'Changes nobody sees yet',
+      kind: 'object',
+      optional: true,
+      fields: [
+        { name: 'title', label: 'Title', kind: 'text' },
+        { name: 'summary', label: 'In short', kind: 'long-text' },
+        { name: 'picture', label: 'Picture', kind: 'picture', optional: true },
+        {
+          name: 'body',
+          label: 'Text',
+          kind: 'format',
+          read: (value: unknown) =>
+            Array.isArray(value) ? cleanBlocks(value) : undefined,
+          words: wordsOfBlocks,
+        },
+      ],
+    },
+    {
+      name: 'translations',
+      label: 'Translations',
+      kind: 'items',
+      fields: [
+        { name: 'language', label: 'Language', kind: 'text' },
+        { name: 'title', label: 'Title', kind: 'text' },
+        { name: 'summary', label: 'In short', kind: 'long-text' },
+        {
+          name: 'body',
+          label: 'Text',
+          kind: 'format',
+          read: (value: unknown) =>
+            Array.isArray(value) ? cleanBlocks(value) : undefined,
+          words: wordsOfBlocks,
+        },
+        { name: 'basedOn', label: 'Made from', kind: 'text' },
+        { name: 'checked', label: 'Checked', kind: 'flag' },
+      ],
+    },
+    { name: 'customerName', label: 'Customer', kind: 'text', optional: true },
+    {
+      name: 'figures',
+      label: 'In numbers',
+      kind: 'items',
+      fields: [
+        { name: 'value', label: 'Number', kind: 'text' },
+        { name: 'label', label: 'What it says', kind: 'text' },
+      ],
+    },
+    {
+      name: 'posts',
+      label: 'For each network',
+      kind: 'items',
+      optional: true,
+      fields: [
+        { name: 'channel', label: 'Network', kind: 'text' },
+        { name: 'text', label: 'Text', kind: 'long-text' },
+      ],
+    },
+    {
+      name: 'searchTitle',
+      label: 'Title for search engines',
+      kind: 'text',
+      optional: true,
+    },
+    {
+      name: 'searchDescription',
+      label: 'Description for search engines',
+      kind: 'text',
+      optional: true,
+    },
+    {
+      name: 'keyword',
+      label: 'What people search for',
+      kind: 'text',
+      optional: true,
+    },
+    { name: 'unlisted', label: 'Hidden from search engines', kind: 'flag' },
+    { name: 'publishAt', label: 'Goes online', kind: 'date', optional: true },
+    {
+      name: 'publishedAt',
+      label: 'Published',
+      kind: 'date',
+      optional: true,
+      system: true,
+    },
+    { name: 'updatedAt', label: 'Changed', kind: 'date', system: true },
+    { name: 'views', label: 'Views', kind: 'number', system: true },
+    {
+      name: 'guideId',
+      label: 'The guide people read',
+      kind: 'text',
+      optional: true,
+      system: true,
+    },
+  ],
+});

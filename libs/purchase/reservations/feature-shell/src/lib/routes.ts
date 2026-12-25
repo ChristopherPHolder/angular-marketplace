@@ -1,37 +1,32 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ReservationsStore } from '@marketplace/purchase/reservations/data-access';
+import { BOOKING_VIEWS } from '@marketplace/entities/booking/ui';
 
-/**
- * Holding something for a while.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Holding something for a while. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('purchase/reservations'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Reserve',
-        resolve: { page: pageLayout('purchase/reservations/reserve') },
-        loadComponent: async () =>
-          (await import('@marketplace/purchase/reservations/feature-reserve'))
-            .ReservePage,
-      },
-      {
-        path: 'my-reservations',
-        title: 'My reservations',
-        resolve: { page: pageLayout('purchase/reservations/my-reservations') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchase/reservations/feature-my-reservations'
-            )
-          ).MyReservationsPage,
-      },
-    ],
+    domain: 'purchase/reservations',
+    access: 'signed-in',
+    store: ReservationsStore,
+    views: BOOKING_VIEWS,
+    oneByOne: true,
   },
-];
+  [
+    {
+      page: 'create',
+      name: 'reserve',
+      title: 'Reserve',
+      intro: 'The seller holds it for you, and nobody else can buy it.',
+      submit: 'Reserve it',
+      done: 'It is held for you. We told the seller.',
+      about: 'listing',
+    },
+    {
+      page: 'list',
+      name: 'my-reservations',
+      title: 'My reservations',
+      intro: 'What is held for you, and until when.',
+      always: { kind: 'reservation' },
+    },
+  ],
+);

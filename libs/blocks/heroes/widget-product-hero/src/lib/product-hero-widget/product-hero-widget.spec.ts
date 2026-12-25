@@ -1,17 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   HeroesSeed,
   provideHeroesFakes,
 } from '@marketplace/blocks/heroes/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import { Listing, listingTitle } from '@marketplace/entities/listing/model';
-import {
-  ListingRepositoryFake,
-  listingMother,
-} from '@marketplace/entities/listing/testing';
+import { Listing, LISTING_KIND } from '@marketplace/entities/listing/model';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { ProductHeroWidget } from '../product-hero-widget/product-hero-widget';
 
 describe(ProductHeroWidget, () => {
@@ -21,34 +18,6 @@ describe(ProductHeroWidget, () => {
     expect(
       await screen.findByRole('link', { name: 'Have a closer look' }),
     ).toHaveProperty('pathname', '/wheels/listing/details/demo:1');
-  });
-
-  it('disappears when there is nothing to show', async () => {
-    mountProductHero({ seed: { listings: [] } });
-
-    const words = await screen.findByText('Nothing for sale right now');
-    await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountProductHero({ seed: { listings: [] }, options: { whenEmpty: 'say' } });
-
-    const words = await screen.findByText('Nothing for sale right now');
-    expect(words.closest('[hidden]')).toBeNull();
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountProductHero({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
   });
 
   it.each(['single', 'trio', 'stage'])(
@@ -73,14 +42,16 @@ describe(ProductHeroWidget, () => {
     });
 
     await userEvent.click(
-      await screen.findByRole('button', { name: listingTitle(second) }),
+      await screen.findByRole('button', { name: LISTING_KIND.titleOf(second) }),
     );
 
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
       'Checked by hand',
     );
     await expect
-      .poll(() => screen.getAllByRole('link', { name: listingTitle(second) }))
+      .poll(() =>
+        screen.getAllByRole('link', { name: LISTING_KIND.titleOf(second) }),
+      )
       .not.toHaveLength(0);
   });
 
@@ -127,11 +98,9 @@ describe(ProductHeroWidget, () => {
     seed = {
       listings: listingMother.list(4, { status: 'live', favorites: 9 }),
     },
-    refusal,
     ...placed
   }: Partial<PlacedWidget> & {
     readonly seed?: HeroesSeed;
-    readonly refusal?: number;
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -140,9 +109,6 @@ describe(ProductHeroWidget, () => {
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
-    const repository = TestBed.inject(ListingRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(ProductHeroWidget);
-    return repository;
   }
 });

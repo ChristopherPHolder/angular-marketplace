@@ -6,19 +6,23 @@ export const facilities: Words = {
   'Added to the incident.': 'Zum Vorfall hinzugefügt.',
   'Building incident': 'Gebäudevorfall',
   'Building incidents': 'Gebäudevorfälle',
+  Departure: 'Abschied',
+  'in use': 'in Gebrauch',
   'Incident title': 'Titel des Vorfalls',
   'Incident trends': 'Vorfalltrends',
   'Incidents by severity': 'Vorfälle nach Schweregrad',
   'Insurer informed': 'Versicherer informiert',
   'Last incident': 'Letzter Vorfall',
   'Mark as resolved': 'Als gelöst markieren',
-  'More incidents': 'Weitere Vorfälle',
   'Near misses': 'Beinaheunfälle',
-  'No incidents yet': 'Noch keine Vorfälle',
   'Note what was done afterwards.': 'Halten Sie fest, was danach getan wurde.',
   'Nothing ever happened': 'Es ist nie etwas passiert',
   'Nothing happened': 'Nichts passiert',
+  'On time: highest first': 'Pünktlich: höchste zuerst',
   'Open incidents': 'Offene Vorfälle',
+  'Open last incident': 'Letzten Vorfall öffnen',
+  'Paid within: highest first': 'Bezahlt innerhalb von: höchste zuerst',
+  Reading: 'Zählerstand',
   'Record a follow-up': 'Nachverfolgung erfassen',
   'Report an incident': 'Vorfall melden',
   'Report the close calls. They are the free warnings.':
@@ -26,10 +30,12 @@ export const facilities: Words = {
   'Save the follow-up': 'Nachverfolgung speichern',
   'Say what happened while the details are clear.':
     'Schildern Sie, was passiert ist, solange die Details noch klar sind.',
+  Skip: 'Auslassen',
+  Spill: 'Verschüttetes',
   'Start work': 'Arbeit beginnen',
   'The building is safe': 'Das Gebäude ist sicher',
   'The incident is logged.': 'Der Vorfall ist erfasst.',
-  'We couldn’t load the incidents': 'Die Vorfälle konnten nicht geladen werden',
+  Visitor: 'Besuch',
   'What happened, newest first.': 'Was passiert ist, das Neueste zuerst.',
   'Where trouble repeats.': 'Wo sich Probleme wiederholen.',
   'Add a round when rooms were full. The usual one is not enough.':
@@ -72,21 +78,16 @@ export const facilities: Words = {
   Firm: 'Firma',
   'Insurance valid until': 'Versicherung gültig bis',
   'Job description': 'Auftragsbeschreibung',
-  'More suppliers': 'Weitere Lieferanten',
   'Next contract ending': 'Nächstes Vertragsende',
   'No contract runs out': 'Kein Vertrag läuft aus',
   'No contractor is approved': 'Kein Dienstleister ist freigegeben',
   'No suppliers yet': 'Noch keine Lieferanten',
-  'On time: highest first': 'Pünktlich: höchste zuerst',
-  'Paid within: highest first': 'Bezahlt innerhalb von: höchste zuerst',
   'Preferred date': 'Wunschtermin',
   'The contractor may be booked.': 'Der Dienstleister kann gebucht werden.',
   'The people who let them in know the most.':
     'Wer die Leute hereinlässt, weiß am meisten.',
   'There are no contractors': 'Es gibt keine Dienstleister',
   Trade: 'Gewerk',
-  'We couldn’t load the suppliers':
-    'Die Lieferanten konnten nicht geladen werden',
   'Who comes on time and fixes it first.':
     'Wer pünktlich kommt und es beim ersten Mal repariert.',
   'Who we can call, and for what.': 'Wen wir rufen können und wofür.',
@@ -99,7 +100,6 @@ export const facilities: Words = {
   'Meter number': 'Zählernummer',
   'Meter readings': 'Zählerstände',
   'Meters and their latest figures.': 'Zähler und ihre neuesten Werte.',
-  'More numbers': 'Weitere Zahlen',
   'Nights tell the truth': 'Die Nächte verraten die Wahrheit',
   'No readings are in': 'Keine Ablesungen vorhanden',
   'Reach it by': 'Zu erreichen bis',
@@ -131,15 +131,11 @@ export const facilities: Words = {
   'Machines and installations, with their places.':
     'Maschinen und Anlagen mit ihren Standorten.',
   'Make available': 'Verfügbar machen',
-  'Maker, age, location and service history.':
-    'Hersteller, Alter, Standort und Wartungsverlauf.',
-  'More things to lend': 'Weitere Leihgegenstände',
   'Move a machine to another room or site.':
     'Eine Maschine in einen anderen Raum oder Standort verlegen.',
   'New location': 'Neuer Standort',
   'Next service due': 'Nächste Wartung fällig',
   'No service is due': 'Keine Wartung fällig',
-  'No things to lend yet': 'Noch keine Leihgegenstände',
   'Nothing is broken': 'Nichts ist kaputt',
   'Plan the big ones': 'Die großen planen',
   'Put a new machine on the books.': 'Erfassen Sie eine neue Maschine.',
@@ -150,8 +146,6 @@ export const facilities: Words = {
   'The new place is recorded.': 'Der neue Platz ist erfasst.',
   'There is no equipment': 'Es gibt keine Ausstattung',
   'Transfer equipment': 'Ausstattung verlegen',
-  'We couldn’t load the things to lend':
-    'Die Leihgegenstände konnten nicht geladen werden',
   'What is old and due for replacing.':
     'Was alt ist und ersetzt werden sollte.',
   'Anything that can hurt somebody goes to the top, whatever its age.':
@@ -197,7 +191,6 @@ export const facilities: Words = {
   'Give somebody access to the doors they need.':
     'Geben Sie jemandem Zutritt zu den Türen, die er oder sie braucht.',
   'Holder name': 'Name des Inhabers',
-  'Holder, doors and history.': 'Inhaber, Türen und Verlauf.',
   'Holders today': 'Inhaber heute',
   'How many badges are out, and who has several.':
     'Wie viele Ausweise ausgegeben sind und wer mehrere hat.',
@@ -327,8 +320,6 @@ export const facilities: Words = {
   'Report a space problem': 'Raumproblem melden',
   'Room name': 'Raumname',
   'Rooms and spaces': 'Räume und Flächen',
-  'Seats, equipment and when it is free.':
-    'Plätze, Ausstattung und wann er frei ist.',
   Space: 'Fläche',
   'Space usage': 'Raumnutzung',
   'The facilities team has it.': 'Das Gebäudeteam kümmert sich darum.',
@@ -342,7 +333,6 @@ export const facilities: Words = {
   'Keep a fortnight of the common things. More only gathers dust.':
     'Halten Sie Gängiges für zwei Wochen vor. Mehr verstaubt nur.',
   'Mark as ordered': 'Als bestellt markieren',
-  'More requisitions': 'Weitere Anforderungen',
   'No request waits': 'Keine Anfrage wartet',
   'Nothing runs out': 'Nichts geht aus',
   'Nothing was requested': 'Nichts wurde angefordert',
@@ -356,7 +346,6 @@ export const facilities: Words = {
   'Supply item': 'Materialartikel',
   'The order is prepared.': 'Die Bestellung ist vorbereitet.',
   'Top up what runs low.': 'Füllen Sie auf, was knapp wird.',
-  'We couldn’t load the stock': 'Der Bestand konnte nicht geladen werden',
   'What gets used up, and how fast.': 'Was verbraucht wird und wie schnell.',
   'Your request is with the approver.':
     'Ihre Anfrage liegt zur Genehmigung vor.',

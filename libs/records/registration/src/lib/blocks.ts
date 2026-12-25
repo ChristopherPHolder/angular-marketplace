@@ -8,7 +8,6 @@ export const blocks: AreaBlocks = {
       label: 'People',
       area: 'records',
       about: 'Look up any record of the market.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -16,7 +15,6 @@ export const blocks: AreaBlocks = {
       label: 'Catalog',
       area: 'records',
       about: 'Look up any record of the market.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -24,7 +22,6 @@ export const blocks: AreaBlocks = {
       label: 'Sales',
       area: 'records',
       about: 'Look up any record of the market.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -32,7 +29,6 @@ export const blocks: AreaBlocks = {
       label: 'Money',
       area: 'records',
       about: 'Look up any record of the market.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -40,7 +36,6 @@ export const blocks: AreaBlocks = {
       label: 'Stock',
       area: 'records',
       about: 'Look up any record of the market.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -48,7 +43,6 @@ export const blocks: AreaBlocks = {
       label: 'Logistics',
       area: 'records',
       about: 'Look up any record of the market.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -56,7 +50,6 @@ export const blocks: AreaBlocks = {
       label: 'Auctions',
       area: 'records',
       about: 'Look up any record of the market.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -64,7 +57,6 @@ export const blocks: AreaBlocks = {
       label: 'Outreach',
       area: 'records',
       about: 'Look up any record of the market.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -72,7 +64,6 @@ export const blocks: AreaBlocks = {
       label: 'Work',
       area: 'records',
       about: 'Look up any record of the market.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -80,7 +71,6 @@ export const blocks: AreaBlocks = {
       label: 'Governance',
       area: 'records',
       about: 'Look up any record of the market.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -88,7 +78,6 @@ export const blocks: AreaBlocks = {
       label: 'Technology',
       area: 'records',
       about: 'Look up any record of the market.',
-      uses: [],
       isAlwaysOn: true,
     },
   ],
@@ -97,9 +86,8 @@ export const blocks: AreaBlocks = {
       name: 'records/people/users',
       label: 'Users',
       module: 'records/people',
-      path: 'records/people/users',
+      path: 'records/people',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/people/user-record',
@@ -107,7 +95,6 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/user-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/people/addresses',
@@ -115,7 +102,6 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/addresses',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/people/address-record',
@@ -123,7 +109,6 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/address-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/people/sellers',
@@ -131,7 +116,6 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/sellers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/people/seller-record',
@@ -139,7 +123,6 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/seller-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/people/companies',
@@ -147,7 +130,6 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/companies',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/people/company-record',
@@ -155,7 +137,6 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/company-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/people/clients',
@@ -163,7 +144,6 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/clients',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/people/client-record',
@@ -171,7 +151,6 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/client-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/people/partners',
@@ -179,7 +158,6 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/partners',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/people/partner-record',
@@ -187,7 +165,6 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/partner-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/people/roles',
@@ -195,7 +172,6 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/roles',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/people/role-record',
@@ -203,15 +179,13 @@ export const blocks: AreaBlocks = {
       module: 'records/people',
       path: 'records/people/role-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/categories',
       label: 'Categories',
       module: 'records/catalog',
-      path: 'records/catalog/categories',
+      path: 'records/catalog',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/category-record',
@@ -219,7 +193,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/category-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/listings',
@@ -227,7 +200,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/listings',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/listing-record',
@@ -235,7 +207,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/listing-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/collections',
@@ -243,7 +214,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/collections',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/collection-record',
@@ -251,7 +221,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/collection-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/media-assets',
@@ -259,7 +228,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/media-assets',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/media-asset-record',
@@ -267,7 +235,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/media-asset-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/guides',
@@ -275,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/guides',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/guide-record',
@@ -283,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/guide-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/articles',
@@ -291,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/articles',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/article-record',
@@ -299,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/article-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/reviews',
@@ -307,7 +270,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/reviews',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/review-record',
@@ -315,7 +277,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/review-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/questions',
@@ -323,7 +284,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/questions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/question-record',
@@ -331,7 +291,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/question-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/catalogs',
@@ -339,7 +298,6 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/catalogs',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/catalog/catalog-record',
@@ -347,15 +305,13 @@ export const blocks: AreaBlocks = {
       module: 'records/catalog',
       path: 'records/catalog/catalog-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/sales/offers',
       label: 'Offers',
       module: 'records/sales',
-      path: 'records/sales/offers',
+      path: 'records/sales',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/sales/offer-record',
@@ -363,7 +319,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/offer-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/sales/orders',
@@ -371,7 +326,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/orders',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/sales/order-record',
@@ -379,7 +333,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/order-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/sales/bookings',
@@ -387,7 +340,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/bookings',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/sales/booking-record',
@@ -395,7 +347,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/booking-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/sales/quotes',
@@ -403,7 +354,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/quotes',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/sales/quote-record',
@@ -411,7 +361,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/quote-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/sales/invoices',
@@ -419,7 +368,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/invoices',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/sales/invoice-record',
@@ -427,7 +375,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/invoice-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/sales/claims',
@@ -435,7 +382,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/claims',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/sales/claim-record',
@@ -443,7 +389,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/claim-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/sales/promotions',
@@ -451,7 +396,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/promotions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/sales/promotion-record',
@@ -459,7 +403,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/promotion-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/sales/subscriptions',
@@ -467,7 +410,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/subscriptions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/sales/subscription-record',
@@ -475,7 +417,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/subscription-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/sales/contracts',
@@ -483,7 +424,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/contracts',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/sales/contract-record',
@@ -491,7 +431,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/contract-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/sales/price-lists',
@@ -499,7 +438,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/price-lists',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/sales/price-list-record',
@@ -507,7 +445,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/price-list-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/sales/rate-cards',
@@ -515,7 +452,6 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/rate-cards',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/sales/rate-card-record',
@@ -523,15 +459,13 @@ export const blocks: AreaBlocks = {
       module: 'records/sales',
       path: 'records/sales/rate-card-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/money/payments',
       label: 'Payments',
       module: 'records/money',
-      path: 'records/money/payments',
+      path: 'records/money',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/money/payment-record',
@@ -539,7 +473,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/payment-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/money/payouts',
@@ -547,7 +480,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/payouts',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/money/payout-record',
@@ -555,7 +487,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/payout-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/money/ledger-accounts',
@@ -563,7 +494,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/ledger-accounts',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/money/ledger-account-record',
@@ -571,7 +501,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/ledger-account-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/money/ledger-entries',
@@ -579,7 +508,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/ledger-entries',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/money/ledger-entry-record',
@@ -587,7 +515,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/ledger-entry-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/money/bank-transactions',
@@ -595,7 +522,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/bank-transactions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/money/bank-transaction-record',
@@ -603,7 +529,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/bank-transaction-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/money/budgets',
@@ -611,7 +536,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/budgets',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/money/budget-record',
@@ -619,7 +543,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/budget-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/money/covers',
@@ -627,7 +550,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/covers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/money/cover-record',
@@ -635,7 +557,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/cover-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/money/reports',
@@ -643,7 +564,6 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/reports',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/money/report-record',
@@ -651,15 +571,13 @@ export const blocks: AreaBlocks = {
       module: 'records/money',
       path: 'records/money/report-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/stock/items',
       label: 'Items',
       module: 'records/stock',
-      path: 'records/stock/items',
+      path: 'records/stock',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/stock/item-record',
@@ -667,7 +585,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/item-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/stock/stock-items',
@@ -675,7 +592,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/stock-items',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/stock/stock-item-record',
@@ -683,7 +599,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/stock-item-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/stock/stock-movements',
@@ -691,7 +606,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/stock-movements',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/stock/stock-movement-record',
@@ -699,7 +613,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/stock-movement-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/stock/storage-places',
@@ -707,7 +620,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/storage-places',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/stock/storage-place-record',
@@ -715,7 +627,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/storage-place-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/stock/suppliers',
@@ -723,7 +634,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/suppliers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/stock/supplier-record',
@@ -731,7 +641,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/supplier-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/stock/supplier-prices',
@@ -739,7 +648,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/supplier-prices',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/stock/supplier-price-record',
@@ -747,7 +655,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/supplier-price-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/stock/purchase-orders',
@@ -755,7 +662,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/purchase-orders',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/stock/purchase-order-record',
@@ -763,7 +669,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/purchase-order-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/stock/requisitions',
@@ -771,7 +676,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/requisitions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/stock/requisition-record',
@@ -779,7 +683,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/requisition-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/stock/recalls',
@@ -787,7 +690,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/recalls',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/stock/recall-record',
@@ -795,7 +697,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/recall-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/stock/assets',
@@ -803,7 +704,6 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/assets',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/stock/asset-record',
@@ -811,15 +711,13 @@ export const blocks: AreaBlocks = {
       module: 'records/stock',
       path: 'records/stock/asset-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/shipments',
       label: 'Shipments',
       module: 'records/logistics',
-      path: 'records/logistics/shipments',
+      path: 'records/logistics',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/shipment-record',
@@ -827,7 +725,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/shipment-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/vehicles',
@@ -835,7 +732,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/vehicles',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/vehicle-record',
@@ -843,7 +739,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/vehicle-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/routes',
@@ -851,7 +746,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/routes',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/route-record',
@@ -859,7 +753,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/route-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/delivery-areas',
@@ -867,7 +760,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/delivery-areas',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/delivery-area-record',
@@ -875,7 +767,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/delivery-area-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/carriers',
@@ -883,7 +774,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/carriers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/carrier-record',
@@ -891,7 +781,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/carrier-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/stores',
@@ -899,7 +788,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/stores',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/store-record',
@@ -907,7 +795,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/store-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/tills',
@@ -915,7 +802,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/tills',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/till-record',
@@ -923,7 +809,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/till-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/rentals',
@@ -931,7 +816,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/rentals',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/rental-record',
@@ -939,7 +823,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/rental-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/repairs',
@@ -947,7 +830,6 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/repairs',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/logistics/repair-record',
@@ -955,15 +837,13 @@ export const blocks: AreaBlocks = {
       module: 'records/logistics',
       path: 'records/logistics/repair-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/auction-sales',
       label: 'Auction sales',
       module: 'records/auctions',
-      path: 'records/auctions/auction-sales',
+      path: 'records/auctions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/auction-sale-record',
@@ -971,7 +851,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/auction-sale-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/consignments',
@@ -979,7 +858,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/consignments',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/consignment-record',
@@ -987,7 +865,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/consignment-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/lots',
@@ -995,7 +872,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/lots',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/lot-record',
@@ -1003,7 +879,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/lot-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/bidders',
@@ -1011,7 +886,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/bidders',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/bidder-record',
@@ -1019,7 +893,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/bidder-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/bids',
@@ -1027,7 +900,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/bids',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/bid-record',
@@ -1035,7 +907,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/bid-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/live-shows',
@@ -1043,7 +914,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/live-shows',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/live-show-record',
@@ -1051,7 +921,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/live-show-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/venues',
@@ -1059,7 +928,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/venues',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/venue-record',
@@ -1067,7 +935,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/venue-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/venue-events',
@@ -1075,7 +942,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/venue-events',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/venue-event-record',
@@ -1083,7 +949,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/venue-event-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/seasons',
@@ -1091,7 +956,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/seasons',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/season-record',
@@ -1099,7 +963,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/season-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/tickets',
@@ -1107,7 +970,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/tickets',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/ticket-record',
@@ -1115,7 +977,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/ticket-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/plans',
@@ -1123,7 +984,6 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/plans',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/auctions/plan-record',
@@ -1131,15 +991,13 @@ export const blocks: AreaBlocks = {
       module: 'records/auctions',
       path: 'records/auctions/plan-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/campaigns',
       label: 'Campaigns',
       module: 'records/outreach',
-      path: 'records/outreach/campaigns',
+      path: 'records/outreach',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/campaign-record',
@@ -1147,7 +1005,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/campaign-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/marketing-campaigns',
@@ -1155,7 +1012,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/marketing-campaigns',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/marketing-campaign-record',
@@ -1163,7 +1019,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/marketing-campaign-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/message-templates',
@@ -1171,7 +1026,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/message-templates',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/message-template-record',
@@ -1179,7 +1033,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/message-template-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/notifications',
@@ -1187,7 +1040,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/notifications',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/notification-record',
@@ -1195,7 +1047,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/notification-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/conversations',
@@ -1203,7 +1054,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/conversations',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/conversation-record',
@@ -1211,7 +1061,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/conversation-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/segments',
@@ -1219,7 +1068,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/segments',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/segment-record',
@@ -1227,7 +1075,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/segment-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/experiments',
@@ -1235,7 +1082,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/experiments',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/experiment-record',
@@ -1243,7 +1089,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/experiment-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/rewards',
@@ -1251,7 +1096,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/rewards',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/reward-record',
@@ -1259,7 +1103,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/reward-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/goals',
@@ -1267,7 +1110,6 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/goals',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/outreach/goal-record',
@@ -1275,15 +1117,13 @@ export const blocks: AreaBlocks = {
       module: 'records/outreach',
       path: 'records/outreach/goal-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/work/tasks',
       label: 'Tasks',
       module: 'records/work',
-      path: 'records/work/tasks',
+      path: 'records/work',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/work/task-record',
@@ -1291,7 +1131,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/task-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/work/shifts',
@@ -1299,7 +1138,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/shifts',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/work/shift-record',
@@ -1307,7 +1145,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/shift-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/work/time-entries',
@@ -1315,7 +1152,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/time-entries',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/work/time-entry-record',
@@ -1323,7 +1159,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/time-entry-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/work/absences',
@@ -1331,7 +1166,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/absences',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/work/absence-record',
@@ -1339,7 +1173,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/absence-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/work/trainings',
@@ -1347,7 +1180,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/trainings',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/work/training-record',
@@ -1355,7 +1187,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/training-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/work/jobs',
@@ -1363,7 +1194,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/jobs',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/work/job-record',
@@ -1371,7 +1201,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/job-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/work/job-applications',
@@ -1379,7 +1208,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/job-applications',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/work/job-application-record',
@@ -1387,7 +1215,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/job-application-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/work/courses',
@@ -1395,7 +1222,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/courses',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/work/course-record',
@@ -1403,7 +1229,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/course-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/work/course-progresses',
@@ -1411,7 +1236,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/course-progresses',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/work/course-progress-record',
@@ -1419,7 +1243,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/course-progress-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/work/projects',
@@ -1427,7 +1250,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/projects',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/work/project-record',
@@ -1435,7 +1257,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/project-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/work/documents',
@@ -1443,7 +1264,6 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/documents',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/work/document-record',
@@ -1451,15 +1271,13 @@ export const blocks: AreaBlocks = {
       module: 'records/work',
       path: 'records/work/document-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/governance/abuse-reports',
       label: 'Abuse reports',
       module: 'records/governance',
-      path: 'records/governance/abuse-reports',
+      path: 'records/governance',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/governance/abuse-report-record',
@@ -1467,7 +1285,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/abuse-report-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/governance/cases',
@@ -1475,7 +1292,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/cases',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/governance/case-record',
@@ -1483,7 +1299,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/case-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/governance/approval-rules',
@@ -1491,7 +1306,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/approval-rules',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/governance/approval-rule-record',
@@ -1499,7 +1313,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/approval-rule-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/governance/business-rules',
@@ -1507,7 +1320,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/business-rules',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/governance/business-rule-record',
@@ -1515,7 +1327,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/business-rule-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/governance/policies',
@@ -1523,7 +1334,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/policies',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/governance/policy-record',
@@ -1531,7 +1341,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/policy-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/governance/certificates',
@@ -1539,7 +1348,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/certificates',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/governance/certificate-record',
@@ -1547,7 +1355,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/certificate-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/governance/incidents',
@@ -1555,7 +1362,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/incidents',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/governance/incident-record',
@@ -1563,7 +1369,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/incident-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/governance/forms',
@@ -1571,7 +1376,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/forms',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/governance/form-record',
@@ -1579,7 +1383,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/form-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/governance/form-answers',
@@ -1587,7 +1390,6 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/form-answers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/governance/form-answer-record',
@@ -1595,15 +1397,13 @@ export const blocks: AreaBlocks = {
       module: 'records/governance',
       path: 'records/governance/form-answer-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/markets',
       label: 'Markets',
       module: 'records/technology',
-      path: 'records/technology/markets',
+      path: 'records/technology',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/market-record',
@@ -1611,7 +1411,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/market-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/metrics',
@@ -1619,7 +1418,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/metrics',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/metric-record',
@@ -1627,7 +1425,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/metric-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/source-connections',
@@ -1635,7 +1432,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/source-connections',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/source-connection-record',
@@ -1643,7 +1439,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/source-connection-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/apps',
@@ -1651,7 +1446,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/apps',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/app-record',
@@ -1659,7 +1453,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/app-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/installed-apps',
@@ -1667,7 +1460,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/installed-apps',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/installed-app-record',
@@ -1675,7 +1467,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/installed-app-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/api-keys',
@@ -1683,7 +1474,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/api-keys',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/api-key-record',
@@ -1691,7 +1481,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/api-key-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/webhooks',
@@ -1699,7 +1488,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/webhooks',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/webhook-record',
@@ -1707,7 +1495,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/webhook-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/webhook-deliveries',
@@ -1715,7 +1502,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/webhook-deliveries',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/webhook-delivery-record',
@@ -1723,7 +1509,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/webhook-delivery-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/api-requests',
@@ -1731,7 +1516,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/api-requests',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/api-request-record',
@@ -1739,7 +1523,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/api-request-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/workflows',
@@ -1747,7 +1530,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/workflows',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/workflow-record',
@@ -1755,7 +1537,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/workflow-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/workflow-runs',
@@ -1763,7 +1544,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/workflow-runs',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/workflow-run-record',
@@ -1771,7 +1551,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/workflow-run-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/sync-runs',
@@ -1779,7 +1558,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/sync-runs',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/sync-run-record',
@@ -1787,7 +1565,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/sync-run-record',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'records/technology/releases',
@@ -1795,7 +1572,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/releases',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'records/technology/release-record',
@@ -1803,7 +1579,6 @@ export const blocks: AreaBlocks = {
       module: 'records/technology',
       path: 'records/technology/release-record',
       kind: 'details',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -1811,15 +1586,26 @@ export const blocks: AreaBlocks = {
       name: 'records/explorer/record-list',
       label: 'Record list',
       module: 'records/explorer',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'records/explorer/record-breakdown',
       label: 'Record breakdown',
       module: 'records/explorer',
-      designs: [],
-      isForStaff: false,
+    },
+    {
+      name: 'records/explorer/record-progress',
+      label: 'Record progress',
+      module: 'records/explorer',
+    },
+    {
+      name: 'records/explorer/record-countdown',
+      label: 'Record countdown',
+      module: 'records/explorer',
+    },
+    {
+      name: 'records/explorer/record-spotlight',
+      label: 'Record spotlight',
+      module: 'records/explorer',
     },
   ],
   widgetSettings: {
@@ -1830,6 +1616,18 @@ export const blocks: AreaBlocks = {
     'records/explorer/record-breakdown': () =>
       import('@marketplace/records/explorer/widget-record-breakdown').then(
         (m) => m.recordBreakdownSettings,
+      ),
+    'records/explorer/record-progress': () =>
+      import('@marketplace/records/explorer/widget-record-progress').then(
+        (m) => m.recordProgressSettings,
+      ),
+    'records/explorer/record-countdown': () =>
+      import('@marketplace/records/explorer/widget-record-countdown').then(
+        (m) => m.recordCountdownSettings,
+      ),
+    'records/explorer/record-spotlight': () =>
+      import('@marketplace/records/explorer/widget-record-spotlight').then(
+        (m) => m.recordSpotlightSettings,
       ),
   },
 };

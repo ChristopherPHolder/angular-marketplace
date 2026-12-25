@@ -1,96 +1,82 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LowImpactDeliveryStore } from '@marketplace/sustainability/low-impact-delivery/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
 
-/**
- * Delivery choices that are easier on the air.
- * Only for people with `sustainability.low-impact-delivery.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Delivery choices that are easier on the air. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('sustainability/low-impact-delivery'),
-      permissionGuard('sustainability.low-impact-delivery.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Green delivery options',
-        resolve: {
-          page: pageLayout(
-            'sustainability/low-impact-delivery/green-delivery-options',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/low-impact-delivery/feature-green-delivery-options'
-            )
-          ).GreenDeliveryOptionsPage,
-      },
-      {
-        path: 'green-delivery-option/:id',
-        title: 'Green delivery option',
-        resolve: {
-          page: pageLayout(
-            'sustainability/low-impact-delivery/green-delivery-option',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/low-impact-delivery/feature-green-delivery-option'
-            )
-          ).GreenDeliveryOptionPage,
-      },
-      {
-        path: 'add-a-green-option',
-        title: 'Add a green option',
-        resolve: {
-          page: pageLayout(
-            'sustainability/low-impact-delivery/add-a-green-option',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/low-impact-delivery/feature-add-a-green-option'
-            )
-          ).AddAGreenOptionPage,
-      },
-      {
-        path: 'green-option-uptake',
-        title: 'Green option uptake',
-        resolve: {
-          page: pageLayout(
-            'sustainability/low-impact-delivery/green-option-uptake',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/low-impact-delivery/feature-green-option-uptake'
-            )
-          ).GreenOptionUptakePage,
-      },
-      {
-        path: 'reward-slower-delivery',
-        title: 'Reward slower delivery',
-        resolve: {
-          page: pageLayout(
-            'sustainability/low-impact-delivery/reward-slower-delivery',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/low-impact-delivery/feature-reward-slower-delivery'
-            )
-          ).RewardSlowerDeliveryPage,
-      },
-    ],
+    domain: 'sustainability/low-impact-delivery',
+    access: 'permission',
+    store: LowImpactDeliveryStore,
+    views: BUSINESS_RULE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'green-delivery-options',
+      title: 'Green delivery options',
+      intro: 'Options and the rules behind them.',
+    },
+    {
+      page: 'detail',
+      name: 'green-delivery-option',
+      title: 'Green delivery option',
+    },
+    {
+      page: 'create',
+      name: 'add-a-green-option',
+      title: 'Add a green option',
+      intro: 'Offer a slower or cleaner way to deliver.',
+      submit: 'Add it',
+      done: 'The option is offered from now on.',
+    },
+    {
+      page: 'overview',
+      name: 'green-option-uptake',
+      title: 'Green option uptake',
+      intro: 'How often buyers choose it.',
+      notes: [
+        {
+          heading: 'Default wins',
+          text: 'People keep what is preselected. Choose it with care.',
+        },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'reward-slower-delivery',
+      title: 'Reward slower delivery',
+      intro: 'Thank buyers who can wait.',
+      submit: 'Save the reward',
+      done: 'The reward is saved.',
+      steps: [
+        {
+          name: 'Reward',
+          schema: {
+            fields: [
+              {
+                name: 'daysPatience',
+                label: 'Days of patience',
+                type: 'number',
+                min: 1,
+                max: 14,
+              },
+              {
+                name: 'voucherValue',
+                label: 'Voucher value',
+                type: 'number',
+                min: 0,
+                max: 50,
+              },
+              {
+                name: 'showSavingsCheckout',
+                label: 'Show the savings at checkout',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

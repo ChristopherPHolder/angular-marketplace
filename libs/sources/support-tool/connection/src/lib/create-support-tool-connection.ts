@@ -1,48 +1,17 @@
-import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-import { Reach, SupportToolAccount } from './support-tool-account';
-import { DEMO_KEY, SupportToolInMemory } from './support-tool-in-memory';
-
-export interface SupportToolOptions {
-  /** How to reach the real one. Without it, a stand-in answers from memory. */
-  readonly fetch?: typeof globalThis.fetch;
-  /** The secret key. It never leaves our server. */
-  readonly key?: string;
-  readonly now?: () => Date;
-  /** For tests, which have no time to wait. */
-  readonly wait?: Reach['wait'];
-}
+import {
+  ProviderConnection,
+  ProviderOptions,
+  connectProvider,
+} from '@marketplace/core/sources/util';
+import { SupportToolAccount } from './support-tool-account';
+import { SupportToolInMemory } from './support-tool-in-memory';
 
 /** Where support answers: tickets, and the threads that belong to them. */
-export class SupportToolConnection {
-  private readonly accounts = new Map<string, SupportToolAccount>();
-
-  constructor(
-    private readonly reach: Reach,
-    private readonly standIn?: SupportToolInMemory,
-  ) {}
-
-  /** Every market has an account of its own there. */
-  account(market: MarketConfiguration): SupportToolAccount {
-    this.standIn?.open(market);
-    const known = this.accounts.get(market.market);
-    if (known) return known;
-    const account = new SupportToolAccount(market.market, this.reach);
-    this.accounts.set(market.market, account);
-    return account;
-  }
-}
+export type SupportToolConnection = ProviderConnection<SupportToolAccount>;
 
 /** Reaches the support tool. Once per server is enough. */
-export function createSupportToolConnection({
-  fetch,
-  key = DEMO_KEY,
-  now = () => new Date(),
-  wait = (milliseconds) =>
-    new Promise((resolve) => setTimeout(resolve, milliseconds)),
-}: SupportToolOptions = {}): SupportToolConnection {
-  const standIn = fetch ? undefined : new SupportToolInMemory(now);
-  return new SupportToolConnection(
-    { fetch: fetch ?? standIn?.fetch ?? globalThis.fetch, key, now, wait },
-    standIn,
-  );
+export function createSupportToolConnection(
+  options?: ProviderOptions,
+): SupportToolConnection {
+  return connectProvider(SupportToolAccount, SupportToolInMemory, options);
 }

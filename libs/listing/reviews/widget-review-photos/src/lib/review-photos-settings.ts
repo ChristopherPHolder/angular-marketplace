@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readReviewPhotosOptions } from './review-photos-options';
 
 /** What the studio asks about “Review photos”. */
-export const reviewphotosSettings = widgetSettings(readReviewPhotosOptions, [
+export const reviewPhotosSettings = widgetSettings(readReviewPhotosOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'whenEmpty',

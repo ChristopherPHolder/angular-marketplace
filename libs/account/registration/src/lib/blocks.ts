@@ -8,7 +8,6 @@ export const blocks: AreaBlocks = {
       label: 'Access',
       area: 'account',
       about: 'Getting in.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -16,7 +15,6 @@ export const blocks: AreaBlocks = {
       label: 'Profile',
       area: 'account',
       about: 'What others see about somebody.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -24,8 +22,6 @@ export const blocks: AreaBlocks = {
       label: 'Addresses',
       area: 'account',
       about: 'Where things go.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'account/security',
@@ -48,7 +44,6 @@ export const blocks: AreaBlocks = {
       label: 'Preferences',
       area: 'account',
       about: 'How the market behaves for somebody.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -56,8 +51,6 @@ export const blocks: AreaBlocks = {
       label: 'Loyalty',
       area: 'account',
       about: 'Points for coming back.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'account/verification',
@@ -65,7 +58,6 @@ export const blocks: AreaBlocks = {
       area: 'account',
       about: 'Showing that somebody is real.',
       uses: ['account/profile'],
-      isAlwaysOn: false,
     },
     {
       name: 'account/organizations',
@@ -73,7 +65,6 @@ export const blocks: AreaBlocks = {
       area: 'account',
       about: 'Buying for a company.',
       uses: ['account/access'],
-      isAlwaysOn: false,
     },
     {
       name: 'account/referrals',
@@ -81,7 +72,6 @@ export const blocks: AreaBlocks = {
       area: 'account',
       about: 'Bringing friends.',
       uses: ['account/loyalty'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -89,9 +79,8 @@ export const blocks: AreaBlocks = {
       name: 'account/access/sign-in',
       label: 'Sign in',
       module: 'account/access',
-      path: 'account/access/sign-in',
+      path: 'account/access',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/access/register',
@@ -99,7 +88,6 @@ export const blocks: AreaBlocks = {
       module: 'account/access',
       path: 'account/access/register',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/access/reset-password',
@@ -107,7 +95,6 @@ export const blocks: AreaBlocks = {
       module: 'account/access',
       path: 'account/access/reset-password',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/access/sign-in-with-a-code',
@@ -115,7 +102,6 @@ export const blocks: AreaBlocks = {
       module: 'account/access',
       path: 'account/access/sign-in-with-a-code',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/access/confirm-identity',
@@ -123,7 +109,6 @@ export const blocks: AreaBlocks = {
       module: 'account/access',
       path: 'account/access/confirm-identity',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/access/choose-a-company',
@@ -131,31 +116,27 @@ export const blocks: AreaBlocks = {
       module: 'account/access',
       path: 'account/access/choose-a-company',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/profile/profile',
       label: 'Profile',
       module: 'account/profile',
-      path: 'account/profile/profile',
+      path: 'account/profile',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/addresses/addresses',
       label: 'Addresses',
       module: 'account/addresses',
-      path: 'account/addresses/addresses',
+      path: 'account/addresses',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/security/password',
       label: 'Password',
       module: 'account/security',
-      path: 'account/security/password',
+      path: 'account/security',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/security/two-step-sign-in',
@@ -163,7 +144,6 @@ export const blocks: AreaBlocks = {
       module: 'account/security',
       path: 'account/security/two-step-sign-in',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/security/sessions',
@@ -171,15 +151,13 @@ export const blocks: AreaBlocks = {
       module: 'account/security',
       path: 'account/security/sessions',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/privacy/data-and-consent',
       label: 'Data and consent',
       module: 'account/privacy',
-      path: 'account/privacy/data-and-consent',
+      path: 'account/privacy',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/privacy/download-my-data',
@@ -187,7 +165,6 @@ export const blocks: AreaBlocks = {
       module: 'account/privacy',
       path: 'account/privacy/download-my-data',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/privacy/delete-account',
@@ -195,15 +172,13 @@ export const blocks: AreaBlocks = {
       module: 'account/privacy',
       path: 'account/privacy/delete-account',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/preferences/notification-settings',
       label: 'Notification settings',
       module: 'account/preferences',
-      path: 'account/preferences/notification-settings',
+      path: 'account/preferences',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/preferences/reading-and-display',
@@ -211,15 +186,13 @@ export const blocks: AreaBlocks = {
       module: 'account/preferences',
       path: 'account/preferences/reading-and-display',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/loyalty/membership',
       label: 'Membership',
       module: 'account/loyalty',
-      path: 'account/loyalty/membership',
+      path: 'account/loyalty',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/loyalty/rewards',
@@ -227,7 +200,6 @@ export const blocks: AreaBlocks = {
       module: 'account/loyalty',
       path: 'account/loyalty/rewards',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/verification/identity-check',
@@ -235,7 +207,6 @@ export const blocks: AreaBlocks = {
       module: 'account/verification',
       path: 'account/verification',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/verification/business-check',
@@ -243,7 +214,6 @@ export const blocks: AreaBlocks = {
       module: 'account/verification',
       path: 'account/verification/business-check',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/organizations/company-account',
@@ -251,7 +221,6 @@ export const blocks: AreaBlocks = {
       module: 'account/organizations',
       path: 'account/organizations',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/organizations/company-members',
@@ -259,7 +228,6 @@ export const blocks: AreaBlocks = {
       module: 'account/organizations',
       path: 'account/organizations/company-members',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/organizations/approvals',
@@ -267,7 +235,6 @@ export const blocks: AreaBlocks = {
       module: 'account/organizations',
       path: 'account/organizations/approvals',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'account/referrals/invite-friends',
@@ -275,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'account/referrals',
       path: 'account/referrals',
       kind: 'personal',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -283,74 +249,59 @@ export const blocks: AreaBlocks = {
       name: 'account/access/sign-in-prompt',
       label: 'Sign in prompt',
       module: 'account/access',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'account/profile/profile-completeness',
       label: 'Profile completeness',
       module: 'account/profile',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'account/profile/account-menu',
       label: 'Account menu',
       module: 'account/profile',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'account/addresses/address-picker',
       label: 'Address picker',
       module: 'account/addresses',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'account/security/security-check',
       label: 'Security check',
       module: 'account/security',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'account/privacy/consent-banner',
       label: 'Consent banner',
       module: 'account/privacy',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'account/loyalty/points-balance',
       label: 'Points balance',
       module: 'account/loyalty',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'account/loyalty/reward-offer',
       label: 'Reward offer',
       module: 'account/loyalty',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'account/organizations/company-switcher',
       label: 'Company switcher',
       module: 'account/organizations',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'account/referrals/referral-banner',
       label: 'Referral banner',
       module: 'account/referrals',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/notices/notice',
     },
   ],
   widgetSettings: {
+    'account/access/sign-in-prompt': () =>
+      import('@marketplace/account/access/widget-sign-in-prompt').then(
+        (m) => m.signInPromptSettings,
+      ),
     'account/profile/profile-completeness': () =>
       import('@marketplace/account/profile/widget-profile-completeness').then(
         (m) => m.profileCompletenessSettings,
@@ -378,6 +329,10 @@ export const blocks: AreaBlocks = {
     'account/loyalty/reward-offer': () =>
       import('@marketplace/account/loyalty/widget-reward-offer').then(
         (m) => m.rewardOfferSettings,
+      ),
+    'account/organizations/company-switcher': () =>
+      import('@marketplace/account/organizations/widget-company-switcher').then(
+        (m) => m.companySwitcherSettings,
       ),
   },
 };

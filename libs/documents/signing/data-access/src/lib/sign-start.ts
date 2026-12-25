@@ -1,13 +1,4 @@
-import { inject } from '@angular/core';
-import { Router } from '@angular/router';
-import { ActionHandler } from '@marketplace/core/actions/util';
-import { MarketStore } from '@marketplace/core/configuration/util';
-import { marketUrl } from '@marketplace/core/navigation/util';
+import { opensPage } from '@marketplace/core/actions/data-access';
 
-/** Answers `sign.start`: opens “sign”, and passes on what it is about. */
-export const signStart: ActionHandler = async (params) => {
-  const { market } = inject(MarketStore).configuration();
-  await inject(Router).navigate([marketUrl(market, 'documents/signing')], {
-    queryParams: params,
-  });
-};
+/** Answers `sign.start`. */
+export const signStart = opensPage('documents/signing');

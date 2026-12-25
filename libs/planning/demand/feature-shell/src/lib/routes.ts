@@ -1,73 +1,109 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DemandStore } from '@marketplace/planning/demand/data-access';
+import { METRIC_VIEWS } from '@marketplace/entities/metric/ui';
 
-/**
- * What we expect to sell.
- * Only for people with `planning.demand.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What we expect to sell. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('planning/demand'),
-      permissionGuard('planning.demand.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Demand forecasts',
-        resolve: { page: pageLayout('planning/demand/demand-forecasts') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/demand/feature-demand-forecasts'
-            )
-          ).DemandForecastsPage,
-      },
-      {
-        path: 'item-forecast/:id',
-        title: 'Item forecast',
-        resolve: { page: pageLayout('planning/demand/item-forecast') },
-        loadComponent: async () =>
-          (await import('@marketplace/planning/demand/feature-item-forecast'))
-            .ItemForecastPage,
-      },
-      {
-        path: 'override-a-forecast',
-        title: 'Override a forecast',
-        resolve: { page: pageLayout('planning/demand/override-a-forecast') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/demand/feature-override-a-forecast'
-            )
-          ).OverrideAForecastPage,
-      },
-      {
-        path: 'forecast-accuracy',
-        title: 'Forecast accuracy',
-        resolve: { page: pageLayout('planning/demand/forecast-accuracy') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/demand/feature-forecast-accuracy'
-            )
-          ).ForecastAccuracyPage,
-      },
-      {
-        path: 'add-an-event-effect',
-        title: 'Add an event effect',
-        resolve: { page: pageLayout('planning/demand/add-an-event-effect') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/demand/feature-add-an-event-effect'
-            )
-          ).AddAnEventEffectPage,
-      },
-    ],
+    domain: 'planning/demand',
+    access: 'permission',
+    store: DemandStore,
+    views: METRIC_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'demand-forecasts',
+      title: 'Demand forecasts',
+      intro: 'Forecasts by item and period.',
+    },
+    {
+      page: 'detail',
+      name: 'item-forecast',
+      title: 'Item forecast',
+    },
+    {
+      page: 'ask',
+      name: 'override-a-forecast',
+      title: 'Override a forecast',
+      intro: 'Correct a forecast when you know something the numbers do not.',
+      submit: 'Override',
+      done: 'Your figure replaces the calculated one.',
+      steps: [
+        {
+          name: 'Override',
+          schema: {
+            fields: [
+              {
+                name: 'itemNumber',
+                label: 'Item number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'weekOverride',
+                label: 'Week of the override',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'expectedUnits',
+                label: 'Expected units',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 1000000,
+              },
+              { name: 'why', label: 'Why?', type: 'long-text', required: true },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'forecast-accuracy',
+      title: 'Forecast accuracy',
+      intro: 'How close we were.',
+      notes: [
+        {
+          heading: 'Bias matters',
+          text: 'Always too high costs stock. Always too low costs sales. Watch the direction.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'add-an-event-effect',
+      title: 'Add an event effect',
+      intro: 'Holidays, campaigns and fairs move demand.',
+      submit: 'Add the effect',
+      done: 'The event is part of the forecast.',
+      steps: [
+        {
+          name: 'Event',
+          schema: {
+            fields: [
+              {
+                name: 'eventName',
+                label: 'Event name',
+                type: 'text',
+                required: true,
+              },
+              { name: 'starts', label: 'Starts', type: 'date', required: true },
+              { name: 'ends', label: 'Ends', type: 'date', required: true },
+              {
+                name: 'liftPercent',
+                label: 'Lift in percent',
+                type: 'number',
+                required: true,
+                min: -90,
+                max: 500,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

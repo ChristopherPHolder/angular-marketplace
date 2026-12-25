@@ -1,17 +1,18 @@
-@if (!label) {
-  <h2>{{ options.title | text }}</h2>
-}
-<ds-table-container [label]="options.title | text">
-  <table dsTable striped>
-    <tbody>
-      @for (fact of options.facts; track fact.name) {
-        <tr>
-          <th scope="row">{{ fact.name | text }}</th>
-          <td>
-            {{ fact.value | text }}<small>{{ fact.note | text }}</small>
-          </td>
-        </tr>
-      }
-    </tbody>
-  </table>
-</ds-table-container>
+<core-widget-frame [heading]="label ? '' : options.title"
+  ><ng-template
+    ><ds-table-container [label]="options.title | text">
+      <table dsTable striped>
+        <tbody>
+          @for (fact of options.facts; track fact.name) {
+            <tr>
+              <th scope="row">{{ fact.name | text }}</th>
+              <td>
+                {{ fact.value | text }}<small>{{ fact.note | text }}</small>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </ds-table-container>
+  </ng-template></core-widget-frame
+>

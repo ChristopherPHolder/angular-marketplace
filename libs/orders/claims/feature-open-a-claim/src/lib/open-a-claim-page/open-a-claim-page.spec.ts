@@ -32,7 +32,7 @@ describe(OpenAClaimPage, () => {
     await send();
 
     await expect
-      .poll(() => TestBed.inject(ClaimRepositoryFake).getClaims())
+      .poll(() => TestBed.inject(ClaimRepositoryFake).all())
       .toMatchObject([
         {
           orderId: 'demo:4',
@@ -62,7 +62,7 @@ describe(OpenAClaimPage, () => {
     expect(
       await screen.findByText('Add at least one photo of what is wrong'),
     ).toBeInstanceOf(HTMLElement);
-    expect(TestBed.inject(ClaimRepositoryFake).getClaims()).toEqual([]);
+    expect(TestBed.inject(ClaimRepositoryFake).all()).toEqual([]);
   });
 
   it('offers only what can be wrong with a parcel that is late', async () => {

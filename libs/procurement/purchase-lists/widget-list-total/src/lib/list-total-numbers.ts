@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface ListTotalNumbers {
   readonly items: number;
@@ -32,6 +32,11 @@ export const LIST_TOTAL_FIELDS: readonly PlayedNumber<
     max: 5000,
     step: 1,
   },
+];
+
+export const LIST_TOTAL_OUTCOMES: readonly Outcome<keyof ListTotalResult>[] = [
+  { name: 'total', label: 'Total', unit: 'money' },
+  { name: 'tax', label: 'Of that tax at 19 %', unit: 'money' },
 ];
 
 /** Works out what the numbers come to. */

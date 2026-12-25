@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'treasury',
       about: 'Accounts, what moves through them, and what is left.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'treasury/cash-forecast',
       label: 'Cash forecast',
       area: 'treasury',
       about: 'What will come in and go out.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'treasury/payment-approvals',
       label: 'Payment approvals',
       area: 'treasury',
       about: 'A second look before money leaves.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'treasury/credit-risk',
       label: 'Credit risk',
       area: 'treasury',
       about: 'How far we trust customers to pay later.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'treasury/collections-agency',
       label: 'Collections agency',
       area: 'treasury',
       about: 'Debts handed to a collector.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'treasury/chargebacks',
       label: 'Chargebacks',
       area: 'treasury',
       about: 'Card payments taken back.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'treasury/payment-providers',
       label: 'Payment providers',
       area: 'treasury',
       about: "Companies that move our customers' money.",
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'treasury/loans',
       label: 'Loans',
       area: 'treasury',
       about: 'Money borrowed and on what terms.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'treasury/guarantees',
       label: 'Guarantees',
       area: 'treasury',
       about: 'Promises a bank makes on our behalf.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'treasury/currency-conversion',
       label: 'Currency conversion',
       area: 'treasury',
       about: 'Changing one currency into another.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'treasury/fraud-payments',
       label: 'Fraud payments',
       area: 'treasury',
       about: 'Payments that look wrong.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'treasury/period-close',
       label: 'Period close',
       area: 'treasury',
       about: 'Closing the books at the end of a month.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/home',
       path: 'treasury/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'treasury/home/bank-account',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'treasury/home/bank-account',
       about: 'bank-transactions',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'treasury/home/open-a-bank-account',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/home',
       path: 'treasury/home/open-a-bank-account',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/home/cash-position',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/home',
       path: 'treasury/home/cash-position',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'treasury/home/move-money',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/home',
       path: 'treasury/home/move-money',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/cash-forecast/cash-forecasts',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/cash-forecast',
       path: 'treasury/cash-forecast',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'treasury/cash-forecast/cash-forecast',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'treasury/cash-forecast/cash-forecast',
       about: 'plans',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'treasury/cash-forecast/adjust-a-forecast',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/cash-forecast',
       path: 'treasury/cash-forecast/adjust-a-forecast',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/cash-forecast/runway',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/cash-forecast',
       path: 'treasury/cash-forecast/runway',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'treasury/cash-forecast/add-an-expected-payment',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/cash-forecast',
       path: 'treasury/cash-forecast/add-an-expected-payment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/payment-approvals/payments-to-release',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/payment-approvals',
       path: 'treasury/payment-approvals',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'treasury/payment-approvals/payment-release',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'treasury/payment-approvals/payment-release',
       about: 'payments',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'treasury/payment-approvals/create-a-payment-batch',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/payment-approvals',
       path: 'treasury/payment-approvals/create-a-payment-batch',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/payment-approvals/release-overview',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/payment-approvals',
       path: 'treasury/payment-approvals/release-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'treasury/payment-approvals/reject-a-payment',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/payment-approvals',
       path: 'treasury/payment-approvals/reject-a-payment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/credit-risk/credit-files',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/credit-risk',
       path: 'treasury/credit-risk',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'treasury/credit-risk/credit-file',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'treasury/credit-risk/credit-file',
       about: 'companies',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'treasury/credit-risk/assess-credit',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/credit-risk',
       path: 'treasury/credit-risk/assess-credit',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/credit-risk/exposure-by-customer',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/credit-risk',
       path: 'treasury/credit-risk/exposure-by-customer',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'treasury/credit-risk/change-a-credit-limit',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/credit-risk',
       path: 'treasury/credit-risk/change-a-credit-limit',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/collections-agency/collection-cases',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/collections-agency',
       path: 'treasury/collections-agency',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'treasury/collections-agency/collection-case',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'treasury/collections-agency/collection-case',
       about: 'invoices',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'treasury/collections-agency/hand-over-a-debt',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/collections-agency',
       path: 'treasury/collections-agency/hand-over-a-debt',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/collections-agency/recovery-figures',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/collections-agency',
       path: 'treasury/collections-agency/recovery-figures',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'treasury/collections-agency/record-a-repayment-plan',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/collections-agency',
       path: 'treasury/collections-agency/record-a-repayment-plan',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/chargebacks/chargebacks',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/chargebacks',
       path: 'treasury/chargebacks',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'treasury/chargebacks/chargeback-file',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'treasury/chargebacks/chargeback-file',
       about: 'claims',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'treasury/chargebacks/answer-a-chargeback',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/chargebacks',
       path: 'treasury/chargebacks/answer-a-chargeback',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/chargebacks/chargeback-ratio',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/chargebacks',
       path: 'treasury/chargebacks/chargeback-ratio',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'treasury/chargebacks/add-evidence',
@@ -345,7 +292,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/chargebacks',
       path: 'treasury/chargebacks/add-evidence',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/payment-providers/payment-providers',
@@ -353,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/payment-providers',
       path: 'treasury/payment-providers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'treasury/payment-providers/payment-provider',
@@ -362,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'treasury/payment-providers/payment-provider',
       about: 'partners',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'treasury/payment-providers/add-a-payment-provider',
@@ -370,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/payment-providers',
       path: 'treasury/payment-providers/add-a-payment-provider',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/payment-providers/provider-costs',
@@ -378,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/payment-providers',
       path: 'treasury/payment-providers/provider-costs',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'treasury/payment-providers/change-payment-routing',
@@ -386,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/payment-providers',
       path: 'treasury/payment-providers/change-payment-routing',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/loans/credit-facilities',
@@ -394,7 +335,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/loans',
       path: 'treasury/loans',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'treasury/loans/credit-facility',
@@ -403,7 +343,6 @@ export const blocks: AreaBlocks = {
       path: 'treasury/loans/credit-facility',
       about: 'contracts',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'treasury/loans/record-a-facility',
@@ -411,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/loans',
       path: 'treasury/loans/record-a-facility',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/loans/debt-overview',
@@ -419,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/loans',
       path: 'treasury/loans/debt-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'treasury/loans/draw-on-a-facility',
@@ -427,7 +364,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/loans',
       path: 'treasury/loans/draw-on-a-facility',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/guarantees/bank-guarantees',
@@ -435,7 +371,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/guarantees',
       path: 'treasury/guarantees',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'treasury/guarantees/bank-guarantee',
@@ -444,7 +379,6 @@ export const blocks: AreaBlocks = {
       path: 'treasury/guarantees/bank-guarantee',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'treasury/guarantees/request-a-guarantee',
@@ -452,7 +386,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/guarantees',
       path: 'treasury/guarantees/request-a-guarantee',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/guarantees/guarantee-exposure',
@@ -460,7 +393,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/guarantees',
       path: 'treasury/guarantees/guarantee-exposure',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'treasury/guarantees/release-a-guarantee',
@@ -468,7 +400,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/guarantees',
       path: 'treasury/guarantees/release-a-guarantee',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/currency-conversion/conversions',
@@ -476,7 +407,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/currency-conversion',
       path: 'treasury/currency-conversion',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'treasury/currency-conversion/conversion-record',
@@ -485,7 +415,6 @@ export const blocks: AreaBlocks = {
       path: 'treasury/currency-conversion/conversion-record',
       about: 'bank-transactions',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'treasury/currency-conversion/convert-currency',
@@ -493,7 +422,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/currency-conversion',
       path: 'treasury/currency-conversion/convert-currency',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/currency-conversion/conversion-cost',
@@ -501,7 +429,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/currency-conversion',
       path: 'treasury/currency-conversion/conversion-cost',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'treasury/currency-conversion/set-auto-conversion',
@@ -509,7 +436,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/currency-conversion',
       path: 'treasury/currency-conversion/set-auto-conversion',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/fraud-payments/flagged-payments',
@@ -517,7 +443,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/fraud-payments',
       path: 'treasury/fraud-payments',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'treasury/fraud-payments/flagged-payment',
@@ -526,7 +451,6 @@ export const blocks: AreaBlocks = {
       path: 'treasury/fraud-payments/flagged-payment',
       about: 'abuse-reports',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'treasury/fraud-payments/review-a-payment',
@@ -534,7 +458,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/fraud-payments',
       path: 'treasury/fraud-payments/review-a-payment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/fraud-payments/fraud-losses',
@@ -542,7 +465,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/fraud-payments',
       path: 'treasury/fraud-payments/fraud-losses',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'treasury/fraud-payments/write-a-payment-rule',
@@ -550,7 +472,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/fraud-payments',
       path: 'treasury/fraud-payments/write-a-payment-rule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/period-close/close-checklists',
@@ -558,7 +479,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/period-close',
       path: 'treasury/period-close',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'treasury/period-close/close-task',
@@ -567,7 +487,6 @@ export const blocks: AreaBlocks = {
       path: 'treasury/period-close/close-task',
       about: 'tasks',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'treasury/period-close/add-a-close-task',
@@ -575,7 +494,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/period-close',
       path: 'treasury/period-close/add-a-close-task',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'treasury/period-close/close-progress',
@@ -583,7 +501,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/period-close',
       path: 'treasury/period-close/close-progress',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'treasury/period-close/sign-off-a-period',
@@ -591,7 +508,6 @@ export const blocks: AreaBlocks = {
       module: 'treasury/period-close',
       path: 'treasury/period-close/sign-off-a-period',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -599,288 +515,218 @@ export const blocks: AreaBlocks = {
       name: 'treasury/home/cash-today',
       label: 'Cash today',
       module: 'treasury/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'treasury/home/low-balances',
       label: 'Low balances',
       module: 'treasury/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/home/pending-moves',
       label: 'Pending moves',
       module: 'treasury/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/cash-forecast/next-shortfall',
       label: 'Next shortfall',
       module: 'treasury/cash-forecast',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/cash-forecast/inflows',
       label: 'Inflows',
       module: 'treasury/cash-forecast',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'treasury/cash-forecast/outflows',
       label: 'Outflows',
       module: 'treasury/cash-forecast',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/payment-approvals/awaiting-two-signatures',
       label: 'Awaiting two signatures',
       module: 'treasury/payment-approvals',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/payment-approvals/cut-off-time',
       label: 'Cut off time',
       module: 'treasury/payment-approvals',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'treasury/payment-approvals/batch-total',
       label: 'Batch total',
       module: 'treasury/payment-approvals',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'treasury/credit-risk/watch-list',
       label: 'Watch list',
       module: 'treasury/credit-risk',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/credit-risk/overdue-exposure',
       label: 'Overdue exposure',
       module: 'treasury/credit-risk',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'treasury/credit-risk/reviews-due',
       label: 'Reviews due',
       module: 'treasury/credit-risk',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/collections-agency/promises-due',
       label: 'Promises due',
       module: 'treasury/collections-agency',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'treasury/collections-agency/recovered',
       label: 'Recovered',
       module: 'treasury/collections-agency',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'treasury/collections-agency/write-offs',
       label: 'Write offs',
       module: 'treasury/collections-agency',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/chargebacks/respond-by',
       label: 'Respond by',
       module: 'treasury/chargebacks',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'treasury/chargebacks/at-risk-amount',
       label: 'At risk amount',
       module: 'treasury/chargebacks',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'treasury/chargebacks/ratio-alert',
       label: 'Ratio alert',
       module: 'treasury/chargebacks',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'treasury/payment-providers/cheapest-route',
       label: 'Cheapest route',
       module: 'treasury/payment-providers',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/payment-providers/decline-rate',
       label: 'Decline rate',
       module: 'treasury/payment-providers',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'treasury/payment-providers/outages',
       label: 'Outages',
       module: 'treasury/payment-providers',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/loans/headroom',
       label: 'Headroom',
       module: 'treasury/loans',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'treasury/loans/next-interest',
       label: 'Next interest',
       module: 'treasury/loans',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'treasury/loans/covenants',
       label: 'Covenants',
       module: 'treasury/loans',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/guarantees/expiring',
       label: 'Expiring',
       module: 'treasury/guarantees',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'treasury/guarantees/committed-amount',
       label: 'Committed amount',
       module: 'treasury/guarantees',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'treasury/guarantees/claims',
       label: 'Claims',
       module: 'treasury/guarantees',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/currency-conversion/best-rate-today',
       label: 'Best rate today',
       module: 'treasury/currency-conversion',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'treasury/currency-conversion/spread-paid',
       label: 'Spread paid',
       module: 'treasury/currency-conversion',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'treasury/currency-conversion/scheduled',
       label: 'Scheduled',
       module: 'treasury/currency-conversion',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/fraud-payments/held-payments',
       label: 'Held payments',
       module: 'treasury/fraud-payments',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/fraud-payments/false-declines',
       label: 'False declines',
       module: 'treasury/fraud-payments',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/fraud-payments/loss-rate',
       label: 'Loss rate',
       module: 'treasury/fraud-payments',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'treasury/period-close/days-to-close',
       label: 'Days to close',
       module: 'treasury/period-close',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'treasury/period-close/blockers',
       label: 'Blockers',
       module: 'treasury/period-close',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'treasury/period-close/my-tasks',
       label: 'My tasks',
       module: 'treasury/period-close',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {
-    'treasury/collections-agency/recovered': () =>
-      import('@marketplace/treasury/collections-agency/widget-recovered').then(
-        (m) => m.recoveredSettings,
-      ),
-    'treasury/guarantees/expiring': () =>
-      import('@marketplace/treasury/guarantees/widget-expiring').then(
-        (m) => m.expiringSettings,
-      ),
-  },
+  widgetSettings: {},
 };

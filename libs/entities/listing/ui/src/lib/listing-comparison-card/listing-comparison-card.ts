@@ -6,19 +6,18 @@ import {
   input,
   output,
 } from '@angular/core';
+import { Field } from '@marketplace/core/catalog/ui';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
-import { MarketLink } from '@marketplace/core/navigation/ui';
+import { PriceLabel } from '@marketplace/entities/price/ui';
 import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
-import { PriceLabel } from '@marketplace/entities/price/ui';
-import { Field } from '@marketplace/core/catalog/ui';
-import { MarketStore } from '@marketplace/core/configuration/util';
 import { ListingPicture } from '../listing-picture/listing-picture';
-import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** A column of a comparison: the same facts in the same order as its neighbors, also when one is missing. */
 @Component({
@@ -27,7 +26,6 @@ import { ListingTitlePipe } from '../listing-title-pipe';
     CardLink,
     Field,
     ListingPicture,
-    ListingTitlePipe,
     MarketLink,
     Opening,
     PriceLabel,

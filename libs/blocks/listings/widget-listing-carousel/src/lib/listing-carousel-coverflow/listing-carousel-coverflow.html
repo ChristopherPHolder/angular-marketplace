@@ -34,8 +34,7 @@
             />
           }
           <span class="words"
-            ><b>{{ one | listingTitle }}</b>
-            <span>{{ one.price | money }}</span></span
+            ><b>{{ one.title }}</b> <span>{{ one.price | money }}</span></span
           >
         </a>
         @if (far) {
@@ -43,7 +42,7 @@
             type="button"
             class="turn"
             tabindex="-1"
-            [attr.aria-label]="one | listingTitle"
+            [attr.aria-label]="one.title"
             (click)="turns.at.set($index)"
           ></button>
         }

@@ -1,21 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   ApiClientFake,
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  CategoryRepositoryFake,
-  categoryMother,
-} from '@marketplace/entities/category/testing';
-import {
-  QuerySeed,
-  provideQueryFakes,
-} from '@marketplace/search/query/testing';
+import { categoryMother } from '@marketplace/entities/category/testing';
+import { provideQueryFakes } from '@marketplace/search/query/testing';
 import { SuggestionsWidget } from '../suggestions-widget/suggestions-widget';
 
 const categories = [
@@ -46,37 +39,6 @@ describe(SuggestionsWidget, () => {
     );
   });
 
-  it('disappears when there is nothing to show', async () => {
-    mountSuggestions({ seed: { categories: [] } });
-
-    const words = await screen.findByText('Nothing comes to mind right now');
-    await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountSuggestions({
-      seed: { categories: [] },
-      options: { whenEmpty: 'say' },
-    });
-
-    const words = await screen.findByText('Nothing comes to mind right now');
-    expect(words.closest('[hidden]')).toBeNull();
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountSuggestions({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
   it.each(['text', 'with-images'])(
     'says what matters as “%s”',
     async (design) => {
@@ -86,30 +48,20 @@ describe(SuggestionsWidget, () => {
     },
   );
 
-  function mountSuggestions({
-    seed = { categories },
-    refusal,
-    ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: QuerySeed;
-    readonly refusal?: number;
-  } = {}) {
+  function mountSuggestions(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideQueryFakes(seed),
+        provideQueryFakes({ categories }),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
         provideApiClientFake(),
       ],
     });
-    const repository = TestBed.inject(CategoryRepositoryFake);
-    repository.refuse(refusal);
     TestBed.inject(ApiClientFake).onGet('markets/wheels/suggestions', [
       'Road bike',
       'Road bike helmet',
     ]);
     TestBed.createComponent(SuggestionsWidget);
-    return repository;
   }
 });

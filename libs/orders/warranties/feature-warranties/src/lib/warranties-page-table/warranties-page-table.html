@@ -14,7 +14,7 @@
         <tr>
           <th scope="row"><orders-warranties-page-item [order]="order" /></th>
           <td [attr.data-label]="'Status' | text">
-            <entity-order-label [order]="order" />
+            <core-kind-label [kind]="orderKind" [one]="order" />
           </td>
           <td [attr.data-label]="'Items' | text" data-numeric>
             {{ order.subtotal | money }}

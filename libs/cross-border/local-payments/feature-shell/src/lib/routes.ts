@@ -1,90 +1,145 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { MARKET_VIEWS } from '@marketplace/entities/market/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LocalPaymentsStore } from '@marketplace/cross-border/local-payments/data-access';
+import { PAYMENT_VIEWS } from '@marketplace/entities/payment/ui';
 
-/**
- * How buyers in each country like to pay.
- * Only for people with `cross-border.local-payments.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** How buyers in each country like to pay. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('cross-border/local-payments'),
-      permissionGuard('cross-border.local-payments.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Payment methods by country',
-        resolve: {
-          page: pageLayout(
-            'cross-border/local-payments/payment-methods-by-country',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/local-payments/feature-payment-methods-by-country'
-            )
-          ).PaymentMethodsByCountryPage,
-      },
-      {
-        path: 'local-payment-method/:id',
-        title: 'Local payment method',
-        resolve: {
-          page: pageLayout('cross-border/local-payments/local-payment-method'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/local-payments/feature-local-payment-method'
-            )
-          ).LocalPaymentMethodPage,
-      },
-      {
-        path: 'enable-a-payment-method',
-        title: 'Enable a payment method',
-        resolve: {
-          page: pageLayout(
-            'cross-border/local-payments/enable-a-payment-method',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/local-payments/feature-enable-a-payment-method'
-            )
-          ).EnableAPaymentMethodPage,
-      },
-      {
-        path: 'method-acceptance',
-        title: 'Method acceptance',
-        resolve: {
-          page: pageLayout('cross-border/local-payments/method-acceptance'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/local-payments/feature-method-acceptance'
-            )
-          ).MethodAcceptancePage,
-      },
-      {
-        path: 'set-method-order',
-        title: 'Set method order',
-        resolve: {
-          page: pageLayout('cross-border/local-payments/set-method-order'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/local-payments/feature-set-method-order'
-            )
-          ).SetMethodOrderPage,
-      },
-    ],
+    domain: 'cross-border/local-payments',
+    access: 'permission',
+    store: LocalPaymentsStore,
+    views: PAYMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'payment-methods-by-country',
+      title: 'Payment methods by country',
+      intro: 'What each country can use.',
+      views: MARKET_VIEWS,
+      all: 'markets',
+    },
+    {
+      page: 'detail',
+      name: 'local-payment-method',
+      title: 'Local payment method',
+    },
+    {
+      page: 'ask',
+      name: 'enable-a-payment-method',
+      title: 'Enable a payment method',
+      intro: 'Offer what people there trust.',
+      submit: 'Enable it',
+      done: 'The method shows after a test payment.',
+      steps: [
+        {
+          name: 'Method',
+          schema: {
+            fields: [
+              {
+                name: 'country',
+                label: 'Country',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'method',
+                label: 'Method',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Bank transfer',
+                  'Wallet',
+                  'Card scheme',
+                  'Pay later',
+                  'Cash on delivery',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Terms',
+          schema: {
+            fields: [
+              {
+                name: 'feePercent',
+                label: 'Fee in percent',
+                type: 'number',
+                min: 0,
+                max: 20,
+              },
+              { name: 'testFirst', label: 'Test first', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'method-acceptance',
+      title: 'Method acceptance',
+      intro: 'Which methods go through, and which fail.',
+    },
+    {
+      page: 'settings',
+      name: 'set-method-order',
+      title: 'Set method order',
+      intro: 'The familiar one first.',
+      submit: 'Save the order',
+      done: 'Checkout shows them in this order.',
+      steps: [
+        {
+          name: 'Order',
+          schema: {
+            fields: [
+              {
+                name: 'country',
+                label: 'Country',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'firstMethod',
+                label: 'First method',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Card',
+                  'Wallet',
+                  'Bank transfer',
+                  'Pay later',
+                ]),
+              },
+              {
+                name: 'secondMethod',
+                label: 'Second method',
+                type: 'choice',
+                options: toOptions([
+                  'Card',
+                  'Wallet',
+                  'Bank transfer',
+                  'Pay later',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Care',
+          schema: {
+            fields: [
+              {
+                name: 'hideMethodsThat',
+                label: 'Hide methods that fail often',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

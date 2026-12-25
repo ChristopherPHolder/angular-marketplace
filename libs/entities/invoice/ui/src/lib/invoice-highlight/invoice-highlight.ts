@@ -7,7 +7,7 @@ import {
 
 import { Invoice } from '@marketplace/entities/invoice/model';
 
-/** What people look for in an invoice. Every larger view has it in it. */
+/** What people look for in an invoice. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-invoice-highlight',
   imports: [DatePipe, MoneyPipe, TextPipe],

@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindCollection } from '@marketplace/core/kinds/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
@@ -7,7 +8,7 @@ import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Interests } from '@marketplace/discovery/recommendations/data-access';
-import { ListingCollection } from '@marketplace/entities/listing/ui';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
 /** Enough for one page of them. */
 const COUNT = 24;
@@ -19,7 +20,7 @@ const COUNT = 24;
     Button,
     EmptyState,
     ErrorMessage,
-    ListingCollection,
+    KindCollection,
     LoadingState,
     PageHeading,
     PageLayout,
@@ -48,6 +49,7 @@ const COUNT = 24;
   `,
 })
 export class PickedForYouPage {
+  protected readonly views = LISTING_VIEWS;
   protected readonly interests = inject(Interests);
   protected readonly suggestions = this.interests.suggest(() => COUNT);
   protected readonly heading = computed(() =>

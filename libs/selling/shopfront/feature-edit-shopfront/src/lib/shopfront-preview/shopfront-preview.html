@@ -14,7 +14,7 @@
         <p class="name">
           {{ shown().name }}
           @if (shown().status !== 'active') {
-            <entity-seller-label [seller]="shown()" />
+            <core-kind-label [kind]="sellerKind" [one]="shown()" />
           }
         </p>
         <p class="muted">{{ shown().city }}</p>
@@ -28,7 +28,7 @@
       <entity-listing-collection
         even
         [label]="'In the window' | text"
-        [listings]="featured()"
+        [all]="featured()"
       />
     }
   </div>

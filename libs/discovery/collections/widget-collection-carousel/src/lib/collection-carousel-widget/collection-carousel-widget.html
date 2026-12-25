@@ -1,39 +1,35 @@
-@if (collections.hasValue()) {
-  @if (!collections.value().items.length) {
-    <ds-empty-state
-      [heading]="'Nobody has put anything together yet' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="collections"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="collections.hasValue() && !collections.value().items.length"
+  empty="Nobody has put anything together yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the collections"
+  like="tile"
+  [count]="4"
+>
+  <ng-template>
     @switch (design) {
       @case ('covers') {
         <core-arrangement like="carousel" [label]="options.title | text" small>
-          <entity-collection-tile
-            *coreEach="let collection of collections.value().items"
-            [collection]="collection"
+          <core-kind-tile
+            [kind]="collectionKind"
+            *coreEach="let collection of collections.value()!.items"
+            [one]="collection"
             [link]="'discovery/collections/collection/' + collection.id"
           />
         </core-arrangement>
       }
       @default {
         <core-arrangement like="carousel" [label]="options.title | text">
-          <entity-collection-card
-            *coreEach="let collection of collections.value().items"
-            [collection]="collection"
+          <core-kind-card
+            [views]="collectionViews"
+            *coreEach="let collection of collections.value()!.items"
+            [one]="collection"
             [link]="'discovery/collections/collection/' + collection.id"
           />
         </core-arrangement>
       }
     }
-  }
-} @else if (collections.error()) {
-  <core-error-message
-    message="We couldn’t load the collections"
-    (retry)="collections.reload()"
-  />
-} @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

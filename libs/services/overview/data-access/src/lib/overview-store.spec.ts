@@ -20,7 +20,7 @@ import { OverviewStore } from './overview-store';
 describe(OverviewStore, () => {
   it('shows only their own, also to people who see everybody’s', async () => {
     const { store, quotes } = createStore();
-    quotes.setQuotes([
+    quotes.set([
       quoteMother.build({ id: 'demo:1', customerId: 'demo:ada' }),
       quoteMother.build({ id: 'demo:2', customerId: 'demo:milo' }),
     ]);
@@ -35,11 +35,11 @@ describe(OverviewStore, () => {
   it('tells whoever made the offer why the answer is no', async () => {
     const { store, quotes, api } = createStore();
     const offer = quoteMother.build({ id: 'demo:1', status: 'offered' });
-    quotes.setQuotes([offer]);
+    quotes.set([offer]);
 
     await store.decline(offer, 'Too expensive');
 
-    expect(quotes.getQuotes()).toMatchObject([{ status: 'declined' }]);
+    expect(quotes.all()).toMatchObject([{ status: 'declined' }]);
     expect(api.writes).toMatchObject([
       { body: { about: 'demo:1', answers: { why: 'Too expensive' } } },
     ]);
@@ -51,7 +51,7 @@ describe(OverviewStore, () => {
       customerId: 'demo:ada',
       status: 'offered',
     });
-    quotes.setQuotes([offer]);
+    quotes.set([offer]);
     const offers = TestBed.runInInjectionContext(() => store.offers());
     await expect.poll(() => offers.value()?.total).toBe(1);
 

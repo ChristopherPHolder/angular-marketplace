@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readBagSummaryOptions } from './bag-summary-options';
 
 /** What the studio asks about “Bag summary”. */
-export const bagsummarySettings = widgetSettings(readBagSummaryOptions, [
+export const bagSummarySettings = widgetSettings(readBagSummaryOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'button', label: 'Text of the button', type: 'text' },
   {

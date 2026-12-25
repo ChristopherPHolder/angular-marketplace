@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readQuestionsAndAnswersOptions } from './questions-and-answers-options';
 
 /** What the studio asks about “Questions and answers”. */
-export const questionsandanswersSettings = widgetSettings(
+export const questionsAndAnswersSettings = widgetSettings(
   readQuestionsAndAnswersOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

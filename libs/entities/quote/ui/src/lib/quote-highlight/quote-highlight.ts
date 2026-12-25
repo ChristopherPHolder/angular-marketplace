@@ -3,7 +3,7 @@ import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Quote } from '@marketplace/entities/quote/model';
 
-/** What people look for in a quote. Every larger view has it in it. */
+/** What people look for in a quote. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-quote-highlight',
   imports: [Icon, MoneyPipe, TextPipe],

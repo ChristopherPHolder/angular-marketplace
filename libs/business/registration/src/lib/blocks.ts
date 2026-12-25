@@ -8,8 +8,6 @@ export const blocks: AreaBlocks = {
       label: 'Today',
       area: 'business',
       about: 'Buying for a company, at a glance.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'business/requisitions',
@@ -17,7 +15,6 @@ export const blocks: AreaBlocks = {
       area: 'business',
       about: 'Asking to buy something.',
       uses: ['business/cost-centers'],
-      isAlwaysOn: false,
     },
     {
       name: 'business/approvals',
@@ -25,7 +22,6 @@ export const blocks: AreaBlocks = {
       area: 'business',
       about: 'Saying yes or no to purchases.',
       uses: ['business/requisitions'],
-      isAlwaysOn: false,
     },
     {
       name: 'business/team-budgets',
@@ -33,39 +29,30 @@ export const blocks: AreaBlocks = {
       area: 'business',
       about: 'What each team may spend.',
       uses: ['business/cost-centers'],
-      isAlwaysOn: false,
     },
     {
       name: 'business/order-lists',
       label: 'Order lists',
       area: 'business',
       about: 'Things a company buys again and again.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'business/quick-order',
       label: 'Quick order',
       area: 'business',
       about: 'Ordering by article number.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'business/agreed-prices',
       label: 'Agreed prices',
       area: 'business',
       about: 'Prices agreed for your company.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'business/cost-centers',
       label: 'Cost centers',
       area: 'business',
       about: 'Where costs belong.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'business/spending',
@@ -73,7 +60,6 @@ export const blocks: AreaBlocks = {
       area: 'business',
       about: 'Where the money of a company goes.',
       uses: ['business/cost-centers'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -83,7 +69,6 @@ export const blocks: AreaBlocks = {
       module: 'business/today',
       path: 'business/today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'business/requisitions/purchase-requests',
@@ -91,7 +76,6 @@ export const blocks: AreaBlocks = {
       module: 'business/requisitions',
       path: 'business/requisitions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'business/requisitions/purchase-request',
@@ -100,7 +84,6 @@ export const blocks: AreaBlocks = {
       path: 'business/requisitions/purchase-request',
       about: 'requisitions',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'business/requisitions/ask-to-buy-something',
@@ -108,7 +91,6 @@ export const blocks: AreaBlocks = {
       module: 'business/requisitions',
       path: 'business/requisitions/ask-to-buy-something',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'business/approvals/requests-to-approve',
@@ -116,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'business/approvals',
       path: 'business/approvals',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'business/approvals/approval-rules',
@@ -124,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'business/approvals',
       path: 'business/approvals/approval-rules',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'business/team-budgets/team-budgets',
@@ -132,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'business/team-budgets',
       path: 'business/team-budgets',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'business/team-budgets/team-budget',
@@ -141,7 +120,6 @@ export const blocks: AreaBlocks = {
       path: 'business/team-budgets/team-budget',
       about: 'budgets',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'business/team-budgets/set-a-team-budget',
@@ -149,7 +127,6 @@ export const blocks: AreaBlocks = {
       module: 'business/team-budgets',
       path: 'business/team-budgets/set-a-team-budget',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'business/order-lists/order-lists',
@@ -157,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'business/order-lists',
       path: 'business/order-lists',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'business/order-lists/order-list',
@@ -166,7 +142,6 @@ export const blocks: AreaBlocks = {
       path: 'business/order-lists/order-list',
       about: 'collections',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'business/order-lists/edit-an-order-list',
@@ -175,7 +150,6 @@ export const blocks: AreaBlocks = {
       path: 'business/order-lists/edit-an-order-list',
       about: 'collections',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'business/quick-order/quick-order',
@@ -183,7 +157,6 @@ export const blocks: AreaBlocks = {
       module: 'business/quick-order',
       path: 'business/quick-order',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'business/agreed-prices/agreed-prices',
@@ -191,7 +164,6 @@ export const blocks: AreaBlocks = {
       module: 'business/agreed-prices',
       path: 'business/agreed-prices',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'business/cost-centers/cost-centers',
@@ -199,7 +171,6 @@ export const blocks: AreaBlocks = {
       module: 'business/cost-centers',
       path: 'business/cost-centers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'business/cost-centers/edit-a-cost-center',
@@ -207,7 +178,6 @@ export const blocks: AreaBlocks = {
       module: 'business/cost-centers',
       path: 'business/cost-centers/edit-a-cost-center',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'business/spending/spending-report',
@@ -215,7 +185,6 @@ export const blocks: AreaBlocks = {
       module: 'business/spending',
       path: 'business/spending',
       kind: 'landing',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -223,61 +192,60 @@ export const blocks: AreaBlocks = {
       name: 'business/today/company-spending',
       label: 'Company spending',
       module: 'business/today',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'business/requisitions/my-purchase-requests',
       label: 'My purchase requests',
       module: 'business/requisitions',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'business/approvals/requests-to-approve',
       label: 'Requests to approve',
       module: 'business/approvals',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'business/team-budgets/budget-left',
       label: 'Budget left',
       module: 'business/team-budgets',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'business/order-lists/reorder-in-one-step',
       label: 'Reorder in one step',
       module: 'business/order-lists',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'business/quick-order/quick-order',
       label: 'Quick order',
       module: 'business/quick-order',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'business/agreed-prices/your-price',
       label: 'Your price',
       module: 'business/agreed-prices',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'business/spending/spending-by-team',
       label: 'Spending by team',
       module: 'business/spending',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'business/order-lists/reorder-in-one-step': () =>
+      import(
+        '@marketplace/business/order-lists/widget-reorder-in-one-step'
+      ).then((m) => m.reorderInOneStepSettings),
+    'business/quick-order/quick-order': () =>
+      import('@marketplace/business/quick-order/widget-quick-order').then(
+        (m) => m.quickOrderSettings,
+      ),
+    'business/agreed-prices/your-price': () =>
+      import('@marketplace/business/agreed-prices/widget-your-price').then(
+        (m) => m.yourPriceSettings,
+      ),
+  },
 };

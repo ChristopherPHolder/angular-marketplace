@@ -1,88 +1,109 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RepairabilityStore } from '@marketplace/sustainability/repairability/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Helping things last longer.
- * Only for people with `sustainability.repairability.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Helping things last longer. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('sustainability/repairability'),
-      permissionGuard('sustainability.repairability.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Repair information',
-        resolve: {
-          page: pageLayout('sustainability/repairability/repair-information'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/repairability/feature-repair-information'
-            )
-          ).RepairInformationPage,
-      },
-      {
-        path: 'repair-sheet/:id',
-        title: 'Repair sheet',
-        resolve: {
-          page: pageLayout('sustainability/repairability/repair-sheet'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/repairability/feature-repair-sheet'
-            )
-          ).RepairSheetPage,
-      },
-      {
-        path: 'publish-repair-information',
-        title: 'Publish repair information',
-        resolve: {
-          page: pageLayout(
-            'sustainability/repairability/publish-repair-information',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/repairability/feature-publish-repair-information'
-            )
-          ).PublishRepairInformationPage,
-      },
-      {
-        path: 'repairability-scores',
-        title: 'Repairability scores',
-        resolve: {
-          page: pageLayout('sustainability/repairability/repairability-scores'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/repairability/feature-repairability-scores'
-            )
-          ).RepairabilityScoresPage,
-      },
-      {
-        path: 'add-spare-part-links',
-        title: 'Add spare part links',
-        resolve: {
-          page: pageLayout('sustainability/repairability/add-spare-part-links'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/repairability/feature-add-spare-part-links'
-            )
-          ).AddSparePartLinksPage,
-      },
-    ],
+    domain: 'sustainability/repairability',
+    access: 'permission',
+    store: RepairabilityStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'repair-information',
+      title: 'Repair information',
+      intro: 'Repair guides and parts lists.',
+    },
+    {
+      page: 'detail',
+      name: 'repair-sheet',
+      title: 'Repair sheet',
+    },
+    {
+      page: 'ask',
+      name: 'publish-repair-information',
+      title: 'Publish repair information',
+      intro: 'Share how to fix a product.',
+      submit: 'Publish',
+      done: 'The information goes out for review.',
+      steps: [
+        {
+          name: 'Guide',
+          schema: {
+            fields: [
+              {
+                name: 'productName',
+                label: 'Product name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'linkManual',
+                label: 'Link to the manual',
+                type: 'link',
+                required: true,
+              },
+              {
+                name: 'skillNeeded',
+                label: 'Skill needed',
+                type: 'choice',
+                options: toOptions(['Anyone', 'Handy', 'Professional']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'repairability-scores',
+      title: 'Repairability scores',
+      intro: 'How easy our products are to fix.',
+      notes: [
+        {
+          heading: 'Glue is the enemy',
+          text: 'Screws can be opened. Glued cases are rarely repaired.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'add-spare-part-links',
+      title: 'Add spare part links',
+      intro: 'Show where to get the part that breaks.',
+      submit: 'Add them',
+      done: 'The links are added.',
+      steps: [
+        {
+          name: 'Parts',
+          schema: {
+            fields: [
+              {
+                name: 'repairableProduct',
+                label: 'Repairable product',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'partName',
+                label: 'Part name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'shopAddress',
+                label: 'Shop address',
+                type: 'link',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

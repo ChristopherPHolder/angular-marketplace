@@ -1,0 +1,12 @@
+@use '../view';
+@use '../table';
+
+[role='group'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+  margin-block-end: calc(var(--space) * 3);
+}
+meter {
+  inline-size: 8rem;
+}

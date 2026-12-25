@@ -1,6 +1,6 @@
 # Using it for a real marketplace
 
-This was built as a demo. You can run it, keep what people do and sign real people in, but **it is not ready to take money from strangers.** This page says what works, what is a stand-in, and how to replace each one.
+You can run it, keep what people do and sign real people in, but **it is not ready to take money from strangers.** This page says what works, what is a stand-in, and how to replace each one.
 
 ## Run it
 

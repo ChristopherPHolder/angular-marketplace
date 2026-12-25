@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Transfer,
   TransferInput,
   fromOwnId,
-  ourWord,
   fromMinor,
   toMinor,
   fromSeconds,

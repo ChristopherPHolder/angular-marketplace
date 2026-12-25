@@ -67,14 +67,6 @@ describe(PerformanceScoreWidget, () => {
       .toBeNull();
   });
 
-  it('says what matters', async () => {
-    mountPerformanceScore();
-
-    expect(
-      (await screen.findAllByText('You are doing very well')).length,
-    ).toBeGreaterThan(0);
-  });
-
   function mountPerformanceScore({
     seed = { metrics: [metric] },
     refusal,

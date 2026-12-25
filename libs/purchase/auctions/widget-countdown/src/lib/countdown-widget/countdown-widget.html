@@ -1,12 +1,14 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!listing.value().endsAt) {
-    <ds-empty-state [heading]="'This one has no end' | text" [level]="3" />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [isEmpty]="listing.hasValue() && !listing.value().endsAt"
+  empty="This one has no end"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="bar"
+>
+  <ng-template>
     <div
       class="boxes"
       role="timer"
@@ -44,12 +46,5 @@
         }}
       </p>
     }
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="bar" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

@@ -1,76 +1,117 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SchedulesStore } from '@marketplace/reporting/schedules/data-access';
+import { REPORT_VIEWS } from '@marketplace/entities/report/ui';
 
-/**
- * Reports that arrive by themselves.
- * Only for people with `reporting.schedules.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Reports that arrive by themselves. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('reporting/schedules'),
-      permissionGuard('reporting.schedules.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Scheduled reports',
-        resolve: { page: pageLayout('reporting/schedules/scheduled-reports') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/schedules/feature-scheduled-reports'
-            )
-          ).ScheduledReportsPage,
-      },
-      {
-        path: 'scheduled-report/:id',
-        title: 'Scheduled report',
-        resolve: { page: pageLayout('reporting/schedules/scheduled-report') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/schedules/feature-scheduled-report'
-            )
-          ).ScheduledReportPage,
-      },
-      {
-        path: 'schedule-a-report',
-        title: 'Schedule a report',
-        resolve: { page: pageLayout('reporting/schedules/schedule-a-report') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/schedules/feature-schedule-a-report'
-            )
-          ).ScheduleAReportPage,
-      },
-      {
-        path: 'delivery-success',
-        title: 'Delivery success',
-        resolve: { page: pageLayout('reporting/schedules/delivery-success') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/schedules/feature-delivery-success'
-            )
-          ).DeliverySuccessPage,
-      },
-      {
-        path: 'add-recipients',
-        title: 'Add recipients',
-        resolve: { page: pageLayout('reporting/schedules/add-recipients') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/schedules/feature-add-recipients'
-            )
-          ).AddRecipientsPage,
-      },
-    ],
+    domain: 'reporting/schedules',
+    access: 'permission',
+    store: SchedulesStore,
+    views: REPORT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'scheduled-reports',
+      title: 'Scheduled reports',
+      intro: 'Reports sent on a timetable.',
+    },
+    {
+      page: 'detail',
+      name: 'scheduled-report',
+      title: 'Scheduled report',
+    },
+    {
+      page: 'ask',
+      name: 'schedule-a-report',
+      title: 'Schedule a report',
+      intro: 'Choose when it should land in the inbox.',
+      submit: 'Schedule it',
+      done: 'The report arrives as planned.',
+      steps: [
+        {
+          name: 'Report',
+          schema: {
+            fields: [
+              {
+                name: 'reportName',
+                label: 'Report name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'often',
+                label: 'How often',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Daily', 'Weekly', 'Monthly']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Delivery',
+          schema: {
+            fields: [
+              { name: 'at', label: 'At', type: 'time' },
+              {
+                name: 'as',
+                label: 'As',
+                type: 'choice',
+                required: true,
+                options: toOptions(['PDF', 'Spreadsheet', 'Link']),
+              },
+              {
+                name: 'skipWhenEmpty',
+                label: 'Skip it when empty',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'delivery-success',
+      title: 'Delivery success',
+      intro: 'Sent, bounced and failed deliveries.',
+    },
+    {
+      page: 'ask',
+      name: 'add-recipients',
+      title: 'Add recipients',
+      intro: 'Add colleagues without building a new schedule.',
+      submit: 'Add them',
+      done: 'They get the next delivery.',
+      steps: [
+        {
+          name: 'Recipients',
+          schema: {
+            fields: [
+              {
+                name: 'scheduleName',
+                label: 'Schedule name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'eMailAddresses',
+                label: 'E-mail addresses',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'sendLatestOne',
+                label: 'Send the latest one now',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

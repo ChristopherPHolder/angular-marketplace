@@ -1,70 +1,111 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LabTestsStore } from '@marketplace/quality/lab-tests/data-access';
+import { CERTIFICATE_VIEWS } from '@marketplace/entities/certificate/ui';
 
-/**
- * Tests done by laboratories.
- * Only for people with `quality.lab-tests.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Tests done by laboratories. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('quality/lab-tests'),
-      permissionGuard('quality.lab-tests.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Test reports',
-        resolve: { page: pageLayout('quality/lab-tests/test-reports') },
-        loadComponent: async () =>
-          (await import('@marketplace/quality/lab-tests/feature-test-reports'))
-            .TestReportsPage,
-      },
-      {
-        path: 'test-report/:id',
-        title: 'Test report',
-        resolve: { page: pageLayout('quality/lab-tests/test-report') },
-        loadComponent: async () =>
-          (await import('@marketplace/quality/lab-tests/feature-test-report'))
-            .TestReportPage,
-      },
-      {
-        path: 'request-a-lab-test',
-        title: 'Request a lab test',
-        resolve: { page: pageLayout('quality/lab-tests/request-a-lab-test') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/lab-tests/feature-request-a-lab-test'
-            )
-          ).RequestALabTestPage,
-      },
-      {
-        path: 'test-pass-rate',
-        title: 'Test pass rate',
-        resolve: { page: pageLayout('quality/lab-tests/test-pass-rate') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/lab-tests/feature-test-pass-rate'
-            )
-          ).TestPassRatePage,
-      },
-      {
-        path: 'upload-a-test-result',
-        title: 'Upload a test result',
-        resolve: { page: pageLayout('quality/lab-tests/upload-a-test-result') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/lab-tests/feature-upload-a-test-result'
-            )
-          ).UploadATestResultPage,
-      },
-    ],
+    domain: 'quality/lab-tests',
+    access: 'permission',
+    store: LabTestsStore,
+    views: CERTIFICATE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'test-reports',
+      title: 'Test reports',
+      intro: 'Reports, valid and expiring.',
+    },
+    {
+      page: 'detail',
+      name: 'test-report',
+      title: 'Test report',
+    },
+    {
+      page: 'ask',
+      name: 'request-a-lab-test',
+      title: 'Request a lab test',
+      intro: 'Send a sample for testing.',
+      submit: 'Request the test',
+      done: 'The lab has your request.',
+      steps: [
+        {
+          name: 'Sample',
+          schema: {
+            fields: [
+              {
+                name: 'articleTest',
+                label: 'Article to test',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'test',
+                label: 'Test for',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Chemicals',
+                  'Electrical safety',
+                  'Fire',
+                  'Strength',
+                ]),
+              },
+              { name: 'neededBy', label: 'Needed by', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'test-pass-rate',
+      title: 'Test pass rate',
+      intro: 'How often samples pass.',
+      notes: [
+        {
+          heading: 'Expiry',
+          text: 'A passed test from years ago says little about today’s batch.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'upload-a-test-result',
+      title: 'Upload a test result',
+      intro: 'File the report the laboratory sent.',
+      submit: 'Upload',
+      done: 'The result is added.',
+      steps: [
+        {
+          name: 'Result',
+          schema: {
+            fields: [
+              {
+                name: 'testedArticle',
+                label: 'Tested article',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'laboratory',
+                label: 'Laboratory',
+                type: 'text',
+                required: true,
+              },
+              { name: 'passed', label: 'Passed', type: 'yes-no' },
+              {
+                name: 'linkReport',
+                label: 'Link to the report',
+                type: 'link',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,0 +1,42 @@
+<button type="button" (click)="print()">{{ 'Print' | text }}</button>
+<div class="scroll">
+  <table>
+    <caption>
+      {{
+        kind().labelMany | text
+      }}
+      ·
+      {{
+        all().length | number
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ kind().label | text }}</th>
+        @for (field of fields(); track field.name) {
+          <th scope="col">{{ field.label | text }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of all(); track one.id) {
+        <tr>
+          <th scope="row">{{ kind().titleOf(one) }}</th>
+          @for (field of fields(); track field.name) {
+            <td>{{ one | kindValue: field }}</td>
+          }
+        </tr>
+      }
+    </tbody>
+    @if (sums(); as sums) {
+      <tfoot>
+        <tr>
+          <th scope="row">{{ 'Together' | text }}</th>
+          @for (sum of sums; track $index) {
+            <td>{{ sum }}</td>
+          }
+        </tr>
+      </tfoot>
+    }
+  </table>
+</div>

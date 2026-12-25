@@ -1,6 +1,6 @@
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
 
-import { ownNumber, numberIn } from './book';
+import { ownNumber, numberIn } from '@marketplace/sources/made-up/stand-in';
 import { toMillis } from './formats';
 export interface PartnerChatMessage {
   readonly id: string;

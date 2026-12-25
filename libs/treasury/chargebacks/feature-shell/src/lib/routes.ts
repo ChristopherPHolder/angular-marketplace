@@ -1,78 +1,116 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ChargebacksStore } from '@marketplace/treasury/chargebacks/data-access';
+import { CLAIM_VIEWS } from '@marketplace/entities/claim/ui';
 
-/**
- * Card payments taken back.
- * Only for people with `treasury.chargebacks.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Card payments taken back. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('treasury/chargebacks'),
-      permissionGuard('treasury.chargebacks.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Chargebacks',
-        resolve: { page: pageLayout('treasury/chargebacks/chargebacks') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/chargebacks/feature-chargebacks'
-            )
-          ).ChargebacksPage,
-      },
-      {
-        path: 'chargeback-file/:id',
-        title: 'Chargeback file',
-        resolve: { page: pageLayout('treasury/chargebacks/chargeback-file') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/chargebacks/feature-chargeback-file'
-            )
-          ).ChargebackFilePage,
-      },
-      {
-        path: 'answer-a-chargeback',
-        title: 'Answer a chargeback',
-        resolve: {
-          page: pageLayout('treasury/chargebacks/answer-a-chargeback'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/chargebacks/feature-answer-a-chargeback'
-            )
-          ).AnswerAChargebackPage,
-      },
-      {
-        path: 'chargeback-ratio',
-        title: 'Chargeback ratio',
-        resolve: { page: pageLayout('treasury/chargebacks/chargeback-ratio') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/chargebacks/feature-chargeback-ratio'
-            )
-          ).ChargebackRatioPage,
-      },
-      {
-        path: 'add-evidence',
-        title: 'Add evidence',
-        resolve: { page: pageLayout('treasury/chargebacks/add-evidence') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/chargebacks/feature-add-evidence'
-            )
-          ).AddEvidencePage,
-      },
-    ],
+    domain: 'treasury/chargebacks',
+    access: 'permission',
+    store: ChargebacksStore,
+    views: CLAIM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'chargebacks',
+      title: 'Chargebacks',
+      intro: 'Disputes from banks and card networks.',
+    },
+    {
+      page: 'detail',
+      name: 'chargeback-file',
+      title: 'Chargeback file',
+    },
+    {
+      page: 'ask',
+      name: 'answer-a-chargeback',
+      title: 'Answer a chargeback',
+      intro: 'Contest or accept, before the deadline.',
+      submit: 'Send the answer',
+      done: 'The answer goes to the bank.',
+      steps: [
+        {
+          name: 'Answer',
+          schema: {
+            fields: [
+              {
+                name: 'chargebackNumber',
+                label: 'Chargeback number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'position',
+                label: 'Position',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Contest', 'Accept']),
+              },
+              {
+                name: 'ourAccount',
+                label: 'Our account of it',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'chargeback-ratio',
+      title: 'Chargeback ratio',
+      intro: 'Disputes per hundred payments.',
+      notes: [
+        {
+          heading: 'Stay low',
+          text: 'Card networks fine shops whose ratio climbs.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'add-evidence',
+      title: 'Add evidence',
+      intro: 'A delivery note, a message or a signature helps.',
+      submit: 'Attach it',
+      done: 'The evidence is added.',
+      steps: [
+        {
+          name: 'Evidence',
+          schema: {
+            fields: [
+              {
+                name: 'disputeNumber',
+                label: 'Dispute number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'kind',
+                label: 'Kind',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Proof of delivery',
+                  'Messages',
+                  'Signature',
+                  'Refund record',
+                ]),
+              },
+              {
+                name: 'linkFile',
+                label: 'Link to the file',
+                type: 'link',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

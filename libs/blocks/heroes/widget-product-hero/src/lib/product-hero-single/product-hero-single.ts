@@ -4,23 +4,15 @@ import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { ProductHeroOptions } from '../product-hero-options';
 
 /** The picture on a color, with the name running behind it. */
 @Component({
   selector: 'blocks-product-hero-single',
-  imports: [
-    Button,
-    ListingTitlePipe,
-    MarketLink,
-    MediaImage,
-    MoneyPipe,
-    TextPipe,
-  ],
+  imports: [Button, MarketLink, MediaImage, MoneyPipe, TextPipe],
   template: `@let one = listings()[0];
     <div class="hero">
-      <p class="behind" aria-hidden="true">{{ one | listingTitle }}</p>
+      <p class="behind" aria-hidden="true">{{ one.title }}</p>
       <div class="picture">
         @if (one.pictures[0]; as picture) {
           <core-media-image
@@ -32,7 +24,7 @@ import { ProductHeroOptions } from '../product-hero-options';
         }
       </div>
       <div class="words">
-        <h1>{{ one | listingTitle }}</h1>
+        <h1>{{ one.title }}</h1>
         <p class="price">{{ one.price | money }}</p>
         <a
           dsButton

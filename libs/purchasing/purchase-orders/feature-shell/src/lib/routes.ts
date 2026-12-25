@@ -1,58 +1,81 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PurchaseOrdersStore } from '@marketplace/purchasing/purchase-orders/data-access';
+import { PURCHASE_ORDER_VIEWS } from '@marketplace/entities/purchase-order/ui';
 
-/**
- * What has been ordered.
- * Only for people with `purchasing.purchase-orders.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What has been ordered. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('purchasing/purchase-orders'),
-      permissionGuard('purchasing.purchase-orders.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Purchase orders',
-        resolve: {
-          page: pageLayout('purchasing/purchase-orders/purchase-orders'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchasing/purchase-orders/feature-purchase-orders'
-            )
-          ).PurchaseOrdersPage,
-      },
-      {
-        path: 'purchase-order/:id',
-        title: 'Purchase order',
-        resolve: {
-          page: pageLayout('purchasing/purchase-orders/purchase-order'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchasing/purchase-orders/feature-purchase-order'
-            )
-          ).PurchaseOrderPage,
-      },
-      {
-        path: 'order-goods',
-        title: 'Order goods',
-        resolve: { page: pageLayout('purchasing/purchase-orders/order-goods') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchasing/purchase-orders/feature-order-goods'
-            )
-          ).OrderGoodsPage,
-      },
-    ],
+    domain: 'purchasing/purchase-orders',
+    access: 'permission',
+    store: PurchaseOrdersStore,
+    views: PURCHASE_ORDER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'purchase-orders',
+      title: 'Purchase orders',
+      intro: 'From first draft to received, newest first.',
+    },
+    {
+      page: 'detail',
+      name: 'purchase-order',
+      title: 'Purchase order',
+    },
+    {
+      page: 'ask',
+      name: 'order-goods',
+      title: 'Order goods',
+      intro: 'Choose the supplier first. Their minimum order applies.',
+      submit: 'Send for approval',
+      done: 'Sent. You hear as soon as it is approved.',
+      steps: [
+        {
+          name: 'Supplier',
+          schema: {
+            fields: [
+              {
+                name: 'supplier',
+                label: 'Supplier',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'neededBy',
+                label: 'Needed by',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Goods',
+          schema: {
+            fields: [
+              {
+                name: 'itemNumber',
+                label: 'Item number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'many',
+                label: 'How many',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 100000,
+              },
+              {
+                name: 'noteApprover',
+                label: 'Note to the approver',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

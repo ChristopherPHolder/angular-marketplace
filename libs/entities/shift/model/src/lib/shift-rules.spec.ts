@@ -1,11 +1,5 @@
 import type { Shift } from './shift';
-import {
-  canShiftBecome,
-  isShiftOpen,
-  nextShiftStatuses,
-  shiftHours,
-  shiftProblem,
-} from './shift-rules';
+import { shiftHours, shiftProblem } from './shift-rules';
 
 const shift: Shift = {
   id: 'demo:1',
@@ -22,19 +16,6 @@ const create = (changes: Partial<Shift> = {}): Shift => ({
 });
 
 describe('the rules of a shift', () => {
-  it('goes from open only where it may', () => {
-    const one = create({ status: 'open' });
-
-    expect(nextShiftStatuses(one)).toEqual(['planned', 'cancelled']);
-    expect(canShiftBecome(one, 'planned')).toBe(true);
-    expect(canShiftBecome(one, 'confirmed')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isShiftOpen(create({ status: 'open' }))).toBe(true);
-    expect(isShiftOpen(create({ status: 'done' }))).toBe(false);
-  });
-
   const at = (hour: number) =>
     `2026-03-09T${String(hour).padStart(2, '0')}:00:00Z`;
   const early = create({

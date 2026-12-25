@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindCard } from '@marketplace/core/kinds/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Modules } from '@marketplace/core/modules/util';
@@ -13,7 +14,7 @@ import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { OrderCard } from '@marketplace/entities/order/ui';
+import { ORDER_VIEWS } from '@marketplace/entities/order/ui';
 import { OverviewStore } from '@marketplace/orders/overview/data-access';
 import { WaitingList } from '@marketplace/orders/overview/ui';
 import {
@@ -65,10 +66,10 @@ const LINKS: readonly (PageLink & { readonly module: string })[] = [
     Button,
     EmptyState,
     ErrorMessage,
+    KindCard,
     Link,
     LoadingState,
     MarketLink,
-    OrderCard,
     PageHeading,
     PageLayout,
     PageLinks,
@@ -99,6 +100,7 @@ const LINKS: readonly (PageLink & { readonly module: string })[] = [
   `,
 })
 export class MyPurchasesPage {
+  protected readonly orderViews = ORDER_VIEWS;
   private readonly store = inject(OverviewStore);
 
   protected readonly orders = this.store.list(() => ({

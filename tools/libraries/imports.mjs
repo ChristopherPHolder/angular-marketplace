@@ -24,7 +24,6 @@ export function findImports(src) {
     inSpecs,
     usesHttp,
     tested: files.some((file) => file.endsWith('.spec.ts')),
-    hasCode: files.length > 1,
   };
 }
 

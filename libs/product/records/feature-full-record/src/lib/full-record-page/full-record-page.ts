@@ -19,7 +19,7 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { SearchField } from '@marketplace/design-system/search-field';
 import { Select } from '@marketplace/design-system/select';
-import { listingTitle } from '@marketplace/entities/listing/model';
+import { LISTING_KIND } from '@marketplace/entities/listing/model';
 import { injectListingOfPage } from '@marketplace/product/basics/data-access';
 import { Frame, LinesTable } from '@marketplace/product/basics/ui';
 import {
@@ -74,7 +74,7 @@ export class FullRecordPage {
 
   protected readonly title = computed(() => {
     const listing = this.listing.listing();
-    return listing && listingTitle(listing);
+    return listing && LISTING_KIND.titleOf(listing);
   });
   protected readonly years = computed(() =>
     yearsIn(this.tables()).map((year) => ({ value: year, label: year })),

@@ -1,40 +1,5 @@
 import type { Money } from '@marketplace/toolkit/money';
 import type { Supplier } from './supplier';
-import type { SupplierStatus } from './supplier-options';
-
-/** What to call one, in a list or a page title. */
-export function supplierTitle(supplier: Supplier): string {
-  return supplier.name;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<SupplierStatus, readonly SupplierStatus[]>> = {
-  proposed: ['approved', 'blocked'],
-  approved: ['paused', 'blocked'],
-  paused: ['approved', 'blocked'],
-  blocked: ['proposed'],
-};
-
-const OPEN: readonly SupplierStatus[] = ['proposed', 'paused'];
-
-export function nextSupplierStatuses({
-  status,
-}: Pick<Supplier, 'status'>): readonly SupplierStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canSupplierBecome(
-  { status }: Pick<Supplier, 'status'>,
-  next: SupplierStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isSupplierOpen({ status }: Pick<Supplier, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 /** From 0 to 100. Late goods are bad, faulty ones are worse. */
 export function supplierScore({

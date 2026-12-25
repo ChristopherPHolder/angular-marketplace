@@ -1,40 +1,33 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BrandKitStore } from '@marketplace/marketing/brand-kit/data-access';
+import { MEDIA_ASSET_VIEWS } from '@marketplace/entities/media-asset/ui';
 
-/**
- * Logos, colours and pictures everyone should use.
- * Only for people with `marketing.brand-kit.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Logos, colours and pictures everyone should use. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('marketing/brand-kit'),
-      permissionGuard('marketing.brand-kit.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Brand kit',
-        resolve: { page: pageLayout('marketing/brand-kit/brand-kit') },
-        loadComponent: async () =>
-          (await import('@marketplace/marketing/brand-kit/feature-brand-kit'))
-            .BrandKitPage,
-      },
-      {
-        path: 'brand-guidelines/:id',
-        title: 'Brand guidelines',
-        resolve: { page: pageLayout('marketing/brand-kit/brand-guidelines') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/marketing/brand-kit/feature-brand-guidelines'
-            )
-          ).BrandGuidelinesPage,
-      },
-    ],
+    domain: 'marketing/brand-kit',
+    access: 'permission',
+    store: BrandKitStore,
+    views: MEDIA_ASSET_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'brand-kit',
+      title: 'Brand kit',
+      intro: 'The files that are cleared for use.',
+      always: { folder: 'brand' },
+      notes: [
+        {
+          heading: 'Use these',
+          text: 'Never pull a logo from a website. Take it from here, so it is always the current one.',
+        },
+      ],
+    },
+    {
+      page: 'detail',
+      name: 'brand-guidelines',
+      title: 'Brand guidelines',
+    },
+  ],
+);

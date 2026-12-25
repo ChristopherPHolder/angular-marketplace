@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readHelpSearchOptions } from './help-search-options';
 
 /** What the studio asks about “Help search”. */
-export const helpsearchSettings = widgetSettings(readHelpSearchOptions, [
+export const helpSearchSettings = widgetSettings(readHelpSearchOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'known',

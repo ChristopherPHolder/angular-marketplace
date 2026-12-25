@@ -58,7 +58,7 @@ describe(ThingPreviewWidget, () => {
         provideFieldRegistryFake(),
       ],
     });
-    TestBed.inject(ListingRepositoryFake).setListings(
+    TestBed.inject(ListingRepositoryFake).set(
       listed
         ? [
             listingMother.build({

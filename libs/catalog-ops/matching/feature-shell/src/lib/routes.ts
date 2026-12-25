@@ -1,75 +1,89 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { MatchingStore } from '@marketplace/catalog-ops/matching/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
 
-/**
- * Deciding whether two offers are the same product.
- * Only for people with `catalog-ops.matching.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Deciding whether two offers are the same product. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('catalog-ops/matching'),
-      permissionGuard('catalog-ops.matching.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Match candidates',
-        resolve: { page: pageLayout('catalog-ops/matching/match-candidates') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/matching/feature-match-candidates'
-            )
-          ).MatchCandidatesPage,
-      },
-      {
-        path: 'match-candidate/:id',
-        title: 'Match candidate',
-        resolve: { page: pageLayout('catalog-ops/matching/match-candidate') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/matching/feature-match-candidate'
-            )
-          ).MatchCandidatePage,
-      },
-      {
-        path: 'confirm-a-match',
-        title: 'Confirm a match',
-        resolve: { page: pageLayout('catalog-ops/matching/confirm-a-match') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/matching/feature-confirm-a-match'
-            )
-          ).ConfirmAMatchPage,
-      },
-      {
-        path: 'match-rate',
-        title: 'Match rate',
-        resolve: { page: pageLayout('catalog-ops/matching/match-rate') },
-        loadComponent: async () =>
-          (await import('@marketplace/catalog-ops/matching/feature-match-rate'))
-            .MatchRatePage,
-      },
-      {
-        path: 'propose-a-new-product',
-        title: 'Propose a new product',
-        resolve: {
-          page: pageLayout('catalog-ops/matching/propose-a-new-product'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/matching/feature-propose-a-new-product'
-            )
-          ).ProposeANewProductPage,
-      },
-    ],
+    domain: 'catalog-ops/matching',
+    access: 'permission',
+    store: MatchingStore,
+    views: ITEM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'match-candidates',
+      title: 'Match candidates',
+      intro: 'Offers that may match an existing product.',
+      views: LISTING_VIEWS,
+      all: 'listings',
+    },
+    {
+      page: 'detail',
+      name: 'match-candidate',
+      title: 'Match candidate',
+      related: { views: LISTING_VIEWS, all: 'listings' },
+    },
+    {
+      page: 'ask',
+      name: 'confirm-a-match',
+      title: 'Confirm a match',
+      intro: 'Say whether it is the same product.',
+      submit: 'Save the decision',
+      done: 'Saved. The offer is linked.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Match',
+          schema: {
+            fields: [
+              {
+                name: 'offerTitle',
+                label: 'Offer title',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'productNumber',
+                label: 'Product number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'verdict',
+                label: 'Verdict',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Same product', 'Different', 'Not sure']),
+              },
+              { name: 'note', label: 'Note', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'match-rate',
+      title: 'Match rate',
+      intro: 'How much is matched automatically.',
+      notes: [
+        {
+          heading: 'Barcodes',
+          text: 'A missing barcode causes most manual work.',
+        },
+      ],
+    },
+    {
+      page: 'create',
+      name: 'propose-a-new-product',
+      title: 'Propose a new product',
+      intro: 'Nothing matches? Describe the new product.',
+      submit: 'Propose it',
+      done: 'Sent for review.',
+    },
+  ],
+);

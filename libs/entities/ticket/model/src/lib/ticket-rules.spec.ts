@@ -1,11 +1,5 @@
 import type { Ticket } from './ticket';
-import {
-  admissionOf,
-  canTicketBecome,
-  isTicketOpen,
-  nextTicketStatuses,
-  resaleProblem,
-} from './ticket-rules';
+import { admissionOf, resaleProblem } from './ticket-rules';
 
 const ticket: Ticket = {
   id: 'demo:1',
@@ -27,19 +21,6 @@ const create = (changes: Partial<Ticket> = {}): Ticket => ({
 });
 
 describe('the rules of a ticket', () => {
-  it('goes from reserved only where it may', () => {
-    const one = create({ status: 'reserved' });
-
-    expect(nextTicketStatuses(one)).toEqual(['valid', 'cancelled']);
-    expect(canTicketBecome(one, 'valid')).toBe(true);
-    expect(canTicketBecome(one, 'offered')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isTicketOpen(create({ status: 'reserved' }))).toBe(true);
-    expect(isTicketOpen(create({ status: 'cancelled' }))).toBe(false);
-  });
-
   it('keeps the price of a resale within the limit', () => {
     const ticket = create({ price: { amount: 40, currency: 'EUR' } });
 

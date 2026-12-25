@@ -1,12 +1,10 @@
-<div class="highlight">
-  <span class="line">
-    <strong class="figure"
-      >{{ job().payFrom | money }}–{{ job().payTo | money }}</strong
-    >
-    <span class="muted">{{ 'a month' | text }}</span>
-  </span>
-  <span class="line muted">
-    <ds-icon name="clock" [size]="16" />
-    {{ '{count} hours a week' | text: { count: job().hours } }}
-  </span>
-</div>
+<span class="line">
+  <strong class="figure"
+    >{{ job().payFrom | money }}–{{ job().payTo | money }}</strong
+  >
+  <span class="muted">{{ 'a month' | text }}</span>
+</span>
+<span class="line muted">
+  <ds-icon name="clock" [size]="16" />
+  {{ '{count} hours a week' | text: { count: job().hours } }}
+</span>

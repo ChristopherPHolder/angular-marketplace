@@ -1,9 +1,7 @@
-<div class="highlight">
-  @if (lapsed()) {
-    <span class="line"
-      ><ds-badge tone="warning" size="small">{{
-        'Has to be done again' | text
-      }}</ds-badge></span
-    >
-  }
-</div>
+@if (lapsed()) {
+  <span class="line"
+    ><ds-badge tone="warning" size="small">{{
+      'Has to be done again' | text
+    }}</ds-badge></span
+  >
+}

@@ -6,8 +6,10 @@ export const stores: Words = {
     'Halten Sie die Ware bereit, bevor die Kunden kommen.',
   'Next appointment': 'Nächster Termin',
   'Nobody has an appointment': 'Niemand hat einen Termin',
+  'Sales today: highest first': 'Umsatz heute: höchster zuerst',
   'Store appointment': 'Filialtermin',
   'Store appointments': 'Filialtermine',
+  Way: 'Weg',
   'Who is coming, when and what for.': 'Wer kommt, wann und wozu.',
   'A small store in a village is not a flagship. Look at the change, not only the total.':
     'Ein kleiner Laden im Dorf ist kein Flagship-Store. Schauen Sie auf die Veränderung, nicht nur auf die Summe.',
@@ -43,8 +45,6 @@ export const stores: Words = {
     'Jede Filiale, wo sie ist und ob sie geöffnet hat.',
   'Keep the opening hours and the phone number current.':
     'Halten Sie Öffnungszeiten und Telefonnummer aktuell.',
-  'New stores show up here by themselves.':
-    'Neue Filialen erscheinen hier von selbst.',
   'Save the store': 'Filiale speichern',
   'Saved. Visitors see it right away.':
     'Gespeichert. Besucher sehen es sofort.',
@@ -119,13 +119,7 @@ export const stores: Words = {
   'Count twice. Then count once more if it does not add up.':
     'Zählen Sie zweimal. Wenn es nicht aufgeht, noch einmal.',
   'Money taken to the safe': 'In den Tresor gebrachtes Geld',
-  'More tills': 'Mehr Kassen',
-  'New tills show up here by themselves.':
-    'Neue Kassen erscheinen hier von selbst.',
-  'No tills yet': 'Noch keine Kassen',
-  'Sales today: highest first': 'Umsatz heute: höchster zuerst',
   'There are no tills': 'Es gibt keine Kassen',
-  'We couldn’t load the tills': 'Die Kassen konnten nicht geladen werden',
   'Which tills are open, and what should be in each.':
     'Welche Kassen offen sind und was in jeder sein sollte.',
   'Why does it differ?': 'Warum weicht es ab?',

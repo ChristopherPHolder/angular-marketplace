@@ -4,21 +4,21 @@ import {
   convertToParamMap,
   provideRouter,
 } from '@angular/router';
-import { screen, within } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
-import { of } from 'rxjs';
 import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
 import { Listing } from '@marketplace/entities/listing/model';
 import { listingMother } from '@marketplace/entities/listing/testing';
-import { Seller, sellerTitle } from '@marketplace/entities/seller/model';
+import { Seller, SELLER_KIND } from '@marketplace/entities/seller/model';
 import {
   SellerRepositoryFake,
   sellerMother,
 } from '@marketplace/entities/seller/testing';
 import { provideSellersFakes } from '@marketplace/listing/sellers/testing';
+import { screen, within } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { of } from 'rxjs';
 import { SellerProfilePage } from '../seller-profile-page/seller-profile-page';
 
 describe(SellerProfilePage, () => {
@@ -26,9 +26,9 @@ describe(SellerProfilePage, () => {
     openPage();
 
     expect(
-      (await screen.findAllByText(sellerTitle(ONE))).length,
+      (await screen.findAllByText(SELLER_KIND.titleOf(ONE))).length,
     ).toBeGreaterThan(0);
-    await expect.poll(() => document.title).toContain(sellerTitle(ONE));
+    await expect.poll(() => document.title).toContain(SELLER_KIND.titleOf(ONE));
   });
 
   it('says so when it is gone', async () => {
@@ -47,14 +47,14 @@ describe(SellerProfilePage, () => {
     await userEvent.click(again);
 
     expect(
-      (await screen.findAllByText(sellerTitle(ONE))).length,
+      (await screen.findAllByText(SELLER_KIND.titleOf(ONE))).length,
     ).toBeGreaterThan(0);
   });
 
   it('leaves the record of it to those who work with it', async () => {
     openPage();
 
-    await screen.findAllByText(sellerTitle(ONE));
+    await screen.findAllByText(SELLER_KIND.titleOf(ONE));
     expect(screen.queryByText('Reviews')).toBeNull();
   });
 
@@ -104,7 +104,7 @@ describe(SellerProfilePage, () => {
 
     openPage({ seller: { ...business, kind: 'private' } });
 
-    await screen.findAllByText(sellerTitle(ONE));
+    await screen.findAllByText(SELLER_KIND.titleOf(ONE));
     expect(screen.queryByText('Harbour Supply Ltd')).toBeNull();
     expect(screen.queryByText('hello@harbour.invalid')).toBeNull();
   });

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readApprovalMarksOptions } from './approval-marks-options';
 
 /** What the studio asks about “Approval marks”. */
-export const approvalmarksSettings = widgetSettings(readApprovalMarksOptions, [
+export const approvalMarksSettings = widgetSettings(readApprovalMarksOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

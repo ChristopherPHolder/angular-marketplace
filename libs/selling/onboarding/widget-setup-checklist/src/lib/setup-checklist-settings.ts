@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSetupChecklistOptions } from './setup-checklist-options';
 
 /** What the studio asks about “Setup checklist”. */
-export const setupchecklistSettings = widgetSettings(
+export const setupChecklistSettings = widgetSettings(
   readSetupChecklistOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

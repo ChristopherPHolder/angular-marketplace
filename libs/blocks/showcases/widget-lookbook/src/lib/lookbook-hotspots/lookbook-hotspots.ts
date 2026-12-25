@@ -7,7 +7,6 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
 import { Popover, PopoverTrigger } from '@marketplace/design-system/popover';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { LookbookOptions } from '../lookbook-options';
 
 /** One scene with points on it. Each says what it is and what it costs. */
@@ -17,7 +16,6 @@ import { LookbookOptions } from '../lookbook-options';
     BlockHeading,
     Icon,
     Link,
-    ListingTitlePipe,
     MarketLink,
     MediaImage,
     MoneyPipe,

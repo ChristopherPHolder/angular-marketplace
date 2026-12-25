@@ -1,0 +1,97 @@
+<core-page-layout [page]="open.configName">
+  <ng-template coreSlot="main">
+    <core-page-heading [heading]="open.title" [intro]="open.intro" />
+    <core-list-toolbar
+      [searchLabel]="'Search in {things}' | text: things()"
+      [orders]="orders"
+      [text]="address.text()"
+      [sort]="address.sort()"
+      [total]="list.hasValue() ? list.value().total : undefined"
+      (textChange)="address.show({ text: $event })"
+      (sortChange)="address.show({ sort: $event })"
+    />
+    @if (fields.length) {
+      <core-list-filters
+        [fields]="fields"
+        [filters]="address.filters()"
+        (filtersChange)="address.show($event)"
+      />
+    }
+    @if (list.hasValue()) {
+      @let found = list.value();
+      @if (found.items.length) {
+        @if (canChoose) {
+          @if (chosen().size) {
+            <core-bulk-actions
+              [count]="chosen().size"
+              [steps]="steps()"
+              [canRemove]="canRemove"
+              [busy]="work.isBusy()"
+              (moved)="moveAll($event)"
+              (removed)="removeAll()"
+              (cleared)="chosen.set(nothing)"
+            />
+          }
+          @if (work.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+        }
+        <core-kind-ways
+          [kind]="kind"
+          [all]="found.items"
+          [link]="link"
+          [editable]="isEditable()"
+          (moved)="moveThese($event.ids, $event.status)"
+        >
+          @if (asCards) {
+            <core-kind-collection
+              [views]="views"
+              [all]="found.items"
+              [label]="kind.labelMany | text"
+              [link]="link"
+            />
+          } @else {
+            <core-kind-table
+              [kind]="kind"
+              [all]="found.items"
+              [label]="open.title | text"
+              [link]="link"
+              [isMine]="open.about.access === 'signed-in'"
+              [selectable]="canChoose"
+              [(chosen)]="chosen"
+              [sort]="address.sort()"
+              (sortChange)="address.show({ sort: $event })"
+            />
+          }
+        </core-kind-ways>
+        <core-list-pages
+          [count]="address.pageCount(found.total)"
+          [page]="address.page()"
+          (pageChange)="goTo($event)"
+        />
+      } @else {
+        <core-list-empty
+          [icon]="$any(kind.icon)"
+          [heading]="'No {things} yet' | text: things()"
+          [hint]="
+            kind.emptyHint ??
+            ('New {things} show up here by themselves.' | text: things())
+          "
+          [isNarrowed]="address.isNarrowed()"
+          (cleared)="address.clear()"
+        />
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        [message]="'We couldn’t load the {things}' | text: things()"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state
+        [like]="asCards ? 'card' : 'row'"
+        [count]="asCards ? 8 : 6"
+        [label]="'Loading' | text"
+      />
+    }
+  </ng-template>
+</core-page-layout>

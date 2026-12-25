@@ -4,34 +4,27 @@ import {
   FilterValue,
 } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { Checkbox } from '@marketplace/design-system/checkbox';
 import { Switch } from '@marketplace/design-system/switch';
-import { toggleItem } from '@marketplace/toolkit/collections';
+import { Choices, readChosen } from '@marketplace/fields/shared';
 
 /** Beside the search results: certain certificates, or any at all when the market lists none. */
 @Component({
   selector: 'field-certificate-filter',
-  imports: [Checkbox, Switch, TextPipe],
+  imports: [Choices, Switch, TextPipe],
   template: `
-    @for (name of attribute().options; track name) {
-      <ds-checkbox
-        [checked]="value().includes(name)"
-        (checkedChange)="toggle(name)"
-        >{{ name | text }}</ds-checkbox
-      >
-    } @empty {
+    @if (attribute().options?.length) {
+      <field-choices
+        [label]="attribute().label"
+        [options]="attribute().options"
+        [value]="value()"
+        (chosen)="valueChange.emit($event)"
+      />
+    } @else {
       <ds-switch
         [checked]="any()"
         (checkedChange)="valueChange.emit($event || undefined)"
         >{{ 'Only with a certificate' | text }}</ds-switch
       >
-    }
-  `,
-  styles: `
-    :host {
-      display: grid;
-      justify-items: start;
-      gap: var(--space);
     }
   `,
 })
@@ -43,16 +36,4 @@ export class CertificateFilter {
   readonly valueChange = output<FilterValue | undefined>();
 
   protected readonly any = signal(false);
-
-  protected toggle(name: string): void {
-    const chosen = toggleItem(this.value(), name);
-    this.valueChange.emit(chosen.length ? chosen : undefined);
-  }
-}
-
-/** Filters come from an address, where anybody can write anything. */
-function readChosen(value: unknown): readonly string[] {
-  return Array.isArray(value)
-    ? value.filter((one) => typeof one === 'string')
-    : [];
 }

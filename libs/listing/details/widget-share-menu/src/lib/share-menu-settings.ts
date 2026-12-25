@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readShareMenuOptions } from './share-menu-options';
 
 /** What the studio asks about “Share menu”. */
-export const sharemenuSettings = widgetSettings(readShareMenuOptions, [
+export const shareMenuSettings = widgetSettings(readShareMenuOptions, [
   { name: 'text', label: 'What goes with the link', type: 'text' },
   {
     name: 'whenEmpty',

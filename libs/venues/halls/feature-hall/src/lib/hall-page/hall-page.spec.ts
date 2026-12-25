@@ -135,7 +135,7 @@ describe(HallPage, () => {
     });
     TestBed.createComponent(HallPage);
     return {
-      getVenue: () => TestBed.inject(VenueRepositoryFake).getVenues()[0],
+      getVenue: () => TestBed.inject(VenueRepositoryFake).all()[0],
     };
   }
 });

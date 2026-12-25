@@ -67,6 +67,6 @@ describe(HiringBoardPage, () => {
     });
     await RouterTestingHarness.create('/board');
     const repository = TestBed.inject(JobApplicationRepositoryFake);
-    return { first: () => repository.getJobApplications()[0] };
+    return { first: () => repository.all()[0] };
   }
 });

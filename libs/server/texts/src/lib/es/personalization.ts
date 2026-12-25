@@ -2,21 +2,33 @@ import { Words } from '../words';
 
 /** What the area `personalization` says, in Spanish. */
 export const personalization: Words = {
+  Affinity: 'Afinidad',
   Aim: 'Objetivo',
+  Barely: 'Apenas',
+  Bicycle: 'Bicicleta',
+  Cap: 'Límite',
   'Experiments running and finished.': 'Experimentos en marcha y terminados.',
-  'More experiments': 'Más experimentos',
+  Fallback: 'Alternativa',
+  Guards: 'Protecciones',
+  'Lift in per cent': 'Mejora en porcentaje',
+  Mix: 'Mezcla',
   'No clear result yet': 'Aún sin resultado claro',
-  'No experiments yet': 'Aún no hay experimentos',
   'No test is running': 'No hay ninguna prueba en marcha',
   'No test yet': 'Aún no hay ninguna prueba',
+  'Pair of audiences': 'Par de públicos',
+  'People in both': 'Personas en ambos',
+  'People lost': 'Personas perdidas',
   'Plan a test': 'Planificar una prueba',
+  Quiet: 'Silencio',
   'Running tests': 'Pruebas en marcha',
   'Significant results': 'Resultados significativos',
   'State what you expect before you look.': 'Di qué esperas antes de mirar.',
+  'still collecting': 'aún recopilando',
   'Stop a test early': 'Detener una prueba antes de tiempo',
   'Stop for harm or a fault, not for impatience.':
     'Detén por daños o fallos, no por impaciencia.',
   'Stop it': 'Detenerla',
+  Tent: 'Tienda de campaña',
   'Test calendar': 'Calendario de pruebas',
   'Test name': 'Nombre de la prueba',
   'Test result': 'Resultado de la prueba',
@@ -28,7 +40,7 @@ export const personalization: Words = {
     'La prueba se ha detenido y todos ven la versión elegida.',
   'The variant': 'La variante',
   'Visitors in it: highest first': 'Visitantes en la prueba: de más a menos',
-  'We couldn’t load the experiments': 'No hemos podido cargar los experimentos',
+  Weights: 'Pesos',
   'What runs when, so tests don’t collide.':
     'Qué se ejecuta cuándo, para que las pruebas no choquen.',
   'Affinity map': 'Mapa de afinidades',
@@ -80,8 +92,6 @@ export const personalization: Words = {
   'Join, overlap or subtract two groups.': 'Une, cruza o resta dos grupos.',
   'Name of the new audience': 'Nombre de la nueva audiencia',
   'New parents and savers': 'Padres recientes y ahorradores',
-  'New segments show up here by themselves.':
-    'Los nuevos segmentos aparecen aquí solos.',
   'No audience yet': 'Aún no hay ninguna audiencia',
   'Save the audience': 'Guardar la audiencia',
   'Second audience': 'Segunda audiencia',
@@ -129,6 +139,7 @@ export const personalization: Words = {
   'What was collected for it is deleted.':
     'Se borra lo que se recogió para ello.',
   'When consent runs out': 'Cuando caduca el consentimiento',
+  Widely: 'Ampliamente',
   Withdraws: 'Retira',
   'Content variant': 'Variante de contenido',
   'Content written for certain visitors.':
@@ -194,8 +205,6 @@ export const personalization: Words = {
   'Add a journey step': 'Añadir un paso al recorrido',
   'Add the step': 'Añadir el paso',
   'After how many days': 'Después de cuántos días',
-  'Audience, budget and results of one journey.':
-    'Audiencia, presupuesto y resultados de un recorrido.',
   'Choose delivery': 'Elegir la entrega',
   'Come back': 'Volver',
   'Design a journey': 'Diseñar un recorrido',
@@ -297,7 +306,6 @@ export const personalization: Words = {
   'Share of new items': 'Proporción de artículos nuevos',
   'Share of popular items': 'Proporción de artículos populares',
   'Share of similar items': 'Proporción de artículos similares',
-  "Some things shouldn't be pushed.": 'Hay cosas que no conviene empujar.',
   'Some things shouldn’t be pushed.': 'Hay cosas que no conviene empujar.',
   Span: 'Intervalo',
   'Strategy mix': 'Mezcla de estrategias',
@@ -311,8 +319,6 @@ export const personalization: Words = {
   'Week 48': 'Semana 48',
   'Week 49': 'Semana 49',
   'Week 50': 'Semana 50',
-  'What one strategy picks and boosts.':
-    'Lo que elige e impulsa una estrategia.',
   'What suggestions sell.': 'Lo que venden las sugerencias.',
   'A b tests': 'Pruebas A/B',
   Affinities: 'Afinidades',
@@ -413,8 +419,6 @@ export const personalization: Words = {
   'Set sending limits': 'Fijar límites de envío',
   'Set up a trigger': 'Configurar un activador',
   'Template name': 'Nombre de la plantilla',
-  'Text, trigger and results of one message.':
-    'Texto, activador y resultados de un mensaje.',
   'The trigger is saved. Activate it after a test.':
     'El activador está guardado. Actívalo después de una prueba.',
   'Too many messages make people leave.':

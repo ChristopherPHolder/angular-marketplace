@@ -1,11 +1,11 @@
-import { Item } from '@marketplace/server/open-market';
 import { wordsOfBlocks, countWords } from '@marketplace/core/editor/util';
 import type { Article } from '@marketplace/entities/article/model';
 import type { Bid } from '@marketplace/entities/bid/model';
-import { Guide, canGuideBecome } from '@marketplace/entities/guide/model';
+import { Guide, GUIDE_KIND } from '@marketplace/entities/guide/model';
 import { Offer, amountOnTheTable } from '@marketplace/entities/offer/model';
-import { Order, canOrderBecome } from '@marketplace/entities/order/model';
-import { Payment, canPaymentBecome } from '@marketplace/entities/payment/model';
+import { Order, ORDER_KIND } from '@marketplace/entities/order/model';
+import { Payment, PAYMENT_KIND } from '@marketplace/entities/payment/model';
+import { Item } from '@marketplace/server/open-market';
 import type { EntityChange } from './entity-routes';
 
 const WORDS_A_MINUTE = 200;
@@ -120,7 +120,8 @@ async function payBack(change: EntityChange): Promise<readonly EntityChange[]> {
     payments.flatMap((payment) => {
       const paid = payment as Item & Payment;
       const next = (['refunded', 'cancelled'] as const).find(
-        (status) => paid.status !== status && canPaymentBecome(paid, status),
+        (status) =>
+          paid.status !== status && PAYMENT_KIND.canBecome(paid, status),
       );
       return next ? [move(change, 'payment', payment, next)] : [];
     }),
@@ -168,7 +169,8 @@ async function afterShipment(
   if (!next) return [];
   const order = await change.market.data.findOne('order', String(orderId));
   const canMove =
-    order['status'] !== next && canOrderBecome(order as Item & Order, next);
+    order['status'] !== next &&
+    ORDER_KIND.canBecome(order as Item & Order, next);
   return canMove ? [await move(change, 'order', order, next)] : [];
 }
 
@@ -199,7 +201,7 @@ async function afterArticle(
     Object.entries(words).every(
       ([name, value]) => JSON.stringify(guide[name]) === JSON.stringify(value),
     );
-  if (isSame || !canGuideBecome(guide as Item & Guide, status)) return [];
+  if (isSame || !GUIDE_KIND.canBecome(guide as Item & Guide, status)) return [];
   const item = await data.change('guide', guide.id, { ...words, status });
   return [{ ...change, kind: 'guide', item, before: guide }];
 }

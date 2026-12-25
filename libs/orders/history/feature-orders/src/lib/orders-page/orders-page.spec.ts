@@ -63,7 +63,7 @@ describe(OrdersPage, () => {
     );
 
     await expect
-      .poll(() => TestBed.inject(OrderRepositoryFake).getOrders())
+      .poll(() => TestBed.inject(OrderRepositoryFake).all())
       .toMatchObject([{ status: 'delivered' }]);
   });
 

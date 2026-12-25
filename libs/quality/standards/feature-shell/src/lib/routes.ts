@@ -1,73 +1,82 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { StandardsStore } from '@marketplace/quality/standards/data-access';
+import { POLICY_VIEWS } from '@marketplace/entities/policy/ui';
 
-/**
- * The rules products must meet.
- * Only for people with `quality.standards.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The rules products must meet. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('quality/standards'),
-      permissionGuard('quality.standards.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Product standards',
-        resolve: { page: pageLayout('quality/standards/product-standards') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/standards/feature-product-standards'
-            )
-          ).ProductStandardsPage,
-      },
-      {
-        path: 'product-standard/:id',
-        title: 'Product standard',
-        resolve: { page: pageLayout('quality/standards/product-standard') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/standards/feature-product-standard'
-            )
-          ).ProductStandardPage,
-      },
-      {
-        path: 'adopt-a-standard',
-        title: 'Adopt a standard',
-        resolve: { page: pageLayout('quality/standards/adopt-a-standard') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/standards/feature-adopt-a-standard'
-            )
-          ).AdoptAStandardPage,
-      },
-      {
-        path: 'standard-coverage',
-        title: 'Standard coverage',
-        resolve: { page: pageLayout('quality/standards/standard-coverage') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/standards/feature-standard-coverage'
-            )
-          ).StandardCoveragePage,
-      },
-      {
-        path: 'assess-a-gap',
-        title: 'Assess a gap',
-        resolve: { page: pageLayout('quality/standards/assess-a-gap') },
-        loadComponent: async () =>
-          (await import('@marketplace/quality/standards/feature-assess-a-gap'))
-            .AssessAGapPage,
-      },
-    ],
+    domain: 'quality/standards',
+    access: 'permission',
+    store: StandardsStore,
+    views: POLICY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'product-standards',
+      title: 'Product standards',
+      intro: 'Standards we follow, by product group.',
+    },
+    {
+      page: 'detail',
+      name: 'product-standard',
+      title: 'Product standard',
+    },
+    {
+      page: 'create',
+      name: 'adopt-a-standard',
+      title: 'Adopt a standard',
+      intro: 'Add a rule that products must meet from now on.',
+      submit: 'Adopt it',
+      done: 'The standard is in force.',
+    },
+    {
+      page: 'overview',
+      name: 'standard-coverage',
+      title: 'Standard coverage',
+      intro: 'Which products are covered by which rules.',
+      notes: [
+        {
+          heading: 'Law changes',
+          text: 'Note the date a new rule starts, and count back for old stock.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'assess-a-gap',
+      title: 'Assess a gap',
+      intro: 'Compare what we do with what the standard asks.',
+      submit: 'Save the assessment',
+      done: 'The gap is noted.',
+      steps: [
+        {
+          name: 'Gap',
+          schema: {
+            fields: [
+              {
+                name: 'standardName',
+                label: 'Standard name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'missing',
+                label: 'What is missing?',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'effort',
+                label: 'Effort',
+                type: 'choice',
+                options: toOptions(['Small', 'Medium', 'Large']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

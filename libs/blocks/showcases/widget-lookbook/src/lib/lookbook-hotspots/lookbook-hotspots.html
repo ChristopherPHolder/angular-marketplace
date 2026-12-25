@@ -20,21 +20,21 @@
           class="spot"
           [style.inset-inline-start.%]="spot.left"
           [style.inset-block-start.%]="spot.top"
-          [label]="spot.listing | listingTitle"
+          [label]="spot.listing.title"
           side="above"
           alignment="center"
         >
           <button
             dsPopoverTrigger
             type="button"
-            [attr.aria-label]="spot.listing | listingTitle"
+            [attr.aria-label]="spot.listing.title"
           >
             <ds-icon name="plus" />
           </button>
           <a
             class="card"
             [coreMarketLink]="'listing/details/' + spot.listing.id"
-            ><b>{{ spot.listing | listingTitle }}</b>
+            ><b>{{ spot.listing.title }}</b>
             <span>{{ spot.listing.price | money }}</span>
             <ds-icon name="arrow-right"
           /></a>

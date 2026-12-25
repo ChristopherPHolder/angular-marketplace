@@ -1,5 +1,5 @@
 import type { Price } from './price';
-import { discountOf, isPriceValid, priceTitle, taxIn } from './price-rules';
+import { discountOf, isPriceValid, taxIn } from './price-rules';
 
 const price: Price = {
   id: 'demo:1',
@@ -15,10 +15,6 @@ const create = (changes: Partial<Price> = {}): Price => ({
 });
 
 describe('the rules of a price', () => {
-  it('has a readable title', () => {
-    expect(priceTitle(create())).toBe('Price');
-  });
-
   it('only calls it a discount when it cost more before', () => {
     const amount = { amount: 75, currency: 'EUR' };
 

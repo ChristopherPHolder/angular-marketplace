@@ -368,6 +368,7 @@ export const companySite: Words = {
   Product: 'Produkt',
   'Product and technology': 'Produkt und Technik',
   'Products, safety and pictures': 'Produkte, Sicherheit und Bilder',
+  'Read the story': 'Geschichte lesen',
   'Refunds we pay ourselves': 'Erstattungen, die wir selbst zahlen',
   'Repairs what the calls were about':
     'Repariert, worum es in den Anrufen ging',
@@ -382,6 +383,8 @@ export const companySite: Words = {
     'Sagen Sie, was zu tun ist, bevor Sie es veröffentlichen',
   'Say why, so that nobody has to guess later':
     'Nennen Sie den Grund, damit später niemand raten muss',
+  'Search in applicants': 'Bewerbungen durchsuchen',
+  'Search in jobs': 'Stellen durchsuchen',
   'Search jobs': 'Stellen durchsuchen',
   'Search press releases': 'Pressemitteilungen durchsuchen',
   Security: 'Sicherheit',
@@ -432,6 +435,7 @@ export const companySite: Words = {
   'Something I bought': 'Etwas, das ich gekauft habe',
   'Something I sell': 'Etwas, das ich verkaufe',
   'Something is missing that we need': 'Etwas fehlt, das wir brauchen',
+  'Square meters: highest first': 'Quadratmeter: höchste zuerst',
   'Start selling': 'Mit dem Verkaufen beginnen',
   'Start with {plan}': 'Mit {plan} beginnen',
   Stores: 'Läden',
@@ -739,8 +743,6 @@ export const companySite: Words = {
   'Description for search engines': 'Beschreibung für Suchmaschinen',
   'Hidden from search engines': 'Vor Suchmaschinen verborgen',
   'Last changed by': 'Zuletzt geändert von',
-  'More articles': 'Weitere Artikel',
-  'No articles yet': 'Noch keine Artikel',
   'No story yet': 'Noch keine Geschichte',
   'Reviewed by': 'Geprüft von',
   'Sellers who grew here, in their own words.':
@@ -756,7 +758,6 @@ export const companySite: Words = {
   'Financial reports': 'Finanzberichte',
   Jan: 'Jan.',
   Mar: 'März',
-  'No documents yet': 'Noch keine Dokumente',
   'Not advice': 'Keine Beratung',
   'Numbers here are for information. They are no recommendation to buy or sell.':
     'Die Zahlen hier dienen der Information. Sie sind keine Empfehlung zum Kauf oder Verkauf.',
@@ -766,28 +767,21 @@ export const companySite: Words = {
   'The latest figures behind the share price.':
     'Die neuesten Zahlen hinter dem Aktienkurs.',
   'The newest papers and figures.': 'Die neuesten Unterlagen und Zahlen.',
-  'We couldn’t load the documents':
-    'Die Dokumente konnten nicht geladen werden',
   'Where to ask': 'Wo Sie fragen können',
   'Who can see it': 'Wer es sehen kann',
   'Yearly and quarterly reports.': 'Jahres- und Quartalsberichte.',
-  'More stores': 'Weitere Geschäfte',
-  'No stores yet': 'Noch keine Geschäfte',
   Office: 'Büro',
   'Our offices and when they are open.':
     'Unsere Büros und wann sie geöffnet sind.',
-  'Square meters: highest first': 'Quadratmeter: höchste zuerst',
   'Time zone': 'Zeitzone',
   'Agencies and tool makers we work with.':
     'Agenturen und Tool-Anbieter, mit denen wir arbeiten.',
   'Find a partner': 'Partner finden',
-  'More partners': 'Weitere Partner',
   'No partners yet': 'Noch keine Partner',
   'Partner profile': 'Partnerprofil',
   'Partner since': 'Partner seit',
   Partners: 'Partner',
   'Share of a sale': 'Anteil an einem Verkauf',
-  'We couldn’t load the partners': 'Die Partner konnten nicht geladen werden',
   'Imke Rosenqvist': 'Imke Rosenqvist',
   'Teodor Balcells': 'Teodor Balcells',
   'A few': 'Ein paar',

@@ -8,8 +8,6 @@ export const blocks: AreaBlocks = {
       label: 'Today',
       area: 'warehouse',
       about: 'What the warehouse has to do today.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'warehouse/receiving',
@@ -17,15 +15,12 @@ export const blocks: AreaBlocks = {
       area: 'warehouse',
       about: 'Taking in what was ordered.',
       uses: ['warehouse/stock'],
-      isAlwaysOn: false,
     },
     {
       name: 'warehouse/places',
       label: 'Places',
       area: 'warehouse',
       about: 'Where each thing lies.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'warehouse/stock',
@@ -33,7 +28,6 @@ export const blocks: AreaBlocks = {
       area: 'warehouse',
       about: 'How much there is of everything.',
       uses: ['warehouse/places'],
-      isAlwaysOn: false,
     },
     {
       name: 'warehouse/movements',
@@ -41,7 +35,6 @@ export const blocks: AreaBlocks = {
       area: 'warehouse',
       about: 'Every time something changes its place.',
       uses: ['warehouse/stock'],
-      isAlwaysOn: false,
     },
     {
       name: 'warehouse/picking',
@@ -49,15 +42,12 @@ export const blocks: AreaBlocks = {
       area: 'warehouse',
       about: 'Fetching what was ordered.',
       uses: ['warehouse/stock'],
-      isAlwaysOn: false,
     },
     {
       name: 'warehouse/packing',
       label: 'Packing',
       area: 'warehouse',
       about: 'Putting goods into parcels.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'warehouse/dispatch',
@@ -65,7 +55,6 @@ export const blocks: AreaBlocks = {
       area: 'warehouse',
       about: 'Handing parcels to whoever takes them.',
       uses: ['warehouse/packing'],
-      isAlwaysOn: false,
     },
     {
       name: 'warehouse/stocktaking',
@@ -73,7 +62,6 @@ export const blocks: AreaBlocks = {
       area: 'warehouse',
       about: 'Counting what is really there.',
       uses: ['warehouse/places', 'warehouse/stock'],
-      isAlwaysOn: false,
     },
     {
       name: 'warehouse/returned-goods',
@@ -81,7 +69,6 @@ export const blocks: AreaBlocks = {
       area: 'warehouse',
       about: 'Looking at what comes back.',
       uses: ['warehouse/stock'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +78,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/today',
       path: 'warehouse/today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'warehouse/receiving/expected-deliveries',
@@ -99,7 +85,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/receiving',
       path: 'warehouse/receiving',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'warehouse/receiving/receive-a-delivery',
@@ -107,7 +92,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/receiving',
       path: 'warehouse/receiving/receive-a-delivery',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'warehouse/places/storage-places',
@@ -115,7 +99,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/places',
       path: 'warehouse/places',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'warehouse/places/storage-place',
@@ -124,7 +107,6 @@ export const blocks: AreaBlocks = {
       path: 'warehouse/places/storage-place',
       about: 'storage-places',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'warehouse/places/warehouse-plan',
@@ -132,7 +114,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/places',
       path: 'warehouse/places/warehouse-plan',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'warehouse/stock/stock',
@@ -140,7 +121,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/stock',
       path: 'warehouse/stock',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'warehouse/stock/stock-item',
@@ -149,7 +129,6 @@ export const blocks: AreaBlocks = {
       path: 'warehouse/stock/stock-item',
       about: 'stock-items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'warehouse/stock/correct-the-stock',
@@ -157,7 +136,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/stock',
       path: 'warehouse/stock/correct-the-stock',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'warehouse/movements/stock-movements',
@@ -165,7 +143,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/movements',
       path: 'warehouse/movements',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'warehouse/movements/move-goods',
@@ -173,7 +150,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/movements',
       path: 'warehouse/movements/move-goods',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'warehouse/picking/pick-lists',
@@ -181,7 +157,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/picking',
       path: 'warehouse/picking',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'warehouse/picking/pick-a-list',
@@ -189,7 +164,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/picking',
       path: 'warehouse/picking/pick-a-list',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'warehouse/packing/orders-to-pack',
@@ -197,7 +171,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/packing',
       path: 'warehouse/packing',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'warehouse/packing/pack-an-order',
@@ -205,7 +178,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/packing',
       path: 'warehouse/packing/pack-an-order',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'warehouse/dispatch/loading-dock',
@@ -213,7 +185,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/dispatch',
       path: 'warehouse/dispatch',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'warehouse/dispatch/hand-over-to-a-carrier',
@@ -221,7 +192,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/dispatch',
       path: 'warehouse/dispatch/hand-over-to-a-carrier',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'warehouse/stocktaking/stock-counts',
@@ -229,7 +199,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/stocktaking',
       path: 'warehouse/stocktaking',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'warehouse/stocktaking/count-a-place',
@@ -237,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/stocktaking',
       path: 'warehouse/stocktaking/count-a-place',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'warehouse/stocktaking/count-differences',
@@ -245,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/stocktaking',
       path: 'warehouse/stocktaking/count-differences',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'warehouse/returned-goods/returned-parcels',
@@ -253,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/returned-goods',
       path: 'warehouse/returned-goods',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'warehouse/returned-goods/check-a-returned-item',
@@ -261,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'warehouse/returned-goods',
       path: 'warehouse/returned-goods/check-a-returned-item',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -269,68 +234,60 @@ export const blocks: AreaBlocks = {
       name: 'warehouse/today/warehouse-load',
       label: 'Warehouse load',
       module: 'warehouse/today',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'warehouse/receiving/arrivals-today',
       label: 'Arrivals today',
       module: 'warehouse/receiving',
-      designs: ['compact-rows', 'table'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'warehouse/places/free-space',
       label: 'Free space',
       module: 'warehouse/places',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'warehouse/stock/running-low',
       label: 'Running low',
       module: 'warehouse/stock',
-      designs: ['rows', 'table'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'warehouse/picking/waiting-picks',
       label: 'Waiting picks',
       module: 'warehouse/picking',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'warehouse/packing/packed-today',
       label: 'Packed today',
       module: 'warehouse/packing',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'warehouse/dispatch/next-pickups',
       label: 'Next pickups',
       module: 'warehouse/dispatch',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'warehouse/stocktaking/last-count',
       label: 'Last count',
       module: 'warehouse/stocktaking',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'warehouse/returned-goods/returns-to-check',
       label: 'Returns to check',
       module: 'warehouse/returned-goods',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'warehouse/places/free-space': () =>
+      import('@marketplace/warehouse/places/widget-free-space').then(
+        (m) => m.freeSpaceSettings,
+      ),
+  },
 };

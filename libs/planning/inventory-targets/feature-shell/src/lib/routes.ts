@@ -1,86 +1,82 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { InventoryTargetsStore } from '@marketplace/planning/inventory-targets/data-access';
+import { GOAL_VIEWS } from '@marketplace/entities/goal/ui';
 
-/**
- * How much stock each item should have.
- * Only for people with `planning.inventory-targets.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** How much stock each item should have. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('planning/inventory-targets'),
-      permissionGuard('planning.inventory-targets.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Stock targets',
-        resolve: {
-          page: pageLayout('planning/inventory-targets/stock-targets'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/inventory-targets/feature-stock-targets'
-            )
-          ).StockTargetsPage,
-      },
-      {
-        path: 'stock-target/:id',
-        title: 'Stock target',
-        resolve: {
-          page: pageLayout('planning/inventory-targets/stock-target'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/inventory-targets/feature-stock-target'
-            )
-          ).StockTargetPage,
-      },
-      {
-        path: 'set-a-stock-target',
-        title: 'Set a stock target',
-        resolve: {
-          page: pageLayout('planning/inventory-targets/set-a-stock-target'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/inventory-targets/feature-set-a-stock-target'
-            )
-          ).SetAStockTargetPage,
-      },
-      {
-        path: 'target-adherence',
-        title: 'Target adherence',
-        resolve: {
-          page: pageLayout('planning/inventory-targets/target-adherence'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/inventory-targets/feature-target-adherence'
-            )
-          ).TargetAdherencePage,
-      },
-      {
-        path: 'apply-targets-in-bulk',
-        title: 'Apply targets in bulk',
-        resolve: {
-          page: pageLayout('planning/inventory-targets/apply-targets-in-bulk'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/inventory-targets/feature-apply-targets-in-bulk'
-            )
-          ).ApplyTargetsInBulkPage,
-      },
-    ],
+    domain: 'planning/inventory-targets',
+    access: 'permission',
+    store: InventoryTargetsStore,
+    views: GOAL_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'stock-targets',
+      title: 'Stock targets',
+      intro: 'Targets by item and place.',
+    },
+    {
+      page: 'detail',
+      name: 'stock-target',
+      title: 'Stock target',
+    },
+    {
+      page: 'create',
+      name: 'set-a-stock-target',
+      title: 'Set a stock target',
+      intro: 'Say how much should lie on the shelf.',
+      submit: 'Set the target',
+      done: 'The target is set.',
+    },
+    {
+      page: 'overview',
+      name: 'target-adherence',
+      title: 'Target adherence',
+      intro: 'Where stock sits above or below target.',
+      notes: [
+        {
+          heading: 'Both ways cost',
+          text: 'Too much ties up money, too little loses sales. Red in either direction.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'apply-targets-in-bulk',
+      title: 'Apply targets in bulk',
+      intro: 'Set the same rule for a whole group of items.',
+      submit: 'Apply',
+      done: 'The targets are applied.',
+      steps: [
+        {
+          name: 'Rule',
+          schema: {
+            fields: [
+              {
+                name: 'categoryName',
+                label: 'Category name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'daysCover',
+                label: 'Days of cover',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 365,
+              },
+              {
+                name: 'overwriteExistingTargets',
+                label: 'Overwrite existing targets',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

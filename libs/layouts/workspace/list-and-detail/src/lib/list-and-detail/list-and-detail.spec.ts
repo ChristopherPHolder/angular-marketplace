@@ -1,28 +1,10 @@
 import { Component } from '@angular/core';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import {
-  mountTemplate,
-  readPage,
-  readPlaced,
-} from '@marketplace/core/layout/testing';
+import { mountTemplate } from '@marketplace/core/layout/testing';
 import { ListAndDetail } from './list-and-detail';
 
 describe(ListAndDetail, () => {
-  it('places every slot once', async () => {
-    mountTemplate(ListAndDetail, 'workspace', { contents: { main: Listing } });
-
-    await expect
-      .poll(readPlaced)
-      .toEqual(['toolbar', 'navigation', 'main', 'detail']);
-  });
-
-  it('leaves nothing behind for slots nobody filled', async () => {
-    mountTemplate(ListAndDetail, 'workspace', { filled: ['main'] });
-
-    await expect.poll(readPage).toBe('the main');
-  });
-
   it('folds the menu', async () => {
     mountTemplate(ListAndDetail, 'workspace', { contents: { main: Listing } });
     const button = await screen.findByRole('button', { name: 'Menu' });

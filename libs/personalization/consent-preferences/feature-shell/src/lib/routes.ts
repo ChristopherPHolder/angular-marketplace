@@ -1,94 +1,95 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ConsentPreferencesStore } from '@marketplace/personalization/consent-preferences/data-access';
+import { POLICY_VIEWS } from '@marketplace/entities/policy/ui';
 
-/**
- * What visitors agreed to.
- * Only for people with `personalization.consent-preferences.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What visitors agreed to. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('personalization/consent-preferences'),
-      permissionGuard('personalization.consent-preferences.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Consent records',
-        resolve: {
-          page: pageLayout(
-            'personalization/consent-preferences/consent-records',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/consent-preferences/feature-consent-records'
-            )
-          ).ConsentRecordsPage,
-      },
-      {
-        path: 'consent-record/:id',
-        title: 'Consent record',
-        resolve: {
-          page: pageLayout(
-            'personalization/consent-preferences/consent-record',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/consent-preferences/feature-consent-record'
-            )
-          ).ConsentRecordPage,
-      },
-      {
-        path: 'design-a-consent-choice',
-        title: 'Design a consent choice',
-        resolve: {
-          page: pageLayout(
-            'personalization/consent-preferences/design-a-consent-choice',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/consent-preferences/feature-design-a-consent-choice'
-            )
-          ).DesignAConsentChoicePage,
-      },
-      {
-        path: 'consent-rates',
-        title: 'Consent rates',
-        resolve: {
-          page: pageLayout('personalization/consent-preferences/consent-rates'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/consent-preferences/feature-consent-rates'
-            )
-          ).ConsentRatesPage,
-      },
-      {
-        path: 'honor-a-withdrawal',
-        title: 'Honor a withdrawal',
-        resolve: {
-          page: pageLayout(
-            'personalization/consent-preferences/honor-a-withdrawal',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/consent-preferences/feature-honor-a-withdrawal'
-            )
-          ).HonorAWithdrawalPage,
-      },
-    ],
+    domain: 'personalization/consent-preferences',
+    access: 'permission',
+    store: ConsentPreferencesStore,
+    views: POLICY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'consent-records',
+      title: 'Consent records',
+      intro: 'The consent choices and their texts.',
+    },
+    {
+      page: 'detail',
+      name: 'consent-record',
+      title: 'Consent record',
+    },
+    {
+      page: 'create',
+      name: 'design-a-consent-choice',
+      title: 'Design a consent choice',
+      intro: 'Ask in plain words, with no tricks.',
+      submit: 'Save the choice',
+      done: 'The choice is saved as a draft.',
+    },
+    {
+      page: 'overview',
+      name: 'consent-rates',
+      title: 'Consent rates',
+      intro: 'How many agree to what.',
+    },
+    {
+      page: 'ask',
+      name: 'honor-a-withdrawal',
+      title: 'Honor a withdrawal',
+      intro: 'A no has to take effect quickly.',
+      submit: 'Stop the use',
+      done: 'We stop using their data for this and confirm it to them.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Person',
+          schema: {
+            fields: [
+              {
+                name: 'eMail',
+                label: 'E-mail',
+                type: 'email',
+                required: true,
+                autocomplete: 'email',
+              },
+              {
+                name: 'withdraws',
+                label: 'Withdraws',
+                type: 'choices',
+                required: true,
+                options: toOptions([
+                  'Personal suggestions',
+                  'Marketing messages',
+                  'Behaviour tracking',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Extra',
+          schema: {
+            fields: [
+              {
+                name: 'alsoDeleteCollected',
+                label: 'Also delete collected data',
+                type: 'yes-no',
+              },
+              {
+                name: 'received',
+                label: 'Received on',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

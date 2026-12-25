@@ -1,50 +1,33 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ProductTourStore } from '@marketplace/company-site/product-tour/data-access';
+import { ARTICLE_VIEWS } from '@marketplace/entities/article/ui';
 
-/**
- * Showing what the market can do.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Showing what the market can do. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('company-site/product-tour')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Product tour',
-        resolve: { page: pageLayout('company-site/product-tour/product-tour') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/company-site/product-tour/feature-product-tour'
-            )
-          ).ProductTourPage,
-      },
-      {
-        path: 'features',
-        title: 'Features',
-        resolve: { page: pageLayout('company-site/product-tour/features') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/company-site/product-tour/feature-features'
-            )
-          ).FeaturesPage,
-      },
-      {
-        path: 'feature/:id',
-        title: 'Feature',
-        resolve: { page: pageLayout('company-site/product-tour/feature') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/company-site/product-tour/feature-feature'
-            )
-          ).FeaturePage,
-      },
-    ],
+    domain: 'company-site/product-tour',
+    store: ProductTourStore,
+    views: ARTICLE_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'product-tour',
+      title: 'Product tour',
+      intro: 'The parts of the market, one after the other.',
+    },
+    {
+      page: 'list',
+      name: 'features',
+      title: 'Features',
+      intro: 'Everything it can do, one by one.',
+      always: { kind: 'feature' },
+      asCards: true,
+    },
+    {
+      page: 'detail',
+      name: 'feature',
+      title: 'Feature',
+    },
+  ],
+);

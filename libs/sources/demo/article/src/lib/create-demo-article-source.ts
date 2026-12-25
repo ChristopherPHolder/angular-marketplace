@@ -1,27 +1,23 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Article,
+  ARTICLE_KIND,
+  ArticleDraft,
+  articleProblem,
+  articleStamp,
+} from '@marketplace/entities/article/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { ArticleSource } from '@marketplace/entities/article/contract';
-import {
-  Article,
-  ArticleDraft,
-  canArticleBecome,
-  articleTitle,
-  selectArticles,
-  articleProblem,
-  articleStamp,
-} from '@marketplace/entities/article/model';
-
 import { ArticleRecord, makeArticles } from './make-articles';
 
 /** Articles that live in memory. What people change stays until the server stops. */
 export function createDemoArticleSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): ArticleSource {
+): DataSource<Article, ArticleDraft> {
   const demo = connection.market(market);
 
   const settle = (item: ArticleRecord): Article => ({
@@ -39,9 +35,7 @@ export function createDemoArticleSource(
         ? item.changes
         : undefined,
   });
-  const table = demo.table<Article>('article', articleTitle, (start, chance) =>
-    makeArticles(start, chance).map(settle),
-  );
+  const table = demo.tableOf(ARTICLE_KIND, makeArticles, settle);
   /** Two pages can't have the same address. */
   const taken = ({ id, slug, kind }: Article) =>
     table
@@ -51,9 +45,8 @@ export function createDemoArticleSource(
       : undefined;
 
   return demoSource<Article, ArticleDraft, ArticleRecord>({
-    label: 'article',
+    kind: ARTICLE_KIND,
     table,
-    select: selectArticles,
     begin: (draft, id) => ({
       status: 'draft',
       updatedAt: demo.at(0),
@@ -64,7 +57,6 @@ export function createDemoArticleSource(
     settle,
     touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
 
-    canBecome: canArticleBecome,
     problem: (after) => articleProblem(after) ?? taken(after),
   });
 }

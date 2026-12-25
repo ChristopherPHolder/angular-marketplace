@@ -1,19 +1,13 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!facts().length) {
-    <ds-empty-state
-      [heading]="'Nothing more is known about this one yet' | text"
-      [level]="3"
-    />
-  } @else {
+<core-widget-frame
+  [of]="listing"
+  [isMissing]="!listingId"
+  [isEmpty]="!facts().length"
+  empty="Nothing more is known about this one yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="bar"
+>
+  <ng-template>
     <listing-key-facts-list [facts]="facts()" [look]="look" />
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="bar" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

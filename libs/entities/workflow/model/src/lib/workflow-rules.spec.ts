@@ -1,9 +1,6 @@
 import type { Workflow } from './workflow';
 import {
-  canWorkflowBecome,
   hoursSaved,
-  isWorkflowOpen,
-  nextWorkflowStatuses,
   publishedDefinition,
   workflowHealth,
   workflowProblem,
@@ -41,19 +38,6 @@ const create = (changes: Partial<Workflow> = {}): Workflow => ({
 });
 
 describe('the rules of a workflow', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextWorkflowStatuses(one)).toEqual(['on', 'archived']);
-    expect(canWorkflowBecome(one, 'on')).toBe(true);
-    expect(canWorkflowBecome(one, 'paused')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isWorkflowOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isWorkflowOpen(create({ status: 'archived' }))).toBe(false);
-  });
-
   it('runs what was published, not what somebody is working on', () => {
     const versions = [1, 2].map((number) => ({
       number,

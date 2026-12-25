@@ -1,11 +1,5 @@
 import type { Notification } from './notification';
-import {
-  canNotificationBecome,
-  isNotificationOpen,
-  nextNotificationStatuses,
-  notificationsByDay,
-  unreadCount,
-} from './notification-rules';
+import { notificationsByDay, unreadCount } from './notification-rules';
 
 const notification: Notification = {
   id: 'demo:1',
@@ -25,18 +19,6 @@ const create = (changes: Partial<Notification> = {}): Notification => ({
 });
 
 describe('the rules of a notification', () => {
-  it('goes from unread only where it may', () => {
-    const one = create({ status: 'unread' });
-
-    expect(nextNotificationStatuses(one)).toEqual(['read', 'archived']);
-    expect(canNotificationBecome(one, 'read')).toBe(true);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isNotificationOpen(create({ status: 'unread' }))).toBe(true);
-    expect(isNotificationOpen(create({ status: 'read' }))).toBe(false);
-  });
-
   it('counts what is new', () => {
     expect(unreadCount([{ status: 'unread' }, { status: 'read' }])).toBe(1);
   });

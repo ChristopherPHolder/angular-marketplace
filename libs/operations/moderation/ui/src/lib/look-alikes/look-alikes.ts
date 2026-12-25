@@ -6,22 +6,13 @@ import { Badge } from '@marketplace/design-system/badge';
 import { Button } from '@marketplace/design-system/button';
 import { Link } from '@marketplace/design-system/link';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { LookAlike } from '@marketplace/operations/moderation/util';
 import { PictureComparison } from '../picture-comparison/picture-comparison';
 
 /** Other listings with the same pictures or words, and a closer look at them. */
 @Component({
   selector: 'operations-look-alikes',
-  imports: [
-    Badge,
-    Button,
-    Link,
-    ListingTitlePipe,
-    MarketLink,
-    PictureComparison,
-    TextPipe,
-  ],
+  imports: [Badge, Button, Link, MarketLink, PictureComparison, TextPipe],
   templateUrl: './look-alikes.html',
   styleUrl: './look-alikes.scss',
 })

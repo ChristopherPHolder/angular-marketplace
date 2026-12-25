@@ -1,37 +1,29 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ProgramsStore } from '@marketplace/venues/programs/data-access';
+import { VENUE_EVENT_VIEWS } from '@marketplace/entities/venue-event/ui';
 
-/**
- * What happens when, and on which stage.
- * Only for people with `venues.programs.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What happens when, and on which stage. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('venues/programs'),
-      permissionGuard('venues.programs.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Program',
-        resolve: { page: pageLayout('venues/programs/program') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/programs/feature-program'))
-            .ProgramPage,
-      },
-      {
-        path: 'program-editor/:id',
-        title: 'Program editor',
-        resolve: { page: pageLayout('venues/programs/program-editor') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/programs/feature-program-editor'))
-            .ProgramEditorPage,
-      },
-    ],
+    domain: 'venues/programs',
+    access: 'permission',
+    store: ProgramsStore,
+    views: VENUE_EVENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'program',
+      title: 'Program',
+      intro: 'Everything that happens, by day and by stage.',
+    },
+    {
+      page: 'change',
+      name: 'program-editor',
+      title: 'Program editor',
+      intro: 'Move talks and acts around until nothing overlaps.',
+      submit: 'Save',
+      done: 'The program is saved.',
+    },
+  ],
+);

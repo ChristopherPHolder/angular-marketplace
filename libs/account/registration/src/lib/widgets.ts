@@ -1,7 +1,10 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { loadsOf } from '@marketplace/core/widgets/util';
+import { presets } from './presets';
 
 export const loads: WidgetLoads = {
+  ...loadsOf(presets),
   'access/sign-in-prompt': () =>
     import('@marketplace/account/access/widget-sign-in-prompt').then(
       (m) => m.SignInPromptWidget,
@@ -37,9 +40,5 @@ export const loads: WidgetLoads = {
   'organizations/company-switcher': () =>
     import('@marketplace/account/organizations/widget-company-switcher').then(
       (m) => m.CompanySwitcherWidget,
-    ),
-  'referrals/referral-banner': () =>
-    import('@marketplace/account/referrals/widget-referral-banner').then(
-      (m) => m.ReferralBannerWidget,
     ),
 };

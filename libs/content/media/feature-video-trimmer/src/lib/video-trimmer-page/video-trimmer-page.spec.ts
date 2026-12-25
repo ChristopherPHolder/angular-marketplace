@@ -29,7 +29,7 @@ describe(VideoTrimmerPage, () => {
     await press('Save');
 
     await screen.findByText(/This part plays everywhere/);
-    expect(fake.getMediaAssets()).toMatchObject([
+    expect(fake.all()).toMatchObject([
       { address: '/tour.mp4', clipStart: 4, clipEnd: 10 },
     ]);
   });
@@ -53,7 +53,7 @@ describe(VideoTrimmerPage, () => {
     await press('Save');
 
     await expect
-      .poll(() => fake.getMediaAssets()[0])
+      .poll(() => fake.all()[0])
       .toMatchObject({ clipStart: 0, clipEnd: 24 });
   });
 
@@ -65,7 +65,7 @@ describe(VideoTrimmerPage, () => {
 
     await screen.findByText(/This moment is the picture/);
     expect(taken).toEqual([['/tour.mp4', 7, 'tour.jpg']]);
-    expect(fake.getMediaAssets()[0].picture).toMatchObject({
+    expect(fake.all()[0].picture).toMatchObject({
       src: UPLOADED.src,
       alt: 'A walk',
     });

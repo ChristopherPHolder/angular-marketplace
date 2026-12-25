@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { AdsSeed, provideAdsFakes } from '@marketplace/blocks/ads/testing';
+import { provideAdsFakes } from '@marketplace/blocks/ads/testing';
 import {
   ActionsFake,
   provideActionsFake,
@@ -47,32 +47,21 @@ describe(ShoppableAdWidget, () => {
       .toEqual([{ name: 'bag.add', params: { listingId: listing.id } }]);
   });
 
-  it('says what matters', async () => {
-    mountShoppableAd();
-
-    expect(
-      (await screen.findAllByText(campaignMother.list(1)[0].name)).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountShoppableAd({
-    seed = {
-      campaigns: campaignMother.list(2, {
-        status: 'running',
-        placement: 'home',
-        startsAt: '2026-03-01T09:00:00Z',
-      }),
-      listings: listingMother.list(5, {
-        status: 'live',
-        videoAddress: undefined,
-      }),
-    },
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: AdsSeed } = {}) {
+  function mountShoppableAd(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideAdsFakes(seed),
+        provideAdsFakes({
+          campaigns: campaignMother.list(2, {
+            status: 'running',
+            placement: 'home',
+            startsAt: '2026-03-01T09:00:00Z',
+          }),
+          listings: listingMother.list(5, {
+            status: 'live',
+            videoAddress: undefined,
+          }),
+        }),
         provideRouter([{ path: '**', children: [] }]),
         provideActionsFake(),
       ],

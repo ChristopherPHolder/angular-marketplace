@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readConditionSummaryOptions } from './condition-summary-options';
 
 /** What the studio asks about “Condition summary”. */
-export const conditionsummarySettings = widgetSettings(
+export const conditionSummarySettings = widgetSettings(
   readConditionSummaryOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

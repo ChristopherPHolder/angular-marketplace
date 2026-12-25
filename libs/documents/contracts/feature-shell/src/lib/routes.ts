@@ -1,45 +1,35 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ContractsStore } from '@marketplace/documents/contracts/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Agreements with others.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Agreements with others. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('documents/contracts'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Contracts',
-        resolve: { page: pageLayout('documents/contracts/contracts') },
-        loadComponent: async () =>
-          (await import('@marketplace/documents/contracts/feature-contracts'))
-            .ContractsPage,
-      },
-      {
-        path: 'contract/:id',
-        title: 'Contract',
-        resolve: { page: pageLayout('documents/contracts/contract') },
-        loadComponent: async () =>
-          (await import('@marketplace/documents/contracts/feature-contract'))
-            .ContractPage,
-      },
-      {
-        path: 'contract-editor',
-        title: 'Contract editor',
-        resolve: { page: pageLayout('documents/contracts/contract-editor') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/documents/contracts/feature-contract-editor'
-            )
-          ).ContractEditorPage,
-      },
-    ],
+    domain: 'documents/contracts',
+    access: 'signed-in',
+    store: ContractsStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'contracts',
+      title: 'Contracts',
+      intro: 'Who you agreed what with, and when it ends.',
+      always: { kind: 'contract' },
+    },
+    {
+      page: 'detail',
+      name: 'contract',
+      title: 'Contract',
+    },
+    {
+      page: 'create',
+      name: 'contract-editor',
+      title: 'Contract editor',
+      intro: 'Start with the parts you know, and add the rest later.',
+      submit: 'Save the draft',
+      done: 'The draft is saved.',
+    },
+  ],
+);

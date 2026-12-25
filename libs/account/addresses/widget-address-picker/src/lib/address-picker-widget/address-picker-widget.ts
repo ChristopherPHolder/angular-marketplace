@@ -9,8 +9,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { Link } from '@marketplace/design-system/link';
 import { Radio, RadioOption } from '@marketplace/design-system/radio';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { Address } from '@marketplace/entities/address/model';
-import { AddressTitlePipe } from '@marketplace/entities/address/ui';
+import { Address, ADDRESS_KIND } from '@marketplace/entities/address/model';
 import {
   AddressPickerOptions,
   readAddressPickerOptions,
@@ -24,7 +23,6 @@ import {
 @Component({
   selector: 'account-address-picker-widget',
   imports: [
-    AddressTitlePipe,
     ErrorMessage,
     Link,
     LoadingState,
@@ -49,7 +47,7 @@ import {
               <ds-radio-option
                 [value]="address.id"
                 [description]="
-                  address.recipient + ', ' + (address | addressTitle)
+                  address.recipient + ', ' + addressKind.titleOf(address)
                 "
                 >{{ address.label }}</ds-radio-option
               >
@@ -86,6 +84,7 @@ import {
   `,
 })
 export class AddressPickerWidget {
+  protected readonly addressKind = ADDRESS_KIND;
   private readonly drafts = inject(FormDrafts);
   protected readonly options = readAddressPickerOptions(
     injectWidget<AddressPickerOptions>().options,

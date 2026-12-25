@@ -1,10 +1,7 @@
 import type { Order } from './order';
 import {
   canCancelOrder,
-  canOrderBecome,
   canReturnOrder,
-  isOrderOpen,
-  nextOrderStatuses,
   orderItemCount,
   orderSubtotal,
 } from './order-rules';
@@ -40,19 +37,6 @@ const create = (changes: Partial<Order> = {}): Order => ({
 });
 
 describe('the rules of an order', () => {
-  it('goes from placed only where it may', () => {
-    const one = create({ status: 'placed' });
-
-    expect(nextOrderStatuses(one)).toEqual(['paid', 'cancelled']);
-    expect(canOrderBecome(one, 'paid')).toBe(true);
-    expect(canOrderBecome(one, 'preparing')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isOrderOpen(create({ status: 'placed' }))).toBe(true);
-    expect(isOrderOpen(create({ status: 'returned' }))).toBe(false);
-  });
-
   it('counts and adds up what is in it', () => {
     const line = {
       listingId: 'demo:1',

@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Customer,
   CustomerInput,
   fromOwnId,
-  ourWord,
   fromImage,
   toImage,
 } from '@marketplace/sources/commerce-platform/connection';

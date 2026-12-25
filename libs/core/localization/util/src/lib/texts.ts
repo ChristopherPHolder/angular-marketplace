@@ -19,6 +19,18 @@ export class Texts {
     );
   }
 
+  /**
+   * What starts with a capital only because it stands alone, inside of a
+   * sentence: `Price lists` → `price lists`. German nouns keep it, and so do
+   * names such as `API keys`.
+   */
+  inSentence(english: string): string {
+    const text = this.text(english);
+    return this.language().startsWith('de') || /^\p{Lu}{2}/u.test(text)
+      ? text
+      : text.slice(0, 1).toLowerCase() + text.slice(1);
+  }
+
   /** Also translates the texts it is filled in with. */
   phrase({ text, values = {} }: Phrase): string {
     const known = Object.entries(values).map(([name, value]) => [

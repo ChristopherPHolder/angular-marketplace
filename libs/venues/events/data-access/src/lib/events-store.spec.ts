@@ -56,7 +56,7 @@ describe(EventsStore, () => {
   it('has every ticket of a full house, without asking for too many at once', async () => {
     const { store, settle } = createStore([]);
     const repository = TestBed.inject(TicketRepositoryFake);
-    repository.setTickets(ticketMother.list(250, { eventId: 'demo:1' }));
+    repository.set(ticketMother.list(250, { eventId: 'demo:1' }));
     const asked = vi.spyOn(repository, 'list');
 
     const tickets = TestBed.runInInjectionContext(() =>

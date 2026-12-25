@@ -1,47 +1,59 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface AuctionSaleOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type AuctionSaleStatus =
-  | 'planned'
-  | 'open'
-  | 'closed'
-  | 'settled'
-  | 'cancelled';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const AUCTION_SALE_STATUSES: readonly AuctionSaleOption<AuctionSaleStatus>[] =
-  [
-    { value: 'planned', label: 'Planned', tone: 'neutral' },
-    { value: 'open', label: 'Open for bids', tone: 'success' },
-    { value: 'closed', label: 'Closed', tone: 'primary' },
-    { value: 'settled', label: 'Settled', tone: 'neutral' },
-    { value: 'cancelled', label: 'Cancelled', tone: 'danger' },
-  ];
+export const AUCTION_SALE_STATUSES = [
+  {
+    value: 'planned',
+    label: 'Planned',
+    tone: 'neutral',
+    next: ['open', 'cancelled'],
+    isOpen: true,
+    step: 'Plan it',
+  },
+  {
+    value: 'open',
+    label: 'Open for bids',
+    tone: 'success',
+    next: ['closed', 'cancelled'],
+    isOpen: true,
+    step: 'Open again',
+  },
+  {
+    value: 'closed',
+    label: 'Closed',
+    tone: 'primary',
+    next: ['settled'],
+    isOpen: true,
+    step: 'Close',
+    isFinal: true,
+  },
+  {
+    value: 'settled',
+    label: 'Settled',
+    tone: 'neutral',
+    next: [],
+    step: 'Settle',
+  },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'danger',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type AuctionSaleKind = 'online' | 'room' | 'both';
+export type AuctionSaleStatus = ChoiceIn<typeof AUCTION_SALE_STATUSES>;
 
-export const AUCTION_SALE_KIND_OPTIONS: readonly AuctionSaleOption<AuctionSaleKind>[] =
-  [
-    { value: 'online', label: 'Online', tone: 'primary' },
-    { value: 'room', label: 'In the room', tone: 'neutral' },
-    { value: 'both', label: 'Room and online', tone: 'success' },
-  ];
+export const AUCTION_SALE_KIND_OPTIONS = [
+  { value: 'online', label: 'Online', tone: 'primary' },
+  { value: 'room', label: 'In the room', tone: 'neutral' },
+  { value: 'both', label: 'Room and online', tone: 'success' },
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `auctionSaleOption(AUCTION_SALE_STATUSES, auctionSale.status)`. */
-export function auctionSaleOption<Value extends string>(
-  options: readonly AuctionSaleOption<Value>[],
-  value: Value,
-): AuctionSaleOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type AuctionSaleKind = ChoiceIn<typeof AUCTION_SALE_KIND_OPTIONS>;

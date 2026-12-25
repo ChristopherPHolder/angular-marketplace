@@ -1,19 +1,17 @@
-<div class="highlight">
-  <span class="line muted">
-    {{ case().number }}
-    @if (case().assigneeName) {
-      · {{ case().assigneeName }}
-    }
-  </span>
-  @if (case().satisfaction; as satisfaction) {
-    <ds-rating
-      [value]="satisfaction"
-      [label]="'{rating} out of 5 stars' | text: { rating: satisfaction }"
-    />
-  } @else if (case().answerBy) {
-    <span class="line warn"
-      ><ds-icon name="clock" [size]="18" />
-      {{ 'Answer until {day}' | text: { day: (case().answerBy | date) } }}</span
-    >
+<span class="line muted">
+  {{ case().number }}
+  @if (case().assigneeName) {
+    · {{ case().assigneeName }}
   }
-</div>
+</span>
+@if (case().satisfaction; as satisfaction) {
+  <ds-rating
+    [value]="satisfaction"
+    [label]="'{rating} out of 5 stars' | text: { rating: satisfaction }"
+  />
+} @else if (case().answerBy) {
+  <span class="line warn"
+    ><ds-icon name="clock" [size]="18" />
+    {{ 'Answer until {day}' | text: { day: (case().answerBy | date) } }}</span
+  >
+}

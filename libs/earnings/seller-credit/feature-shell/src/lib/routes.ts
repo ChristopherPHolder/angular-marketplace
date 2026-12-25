@@ -1,45 +1,86 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SellerCreditStore } from '@marketplace/earnings/seller-credit/data-access';
+import { PAYOUT_VIEWS } from '@marketplace/entities/payout/ui';
 
-/**
- * Money before the sale.
- * Only for people with `earnings.seller-credit.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Money before the sale. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('earnings/seller-credit'),
-      permissionGuard('earnings.seller-credit.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Seller credit',
-        resolve: { page: pageLayout('earnings/seller-credit/seller-credit') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/earnings/seller-credit/feature-seller-credit'
-            )
-          ).SellerCreditPage,
-      },
-      {
-        path: 'credit-application',
-        title: 'Credit application',
-        resolve: {
-          page: pageLayout('earnings/seller-credit/credit-application'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/earnings/seller-credit/feature-credit-application'
-            )
-          ).CreditApplicationPage,
-      },
-    ],
+    domain: 'earnings/seller-credit',
+    access: 'permission',
+    store: SellerCreditStore,
+    views: PAYOUT_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'seller-credit',
+      title: 'Seller credit',
+      intro: 'Buy stock now, and pay it back with your sales.',
+      notes: [
+        {
+          heading: 'What it costs',
+          text: 'One fixed fee, known before you take it. No interest, no due date. We keep a tenth of each sale until it is paid back.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'credit-application',
+      title: 'Credit application',
+      intro: 'You see the full price before you say yes.',
+      submit: 'Ask for the credit',
+      done: 'We answer within a day.',
+      steps: [
+        {
+          name: 'How much',
+          schema: {
+            fields: [
+              {
+                name: 'amount',
+                label: 'Amount',
+                type: 'number',
+                required: true,
+                min: 500,
+                max: 50000,
+              },
+              {
+                name: 'whatFor',
+                label: 'What for',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Stock',
+                  'Equipment',
+                  'Ads',
+                  'Something else',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Back',
+          schema: {
+            fields: [
+              {
+                name: 'shareEachSale',
+                label: 'Share of each sale in percent',
+                type: 'number',
+                required: true,
+                min: 5,
+                max: 30,
+              },
+              {
+                name: 'iAmAllowed',
+                label: 'I am allowed to sign for the shop',
+                type: 'yes-no',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

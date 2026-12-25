@@ -1,39 +1,33 @@
 import { Component, computed, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import {
   injectPreferences,
   injectWidget,
 } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SeenListings } from '@marketplace/discovery/recommendations/data-access';
 import { ListingCollection } from '@marketplace/entities/listing/ui';
 import {
   RecentlyViewedOptions,
   readRecentlyViewedOptions,
 } from '../recently-viewed-options';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 
 /** What somebody looked at before, in case it was the right one after all. */
 @Component({
   selector: 'discovery-recently-viewed-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    ListingCollection,
-    LoadingState,
-    TextPipe,
-  ],
-  template: `@if (listings.hasValue()) {
-      @if (!shown().length) {
-        <ds-empty-state
-          [heading]="'What you open shows up here' | text"
-          [level]="3"
-        />
-      } @else {
-        @if (!label) {
-          <h2>{{ options.title | text }}</h2>
-        }
+  imports: [ListingCollection, TextPipe, WidgetFrame],
+  template: `
+    <core-widget-frame
+      [of]="listings"
+      [heading]="label ? '' : options.title"
+      [isEmpty]="!shown().length"
+      empty="What you open shows up here"
+      [whenEmpty]="options.whenEmpty"
+      failure="We couldn’t load the listings"
+      like="tile"
+      [count]="4"
+    >
+      <ng-template>
         @if (options.howMany === 'ask') {
           <label class="how-many">
             {{ 'How many' | text }}
@@ -51,21 +45,14 @@ import {
           [card]="options.card === 'simple' ? 'minimal' : undefined"
           [label]="options.title | text"
           link="listing/details"
-          [listings]="shown()"
+          [all]="shown()"
         />
-      }
-    } @else if (listings.error()) {
-      <core-error-message
-        message="We couldn’t load the listings"
-        (retry)="listings.reload()"
-      />
-    } @else {
-      <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
-    }`,
+      </ng-template>
+    </core-widget-frame>
+  `,
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
@@ -79,9 +66,6 @@ import {
       color: var(--color-text-muted);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((listings.hasValue() && !shown().length))`,
-  },
 })
 export class RecentlyViewedWidget {
   private readonly widget = injectWidget<RecentlyViewedOptions>();

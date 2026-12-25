@@ -3,12 +3,11 @@ import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 
 import { Report } from '@marketplace/entities/report/model';
 
-/** What people look for in a report. Every larger view has it in it. */
+/** What people look for in a report. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-report-highlight',
   imports: [NumberPipe, TextPipe],
   templateUrl: './report-highlight.html',
-  styleUrl: './report-highlight.scss',
 })
 export class ReportHighlight {
   readonly report = input.required<Report>();

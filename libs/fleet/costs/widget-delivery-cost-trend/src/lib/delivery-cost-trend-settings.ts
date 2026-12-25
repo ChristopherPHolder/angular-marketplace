@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readDeliveryCostTrendOptions } from './delivery-cost-trend-options';
 
 /** What the studio asks about “Delivery cost trend”. */
-export const deliverycosttrendSettings = widgetSettings(
+export const deliveryCostTrendSettings = widgetSettings(
   readDeliveryCostTrendOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

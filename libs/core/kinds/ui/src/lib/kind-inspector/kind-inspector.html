@@ -1,0 +1,36 @@
+<div role="tablist" [attr.aria-label]="'More about it' | text">
+  @for (option of ways(); track option.name) {
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="way() === option.name"
+      (click)="way.set(option.name)"
+    >
+      {{ option.label | text }}
+    </button>
+  }
+  @if (way()) {
+    <button type="button" (click)="way.set('')">{{ 'Close' | text }}</button>
+  }
+</div>
+@switch (way()) {
+  @case ('detail-panel') {
+    <core-kind-detail-panel [kind]="kind()" [one]="one()" />
+  }
+  @case ('print-sheet') {
+    <core-kind-print-sheet [kind]="kind()" [one]="one()" />
+  }
+  @case ('quick-edit') {
+    <core-kind-quick-edit
+      [kind]="kind()"
+      [one]="one()"
+      (saved)="saved.emit($event)"
+    />
+  }
+  @case ('activity') {
+    <core-kind-activity [kind]="kind()" [one]="one()" />
+  }
+  @case ('flow') {
+    <core-kind-flow [kind]="kind()" [one]="one()" />
+  }
+}

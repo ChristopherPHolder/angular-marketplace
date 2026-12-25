@@ -40,7 +40,7 @@ describe(CategoriesStore, () => {
     await expect
       .poll(() => store.below('shoes').map(({ id }) => id))
       .toEqual(['trail', 'running']);
-    expect(repository.getCategories()).toHaveLength(4);
+    expect(repository.all()).toHaveLength(4);
   });
 
   it('hides a new one until it is ready', async () => {
@@ -74,7 +74,7 @@ describe(CategoriesStore, () => {
       providers: [provideMarketsFakes(), provideCategoryRepositoryFake()],
     });
     const repository = TestBed.inject(CategoryRepositoryFake);
-    repository.setCategories(categories);
+    repository.set(categories);
     const store = TestBed.inject(CategoriesStore);
     await expect.poll(() => store.isLoaded()).toBe(true);
     return { store, repository };

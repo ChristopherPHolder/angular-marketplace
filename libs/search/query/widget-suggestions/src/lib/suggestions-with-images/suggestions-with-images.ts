@@ -1,19 +1,20 @@
 import { Component, input } from '@angular/core';
+import { KindTile } from '@marketplace/core/kinds/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
-import { Category } from '@marketplace/entities/category/model';
-import { CategoryTile } from '@marketplace/entities/category/ui';
+import { Category, CATEGORY_KIND } from '@marketplace/entities/category/model';
 
 /** With pictures, for people who recognise faster than they read. */
 @Component({
   selector: 'search-suggestions-with-images',
-  imports: [CategoryTile, Icon, Link, MarketLink],
+  imports: [Icon, KindTile, Link, MarketLink],
   template: `<ul class="pictures">
       @for (category of categories(); track category.id) {
         <li>
-          <entity-category-tile
-            [category]="category"
+          <core-kind-tile
+            [kind]="categoryKind"
+            [one]="category"
             [link]="'discovery/categories/category/' + category.id"
           />
         </li>
@@ -52,6 +53,7 @@ import { CategoryTile } from '@marketplace/entities/category/ui';
   `,
 })
 export class SuggestionsWithImages {
+  protected readonly categoryKind = CATEGORY_KIND;
   readonly words = input.required<readonly string[]>();
   readonly categories = input.required<readonly Category[]>();
 }

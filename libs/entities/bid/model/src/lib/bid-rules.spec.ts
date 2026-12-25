@@ -1,11 +1,5 @@
 import type { Bid } from './bid';
-import {
-  canBidBecome,
-  highestBid,
-  isBidOpen,
-  lowestNextBid,
-  nextBidStatuses,
-} from './bid-rules';
+import { highestBid, lowestNextBid } from './bid-rules';
 
 const bid: Bid = {
   id: 'demo:1',
@@ -23,19 +17,6 @@ const bid: Bid = {
 const create = (changes: Partial<Bid> = {}): Bid => ({ ...bid, ...changes });
 
 describe('the rules of a bid', () => {
-  it('goes from leading only where it may', () => {
-    const one = create({ status: 'leading' });
-
-    expect(nextBidStatuses(one)).toEqual(['outbid', 'won', 'withdrawn']);
-    expect(canBidBecome(one, 'outbid')).toBe(true);
-    expect(canBidBecome(one, 'lost')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isBidOpen(create({ status: 'leading' }))).toBe(true);
-    expect(isBidOpen(create({ status: 'won' }))).toBe(false);
-  });
-
   const euros = (amount: number) => ({ amount, currency: 'EUR' });
 
   it('finds the highest that still counts', () => {

@@ -51,11 +51,11 @@ describe(ReportedStore, () => {
 
     await store.decide(theCase(reports), 'take-down', 'It may not be sold.');
 
-    expect(listings.getListings()).toMatchObject([{ status: 'rejected' }]);
+    expect(listings.all()).toMatchObject([{ status: 'rejected' }]);
     await expect(
       histories.of({ entities: 'listings', id: LISTING.id }),
     ).resolves.toMatchObject([{ kind: 'said', text: 'It may not be sold.' }]);
-    expect(reports.getAbuseReports()).toMatchObject([
+    expect(reports.all()).toMatchObject([
       { status: 'action-taken', handledById: 'demo:3' },
       { status: 'action-taken', handledById: 'demo:3' },
     ]);
@@ -73,7 +73,7 @@ describe(ReportedStore, () => {
 
     await store.decide(theCase(reports), 'block');
 
-    expect(people.getUsers()).toMatchObject([{ status: 'blocked' }]);
+    expect(people.all()).toMatchObject([{ status: 'blocked' }]);
   });
 
   it('leaves everything else alone when nothing is wrong', async () => {
@@ -83,8 +83,8 @@ describe(ReportedStore, () => {
 
     await store.dismiss([theCase(reports)]);
 
-    expect(reports.getAbuseReports()).toMatchObject([{ status: 'dismissed' }]);
-    expect(listings.getListings()).toEqual([LISTING]);
+    expect(reports.all()).toMatchObject([{ status: 'dismissed' }]);
+    expect(listings.all()).toEqual([LISTING]);
   });
 
   it('gives a case to whoever takes it', async () => {
@@ -94,7 +94,7 @@ describe(ReportedStore, () => {
 
     await store.take(theCase(reports));
 
-    expect(reports.getAbuseReports()).toMatchObject([
+    expect(reports.all()).toMatchObject([
       { status: 'investigating', handledById: 'demo:3' },
     ]);
   });
@@ -119,7 +119,7 @@ describe(ReportedStore, () => {
   }
 
   const theCase = (reports: AbuseReportRepositoryFake): ReportCase =>
-    toReportCases(reports.getAbuseReports())[0];
+    toReportCases(reports.all())[0];
 });
 
 const about = (listingId: string, changes: Partial<AbuseReport>) =>

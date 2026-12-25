@@ -28,7 +28,6 @@ export const insights: Words = {
   'Clicks from search': 'Klicks aus der Suche',
   'Clicks per 100': 'Klicks pro 100',
   'Compare with similar sellers': 'Vergleich mit ähnlichen Anbietern',
-  'Counted in: any': 'Gezählt in: egal',
   'Create an alert': 'Hinweis einrichten',
   Customers: 'Kunden',
   'Demand forecast': 'Nachfrage in den nächsten Wochen',
@@ -71,12 +70,7 @@ export const insights: Words = {
   'Listing visibility': 'Sichtbarkeit der Angebote',
   'Listings with six pictures or more are opened twice as often.':
     'Angebote mit sechs oder mehr Bildern werden doppelt so oft geöffnet.',
-  'New numbers show up here by themselves.':
-    'Neue Zahlen erscheinen hier von selbst.',
-  'New people show up here by themselves.':
-    'Neue Leute erscheinen hier von selbst.',
   'No numbers yet': 'Noch keine Zahlen',
-  'No people yet': 'Noch niemand',
   'Nobody has bought anything on these days':
     'An diesen Tagen hat niemand etwas gekauft',
   'Nobody has found you by searching yet':
@@ -87,7 +81,6 @@ export const insights: Words = {
   'Now: highest first': 'Jetzt: höchste zuerst',
   Numbers: 'Zahlen',
   'On my phone': 'Auf mein Handy',
-  'Orders by step': 'Bestellungen je Schritt',
   'Orders from ads': 'Bestellungen durch Werbung',
   'Orders per 100 views': 'Bestellungen pro 100 Aufrufe',
   'Paid back': 'Zurückgezahlt',
@@ -95,7 +88,6 @@ export const insights: Words = {
     'Gelesen werden die ersten fünf Wörter eines Titels. Farben und Lob können warten.',
   'Price against others': 'Preis im Vergleich',
   'Price position': 'Ihre Preise im Vergleich',
-  'Purchases: highest first': 'Käufe: meiste zuerst',
   'Put in a bag': 'In den Warenkorb gelegt',
   'Quite sure for two weeks, a good guess for six. Weather and holidays are in it.':
     'Für zwei Wochen recht sicher, für sechs gut geschätzt. Wetter und Feiertage sind eingerechnet.',
@@ -111,6 +103,7 @@ export const insights: Words = {
   'Search term': 'Suchbegriff',
   'Search terms': 'Suchbegriffe',
   Searches: 'Suchen',
+  'Searches without a result': 'Suchen ohne Ergebnis',
   'Seconds on a page': 'Sekunden pro Seite',
   'Sellers who answer within a few hours stand higher up.':
     'Wer innerhalb weniger Stunden antwortet, steht weiter oben.',
@@ -120,19 +113,16 @@ export const insights: Words = {
   'Show it from every side': 'Von allen Seiten zeigen',
   'Something changed': 'Etwas hat sich geändert',
   'Spent on ads': 'Für Werbung ausgegeben',
-  'Status: any': 'Status: egal',
   Step: 'Schritt',
   'Step by step': 'Schritt für Schritt',
+  'Tell me': 'Sagen Sie mir Bescheid',
   'Tell us which number matters, and when to speak up.':
     'Sagen Sie uns, welche Zahl zählt und wann wir uns melden sollen.',
   'There is room to grow': 'Da ist noch Luft nach oben',
   'They came back. Say thank you.': 'Sie sind wiedergekommen. Sagen Sie danke.',
   'Times shown': 'Gezeigt',
-  'Times shown by place': 'Gezeigt, nach Ort',
   'To be seen more': 'Damit Sie öfter gesehen werden',
-  'Topic: any': 'Thema: egal',
   'Traffic sources': 'Woher Besucher kommen',
-  'Views by source': 'Aufrufe nach Herkunft',
   Visibility: 'Sichtbarkeit',
   Visitors: 'Besucher',
   Visits: 'Besuche',
@@ -177,8 +167,6 @@ export const insights: Words = {
   'Your prices, when 100 is usual': 'Ihre Preise, wenn 100 üblich ist',
   'Your score': 'Ihr Ergebnis',
   numbers: 'Zahlen',
-  '{count} days, compared with as many before':
-    '{count} Tage, verglichen mit ebenso vielen davor',
   'Ad contribution': 'Beitrag der Werbung',
   'Being told when a number moves.':
     'Benachrichtigt werden, wenn sich eine Zahl bewegt.',

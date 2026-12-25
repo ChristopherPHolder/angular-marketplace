@@ -1,18 +1,22 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { MediaStore } from '@marketplace/listing/media/data-access';
+import { MEDIA_ASSET_VIEWS } from '@marketplace/entities/media-asset/ui';
 
-/**
- * Pictures, videos and all-round views.
- * Every market has these pages.
- */
-export const routes: Routes = [
+/** Pictures, videos and all-round views. */
+export const routes = pagesOf(
   {
-    path: '',
-    pathMatch: 'full',
-    title: 'Full-screen gallery',
-    resolve: { page: pageLayout('listing/media/full-screen-gallery') },
-    loadComponent: async () =>
-      (await import('@marketplace/listing/media/feature-full-screen-gallery'))
-        .FullScreenGalleryPage,
+    domain: 'listing/media',
+    isAlwaysOn: true,
+    store: MediaStore,
+    views: MEDIA_ASSET_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'full-screen-gallery',
+      title: 'Full-screen gallery',
+      intro: 'Every picture and video, as large as your screen.',
+    },
+  ],
+);

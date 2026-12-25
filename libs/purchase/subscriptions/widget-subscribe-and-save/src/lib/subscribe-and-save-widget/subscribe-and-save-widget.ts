@@ -1,42 +1,27 @@
 import { Component, computed, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
+import {
+  OfferedPlan,
+  PlanColumns,
+  PlanTable,
+} from '@marketplace/core/catalog/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SubscriptionsStore } from '@marketplace/purchase/subscriptions/data-access';
-import { SubscribeAndSaveColumns } from '../subscribe-and-save-columns/subscribe-and-save-columns';
 import {
   SubscribeAndSaveOptions,
   readSubscribeAndSaveOptions,
 } from '../subscribe-and-save-options';
-import { SubscribeAndSavePlan } from '../subscribe-and-save-plan';
-import { SubscribeAndSaveTable } from '../subscribe-and-save-table/subscribe-and-save-table';
 
 /** For what people buy again and again: cheaper when it comes by itself. */
 @Component({
   selector: 'purchase-subscribe-and-save-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    SubscribeAndSaveColumns,
-    SubscribeAndSaveTable,
-    TextPipe,
-  ],
+  imports: [PlanColumns, PlanTable, WidgetFrame],
   templateUrl: './subscribe-and-save-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
 export class SubscribeAndSaveWidget {
   private readonly widget = injectWidget<SubscribeAndSaveOptions>();
@@ -46,7 +31,7 @@ export class SubscribeAndSaveWidget {
   protected readonly design = this.widget.design ?? 'columns';
   protected readonly options = readSubscribeAndSaveOptions(this.widget.options);
   protected readonly listing = this.store.listing(() => this.listingId);
-  protected readonly plans = computed((): readonly SubscribeAndSavePlan[] => {
+  protected readonly plans = computed((): readonly OfferedPlan[] => {
     const amount = this.listing.hasValue()
       ? (this.listing.value()?.price.amount ?? 0)
       : 0;

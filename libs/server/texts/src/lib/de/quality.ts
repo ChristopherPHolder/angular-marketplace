@@ -14,12 +14,18 @@ export const quality: Words = {
   Defects: 'Mängel',
   'Every report is done': 'Alle Berichte sind fertig',
   'Every supplier does well': 'Alle Lieferanten schneiden gut ab',
+  Guidelines: 'Richtlinien',
+  Investigation: 'Untersuchung',
   'Low scores': 'Niedrige Bewertungen',
   'Next audit report': 'Nächster Auditbericht',
+  'Open the photo guideline': 'Fotorichtlinie öffnen',
+  'Open under the lens': 'Genauer ansehen',
   'Plan a supplier audit': 'Lieferantenaudit planen',
   'Plan the audit': 'Audit planen',
   'Quality system': 'Qualitätssystem',
   'Record audit findings': 'Auditfeststellungen erfassen',
+  Rejection: 'Ablehnung',
+  Sampling: 'Stichproben',
   'Save the findings': 'Feststellungen speichern',
   'Score out of 100': 'Punktzahl von 100',
   'Scores across suppliers.': 'Bewertungen über Lieferanten hinweg.',
@@ -69,10 +75,8 @@ export const quality: Words = {
   'Give incoming goods a number you can follow.':
     'Geben Sie eingehender Ware eine Nummer, die Sie verfolgen können.',
   'Item it holds': 'Enthaltener Artikel',
-  'More stock movements': 'Mehr Lagerbewegungen',
   'Movements of batches in and out.': 'Chargenbewegungen rein und raus.',
   'No batch moves': 'Keine Chargenbewegungen',
-  'No stock movements yet': 'Noch keine Lagerbewegungen',
   'Nothing is in quarantine': 'Nichts in Quarantäne',
   'Nothing was traced': 'Nichts wurde zurückverfolgt',
   'Planned movements': 'Geplante Bewegungen',
@@ -91,8 +95,6 @@ export const quality: Words = {
   'Trace one batch a month, before you have to do it in a hurry.':
     'Verfolgen Sie eine Charge im Monat zurück, bevor Sie es in Eile tun müssen.',
   'Units traced by kind': 'Zurückverfolgte Einheiten nach Art',
-  'We couldn’t load the stock movements':
-    'Die Lagerbewegungen konnten nicht geladen werden',
   'Which shops and buyers a batch reached.':
     'Welche Shops und Käufer eine Charge erreicht hat.',
   'A sudden rise': 'Ein plötzlicher Anstieg',
@@ -200,8 +202,6 @@ export const quality: Words = {
   'The hold area is empty': 'Der Sperrbereich ist leer',
   'The supplier will be told.': 'Der Lieferant wird informiert.',
   'Want replacement': 'Ersatz gewünscht',
-  'What came and what the checks showed.':
-    'Was kam und was die Prüfungen ergaben.',
   'Categories to cover': 'Abzudeckende Kategorien',
   'Children’s things and electrics first. Plain cloth can wait.':
     'Kindersachen und Elektrisches zuerst. Schlichter Stoff kann warten.',
@@ -256,8 +256,6 @@ export const quality: Words = {
   'The lab has your request.': 'Das Labor hat Ihre Anfrage.',
   'The result is added.': 'Das Ergebnis ist hinzugefügt.',
   'Upload a test result': 'Testergebnis hochladen',
-  'What was tested, against what, with which result.':
-    'Was wurde wogegen getestet und mit welchem Ergebnis.',
   'Cases of goods out of specification.':
     'Fälle von Ware außerhalb der Spezifikation.',
   'Decide what to do with stock':
@@ -266,8 +264,6 @@ export const quality: Words = {
   'Defects by area': 'Fehler nach Bereich',
   'Fix the top three': 'Beheben Sie die Top drei',
   'It is logged and held.': 'Erfasst und zurückgehalten.',
-  'New incidents show up here by themselves.':
-    'Neue Vorfälle erscheinen hier von selbst.',
   'No defect was found': 'Kein Fehler gefunden',
   Nonconformities: 'Abweichungen',
   Nonconformity: 'Abweichung',
@@ -300,8 +296,6 @@ export const quality: Words = {
   'How many pictures meet the rules.': 'Wie viele Bilder die Regeln erfüllen.',
   'Listing or picture name': 'Name des Angebots oder Bildes',
   'More sides': 'Mehr Seiten',
-  'New files show up here by themselves.':
-    'Neue Dateien erscheinen hier von selbst.',
   'No photo is waiting': 'Kein Foto wartet',
   'Photo compliance': 'Foto-Konformität',
   'Photo review': 'Foto prüfen',
@@ -316,8 +310,6 @@ export const quality: Words = {
   'Smallest width in pixels': 'Mindestbreite in Pixeln',
   'The guidelines are saved.': 'Die Richtlinien sind gespeichert.',
   'The photo guideline': 'Die Fotorichtlinie',
-  'The picture and what is wrong or right.':
-    'Das Bild und was daran falsch oder richtig ist.',
   'The seller is asked.': 'Der Verkäufer wird gefragt.',
   'There is no guideline': 'Es gibt keine Richtlinie',
   'What a good product picture looks like here.':

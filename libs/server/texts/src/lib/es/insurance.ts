@@ -2,6 +2,7 @@ import { Words } from '../words';
 
 /** What the area `insurance` says, in Spanish. */
 export const insurance: Words = {
+  'acted on': 'con medidas',
   'Assessments due': 'Peritajes pendientes',
   Assessor: 'Perito',
   'Assessor turnaround': 'Plazo de los peritos',
@@ -9,18 +10,29 @@ export const insurance: Words = {
   'Available assessors': 'Peritos disponibles',
   'By video': 'Por vídeo',
   'Claim number': 'Número de siniestro',
+  Commission: 'Comisión',
   'Days from job to report.': 'Días desde el encargo hasta el informe.',
   'Estimated damage': 'Daño estimado',
+  Exclusions: 'Exclusiones',
   'From pictures': 'A partir de fotos',
+  Holders: 'Titulares',
   'Loss assessor': 'Perito de seguros',
   'Loss assessors': 'Peritos de seguros',
   'No assessors yet': 'Aún no hay peritos',
+  'not accepted': 'no aceptado',
+  'not acted on': 'sin medidas',
+  'not active': 'sin activar',
   'On site': 'In situ',
+  'Open the check': 'Abrir la comprobación',
+  'Open the contract': 'Abrir el contrato',
+  'Open the cover': 'Abrir la cobertura',
+  'Open the product': 'Abrir el producto',
   'Send the right eyes to the damage.':
     'Envía a los ojos adecuados a ver el daño.',
   'Signs of prior damage': 'Indicios de daños previos',
   Submit: 'Enviar',
   'Submit an assessment': 'Enviar un peritaje',
+  'taken on': 'asumido',
   'The assessor has the job.': 'El perito tiene el encargo.',
   'The report is on the claim.': 'El informe está en el siniestro.',
   Visit: 'Visita',
@@ -47,7 +59,6 @@ export const insurance: Words = {
   'Cover numbers': 'Números de cobertura',
   'Everything was sent': 'Todo se ha enviado',
   'Issue a certificate': 'Emitir un certificado',
-  'More certificates': 'Más certificados',
   'No certificates yet': 'Aún no hay certificados',
   'Ready to download': 'Listo para descargar',
   Reissue: 'Reemitir',
@@ -56,8 +67,6 @@ export const insurance: Words = {
   'Sent, opened and bounced.': 'Enviados, abiertos y rebotados.',
   'The certificate is sent to the holder.':
     'El certificado se envía al titular.',
-  'The holder, the dates and the document.':
-    'El titular, las fechas y el documento.',
   'Unsent certificates': 'Certificados sin enviar',
   'Void the old one': 'Anular el anterior',
   'Wrong name': 'Nombre incorrecto',
@@ -73,7 +82,6 @@ export const insurance: Words = {
   'Estimated cost': 'Coste estimado',
   'Final settlement': 'Liquidación final',
   Loss: 'Siniestro',
-  'More claims': 'Más siniestros',
   'New losses': 'Nuevos siniestros',
   'No claim is waiting': 'No hay siniestros en espera',
   'No claims yet': 'Aún no hay siniestros',
@@ -138,9 +146,6 @@ export const insurance: Words = {
   'Insurance overview': 'Resumen de seguros',
   Insured: 'Asegurado',
   'Issue a cover': 'Emitir una cobertura',
-  'More covers': 'Más coberturas',
-  'New covers show up here by themselves.':
-    'Las nuevas coberturas aparecen aquí solas.',
   'No claim is open': 'No hay siniestros abiertos',
   'No covers yet': 'Aún no hay coberturas',
   'No premiums yet': 'Aún no hay primas',
@@ -150,9 +155,6 @@ export const insurance: Words = {
   'The cover starts on the day chosen.': 'La cobertura empieza el día elegido.',
   'The covers end and refunds are prepared.':
     'Las coberturas terminan y se preparan los reembolsos.',
-  'We couldn’t load the covers': 'No hemos podido cargar las coberturas',
-  'Who is covered, for what and at what price.':
-    'Quién está cubierto, de qué y a qué precio.',
   'Add an insurer': 'Añadir una aseguradora',
   'Agree a commission': 'Acordar una comisión',
   Business: 'Negocio',
@@ -176,8 +178,6 @@ export const insurance: Words = {
   'The insurer gets our terms.': 'La aseguradora recibe nuestras condiciones.',
   'The rate applies to new covers.':
     'La tarifa se aplica a las nuevas coberturas.',
-  'Amount, due day and payment history.':
-    'Importe, día de vencimiento e historial de pagos.',
   'Arrange instalments': 'Acordar pago a plazos',
   'Arrange them': 'Acordarlo',
   'Charge a premium': 'Cobrar una prima',
@@ -326,8 +326,6 @@ export const insurance: Words = {
   'Renewed, lapsed and why.': 'Renovadas, caducadas y por qué.',
   'Send a renewal offer': 'Enviar una oferta de renovación',
   'The holder has the offer.': 'El titular ya tiene la oferta.',
-  'The old terms beside the new.':
-    'Las condiciones antiguas junto a las nuevas.',
   'What ends soon, and who hasn’t answered.':
     'Lo que termina pronto y quién no ha respondido.',
   'Adjust a reserve': 'Ajustar una reserva',
@@ -355,8 +353,6 @@ export const insurance: Words = {
     'Los siniestros abiertos aumentan. Comprueba que las reservas sean suficientes.',
   'Reserve development': 'Evolución de las reservas',
   'Settlement talks': 'Negociaciones de liquidación',
-  'The estimate, its changes and what was paid.':
-    'La estimación, sus cambios y lo pagado.',
   'The period is locked.': 'El periodo está bloqueado.',
   'The reserve is updated and logged.':
     'La reserva se ha actualizado y registrado.',

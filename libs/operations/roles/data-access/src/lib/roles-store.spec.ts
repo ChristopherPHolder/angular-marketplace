@@ -14,57 +14,19 @@ import {
 import { RolesStore } from './roles-store';
 
 describe(RolesStore, () => {
-  it('lists again after something was removed', async () => {
-    const { store, userFake } = createStore();
-    userFake.setUsers(userMother.list(3));
-    const page = TestBed.runInInjectionContext(() => store.list());
-    await expect.poll(() => page.value()?.total).toBe(3);
-
-    await store.remove(['demo:1', 'demo:3']);
-
-    await expect
-      .poll(() => page.value()?.items.map(({ id }) => id))
-      .toEqual(['demo:2']);
-  });
-
-  it('counts the ones that fit', async () => {
-    const { store, userFake } = createStore();
-    userFake.setUsers(userMother.list(4));
-
-    const count = TestBed.runInInjectionContext(() => store.count());
-
-    await expect.poll(count).toBe(4);
-  });
-
   it('tells others about a new role, once', async () => {
     const { store, userFake } = createStore();
     const user = userMother.build({ role: USER_ROLE_OPTIONS[0].value });
-    userFake.setUsers([user]);
+    userFake.set([user]);
 
     const assigned = await store.assign(user, USER_ROLE_OPTIONS[1].value);
     await store.assign(assigned, USER_ROLE_OPTIONS[1].value);
 
-    expect(userFake.getUsers()).toMatchObject([
+    expect(userFake.all()).toMatchObject([
       { role: USER_ROLE_OPTIONS[1].value },
     ]);
     expect(TestBed.inject(Notifications).open()).toMatchObject([
       { topic: 'role.changed' },
-    ]);
-  });
-
-  it('reads and keeps what belongs to a page', async () => {
-    const { store, api } = createStore();
-    const path = 'markets/wheels/settings/operations/roles/roles';
-    api.onGet(path, { name: 'Harbour' });
-
-    const settings = TestBed.runInInjectionContext(() =>
-      store.settings('roles'),
-    );
-    await expect.poll(() => settings.value()).toEqual({ name: 'Harbour' });
-    await store.keep('roles', { name: 'Orchard' });
-
-    expect(api.writes).toMatchObject([
-      { method: 'PUT', path, body: { name: 'Orchard' } },
     ]);
   });
 

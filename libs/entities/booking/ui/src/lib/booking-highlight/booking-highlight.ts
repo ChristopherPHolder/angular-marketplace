@@ -7,7 +7,7 @@ import {
 import { Icon } from '@marketplace/design-system/icon';
 import { Booking, bookingNights } from '@marketplace/entities/booking/model';
 
-/** What people look for in a booking. Every larger view has it in it. */
+/** What people look for in a booking. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-booking-highlight',
   imports: [DatePipe, Icon, NumberPipe, TextPipe],

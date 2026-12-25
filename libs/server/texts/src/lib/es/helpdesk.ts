@@ -2,11 +2,13 @@ import { Words } from '../words';
 
 /** What the area `helpdesk` says, in Spanish. */
 export const helpdesk: Words = {
+  Agent: 'Agente',
   'Agent name': 'Nombre del agente',
   'Agent workload': 'Carga de los agentes',
   'Answers in numbers': 'Respuestas en cifras',
   'Bring a new colleague to the desk.':
     'Incorpora un nuevo compañero al servicio de atención.',
+  Callback: 'Devolución de llamada',
   'Count the hard tickets too. Ten quick answers can weigh less than one complaint.':
     'Cuenta también los tickets difíciles. Diez respuestas rápidas pueden pesar menos que una queja.',
   'Every form is used': 'Todos los formularios se usan',
@@ -15,6 +17,7 @@ export const helpdesk: Words = {
   'Everybody who works tickets, and whether they are on.':
     'Todos los que trabajan tickets y si están de turno.',
   'First queue': 'Primera cola',
+  Flag: 'Aviso',
   'Forms by state': 'Formularios por estado',
   'Forms not in use': 'Formularios sin usar',
   'Handles refunds': 'Gestiona reembolsos',
@@ -24,6 +27,10 @@ export const helpdesk: Words = {
   'Nobody is on duty': 'No hay nadie de turno',
   'Not a race': 'No es una carrera',
   'On duty': 'De turno',
+  'Open a reply worth using': 'Abrir una respuesta útil',
+  'Open known problem': 'Abrir el problema conocido',
+  'Open watched from the top': 'Abrir el caso en seguimiento',
+  Routing: 'Asignación',
   'Rules to check': 'Reglas por revisar',
   'Save the skills': 'Guardar las habilidades',
   'Say what each person can handle, so routing finds them.':
@@ -31,6 +38,7 @@ export const helpdesk: Words = {
   Score: 'Puntuación',
   'Send the invitation': 'Enviar la invitación',
   'Set agent skills': 'Definir las habilidades',
+  Skills: 'Habilidades',
   'Support agent': 'Agente de soporte',
   'Support agents': 'Agentes de soporte',
   'The invitation is sent.': 'La invitación se ha enviado.',
@@ -63,8 +71,6 @@ export const helpdesk: Words = {
   'The callback is planned.': 'La devolución de llamada está planificada.',
   'There were no calls': 'No hubo llamadas',
   'When the phone rings most.': 'Cuándo suena más el teléfono.',
-  'Who called, about what, and what was agreed.':
-    'Quién llamó, sobre qué y qué se acordó.',
   'Who to call': 'A quién llamar',
   'Angry customer': 'Cliente enfadado',
   Assign: 'Asignar',
@@ -165,7 +171,6 @@ export const helpdesk: Words = {
   'Chats per agent': 'Chats por agente',
   'Chats wrapped up': 'Chats cerrados',
   'Configure chat hours': 'Configurar el horario del chat',
-  'Everything written in one chat.': 'Todo lo escrito en un chat.',
   'How many chats run at once, hour by hour.':
     'Cuántos chats hay a la vez, hora a hora.',
   'No message was left': 'No se ha dejado ningún mensaje',
@@ -211,8 +216,6 @@ export const helpdesk: Words = {
   'Still true': 'Sigue vigente',
   'The folders are saved.': 'Las carpetas se han guardado.',
   'The reply is saved.': 'La respuesta se ha guardado.',
-  'The text, when to use it, and how often it was.':
-    'El texto, cuándo usarlo y cuántas veces se usó.',
   'Turn an answer you keep typing into one click.':
     'Convierte en un clic una respuesta que escribes una y otra vez.',
   'Which replies help, and which nobody picks.':
@@ -255,10 +258,8 @@ export const helpdesk: Words = {
     'Prestar un agente una tarde es más rápido que pasar tickets.',
   'Longest wait in hours': 'Espera más larga en horas',
   'Match the language of the customer': 'Coincidir con el idioma del cliente',
-  'More roles': 'Más funciones',
   'Move people, not tickets': 'Mueve personas, no tickets',
   'No case is open': 'No hay casos abiertos',
-  'No roles yet': 'Aún no hay funciones',
   'Queue balance': 'Equilibrio de las colas',
   'Queue name': 'Nombre de la cola',
   'Route by skill': 'Repartir por habilidades',
@@ -276,7 +277,6 @@ export const helpdesk: Words = {
   'There are no teams': 'No hay equipos',
   'Tickets per agent at once': 'Tickets por agente a la vez',
   'Waiting longest': 'Los que más llevan esperando',
-  'We couldn’t load the roles': 'No pudimos cargar las funciones',
   'Where cases pile up': 'Dónde se acumulan los casos',
   'Where work piles up and where hands are free.':
     'Dónde se acumula el trabajo y dónde sobran manos.',
@@ -377,7 +377,6 @@ export const helpdesk: Words = {
   'How often we kept our word.': 'Cuántas veces cumplimos nuestra palabra.',
   'No clock is paused': 'Ningún reloj está en pausa',
   'No clock is running': 'Ningún reloj está en marcha',
-  'No policies yet': 'Aún no hay políticas',
   'Open on Saturdays': 'Abierto los sábados',
   'Opens at': 'Abre a las',
   'Paused clocks': 'Relojes en pausa',

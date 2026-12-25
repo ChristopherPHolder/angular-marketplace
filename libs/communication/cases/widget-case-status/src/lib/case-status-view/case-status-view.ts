@@ -8,7 +8,6 @@ import {
   Case,
   CaseStatus,
 } from '@marketplace/entities/case/model';
-import { CaseTitlePipe } from '@marketplace/entities/case/ui';
 
 /** What happens now, in words. */
 const NEXT: Readonly<Partial<Record<CaseStatus, string>>> = {
@@ -20,9 +19,9 @@ const NEXT: Readonly<Partial<Record<CaseStatus, string>>> = {
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
   selector: 'communication-case-status-view',
-  imports: [CaseTitlePipe, Link, MarketLink, Moments, StatusWay, TextPipe],
+  imports: [Link, MarketLink, Moments, StatusWay, TextPipe],
   template: `<div class="head">
-      <strong>{{ one() | caseTitle }}</strong>
+      <strong>{{ one().subject }}</strong>
       <a dsLink [coreMarketLink]="'communication/cases/case/' + one().id">{{
         'See the case' | text
       }}</a>

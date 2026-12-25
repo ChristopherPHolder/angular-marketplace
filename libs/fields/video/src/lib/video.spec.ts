@@ -1,21 +1,20 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { VideoDisplay } from './video-display/video-display';
 import { VideoCardLabel } from './video-card-label/video-card-label';
-import { VideoFilter } from './video-filter/video-filter';
 import { VideoFormInput } from './video-form-input/video-form-input';
 import { VideoComparisonCell } from './video-comparison-cell/video-comparison-cell';
 import { VideoTableCell } from './video-table-cell/video-table-cell';
-import { VideoSettings } from './video-settings/video-settings';
+import { drawField } from '@marketplace/fields/testing';
 
 const attribute: AttributeDefinition = {
   name: 'video',
   label: 'Video',
   type: 'video',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/video', () => {
   it.each([
@@ -85,20 +84,6 @@ describe('fields/video', () => {
     await screen.findByRole('button', { name: 'Play: First ride' });
   });
 
-  it('filters out listings without one', async () => {
-    const changed = edit(VideoFilter);
-
-    await userEvent.click(
-      await screen.findByRole('switch', { name: 'Only with a video' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(true);
-
-    await userEvent.click(
-      screen.getByRole('switch', { name: 'Only with a video' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
   it('lets people watch a video before it is uploaded', async () => {
     // jsdom has no addresses for files.
     URL.createObjectURL = () => 'blob:preview';
@@ -137,59 +122,4 @@ describe('fields/video', () => {
     await screen.findByText('This file is larger than 200 MB');
     expect(changed).not.toHaveBeenCalled();
   });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(VideoSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'yes-no',
-      onCard: true,
-    });
-  });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

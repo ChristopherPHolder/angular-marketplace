@@ -1,41 +1,37 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HelpStore } from '@marketplace/communication/help/data-access';
+import { GUIDE_VIEWS } from '@marketplace/entities/guide/ui';
 
-/**
- * Answers without waiting.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Answers without waiting. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('communication/help')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Help home',
-        resolve: { page: pageLayout('communication/help/help-home') },
-        loadComponent: async () =>
-          (await import('@marketplace/communication/help/feature-help-home'))
-            .HelpHomePage,
-      },
-      {
-        path: 'help-topic/:id',
-        title: 'Help topic',
-        resolve: { page: pageLayout('communication/help/help-topic') },
-        loadComponent: async () =>
-          (await import('@marketplace/communication/help/feature-help-topic'))
-            .HelpTopicPage,
-      },
-      {
-        path: 'help-article/:id',
-        title: 'Help article',
-        resolve: { page: pageLayout('communication/help/help-article') },
-        loadComponent: async () =>
-          (await import('@marketplace/communication/help/feature-help-article'))
-            .HelpArticlePage,
-      },
-    ],
+    domain: 'communication/help',
+    store: HelpStore,
+    views: GUIDE_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'help-home',
+      title: 'Help home',
+      intro: 'Most answers are here already. If not, write to us.',
+      notes: [
+        {
+          heading: 'Asked most often',
+          text: 'Where is my order? How do I send something back? When do I get my money?',
+        },
+      ],
+    },
+    {
+      page: 'detail',
+      name: 'help-topic',
+      title: 'Help topic',
+    },
+    {
+      page: 'detail',
+      name: 'help-article',
+      title: 'Help article',
+    },
+  ],
+);

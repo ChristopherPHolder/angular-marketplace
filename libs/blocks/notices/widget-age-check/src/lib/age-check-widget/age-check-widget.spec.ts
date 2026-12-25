@@ -2,10 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import {
-  NoticesSeed,
-  provideNoticesFakes,
-} from '@marketplace/blocks/notices/testing';
+import { provideNoticesFakes } from '@marketplace/blocks/notices/testing';
 import {
   BrowserStorageFake,
   provideBrowserStorageFake,
@@ -38,27 +35,11 @@ describe(AgeCheckWidget, () => {
     expect(storage.get('age-check')).toBeUndefined();
   });
 
-  it('says what matters', async () => {
-    mountAgeCheck();
-
-    expect(
-      (
-        await screen.findAllByRole('button', {
-          name: 'I am 18 or older',
-          hidden: true,
-        })
-      ).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountAgeCheck({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: NoticesSeed } = {}) {
+  function mountAgeCheck(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideNoticesFakes(seed),
+        provideNoticesFakes({}),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
       ],

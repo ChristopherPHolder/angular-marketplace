@@ -1,11 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { CheckAnswer, QuickCheck } from '@marketplace/core/forms/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { LocationStore } from '@marketplace/listing/location/data-access';
 import { DistanceKnown } from '../distance-known';
 import { DistanceOptions, readDistanceOptions } from '../distance-options';
@@ -13,26 +11,17 @@ import { DistanceOptions, readDistanceOptions } from '../distance-options';
 /** Whether it can be brought or picked up where somebody lives. */
 @Component({
   selector: 'listing-distance-widget',
-  imports: [EmptyState, ErrorMessage, LoadingState, QuickCheck, TextPipe],
+  imports: [QuickCheck, TextPipe, WidgetFrame],
   templateUrl: './distance-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .view {
       display: block;
       max-inline-size: 40rem;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !known().length))`,
-  },
 })
 export class DistanceWidget {
   private readonly widget = injectWidget<DistanceOptions>();

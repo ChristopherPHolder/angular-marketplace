@@ -1,12 +1,10 @@
-<div class="highlight">
-  <address>
-    @for (line of lines(); track $index) {
-      <span>{{ line }}</span>
-    }
-  </address>
-  @if (address().preferred) {
-    <span class="line good"
-      ><ds-icon name="check" [size]="18" /> {{ 'Preferred' | text }}</span
-    >
+<address>
+  @for (line of lines(); track $index) {
+    <span>{{ line }}</span>
   }
-</div>
+</address>
+@if (address().preferred) {
+  <span class="line good"
+    ><ds-icon name="check" [size]="18" /> {{ 'Preferred' | text }}</span
+  >
+}

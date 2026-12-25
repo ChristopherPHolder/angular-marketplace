@@ -28,7 +28,7 @@ describe(ModerationStore, () => {
 
     await store.decide(LISTING, { value: 'rejected', words: 'Add pictures.' });
 
-    expect(listings.getListings()[0].status).toBe('rejected');
+    expect(listings.all()[0].status).toBe('rejected');
     expect(histories.entriesOf(HISTORY)).toMatchObject([
       { kind: 'said', text: 'Add pictures.' },
     ]);
@@ -72,10 +72,10 @@ describe(ModerationStore, () => {
       held.hold(LISTING, { value: 'live' });
       expect(held.done()).toMatchObject([{ value: 'live' }]);
       await vi.advanceTimersByTimeAsync(3000);
-      expect(listings.getListings()[0].status).toBe('review');
+      expect(listings.all()[0].status).toBe('review');
 
       await vi.advanceTimersByTimeAsync(4000);
-      expect(listings.getListings()[0].status).toBe('live');
+      expect(listings.all()[0].status).toBe('live');
       expect(held.latest()).toBeUndefined();
     });
 
@@ -86,7 +86,7 @@ describe(ModerationStore, () => {
       expect(held.takeBack()).toBe(LISTING);
       await vi.advanceTimersByTimeAsync(10_000);
 
-      expect(listings.getListings()[0].status).toBe('review');
+      expect(listings.all()[0].status).toBe('review');
       expect(held.done()).toEqual([]);
     });
 
@@ -97,7 +97,7 @@ describe(ModerationStore, () => {
       held.hold(listingMother.build({ id: 'demo:9' }), { value: 'live' });
       await vi.advanceTimersByTimeAsync(0);
 
-      expect(listings.getListings()[0].status).toBe('live');
+      expect(listings.all()[0].status).toBe('live');
       expect(held.done()).toHaveLength(2);
     });
 
@@ -108,7 +108,7 @@ describe(ModerationStore, () => {
       TestBed.resetTestingModule();
       await vi.advanceTimersByTimeAsync(0);
 
-      expect(listings.getListings()[0].status).toBe('live');
+      expect(listings.all()[0].status).toBe('live');
     });
 
     it('says when one did not arrive', async () => {

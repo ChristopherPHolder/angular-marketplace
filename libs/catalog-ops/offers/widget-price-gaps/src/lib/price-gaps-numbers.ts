@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface PriceGapsNumbers {
   readonly ours: number;
@@ -32,6 +32,11 @@ export const PRICE_GAPS_FIELDS: readonly PlayedNumber<
     max: 100000,
     step: 1,
   },
+];
+
+export const PRICE_GAPS_OUTCOMES: readonly Outcome<keyof PriceGapsResult>[] = [
+  { name: 'gap', label: 'Gap', unit: 'money' },
+  { name: 'share', label: 'Gap in percent' },
 ];
 
 /** Works out what the numbers come to. */

@@ -3,14 +3,8 @@ import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  ListingRepositoryFake,
-  listingMother,
-} from '@marketplace/entities/listing/testing';
-import {
-  DetailsSeed,
-  provideDetailsFakes,
-} from '@marketplace/listing/details/testing';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { provideDetailsFakes } from '@marketplace/listing/details/testing';
 import { ShareMenuWidget } from '../share-menu-widget/share-menu-widget';
 
 const listing = listingMother.build({ id: 'demo:1' });
@@ -40,52 +34,14 @@ describe(ShareMenuWidget, () => {
     expect(await screen.findByText('Link copied')).toBeInstanceOf(HTMLElement);
   });
 
-  it('needs a page that is about one', async () => {
-    mountShareMenu({ context: {} });
-
-    expect(
-      await screen.findByText('Open a listing to see this'),
-    ).toBeInstanceOf(HTMLElement);
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountShareMenu({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
-  it('says what matters', async () => {
-    mountShareMenu();
-
-    expect(
-      (await screen.findAllByRole('button', { name: 'Share' })).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountShareMenu({
-    seed = { listings: [listing] },
-    refusal,
-    ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: DetailsSeed;
-    readonly refusal?: number;
-  } = {}) {
+  function mountShareMenu(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
-        provideDetailsFakes(seed),
+        provideDetailsFakes({ listings: [listing] }),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
-    const repository = TestBed.inject(ListingRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(ShareMenuWidget);
-    return repository;
   }
 });

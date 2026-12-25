@@ -1,4 +1,4 @@
-import { map } from './libraries.mjs';
+import { map } from './plan.mjs';
 
 const find = (list, name) => list.find((item) => item.name === name);
 const words = (slug) => slug.replaceAll('-', ' ');
@@ -8,6 +8,7 @@ const LIBRARY = {
   contract: 'What the app asks of whoever provides it.',
   'data-access': 'Loads, keeps and changes it.',
   ui: 'How it looks.',
+  feature: 'Whole pages.',
   util: 'Types and plain functions.',
   testing: 'Fakes and sample data for tests.',
 };
@@ -19,7 +20,7 @@ export function purposeOf(path) {
     const what = { layouts: 'layout', fields: 'kind of attribute' }[folder];
     return what
       ? `Every ${what} there is, by the name a configuration uses. Written by \`npm run libraries\`.`
-      : 'The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.';
+      : 'The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.';
   }
   switch (folder) {
     case 'toolkit':
@@ -27,6 +28,8 @@ export function purposeOf(path) {
     case 'design-system':
       return `The ${words(name)} every page and widget shares.`;
     case 'fields':
+      if (name === 'shared') return 'What several kinds of attribute use.';
+      if (name === 'testing') return LIBRARY.testing;
       return `The "${words(name)}" kind of attribute, drawn in every place it can appear.`;
     case 'layouts':
       return `The "${words(library)}" ${name === 'arrangement' ? 'arrangement' : name === 'frame' ? 'frame' : `page template (${name})`}, for phones and for desktops.`;
@@ -43,6 +46,8 @@ export function purposeOf(path) {
         return `${find(map.areas, library).purpose}. What only the server may know or decide.`;
       return `${find(map.server, name).purpose}. Runs on the server only.`;
     case 'sources':
+      if (path === 'sources/made-up/stand-in')
+        return 'Answers from memory instead of a provider, until a client connects the real one.';
       if (name === 'made-up') {
         return 'The made-up people, listings and orders that every source answers with until a client connects the real system.';
       }

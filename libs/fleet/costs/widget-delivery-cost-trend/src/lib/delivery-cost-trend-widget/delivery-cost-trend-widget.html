@@ -1,10 +1,13 @@
-@if (metrics.hasValue()) {
-  @if (!rows().length) {
-    <ds-empty-state [heading]="'Nothing was measured yet' | text" [level]="3" />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="metrics"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="!rows().length"
+  empty="Nothing was measured yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the numbers"
+  like="chart"
+>
+  <ng-template>
     <core-line-chart
       [label]="'Cost' | text"
       [categories]="labels()"
@@ -20,12 +23,5 @@
         />
       }
     </ds-stat-group>
-  }
-} @else if (metrics.error()) {
-  <core-error-message
-    message="We couldn’t load the numbers"
-    (retry)="metrics.reload()"
-  />
-} @else {
-  <ds-loading-state like="chart" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

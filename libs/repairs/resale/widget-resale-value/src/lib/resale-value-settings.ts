@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readResaleValueOptions } from './resale-value-options';
 
 /** What the studio asks about “Resale value”. */
-export const resalevalueSettings = widgetSettings(readResaleValueOptions, [
+export const resaleValueSettings = widgetSettings(readResaleValueOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'price',

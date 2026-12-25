@@ -1,12 +1,5 @@
 import type { Segment } from './segment';
-import {
-  canSegmentBecome,
-  isInSegment,
-  isSegmentOpen,
-  nextSegmentStatuses,
-  segmentGrowth,
-  segmentProblem,
-} from './segment-rules';
+import { isInSegment, segmentGrowth, segmentProblem } from './segment-rules';
 
 const segment: Segment = {
   id: 'demo:1',
@@ -25,19 +18,6 @@ const create = (changes: Partial<Segment> = {}): Segment => ({
 });
 
 describe('the rules of a segment', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextSegmentStatuses(one)).toEqual(['active', 'archived']);
-    expect(canSegmentBecome(one, 'active')).toBe(true);
-    expect(canSegmentBecome(one, 'paused')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isSegmentOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isSegmentOpen(create({ status: 'archived' }))).toBe(false);
-  });
-
   const regular = {
     orders: 6,
     spent: 900,

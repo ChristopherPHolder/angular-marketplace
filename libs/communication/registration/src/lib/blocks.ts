@@ -8,15 +8,12 @@ export const blocks: AreaBlocks = {
       label: 'Messages',
       area: 'communication',
       about: 'Buyers and sellers talking.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'communication/inbox',
       label: 'Inbox',
       area: 'communication',
       about: 'What the market has to say.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -24,16 +21,12 @@ export const blocks: AreaBlocks = {
       label: 'Announcements',
       area: 'communication',
       about: 'News for everyone.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'communication/help',
       label: 'Help',
       area: 'communication',
       about: 'Answers without waiting.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'communication/cases',
@@ -41,7 +34,6 @@ export const blocks: AreaBlocks = {
       area: 'communication',
       about: 'When somebody needs a person.',
       uses: ['communication/help'],
-      isAlwaysOn: false,
     },
     {
       name: 'communication/assistant',
@@ -49,23 +41,18 @@ export const blocks: AreaBlocks = {
       area: 'communication',
       about: 'Quick answers by a machine.',
       uses: ['communication/help', 'communication/cases'],
-      isAlwaysOn: false,
     },
     {
       name: 'communication/abuse-reports',
       label: 'Abuse reports',
       area: 'communication',
       about: 'Saying that something is wrong.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'communication/feedback',
       label: 'Feedback',
       area: 'communication',
       about: 'What people think of the market.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -75,7 +62,6 @@ export const blocks: AreaBlocks = {
       module: 'communication/messages',
       path: 'communication/messages',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/messages/conversation',
@@ -84,7 +70,6 @@ export const blocks: AreaBlocks = {
       path: 'communication/messages/conversation',
       about: 'conversations',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/messages/blocked-people',
@@ -92,7 +77,6 @@ export const blocks: AreaBlocks = {
       module: 'communication/messages',
       path: 'communication/messages/blocked-people',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/inbox/notifications',
@@ -100,7 +84,6 @@ export const blocks: AreaBlocks = {
       module: 'communication/inbox',
       path: 'communication/inbox',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/announcements/announcements',
@@ -108,7 +91,6 @@ export const blocks: AreaBlocks = {
       module: 'communication/announcements',
       path: 'communication/announcements',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/help/help-home',
@@ -116,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'communication/help',
       path: 'communication/help',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/help/help-topic',
@@ -125,7 +106,6 @@ export const blocks: AreaBlocks = {
       path: 'communication/help/help-topic',
       about: 'guides',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/help/help-article',
@@ -134,7 +114,6 @@ export const blocks: AreaBlocks = {
       path: 'communication/help/help-article',
       about: 'guides',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/cases/contact-us',
@@ -142,7 +121,6 @@ export const blocks: AreaBlocks = {
       module: 'communication/cases',
       path: 'communication/cases',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/cases/my-cases',
@@ -150,7 +128,6 @@ export const blocks: AreaBlocks = {
       module: 'communication/cases',
       path: 'communication/cases/my-cases',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/cases/case',
@@ -159,7 +136,6 @@ export const blocks: AreaBlocks = {
       path: 'communication/cases/case',
       about: 'cases',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/assistant/assistant',
@@ -167,7 +143,6 @@ export const blocks: AreaBlocks = {
       module: 'communication/assistant',
       path: 'communication/assistant',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/abuse-reports/report-a-listing',
@@ -175,7 +150,6 @@ export const blocks: AreaBlocks = {
       module: 'communication/abuse-reports',
       path: 'communication/abuse-reports',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/abuse-reports/report-a-person',
@@ -183,7 +157,6 @@ export const blocks: AreaBlocks = {
       module: 'communication/abuse-reports',
       path: 'communication/abuse-reports/report-a-person',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'communication/feedback/give-feedback',
@@ -191,7 +164,6 @@ export const blocks: AreaBlocks = {
       module: 'communication/feedback',
       path: 'communication/feedback',
       kind: 'personal',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -200,87 +172,106 @@ export const blocks: AreaBlocks = {
       label: 'Contact seller',
       module: 'communication/messages',
       designs: ['form', 'chat', 'phone-number'],
-      isForStaff: false,
     },
     {
       name: 'communication/messages/unread-messages',
       label: 'Unread messages',
       module: 'communication/messages',
       designs: ['button', 'compact'],
-      isForStaff: false,
     },
     {
       name: 'communication/messages/quick-replies',
       label: 'Quick replies',
       module: 'communication/messages',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'communication/inbox/notification-bell',
       label: 'Notification bell',
       module: 'communication/inbox',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'communication/inbox/latest-notifications',
       label: 'Latest notifications',
       module: 'communication/inbox',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'communication/announcements/announcement-bar',
       label: 'Announcement bar',
       module: 'communication/announcements',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'communication/help/help-search',
       label: 'Help search',
       module: 'communication/help',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'communication/help/suggested-articles',
       label: 'Suggested articles',
       module: 'communication/help',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'communication/cases/case-status',
       label: 'Case status',
       module: 'communication/cases',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'communication/assistant/chat-button',
       label: 'Chat button',
       module: 'communication/assistant',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'communication/abuse-reports/report-button',
       label: 'Report button',
       module: 'communication/abuse-reports',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'communication/feedback/feedback-prompt',
       label: 'Feedback prompt',
       module: 'communication/feedback',
-      designs: [],
-      isForStaff: false,
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'communication/messages/contact-seller': () =>
+      import('@marketplace/communication/messages/widget-contact-seller').then(
+        (m) => m.contactSellerSettings,
+      ),
+    'communication/messages/unread-messages': () =>
+      import('@marketplace/communication/messages/widget-unread-messages').then(
+        (m) => m.unreadMessagesSettings,
+      ),
+    'communication/messages/quick-replies': () =>
+      import('@marketplace/communication/messages/widget-quick-replies').then(
+        (m) => m.quickRepliesSettings,
+      ),
+    'communication/inbox/notification-bell': () =>
+      import('@marketplace/communication/inbox/widget-notification-bell').then(
+        (m) => m.notificationBellSettings,
+      ),
+    'communication/announcements/announcement-bar': () =>
+      import(
+        '@marketplace/communication/announcements/widget-announcement-bar'
+      ).then((m) => m.announcementBarSettings),
+    'communication/help/help-search': () =>
+      import('@marketplace/communication/help/widget-help-search').then(
+        (m) => m.helpSearchSettings,
+      ),
+    'communication/cases/case-status': () =>
+      import('@marketplace/communication/cases/widget-case-status').then(
+        (m) => m.caseStatusSettings,
+      ),
+    'communication/assistant/chat-button': () =>
+      import('@marketplace/communication/assistant/widget-chat-button').then(
+        (m) => m.chatButtonSettings,
+      ),
+    'communication/abuse-reports/report-button': () =>
+      import(
+        '@marketplace/communication/abuse-reports/widget-report-button'
+      ).then((m) => m.reportButtonSettings),
+    'communication/feedback/feedback-prompt': () =>
+      import('@marketplace/communication/feedback/widget-feedback-prompt').then(
+        (m) => m.feedbackPromptSettings,
+      ),
+  },
 };

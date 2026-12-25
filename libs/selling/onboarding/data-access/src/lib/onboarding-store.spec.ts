@@ -12,7 +12,7 @@ import { OnboardingStore } from './onboarding-store';
 describe(OnboardingStore, () => {
   it('finds the shop of whoever is here, once they asked for one', async () => {
     const { store, sellers } = createStore();
-    sellers.setSellers([sellerMother.build({ userId: 'demo:9' })]);
+    sellers.set([sellerMother.build({ userId: 'demo:9' })]);
     const own = TestBed.runInInjectionContext(() => store.own());
     await expect.poll(() => own.value()?.total).toBe(0);
 

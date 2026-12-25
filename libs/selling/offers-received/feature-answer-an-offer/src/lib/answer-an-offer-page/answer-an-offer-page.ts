@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Actions } from '@marketplace/core/actions/util';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
@@ -16,11 +17,11 @@ import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ListingHorizontalCard } from '@marketplace/entities/listing/ui';
 import {
-  Offer,
   belowAskingPrice,
   isOfferTooLate,
+  Offer,
+  OFFER_KIND,
 } from '@marketplace/entities/offer/model';
-import { OfferLabel } from '@marketplace/entities/offer/ui';
 import { OffersReceivedStore } from '@marketplace/selling/offers-received/data-access';
 import { Due } from '@marketplace/selling/parts/ui';
 import { CounterForm } from '../counter-form/counter-form';
@@ -40,6 +41,7 @@ const DECLINE: readonly NextStep[] = [
     CounterForm,
     Due,
     Icon,
+    KindLabel,
     Link,
     ListingHorizontalCard,
     LoadFailure,
@@ -47,7 +49,6 @@ const DECLINE: readonly NextStep[] = [
     MarketLink,
     MoneyPipe,
     NextSteps,
-    OfferLabel,
     PageLayout,
     PriceLine,
     Slot,
@@ -57,6 +58,7 @@ const DECLINE: readonly NextStep[] = [
   styleUrl: './answer-an-offer-page.scss',
 })
 export class AnswerAnOfferPage {
+  protected readonly offerKind = OFFER_KIND;
   private readonly store = inject(OffersReceivedStore);
   private readonly actions = inject(Actions);
 

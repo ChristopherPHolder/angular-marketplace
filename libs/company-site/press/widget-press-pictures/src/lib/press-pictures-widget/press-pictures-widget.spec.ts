@@ -58,7 +58,7 @@ describe(PressPicturesWidget, () => {
       folder: 'Press',
       picture,
     } as const;
-    TestBed.inject(MediaAssetRepositoryFake).setMediaAssets([
+    TestBed.inject(MediaAssetRepositoryFake).set([
       mediaAssetMother.build({
         ...common,
         id: 'demo:1',

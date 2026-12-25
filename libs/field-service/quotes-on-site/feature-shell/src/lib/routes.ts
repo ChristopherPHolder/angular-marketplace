@@ -1,83 +1,82 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { QuotesOnSiteStore } from '@marketplace/field-service/quotes-on-site/data-access';
+import { QUOTE_VIEWS } from '@marketplace/entities/quote/ui';
 
-/**
- * Prices given at the customer's door.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Prices given at the customer's door. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('field-service/quotes-on-site'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'On-site quotes',
-        resolve: {
-          page: pageLayout('field-service/quotes-on-site/on-site-quotes'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/quotes-on-site/feature-on-site-quotes'
-            )
-          ).OnSiteQuotesPage,
-      },
-      {
-        path: 'on-site-quote/:id',
-        title: 'On-site quote',
-        resolve: {
-          page: pageLayout('field-service/quotes-on-site/on-site-quote'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/quotes-on-site/feature-on-site-quote'
-            )
-          ).OnSiteQuotePage,
-      },
-      {
-        path: 'quote-on-site',
-        title: 'Quote on site',
-        resolve: {
-          page: pageLayout('field-service/quotes-on-site/quote-on-site'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/quotes-on-site/feature-quote-on-site'
-            )
-          ).QuoteOnSitePage,
-      },
-      {
-        path: 'upsell-value',
-        title: 'Upsell value',
-        resolve: {
-          page: pageLayout('field-service/quotes-on-site/upsell-value'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/quotes-on-site/feature-upsell-value'
-            )
-          ).UpsellValuePage,
-      },
-      {
-        path: 'collect-a-signature',
-        title: 'Collect a signature',
-        resolve: {
-          page: pageLayout('field-service/quotes-on-site/collect-a-signature'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/quotes-on-site/feature-collect-a-signature'
-            )
-          ).CollectASignaturePage,
-      },
-    ],
+    domain: 'field-service/quotes-on-site',
+    access: 'signed-in',
+    store: QuotesOnSiteStore,
+    views: QUOTE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'on-site-quotes',
+      title: 'On-site quotes',
+      intro: 'Quotes made during visits.',
+    },
+    {
+      page: 'detail',
+      name: 'on-site-quote',
+      title: 'On-site quote',
+    },
+    {
+      page: 'create',
+      name: 'quote-on-site',
+      title: 'Quote on site',
+      intro: 'Price extra work while you stand in front of it.',
+      submit: 'Make the quote',
+      done: 'The quote is ready to show.',
+      about: 'listing',
+    },
+    {
+      page: 'overview',
+      name: 'upsell-value',
+      title: 'Upsell value',
+      intro: 'What extra work adds.',
+      notes: [
+        {
+          heading: 'No pressure',
+          text: 'Explain what can wait. Customers come back to those who do.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'collect-a-signature',
+      title: 'Collect a signature',
+      intro: 'The customer agrees to the price on the spot.',
+      submit: 'Confirm',
+      done: 'The acceptance is recorded.',
+      steps: [
+        {
+          name: 'Signature',
+          schema: {
+            fields: [
+              {
+                name: 'quoteTitle',
+                label: 'Quote title',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'signedBy',
+                label: 'Signed by',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'agreesPrice',
+                label: 'Agrees to the price',
+                type: 'yes-no',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

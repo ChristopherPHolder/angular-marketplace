@@ -49,7 +49,11 @@
         <div class="preview">
           <core-page-section name="preview" heading="What buyers see">
             @if (preview(); as promotion) {
-              <entity-promotion-card inert [promotion]="promotion" />
+              <core-kind-card
+                [views]="promotionViews"
+                inert
+                [one]="promotion"
+              />
             }
           </core-page-section>
           @if (preview(); as promotion) {

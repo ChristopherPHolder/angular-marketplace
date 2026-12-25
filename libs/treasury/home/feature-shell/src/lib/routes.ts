@@ -1,64 +1,113 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/treasury/home/data-access';
+import { BANK_TRANSACTION_VIEWS } from '@marketplace/entities/bank-transaction/ui';
 
-/**
- * Accounts, what moves through them, and what is left.
- * Only for people with `treasury.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Accounts, what moves through them, and what is left. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('treasury/home'),
-      permissionGuard('treasury.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Bank accounts',
-        resolve: { page: pageLayout('treasury/home/bank-accounts') },
-        loadComponent: async () =>
-          (await import('@marketplace/treasury/home/feature-bank-accounts'))
-            .BankAccountsPage,
-      },
-      {
-        path: 'bank-account/:id',
-        title: 'Bank account',
-        resolve: { page: pageLayout('treasury/home/bank-account') },
-        loadComponent: async () =>
-          (await import('@marketplace/treasury/home/feature-bank-account'))
-            .BankAccountPage,
-      },
-      {
-        path: 'open-a-bank-account',
-        title: 'Open a bank account',
-        resolve: { page: pageLayout('treasury/home/open-a-bank-account') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/home/feature-open-a-bank-account'
-            )
-          ).OpenABankAccountPage,
-      },
-      {
-        path: 'cash-position',
-        title: 'Cash position',
-        resolve: { page: pageLayout('treasury/home/cash-position') },
-        loadComponent: async () =>
-          (await import('@marketplace/treasury/home/feature-cash-position'))
-            .CashPositionPage,
-      },
-      {
-        path: 'move-money',
-        title: 'Move money',
-        resolve: { page: pageLayout('treasury/home/move-money') },
-        loadComponent: async () =>
-          (await import('@marketplace/treasury/home/feature-move-money'))
-            .MoveMoneyPage,
-      },
-    ],
+    domain: 'treasury/home',
+    access: 'permission',
+    store: HomeStore,
+    views: BANK_TRANSACTION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'bank-accounts',
+      title: 'Bank accounts',
+      intro: 'Movements on our accounts.',
+    },
+    {
+      page: 'detail',
+      name: 'bank-account',
+      title: 'Bank account',
+    },
+    {
+      page: 'ask',
+      name: 'open-a-bank-account',
+      title: 'Open a bank account',
+      intro: 'Ask for a new account at one of our banks.',
+      submit: 'Request the account',
+      done: 'The request is with finance.',
+      steps: [
+        {
+          name: 'Account',
+          schema: {
+            fields: [
+              {
+                name: 'purposeAccount',
+                label: 'Purpose of the account',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'currency',
+                label: 'Currency',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Euro', 'Dollar', 'Pound', 'Franc']),
+              },
+              {
+                name: 'whoMaySign',
+                label: 'Who may sign',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'cash-position',
+      title: 'Cash position',
+      intro: 'What we hold today.',
+      notes: [
+        {
+          heading: 'Morning check',
+          text: 'Look before the first payment run, not after.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'move-money',
+      title: 'Move money',
+      intro: 'Shift funds between our own accounts.',
+      submit: 'Prepare the transfer',
+      done: 'The transfer is prepared for release.',
+      steps: [
+        {
+          name: 'Transfer',
+          schema: {
+            fields: [
+              {
+                name: 'fromAccount',
+                label: 'From account',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'account',
+                label: 'To account',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'sum',
+                label: 'Sum',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 100000000,
+              },
+              { name: 'valueDate', label: 'Value date', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

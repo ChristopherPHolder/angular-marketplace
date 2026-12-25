@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   ChoicePipe,
   MoneyPipe,
@@ -8,22 +9,18 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Link } from '@marketplace/design-system/link';
 import { Table, TableContainer } from '@marketplace/design-system/table';
 import {
-  LISTING_PER_OPTIONS,
   Listing,
+  LISTING_KIND,
+  LISTING_PER_OPTIONS,
 } from '@marketplace/entities/listing/model';
-import {
-  ListingLabel,
-  ListingTitlePipe,
-} from '@marketplace/entities/listing/ui';
 
 /** Lines to compare, with the columns that say most. */
 @Component({
   selector: 'search-result-list-table',
   imports: [
     ChoicePipe,
+    KindLabel,
     Link,
-    ListingLabel,
-    ListingTitlePipe,
     MarketLink,
     MoneyPipe,
     Table,
@@ -39,6 +36,7 @@ import {
   `,
 })
 export class ResultListTable {
+  protected readonly listingKind = LISTING_KIND;
   readonly listings = input.required<readonly Listing[]>();
 
   protected readonly perOptions = LISTING_PER_OPTIONS;

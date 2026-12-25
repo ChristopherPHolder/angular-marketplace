@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   ShopOrder,
   ShopOrderInput,
   fromOwnId,
-  ourWord,
   toOwnId,
   fromCents,
   toCents,

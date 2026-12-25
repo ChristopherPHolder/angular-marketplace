@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readReserveButtonOptions } from './reserve-button-options';
 
 /** What the studio asks about “Reserve button”. */
-export const reservebuttonSettings = widgetSettings(readReserveButtonOptions, [
+export const reserveButtonSettings = widgetSettings(readReserveButtonOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'Why one would', type: 'text' },
   {

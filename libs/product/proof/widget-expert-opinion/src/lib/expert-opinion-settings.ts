@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readExpertOpinionOptions } from './expert-opinion-options';
 
 /** What the studio asks about “Expert opinion”. */
-export const expertopinionSettings = widgetSettings(readExpertOpinionOptions, [
+export const expertOpinionSettings = widgetSettings(readExpertOpinionOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

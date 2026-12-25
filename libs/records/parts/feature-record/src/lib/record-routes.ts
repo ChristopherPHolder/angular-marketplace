@@ -2,7 +2,7 @@ import { Route, Routes } from '@angular/router';
 import { pageLayout } from '@marketplace/core/layout/data-access';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 import { RecordGroup, RecordKind } from '@marketplace/records/parts/util';
-import { loadRecordData } from '@marketplace/records/kinds/data-access';
+import { loadRecordSource } from '@marketplace/records/kinds/data-access';
 import { loadRecordViews } from '@marketplace/records/kinds/ui';
 
 /**
@@ -48,9 +48,9 @@ export function recordRoutes(group: RecordGroup): Routes {
 }
 
 async function loadKind(kind: string): Promise<RecordKind> {
-  const [data, views] = await Promise.all([
-    loadRecordData(kind),
+  const [source, views] = await Promise.all([
+    loadRecordSource(kind),
     loadRecordViews(kind),
   ]);
-  return { data, views };
+  return { ...source, views };
 }

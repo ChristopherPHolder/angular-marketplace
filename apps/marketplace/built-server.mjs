@@ -10,12 +10,11 @@ const FOLDER = fileURLToPath(
 
 /**
  * Each on a port of its own: with a fixed one, tests of two checkouts at the
- * same time would wait forever, or ask the server of the other one. The Angular
- * CLI calls the file `server.mjs`.
+ * same time would wait forever, or ask the server of the other one.
  */
-export async function startServer(file = 'server.js') {
+export async function startServer() {
   const port = await freePort();
-  const server = spawn(process.execPath, [FOLDER + file], {
+  const server = spawn(process.execPath, [`${FOLDER}server.js`], {
     env: { ...process.env, PORT: String(port), HOST: '127.0.0.1' },
     stdio: ['ignore', 'pipe', 'inherit'],
   });

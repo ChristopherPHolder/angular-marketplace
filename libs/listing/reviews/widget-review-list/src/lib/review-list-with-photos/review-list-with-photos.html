@@ -9,7 +9,7 @@
         />
       }
       <div>
-        <h3>{{ item | reviewTitle }}</h3>
+        <h3>{{ item.title }}</h3>
         <ds-rating
           [value]="item.rating"
           [label]="'{rating} out of 5 stars' | text: { rating: item.rating }"

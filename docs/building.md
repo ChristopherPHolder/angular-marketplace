@@ -2,19 +2,84 @@
 
 How the code is written, for people and for agents. [Architecture](architecture.md) says which library may use which, and [the map](map.md) lists them all.
 
-## Start from the plan
+## A new domain
 
-Every part of every [library](architecture.md#libraries-and-their-parts) is listed in [`tools/map/map.json`](../tools/map/map.json). One command creates the files around it, or refreshes them:
+Say what is special about it, and use what is shared for the rest. Most domains are a store and a list of pages.
 
-```sh
-npm run libraries -- design-system/button   # create what starts with this path
-npm run libraries                           # refresh all: dependencies, tags, TypeScript paths
-npm run libraries -- --check                # change nothing, fail if something is out of step or used by nobody
+**1. The kind of thing**, if there is none yet, in `libs/entities/<name>/model`. Its fields, statuses and what stands out are one description, which every shared view, page, store and source reads:
+
+```ts
+export const RENTAL_KIND = describeKind<Rental>({
+  name: 'rental',
+  plural: 'rentals',
+  label: 'Rental',
+  labelMany: 'Rentals',
+  title: '{assetName}: {userName}',
+  statuses: RENTAL_STATUSES,
+  look: { amount: 'price', facts: ['price', 'from', 'until'] },
+  fields: [{ name: 'price', label: 'Price', kind: 'money' }, …],
+});
 ```
 
-It never touches `src` once that exists. It fails when code imports a library that the map doesn't allow. `toolkit` and `design-system` are free to use everywhere above them, so the map doesn't list those imports.
+`data-access` has a repository and a loader that take it, and `ui` the views: `RENTAL_VIEWS: KindViews<Rental> = { kind: RENTAL_KIND }`, with a component of its own only where a rental looks like nothing else.
 
-A part with `origin:generated` in its `README.md` has code written by the generator. Remove that line before changing it by hand, or your changes are overwritten.
+**2. The store**, in `<area>/<domain>/data-access`. `KindStore` lists, finds, adds, changes and moves. Add what only this domain does.
+
+```ts
+@Service()
+export class VehiclesStore extends KindStore<Vehicle, VehicleDraft> {
+  protected readonly domain = 'fleet/vehicles';
+  protected readonly loader = inject(VehicleLoader);
+  protected readonly repository = inject(VehicleRepository);
+  protected override readonly moves = ['workshop', 'ready', 'retired'] as const;
+}
+```
+
+A domain without a kind of thing extends `DomainStore`.
+
+**3. The pages**, in `<area>/<domain>/feature-shell`. `pagesOf()` makes the routes, with the guards, titles and layouts that belong to them:
+
+```ts
+export const routes = pagesOf(
+  { domain: 'fleet/vehicles', access: 'permission', store: VehiclesStore, views: VEHICLE_VIEWS },
+  [
+    { page: 'list', name: 'vehicles', title: 'Vehicles', intro: 'Everything with wheels.' },
+    { page: 'detail', name: 'vehicle', title: 'Vehicle' },
+    { page: 'own', name: 'inspection', title: 'Inspection', load: async () => … },
+  ],
+);
+```
+
+There are `list`, `detail`, `overview`, `ask`, `settings`, `create`, `change`, `own-list` and `report`. A page that is like none of them is an `own` one, in a `feature-<page>` part.
+
+**4. Its widgets.** A [preset](core.md#widgets-that-are-another-one-with-other-options) if a shared one can show it, otherwise a `widget-<name>` part.
+
+**5. Tell the others.** Name the domain, its pages and widgets in [`tools/map/map.json`](../tools/map/map.json), and what each page is in `pages.json`. Then:
+
+```sh
+npm run map                                   # check the plan and refresh the lists in docs/
+npm run libraries                             # refresh project files, TypeScript paths and registrations
+npm run libraries -- fleet/vehicles/util      # also start an empty part
+npm run libraries -- --check                  # change nothing, fail if something is out of step
+```
+
+Neither touches your code. The only code they write is `<area>/registration`, which makes the app know what an area has, apart from its `presets.ts`.
+
+**6. German and Spanish texts** go in `libs/server/texts/src/lib`, in the file of the area. A test names those that are missing.
+
+### Names others rely on
+
+| Where                                | What                                                                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Address of a domain                  | `/:market/<area>/<domain>`. Its first page is there, the others are below it: `/<page>` or `/<page>/:id`         |
+| Pages and widgets in a configuration | Their full path, such as `listing/details/gallery`                                                               |
+| Context of a page about one thing    | `{ listingId: 'demo:12' }`. An id is `<source>:<id>`                                                             |
+| Permissions                          | `<area>.<domain>.view` opens the pages, `<area>.<domain>.manage` changes things                                  |
+| Actions                              | `bag.add` is handled by `bagAdd` of the domain that registers it                                                 |
+| Requests                             | `/api/markets/:market/<things>`: `GET` with filters or `?ids=a,b`, `GET /:id`, `POST`, `PUT /:id`, `DELETE /:id` |
+| Forms about no kind of thing         | `POST /api/markets/:market/requests` with `{ kind, about?, answers }`                                            |
+| Settings                             | `GET` and `PUT /api/markets/:market/settings/<area>/<domain>/<page>`                                             |
+| Views of an entity                   | `<entity-rental-label [rental]="rental" />`. A card, row or tile takes `link`, a path within the market          |
 
 ## Rules for the code
 
@@ -83,6 +148,16 @@ export class GalleryWidget {
 }
 ```
 
+What many widgets do is there already:
+
+| Use                                                                 | For                                                                                          |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `core-widget-frame` (`core/widgets/ui`)                             | Its heading, and what shows while it loads, when there is nothing, and when that didn't work |
+| `core-widget-form` (`core/widgets/ui`)                              | A few questions, sent, with a thank you                                                      |
+| `core-calculator` (`core/forms/ui`)                                 | Numbers somebody fills in, and what comes of them                                            |
+| `core-number-chart` (`core/reporting/ui`)                           | One number day by day                                                                        |
+| [A preset](core.md#widgets-that-are-another-one-with-other-options) | A list, a count or anything else another widget shows with other options                     |
+
 It never assumes which page, slot or neighbor it has. It asks for things to happen with `Actions`, and says things happened with `Notifications`.
 
 ## How core libraries fit together
@@ -93,11 +168,11 @@ It never assumes which page, slot or neighbor it has. It asks for things to happ
 
 Follow the [`angular-testing` skill](../.claude/skills/angular-testing/SKILL.md): it is this repo's testing guide.
 
-- Handwritten code has tests. Not `contract` libraries, which hold nothing but types, and not the standard checks of routes, which [the app tests for all domains at once](decisions/0029-every-test-once.md).
-- Nothing is tested twice. The generator only writes the tests in [`tests.json`](../tools/generate/tests.json).
+- Test what could really break: rules, calculations, steps, forms, permissions, what somebody can do on a page. Nothing asks for a test in every folder, so a part that only puts others together has none.
+- [Nothing is tested twice.](decisions/0029-every-test-once.md) What a shared part does is tested where it is written: loading, trying again and empty states in `core/widgets/ui`, pages, stores and repositories in `core/kinds`, sources in `core/sources` and `sources/demo/connection`. The app tests at once who may see a domain, and that every layout shows all of its slots.
+- No tests of test helpers, of made-up data, or that only look whether some text appears.
 - Test what a person or caller can see: a component through the DOM, a service through its public methods.
 - Use the real thing by default. Fake only what leaves the browser, with the fakes in the `testing` libraries.
-- Three to eight tests for most libraries. Each covers one behavior that could really break. No "it creates the component" tests.
 - We run in jsdom, which has no layout, `matchMedia`, `IntersectionObserver` or `showModal()`. Check that such an API exists before calling it, so the component also survives the server and old browsers.
 - A `testing` library is only imported by specs.
 
@@ -105,7 +180,7 @@ Follow the [`angular-testing` skill](../.claude/skills/angular-testing/SKILL.md)
 
 If two components only differ in names, texts or fields, they are one component that takes the difference as data. A settings form is a schema for the shared form, a loading state is one of the shared shapes, and a report is a description for the shared report page.
 
-A widget that only lists or counts records is a [preset](core.md#widgets-that-are-another-one-with-other-options), and needs no code of its own.
+A page that lists, shows or asks for a kind of thing is a [description](#a-new-domain). A widget that only lists or counts records is a [preset](core.md#widgets-that-are-another-one-with-other-options). Neither needs code of its own.
 
 `npm run duplicates` finds components with the same template and the same code, and fails if there are any. `npm run duplicates -- orders/` looks at one area. With `--similar`, it also lists those that only share the template: each of them needs a reason.
 
@@ -121,7 +196,6 @@ npx prettier --write libs/design-system/button
 
 - Stay in the folders you own. Don't edit `tools/`, the root files or another library to make yours work: say what is missing instead.
 - **Commit continuously, one topic per commit**, as soon as it passes its checks: one component family, one layout, one server plugin, one domain. If the message needs an "and", it is probably two commits.
-- Generated code is committed apart from the generator that wrote it, one domain, entity or source at a time.
 - Commit only your own folders: `git add libs/x && git commit -m "feat: …" -- libs/x`. If git says the index is locked, wait a second and try again.
-- Run `npm run libraries` before committing, so `package.json` and `project.json` match the code.
+- Run `npm run libraries` before committing, so `project.json` and the registrations match the code.
 - Never use `git stash`, `git reset`, `git checkout <file>` or `git add -A`: they touch other people's work.

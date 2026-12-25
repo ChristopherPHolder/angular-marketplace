@@ -1,33 +1,29 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  MARKETING_CAMPAIGN_KIND,
+  MarketingCampaign,
+  MarketingCampaignDraft,
+  marketingCampaignProblem,
+} from '@marketplace/entities/marketing-campaign/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { MarketingCampaignSource } from '@marketplace/entities/marketing-campaign/contract';
-import {
-  MarketingCampaign,
-  MarketingCampaignDraft,
-  canMarketingCampaignBecome,
-  marketingCampaignTitle,
-  selectMarketingCampaigns,
-  marketingCampaignProblem,
-} from '@marketplace/entities/marketing-campaign/model';
-
 import { makeMarketingCampaigns } from './make-marketing-campaigns';
 
 /** Marketing campaigns that live in memory. What people change stays until the server stops. */
 export function createDemoMarketingCampaignSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): MarketingCampaignSource {
+): DataSource<MarketingCampaign, MarketingCampaignDraft> {
   const demo = connection.market(market);
 
   const settle = (item: MarketingCampaign): MarketingCampaign => item;
-  const table = demo.table<MarketingCampaign>(
-    'marketing-campaign',
-    marketingCampaignTitle,
-    (start, chance) => makeMarketingCampaigns(start, chance).map(settle),
+  const table = demo.tableOf(
+    MARKETING_CAMPAIGN_KIND,
+    makeMarketingCampaigns,
+    settle,
   );
 
   return demoSource<
@@ -35,9 +31,8 @@ export function createDemoMarketingCampaignSource(
     MarketingCampaignDraft,
     MarketingCampaign
   >({
-    label: 'marketing campaign',
+    kind: MARKETING_CAMPAIGN_KIND,
     table,
-    select: selectMarketingCampaigns,
     begin: (draft, id) => ({
       status: 'draft',
       spent: demo.money(0),
@@ -48,8 +43,6 @@ export function createDemoMarketingCampaignSource(
       id,
     }),
     settle,
-
-    canBecome: canMarketingCampaignBecome,
     problem: (after) => marketingCampaignProblem(after),
   });
 }

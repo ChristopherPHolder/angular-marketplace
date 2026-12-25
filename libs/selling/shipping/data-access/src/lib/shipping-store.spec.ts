@@ -45,7 +45,7 @@ describe(ShippingStore, () => {
     await store.handOver([{ shipmentId: 'demo:1' } as never]);
 
     await expect.poll(count).toBe(0);
-    expect(shipments.getShipments()).toMatchObject([
+    expect(shipments.all()).toMatchObject([
       { status: 'sent', sentAt: expect.any(String) },
     ]);
   });
@@ -53,11 +53,11 @@ describe(ShippingStore, () => {
   it('starts packing what was only paid', async () => {
     const { store } = openStore();
     const orders = TestBed.inject(OrderRepositoryFake);
-    orders.setOrders([orderMother.build({ id: 'demo:7', status: 'paid' })]);
+    orders.set([orderMother.build({ id: 'demo:7', status: 'paid' })]);
 
     await store.pack([{ id: 'demo:7', number: 'A-7' }]);
 
-    expect(orders.getOrders()).toMatchObject([{ status: 'preparing' }]);
+    expect(orders.all()).toMatchObject([{ status: 'preparing' }]);
   });
 
   function openStore() {
@@ -74,7 +74,7 @@ describe(ShippingStore, () => {
       notPacked: [],
     });
     const shipments = TestBed.inject(ShipmentRepositoryFake);
-    shipments.setShipments([
+    shipments.set([
       shipmentMother.build({
         id: 'demo:1',
         status: 'preparing',

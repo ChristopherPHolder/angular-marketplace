@@ -1,62 +1,78 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface CampaignOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type CampaignStatus =
-  | 'draft'
-  | 'review'
-  | 'running'
-  | 'paused'
-  | 'rejected'
-  | 'ended';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const CAMPAIGN_STATUSES: readonly CampaignOption<CampaignStatus>[] = [
-  { value: 'draft', label: 'Draft', tone: 'neutral' },
-  { value: 'review', label: 'In review', tone: 'warning' },
-  { value: 'running', label: 'Running', tone: 'success' },
-  { value: 'paused', label: 'Paused', tone: 'warning' },
-  { value: 'rejected', label: 'Rejected', tone: 'danger' },
-  { value: 'ended', label: 'Ended', tone: 'neutral' },
-];
+export const CAMPAIGN_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['review'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'review',
+    label: 'In review',
+    tone: 'warning',
+    next: ['running', 'rejected'],
+    isOpen: true,
+    step: 'Send for review',
+  },
+  {
+    value: 'running',
+    label: 'Running',
+    tone: 'success',
+    next: ['paused', 'ended'],
+    isOpen: true,
+    step: 'Start',
+  },
+  {
+    value: 'paused',
+    label: 'Paused',
+    tone: 'warning',
+    next: ['running', 'ended'],
+    isOpen: true,
+    step: 'Pause',
+  },
+  {
+    value: 'rejected',
+    label: 'Rejected',
+    tone: 'danger',
+    next: ['draft'],
+    isOpen: true,
+    step: 'Reject',
+    isFinal: true,
+  },
+  {
+    value: 'ended',
+    label: 'Ended',
+    tone: 'neutral',
+    next: [],
+    step: 'End it',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type CampaignGoal = 'views' | 'sales' | 'messages' | 'awareness';
+export type CampaignStatus = ChoiceIn<typeof CAMPAIGN_STATUSES>;
 
-export const CAMPAIGN_GOAL_OPTIONS: readonly CampaignOption<CampaignGoal>[] = [
+export const CAMPAIGN_GOAL_OPTIONS = [
   { value: 'views', label: 'More views', tone: 'neutral' },
   { value: 'sales', label: 'More sales', tone: 'success' },
   { value: 'messages', label: 'More messages', tone: 'neutral' },
   { value: 'awareness', label: 'Be known', tone: 'primary' },
-];
+] as const satisfies readonly KindChoice[];
 
-export type CampaignPlacement =
-  | 'search-results'
-  | 'home'
-  | 'listing-page'
-  | 'email';
+export type CampaignGoal = ChoiceIn<typeof CAMPAIGN_GOAL_OPTIONS>;
 
-export const CAMPAIGN_PLACEMENT_OPTIONS: readonly CampaignOption<CampaignPlacement>[] =
-  [
-    { value: 'search-results', label: 'In search results', tone: 'neutral' },
-    { value: 'home', label: 'On the home page', tone: 'neutral' },
-    { value: 'listing-page', label: 'Next to a listing', tone: 'neutral' },
-    { value: 'email', label: 'In emails', tone: 'neutral' },
-  ];
+export const CAMPAIGN_PLACEMENT_OPTIONS = [
+  { value: 'search-results', label: 'In search results', tone: 'neutral' },
+  { value: 'home', label: 'On the home page', tone: 'neutral' },
+  { value: 'listing-page', label: 'Next to a listing', tone: 'neutral' },
+  { value: 'email', label: 'In emails', tone: 'neutral' },
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `campaignOption(CAMPAIGN_STATUSES, campaign.status)`. */
-export function campaignOption<Value extends string>(
-  options: readonly CampaignOption<Value>[],
-  value: Value,
-): CampaignOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type CampaignPlacement = ChoiceIn<typeof CAMPAIGN_PLACEMENT_OPTIONS>;

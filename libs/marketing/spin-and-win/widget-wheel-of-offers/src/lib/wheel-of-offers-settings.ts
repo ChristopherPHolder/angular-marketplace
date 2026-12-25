@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readWheelOfOffersOptions } from './wheel-of-offers-options';
 
 /** What the studio asks about “Wheel of offers”. */
-export const wheelofoffersSettings = widgetSettings(readWheelOfOffersOptions, [
+export const wheelOfOffersSettings = widgetSettings(readWheelOfOffersOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'rows',

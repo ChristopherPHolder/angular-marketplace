@@ -1,41 +1,61 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface OfferOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type OfferStatus =
-  | 'open'
-  | 'countered'
-  | 'accepted'
-  | 'paid'
-  | 'declined'
-  | 'withdrawn'
-  | 'expired';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const OFFER_STATUSES: readonly OfferOption<OfferStatus>[] = [
-  { value: 'open', label: 'Waiting for an answer', tone: 'warning' },
-  { value: 'countered', label: 'Counter-offer', tone: 'primary' },
-  { value: 'accepted', label: 'Accepted', tone: 'success' },
-  { value: 'paid', label: 'Paid', tone: 'success' },
-  { value: 'declined', label: 'Declined', tone: 'danger' },
-  { value: 'withdrawn', label: 'Withdrawn', tone: 'neutral' },
-  { value: 'expired', label: 'Expired', tone: 'neutral' },
-];
+export const OFFER_STATUSES = [
+  {
+    value: 'open',
+    label: 'Waiting for an answer',
+    tone: 'warning',
+    next: ['countered', 'accepted', 'declined', 'withdrawn', 'expired'],
+    isOpen: true,
+    step: 'Open again',
+  },
+  {
+    value: 'countered',
+    label: 'Counter-offer',
+    tone: 'primary',
+    next: ['accepted', 'declined', 'withdrawn', 'expired'],
+    isOpen: true,
+    step: 'Ask for more',
+  },
+  {
+    value: 'accepted',
+    label: 'Accepted',
+    tone: 'success',
+    next: ['paid', 'expired'],
+    isOpen: true,
+    step: 'Accept',
+  },
+  {
+    value: 'paid',
+    label: 'Paid',
+    tone: 'success',
+    next: [],
+    step: 'Mark as paid',
+  },
+  {
+    value: 'declined',
+    label: 'Declined',
+    tone: 'danger',
+    next: [],
+    step: 'Decline',
+    isFinal: true,
+  },
+  {
+    value: 'withdrawn',
+    label: 'Withdrawn',
+    tone: 'neutral',
+    next: [],
+    step: 'Withdraw',
+    isFinal: true,
+  },
+  {
+    value: 'expired',
+    label: 'Expired',
+    tone: 'neutral',
+    next: [],
+    step: 'Mark as expired',
+  },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `offerOption(OFFER_STATUSES, offer.status)`. */
-export function offerOption<Value extends string>(
-  options: readonly OfferOption<Value>[],
-  value: Value,
-): OfferOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type OfferStatus = ChoiceIn<typeof OFFER_STATUSES>;

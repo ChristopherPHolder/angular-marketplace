@@ -13,7 +13,8 @@ import { FormField } from '@marketplace/design-system/form-field';
 import { Input } from '@marketplace/design-system/input';
 import { Select, SelectOption } from '@marketplace/design-system/select';
 import { Coordinates } from '@marketplace/toolkit/geometry';
-import { Place, countryOptions, isSpot, pointIn, readPlace } from '../place';
+import { countryOptions } from '@marketplace/fields/shared';
+import { Place, isSpot, pointIn, readPlace } from '../place';
 import { PointInput } from '../point-input/point-input';
 
 /** Place in the sell form. */

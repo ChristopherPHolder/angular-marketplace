@@ -1,46 +1,59 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface ContractOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type ContractStatus =
-  | 'draft'
-  | 'review'
-  | 'signed'
-  | 'ended'
-  | 'cancelled';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const CONTRACT_STATUSES: readonly ContractOption<ContractStatus>[] = [
-  { value: 'draft', label: 'Draft', tone: 'neutral' },
-  { value: 'review', label: 'Being agreed', tone: 'warning' },
-  { value: 'signed', label: 'Signed', tone: 'success' },
-  { value: 'ended', label: 'Ended', tone: 'neutral' },
-  { value: 'cancelled', label: 'Cancelled', tone: 'neutral' },
-];
+export const CONTRACT_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['review', 'cancelled'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'review',
+    label: 'Being agreed',
+    tone: 'warning',
+    next: ['signed', 'draft', 'cancelled'],
+    isOpen: true,
+    step: 'Send for review',
+  },
+  {
+    value: 'signed',
+    label: 'Signed',
+    tone: 'success',
+    next: ['ended'],
+    step: 'Mark as signed',
+  },
+  {
+    value: 'ended',
+    label: 'Ended',
+    tone: 'neutral',
+    next: [],
+    step: 'End it',
+    isFinal: true,
+  },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'neutral',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type ContractKind = 'supply' | 'service' | 'sales' | 'lease';
+export type ContractStatus = ChoiceIn<typeof CONTRACT_STATUSES>;
 
-export const CONTRACT_KIND_OPTIONS: readonly ContractOption<ContractKind>[] = [
+export const CONTRACT_KIND_OPTIONS = [
   { value: 'supply', label: 'Supply', tone: 'primary' },
   { value: 'service', label: 'Service', tone: 'neutral' },
   { value: 'sales', label: 'Sales', tone: 'success' },
   { value: 'lease', label: 'Lease', tone: 'neutral' },
-];
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `contractOption(CONTRACT_STATUSES, contract.status)`. */
-export function contractOption<Value extends string>(
-  options: readonly ContractOption<Value>[],
-  value: Value,
-): ContractOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type ContractKind = ChoiceIn<typeof CONTRACT_KIND_OPTIONS>;

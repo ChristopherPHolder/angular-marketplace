@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readTimeSlotsOptions } from './time-slots-options';
 
 /** What the studio asks about “Time slots”. */
-export const timeslotsSettings = widgetSettings(readTimeSlotsOptions, [
+export const timeSlotsSettings = widgetSettings(readTimeSlotsOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

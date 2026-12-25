@@ -1,80 +1,131 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ExchangesStore } from '@marketplace/returns-center/exchanges/data-access';
+import { ORDER_VIEWS } from '@marketplace/entities/order/ui';
 
-/**
- * Swapping instead of refunding.
- * Only for people with `returns-center.exchanges.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Swapping instead of refunding. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('returns-center/exchanges'),
-      permissionGuard('returns-center.exchanges.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Exchanges',
-        resolve: { page: pageLayout('returns-center/exchanges/exchanges') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/exchanges/feature-exchanges'
-            )
-          ).ExchangesPage,
-      },
-      {
-        path: 'exchange/:id',
-        title: 'Exchange',
-        resolve: { page: pageLayout('returns-center/exchanges/exchange') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/exchanges/feature-exchange'
-            )
-          ).ExchangePage,
-      },
-      {
-        path: 'offer-an-exchange',
-        title: 'Offer an exchange',
-        resolve: {
-          page: pageLayout('returns-center/exchanges/offer-an-exchange'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/exchanges/feature-offer-an-exchange'
-            )
-          ).OfferAnExchangePage,
-      },
-      {
-        path: 'exchange-rate',
-        title: 'Exchange rate',
-        resolve: { page: pageLayout('returns-center/exchanges/exchange-rate') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/exchanges/feature-exchange-rate'
-            )
-          ).ExchangeRatePage,
-      },
-      {
-        path: 'ship-a-replacement',
-        title: 'Ship a replacement',
-        resolve: {
-          page: pageLayout('returns-center/exchanges/ship-a-replacement'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/exchanges/feature-ship-a-replacement'
-            )
-          ).ShipAReplacementPage,
-      },
-    ],
+    domain: 'returns-center/exchanges',
+    access: 'permission',
+    store: ExchangesStore,
+    views: ORDER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'exchanges',
+      title: 'Exchanges',
+      intro: 'Returns that end with another item.',
+    },
+    {
+      page: 'detail',
+      name: 'exchange',
+      title: 'Exchange',
+    },
+    {
+      page: 'ask',
+      name: 'offer-an-exchange',
+      title: 'Offer an exchange',
+      intro: 'Keep the sale by offering the right size or colour.',
+      submit: 'Offer it',
+      done: 'The buyer can accept in their inbox.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Exchange',
+          schema: {
+            fields: [
+              {
+                name: 'orderNumber',
+                label: 'Order number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newItem',
+                label: 'New item',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Terms',
+          schema: {
+            fields: [
+              {
+                name: 'differencePay',
+                label: 'Difference to pay',
+                type: 'number',
+                min: -10000,
+                max: 10000,
+              },
+              {
+                name: 'offerHoldsUntil',
+                label: 'Offer holds until',
+                type: 'date',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'exchange-rate',
+      title: 'Exchange rate',
+      intro: 'How often an offer is taken instead of money.',
+      views: ITEM_VIEWS,
+      all: 'items',
+    },
+    {
+      page: 'ask',
+      name: 'ship-a-replacement',
+      title: 'Ship a replacement',
+      intro: 'Send before the old one is back, where trust allows.',
+      submit: 'Send it',
+      done: 'The replacement is in the picking queue.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Shipment',
+          schema: {
+            fields: [
+              {
+                name: 'orderNumber',
+                label: 'Order number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'itemSend',
+                label: 'Item to send',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Care',
+          schema: {
+            fields: [
+              {
+                name: 'waitReturnBe',
+                label: 'Wait for the return to be scanned',
+                type: 'yes-no',
+              },
+              {
+                name: 'expressDelivery',
+                label: 'Express delivery',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

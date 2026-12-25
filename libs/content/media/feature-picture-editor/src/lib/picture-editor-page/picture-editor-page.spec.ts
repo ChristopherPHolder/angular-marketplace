@@ -40,7 +40,7 @@ describe(PictureEditorPage, () => {
     expect(orders).toMatchObject([
       { source: '/pier.jpg', size: { width: 800, height: 800 } },
     ]);
-    expect(fake.getMediaAssets()).toMatchObject([
+    expect(fake.all()).toMatchObject([
       {
         name: 'pier.webp',
         picture: { src: UPLOADED.src, alt: 'The pier' },
@@ -62,7 +62,7 @@ describe(PictureEditorPage, () => {
 
     await screen.findByText(/pier-small.webp is saved/);
     expect(orders[0].size).toEqual({ width: 800, height: 533 });
-    expect(fake.getMediaAssets()).toMatchObject([
+    expect(fake.all()).toMatchObject([
       { name: 'pier-small.webp' },
       { name: 'pier.jpg', picture: { src: '/pier.jpg' } },
     ]);
@@ -97,9 +97,7 @@ describe(PictureEditorPage, () => {
 
     await screen.findByText(/is saved/);
     expect(orders).toEqual([]);
-    expect(fake.getMediaAssets()[0].picture?.src).toMatch(
-      /^\/pier\.jpg#focus=0\.49/,
-    );
+    expect(fake.all()[0].picture?.src).toMatch(/^\/pier\.jpg#focus=0\.49/);
   });
 
   it('keeps what somebody did when saving fails', async () => {

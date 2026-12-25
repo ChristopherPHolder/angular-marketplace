@@ -1,7 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { KindCard, KindLabel } from '@marketplace/core/kinds/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { ListingLabel } from '@marketplace/entities/listing/ui';
-import { UserCard } from '@marketplace/entities/user/ui';
+import { LISTING_KIND } from '@marketplace/entities/listing/model';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 import { ModerationStore } from '@marketplace/operations/moderation/data-access';
 import {
   CheckedListing,
@@ -16,14 +17,14 @@ import { ReportedThing as Thing } from '@marketplace/operations/reported/data-ac
 /** The listing or person itself, with what our own rules say about it. */
 @Component({
   selector: 'operations-reported-thing',
-  imports: [CheckedListing, ListingLabel, PolicyHints, TextPipe, UserCard],
+  imports: [CheckedListing, KindCard, KindLabel, PolicyHints, TextPipe],
   template: `@if (thing().listing; as listing) {
-      <entity-listing-label [listing]="listing" />
+      <core-kind-label [kind]="listingKind" [one]="listing" />
       <operations-policy-hints [hints]="hints()" />
       <operations-checked-listing [listing]="listing" [hints]="hints()" />
     }
     @if (thing().person; as person) {
-      <entity-user-card [user]="person" />
+      <core-kind-card [views]="userViews" [one]="person" />
     }
     @if (!thing().listing && !thing().person) {
       <p>{{ 'It isn’t there anymore.' | text }}</p>
@@ -44,6 +45,8 @@ import { ReportedThing as Thing } from '@marketplace/operations/reported/data-ac
   `,
 })
 export class ReportedThing {
+  protected readonly listingKind = LISTING_KIND;
+  protected readonly userViews = USER_VIEWS;
   readonly thing = input.required<Thing>();
 
   private readonly rules = inject(ModerationStore).rules();

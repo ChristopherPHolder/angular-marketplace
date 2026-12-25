@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface ResaleValueNumbers {
   readonly price: number;
@@ -61,6 +61,14 @@ export const RESALE_VALUE_FIELDS: readonly PlayedNumber<
     max: 150,
     step: 5,
   },
+];
+
+export const RESALE_VALUE_OUTCOMES: readonly Outcome<
+  keyof ResaleValueResult
+>[] = [
+  { name: 'left', label: 'What is left', unit: 'money' },
+  { name: 'value', label: 'Selling price', unit: 'money' },
+  { name: 'cost', label: 'Cost of the repair', unit: 'money' },
 ];
 
 /** Works out what the numbers come to. */

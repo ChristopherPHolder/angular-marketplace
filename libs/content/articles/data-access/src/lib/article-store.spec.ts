@@ -23,7 +23,7 @@ describe(ArticleStore, () => {
     });
 
     await store.publish(written);
-    expect(fake.getArticles()).toMatchObject([
+    expect(fake.all()).toMatchObject([
       { title: 'Winter wheels', status: 'published', stage: 'approved' },
     ]);
   });
@@ -33,11 +33,11 @@ describe(ArticleStore, () => {
 
     await store.write(article(), words, { topic: 'Safety' });
 
-    expect(fake.getArticles()[0]).toMatchObject({
+    expect(fake.all()[0]).toMatchObject({
       title: 'Winter wheels',
       topic: 'Safety',
     });
-    expect(fake.getArticles()[0].changes).toBeUndefined();
+    expect(fake.all()[0].changes).toBeUndefined();
   });
 
   it('shows a list again after somebody changed it', async () => {

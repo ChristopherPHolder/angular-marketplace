@@ -1,4 +1,5 @@
 import { Component, computed, inject, input, model } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   ChoicePipe,
   DatePipe,
@@ -21,14 +22,11 @@ import {
   TableContainer,
 } from '@marketplace/design-system/table';
 import {
-  CONVERSATION_KIND_OPTIONS,
   Conversation,
+  CONVERSATION_KIND,
+  CONVERSATION_KIND_OPTIONS,
   unreadFor,
 } from '@marketplace/entities/conversation/model';
-import {
-  ConversationLabel,
-  ConversationTitlePipe,
-} from '@marketplace/entities/conversation/ui';
 import { ConversationsPageItem } from '../conversations-page-item/conversations-page-item';
 
 /** One row for each. Where there is little room, every row becomes a card. */
@@ -37,10 +35,9 @@ import { ConversationsPageItem } from '../conversations-page-item/conversations-
   imports: [
     Checkbox,
     ChoicePipe,
-    ConversationLabel,
-    ConversationTitlePipe,
     ConversationsPageItem,
     DatePipe,
+    KindLabel,
     NumberPipe,
     SortHeader,
     SortedBy,
@@ -62,6 +59,7 @@ import { ConversationsPageItem } from '../conversations-page-item/conversations-
   `,
 })
 export class ConversationsPageTable {
+  protected readonly conversationKind = CONVERSATION_KIND;
   readonly items = input.required<readonly Conversation[]>();
   /** Lowest first, or highest first with `-` before the name. */
   readonly sort = model('');

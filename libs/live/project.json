@@ -4,22 +4,5 @@
   "sourceRoot": "libs/live",
   "prefix": "live",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:live"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/live/ng-package.json",
-        "tsConfig": "libs/live/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/live/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:live"]
 }

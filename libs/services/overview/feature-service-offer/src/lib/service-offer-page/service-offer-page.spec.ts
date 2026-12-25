@@ -24,7 +24,7 @@ describe(ServiceOfferPage, () => {
     );
     const dialog = await screen.findByRole('dialog');
     expect(dialog.textContent).toContain('Heavy Haul gets €420 from you.');
-    expect(quotes.getQuotes()[0].status).toBe('offered');
+    expect(quotes.all()[0].status).toBe('offered');
     await userEvent.click(
       within(dialog).getByRole('button', { name: 'Yes, I agree' }),
     );
@@ -32,7 +32,7 @@ describe(ServiceOfferPage, () => {
     expect(
       await screen.findByText('You said yes. Heavy Haul takes it from here.'),
     ).toBeInstanceOf(HTMLElement);
-    expect(quotes.getQuotes()[0].status).toBe('accepted');
+    expect(quotes.all()[0].status).toBe('accepted');
   });
 
   it('sends the reason along with a no', async () => {

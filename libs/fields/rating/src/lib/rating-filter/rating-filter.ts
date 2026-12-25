@@ -4,28 +4,21 @@ import {
   FilterValue,
   RangeFilter,
 } from '@marketplace/core/catalog/util';
-import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
-import { Radio, RadioOption } from '@marketplace/design-system/radio';
+import { Limit, Limits, readRange } from '@marketplace/fields/shared';
 import { starNames } from '../rating';
 
 /** Rating beside the search results. */
 @Component({
   selector: 'field-rating-filter',
-  imports: [Radio, RadioOption, TextPipe],
+  imports: [Limits],
   template: `
-    <ds-radio
-      [label]="attribute().label | text"
-      [value]="chosen()"
-      (valueChange)="choose($event)"
-    >
-      <ds-radio-option value="">{{ 'Any' | text }}</ds-radio-option>
-      @for (limit of limits(); track limit.label) {
-        <ds-radio-option [value]="limit.label">{{
-          limit.label
-        }}</ds-radio-option>
-      }
-    </ds-radio>
+    <field-limits
+      [label]="attribute().label"
+      [limits]="limits()"
+      [value]="value()"
+      (chosen)="valueChange.emit($event)"
+    />
   `,
 })
 export class RatingFilter {
@@ -35,9 +28,7 @@ export class RatingFilter {
 
   private readonly texts = inject(Texts);
 
-  protected readonly limits = computed<
-    readonly { label: string; range: RangeFilter }[]
-  >(() =>
+  protected readonly limits = computed<readonly Limit[]>(() =>
     // "1 star and up" would leave nothing out.
     starNames(this.attribute())
       .map((_, index) => index + 1)
@@ -48,25 +39,4 @@ export class RatingFilter {
         range: { min },
       })),
   );
-  protected readonly chosen = computed(() => {
-    const { min, max } = this.value();
-    const limit = this.limits().find(
-      ({ range }) => range.min === min && range.max === max,
-    );
-    return limit?.label ?? '';
-  });
-
-  protected choose(label: string): void {
-    const limit = this.limits().find((one) => one.label === label);
-    this.valueChange.emit(limit?.range);
-  }
-}
-
-/** Filters come from an address, where anybody can write anything. */
-function readRange(value: unknown): RangeFilter {
-  const { min, max } = Object(value) as Record<string, unknown>;
-  return {
-    min: typeof min === 'number' ? min : undefined,
-    max: typeof max === 'number' ? max : undefined,
-  };
 }

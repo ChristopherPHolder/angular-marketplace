@@ -8,7 +8,6 @@ import {
   Payment,
   PaymentStatus,
 } from '@marketplace/entities/payment/model';
-import { PaymentTitlePipe } from '@marketplace/entities/payment/ui';
 
 /** What happens now, in words. */
 const NEXT: Readonly<Partial<Record<PaymentStatus, string>>> = {
@@ -18,9 +17,9 @@ const NEXT: Readonly<Partial<Record<PaymentStatus, string>>> = {
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
   selector: 'orders-refund-status-view',
-  imports: [Link, MarketLink, Moments, PaymentTitlePipe, StatusWay, TextPipe],
+  imports: [Link, MarketLink, Moments, StatusWay, TextPipe],
   template: `<div class="head">
-      <strong>{{ one() | paymentTitle }}</strong>
+      <strong>{{ one().reference }}</strong>
       <a dsLink [coreMarketLink]="'orders/refunds/refund/' + one().id">{{
         'See the refund' | text
       }}</a>

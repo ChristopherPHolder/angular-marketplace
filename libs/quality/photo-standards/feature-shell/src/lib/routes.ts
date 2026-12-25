@@ -1,82 +1,110 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PhotoStandardsStore } from '@marketplace/quality/photo-standards/data-access';
+import { MEDIA_ASSET_VIEWS } from '@marketplace/entities/media-asset/ui';
 
-/**
- * Pictures that show goods truthfully.
- * Only for people with `quality.photo-standards.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Pictures that show goods truthfully. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('quality/photo-standards'),
-      permissionGuard('quality.photo-standards.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Photo reviews',
-        resolve: { page: pageLayout('quality/photo-standards/photo-reviews') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/photo-standards/feature-photo-reviews'
-            )
-          ).PhotoReviewsPage,
-      },
-      {
-        path: 'photo-review/:id',
-        title: 'Photo review',
-        resolve: { page: pageLayout('quality/photo-standards/photo-review') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/photo-standards/feature-photo-review'
-            )
-          ).PhotoReviewPage,
-      },
-      {
-        path: 'set-photo-guidelines',
-        title: 'Set photo guidelines',
-        resolve: {
-          page: pageLayout('quality/photo-standards/set-photo-guidelines'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/photo-standards/feature-set-photo-guidelines'
-            )
-          ).SetPhotoGuidelinesPage,
-      },
-      {
-        path: 'photo-compliance',
-        title: 'Photo compliance',
-        resolve: {
-          page: pageLayout('quality/photo-standards/photo-compliance'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/photo-standards/feature-photo-compliance'
-            )
-          ).PhotoCompliancePage,
-      },
-      {
-        path: 'ask-for-new-photos',
-        title: 'Ask for new photos',
-        resolve: {
-          page: pageLayout('quality/photo-standards/ask-for-new-photos'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/photo-standards/feature-ask-for-new-photos'
-            )
-          ).AskForNewPhotosPage,
-      },
-    ],
+    domain: 'quality/photo-standards',
+    access: 'permission',
+    store: PhotoStandardsStore,
+    views: MEDIA_ASSET_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'photo-reviews',
+      title: 'Photo reviews',
+      intro: 'Pictures to check.',
+    },
+    {
+      page: 'detail',
+      name: 'photo-review',
+      title: 'Photo review',
+    },
+    {
+      page: 'settings',
+      name: 'set-photo-guidelines',
+      title: 'Set photo guidelines',
+      intro: 'What a good product picture looks like here.',
+      submit: 'Save the guidelines',
+      done: 'The guidelines are saved.',
+      steps: [
+        {
+          name: 'Guidelines',
+          schema: {
+            fields: [
+              {
+                name: 'smallestWidthPixels',
+                label: 'Smallest width in pixels',
+                type: 'number',
+                min: 300,
+                max: 8000,
+              },
+              {
+                name: 'plainBackgroundRequired',
+                label: 'Plain background required',
+                type: 'yes-no',
+              },
+              {
+                name: 'picturesPerListing',
+                label: 'Pictures per listing',
+                type: 'number',
+                min: 1,
+                max: 20,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'photo-compliance',
+      title: 'Photo compliance',
+      intro: 'How many pictures meet the rules.',
+      notes: [
+        {
+          heading: 'Show the flaw',
+          text: 'A scratch in the picture saves a return later.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'ask-for-new-photos',
+      title: 'Ask for new photos',
+      intro: 'Ask a seller to take better pictures.',
+      submit: 'Send the request',
+      done: 'The seller is asked.',
+      steps: [
+        {
+          name: 'Request',
+          schema: {
+            fields: [
+              {
+                name: 'listingPictureName',
+                label: 'Listing or picture name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'improve',
+                label: 'What to improve',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Sharper',
+                  'Better light',
+                  'More sides',
+                  'Show the damage',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

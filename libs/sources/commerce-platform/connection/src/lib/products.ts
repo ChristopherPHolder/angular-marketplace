@@ -1,6 +1,10 @@
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
 
-import { ownNumber, numberIn, optional } from './book';
+import {
+  ownNumber,
+  numberIn,
+  optional,
+} from '@marketplace/sources/made-up/stand-in';
 import {
   Cents,
   Spec,

@@ -3,6 +3,7 @@ import { RecordHistory } from '@marketplace/core/activity/ui';
 import { RecordFields } from '@marketplace/core/activity/util';
 import { ErrorMessage, LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import {
   ChoicePipe,
@@ -15,11 +16,10 @@ import { Permissions } from '@marketplace/core/permissions/util';
 import { Decision, DecisionForm } from '@marketplace/core/processes/ui';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  CLAIM_KIND,
   CLAIM_REASON_OPTIONS,
   CLAIM_STATUSES,
-  isClaimOpen,
 } from '@marketplace/entities/claim/model';
-import { ClaimLabel } from '@marketplace/entities/claim/ui';
 import { DisputesStore } from '@marketplace/operations/disputes/data-access';
 import {
   DisputeDecision as SentDecision,
@@ -36,12 +36,12 @@ import { QUESTIONS } from './questions';
   imports: [
     BothSides,
     ChoicePipe,
-    ClaimLabel,
     DatePipe,
     DecisionForm,
     DisputeDecision,
     DisputeFacts,
     ErrorMessage,
+    KindLabel,
     LoadFailure,
     LoadingState,
     MoneyPipe,
@@ -55,6 +55,7 @@ import { QUESTIONS } from './questions';
   styleUrl: './dispute-page.scss',
 })
 export class DisputePage {
+  protected readonly claimKind = CLAIM_KIND;
   private readonly store = inject(DisputesStore);
   private readonly permissions = inject(Permissions);
 
@@ -66,7 +67,7 @@ export class DisputePage {
 
   protected readonly isOpen = computed(() => {
     const claim = this.loaded();
-    return !!claim && isClaimOpen(claim);
+    return !!claim && CLAIM_KIND.isOpen(claim);
   });
   protected readonly canDecide = computed(() =>
     this.permissions.can('operations.disputes.manage'),

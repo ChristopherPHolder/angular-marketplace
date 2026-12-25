@@ -1,0 +1,27 @@
+@if (feed().items()) {
+  @if (nothing()) {
+    <ds-empty-state [heading]="options().empty | text" [level]="3" />
+  } @else {
+    @if (!headless()) {
+      <h2>{{ options().title | text }}</h2>
+    }
+    <ng-container [ngTemplateOutlet]="content()" />
+  }
+} @else if (feed().hasFailed()) {
+  @if (feed().views(); as views) {
+    <core-error-message
+      [message]="
+        'We couldn’t load the {things}' | text: { things: views.kind | things }
+      "
+      (retry)="feed().reload()"
+    />
+  } @else {
+    <core-error-message (retry)="feed().reload()" />
+  }
+} @else {
+  <ds-loading-state
+    [like]="like()"
+    [count]="like() === 'tile' ? 4 : 1"
+    [label]="'Loading' | text"
+  />
+}

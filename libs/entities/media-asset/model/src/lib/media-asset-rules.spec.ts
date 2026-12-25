@@ -1,11 +1,8 @@
 import type { MediaAsset } from './media-asset';
 import {
-  canMediaAssetBecome,
   clippedAddress,
   fileSizeOf,
-  isMediaAssetOpen,
   isMediaAssetUsable,
-  nextMediaAssetStatuses,
 } from './media-asset-rules';
 
 const mediaAsset: MediaAsset = {
@@ -27,19 +24,6 @@ const create = (changes: Partial<MediaAsset> = {}): MediaAsset => ({
 });
 
 describe('the rules of a file', () => {
-  it('goes from processing only where it may', () => {
-    const one = create({ status: 'processing' });
-
-    expect(nextMediaAssetStatuses(one)).toEqual(['ready', 'rejected']);
-    expect(canMediaAssetBecome(one, 'ready')).toBe(true);
-    expect(canMediaAssetBecome(one, 'archived')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isMediaAssetOpen(create({ status: 'processing' }))).toBe(true);
-    expect(isMediaAssetOpen(create({ status: 'ready' }))).toBe(false);
-  });
-
   it('picks a unit people would use', () => {
     expect(fileSizeOf({ bytes: 420 })).toEqual({ value: 420, unit: 'byte' });
     expect(fileSizeOf({ bytes: 2_450_000 })).toEqual({

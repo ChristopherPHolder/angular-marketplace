@@ -1,25 +1,21 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Shipment,
+  SHIPMENT_KIND,
+  ShipmentDraft,
+} from '@marketplace/entities/shipment/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { ShipmentSource } from '@marketplace/entities/shipment/contract';
-import {
-  Shipment,
-  ShipmentDraft,
-  canShipmentBecome,
-  shipmentTitle,
-  selectShipments,
-} from '@marketplace/entities/shipment/model';
-
 import { ShipmentRecord, makeShipments } from './make-shipments';
 
 /** Deliveries that live in memory. What people change stays until the server stops. */
 export function createDemoShipmentSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): ShipmentSource {
+): DataSource<Shipment, ShipmentDraft> {
   const demo = connection.market(market);
 
   const settle = (item: ShipmentRecord): Shipment => ({
@@ -29,19 +25,12 @@ export function createDemoShipmentSource(
     toAddressName: demo.nameOf('address', item.toAddressId),
     sentAt: item.sentAt ?? (item.status === 'sent' ? demo.at(0) : undefined),
   });
-  const table = demo.table<Shipment>(
-    'shipment',
-    shipmentTitle,
-    (start, chance) => makeShipments(start, chance).map(settle),
-  );
+  const table = demo.tableOf(SHIPMENT_KIND, makeShipments, settle);
 
   return demoSource<Shipment, ShipmentDraft, ShipmentRecord>({
-    label: 'delivery',
+    kind: SHIPMENT_KIND,
     table,
-    select: selectShipments,
     begin: (draft, id) => ({ status: 'preparing', ...draft, id }),
     settle,
-
-    canBecome: canShipmentBecome,
   });
 }

@@ -1,12 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { PlacesStore } from '@marketplace/blocks/places/data-access';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
 import { Maps, OwnPosition } from '@marketplace/core/maps/data-access';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Coordinates, distanceBetween } from '@marketplace/toolkit/geometry';
 import {
   formatQuantity,
@@ -26,14 +23,17 @@ import { StoreLocatorView } from '../store-locator-view/store-locator-view';
  */
 @Component({
   selector: 'blocks-store-locator-widget',
-  imports: [EmptyState, ErrorMessage, LoadingState, StoreLocatorView, TextPipe],
-  template: `@if (stores.hasValue()) {
-      @if (!stores.value().items.length) {
-        <ds-empty-state
-          [heading]="'There are no stores yet' | text"
-          [level]="3"
-        />
-      } @else {
+  imports: [StoreLocatorView, WidgetFrame],
+  template: `
+    <core-widget-frame
+      [of]="stores"
+      [isEmpty]="stores.hasValue() && !stores.value().items.length"
+      empty="There are no stores yet"
+      [whenEmpty]="options.whenEmpty"
+      failure="We couldn’t load the stores"
+      like="list"
+    >
+      <ng-template>
         <blocks-store-locator-view
           [options]="options"
           [stores]="nearby()"
@@ -46,24 +46,14 @@ import { StoreLocatorView } from '../store-locator-view/store-locator-view';
           (lookedHere)="lookHere()"
           (serviceChosen)="service.set($event)"
         />
-      }
-    } @else if (stores.error()) {
-      <core-error-message
-        message="We couldn’t load the stores"
-        (retry)="stores.reload()"
-      />
-    } @else {
-      <ds-loading-state like="list" [label]="'Loading' | text" />
-    }`,
+      </ng-template>
+    </core-widget-frame>
+  `,
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((stores.hasValue() && !stores.value().items.length))`,
-  },
 })
 export class StoreLocatorWidget {
   private readonly widget = injectWidget<StoreLocatorOptions>();

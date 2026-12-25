@@ -8,64 +8,48 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'developers',
       about: 'Where people who build on the market start.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'developers/docs',
       label: 'Docs',
       area: 'developers',
       about: 'How to build on the market.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'developers/api-explorer',
       label: 'Api explorer',
       area: 'developers',
       about: 'Trying a request before writing any code.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'developers/api-keys',
       label: 'Api keys',
       area: 'developers',
       about: 'The keys that let programs in.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'developers/webhooks',
       label: 'Webhooks',
       area: 'developers',
       about: 'Telling other programs what happened.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'developers/request-log',
       label: 'Request log',
       area: 'developers',
       about: 'What programs asked for, and what they got.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'developers/my-apps',
       label: 'My apps',
       area: 'developers',
       about: 'Apps you built.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'developers/app-store',
       label: 'App store',
       area: 'developers',
       about: 'Apps others built, to add to your account.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'developers/installed-apps',
@@ -73,31 +57,24 @@ export const blocks: AreaBlocks = {
       area: 'developers',
       about: 'Apps that work in your account.',
       uses: ['developers/app-store'],
-      isAlwaysOn: false,
     },
     {
       name: 'developers/app-review',
       label: 'App review',
       area: 'developers',
       about: 'Looking at apps before anybody gets them.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'developers/sandbox',
       label: 'Sandbox',
       area: 'developers',
       about: 'A place to try things that breaks nothing.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'developers/widgets-for-websites',
       label: 'Widgets for websites',
       area: 'developers',
       about: 'Showing what you sell on your own website.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +84,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/home',
       path: 'developers/home',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'developers/docs/developer-guides',
@@ -115,7 +91,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/docs',
       path: 'developers/docs',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'developers/docs/developer-guide',
@@ -124,7 +99,6 @@ export const blocks: AreaBlocks = {
       path: 'developers/docs/developer-guide',
       about: 'articles',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'developers/docs/changelog',
@@ -132,7 +106,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/docs',
       path: 'developers/docs/changelog',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'developers/api-explorer/api-explorer',
@@ -140,7 +113,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/api-explorer',
       path: 'developers/api-explorer',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'developers/api-explorer/endpoint',
@@ -149,7 +121,6 @@ export const blocks: AreaBlocks = {
       path: 'developers/api-explorer/endpoint',
       about: 'api-keys',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'developers/api-keys/api-keys',
@@ -157,7 +128,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/api-keys',
       path: 'developers/api-keys',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'developers/api-keys/create-an-api-key',
@@ -165,7 +135,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/api-keys',
       path: 'developers/api-keys/create-an-api-key',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'developers/webhooks/webhooks',
@@ -173,7 +142,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/webhooks',
       path: 'developers/webhooks',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'developers/webhooks/webhook',
@@ -182,7 +150,6 @@ export const blocks: AreaBlocks = {
       path: 'developers/webhooks/webhook',
       about: 'webhooks',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'developers/webhooks/add-a-webhook',
@@ -190,7 +157,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/webhooks',
       path: 'developers/webhooks/add-a-webhook',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'developers/request-log/request-log',
@@ -198,7 +164,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/request-log',
       path: 'developers/request-log',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'developers/request-log/request-details',
@@ -207,7 +172,6 @@ export const blocks: AreaBlocks = {
       path: 'developers/request-log/request-details',
       about: 'api-requests',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'developers/my-apps/my-apps',
@@ -215,7 +179,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/my-apps',
       path: 'developers/my-apps',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'developers/my-apps/app-details',
@@ -224,7 +187,6 @@ export const blocks: AreaBlocks = {
       path: 'developers/my-apps/app-details',
       about: 'apps',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'developers/my-apps/submit-an-app',
@@ -232,7 +194,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/my-apps',
       path: 'developers/my-apps/submit-an-app',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'developers/app-store/app-store',
@@ -240,7 +201,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/app-store',
       path: 'developers/app-store',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'developers/app-store/app-page',
@@ -249,7 +209,6 @@ export const blocks: AreaBlocks = {
       path: 'developers/app-store/app-page',
       about: 'apps',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'developers/app-store/install-an-app',
@@ -257,7 +216,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/app-store',
       path: 'developers/app-store/install-an-app',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'developers/installed-apps/installed-apps',
@@ -265,7 +223,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/installed-apps',
       path: 'developers/installed-apps',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'developers/installed-apps/app-settings',
@@ -274,7 +231,6 @@ export const blocks: AreaBlocks = {
       path: 'developers/installed-apps/app-settings',
       about: 'installed-apps',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'developers/app-review/apps-to-review',
@@ -282,7 +238,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/app-review',
       path: 'developers/app-review',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'developers/app-review/app-review',
@@ -291,7 +246,6 @@ export const blocks: AreaBlocks = {
       path: 'developers/app-review/app-review',
       about: 'apps',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'developers/sandbox/sandbox',
@@ -299,7 +253,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/sandbox',
       path: 'developers/sandbox',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'developers/sandbox/test-data',
@@ -307,7 +260,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/sandbox',
       path: 'developers/sandbox/test-data',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'developers/widgets-for-websites/website-widgets',
@@ -315,7 +267,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/widgets-for-websites',
       path: 'developers/widgets-for-websites',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'developers/widgets-for-websites/website-widget-builder',
@@ -323,7 +274,6 @@ export const blocks: AreaBlocks = {
       module: 'developers/widgets-for-websites',
       path: 'developers/widgets-for-websites/website-widget-builder',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -331,49 +281,42 @@ export const blocks: AreaBlocks = {
       name: 'developers/home/requests-today',
       label: 'Requests today',
       module: 'developers/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'developers/api-explorer/try-a-request',
       label: 'Try a request',
       module: 'developers/api-explorer',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'developers/webhooks/failed-webhooks',
       label: 'Failed webhooks',
       module: 'developers/webhooks',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'developers/request-log/error-rate',
       label: 'Error rate',
       module: 'developers/request-log',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'developers/app-store/featured-apps',
       label: 'Featured apps',
       module: 'developers/app-store',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'developers/installed-apps/app-updates',
       label: 'App updates',
       module: 'developers/installed-apps',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'developers/api-explorer/try-a-request': () =>
+      import('@marketplace/developers/api-explorer/widget-try-a-request').then(
+        (m) => m.tryARequestSettings,
+      ),
+  },
 };

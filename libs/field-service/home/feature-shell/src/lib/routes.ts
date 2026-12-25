@@ -1,73 +1,81 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/field-service/home/data-access';
+import { BOOKING_VIEWS } from '@marketplace/entities/booking/ui';
 
-/**
- * Visits to customers, from request to done.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Visits to customers, from request to done. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('field-service/home'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Service visits',
-        resolve: { page: pageLayout('field-service/home/service-visits') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/home/feature-service-visits'
-            )
-          ).ServiceVisitsPage,
-      },
-      {
-        path: 'service-visit/:id',
-        title: 'Service visit',
-        resolve: { page: pageLayout('field-service/home/service-visit') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/home/feature-service-visit'
-            )
-          ).ServiceVisitPage,
-      },
-      {
-        path: 'request-a-visit',
-        title: 'Request a visit',
-        resolve: { page: pageLayout('field-service/home/request-a-visit') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/home/feature-request-a-visit'
-            )
-          ).RequestAVisitPage,
-      },
-      {
-        path: 'visits-overview',
-        title: 'Visits overview',
-        resolve: { page: pageLayout('field-service/home/visits-overview') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/home/feature-visits-overview'
-            )
-          ).VisitsOverviewPage,
-      },
-      {
-        path: 'reschedule-visits',
-        title: 'Reschedule visits',
-        resolve: { page: pageLayout('field-service/home/reschedule-visits') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/home/feature-reschedule-visits'
-            )
-          ).RescheduleVisitsPage,
-      },
-    ],
+    domain: 'field-service/home',
+    access: 'signed-in',
+    store: HomeStore,
+    views: BOOKING_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'service-visits',
+      title: 'Service visits',
+      intro: 'Visits coming up and past.',
+    },
+    {
+      page: 'detail',
+      name: 'service-visit',
+      title: 'Service visit',
+    },
+    {
+      page: 'create',
+      name: 'request-a-visit',
+      title: 'Request a visit',
+      intro: 'Say what needs doing and when suits you.',
+      submit: 'Request it',
+      done: 'We confirm a time shortly.',
+      about: 'listing',
+    },
+    {
+      page: 'overview',
+      name: 'visits-overview',
+      title: 'Visits overview',
+      intro: 'Today’s and this week’s visits.',
+      notes: [
+        {
+          heading: 'Confirm the day before',
+          text: 'A short message saves many empty trips.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'reschedule-visits',
+      title: 'Reschedule visits',
+      intro: 'Move visits when somebody is ill or a van breaks down.',
+      submit: 'Move the visits',
+      done: 'The new times are sent out.',
+      steps: [
+        {
+          name: 'Change',
+          schema: {
+            fields: [
+              {
+                name: 'visitNumbers',
+                label: 'Visit numbers',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'newDay',
+                label: 'New day',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'tellCustomers',
+                label: 'Tell the customers',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

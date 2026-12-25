@@ -1,15 +1,14 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (listing.value().saleMode !== 'auction') {
-    <ds-empty-state
-      [heading]="'This one isn’t sold at an auction' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [isEmpty]="listing.hasValue() && listing.value().saleMode !== 'auction'"
+  empty="This one isn’t sold at an auction"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="form"
+>
+  <ng-template>
     @if (isRunning()) {
       @switch (design) {
         @case ('live') {
@@ -26,7 +25,7 @@
         @case ('sealed') {
           <purchase-bid-box-sealed
             [least]="least()"
-            [start]="listing.value().price"
+            [start]="listing.value()!.price"
             [bids]="latest()"
             [busy]="bidding.isBusy()"
             (placed)="place($event)"
@@ -67,12 +66,5 @@
           | text: { amount: current() | money }
       }}</ds-alert>
     }
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="form" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

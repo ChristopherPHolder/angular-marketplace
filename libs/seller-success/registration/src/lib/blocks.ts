@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'seller-success',
       about: 'What a seller should do to do well.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'seller-success/account-health',
       label: 'Account health',
       area: 'seller-success',
       about: 'Signs that a shop is in good standing.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'seller-success/service-levels',
       label: 'Service levels',
       area: 'seller-success',
       about: 'Shipping and answering on time.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'seller-success/policy-center',
       label: 'Policy center',
       area: 'seller-success',
       about: 'The rules for selling here.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'seller-success/verification',
       label: 'Verification',
       area: 'seller-success',
       about: 'Proving who you are before you get paid.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'seller-success/permits',
       label: 'Permits',
       area: 'seller-success',
       about: 'Permission to sell in protected categories.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'seller-success/listing-quality',
       label: 'Listing quality',
       area: 'seller-success',
       about: 'Making listings easier to find and buy.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'seller-success/growth-advisor',
       label: 'Growth advisor',
       area: 'seller-success',
       about: 'Ideas to sell more.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'seller-success/academy',
       label: 'Academy',
       area: 'seller-success',
       about: 'Learning to sell better.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'seller-success/holidays',
       label: 'Holidays',
       area: 'seller-success',
       about: 'Time off without unhappy buyers.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'seller-success/seller-support',
       label: 'Seller support',
       area: 'seller-success',
       about: 'Help from the people who run the market.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'seller-success/fee-estimator',
       label: 'Fee estimator',
       area: 'seller-success',
       about: 'Knowing the costs before selling.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/home',
       path: 'seller-success/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'seller-success/home/seller-task',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/home/seller-task',
       about: 'tasks',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'seller-success/home/ask-for-help-with-a-task',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/home',
       path: 'seller-success/home/ask-for-help-with-a-task',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/home/seller-today',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/home',
       path: 'seller-success/home/seller-today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'seller-success/home/set-selling-goals',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/home',
       path: 'seller-success/home/set-selling-goals',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/account-health/health-issues',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/account-health',
       path: 'seller-success/account-health',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'seller-success/account-health/health-issue',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/account-health/health-issue',
       about: 'metrics',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'seller-success/account-health/appeal-a-health-issue',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/account-health',
       path: 'seller-success/account-health/appeal-a-health-issue',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/account-health/account-health',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/account-health',
       path: 'seller-success/account-health/account-health',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'seller-success/account-health/write-an-action-plan',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/account-health',
       path: 'seller-success/account-health/write-an-action-plan',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/service-levels/late-orders-report',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/service-levels',
       path: 'seller-success/service-levels',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'seller-success/service-levels/order-breach',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/service-levels/order-breach',
       about: 'orders',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'seller-success/service-levels/explain-a-late-order',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/service-levels',
       path: 'seller-success/service-levels/explain-a-late-order',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/service-levels/service-levels',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/service-levels',
       path: 'seller-success/service-levels/service-levels',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'seller-success/service-levels/set-handling-times',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/service-levels',
       path: 'seller-success/service-levels/set-handling-times',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/policy-center/selling-policies',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/policy-center',
       path: 'seller-success/policy-center',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'seller-success/policy-center/selling-policy',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/policy-center/selling-policy',
       about: 'policies',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'seller-success/policy-center/acknowledge-a-policy',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/policy-center',
       path: 'seller-success/policy-center/acknowledge-a-policy',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/policy-center/policy-compliance',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/policy-center',
       path: 'seller-success/policy-center/policy-compliance',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'seller-success/policy-center/ask-about-a-policy',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/policy-center',
       path: 'seller-success/policy-center/ask-about-a-policy',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/verification/verification-steps',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/verification',
       path: 'seller-success/verification',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'seller-success/verification/verification-step',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/verification/verification-step',
       about: 'certificates',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'seller-success/verification/submit-business-proof',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/verification',
       path: 'seller-success/verification/submit-business-proof',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/verification/verification-progress',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/verification',
       path: 'seller-success/verification/verification-progress',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'seller-success/verification/update-ownership-details',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/verification',
       path: 'seller-success/verification/update-ownership-details',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/permits/category-permits',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/permits',
       path: 'seller-success/permits',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'seller-success/permits/category-permit',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/permits/category-permit',
       about: 'certificates',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'seller-success/permits/apply-to-sell-a-category',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/permits',
       path: 'seller-success/permits/apply-to-sell-a-category',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/permits/permit-coverage',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/permits',
       path: 'seller-success/permits/permit-coverage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'seller-success/permits/renew-a-permit',
@@ -346,7 +293,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/permits/renew-a-permit',
       about: 'certificates',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/listing-quality/listings-to-improve',
@@ -354,7 +300,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/listing-quality',
       path: 'seller-success/listing-quality',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'seller-success/listing-quality/listing-diagnosis',
@@ -363,7 +308,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/listing-quality/listing-diagnosis',
       about: 'listings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'seller-success/listing-quality/fix-a-listing',
@@ -372,7 +316,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/listing-quality/fix-a-listing',
       about: 'listings',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/listing-quality/quality-score',
@@ -380,7 +323,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/listing-quality',
       path: 'seller-success/listing-quality/quality-score',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'seller-success/listing-quality/rewrite-titles-in-bulk',
@@ -388,7 +330,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/listing-quality',
       path: 'seller-success/listing-quality/rewrite-titles-in-bulk',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/growth-advisor/growth-opportunities',
@@ -396,7 +337,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/growth-advisor',
       path: 'seller-success/growth-advisor',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'seller-success/growth-advisor/growth-opportunity',
@@ -405,7 +345,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/growth-advisor/growth-opportunity',
       about: 'listings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'seller-success/growth-advisor/accept-a-suggestion',
@@ -413,7 +352,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/growth-advisor',
       path: 'seller-success/growth-advisor/accept-a-suggestion',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/growth-advisor/growth-potential',
@@ -421,7 +359,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/growth-advisor',
       path: 'seller-success/growth-advisor/growth-potential',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'seller-success/growth-advisor/dismiss-suggestions',
@@ -429,7 +366,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/growth-advisor',
       path: 'seller-success/growth-advisor/dismiss-suggestions',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/academy/seller-lessons',
@@ -437,7 +373,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/academy',
       path: 'seller-success/academy',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'seller-success/academy/seller-lesson',
@@ -446,7 +381,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/academy/seller-lesson',
       about: 'courses',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'seller-success/academy/book-a-coaching-call',
@@ -454,7 +388,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/academy',
       path: 'seller-success/academy/book-a-coaching-call',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/academy/learning-progress',
@@ -462,7 +395,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/academy',
       path: 'seller-success/academy/learning-progress',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'seller-success/academy/rate-a-lesson',
@@ -470,7 +402,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/academy',
       path: 'seller-success/academy/rate-a-lesson',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/holidays/closures',
@@ -478,7 +409,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/holidays',
       path: 'seller-success/holidays',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'seller-success/holidays/closure',
@@ -487,7 +417,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/holidays/closure',
       about: 'listings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'seller-success/holidays/plan-a-closure',
@@ -495,7 +424,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/holidays',
       path: 'seller-success/holidays/plan-a-closure',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/holidays/selling-calendar',
@@ -503,7 +431,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/holidays',
       path: 'seller-success/holidays/selling-calendar',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'seller-success/holidays/set-an-away-message',
@@ -511,7 +438,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/holidays',
       path: 'seller-success/holidays/set-an-away-message',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/seller-support/my-support-cases',
@@ -519,7 +445,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/seller-support',
       path: 'seller-success/seller-support',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'seller-success/seller-support/my-support-case',
@@ -528,7 +453,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/seller-support/my-support-case',
       about: 'cases',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'seller-success/seller-support/open-a-support-case',
@@ -536,7 +460,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/seller-support',
       path: 'seller-success/seller-support/open-a-support-case',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/seller-support/support-response',
@@ -544,7 +467,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/seller-support',
       path: 'seller-success/seller-support/support-response',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'seller-success/seller-support/escalate-a-case',
@@ -552,7 +474,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/seller-support',
       path: 'seller-success/seller-support/escalate-a-case',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/fee-estimator/fee-schedules',
@@ -560,7 +481,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/fee-estimator',
       path: 'seller-success/fee-estimator',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'seller-success/fee-estimator/fee-schedule',
@@ -569,7 +489,6 @@ export const blocks: AreaBlocks = {
       path: 'seller-success/fee-estimator/fee-schedule',
       about: 'categories',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'seller-success/fee-estimator/estimate-my-fees',
@@ -577,7 +496,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/fee-estimator',
       path: 'seller-success/fee-estimator/estimate-my-fees',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'seller-success/fee-estimator/fee-breakdown',
@@ -585,7 +503,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/fee-estimator',
       path: 'seller-success/fee-estimator/fee-breakdown',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'seller-success/fee-estimator/compare-selling-plans',
@@ -593,7 +510,6 @@ export const blocks: AreaBlocks = {
       module: 'seller-success/fee-estimator',
       path: 'seller-success/fee-estimator/compare-selling-plans',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -601,268 +517,228 @@ export const blocks: AreaBlocks = {
       name: 'seller-success/home/health-score',
       label: 'Health score',
       module: 'seller-success/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'seller-success/home/next-best-action',
       label: 'Next best action',
       module: 'seller-success/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/home/policy-news',
       label: 'Policy news',
       module: 'seller-success/home',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/topics',
     },
     {
       name: 'seller-success/account-health/standing',
       label: 'Standing',
       module: 'seller-success/account-health',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'seller-success/account-health/metric-at-risk',
       label: 'Metric at risk',
       module: 'seller-success/account-health',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/account-health/appeal-status',
       label: 'Appeal status',
       module: 'seller-success/account-health',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/steps',
     },
     {
       name: 'seller-success/service-levels/ship-on-time',
       label: 'Ship on time',
       module: 'seller-success/service-levels',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'seller-success/service-levels/response-time',
       label: 'Response time',
       module: 'seller-success/service-levels',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'seller-success/service-levels/cancellation-rate',
       label: 'Cancellation rate',
       module: 'seller-success/service-levels',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'seller-success/policy-center/unread-policies',
       label: 'Unread policies',
       module: 'seller-success/policy-center',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/policy-center/upcoming-changes',
       label: 'Upcoming changes',
       module: 'seller-success/policy-center',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'seller-success/policy-center/my-acknowledgements',
       label: 'My acknowledgements',
       module: 'seller-success/policy-center',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/checklist',
     },
     {
       name: 'seller-success/verification/what-is-missing',
       label: 'What is missing',
       module: 'seller-success/verification',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/checklist',
     },
     {
       name: 'seller-success/verification/review-time',
       label: 'Review time',
       module: 'seller-success/verification',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/steps',
     },
     {
       name: 'seller-success/verification/payout-hold',
       label: 'Payout hold',
       module: 'seller-success/verification',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/permits/open-categories',
       label: 'Open categories',
       module: 'seller-success/permits',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/permits/permits-expiring',
       label: 'Permits expiring',
       module: 'seller-success/permits',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/permits/application-state',
       label: 'Application state',
       module: 'seller-success/permits',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'seller-success/listing-quality/worst-listings',
       label: 'Worst listings',
       module: 'seller-success/listing-quality',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/listing-quality/score-trend',
       label: 'Score trend',
       module: 'seller-success/listing-quality',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'seller-success/listing-quality/quick-fixes',
       label: 'Quick fixes',
       module: 'seller-success/listing-quality',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/checklist',
     },
     {
       name: 'seller-success/growth-advisor/missed-sales',
       label: 'Missed sales',
       module: 'seller-success/growth-advisor',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/growth-advisor/demand-near-you',
       label: 'Demand near you',
       module: 'seller-success/growth-advisor',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/growth-advisor/price-advice',
       label: 'Price advice',
       module: 'seller-success/growth-advisor',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'seller-success/academy/recommended-lesson',
       label: 'Recommended lesson',
       module: 'seller-success/academy',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/academy/certificate-progress',
       label: 'Certificate progress',
       module: 'seller-success/academy',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'seller-success/academy/next-webinar',
       label: 'Next webinar',
       module: 'seller-success/academy',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/holidays/shop-closed-soon',
       label: 'Shop closed soon',
       module: 'seller-success/holidays',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/notices/notice',
     },
     {
       name: 'seller-success/holidays/peak-dates',
       label: 'Peak dates',
       module: 'seller-success/holidays',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/text-table',
     },
     {
       name: 'seller-success/holidays/affected-orders',
       label: 'Affected orders',
       module: 'seller-success/holidays',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/seller-support/open-cases',
       label: 'Open cases',
       module: 'seller-success/seller-support',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/seller-support/suggested-answers',
       label: 'Suggested answers',
       module: 'seller-success/seller-support',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/topics',
     },
     {
       name: 'seller-success/seller-support/callback-slot',
       label: 'Callback slot',
       module: 'seller-success/seller-support',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'seller-success/fee-estimator/fee-preview',
       label: 'Fee preview',
       module: 'seller-success/fee-estimator',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'seller-success/fee-estimator/take-rate',
       label: 'Take rate',
       module: 'seller-success/fee-estimator',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'seller-success/fee-estimator/upcoming-fee-changes',
       label: 'Upcoming fee changes',
       module: 'seller-success/fee-estimator',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/topics',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'seller-success/service-levels/response-time': () =>
+      import(
+        '@marketplace/seller-success/service-levels/widget-response-time'
+      ).then((m) => m.responseTimeSettings),
+    'seller-success/growth-advisor/price-advice': () =>
+      import(
+        '@marketplace/seller-success/growth-advisor/widget-price-advice'
+      ).then((m) => m.priceAdviceSettings),
+    'seller-success/fee-estimator/fee-preview': () =>
+      import(
+        '@marketplace/seller-success/fee-estimator/widget-fee-preview'
+      ).then((m) => m.feePreviewSettings),
+  },
 };

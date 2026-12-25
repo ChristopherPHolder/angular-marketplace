@@ -1,86 +1,118 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AccessRequestsStore } from '@marketplace/identity/access-requests/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * Asking for more rights.
- * Only for people with `identity.access-requests.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Asking for more rights. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('identity/access-requests'),
-      permissionGuard('identity.access-requests.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Access requests',
-        resolve: {
-          page: pageLayout('identity/access-requests/access-requests'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/access-requests/feature-access-requests'
-            )
-          ).AccessRequestsPage,
-      },
-      {
-        path: 'access-request/:id',
-        title: 'Access request',
-        resolve: {
-          page: pageLayout('identity/access-requests/access-request'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/access-requests/feature-access-request'
-            )
-          ).AccessRequestPage,
-      },
-      {
-        path: 'ask-for-access',
-        title: 'Ask for access',
-        resolve: {
-          page: pageLayout('identity/access-requests/ask-for-access'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/access-requests/feature-ask-for-access'
-            )
-          ).AskForAccessPage,
-      },
-      {
-        path: 'request-turnaround',
-        title: 'Request turnaround',
-        resolve: {
-          page: pageLayout('identity/access-requests/request-turnaround'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/access-requests/feature-request-turnaround'
-            )
-          ).RequestTurnaroundPage,
-      },
-      {
-        path: 'approve-access',
-        title: 'Approve access',
-        resolve: {
-          page: pageLayout('identity/access-requests/approve-access'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/access-requests/feature-approve-access'
-            )
-          ).ApproveAccessPage,
-      },
-    ],
+    domain: 'identity/access-requests',
+    access: 'permission',
+    store: AccessRequestsStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'access-requests',
+      title: 'Access requests',
+      intro: 'Requests waiting and decided.',
+    },
+    {
+      page: 'detail',
+      name: 'access-request',
+      title: 'Access request',
+    },
+    {
+      page: 'ask',
+      name: 'ask-for-access',
+      title: 'Ask for access',
+      intro: 'Say what you need and for how long.',
+      submit: 'Ask for access',
+      done: 'Your request is with the owner of the role.',
+      steps: [
+        {
+          name: 'Access',
+          schema: {
+            fields: [
+              {
+                name: 'roleSystem',
+                label: 'Role or system',
+                type: 'text',
+                required: true,
+              },
+              { name: 'neededUntil', label: 'Needed until', type: 'date' },
+            ],
+          },
+        },
+        {
+          name: 'Reason',
+          schema: {
+            fields: [
+              {
+                name: 'need',
+                label: 'What you need it for',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'request-turnaround',
+      title: 'Request turnaround',
+      intro: 'How long people wait for access.',
+    },
+    {
+      page: 'ask',
+      name: 'approve-access',
+      title: 'Approve access',
+      intro: 'Grant the least that does the job.',
+      submit: 'Decide',
+      done: 'The decision is recorded and the person is told.',
+      steps: [
+        {
+          name: 'Request',
+          schema: {
+            fields: [
+              {
+                name: 'requestNumber',
+                label: 'Request number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'decision',
+                label: 'Decision',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Approve',
+                  'Approve for less time',
+                  'Refuse',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Note',
+          schema: {
+            fields: [
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'ends', label: 'Ends on', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

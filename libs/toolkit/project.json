@@ -4,24 +4,8 @@
   "sourceRoot": "libs/toolkit",
   "prefix": "toolkit",
   "projectType": "library",
-  "tags": ["layer:toolkit", "type:util"],
+  "tags": ["layer:toolkit", "type:domain"],
   "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/toolkit/ng-package.json",
-        "tsConfig": "libs/toolkit/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/toolkit/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    },
-    "test": {},
-    "test-legacy": {}
+    "test": {}
   }
 }

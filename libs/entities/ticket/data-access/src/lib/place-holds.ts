@@ -7,7 +7,7 @@ import type {
   HoldRequest,
   PlaceDesk,
 } from '@marketplace/entities/ticket/contract';
-import { Ticket, readTicket } from '@marketplace/entities/ticket/model';
+import { TICKET_KIND, Ticket } from '@marketplace/entities/ticket/model';
 
 /**
  * Keeps places for a few minutes while somebody pays. The server decides who was first;
@@ -50,4 +50,4 @@ export class PlaceHolds implements PlaceDesk {
 }
 
 const readAll = (items: readonly unknown[] = []): readonly Ticket[] =>
-  items.map(readTicket).filter((one) => one !== undefined);
+  items.map(TICKET_KIND.read).filter((one) => one !== undefined);

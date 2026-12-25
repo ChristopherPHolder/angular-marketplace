@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readHireOrBuyOptions } from './hire-or-buy-options';
 
 /** What the studio asks about “Hire or buy”. */
-export const hireorbuySettings = widgetSettings(readHireOrBuyOptions, [
+export const hireOrBuySettings = widgetSettings(readHireOrBuyOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'plans',

@@ -1,4 +1,5 @@
 import { safeWebsite } from '@marketplace/toolkit/urls';
+import { partsOf, textIn } from '@marketplace/fields/shared';
 
 /** Somebody who made, wrote or sells it. A name is all there has to be. */
 export interface PersonOrCompany {
@@ -41,15 +42,4 @@ export function readPersonOrCompany(
     name,
     ...Object.fromEntries(Object.entries(known).filter(([, text]) => text)),
   };
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
 }

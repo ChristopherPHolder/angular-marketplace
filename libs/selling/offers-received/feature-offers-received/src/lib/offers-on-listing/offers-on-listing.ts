@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   DatePipe,
   MoneyPipe,
@@ -12,8 +13,8 @@ import { Link } from '@marketplace/design-system/link';
 import {
   belowAskingPrice,
   isOfferTooLate,
+  OFFER_KIND,
 } from '@marketplace/entities/offer/model';
-import { OfferLabel } from '@marketplace/entities/offer/ui';
 import { OffersOnListing as Group } from '@marketplace/selling/offers-received/util';
 import { Due } from '@marketplace/selling/parts/ui';
 
@@ -25,11 +26,11 @@ import { Due } from '@marketplace/selling/parts/ui';
     Button,
     DatePipe,
     Due,
+    KindLabel,
     Link,
     MarketLink,
     MoneyPipe,
     NumberPipe,
-    OfferLabel,
     TextPipe,
   ],
   template: `<header>
@@ -75,7 +76,7 @@ import { Due } from '@marketplace/selling/parts/ui';
               >{{ 'Answer' | text }}</a
             >
           } @else {
-            <entity-offer-label [offer]="row.offer" />
+            <core-kind-label [kind]="offerKind" [one]="row.offer" />
           }
         </li>
       }
@@ -143,6 +144,7 @@ import { Due } from '@marketplace/selling/parts/ui';
   `,
 })
 export class OffersOnListing {
+  protected readonly offerKind = OFFER_KIND;
   readonly group = input.required<Group>();
 
   protected readonly percent: Intl.NumberFormatOptions = { style: 'percent' };

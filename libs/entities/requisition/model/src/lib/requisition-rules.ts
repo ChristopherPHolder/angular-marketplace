@@ -1,45 +1,5 @@
 import type { Money } from '@marketplace/toolkit/money';
 import type { Requisition } from './requisition';
-import type { RequisitionStatus } from './requisition-options';
-
-/** What to call one, in a list or a page title. */
-export function requisitionTitle(requisition: Requisition): string {
-  return requisition.title;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<RequisitionStatus, readonly RequisitionStatus[]>> =
-  {
-    draft: ['waiting', 'cancelled'],
-    waiting: ['approved', 'rejected', 'draft', 'cancelled'],
-    approved: ['ordered', 'cancelled'],
-    rejected: ['draft'],
-    ordered: [],
-    cancelled: [],
-  };
-
-const OPEN: readonly RequisitionStatus[] = ['draft', 'waiting', 'approved'];
-
-export function nextRequisitionStatuses({
-  status,
-}: Pick<Requisition, 'status'>): readonly RequisitionStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canRequisitionBecome(
-  { status }: Pick<Requisition, 'status'>,
-  next: RequisitionStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isRequisitionOpen({
-  status,
-}: Pick<Requisition, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 /** From here on somebody else has to agree. */
 const APPROVAL_FROM = 500;

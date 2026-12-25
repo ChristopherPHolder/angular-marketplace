@@ -3,7 +3,6 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { Adding } from '@marketplace/interactions/adding-to-the-bag';
 import { BuyBoxOptions } from '../buy-box-options';
@@ -15,9 +14,9 @@ import { BuyBoxWay } from '../buy-box-way';
  */
 @Component({
   selector: 'purchase-buy-box-sticky-bar',
-  imports: [Adding, Button, Icon, ListingTitlePipe, PriceLabel, TextPipe],
+  imports: [Adding, Button, Icon, PriceLabel, TextPipe],
   template: `<div class="words">
-      <strong>{{ listing() | listingTitle }}</strong>
+      <strong>{{ listing().title }}</strong>
       <entity-price-label [price]="price()" />
     </div>
     @if (isAvailable()) {

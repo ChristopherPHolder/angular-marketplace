@@ -8,7 +8,7 @@ import { WidgetToChoose } from '@marketplace/studio/widget-library/ui';
 
 export interface WidgetToPlace extends WidgetToChoose {
   /** The first one is what it looks like when nobody chooses. */
-  readonly designs: readonly string[];
+  readonly designs?: readonly string[];
   /** What it shares with other widgets on its page. */
   readonly onPage?: SharedOnPage;
 }

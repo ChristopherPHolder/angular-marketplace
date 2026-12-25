@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readVideoAdOptions } from './video-ad-options';
 
 /** What the studio asks about “Video ad”. */
-export const videoadSettings = widgetSettings(readVideoAdOptions, [
+export const videoAdSettings = widgetSettings(readVideoAdOptions, [
   {
     name: 'placement',
     label: 'Which campaigns, by the place they were booked for',

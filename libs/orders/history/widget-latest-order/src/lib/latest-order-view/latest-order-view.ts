@@ -5,7 +5,6 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Alert } from '@marketplace/design-system/alert';
 import { Link } from '@marketplace/design-system/link';
 import { Order } from '@marketplace/entities/order/model';
-import { OrderTitlePipe } from '@marketplace/entities/order/ui';
 import { HistoryStore } from '@marketplace/orders/history/data-access';
 import {
   Advice,
@@ -23,11 +22,10 @@ import {
     Link,
     MarketLink,
     OrderPictures,
-    OrderTitlePipe,
     TextPipe,
   ],
   template: `<div class="head">
-      <strong>{{ one() | orderTitle }}</strong>
+      <strong>{{ one().number }}</strong>
       <a dsLink [coreMarketLink]="'orders/history/order/' + one().id">{{
         'All about it' | text
       }}</a>

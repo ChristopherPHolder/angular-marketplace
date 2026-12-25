@@ -1,9 +1,8 @@
 # entities-form
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/form/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/form/data-access`.
 
-- [model](model/README.md): Form. What it is: types and the rules that only need its own data.
-- [contract](contract/README.md): Form. What the app asks of whoever provides it.
-- [data-access](data-access/README.md): Form. Loads, keeps and changes it.
-- [ui](ui/README.md): Form. How it looks.
-- [testing](testing/README.md): Form. Fakes and sample data for tests.
+- `data-access`: Form. Loads, keeps and changes it.
+- `model`: Form. What it is: types and the rules that only need its own data.
+- `testing`: Form. Fakes and sample data for tests.
+- `ui`: Form. How it looks.

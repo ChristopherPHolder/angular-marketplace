@@ -1,0 +1,19 @@
+<records-frame
+  like="card"
+  [feed]="feed"
+  [options]="options"
+  [headless]="!!label"
+  [isEmpty]="!next()"
+>
+  <ng-template>
+    @if (next(); as one) {
+      <p>{{ one.name }}</p>
+      <core-time-left [until]="one.at" />
+      @if (options.link; as path) {
+        <a dsLink [coreMarketLink]="path + '/' + one.id">{{
+          options.linkLabel | text
+        }}</a>
+      }
+    }
+  </ng-template>
+</records-frame>

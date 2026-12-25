@@ -36,8 +36,6 @@ export function provideReportedFakes({
   return makeEnvironmentProviders([
     provideModerationFakes({ ...seed, permissions }),
     provideUserRepositoryFake(),
-    provideEnvironmentInitializer(() =>
-      inject(UserRepositoryFake).setUsers(people),
-    ),
+    provideEnvironmentInitializer(() => inject(UserRepositoryFake).set(people)),
   ]);
 }

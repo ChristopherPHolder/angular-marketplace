@@ -1,10 +1,9 @@
+import type { Deadline } from '@marketplace/core/configuration/util';
 import {
   Order,
+  ORDER_KIND,
   OrderStatus,
-  canOrderBecome,
-  nextOrderStatuses,
 } from '@marketplace/entities/order/model';
-import type { Deadline } from '@marketplace/core/configuration/util';
 import { Item, OpenMarket } from '@marketplace/server/open-market';
 import type { EntityChange } from './entity-routes';
 
@@ -60,7 +59,7 @@ export class LateSales {
       if (waits < deadline.days * DAY) continue;
       const next = nextFor(order, deadline);
       if (!next) await this.remind(market, order);
-      else if (canOrderBecome(order, next))
+      else if (ORDER_KIND.canBecome(order, next))
         await this.move(market, order, next);
     }
   }
@@ -102,7 +101,7 @@ function waitingSince({ history, versions }: OpenMarket, order: Sale): number {
 function nextFor(order: Sale, { then }: Deadline): OrderStatus | undefined {
   if (then === 'remind') return undefined;
   if (then === 'cancel') return 'cancelled';
-  const next = nextOrderStatuses(order);
+  const next = ORDER_KIND.nextOf(order);
   // Nothing is sent to somebody who comes to get it.
   return order.deliveryMode === 'pickup' && next.includes('ready')
     ? 'ready'

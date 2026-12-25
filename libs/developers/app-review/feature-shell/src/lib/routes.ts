@@ -1,43 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AppReviewStore } from '@marketplace/developers/app-review/data-access';
+import { APP_VIEWS } from '@marketplace/entities/app/ui';
 
-/**
- * Looking at apps before anybody gets them.
- * Only for people with `developers.app-review.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Looking at apps before anybody gets them. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('developers/app-review'),
-      permissionGuard('developers.app-review.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Apps to review',
-        resolve: { page: pageLayout('developers/app-review/apps-to-review') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/developers/app-review/feature-apps-to-review'
-            )
-          ).AppsToReviewPage,
-      },
-      {
-        path: 'app-review/:id',
-        title: 'App review',
-        resolve: { page: pageLayout('developers/app-review/app-review') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/developers/app-review/feature-app-review'
-            )
-          ).AppReviewPage,
-      },
-    ],
+    domain: 'developers/app-review',
+    access: 'permission',
+    store: AppReviewStore,
+    views: APP_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'apps-to-review',
+      title: 'Apps to review',
+      intro: 'Apps that wait, the oldest first.',
+    },
+    {
+      page: 'detail',
+      name: 'app-review',
+      title: 'App review',
+    },
+  ],
+);

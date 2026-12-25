@@ -1,0 +1,35 @@
+.count {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  max-inline-size: 26rem;
+  margin-block-end: calc(var(--space) * 3);
+}
+ul {
+  margin: 0;
+  padding: 0;
+  columns: 16rem;
+  column-gap: calc(var(--space) * 8);
+  list-style: none;
+}
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 calc(var(--space) * 2);
+  break-inside: avoid;
+  padding-block: calc(var(--space) * 1.5);
+}
+small {
+  flex-basis: 100%;
+  padding-inline-start: calc(var(--space) * 6);
+  color: var(--color-text-muted);
+}
+ds-icon {
+  flex: none;
+  color: var(--color-text-muted);
+}
+.there ds-icon {
+  color: var(--color-success);
+}

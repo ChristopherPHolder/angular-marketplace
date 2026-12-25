@@ -6,8 +6,10 @@ export const rentals: Words = {
   'Asset to clean': 'Zu reinigendes Objekt',
   'Assets to check in': 'Zurückzunehmende Objekte',
   'Book the cleaning': 'Reinigung buchen',
+  Buffers: 'Puffer',
   'Check in an asset': 'Objekt zurücknehmen',
   'Check it in': 'Zurücknehmen',
+  'Check-in': 'Rückgabe',
   'Check-in record': 'Rücknahmeprotokoll',
   'Cleaning is usually where assets wait. Book it at the time of the return.':
     'Meist warten Objekte auf die Reinigung. Buchen Sie sie gleich bei der Rückgabe.',
@@ -22,22 +24,20 @@ export const rentals: Words = {
   'Look over the asset and close the rental.':
     'Prüfen Sie das Objekt und schließen Sie die Miete ab.',
   'Meter at return': 'Zählerstand bei Rückgabe',
-  'More rentals': 'Weitere Mieten',
   'Needs cleaning': 'Muss gereinigt werden',
-  'New rentals show up here by themselves.':
-    'Neue Mieten erscheinen hier von selbst.',
-  'No rentals yet': 'Noch keine Mieten',
   'Nothing is on its way back': 'Nichts ist auf dem Rückweg',
+  'Open a day rate to look at': 'Auffälligen Tagessatz öffnen',
   'Quick wipe': 'Kurz abwischen',
   'Ready to rent': 'Bereit zur Vermietung',
   'Rental being closed': 'Miete, die abgeschlossen wird',
+  Renter: 'Mieter',
   'Schedule cleaning': 'Reinigung planen',
   State: 'Status',
   'The cleaning is on the list.': 'Die Reinigung steht auf der Liste.',
   'The slow step': 'Der langsame Schritt',
   'To be cleaned': 'Zu reinigen',
   'Turnaround time': 'Durchlaufzeit',
-  'We couldn’t load the rentals': 'Wir konnten die Mieten nicht laden',
+  Waiver: 'Erlass',
   'What is due back and not yet looked at.':
     'Was zurückerwartet wird und noch nicht geprüft ist.',
   'A single free day between two bookings seldom sells. Offer it to the renter before.':
@@ -106,8 +106,6 @@ export const rentals: Words = {
     'Geben Sie eine Tour an jemanden, der frei ist und den Lieferwagen fahren darf.',
   'How full the drivers and vans are this week.':
     'Wie ausgelastet Fahrer und Lieferwagen diese Woche sind.',
-  'New rounds show up here by themselves.':
-    'Neue Touren erscheinen hier von selbst.',
   'No run is planned': 'Keine Tour ist geplant',
   'No run was driven': 'Keine Tour wurde gefahren',
   'Pair the trips': 'Fahrten koppeln',
@@ -123,8 +121,6 @@ export const rentals: Words = {
   'The run is planned.': 'Die Tour ist geplant.',
   'The runs planned for delivery and pickup.':
     'Die für Lieferung und Abholung geplanten Touren.',
-  'The stops, the times, and what is on board.':
-    'Die Stopps, die Zeiten und die Ladung.',
   'Vehicle plate': 'Kennzeichen',
   'Waiting for a run': 'Wartet auf eine Tour',
   'All deposits you hold right now.': 'Alle Kautionen, die Sie derzeit halten.',
@@ -139,8 +135,6 @@ export const rentals: Words = {
   'How it is paid': 'Zahlungsart',
   'How much is held, and how long it usually stays.':
     'Wie viel gehalten wird und wie lange normalerweise.',
-  'How much, how it was paid, and when it goes back.':
-    'Wie viel, wie bezahlt und wann es zurückgeht.',
   'No deposit is disputed': 'Keine Kaution ist strittig',
   'No deposit waits': 'Keine Kaution wartet',
   'No deposits are held': 'Es werden keine Kautionen gehalten',
@@ -167,10 +161,6 @@ export const rentals: Words = {
   'Full service after how many rentals': 'Vollservice nach wie vielen Mieten',
   'Hours free after a return': 'Freie Stunden nach einer Rückgabe',
   'It can be booked now.': 'Es kann jetzt gebucht werden.',
-  'Its state, where it stands, and when it is free.':
-    'Zustand, Standort und freie Zeiten.',
-  'New things to lend show up here by themselves.':
-    'Neue Verleihartikel erscheinen hier von selbst.',
   'Nothing is being repaired': 'Nichts wird repariert',
   'Nothing is standing around': 'Nichts steht herum',
   'Rentable asset': 'Mietobjekt',
@@ -298,8 +288,6 @@ export const rentals: Words = {
   'Swap an asset': 'Objekt tauschen',
   'Talk to the renter two months before the end. Later, they have usually decided.':
     'Sprechen Sie zwei Monate vor Ende mit der mietenden Person. Später hat sie sich meist schon entschieden.',
-  'Term, monthly rate, and what is included.':
-    'Laufzeit, Monatsrate und Inhalt.',
   'We arrange the exchange and tell you the day.':
     'Wir organisieren den Tausch und nennen Ihnen den Tag.',
   'What the agreements bring each month, and when they end.':
@@ -327,8 +315,6 @@ export const rentals: Words = {
   'Rental rates': 'Mietsätze',
   'Set the price for a day, and what longer costs less.':
     'Legen Sie den Tagespreis fest und den Nachlass bei längerer Miete.',
-  'The prices in it, its discounts, and since when it counts.':
-    'Enthaltene Preise, Rabatte und seit wann er gilt.',
   'The rate is ready to use.': 'Der Satz ist einsatzbereit.',
   'The season is noted. It counts for new bookings.':
     'Die Saison ist vermerkt. Sie gilt für neue Buchungen.',
@@ -422,8 +408,6 @@ export const rentals: Words = {
     'Vielen Dank. Wir prüfen sie innerhalb eines Werktags.',
   'The rules are saved.': 'Die Regeln sind gespeichert.',
   'Trusted renters': 'Vertrauenswürdige Mietende',
-  'What was sent in, and whether it is enough.':
-    'Was eingereicht wurde und ob es ausreicht.',
   'Years holding the licence': 'Jahre im Besitz des Führerscheins',
   'Youngest age': 'Mindestalter',
 };

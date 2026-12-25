@@ -1,16 +1,22 @@
-import { Component, computed, inject, resource } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { LineChart } from '@marketplace/core/charts/ui';
 import { ChartSlice } from '@marketplace/core/charts/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { Kind, choiceOf, fieldNamed } from '@marketplace/core/kinds/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { BreakdownTable } from '@marketplace/core/reporting/ui';
+import { Session } from '@marketplace/core/session/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
-import { loadRecordData } from '@marketplace/records/kinds/data-access';
-import { injectRecords, itemsOf } from '@marketplace/records/parts/util';
+import { loadRecordSource } from '@marketplace/records/kinds/data-access';
+import { loadRecordViews } from '@marketplace/records/kinds/ui';
+import { RecordFrame } from '@marketplace/records/parts/ui';
+import {
+  injectRecords,
+  isAboutMoney,
+  requestFor,
+} from '@marketplace/records/parts/util';
 import { RECORD_BREAKDOWN } from '../record-breakdown-options';
-import { isAboutMoney, totalsOf } from '../totals';
+import { largestFirst, totalsOf } from '../totals';
 
 /** Enough to say how things are spread, without loading all there are. */
 const SAMPLE = 100;
@@ -21,55 +27,51 @@ const SAMPLE = 100;
  */
 @Component({
   selector: 'records-record-breakdown-widget',
-  imports: [BreakdownTable, EmptyState, ErrorMessage, LoadingState, TextPipe],
+  imports: [BreakdownTable, LineChart, RecordFrame, TextPipe],
   templateUrl: './record-breakdown-widget.html',
-  styles: `
-    :host {
-      display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
-    }
-  `,
   host: {
     // What a kind says about itself is loaded after the page has started in the browser.
     ngSkipHydration: 'true',
-    '[hidden]': "options.whenEmpty === 'hide' && items()?.length === 0",
   },
 })
 export class RecordBreakdownWidget {
   private readonly widget = injectWidget();
+  private readonly session = inject(Session);
   private readonly market = inject(MarketStore);
 
   protected readonly label = this.widget.label;
   protected readonly options = RECORD_BREAKDOWN.read(this.widget.options);
-  protected readonly data = resource({
-    loader: () => loadRecordData(this.options.kind),
-  });
-  private readonly known = computed(() =>
-    this.data.hasValue() ? this.data.value() : undefined,
+  protected readonly feed = injectRecords(
+    () =>
+      Promise.all([
+        loadRecordSource(this.options.kind),
+        loadRecordViews(this.options.kind),
+      ]),
+    () => requestFor(this.options, SAMPLE, this.session.user()?.id),
   );
-  protected readonly records = injectRecords(this.known, () => ({
-    pageSize: SAMPLE,
-  }));
-  protected readonly items = computed(() => itemsOf(this.records()));
 
   protected readonly entries = computed((): readonly ChartSlice[] => {
-    const { by, sum, count } = this.options;
-    const words = this.known()?.choices[by] ?? [];
-    return totalsOf(this.items() ?? [], by, sum)
+    const { by, sum, count, as, names } = this.options;
+    const totals = totalsOf(this.feed.items() ?? [], by, sum).filter(
+      ({ group }) =>
+        !names.length || names.some(({ value }) => value === group),
+    );
+    return (as === 'line' ? totals : largestFirst(totals))
       .slice(0, count)
-      .map(({ group, value }) => ({
-        label: words.find((one) => one.value === group)?.label ?? group,
-        value,
-      }));
+      .map(({ group, value }) => ({ label: this.wordFor(group), value }));
   });
+  protected readonly labels = computed(() =>
+    this.entries().map(({ label }) => label),
+  );
+  protected readonly series = computed(() => [
+    {
+      name: this.options.valueLabel,
+      values: this.entries().map(({ value }) => value),
+    },
+  ]);
   protected readonly format = computed(
     (): Intl.NumberFormatOptions =>
-      isAboutMoney(this.items() ?? [], this.options.sum)
+      isAboutMoney(this.feed.items() ?? [], this.options.sum)
         ? {
             style: 'currency',
             currency: this.market.configuration().currency,
@@ -77,4 +79,13 @@ export class RecordBreakdownWidget {
           }
         : { maximumFractionDigits: 1 },
   );
+
+  /** The word for a choice or a status, and everything else as it is. */
+  private wordFor(group: string): string {
+    const own = this.options.names.find(({ value }) => value === group);
+    if (own) return own.label;
+    const kind: Kind | undefined = this.feed.views()?.kind;
+    const field = kind && fieldNamed(kind, this.options.by);
+    return (field && choiceOf(field, group)?.label) ?? group;
+  }
 }

@@ -1,86 +1,126 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { PAYOUT_VIEWS } from '@marketplace/entities/payout/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RebatesStore } from '@marketplace/contract-pricing/rebates/data-access';
+import { CONTRACT_VIEWS } from '@marketplace/entities/contract/ui';
 
-/**
- * Money paid back when targets are reached.
- * Only for people with `contract-pricing.rebates.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Money paid back when targets are reached. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('contract-pricing/rebates'),
-      permissionGuard('contract-pricing.rebates.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Rebate programs',
-        resolve: {
-          page: pageLayout('contract-pricing/rebates/rebate-programs'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/rebates/feature-rebate-programs'
-            )
-          ).RebateProgramsPage,
-      },
-      {
-        path: 'rebate-program/:id',
-        title: 'Rebate program',
-        resolve: {
-          page: pageLayout('contract-pricing/rebates/rebate-program'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/rebates/feature-rebate-program'
-            )
-          ).RebateProgramPage,
-      },
-      {
-        path: 'set-up-a-rebate',
-        title: 'Set up a rebate',
-        resolve: {
-          page: pageLayout('contract-pricing/rebates/set-up-a-rebate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/rebates/feature-set-up-a-rebate'
-            )
-          ).SetUpARebatePage,
-      },
-      {
-        path: 'rebate-accruals',
-        title: 'Rebate accruals',
-        resolve: {
-          page: pageLayout('contract-pricing/rebates/rebate-accruals'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/rebates/feature-rebate-accruals'
-            )
-          ).RebateAccrualsPage,
-      },
-      {
-        path: 'settle-a-rebate',
-        title: 'Settle a rebate',
-        resolve: {
-          page: pageLayout('contract-pricing/rebates/settle-a-rebate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/rebates/feature-settle-a-rebate'
-            )
-          ).SettleARebatePage,
-      },
-    ],
+    domain: 'contract-pricing/rebates',
+    access: 'permission',
+    store: RebatesStore,
+    views: CONTRACT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'rebate-programs',
+      title: 'Rebate programs',
+      intro: 'Programs running, with their targets and payouts.',
+    },
+    {
+      page: 'detail',
+      name: 'rebate-program',
+      title: 'Rebate program',
+    },
+    {
+      page: 'ask',
+      name: 'set-up-a-rebate',
+      title: 'Set up a rebate',
+      intro: 'Reward a yearly volume with money back.',
+      submit: 'Set it up',
+      done: 'The program is ready. Sales count from the start date.',
+      steps: [
+        {
+          name: 'Program',
+          schema: {
+            fields: [
+              {
+                name: 'customer',
+                label: 'Customer',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'targetAmount',
+                label: 'Target amount',
+                type: 'number',
+                required: true,
+                min: 1000,
+                max: 100000000,
+              },
+              {
+                name: 'ratePercent',
+                label: 'Rate in percent',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 30,
+              },
+              { name: 'from', label: 'From', type: 'date', required: true },
+              { name: 'to', label: 'To', type: 'date', required: true },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'rebate-accruals',
+      title: 'Rebate accruals',
+      intro: 'What has been set aside and not yet paid.',
+      views: PAYOUT_VIEWS,
+      all: 'payouts',
+      notes: [
+        {
+          heading: 'Set aside monthly',
+          text: 'Booking it as you go avoids a surprise at year end.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'settle-a-rebate',
+      title: 'Settle a rebate',
+      intro: 'Close a period and pay what was earned.',
+      submit: 'Settle it',
+      done: 'Settled. The payout is scheduled.',
+      steps: [
+        {
+          name: 'Settlement',
+          schema: {
+            fields: [
+              {
+                name: 'programName',
+                label: 'Program name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'periodEnd',
+                label: 'Period end',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'amount',
+                label: 'Amount',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 10000000,
+              },
+              {
+                name: 'payBy',
+                label: 'Pay by',
+                type: 'choice',
+                options: toOptions(['Credit note', 'Bank transfer']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

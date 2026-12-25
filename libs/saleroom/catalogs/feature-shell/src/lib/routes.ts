@@ -1,33 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CatalogsStore } from '@marketplace/saleroom/catalogs/data-access';
+import { AUCTION_SALE_VIEWS } from '@marketplace/entities/auction-sale/ui';
 
-/**
- * The catalog of each sale, for everyone.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The catalog of each sale, for everyone. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('saleroom/catalogs')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Sale catalogs',
-        resolve: { page: pageLayout('saleroom/catalogs/sale-catalogs') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/catalogs/feature-sale-catalogs'))
-            .SaleCatalogsPage,
-      },
-      {
-        path: 'sale-catalog/:id',
-        title: 'Sale catalog',
-        resolve: { page: pageLayout('saleroom/catalogs/sale-catalog') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/catalogs/feature-sale-catalog'))
-            .SaleCatalogPage,
-      },
-    ],
+    domain: 'saleroom/catalogs',
+    store: CatalogsStore,
+    views: AUCTION_SALE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'sale-catalogs',
+      title: 'Sale catalogs',
+      intro: 'Coming sales and what is in them.',
+      asCards: true,
+    },
+    {
+      page: 'detail',
+      name: 'sale-catalog',
+      title: 'Sale catalog',
+    },
+  ],
+);

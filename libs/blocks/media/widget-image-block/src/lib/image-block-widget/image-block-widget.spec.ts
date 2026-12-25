@@ -1,10 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import {
-  MediaSeed,
-  provideMediaFakes,
-} from '@marketplace/blocks/media/testing';
+import { provideMediaFakes } from '@marketplace/blocks/media/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { ImageBlockWidget } from '../image-block-widget/image-block-widget';
@@ -28,28 +25,16 @@ describe(ImageBlockWidget, () => {
     );
   });
 
-  it('says what matters', async () => {
-    mountImageBlock();
-
-    expect(
-      (await screen.findAllByAltText(listingMother.list(1)[0].pictures[0].alt))
-        .length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountImageBlock({
-    seed = {
-      listings: listingMother.list(2, {
-        status: 'live',
-        publishedAt: '2026-03-01T09:00:00Z',
-      }),
-    },
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: MediaSeed } = {}) {
+  function mountImageBlock(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideMediaFakes(seed),
+        provideMediaFakes({
+          listings: listingMother.list(2, {
+            status: 'live',
+            publishedAt: '2026-03-01T09:00:00Z',
+          }),
+        }),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });

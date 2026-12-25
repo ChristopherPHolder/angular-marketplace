@@ -1,3 +1,0 @@
-export type { SuccessorGapsOptions } from './lib/successor-gaps-options';
-export * from './lib/successor-gaps-widget/successor-gaps-widget';
-export * from './lib/successor-gaps-settings';

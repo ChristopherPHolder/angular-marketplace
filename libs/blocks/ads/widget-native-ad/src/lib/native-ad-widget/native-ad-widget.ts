@@ -5,7 +5,6 @@ import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { NativeAdOptions, readNativeAdOptions } from '../native-ad-options';
 
 /**
@@ -14,14 +13,7 @@ import { NativeAdOptions, readNativeAdOptions } from '../native-ad-options';
  */
 @Component({
   selector: 'blocks-native-ad-widget',
-  imports: [
-    AdsAdLabel,
-    ListingTitlePipe,
-    MarketLink,
-    MediaImage,
-    MoneyPipe,
-    TextPipe,
-  ],
+  imports: [AdsAdLabel, MarketLink, MediaImage, MoneyPipe, TextPipe],
   templateUrl: './native-ad-widget.html',
   styleUrl: './native-ad-widget.scss',
 })

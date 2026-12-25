@@ -1,3 +1,5 @@
+import { textIn } from '@marketplace/fields/shared';
+
 /** What the settings and the filter offer when the market chose nothing. */
 export const COMMON_LANGUAGES: readonly string[] =
   'en de fr es it pt nl pl cs hu ro sv da no fi el tr uk ru ar he hi zh ja ko'.split(
@@ -25,6 +27,6 @@ export function languageOptions(
     .sort((one, other) => one.label.localeCompare(other.label, language));
 }
 
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
+export function writeLanguage(code: string, language: string): string {
+  return new Intl.DisplayNames(language, { type: 'language' }).of(code) ?? code;
 }

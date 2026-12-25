@@ -30,7 +30,7 @@
         }
         <section slot="summary">
           <h2>{{ 'What others see' | text }}</h2>
-          <entity-user-card [user]="preview" />
+          <core-kind-card [views]="userViews" [one]="preview" />
         </section>
       </core-with-summary>
     } @else if (me.error()) {

@@ -5,6 +5,7 @@ import {
 } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Input } from '@marketplace/design-system/input';
+import { readChosen } from '@marketplace/fields/shared';
 import { readBarcode } from '../barcode';
 
 /** Barcode beside the search results. */
@@ -44,11 +45,4 @@ export class BarcodeFilter {
     const code = readBarcode(typed);
     this.valueChange.emit(code ? [code] : undefined);
   }
-}
-
-/** Filters come from an address, where anybody can write anything. */
-function readChosen(value: unknown): readonly string[] {
-  return Array.isArray(value)
-    ? value.filter((one) => typeof one === 'string')
-    : [];
 }

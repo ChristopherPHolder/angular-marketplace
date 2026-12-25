@@ -36,8 +36,6 @@ export const earnings: Words = {
   'What went to your bank, and what is next.':
     'Lo que se ha enviado a tu banco y lo que viene después.',
   'Where your money goes.': 'Adónde va tu dinero.',
-  'Which sales are in it, and what the fees were.':
-    'Qué ventas incluye y cuáles fueron las comisiones.',
   'Your bank has it. This can take two days.':
     'Tu banco ya lo tiene. Puede tardar dos días.',
   'Your next payout': 'Tu próximo pago',
@@ -67,8 +65,6 @@ export const earnings: Words = {
   'We answer within a day.': 'Respondemos en un día.',
   'You see the full price before you say yes.':
     'Ves el precio completo antes de aceptar.',
-  'Every sale, fee and refund of the month.':
-    'Todas las ventas, comisiones y reembolsos del mes.',
   'One for each month.': 'Uno por cada mes.',
   Statements: 'Extractos',
   'A report for each quarter.': 'Un informe por cada trimestre.',

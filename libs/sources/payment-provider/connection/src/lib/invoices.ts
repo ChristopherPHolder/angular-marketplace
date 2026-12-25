@@ -1,6 +1,6 @@
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
 
-import { numberIn } from './book';
+import { numberIn } from '@marketplace/sources/made-up/stand-in';
 import { Minor, toMinor, toSeconds } from './formats';
 export interface ProviderInvoiceLine {
   readonly description: string;

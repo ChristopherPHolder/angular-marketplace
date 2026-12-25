@@ -1,25 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CohortsStore } from '@marketplace/analytics/cohorts/data-access';
 
-/**
- * Who stays.
- * Only for people with `analytics.cohorts.view`.
- */
-export const routes: Routes = [
+/** Who stays. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('analytics.cohorts.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Cohorts',
-        resolve: { page: pageLayout('analytics/cohorts/cohorts') },
-        loadComponent: async () =>
-          (await import('@marketplace/analytics/cohorts/feature-cohorts'))
-            .CohortsPage,
-      },
-    ],
+    domain: 'analytics/cohorts',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: CohortsStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'cohorts',
+      title: 'Cohorts',
+      intro: 'Who came back after a week, a month and a quarter.',
+      columns: [
+        { name: 'joined', label: 'Joined', type: 'text' },
+        { name: 'people', label: 'People', type: 'number' },
+        { name: 'afterMonth', label: 'After a month', type: 'text' },
+        { name: 'afterThreeMonths', label: 'After three months', type: 'text' },
+      ],
+    },
+  ],
+);

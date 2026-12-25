@@ -8,56 +8,42 @@ export const blocks: AreaBlocks = {
       label: 'Overview',
       area: 'orders',
       about: 'Everything somebody bought, at a glance.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'orders/protection',
       label: 'Protection',
       area: 'orders',
       about: 'What happens when something goes wrong.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'orders/history',
       label: 'History',
       area: 'orders',
       about: 'What somebody ordered so far.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'orders/delivery',
       label: 'Delivery',
       area: 'orders',
       about: 'Where a parcel is.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'orders/returns',
       label: 'Returns',
       area: 'orders',
       about: 'Sending something back.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'orders/refunds',
       label: 'Refunds',
       area: 'orders',
       about: 'Getting money back.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'orders/claims',
       label: 'Claims',
       area: 'orders',
       about: "When buyer and seller can't agree.",
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'orders/cancellations',
@@ -65,15 +51,12 @@ export const blocks: AreaBlocks = {
       area: 'orders',
       about: 'Stopping an order in time.',
       uses: ['orders/history'],
-      isAlwaysOn: false,
     },
     {
       name: 'orders/invoices',
       label: 'Invoices',
       area: 'orders',
       about: 'What belongs in the books.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'orders/handover',
@@ -81,15 +64,12 @@ export const blocks: AreaBlocks = {
       area: 'orders',
       about: 'Handing over something large in person.',
       uses: ['orders/history'],
-      isAlwaysOn: false,
     },
     {
       name: 'orders/warranties',
       label: 'Warranties',
       area: 'orders',
       about: 'What is still covered.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -99,7 +79,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/overview',
       path: 'orders/overview',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/protection/buyer-protection',
@@ -107,7 +86,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/protection',
       path: 'orders/protection',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/history/orders',
@@ -115,7 +93,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/history',
       path: 'orders/history',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/history/order',
@@ -124,7 +101,6 @@ export const blocks: AreaBlocks = {
       path: 'orders/history/order',
       about: 'orders',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/history/buy-again',
@@ -132,7 +108,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/history',
       path: 'orders/history/buy-again',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/delivery/track-delivery',
@@ -141,7 +116,6 @@ export const blocks: AreaBlocks = {
       path: 'orders/delivery',
       about: 'shipments',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/delivery/delivery-preferences',
@@ -149,7 +123,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/delivery',
       path: 'orders/delivery/delivery-preferences',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/returns/start-a-return',
@@ -157,7 +130,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/returns',
       path: 'orders/returns',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/returns/return-label',
@@ -166,7 +138,6 @@ export const blocks: AreaBlocks = {
       path: 'orders/returns/return-label',
       about: 'claims',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/refunds/refunds',
@@ -174,7 +145,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/refunds',
       path: 'orders/refunds',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/refunds/refund',
@@ -183,7 +153,6 @@ export const blocks: AreaBlocks = {
       path: 'orders/refunds/refund',
       about: 'payments',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/claims/claims',
@@ -191,7 +160,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/claims',
       path: 'orders/claims',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/claims/open-a-claim',
@@ -199,7 +167,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/claims',
       path: 'orders/claims/open-a-claim',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/claims/claim',
@@ -208,7 +175,6 @@ export const blocks: AreaBlocks = {
       path: 'orders/claims/claim',
       about: 'claims',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/cancellations/cancel-an-order',
@@ -216,7 +182,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/cancellations',
       path: 'orders/cancellations',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/invoices/invoices',
@@ -224,7 +189,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/invoices',
       path: 'orders/invoices',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/invoices/invoice',
@@ -233,7 +197,6 @@ export const blocks: AreaBlocks = {
       path: 'orders/invoices/invoice',
       about: 'invoices',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/handover/handover-checklist',
@@ -241,7 +204,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/handover',
       path: 'orders/handover',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/handover/transfer-of-ownership',
@@ -249,7 +211,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/handover',
       path: 'orders/handover/transfer-of-ownership',
       kind: 'personal',
-      isForStaff: false,
     },
     {
       name: 'orders/warranties/warranties',
@@ -257,7 +218,6 @@ export const blocks: AreaBlocks = {
       module: 'orders/warranties',
       path: 'orders/warranties',
       kind: 'personal',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -265,86 +225,107 @@ export const blocks: AreaBlocks = {
       name: 'orders/overview/waiting-for-you',
       label: 'Waiting for you',
       module: 'orders/overview',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'orders/overview/spending-summary',
       label: 'Spending summary',
       module: 'orders/overview',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'orders/protection/protection-badge',
       label: 'Protection badge',
       module: 'orders/protection',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'orders/history/latest-order',
       label: 'Latest order',
       module: 'orders/history',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'orders/delivery/delivery-estimate',
       label: 'Delivery estimate',
       module: 'orders/delivery',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'orders/delivery/pickup-points',
       label: 'Pickup points',
       module: 'orders/delivery',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'orders/returns/return-eligibility',
       label: 'Return eligibility',
       module: 'orders/returns',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'orders/refunds/refund-status',
       label: 'Refund status',
       module: 'orders/refunds',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'orders/claims/claim-status',
       label: 'Claim status',
       module: 'orders/claims',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'orders/cancellations/cancel-button',
       label: 'Cancel button',
       module: 'orders/cancellations',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'orders/handover/handover-status',
       label: 'Handover status',
       module: 'orders/handover',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'orders/warranties/warranty-status',
       label: 'Warranty status',
       module: 'orders/warranties',
-      designs: [],
-      isForStaff: false,
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'orders/overview/waiting-for-you': () =>
+      import('@marketplace/orders/overview/widget-waiting-for-you').then(
+        (m) => m.waitingForYouSettings,
+      ),
+    'orders/overview/spending-summary': () =>
+      import('@marketplace/orders/overview/widget-spending-summary').then(
+        (m) => m.spendingSummarySettings,
+      ),
+    'orders/protection/protection-badge': () =>
+      import('@marketplace/orders/protection/widget-protection-badge').then(
+        (m) => m.protectionBadgeSettings,
+      ),
+    'orders/delivery/delivery-estimate': () =>
+      import('@marketplace/orders/delivery/widget-delivery-estimate').then(
+        (m) => m.deliveryEstimateSettings,
+      ),
+    'orders/delivery/pickup-points': () =>
+      import('@marketplace/orders/delivery/widget-pickup-points').then(
+        (m) => m.pickupPointsSettings,
+      ),
+    'orders/returns/return-eligibility': () =>
+      import('@marketplace/orders/returns/widget-return-eligibility').then(
+        (m) => m.returnEligibilitySettings,
+      ),
+    'orders/refunds/refund-status': () =>
+      import('@marketplace/orders/refunds/widget-refund-status').then(
+        (m) => m.refundStatusSettings,
+      ),
+    'orders/claims/claim-status': () =>
+      import('@marketplace/orders/claims/widget-claim-status').then(
+        (m) => m.claimStatusSettings,
+      ),
+    'orders/cancellations/cancel-button': () =>
+      import('@marketplace/orders/cancellations/widget-cancel-button').then(
+        (m) => m.cancelButtonSettings,
+      ),
+    'orders/handover/handover-status': () =>
+      import('@marketplace/orders/handover/widget-handover-status').then(
+        (m) => m.handoverStatusSettings,
+      ),
+    'orders/warranties/warranty-status': () =>
+      import('@marketplace/orders/warranties/widget-warranty-status').then(
+        (m) => m.warrantyStatusSettings,
+      ),
+  },
 };

@@ -1,78 +1,118 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { CATEGORY_VIEWS } from '@marketplace/entities/category/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { VariantsStore } from '@marketplace/catalog-ops/variants/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
 
-/**
- * Sizes and colours of one product.
- * Only for people with `catalog-ops.variants.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Sizes and colours of one product. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('catalog-ops/variants'),
-      permissionGuard('catalog-ops.variants.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Variant families',
-        resolve: { page: pageLayout('catalog-ops/variants/variant-families') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/variants/feature-variant-families'
-            )
-          ).VariantFamiliesPage,
-      },
-      {
-        path: 'variant-family/:id',
-        title: 'Variant family',
-        resolve: { page: pageLayout('catalog-ops/variants/variant-family') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/variants/feature-variant-family'
-            )
-          ).VariantFamilyPage,
-      },
-      {
-        path: 'group-variants',
-        title: 'Group variants',
-        resolve: { page: pageLayout('catalog-ops/variants/group-variants') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/variants/feature-group-variants'
-            )
-          ).GroupVariantsPage,
-      },
-      {
-        path: 'family-completeness',
-        title: 'Family completeness',
-        resolve: {
-          page: pageLayout('catalog-ops/variants/family-completeness'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/variants/feature-family-completeness'
-            )
-          ).FamilyCompletenessPage,
-      },
-      {
-        path: 'split-a-family',
-        title: 'Split a family',
-        resolve: { page: pageLayout('catalog-ops/variants/split-a-family') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/variants/feature-split-a-family'
-            )
-          ).SplitAFamilyPage,
-      },
-    ],
+    domain: 'catalog-ops/variants',
+    access: 'permission',
+    store: VariantsStore,
+    views: ITEM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'variant-families',
+      title: 'Variant families',
+      intro: 'Products grouped by family.',
+      views: CATEGORY_VIEWS,
+      all: 'categories',
+    },
+    {
+      page: 'detail',
+      name: 'variant-family',
+      title: 'Variant family',
+    },
+    {
+      page: 'ask',
+      name: 'group-variants',
+      title: 'Group variants',
+      intro: 'Put products that differ only in size or colour together.',
+      submit: 'Group them',
+      done: 'Grouped into one family.',
+      steps: [
+        {
+          name: 'Group',
+          schema: {
+            fields: [
+              {
+                name: 'familyName',
+                label: 'Family name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'productNumbersOne',
+                label: 'Product numbers, one per line',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'differBy',
+                label: 'Differ by',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Size',
+                  'Colour',
+                  'Size and colour',
+                  'Capacity',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'family-completeness',
+      title: 'Family completeness',
+      intro: 'Families with gaps in size or colour.',
+      notes: [
+        {
+          heading: 'Fill the gaps',
+          text: 'A missing middle size looks like a sold out shop.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'split-a-family',
+      title: 'Split a family',
+      intro: 'Separate products that do not belong together.',
+      submit: 'Split it',
+      done: 'The family is split.',
+      steps: [
+        {
+          name: 'Split',
+          schema: {
+            fields: [
+              {
+                name: 'familyName',
+                label: 'Family name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'productsMoveOne',
+                label: 'Products to move, one per line',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'newFamilyName',
+                label: 'New family name',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

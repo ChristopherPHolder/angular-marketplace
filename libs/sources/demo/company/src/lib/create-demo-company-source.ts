@@ -1,26 +1,22 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Company,
+  COMPANY_KIND,
+  CompanyDraft,
+  companyProblem,
+} from '@marketplace/entities/company/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { CompanySource } from '@marketplace/entities/company/contract';
-import {
-  Company,
-  CompanyDraft,
-  canCompanyBecome,
-  companyTitle,
-  selectCompanies,
-  companyProblem,
-} from '@marketplace/entities/company/model';
-
 import { CompanyRecord, makeCompanies } from './make-companies';
 
 /** Companies that live in memory. What people change stays until the server stops. */
 export function createDemoCompanySource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): CompanySource {
+): DataSource<Company, CompanyDraft> {
   const demo = connection.market(market);
 
   const settle = (item: CompanyRecord): Company => ({
@@ -33,14 +29,11 @@ export function createDemoCompanySource(
       ? demo.nameOf('address', item.addressId)
       : undefined,
   });
-  const table = demo.table<Company>('company', companyTitle, (start, chance) =>
-    makeCompanies(start, chance).map(settle),
-  );
+  const table = demo.tableOf(COMPANY_KIND, makeCompanies, settle);
 
   return demoSource<Company, CompanyDraft, CompanyRecord>({
-    label: 'company',
+    kind: COMPANY_KIND,
     table,
-    select: selectCompanies,
     begin: (draft, id) => {
       const number = Number(id.slice('demo:'.length));
       return {
@@ -52,8 +45,6 @@ export function createDemoCompanySource(
       };
     },
     settle,
-
-    canBecome: canCompanyBecome,
     problem: (after) => companyProblem(after),
   });
 }

@@ -1,15 +1,14 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!variants().length) {
-    <ds-empty-state
-      [heading]="'There is only one version of this' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [isEmpty]="!variants().length"
+  empty="There is only one version of this"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="form"
+>
+  <ng-template>
     @switch (design) {
       @case ('swatches') {
         @defer (on immediate; hydrate on viewport) {
@@ -29,7 +28,7 @@
             [options]="options"
             [variants]="variants()"
             [picked]="picked()"
-            [pictures]="listing.value().pictures"
+            [pictures]="listing.value()!.pictures"
             (chosen)="chosen.set($event)"
           />
         } @placeholder {
@@ -71,12 +70,5 @@
         {{ 'Choose the rest too' | text }}
       }
     </p>
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="form" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

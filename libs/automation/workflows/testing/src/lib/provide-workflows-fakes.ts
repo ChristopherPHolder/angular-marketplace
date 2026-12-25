@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { WorkflowsApi } from '@marketplace/automation/workflows/data-access';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
@@ -48,21 +48,14 @@ export function provideWorkflowsFakes({
     provideSignedInUser({ id: 'demo:3', name: 'Noor Vale', permissions }),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
     provideWorkflowRepositoryFake(),
     provideUserRepositoryFake(),
     WorkflowsApiFake,
     { provide: WorkflowsApi, useExisting: WorkflowsApiFake },
     provideEnvironmentInitializer(() => {
-      inject(WorkflowRepositoryFake).setWorkflows(workflows);
-      inject(UserRepositoryFake).setUsers([
+      inject(WorkflowRepositoryFake).set(workflows);
+      inject(UserRepositoryFake).set([
         userMother.build({ id: 'demo:3', name: 'Noor Vale', role: 'staff' }),
         userMother.build({ id: 'demo:27', name: 'Tarek Moss', role: 'staff' }),
         userMother.build({ id: 'demo:54', name: 'Ines Quill', role: 'staff' }),

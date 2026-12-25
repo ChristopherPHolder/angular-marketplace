@@ -1,41 +1,4 @@
 import type { Document } from './document';
-import type { DocumentStatus } from './document-options';
-
-/** What to call one, in a list or a page title. */
-export function documentTitle(document: Document): string {
-  return document.title;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<DocumentStatus, readonly DocumentStatus[]>> = {
-  draft: ['review', 'final'],
-  review: ['final', 'draft'],
-  final: ['expired', 'archived'],
-  expired: ['final', 'archived'],
-  archived: ['deleted'],
-  deleted: [],
-};
-
-const OPEN: readonly DocumentStatus[] = ['draft', 'review', 'expired'];
-
-export function nextDocumentStatuses({
-  status,
-}: Pick<Document, 'status'>): readonly DocumentStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canDocumentBecome(
-  { status }: Pick<Document, 'status'>,
-  next: DocumentStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isDocumentOpen({ status }: Pick<Document, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 const DAY = 86_400_000;
 

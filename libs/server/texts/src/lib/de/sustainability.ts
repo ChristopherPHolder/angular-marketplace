@@ -5,26 +5,33 @@ export const sustainability: Words = {
   'A buyer forgives wear that was described.':
     'Käufer verzeihen Gebrauchsspuren, die beschrieben waren.',
   'Accept a traded item': 'Eingetauschten Artikel annehmen',
+  Bill: 'Rechnung',
   'Check what arrived and give the credit.':
     'Prüfen, was angekommen ist, und das Guthaben gutschreiben.',
   'Circular revenue': 'Kreislaufumsatz',
   'Condition on arrival': 'Zustand bei Ankunft',
   'Credit offered': 'Angebotenes Guthaben',
   'Customer name': 'Kundenname',
+  'Data point': 'Datenpunkt',
+  Declaration: 'Erklärung',
   'Every item is valued': 'Jeder Artikel ist bewertet',
   'Grade honestly': 'Ehrlich einstufen',
   'Items on their second life': 'Artikel im zweiten Leben',
   'Make a trade-in offer': 'Inzahlungnahme anbieten',
+  Materials: 'Materialien',
   'Money made from goods on their second life.':
     'Mit Waren im zweiten Leben erwirtschaftetes Geld.',
   'Notes on the item': 'Notizen zum Artikel',
   'Nothing was passed on yet': 'Noch nichts weitergegeben',
   'Nothing was resold': 'Nichts wiederverkauft',
   'Offer reference': 'Angebotsreferenz',
+  'on the way': 'unterwegs',
   'Put a price on something a customer wants to give back.':
     'Etwas bepreisen, das ein Kunde zurückgeben möchte.',
   'Resale by state': 'Weiterverkauf nach Status',
+  Retirement: 'Stilllegung',
   'The item is taken in.': 'Der Artikel ist angenommen.',
+  'Trade-in': 'Inzahlungnahme',
   'Trade-in offer': 'Angebot zur Inzahlungnahme',
   'Trade-in offers': 'Angebote zur Inzahlungnahme',
   'Trade-ins and the orders that came of them.':
@@ -97,8 +104,6 @@ export const sustainability: Words = {
   'Evidence link': 'Link zum Nachweis',
   'Exact wording': 'Genauer Wortlaut',
   'Flagged listings': 'Markierte Angebote',
-  'New certificates show up here by themselves.':
-    'Neue Zertifikate erscheinen hier von selbst.',
   'No listing is flagged': 'Kein Angebot markiert',
   'No proof runs out': 'Kein Nachweis läuft ab',
   'Remove a claim that no longer holds.':
@@ -107,16 +112,12 @@ export const sustainability: Words = {
   'Substantiate a claim': 'Aussage belegen',
   'The claim is taken off.': 'Die Aussage ist entfernt.',
   'The claim is up for review.': 'Die Aussage wird überprüft.',
-  'The wording, the evidence and until when it holds.':
-    'Der Wortlaut, der Nachweis und bis wann er gilt.',
   'Unproven claims': 'Unbelegte Aussagen',
   'Vague words': 'Vage Wörter',
   'Which claims lack proof or are running out.':
     'Welchen Aussagen der Nachweis fehlt oder bald ausläuft.',
   'Why it no longer holds': 'Warum sie nicht mehr zutrifft',
   'Withdraw a claim': 'Aussage zurückziehen',
-  'Aim, owner and progress so far.':
-    'Ziel, verantwortliche Person und bisheriger Fortschritt.',
   'Climate goals reached': 'Erreichte Klimaziele',
   'Emissions measured': 'Gemessene Emissionen',
   'Footprint overview': 'Überblick zum Fußabdruck',
@@ -126,8 +127,6 @@ export const sustainability: Words = {
   'Measure first': 'Zuerst messen',
   'Name what you want to reduce, and by when.':
     'Benennen Sie, was Sie bis wann reduzieren möchten.',
-  'New goals show up here by themselves.':
-    'Neue Ziele erscheinen hier von selbst.',
   'Next report date': 'Nächster Berichtstermin',
   'No goals are set': 'Keine Ziele festgelegt',
   'No report is due': 'Kein Bericht fällig',
@@ -141,6 +140,7 @@ export const sustainability: Words = {
     'Der Fußabdruck in diesem Jahr im Vergleich zum Ziel.',
   'The initiative is on the list.': 'Die Initiative steht auf der Liste.',
   'What helped or hindered': 'Was geholfen oder gebremst hat',
+  Withdrawal: 'Rücknahme',
   'Without a starting figure nobody can show a cut.':
     'Ohne Ausgangswert kann niemand eine Senkung belegen.',
   'Your update is saved.': 'Ihre Meldung ist gespeichert.',
@@ -167,8 +167,6 @@ export const sustainability: Words = {
   'The option is offered from now on.': 'Die Option wird ab jetzt angeboten.',
   'The reward is saved.': 'Die Belohnung ist gespeichert.',
   'There are no carriers': 'Es gibt keine Versanddienste',
-  'Who sees it and on what conditions.':
-    'Wer sie sieht und unter welchen Bedingungen.',
   'Against which year': 'Gegenüber welchem Jahr',
   'An offset does not undo a habit. Reduce, then balance the rest.':
     'Eine Kompensation macht keine Gewohnheit ungeschehen. Erst reduzieren, dann den Rest ausgleichen.',
@@ -192,7 +190,6 @@ export const sustainability: Words = {
   'Offset purchases': 'Kompensationskäufe',
   'Offsets bought.': 'Kompensationen gekauft.',
   'Order offsets': 'Kompensationen bestellen',
-  'Project, amount and certificate.': 'Projekt, Menge und Zertifikat.',
   'Retire offsets': 'Kompensationen stilllegen',
   'Retire them': 'Stilllegen',
   'The order is placed.': 'Die Bestellung ist aufgegeben.',
@@ -253,7 +250,6 @@ export const sustainability: Words = {
     'Geben Sie den Fußabdruck eines Artikels an und wie er ermittelt wurde.',
   'Supplier data': 'Lieferantendaten',
   'The footprint is recorded.': 'Der Fußabdruck ist erfasst.',
-  'Value, method and proof.': 'Wert, Methode und Nachweis.',
   'Weight in grams': 'Gewicht in Gramm',
   'Asking suppliers for their figures.':
     'Lieferanten nach ihren Zahlen fragen.',

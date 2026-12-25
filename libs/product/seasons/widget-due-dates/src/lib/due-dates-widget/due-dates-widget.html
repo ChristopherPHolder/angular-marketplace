@@ -1,12 +1,14 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!rows().length) {
-    <ds-empty-state [heading]="'Nothing is due' | text" [level]="3" />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [isEmpty]="!rows().length"
+  empty="Nothing is due"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="table"
+>
+  <ng-template>
     <ds-timeline [label]="options.title | text">
       @for (row of rows(); track $index) {
         <ds-timeline-item
@@ -20,12 +22,5 @@
         </ds-timeline-item>
       }
     </ds-timeline>
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="table" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

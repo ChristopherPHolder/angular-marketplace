@@ -18,6 +18,7 @@ export const organization: Words = {
   'No manager is assigned yet': 'Aún no hay gestor asignado',
   'One thread': 'Un solo hilo',
   'Open conversations': 'Conversaciones abiertas',
+  'Open the bill': 'Abrir la factura',
   'Recent conversations and open points with your account team.':
     'Conversaciones recientes y puntos pendientes con tu equipo de cuenta.',
   'Relationship overview': 'Resumen de la relación',
@@ -25,6 +26,7 @@ export const organization: Words = {
   'Send the message': 'Enviar el mensaje',
   'Sent. The team answers within a working day.':
     'Enviado. El equipo responde en un día laborable.',
+  'Signatures needed: highest first': 'Firmas necesarias: de más a menos',
   'Tell us whom to reach for what.': 'Dinos a quién contactar para cada cosa.',
   'The contact is added.': 'El contacto se ha añadido.',
   'Then the service desk': 'Después, el servicio de asistencia',
@@ -70,10 +72,6 @@ export const organization: Words = {
   'Every rule, what it covers and who approves.':
     'Cada regla, qué cubre y quién aprueba.',
   'Large amounts': 'Importes grandes',
-  'More approval rules': 'Más reglas de aprobación',
-  'New approval rules show up here by themselves.':
-    'Las nuevas reglas de aprobación aparecen aquí solas.',
-  'No approval rules yet': 'Aún no hay reglas de aprobación',
   'No rule is slow': 'Ninguna regla va lenta',
   'No rule waits': 'Ninguna regla está en espera',
   'Paused and draft rules': 'Reglas en pausa y borradores',
@@ -82,11 +80,8 @@ export const organization: Words = {
   'Say when somebody has to agree, and who.':
     'Di cuándo alguien tiene que dar su acuerdo y quién.',
   'Short paths': 'Rutas cortas',
-  'Signatures needed: highest first': 'Firmas necesarias: de más a menos',
   'Test an approval rule': 'Probar una regla de aprobación',
   'The buyer decides alone.': 'El comprador decide por sí solo.',
-  'The conditions, the steps and the approvers.':
-    'Las condiciones, los pasos y los aprobadores.',
   'The people a request passes on its way.':
     'Las personas por las que pasa una solicitud en su camino.',
   'The rule applies to new requests.':
@@ -97,8 +92,6 @@ export const organization: Words = {
     'Prueba una compra inventada antes de que las reales dependan de la regla.',
   'Two approvals are usually enough for everyday spend.':
     'Dos aprobaciones suelen bastar para el gasto habitual.',
-  'We couldn’t load the approval rules':
-    'No hemos podido cargar las reglas de aprobación',
   'Who approves what': 'Quién aprueba qué',
   'Write an approval rule': 'Escribir una regla de aprobación',
   'Avoid two approvers of one team being away without cover.':
@@ -335,8 +328,6 @@ export const organization: Words = {
   'Set a spending limit': 'Fijar un límite de gasto',
   'Set the limit': 'Fijar el límite',
   'Spending limits': 'Límites de gasto',
-  'The amount, the period and the spending so far.':
-    'El importe, el periodo y lo gastado hasta ahora.',
   'The limit is in place.': 'El límite está establecido.',
   'You have no limit set': 'No tienes ningún límite fijado',
   'Your limit left': 'Tu límite restante',
@@ -402,7 +393,6 @@ export const organization: Words = {
     'Recuperar un impuesto ya cobrado cuesta más que evitarlo.',
   'Upload a certificate': 'Subir un certificado',
   'Uploaded. We check it within two days.': 'Subido. Lo revisamos en dos días.',
-  'What it covers and whether it was accepted.': 'Qué cubre y si se aceptó.',
   'Add a business unit': 'Añadir una unidad de negocio',
   'Add the unit': 'Añadir la unidad',
   'Belongs under': 'Depende de',

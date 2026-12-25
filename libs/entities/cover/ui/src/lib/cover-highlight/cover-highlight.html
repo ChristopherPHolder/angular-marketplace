@@ -1,11 +1,9 @@
-<div class="highlight">
-  <span class="line">
-    <strong class="figure">{{ cover().insured | money }}</strong>
-    <span class="muted"
-      >{{ 'Until' | text }}
-      <time [attr.datetime]="cover().endsAt">{{
-        cover().endsAt | date
-      }}</time></span
-    >
-  </span>
-</div>
+<span class="line">
+  <strong class="figure">{{ cover().insured | money }}</strong>
+  <span class="muted"
+    >{{ 'Until' | text }}
+    <time [attr.datetime]="cover().endsAt">{{
+      cover().endsAt | date
+    }}</time></span
+  >
+</span>

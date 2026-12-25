@@ -10,6 +10,7 @@ import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { SchemaForm } from '@marketplace/core/forms/ui';
 import { FormSchema, FormValues } from '@marketplace/core/forms/util';
+import { KindCard } from '@marketplace/core/kinds/ui';
 import {
   PageHeading,
   PageLayout,
@@ -23,7 +24,7 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { User } from '@marketplace/entities/user/model';
-import { UserCard } from '@marketplace/entities/user/ui';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 import { ProfilePicture } from '../profile-picture/profile-picture';
 
 /** What somebody says about themselves, next to what others see of it. */
@@ -32,6 +33,7 @@ import { ProfilePicture } from '../profile-picture/profile-picture';
   imports: [
     Alert,
     ErrorMessage,
+    KindCard,
     LoadingState,
     PageHeading,
     PageLayout,
@@ -39,13 +41,13 @@ import { ProfilePicture } from '../profile-picture/profile-picture';
     SchemaForm,
     Slot,
     TextPipe,
-    UserCard,
     WithSummary,
   ],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.scss',
 })
 export class ProfilePage {
+  protected readonly userViews = USER_VIEWS;
   private readonly profile = inject(Profile);
   private readonly languages = inject(Languages);
 

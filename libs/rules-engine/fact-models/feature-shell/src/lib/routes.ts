@@ -1,80 +1,121 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { FactModelsStore } from '@marketplace/rules-engine/fact-models/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * The things a rule is allowed to know about.
- * Only for people with `rules-engine.fact-models.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The things a rule is allowed to know about. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('rules-engine/fact-models'),
-      permissionGuard('rules-engine.fact-models.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Fact types',
-        resolve: { page: pageLayout('rules-engine/fact-models/fact-types') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/fact-models/feature-fact-types'
-            )
-          ).FactTypesPage,
-      },
-      {
-        path: 'fact-type/:id',
-        title: 'Fact type',
-        resolve: { page: pageLayout('rules-engine/fact-models/fact-type') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/fact-models/feature-fact-type'
-            )
-          ).FactTypePage,
-      },
-      {
-        path: 'define-a-fact-type',
-        title: 'Define a fact type',
-        resolve: {
-          page: pageLayout('rules-engine/fact-models/define-a-fact-type'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/fact-models/feature-define-a-fact-type'
-            )
-          ).DefineAFactTypePage,
-      },
-      {
-        path: 'fact-usage',
-        title: 'Fact usage',
-        resolve: { page: pageLayout('rules-engine/fact-models/fact-usage') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/fact-models/feature-fact-usage'
-            )
-          ).FactUsagePage,
-      },
-      {
-        path: 'import-fact-samples',
-        title: 'Import fact samples',
-        resolve: {
-          page: pageLayout('rules-engine/fact-models/import-fact-samples'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/fact-models/feature-import-fact-samples'
-            )
-          ).ImportFactSamplesPage,
-      },
-    ],
+    domain: 'rules-engine/fact-models',
+    access: 'permission',
+    store: FactModelsStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'fact-types',
+      title: 'Fact types',
+      intro: 'What rules can ask about, with the meaning of each.',
+    },
+    {
+      page: 'detail',
+      name: 'fact-type',
+      title: 'Fact type',
+    },
+    {
+      page: 'ask',
+      name: 'define-a-fact-type',
+      title: 'Define a fact type',
+      intro: 'Describe a kind of fact once, so every rule means the same.',
+      submit: 'Define it',
+      done: 'The fact type can be used in rules.',
+      steps: [
+        {
+          name: 'Fact',
+          schema: {
+            fields: [
+              {
+                name: 'nameFact',
+                label: 'Name of the fact',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'stands',
+                label: 'What it stands for',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Shape',
+          schema: {
+            fields: [
+              {
+                name: 'kindValue',
+                label: 'Kind of value',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Text',
+                  'Number',
+                  'Money',
+                  'Date',
+                  'Yes or no',
+                ]),
+              },
+              { name: 'mayBeEmpty', label: 'May be empty', type: 'yes-no' },
+              { name: 'exampleValue', label: 'Example value', type: 'text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'fact-usage',
+      title: 'Fact usage',
+      intro: 'Which facts the rules lean on, and which nobody reads.',
+      views: BUSINESS_RULE_VIEWS,
+      all: 'businessRules',
+    },
+    {
+      page: 'ask',
+      name: 'import-fact-samples',
+      title: 'Import fact samples',
+      intro: 'Bring real examples to test rules against.',
+      submit: 'Import them',
+      done: 'We check each sample against the model.',
+      steps: [
+        {
+          name: 'Samples',
+          schema: {
+            fields: [
+              {
+                name: 'factType',
+                label: 'Fact type',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'linkFile',
+                label: 'Link to the file',
+                type: 'link',
+                required: true,
+              },
+              {
+                name: 'removeNamesAddresses',
+                label: 'Remove names and addresses',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,48 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RecallsStore } from '@marketplace/compliance/recalls/data-access';
+import { RECALL_VIEWS } from '@marketplace/entities/recall/ui';
 
-/**
- * Taking unsafe things back.
- * Only for people with `compliance.recalls.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Taking unsafe things back. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('compliance/recalls'),
-      permissionGuard('compliance.recalls.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Recalls',
-        resolve: { page: pageLayout('compliance/recalls/recalls') },
-        loadComponent: async () =>
-          (await import('@marketplace/compliance/recalls/feature-recalls'))
-            .RecallsPage,
-      },
-      {
-        path: 'recall/:id',
-        title: 'Recall',
-        resolve: { page: pageLayout('compliance/recalls/recall') },
-        loadComponent: async () =>
-          (await import('@marketplace/compliance/recalls/feature-recall'))
-            .RecallPage,
-      },
-      {
-        path: 'start-a-recall',
-        title: 'Start a recall',
-        resolve: { page: pageLayout('compliance/recalls/start-a-recall') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/compliance/recalls/feature-start-a-recall'
-            )
-          ).StartARecallPage,
-      },
-    ],
+    domain: 'compliance/recalls',
+    access: 'permission',
+    store: RecallsStore,
+    views: RECALL_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'recalls',
+      title: 'Recalls',
+      intro: 'Every recall, and how much came back.',
+    },
+    {
+      page: 'detail',
+      name: 'recall',
+      title: 'Recall',
+    },
+    {
+      page: 'create',
+      name: 'start-a-recall',
+      title: 'Start a recall',
+      intro: 'Name the item, the danger and the remedy.',
+      submit: 'Start the recall',
+      done: 'It is a draft. Open it when the notice is ready.',
+    },
+  ],
+);

@@ -1,0 +1,16 @@
+@if (status(); as status) {
+  <ds-badge dot [tone]="status.tone">{{ status.label | text }}</ds-badge>
+} @else {
+  <span class="name">
+    @if (kind().look.avatar) {
+      <core-kind-mark size="small" [kind]="kind()" [one]="one()" />
+    } @else {
+      <ds-icon [name]="$any(kind().icon)" [size]="16" />
+    }
+    @if (link(); as path) {
+      <a [coreMarketLink]="path">{{ kind().titleOf(one()) }}</a>
+    } @else {
+      <span>{{ kind().titleOf(one()) }}</span>
+    }
+  </span>
+}

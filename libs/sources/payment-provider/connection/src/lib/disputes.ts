@@ -1,4 +1,4 @@
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
 
 import { Minor, toMinor, toAddress, toSeconds } from './formats';
 

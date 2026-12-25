@@ -1,83 +1,105 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { SELLER_VIEWS } from '@marketplace/entities/seller/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PolicyCenterStore } from '@marketplace/seller-success/policy-center/data-access';
+import { POLICY_VIEWS } from '@marketplace/entities/policy/ui';
 
-/**
- * The rules for selling here.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The rules for selling here. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('seller-success/policy-center'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Selling policies',
-        resolve: {
-          page: pageLayout('seller-success/policy-center/selling-policies'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/policy-center/feature-selling-policies'
-            )
-          ).SellingPoliciesPage,
-      },
-      {
-        path: 'selling-policy/:id',
-        title: 'Selling policy',
-        resolve: {
-          page: pageLayout('seller-success/policy-center/selling-policy'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/policy-center/feature-selling-policy'
-            )
-          ).SellingPolicyPage,
-      },
-      {
-        path: 'acknowledge-a-policy',
-        title: 'Acknowledge a policy',
-        resolve: {
-          page: pageLayout('seller-success/policy-center/acknowledge-a-policy'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/policy-center/feature-acknowledge-a-policy'
-            )
-          ).AcknowledgeAPolicyPage,
-      },
-      {
-        path: 'policy-compliance',
-        title: 'Policy compliance',
-        resolve: {
-          page: pageLayout('seller-success/policy-center/policy-compliance'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/policy-center/feature-policy-compliance'
-            )
-          ).PolicyCompliancePage,
-      },
-      {
-        path: 'ask-about-a-policy',
-        title: 'Ask about a policy',
-        resolve: {
-          page: pageLayout('seller-success/policy-center/ask-about-a-policy'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/policy-center/feature-ask-about-a-policy'
-            )
-          ).AskAboutAPolicyPage,
-      },
-    ],
+    domain: 'seller-success/policy-center',
+    access: 'signed-in',
+    store: PolicyCenterStore,
+    views: POLICY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'selling-policies',
+      title: 'Selling policies',
+      intro: 'Every rule, newest changes first.',
+    },
+    {
+      page: 'detail',
+      name: 'selling-policy',
+      title: 'Selling policy',
+    },
+    {
+      page: 'ask',
+      name: 'acknowledge-a-policy',
+      title: 'Acknowledge a policy',
+      intro: 'Confirm that you understood a rule.',
+      submit: 'I have read it',
+      done: 'Your acknowledgement is recorded.',
+      steps: [
+        {
+          name: 'Acknowledgement',
+          schema: {
+            fields: [
+              {
+                name: 'policyName',
+                label: 'Policy name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'fullName',
+                label: 'Your full name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'iHaveRead',
+                label: 'I have read and understood it',
+                type: 'yes-no',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'policy-compliance',
+      title: 'Policy compliance',
+      intro: 'Where your shop stands against the rules.',
+      views: SELLER_VIEWS,
+      all: 'sellers',
+      notes: [
+        {
+          heading: 'New rules',
+          text: 'Read changes before they take effect, not after.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'ask-about-a-policy',
+      title: 'Ask about a policy',
+      intro: 'Not sure what a rule means for you?',
+      submit: 'Send the question',
+      done: 'We answer within two working days.',
+      steps: [
+        {
+          name: 'Question',
+          schema: {
+            fields: [
+              { name: 'policy', label: 'Policy', type: 'text', required: true },
+              {
+                name: 'question',
+                label: 'Your question',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'productConcerns',
+                label: 'Product it concerns',
+                type: 'link',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

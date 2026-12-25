@@ -1,30 +1,22 @@
 import { Component, input } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
-import { Order } from '@marketplace/entities/order/model';
-import { OrderLabel, OrderTitlePipe } from '@marketplace/entities/order/ui';
+import { Order, ORDER_KIND } from '@marketplace/entities/order/model';
 
 /** Which order it is, when it was placed and who sells it. */
 @Component({
   selector: 'orders-order-page-heading',
-  imports: [
-    DatePipe,
-    Icon,
-    Link,
-    MarketLink,
-    OrderLabel,
-    OrderTitlePipe,
-    TextPipe,
-  ],
+  imports: [DatePipe, Icon, KindLabel, Link, MarketLink, TextPipe],
   template: `<a class="back" coreMarketLink="orders/history">
       <ds-icon name="arrow-left" [size]="16" />
       {{ 'Orders' | text }}
     </a>
     <div class="names">
-      <h1>{{ 'Order {number}' | text: { number: order() | orderTitle } }}</h1>
-      <entity-order-label [order]="order()" />
+      <h1>{{ 'Order {number}' | text: { number: order().number } }}</h1>
+      <core-kind-label [kind]="orderKind" [one]="order()" />
     </div>
     <p>
       {{ 'Ordered on {day}' | text: { day: order().placedAt | date: 'long' } }}
@@ -66,5 +58,6 @@ import { OrderLabel, OrderTitlePipe } from '@marketplace/entities/order/ui';
   `,
 })
 export class OrderPageHeading {
+  protected readonly orderKind = ORDER_KIND;
   readonly order = input.required<Order>();
 }

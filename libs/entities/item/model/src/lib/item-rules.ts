@@ -1,39 +1,4 @@
 import type { Item } from './item';
-import type { ItemStatus } from './item-options';
-
-/** What to call one, in a list or a page title. */
-export function itemTitle(item: Item): string {
-  return item.name;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<ItemStatus, readonly ItemStatus[]>> = {
-  draft: ['review'],
-  review: ['approved', 'draft'],
-  approved: ['review', 'retired'],
-  retired: ['draft'],
-};
-
-const OPEN: readonly ItemStatus[] = ['draft', 'review'];
-
-export function nextItemStatuses({
-  status,
-}: Pick<Item, 'status'>): readonly ItemStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canItemBecome(
-  { status }: Pick<Item, 'status'>,
-  next: ItemStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isItemOpen({ status }: Pick<Item, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 type Described = Pick<
   Item,

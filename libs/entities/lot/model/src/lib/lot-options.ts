@@ -1,39 +1,53 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface LotOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type LotStatus =
-  | 'draft'
-  | 'open'
-  | 'sold'
-  | 'settled'
-  | 'unsold'
-  | 'withdrawn';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const LOT_STATUSES: readonly LotOption<LotStatus>[] = [
-  { value: 'draft', label: 'Being described', tone: 'neutral' },
-  { value: 'open', label: 'Open for bids', tone: 'success' },
-  { value: 'sold', label: 'Sold', tone: 'primary' },
-  { value: 'settled', label: 'Settled', tone: 'neutral' },
-  { value: 'unsold', label: 'Not sold', tone: 'warning' },
-  { value: 'withdrawn', label: 'Withdrawn', tone: 'danger' },
-];
+export const LOT_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Being described',
+    tone: 'neutral',
+    next: ['open', 'withdrawn'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'open',
+    label: 'Open for bids',
+    tone: 'success',
+    next: ['sold', 'unsold', 'withdrawn'],
+    isOpen: true,
+    step: 'Open again',
+  },
+  {
+    value: 'sold',
+    label: 'Sold',
+    tone: 'primary',
+    next: ['settled'],
+    isOpen: true,
+    step: 'Mark as sold',
+  },
+  {
+    value: 'settled',
+    label: 'Settled',
+    tone: 'neutral',
+    next: [],
+    step: 'Settle',
+  },
+  {
+    value: 'unsold',
+    label: 'Not sold',
+    tone: 'warning',
+    next: ['open'],
+    isOpen: true,
+  },
+  {
+    value: 'withdrawn',
+    label: 'Withdrawn',
+    tone: 'danger',
+    next: [],
+    step: 'Withdraw',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `lotOption(LOT_STATUSES, lot.status)`. */
-export function lotOption<Value extends string>(
-  options: readonly LotOption<Value>[],
-  value: Value,
-): LotOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type LotStatus = ChoiceIn<typeof LOT_STATUSES>;

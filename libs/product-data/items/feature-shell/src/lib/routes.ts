@@ -1,45 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ItemsStore } from '@marketplace/product-data/items/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
 
-/**
- * The catalogue.
- * Only for people with `product-data.items.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The catalogue. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('product-data/items'),
-      permissionGuard('product-data.items.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Items',
-        resolve: { page: pageLayout('product-data/items/items') },
-        loadComponent: async () =>
-          (await import('@marketplace/product-data/items/feature-items'))
-            .ItemsPage,
-      },
-      {
-        path: 'item/:id',
-        title: 'Item',
-        resolve: { page: pageLayout('product-data/items/item') },
-        loadComponent: async () =>
-          (await import('@marketplace/product-data/items/feature-item'))
-            .ItemPage,
-      },
-      {
-        path: 'edit-an-item/:id',
-        title: 'Edit an item',
-        resolve: { page: pageLayout('product-data/items/edit-an-item') },
-        loadComponent: async () =>
-          (await import('@marketplace/product-data/items/feature-edit-an-item'))
-            .EditAnItemPage,
-      },
-    ],
+    domain: 'product-data/items',
+    access: 'permission',
+    store: ItemsStore,
+    views: ITEM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'items',
+      title: 'Items',
+      intro: 'Every item, how complete it is and when it changed.',
+    },
+    {
+      page: 'detail',
+      name: 'item',
+      title: 'Item',
+    },
+    {
+      page: 'change',
+      name: 'edit-an-item',
+      title: 'Edit an item',
+      intro: 'A good name says what it is, not how great it is.',
+      submit: 'Save the item',
+      done: 'Saved. It goes out to the shop with the next update.',
+    },
+  ],
+);

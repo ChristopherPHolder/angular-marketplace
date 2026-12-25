@@ -1,47 +1,58 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface SubscriptionOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type SubscriptionStatus =
-  | 'trial'
-  | 'active'
-  | 'paused'
-  | 'overdue'
-  | 'cancelled';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const SUBSCRIPTION_STATUSES: readonly SubscriptionOption<SubscriptionStatus>[] =
-  [
-    { value: 'trial', label: 'Trying it', tone: 'primary' },
-    { value: 'active', label: 'Active', tone: 'success' },
-    { value: 'paused', label: 'Paused', tone: 'warning' },
-    { value: 'overdue', label: 'Payment failed', tone: 'danger' },
-    { value: 'cancelled', label: 'Cancelled', tone: 'neutral' },
-  ];
+export const SUBSCRIPTION_STATUSES = [
+  {
+    value: 'trial',
+    label: 'Trying it',
+    tone: 'primary',
+    next: ['active', 'cancelled'],
+    isOpen: true,
+  },
+  {
+    value: 'active',
+    label: 'Active',
+    tone: 'success',
+    next: ['paused', 'overdue', 'cancelled'],
+    isOpen: true,
+    step: 'Make active',
+  },
+  {
+    value: 'paused',
+    label: 'Paused',
+    tone: 'warning',
+    next: ['active', 'cancelled'],
+    isOpen: true,
+    step: 'Pause',
+  },
+  {
+    value: 'overdue',
+    label: 'Payment failed',
+    tone: 'danger',
+    next: ['active', 'cancelled'],
+    isOpen: true,
+    step: 'Mark as overdue',
+  },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'neutral',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type SubscriptionPeriod = 'month' | 'quarter' | 'year';
+export type SubscriptionStatus = ChoiceIn<typeof SUBSCRIPTION_STATUSES>;
 
-export const SUBSCRIPTION_PERIOD_OPTIONS: readonly SubscriptionOption<SubscriptionPeriod>[] =
-  [
-    { value: 'month', label: 'Monthly', tone: 'neutral' },
-    { value: 'quarter', label: 'Every three months', tone: 'neutral' },
-    { value: 'year', label: 'Yearly', tone: 'neutral' },
-  ];
+export const SUBSCRIPTION_PERIOD_OPTIONS = [
+  { value: 'month', label: 'Monthly', tone: 'neutral' },
+  { value: 'quarter', label: 'Every three months', tone: 'neutral' },
+  { value: 'year', label: 'Yearly', tone: 'neutral' },
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `subscriptionOption(SUBSCRIPTION_STATUSES, subscription.status)`. */
-export function subscriptionOption<Value extends string>(
-  options: readonly SubscriptionOption<Value>[],
-  value: Value,
-): SubscriptionOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type SubscriptionPeriod = ChoiceIn<typeof SUBSCRIPTION_PERIOD_OPTIONS>;

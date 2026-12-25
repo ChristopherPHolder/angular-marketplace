@@ -1,10 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PlaceMap } from '@marketplace/core/maps/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { MapSearchStore } from '@marketplace/search/map-search/data-access';
 import {
   LocationPickerOptions,
@@ -15,17 +13,11 @@ import { LocationPickerPoint } from '../location-picker-point';
 /** The places somebody uses most, to look from there. */
 @Component({
   selector: 'search-location-picker-widget',
-  imports: [EmptyState, ErrorMessage, LoadingState, PlaceMap, TextPipe],
+  imports: [PlaceMap, TextPipe, WidgetFrame],
   templateUrl: './location-picker-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     ul {
       margin: 0;
@@ -65,9 +57,6 @@ import { LocationPickerPoint } from '../location-picker-point';
       color: var(--color-text-muted);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((addresses.hasValue() && !addresses.value().items.length))`,
-  },
 })
 export class LocationPickerWidget {
   private readonly widget = injectWidget<LocationPickerOptions>();

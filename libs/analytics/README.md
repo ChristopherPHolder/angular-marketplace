@@ -1,57 +1,39 @@
 # analytics
 
-One library with these parts. Import each by its own path, such as `@marketplace/analytics/health/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/analytics/acquisition/data-access`.
 
-- [health/feature-shell](health/feature-shell/README.md): Understand how the whole market is doing (health). The routes.
-- [health/widget-metric-tile](health/widget-metric-tile/README.md): Understand how the whole market is doing (health). The "metric tile" widget.
-- [health/widget-live-activity](health/widget-live-activity/README.md): Understand how the whole market is doing (health). The "live activity" widget.
-- [health/data-access](health/data-access/README.md): Understand how the whole market is doing (health). Loads, keeps and changes it.
-- [health/testing](health/testing/README.md): Understand how the whole market is doing (health). Fakes and sample data for tests.
-- [sales/feature-shell](sales/feature-shell/README.md): Understand how the whole market is doing (sales). The routes.
-- [sales/widget-market-sales-chart](sales/widget-market-sales-chart/README.md): Understand how the whole market is doing (sales). The "market sales chart" widget.
-- [sales/data-access](sales/data-access/README.md): Understand how the whole market is doing (sales). Loads, keeps and changes it.
-- [sales/testing](sales/testing/README.md): Understand how the whole market is doing (sales). Fakes and sample data for tests.
-- [acquisition/feature-shell](acquisition/feature-shell/README.md): Understand how the whole market is doing (acquisition). The routes.
-- [acquisition/widget-channel-chart](acquisition/widget-channel-chart/README.md): Understand how the whole market is doing (acquisition). The "channel chart" widget.
-- [acquisition/data-access](acquisition/data-access/README.md): Understand how the whole market is doing (acquisition). Loads, keeps and changes it.
-- [acquisition/testing](acquisition/testing/README.md): Understand how the whole market is doing (acquisition). Fakes and sample data for tests.
-- [funnels/feature-shell](funnels/feature-shell/README.md): Understand how the whole market is doing (funnels). The routes.
-- [funnels/feature-funnels](funnels/feature-funnels/README.md): Understand how the whole market is doing (funnels). The "funnels" page.
-- [funnels/feature-funnel](funnels/feature-funnel/README.md): Understand how the whole market is doing (funnels). The "funnel" page.
-- [funnels/widget-funnel-chart](funnels/widget-funnel-chart/README.md): Understand how the whole market is doing (funnels). The "funnel chart" widget.
-- [funnels/data-access](funnels/data-access/README.md): Understand how the whole market is doing (funnels). Loads, keeps and changes it.
-- [funnels/testing](funnels/testing/README.md): Understand how the whole market is doing (funnels). Fakes and sample data for tests.
-- [search-quality/feature-shell](search-quality/feature-shell/README.md): Understand how the whole market is doing (search quality). The routes.
-- [search-quality/feature-searches-without-results](search-quality/feature-searches-without-results/README.md): Understand how the whole market is doing (search quality). The "searches without results" page.
-- [search-quality/widget-zero-result-rate](search-quality/widget-zero-result-rate/README.md): Understand how the whole market is doing (search quality). The "zero result rate" widget.
-- [search-quality/data-access](search-quality/data-access/README.md): Understand how the whole market is doing (search quality). Loads, keeps and changes it.
-- [search-quality/testing](search-quality/testing/README.md): Understand how the whole market is doing (search quality). Fakes and sample data for tests.
-- [supply/feature-shell](supply/feature-shell/README.md): Understand how the whole market is doing (supply). The routes.
-- [supply/widget-supply-gauge](supply/widget-supply-gauge/README.md): Understand how the whole market is doing (supply). The "supply gauge" widget.
-- [supply/data-access](supply/data-access/README.md): Understand how the whole market is doing (supply). Loads, keeps and changes it.
-- [supply/testing](supply/testing/README.md): Understand how the whole market is doing (supply). Fakes and sample data for tests.
-- [cohorts/feature-shell](cohorts/feature-shell/README.md): Understand how the whole market is doing (cohorts). The routes.
-- [cohorts/feature-cohorts](cohorts/feature-cohorts/README.md): Understand how the whole market is doing (cohorts). The "cohorts" page.
-- [cohorts/widget-retention-grid](cohorts/widget-retention-grid/README.md): Understand how the whole market is doing (cohorts). The "retention grid" widget.
-- [cohorts/data-access](cohorts/data-access/README.md): Understand how the whole market is doing (cohorts). Loads, keeps and changes it.
-- [cohorts/testing](cohorts/testing/README.md): Understand how the whole market is doing (cohorts). Fakes and sample data for tests.
-- [seller-performance/feature-shell](seller-performance/feature-shell/README.md): Understand how the whole market is doing (seller performance). The routes.
-- [seller-performance/widget-top-sellers](seller-performance/widget-top-sellers/README.md): Understand how the whole market is doing (seller performance). The "top sellers" widget.
-- [seller-performance/data-access](seller-performance/data-access/README.md): Understand how the whole market is doing (seller performance). Loads, keeps and changes it.
-- [seller-performance/testing](seller-performance/testing/README.md): Understand how the whole market is doing (seller performance). Fakes and sample data for tests.
-- [widget-performance/feature-shell](widget-performance/feature-shell/README.md): Understand how the whole market is doing (widget performance). The routes.
-- [widget-performance/widget-widget-score](widget-performance/widget-widget-score/README.md): Understand how the whole market is doing (widget performance). The "widget score" widget.
-- [widget-performance/data-access](widget-performance/data-access/README.md): Understand how the whole market is doing (widget performance). Loads, keeps and changes it.
-- [widget-performance/testing](widget-performance/testing/README.md): Understand how the whole market is doing (widget performance). Fakes and sample data for tests.
-- [service-quality/feature-shell](service-quality/feature-shell/README.md): Understand how the whole market is doing (service quality). The routes.
-- [service-quality/widget-complaint-rate](service-quality/widget-complaint-rate/README.md): Understand how the whole market is doing (service quality). The "complaint rate" widget.
-- [service-quality/data-access](service-quality/data-access/README.md): Understand how the whole market is doing (service quality). Loads, keeps and changes it.
-- [service-quality/testing](service-quality/testing/README.md): Understand how the whole market is doing (service quality). Fakes and sample data for tests.
-- [dashboards/feature-shell](dashboards/feature-shell/README.md): Understand how the whole market is doing (dashboards). The routes.
-- [dashboards/feature-dashboards](dashboards/feature-dashboards/README.md): Understand how the whole market is doing (dashboards). The "dashboards" page.
-- [dashboards/feature-dashboard](dashboards/feature-dashboard/README.md): Understand how the whole market is doing (dashboards). The "dashboard" page.
-- [dashboards/feature-dashboard-editor](dashboards/feature-dashboard-editor/README.md): Understand how the whole market is doing (dashboards). The "dashboard editor" page.
-- [dashboards/widget-dashboard-card](dashboards/widget-dashboard-card/README.md): Understand how the whole market is doing (dashboards). The "dashboard card" widget.
-- [dashboards/data-access](dashboards/data-access/README.md): Understand how the whole market is doing (dashboards). Loads, keeps and changes it.
-- [dashboards/testing](dashboards/testing/README.md): Understand how the whole market is doing (dashboards). Fakes and sample data for tests.
-- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `acquisition/data-access`: Understand how the whole market is doing (acquisition). Loads, keeps and changes it.
+- `acquisition/feature-shell`: Understand how the whole market is doing (acquisition). The routes.
+- `acquisition/widget-channel-chart`: Understand how the whole market is doing (acquisition). The "channel chart" widget.
+- `cohorts/data-access`: Understand how the whole market is doing (cohorts). Loads, keeps and changes it.
+- `cohorts/feature-shell`: Understand how the whole market is doing (cohorts). The routes.
+- `cohorts/widget-retention-grid`: Understand how the whole market is doing (cohorts). The "retention grid" widget.
+- `dashboards/data-access`: Understand how the whole market is doing (dashboards). Loads, keeps and changes it.
+- `dashboards/feature-shell`: Understand how the whole market is doing (dashboards). The routes.
+- `dashboards/widget-dashboard-card`: Understand how the whole market is doing (dashboards). The "dashboard card" widget.
+- `funnels/data-access`: Understand how the whole market is doing (funnels). Loads, keeps and changes it.
+- `funnels/feature-shell`: Understand how the whole market is doing (funnels). The routes.
+- `funnels/widget-funnel-chart`: Understand how the whole market is doing (funnels). The "funnel chart" widget.
+- `health/data-access`: Understand how the whole market is doing (health). Loads, keeps and changes it.
+- `health/feature-shell`: Understand how the whole market is doing (health). The routes.
+- `health/widget-live-activity`: Understand how the whole market is doing (health). The "live activity" widget.
+- `health/widget-metric-tile`: Understand how the whole market is doing (health). The "metric tile" widget.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `sales/data-access`: Understand how the whole market is doing (sales). Loads, keeps and changes it.
+- `sales/feature-shell`: Understand how the whole market is doing (sales). The routes.
+- `sales/widget-market-sales-chart`: Understand how the whole market is doing (sales). The "market sales chart" widget.
+- `search-quality/data-access`: Understand how the whole market is doing (search quality). Loads, keeps and changes it.
+- `search-quality/feature-shell`: Understand how the whole market is doing (search quality). The routes.
+- `search-quality/widget-zero-result-rate`: Understand how the whole market is doing (search quality). The "zero result rate" widget.
+- `seller-performance/data-access`: Understand how the whole market is doing (seller performance). Loads, keeps and changes it.
+- `seller-performance/feature-shell`: Understand how the whole market is doing (seller performance). The routes.
+- `seller-performance/widget-top-sellers`: Understand how the whole market is doing (seller performance). The "top sellers" widget.
+- `service-quality/data-access`: Understand how the whole market is doing (service quality). Loads, keeps and changes it.
+- `service-quality/feature-shell`: Understand how the whole market is doing (service quality). The routes.
+- `service-quality/widget-complaint-rate`: Understand how the whole market is doing (service quality). The "complaint rate" widget.
+- `supply/data-access`: Understand how the whole market is doing (supply). Loads, keeps and changes it.
+- `supply/feature-shell`: Understand how the whole market is doing (supply). The routes.
+- `supply/widget-supply-gauge`: Understand how the whole market is doing (supply). The "supply gauge" widget.
+- `widget-performance/data-access`: Understand how the whole market is doing (widget performance). Loads, keeps and changes it.
+- `widget-performance/feature-shell`: Understand how the whole market is doing (widget performance). The routes.
+- `widget-performance/widget-widget-score`: Understand how the whole market is doing (widget performance). The "widget score" widget.

@@ -30,7 +30,7 @@ describe(ReviewsReceivedPage, () => {
     await press('Publish the answer');
 
     await expect
-      .poll(() => fake.getReviews())
+      .poll(() => fake.all())
       .toMatchObject([
         { answer: 'I’m sorry, Ada. Write to me, and we’ll make it right.' },
       ]);

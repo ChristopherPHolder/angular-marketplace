@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readUpcomingEventsOptions } from './upcoming-events-options';
 
 /** What the studio asks about “Upcoming events”. */
-export const upcomingeventsSettings = widgetSettings(
+export const upcomingEventsSettings = widgetSettings(
   readUpcomingEventsOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

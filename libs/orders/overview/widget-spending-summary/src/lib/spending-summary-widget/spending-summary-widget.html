@@ -1,13 +1,13 @@
-@if (orders.hasValue()) {
-  @if (!orders.value().items.length) {
-    <ds-empty-state
-      [heading]="'You haven’t ordered anything yet' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="orders"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="orders.hasValue() && !orders.value().items.length"
+  empty="You haven’t ordered anything yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the orders"
+  like="chart"
+>
+  <ng-template>
     <core-line-chart
       [label]="'Total' | text"
       [categories]="labels()"
@@ -35,12 +35,5 @@
         />
       }
     </ds-stat-group>
-  }
-} @else if (orders.error()) {
-  <core-error-message
-    message="We couldn’t load the orders"
-    (retry)="orders.reload()"
-  />
-} @else {
-  <ds-loading-state like="chart" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

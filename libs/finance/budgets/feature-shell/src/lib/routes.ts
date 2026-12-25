@@ -1,45 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BudgetsStore } from '@marketplace/finance/budgets/data-access';
+import { BUDGET_VIEWS } from '@marketplace/entities/budget/ui';
 
-/**
- * How much may be spent, and how much is gone.
- * Only for people with `finance.budgets.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** How much may be spent, and how much is gone. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('finance/budgets'),
-      permissionGuard('finance.budgets.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Budgets',
-        resolve: { page: pageLayout('finance/budgets/budgets') },
-        loadComponent: async () =>
-          (await import('@marketplace/finance/budgets/feature-budgets'))
-            .BudgetsPage,
-      },
-      {
-        path: 'budget/:id',
-        title: 'Budget',
-        resolve: { page: pageLayout('finance/budgets/budget') },
-        loadComponent: async () =>
-          (await import('@marketplace/finance/budgets/feature-budget'))
-            .BudgetPage,
-      },
-      {
-        path: 'plan-a-budget',
-        title: 'Plan a budget',
-        resolve: { page: pageLayout('finance/budgets/plan-a-budget') },
-        loadComponent: async () =>
-          (await import('@marketplace/finance/budgets/feature-plan-a-budget'))
-            .PlanABudgetPage,
-      },
-    ],
+    domain: 'finance/budgets',
+    access: 'permission',
+    store: BudgetsStore,
+    views: BUDGET_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'budgets',
+      title: 'Budgets',
+      intro: 'Every budget with what is used of it.',
+    },
+    {
+      page: 'detail',
+      name: 'budget',
+      title: 'Budget',
+    },
+    {
+      page: 'create',
+      name: 'plan-a-budget',
+      title: 'Plan a budget',
+      intro: 'Say for whom, how much, and when to warn.',
+      submit: 'Plan it',
+      done: 'It is planned. It counts from its first day.',
+    },
+  ],
+);

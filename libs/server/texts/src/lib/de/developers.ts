@@ -7,25 +7,32 @@ export const developers: Words = {
   'Again on {day}': 'Noch einmal am {day}',
   'An app that reads data needs a privacy notice':
     'Eine App, die Daten liest, braucht einen Datenschutzhinweis',
+  'Answer: highest first': 'Antwort: höchste zuerst',
   'Asks for more': 'Möchte mehr dürfen',
   'Between 1 and 600 requests a minute are possible':
     'Möglich sind 1 bis 600 Anfragen pro Minute',
   'By use': 'Nach Verbrauch',
   'Choose what it should hear about': 'Wählen Sie, was er erfahren soll',
   DELETE: 'DELETE',
+  'Delivered: highest first': 'Zugestellt: höchste zuerst',
   'Doesn’t answer': 'Antwortet nicht',
+  'Failures in a row: highest first': 'Fehler in Folge: höchste zuerst',
   GET: 'GET',
   'Given up': 'Aufgegeben',
   'In the store': 'Im Store',
   Installed: 'Installiert',
   'Installed by': 'Installiert von',
   'Installed by {count}': 'Installiert von {count}',
+  'Installed by: highest first': 'Installiert von: höchste zuerst',
   'Last used': 'Zuletzt benutzt',
+  'Most requests in a minute: highest first':
+    'Meiste Anfragen pro Minute: höchste zuerst',
   'Next attempt': 'Nächster Versuch',
   POST: 'POST',
   PUT: 'PUT',
   'Real data': 'Echte Daten',
   'Requests this month': 'Anfragen in diesem Monat',
+  'Requests this month: highest first': 'Anfragen diesen Monat: höchste zuerst',
   Revoked: 'Widerrufen',
   'Say what it costs': 'Sagen Sie, was es kostet',
   'Taken out': 'Herausgenommen',
@@ -36,6 +43,7 @@ export const developers: Words = {
     'Die Website muss mit https:// beginnen',
   'from {count} reviews': 'aus {count} Bewertungen',
   'of all messages arrived': 'aller Nachrichten sind angekommen',
+  'Took: highest first': 'Dauer: höchste zuerst',
   '{count} attempts': '{count} Versuche',
   'Api explorer': 'API-Explorer',
   App: 'App',
@@ -45,30 +53,21 @@ export const developers: Words = {
   'Every request there is, to try with a test key.':
     'Alle verfügbaren Anfragen, zum Ausprobieren mit einem Testschlüssel.',
   'Looks like': 'Sieht aus wie',
-  'More aPI keys': 'Weitere API-Schlüssel',
   'Most requests in a minute': 'Meiste Anfragen pro Minute',
   'Only from': 'Nur von',
   Path: 'Pfad',
   'Send request': 'Anfrage senden',
   'The request was sent': 'Die Anfrage wurde gesendet',
   'Try a request': 'Anfrage ausprobieren',
-  'What one key may call, and how often.':
-    'Was ein Schlüssel aufrufen darf und wie oft.',
   'API key': 'API-Schlüssel',
   'Api keys': 'API-Schlüssel',
   'Create an api key': 'API-Schlüssel erstellen',
   'Create the key': 'Schlüssel erstellen',
   'Give it a name, say what it may do, and when it ends.':
     'Geben Sie ihm einen Namen, legen Sie fest, was er darf und wann er endet.',
-  'Most requests in a minute: highest first':
-    'Meiste Anfragen pro Minute: höchste zuerst',
-  'No aPI keys yet': 'Noch keine API-Schlüssel',
-  'Requests this month: highest first': 'Anfragen diesen Monat: höchste zuerst',
   Revoke: 'Widerrufen',
   'The key is made. Copy it now, we show it only once.':
     'Der Schlüssel ist erstellt. Kopieren Sie ihn jetzt, wir zeigen ihn nur einmal.',
-  'We couldn’t load the aPI keys':
-    'Die API-Schlüssel konnten nicht geladen werden',
   'What it may do': 'Was er darf',
   'Which keys there are, what they may do, and when each was last used.':
     'Welche Schlüssel es gibt, was sie dürfen und wann sie zuletzt genutzt wurden.',
@@ -78,12 +77,9 @@ export const developers: Words = {
   Costs: 'Kosten',
   'Help by email': 'Hilfe per E-Mail',
   'In one line': 'In einer Zeile',
-  'Installed by: highest first': 'Installiert von: höchste zuerst',
-  'More apps': 'Weitere Apps',
   'No apps yet': 'Noch keine Apps',
   'Privacy notice': 'Datenschutzhinweis',
   'Shows up in': 'Erscheint in',
-  'We couldn’t load the apps': 'Die Apps konnten nicht geladen werden',
   'What the reviewer says': 'Was die Prüfung sagt',
   'Anything to start with': 'Etwas für den Anfang',
   'App page': 'App-Seite',
@@ -112,19 +108,13 @@ export const developers: Words = {
   'Developer home': 'Entwickler-Startseite',
   'Latest requests': 'Neueste Anfragen',
   'No requests yet': 'Noch keine Anfragen',
-  'We couldn’t load the requests': 'Die Anfragen konnten nicht geladen werden',
   'Your apps, your calls and your webhooks, and what failed today.':
     'Ihre Apps, Ihre Aufrufe und Ihre Webhooks und was heute fehlgeschlagen ist.',
   'App settings': 'App-Einstellungen',
   'Apps waiting for you': 'Apps, die auf Sie warten',
   'Installed app': 'Installierte App',
   'Installed apps': 'Installierte Apps',
-  'New installed apps show up here by themselves.':
-    'Neu installierte Apps erscheinen hier von selbst.',
   'No app asks for anything': 'Keine App verlangt etwas',
-  'No installed apps yet': 'Noch keine installierten Apps',
-  'We couldn’t load the installed apps':
-    'Die installierten Apps konnten nicht geladen werden',
   'What runs in your account, and which asks for more.':
     'Was in Ihrem Konto läuft und was mehr verlangt.',
   'App details': 'App-Details',
@@ -162,16 +152,11 @@ export const developers: Words = {
   'Where people who build on the market start.':
     'Der Einstieg für alle, die auf dem Marktplatz aufbauen.',
   'Widgets for websites': 'Widgets für Websites',
-  'Answer: highest first': 'Antwort: höchste zuerst',
   'Every call of the last days, with its answer and how long it took.':
     'Jeder Aufruf der letzten Tage, mit Antwort und Dauer.',
-  'More requests': 'Weitere Anfragen',
   'Request details': 'Anfragedetails',
   'Request log': 'Anfrageprotokoll',
   'Slowest requests': 'Langsamste Anfragen',
-  'The question, the answer and what went wrong.':
-    'Die Frage, die Antwort und was schiefging.',
-  'Took: highest first': 'Dauer: höchste zuerst',
   'Include some that fail': 'Einige Fehlerfälle einbeziehen',
   'Keep it for days': 'Für einige Tage behalten',
   'Make the data': 'Daten erzeugen',
@@ -185,21 +170,14 @@ export const developers: Words = {
   'Add a webhook': 'Webhook hinzufügen',
   'An address of yours, and what should be sent there.':
     'Eine Adresse von Ihnen und was dorthin gesendet werden soll.',
-  'Delivered: highest first': 'Zugestellt: höchste zuerst',
   'Every webhook arrives': 'Jeder Webhook kommt an',
   'Failing webhooks': 'Webhooks mit Fehlern',
   'Failures in a row': 'Fehler in Folge',
-  'Failures in a row: highest first': 'Fehler in Folge: höchste zuerst',
   'It is added. Send a test to see that it arrives.':
     'Er ist hinzugefügt. Senden Sie einen Test, um zu sehen, ob er ankommt.',
-  'More webhooks': 'Weitere Webhooks',
-  'No webhooks yet': 'Noch keine Webhooks',
   'Signed with': 'Signiert mit',
-  'We couldn’t load the webhooks': 'Die Webhooks konnten nicht geladen werden',
   Webhook: 'Webhook',
   Webhooks: 'Webhooks',
-  'What was sent, what came back, and when we try again.':
-    'Was gesendet wurde, was zurückkam und wann wir es erneut versuchen.',
   'Where we send news, and which addresses stopped answering.':
     'Wohin wir Neuigkeiten senden und welche Adressen nicht mehr antworten.',
   'Address of your website': 'Adresse Ihrer Website',

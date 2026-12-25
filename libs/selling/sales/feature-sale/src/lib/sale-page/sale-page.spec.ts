@@ -48,7 +48,7 @@ describe(SalePage, () => {
     expect(await screen.findByText(/Everything is in/)).toBeInstanceOf(
       HTMLElement,
     );
-    expect(fake.getOrders()).toMatchObject([{ status: 'preparing' }]);
+    expect(fake.all()).toMatchObject([{ status: 'preparing' }]);
   });
 
   it('asks before a sale is cancelled', async () => {
@@ -58,7 +58,7 @@ describe(SalePage, () => {
       await screen.findByRole('button', { name: 'Cancel the sale' }),
     );
 
-    expect(fake.getOrders()).toMatchObject([{ status: 'paid' }]);
+    expect(fake.all()).toMatchObject([{ status: 'paid' }]);
   });
 
   it('says from when on the money is free', async () => {

@@ -1,8 +1,8 @@
 export * from './lib/composition-display/composition-display';
 export * from './lib/composition-card-label/composition-card-label';
-export * from './lib/composition-filter/composition-filter';
+export { ChoicesFilter as CompositionFilter } from '@marketplace/fields/shared';
 export * from './lib/composition-form-input/composition-form-input';
 export * from './lib/composition-comparison-cell/composition-comparison-cell';
 export * from './lib/composition-table-cell/composition-table-cell';
-export * from './lib/composition-settings/composition-settings';
+export { PlainSettings as CompositionSettings } from '@marketplace/fields/shared';
 export type { Share } from './lib/composition';

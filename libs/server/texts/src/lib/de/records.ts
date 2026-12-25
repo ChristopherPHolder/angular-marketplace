@@ -13,6 +13,7 @@ export const records: Words = {
   'Field that makes the groups': 'Feld, nach dem gruppiert wird',
   'Field to add up, instead of counting them':
     'Feld, das summiert statt gezählt wird',
+  'How far we are': 'Wie weit wir sind',
   'How it appears': 'So wird es angezeigt',
   'How many groups at most': 'Wie viele Gruppen höchstens',
   'How they stand': 'Wie sie angeordnet sind',
@@ -25,11 +26,9 @@ export const records: Words = {
   'Records show up here by themselves.':
     'Datensätze erscheinen hier von selbst.',
   'Remove this condition': 'Diese Bedingung entfernen',
+  'Search in these records': 'Diese Einträge durchsuchen',
   'That wasn’t saved. Try again in a moment.':
     'Das wurde nicht gespeichert. Versuchen Sie es gleich noch einmal.',
-  'We couldn’t load the clients':
-    'Die Auftraggeber konnten nicht geladen werden',
-  'We couldn’t load the runs': 'Die Läufe konnten nicht geladen werden',
   'We couldn’t load this record':
     'Dieser Datensatz konnte nicht geladen werden',
   Roles: 'Rollen',

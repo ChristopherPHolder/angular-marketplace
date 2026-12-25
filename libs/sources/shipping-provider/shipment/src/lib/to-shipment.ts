@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Consignment,
   ConsignmentInput,
   fromOwnId,
-  ourWord,
   fromGrams,
   toGrams,
   fromDecimal,

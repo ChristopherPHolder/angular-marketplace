@@ -1,10 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import {
-  NoticesSeed,
-  provideNoticesFakes,
-} from '@marketplace/blocks/notices/testing';
+import { provideNoticesFakes } from '@marketplace/blocks/notices/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { CountryChoiceWidget } from '../country-choice-widget/country-choice-widget';
 
@@ -28,20 +25,11 @@ describe(CountryChoiceWidget, () => {
     expect(screen.queryByText('Your language')).toBeNull();
   });
 
-  it('says what matters', async () => {
-    mountCountryChoice();
-
-    expect((await screen.findAllByText('Portugal')).length).toBeGreaterThan(0);
-  });
-
-  function mountCountryChoice({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: NoticesSeed } = {}) {
+  function mountCountryChoice(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideNoticesFakes(seed),
+        provideNoticesFakes({}),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });

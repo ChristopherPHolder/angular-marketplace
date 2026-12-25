@@ -1,73 +1,115 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ResourcesStore } from '@marketplace/projects/resources/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * Who is free, who is booked, and on what.
- * Only for people with `projects.resources.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Who is free, who is booked, and on what. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('projects/resources'),
-      permissionGuard('projects.resources.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Team capacity',
-        resolve: { page: pageLayout('projects/resources/team-capacity') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/resources/feature-team-capacity'
-            )
-          ).TeamCapacityPage,
-      },
-      {
-        path: 'person-s-allocation/:id',
-        title: "Person's allocation",
-        resolve: { page: pageLayout('projects/resources/person-s-allocation') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/resources/feature-person-s-allocation'
-            )
-          ).PersonSAllocationPage,
-      },
-      {
-        path: 'book-a-person',
-        title: 'Book a person',
-        resolve: { page: pageLayout('projects/resources/book-a-person') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/resources/feature-book-a-person'
-            )
-          ).BookAPersonPage,
-      },
-      {
-        path: 'utilisation',
-        title: 'Utilisation',
-        resolve: { page: pageLayout('projects/resources/utilisation') },
-        loadComponent: async () =>
-          (await import('@marketplace/projects/resources/feature-utilisation'))
-            .UtilisationPage,
-      },
-      {
-        path: 'request-a-skill',
-        title: 'Request a skill',
-        resolve: { page: pageLayout('projects/resources/request-a-skill') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/resources/feature-request-a-skill'
-            )
-          ).RequestASkillPage,
-      },
-    ],
+    domain: 'projects/resources',
+    access: 'permission',
+    store: ResourcesStore,
+    views: USER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'team-capacity',
+      title: 'Team capacity',
+      intro: 'The team, and how booked everybody is.',
+    },
+    {
+      page: 'detail',
+      name: 'person-s-allocation',
+      title: "Person's allocation",
+    },
+    {
+      page: 'ask',
+      name: 'book-a-person',
+      title: 'Book a person',
+      intro: 'Reserve somebody’s time for a project.',
+      submit: 'Book them',
+      done: 'The booking is made.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Booking',
+          schema: {
+            fields: [
+              { name: 'person', label: 'Person', type: 'text', required: true },
+              {
+                name: 'project',
+                label: 'Project',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'firstWeek',
+                label: 'First week',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'hoursWeek',
+                label: 'Hours a week',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 40,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'utilisation',
+      title: 'Utilisation',
+      intro: 'How much of the available time is planned.',
+      notes: [
+        {
+          heading: 'Not to the brim',
+          text: 'Plan four days of five. The fifth goes on questions and surprises.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'request-a-skill',
+      title: 'Request a skill',
+      intro: 'Ask for somebody who can do what your team cannot.',
+      submit: 'Send the request',
+      done: 'The resource leads have your request.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Need',
+          schema: {
+            fields: [
+              {
+                name: 'skillNeeded',
+                label: 'Skill needed',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'whichProject',
+                label: 'For which project?',
+                type: 'text',
+                required: true,
+              },
+              { name: 'fromWhen', label: 'From when', type: 'date' },
+              {
+                name: 'manyWeeks',
+                label: 'For how many weeks',
+                type: 'number',
+                min: 1,
+                max: 52,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

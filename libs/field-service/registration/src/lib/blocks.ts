@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'field-service',
       about: 'Visits to customers, from request to done.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'field-service/dispatch',
       label: 'Dispatch',
       area: 'field-service',
       about: 'Who goes where, in which order.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'field-service/technicians',
       label: 'Technicians',
       area: 'field-service',
       about: 'The people who do the work on site.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'field-service/service-catalog',
       label: 'Service catalog',
       area: 'field-service',
       about: 'What we offer to do, and for how much.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'field-service/site-surveys',
       label: 'Site surveys',
       area: 'field-service',
       about: 'Looking at a place before the work.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'field-service/installation-jobs',
       label: 'Installation jobs',
       area: 'field-service',
       about: 'Setting things up at the customer.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'field-service/parts-on-van',
       label: 'Parts on van',
       area: 'field-service',
       about: 'What each van carries.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'field-service/service-contracts',
       label: 'Service contracts',
       area: 'field-service',
       about: 'Ongoing care for a yearly fee.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'field-service/quotes-on-site',
       label: 'Quotes on site',
       area: 'field-service',
       about: "Prices given at the customer's door.",
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'field-service/visit-payments',
       label: 'Visit payments',
       area: 'field-service',
       about: 'Getting paid for visits.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'field-service/customer-ratings',
       label: 'Customer ratings',
       area: 'field-service',
       about: 'What customers thought of the visit.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'field-service/remote-help',
       label: 'Remote help',
       area: 'field-service',
       about: 'Fixing things without driving there.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/home',
       path: 'field-service/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'field-service/home/service-visit',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'field-service/home/service-visit',
       about: 'bookings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'field-service/home/request-a-visit',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/home',
       path: 'field-service/home/request-a-visit',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/home/visits-overview',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/home',
       path: 'field-service/home/visits-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'field-service/home/reschedule-visits',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/home',
       path: 'field-service/home/reschedule-visits',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/dispatch/dispatch-board',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/dispatch',
       path: 'field-service/dispatch',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'field-service/dispatch/dispatch-slot',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'field-service/dispatch/dispatch-slot',
       about: 'routes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'field-service/dispatch/assign-a-visit',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/dispatch',
       path: 'field-service/dispatch/assign-a-visit',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/dispatch/dispatch-load',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/dispatch',
       path: 'field-service/dispatch/dispatch-load',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'field-service/dispatch/swap-technicians',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/dispatch',
       path: 'field-service/dispatch/swap-technicians',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/technicians/technicians',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/technicians',
       path: 'field-service/technicians',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'field-service/technicians/technician-profile',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'field-service/technicians/technician-profile',
       about: 'users',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'field-service/technicians/add-a-technician',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/technicians',
       path: 'field-service/technicians/add-a-technician',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/technicians/skill-coverage',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/technicians',
       path: 'field-service/technicians/skill-coverage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'field-service/technicians/record-a-certification',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/technicians',
       path: 'field-service/technicians/record-a-certification',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/service-catalog/service-packages',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/service-catalog',
       path: 'field-service/service-catalog',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'field-service/service-catalog/service-package',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'field-service/service-catalog/service-package',
       about: 'plans',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'field-service/service-catalog/create-a-service-package',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/service-catalog',
       path: 'field-service/service-catalog/create-a-service-package',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/service-catalog/package-sales',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/service-catalog',
       path: 'field-service/service-catalog/package-sales',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'field-service/service-catalog/set-visit-durations',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/service-catalog',
       path: 'field-service/service-catalog/set-visit-durations',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/site-surveys/site-surveys',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/site-surveys',
       path: 'field-service/site-surveys',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'field-service/site-surveys/site-survey',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'field-service/site-surveys/site-survey',
       about: 'forms',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'field-service/site-surveys/fill-in-a-site-survey',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/site-surveys',
       path: 'field-service/site-surveys/fill-in-a-site-survey',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/site-surveys/survey-outcomes',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/site-surveys',
       path: 'field-service/site-surveys/survey-outcomes',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'field-service/site-surveys/attach-site-photos',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/site-surveys',
       path: 'field-service/site-surveys/attach-site-photos',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/installation-jobs/installations',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/installation-jobs',
       path: 'field-service/installation-jobs',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'field-service/installation-jobs/installation-job',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'field-service/installation-jobs/installation-job',
       about: 'tasks',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'field-service/installation-jobs/plan-an-installation',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/installation-jobs',
       path: 'field-service/installation-jobs/plan-an-installation',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/installation-jobs/first-time-fix-rate',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/installation-jobs',
       path: 'field-service/installation-jobs/first-time-fix-rate',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'field-service/installation-jobs/sign-off-an-installation',
@@ -345,7 +292,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/installation-jobs',
       path: 'field-service/installation-jobs/sign-off-an-installation',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/parts-on-van/van-stock',
@@ -353,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/parts-on-van',
       path: 'field-service/parts-on-van',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'field-service/parts-on-van/van-stock-record',
@@ -362,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'field-service/parts-on-van/van-stock-record',
       about: 'stock-items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'field-service/parts-on-van/restock-a-van',
@@ -370,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/parts-on-van',
       path: 'field-service/parts-on-van/restock-a-van',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/parts-on-van/parts-usage',
@@ -378,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/parts-on-van',
       path: 'field-service/parts-on-van/parts-usage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'field-service/parts-on-van/transfer-parts',
@@ -386,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/parts-on-van',
       path: 'field-service/parts-on-van/transfer-parts',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/service-contracts/service-contracts',
@@ -394,7 +335,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/service-contracts',
       path: 'field-service/service-contracts',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'field-service/service-contracts/service-contract',
@@ -403,7 +343,6 @@ export const blocks: AreaBlocks = {
       path: 'field-service/service-contracts/service-contract',
       about: 'contracts',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'field-service/service-contracts/sell-a-service-contract',
@@ -411,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/service-contracts',
       path: 'field-service/service-contracts/sell-a-service-contract',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/service-contracts/contract-renewals',
@@ -419,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/service-contracts',
       path: 'field-service/service-contracts/contract-renewals',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'field-service/service-contracts/log-an-entitlement-visit',
@@ -427,7 +364,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/service-contracts',
       path: 'field-service/service-contracts/log-an-entitlement-visit',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/quotes-on-site/on-site-quotes',
@@ -435,7 +371,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/quotes-on-site',
       path: 'field-service/quotes-on-site',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'field-service/quotes-on-site/on-site-quote',
@@ -444,7 +379,6 @@ export const blocks: AreaBlocks = {
       path: 'field-service/quotes-on-site/on-site-quote',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'field-service/quotes-on-site/quote-on-site',
@@ -452,7 +386,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/quotes-on-site',
       path: 'field-service/quotes-on-site/quote-on-site',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/quotes-on-site/upsell-value',
@@ -460,7 +393,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/quotes-on-site',
       path: 'field-service/quotes-on-site/upsell-value',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'field-service/quotes-on-site/collect-a-signature',
@@ -468,7 +400,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/quotes-on-site',
       path: 'field-service/quotes-on-site/collect-a-signature',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/visit-payments/visit-invoices',
@@ -476,7 +407,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/visit-payments',
       path: 'field-service/visit-payments',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'field-service/visit-payments/visit-invoice',
@@ -485,7 +415,6 @@ export const blocks: AreaBlocks = {
       path: 'field-service/visit-payments/visit-invoice',
       about: 'invoices',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'field-service/visit-payments/take-payment-on-site',
@@ -493,7 +422,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/visit-payments',
       path: 'field-service/visit-payments/take-payment-on-site',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/visit-payments/collection-rate',
@@ -501,7 +429,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/visit-payments',
       path: 'field-service/visit-payments/collection-rate',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'field-service/visit-payments/apply-a-call-out-fee',
@@ -509,7 +436,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/visit-payments',
       path: 'field-service/visit-payments/apply-a-call-out-fee',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/customer-ratings/visit-ratings',
@@ -517,7 +443,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/customer-ratings',
       path: 'field-service/customer-ratings',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'field-service/customer-ratings/visit-rating',
@@ -526,7 +451,6 @@ export const blocks: AreaBlocks = {
       path: 'field-service/customer-ratings/visit-rating',
       about: 'reviews',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'field-service/customer-ratings/rate-a-visit',
@@ -534,7 +458,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/customer-ratings',
       path: 'field-service/customer-ratings/rate-a-visit',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/customer-ratings/rating-trends',
@@ -542,7 +465,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/customer-ratings',
       path: 'field-service/customer-ratings/rating-trends',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'field-service/customer-ratings/answer-a-rating',
@@ -550,7 +472,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/customer-ratings',
       path: 'field-service/customer-ratings/answer-a-rating',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/remote-help/remote-sessions',
@@ -558,7 +479,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/remote-help',
       path: 'field-service/remote-help',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'field-service/remote-help/remote-session',
@@ -567,7 +487,6 @@ export const blocks: AreaBlocks = {
       path: 'field-service/remote-help/remote-session',
       about: 'conversations',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'field-service/remote-help/start-a-remote-session',
@@ -575,7 +494,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/remote-help',
       path: 'field-service/remote-help/start-a-remote-session',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'field-service/remote-help/remote-fix-rate',
@@ -583,7 +501,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/remote-help',
       path: 'field-service/remote-help/remote-fix-rate',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'field-service/remote-help/send-setup-instructions',
@@ -591,7 +508,6 @@ export const blocks: AreaBlocks = {
       module: 'field-service/remote-help',
       path: 'field-service/remote-help/send-setup-instructions',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -599,293 +515,218 @@ export const blocks: AreaBlocks = {
       name: 'field-service/home/next-visit',
       label: 'Next visit',
       module: 'field-service/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'field-service/home/technician-on-the-way',
       label: 'Technician on the way',
       module: 'field-service/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/home/visit-history',
       label: 'Visit history',
       module: 'field-service/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/dispatch/gaps-today',
       label: 'Gaps today',
       module: 'field-service/dispatch',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/dispatch/running-late',
       label: 'Running late',
       module: 'field-service/dispatch',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/dispatch/travel-time',
       label: 'Travel time',
       module: 'field-service/dispatch',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'field-service/technicians/available-now',
       label: 'Available now',
       module: 'field-service/technicians',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/technicians/expiring-skills',
       label: 'Expiring skills',
       module: 'field-service/technicians',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'field-service/technicians/ratings',
       label: 'Ratings',
       module: 'field-service/technicians',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'field-service/service-catalog/popular-service',
       label: 'Popular service',
       module: 'field-service/service-catalog',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'field-service/service-catalog/duration-accuracy',
       label: 'Duration accuracy',
       module: 'field-service/service-catalog',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'field-service/service-catalog/add-ons',
       label: 'Add ons',
       module: 'field-service/service-catalog',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/site-surveys/surveys-pending',
       label: 'Surveys pending',
       module: 'field-service/site-surveys',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/site-surveys/access-notes',
       label: 'Access notes',
       module: 'field-service/site-surveys',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/site-surveys/hazards',
       label: 'Hazards',
       module: 'field-service/site-surveys',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/installation-jobs/today-s-installs',
       label: "Today's installs",
       module: 'field-service/installation-jobs',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/installation-jobs/missing-parts',
       label: 'Missing parts',
       module: 'field-service/installation-jobs',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/installation-jobs/sign-off-pending',
       label: 'Sign off pending',
       module: 'field-service/installation-jobs',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/parts-on-van/low-on-van',
       label: 'Low on van',
       module: 'field-service/parts-on-van',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/parts-on-van/parts-used',
       label: 'Parts used',
       module: 'field-service/parts-on-van',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'field-service/parts-on-van/reorder',
       label: 'Reorder',
       module: 'field-service/parts-on-van',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/service-contracts/visits-left',
       label: 'Visits left',
       module: 'field-service/service-contracts',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'field-service/service-contracts/renewing-soon',
       label: 'Renewing soon',
       module: 'field-service/service-contracts',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'field-service/service-contracts/response-target',
       label: 'Response target',
       module: 'field-service/service-contracts',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/quotes-on-site/quotes-today',
       label: 'Quotes today',
       module: 'field-service/quotes-on-site',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/quotes-on-site/acceptance',
       label: 'Acceptance',
       module: 'field-service/quotes-on-site',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'field-service/quotes-on-site/follow-ups',
       label: 'Follow ups',
       module: 'field-service/quotes-on-site',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/visit-payments/unpaid-visits',
       label: 'Unpaid visits',
       module: 'field-service/visit-payments',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/visit-payments/taken-today',
       label: 'Taken today',
       module: 'field-service/visit-payments',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'field-service/visit-payments/disputes',
       label: 'Disputes',
       module: 'field-service/visit-payments',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/customer-ratings/average-score',
       label: 'Average score',
       module: 'field-service/customer-ratings',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'field-service/customer-ratings/low-ratings',
       label: 'Low ratings',
       module: 'field-service/customer-ratings',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/customer-ratings/praise',
       label: 'Praise',
       module: 'field-service/customer-ratings',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/remote-help/waiting-customers',
       label: 'Waiting customers',
       module: 'field-service/remote-help',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/remote-help/saved-visits',
       label: 'Saved visits',
       module: 'field-service/remote-help',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'field-service/remote-help/session-length',
       label: 'Session length',
       module: 'field-service/remote-help',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
   ],
-  widgetSettings: {
-    'field-service/site-surveys/hazards': () =>
-      import('@marketplace/field-service/site-surveys/widget-hazards').then(
-        (m) => m.hazardsSettings,
-      ),
-    'field-service/quotes-on-site/acceptance': () =>
-      import(
-        '@marketplace/field-service/quotes-on-site/widget-acceptance'
-      ).then((m) => m.acceptanceSettings),
-    'field-service/customer-ratings/praise': () =>
-      import('@marketplace/field-service/customer-ratings/widget-praise').then(
-        (m) => m.praiseSettings,
-      ),
-  },
+  widgetSettings: {},
 };

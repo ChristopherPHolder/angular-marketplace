@@ -1,39 +1,4 @@
 import type { Segment, SegmentCondition } from './segment';
-import type { SegmentStatus } from './segment-options';
-
-/** What to call one, in a list or a page title. */
-export function segmentTitle(segment: Segment): string {
-  return segment.name;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<SegmentStatus, readonly SegmentStatus[]>> = {
-  draft: ['active', 'archived'],
-  active: ['paused', 'archived'],
-  paused: ['active', 'archived'],
-  archived: [],
-};
-
-const OPEN: readonly SegmentStatus[] = ['draft', 'paused'];
-
-export function nextSegmentStatuses({
-  status,
-}: Pick<Segment, 'status'>): readonly SegmentStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canSegmentBecome(
-  { status }: Pick<Segment, 'status'>,
-  next: SegmentStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isSegmentOpen({ status }: Pick<Segment, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 /** What we know about somebody, for deciding whether they belong to it. */
 export interface SegmentFacts {

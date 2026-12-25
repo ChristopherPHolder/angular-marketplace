@@ -1,27 +1,23 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SetsStore } from '@marketplace/product/sets/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * Things that belong together.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Things that belong together. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('product/sets')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'My collection',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('product/sets/my-collection') },
-        loadComponent: async () =>
-          (await import('@marketplace/product/sets/feature-my-collection'))
-            .MyCollectionPage,
-      },
-    ],
+    domain: 'product/sets',
+    store: SetsStore,
+    views: LISTING_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'my-collection',
+      title: 'My collection',
+      intro: 'What you have of a set, and what is still missing.',
+      signedIn: true,
+      asCards: true,
+    },
+  ],
+);

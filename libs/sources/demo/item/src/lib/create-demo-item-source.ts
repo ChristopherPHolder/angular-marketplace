@@ -1,28 +1,24 @@
+import { DataSource } from '@marketplace/core/api/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Item,
+  ITEM_KIND,
+  itemCompleteness,
+  ItemDraft,
+  itemProblem,
+  missingItemDetails,
+} from '@marketplace/entities/item/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { ItemSource } from '@marketplace/entities/item/contract';
-import {
-  Item,
-  ItemDraft,
-  canItemBecome,
-  itemTitle,
-  selectItems,
-  itemCompleteness,
-  itemProblem,
-  missingItemDetails,
-} from '@marketplace/entities/item/model';
-
 import { ItemRecord, makeItems } from './make-items';
 
 /** Items that live in memory. What people change stays until the server stops. */
 export function createDemoItemSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): ItemSource {
+): DataSource<Item, ItemDraft> {
   const demo = connection.market(market);
 
   const settle = (item: ItemRecord): Item => ({
@@ -31,14 +27,11 @@ export function createDemoItemSource(
     missing: missingItemDetails(item),
     completeness: itemCompleteness(item),
   });
-  const table = demo.table<Item>('item', itemTitle, (start, chance) =>
-    makeItems(start, chance).map(settle),
-  );
+  const table = demo.tableOf(ITEM_KIND, makeItems, settle);
 
   return demoSource<Item, ItemDraft, ItemRecord>({
-    label: 'item',
+    kind: ITEM_KIND,
     table,
-    select: selectItems,
     begin: (draft, id) => ({
       status: 'draft',
       updatedAt: demo.at(0),
@@ -48,7 +41,6 @@ export function createDemoItemSource(
     settle,
     touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
 
-    canBecome: canItemBecome,
     problem: (after) => itemProblem(after),
   });
 }

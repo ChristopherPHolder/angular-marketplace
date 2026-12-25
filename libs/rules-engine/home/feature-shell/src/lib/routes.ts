@@ -1,70 +1,127 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { RELEASE_VIEWS } from '@marketplace/entities/release/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/rules-engine/home/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
 
-/**
- * Sets of rules that steer the market without a release.
- * Only for people with `rules-engine.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Sets of rules that steer the market without a release. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('rules-engine/home'),
-      permissionGuard('rules-engine.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Rule sets',
-        resolve: { page: pageLayout('rules-engine/home/rule-sets') },
-        loadComponent: async () =>
-          (await import('@marketplace/rules-engine/home/feature-rule-sets'))
-            .RuleSetsPage,
-      },
-      {
-        path: 'rule-set/:id',
-        title: 'Rule set',
-        resolve: { page: pageLayout('rules-engine/home/rule-set') },
-        loadComponent: async () =>
-          (await import('@marketplace/rules-engine/home/feature-rule-set'))
-            .RuleSetPage,
-      },
-      {
-        path: 'create-a-rule-set',
-        title: 'Create a rule set',
-        resolve: { page: pageLayout('rules-engine/home/create-a-rule-set') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/home/feature-create-a-rule-set'
-            )
-          ).CreateARuleSetPage,
-      },
-      {
-        path: 'rules-overview',
-        title: 'Rules overview',
-        resolve: { page: pageLayout('rules-engine/home/rules-overview') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/home/feature-rules-overview'
-            )
-          ).RulesOverviewPage,
-      },
-      {
-        path: 'clone-a-rule-set',
-        title: 'Clone a rule set',
-        resolve: { page: pageLayout('rules-engine/home/clone-a-rule-set') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/home/feature-clone-a-rule-set'
-            )
-          ).CloneARuleSetPage,
-      },
-    ],
+    domain: 'rules-engine/home',
+    access: 'permission',
+    store: HomeStore,
+    views: BUSINESS_RULE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'rule-sets',
+      title: 'Rule sets',
+      intro: 'Rules that belong together and change together.',
+    },
+    {
+      page: 'detail',
+      name: 'rule-set',
+      title: 'Rule set',
+    },
+    {
+      page: 'ask',
+      name: 'create-a-rule-set',
+      title: 'Create a rule set',
+      intro: 'Start a set for one decision the market has to make.',
+      submit: 'Create it',
+      done: 'The set is empty and waiting for rules.',
+      steps: [
+        {
+          name: 'Set',
+          schema: {
+            fields: [
+              {
+                name: 'name',
+                label: 'Name',
+                type: 'text',
+                required: true,
+                autocomplete: 'name',
+              },
+              {
+                name: 'decides',
+                label: 'What it decides',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Start',
+          schema: {
+            fields: [
+              {
+                name: 'whenRulesDisagree',
+                label: 'When rules disagree',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'First match wins',
+                  'Strictest wins',
+                  'All apply',
+                ]),
+              },
+              { name: 'owner', label: 'Owner', type: 'text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'rules-overview',
+      title: 'Rules overview',
+      intro: 'How many rules run, what changed lately, and what waits.',
+      views: RELEASE_VIEWS,
+      all: 'releases',
+    },
+    {
+      page: 'ask',
+      name: 'clone-a-rule-set',
+      title: 'Clone a rule set',
+      intro: 'Begin from a set that works, and adjust from there.',
+      submit: 'Make the copy',
+      done: 'The copy is a draft, so nothing changes yet.',
+      steps: [
+        {
+          name: 'Copy',
+          schema: {
+            fields: [
+              {
+                name: 'setCopy',
+                label: 'Set to copy',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'nameCopy',
+                label: 'Name of the copy',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Scope',
+          schema: {
+            fields: [
+              { name: 'market', label: 'Market', type: 'text' },
+              {
+                name: 'keepTestCases',
+                label: 'Keep the test cases',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -6,7 +6,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
-import { Order, orderTitle } from '@marketplace/entities/order/model';
+import { Order, ORDER_KIND } from '@marketplace/entities/order/model';
 import { HistoryStore } from '@marketplace/orders/history/data-access';
 import {
   Advice,
@@ -52,7 +52,9 @@ export class OrderPage {
 
   constructor() {
     describePage(() => ({
-      title: this.order.hasValue() ? orderTitle(this.order.value()) : 'Order',
+      title: this.order.hasValue()
+        ? ORDER_KIND.titleOf(this.order.value())
+        : 'Order',
       isPrivate: true,
     }));
   }

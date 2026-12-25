@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readStepGuideOptions } from './step-guide-options';
 
 /** What the studio asks about “Step guide”. */
-export const stepguideSettings = widgetSettings(readStepGuideOptions, [
+export const stepGuideSettings = widgetSettings(readStepGuideOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

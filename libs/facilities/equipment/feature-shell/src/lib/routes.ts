@@ -1,77 +1,76 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { EquipmentStore } from '@marketplace/facilities/equipment/data-access';
+import { ASSET_VIEWS } from '@marketplace/entities/asset/ui';
 
-/**
- * What the buildings run on.
- * Only for people with `facilities.equipment.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What the buildings run on. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('facilities/equipment'),
-      permissionGuard('facilities.equipment.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Equipment',
-        resolve: { page: pageLayout('facilities/equipment/equipment') },
-        loadComponent: async () =>
-          (await import('@marketplace/facilities/equipment/feature-equipment'))
-            .EquipmentPage,
-      },
-      {
-        path: 'equipment-record/:id',
-        title: 'Equipment record',
-        resolve: { page: pageLayout('facilities/equipment/equipment-record') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/equipment/feature-equipment-record'
-            )
-          ).EquipmentRecordPage,
-      },
-      {
-        path: 'register-equipment',
-        title: 'Register equipment',
-        resolve: {
-          page: pageLayout('facilities/equipment/register-equipment'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/equipment/feature-register-equipment'
-            )
-          ).RegisterEquipmentPage,
-      },
-      {
-        path: 'equipment-age',
-        title: 'Equipment age',
-        resolve: { page: pageLayout('facilities/equipment/equipment-age') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/equipment/feature-equipment-age'
-            )
-          ).EquipmentAgePage,
-      },
-      {
-        path: 'transfer-equipment',
-        title: 'Transfer equipment',
-        resolve: {
-          page: pageLayout('facilities/equipment/transfer-equipment'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/equipment/feature-transfer-equipment'
-            )
-          ).TransferEquipmentPage,
-      },
-    ],
+    domain: 'facilities/equipment',
+    access: 'permission',
+    store: EquipmentStore,
+    views: ASSET_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'equipment',
+      title: 'Equipment',
+      intro: 'Machines and installations, with their places.',
+    },
+    {
+      page: 'detail',
+      name: 'equipment-record',
+      title: 'Equipment record',
+    },
+    {
+      page: 'create',
+      name: 'register-equipment',
+      title: 'Register equipment',
+      intro: 'Put a new machine on the books.',
+      submit: 'Register it',
+      done: 'The equipment is registered.',
+    },
+    {
+      page: 'overview',
+      name: 'equipment-age',
+      title: 'Equipment age',
+      intro: 'What is old and due for replacing.',
+      notes: [
+        {
+          heading: 'Plan the big ones',
+          text: 'Lifts and boilers take months to replace. Start before they fail.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'transfer-equipment',
+      title: 'Transfer equipment',
+      intro: 'Move a machine to another room or site.',
+      submit: 'Record the move',
+      done: 'The new place is recorded.',
+      steps: [
+        {
+          name: 'Move',
+          schema: {
+            fields: [
+              {
+                name: 'equipmentTag',
+                label: 'Equipment tag',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newLocation',
+                label: 'New location',
+                type: 'text',
+                required: true,
+              },
+              { name: 'dayMove', label: 'Day of the move', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

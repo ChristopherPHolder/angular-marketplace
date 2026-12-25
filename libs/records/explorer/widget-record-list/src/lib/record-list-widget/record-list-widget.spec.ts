@@ -1,16 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { screen } from '@testing-library/dom';
-import userEvent from '@testing-library/user-event';
 import { userMother } from '@marketplace/core/session/testing';
 import { Session } from '@marketplace/core/session/util';
 import { provideWidget } from '@marketplace/core/widgets/util';
+import { CASE_KIND } from '@marketplace/entities/case/model';
 import {
   CaseRepositoryFake,
   caseMother,
   provideCaseRepositoryFake,
 } from '@marketplace/entities/case/testing';
-import { caseTitle } from '@marketplace/entities/case/model';
+import { screen } from '@testing-library/dom';
+import userEvent from '@testing-library/user-event';
 import { RecordListWidget } from './record-list-widget';
 
 const [first, second, third] = [
@@ -43,31 +43,33 @@ describe(RecordListWidget, () => {
     async (as) => {
       mountList({ as, sort: '-openedAt', filters: OPEN });
 
-      await screen.findAllByText(caseTitle(second));
+      await screen.findAllByText(CASE_KIND.titleOf(second));
 
       const page = document.body.textContent ?? '';
-      expect(page.indexOf(caseTitle(second))).toBeLessThan(
-        page.indexOf(caseTitle(first)),
+      expect(page.indexOf(CASE_KIND.titleOf(second))).toBeLessThan(
+        page.indexOf(CASE_KIND.titleOf(first)),
       );
-      expect(page).not.toContain(caseTitle(third));
+      expect(page).not.toContain(CASE_KIND.titleOf(third));
     },
   );
 
   it('shows no more than the market wants', async () => {
     mountList({ count: 1, sort: 'openedAt' });
 
-    await screen.findAllByText(caseTitle(first));
+    await screen.findAllByText(CASE_KIND.titleOf(first));
 
-    expect(screen.queryByText(caseTitle(second))).toBeNull();
+    expect(screen.queryByText(CASE_KIND.titleOf(second))).toBeNull();
   });
 
   it('keeps to what belongs to whoever is signed in', async () => {
     mountList({ mine: 'assigneeId' });
 
-    await screen.findAllByText(caseTitle(first));
+    await screen.findAllByText(CASE_KIND.titleOf(first));
 
-    expect(screen.getAllByText(caseTitle(third)).length).toBeGreaterThan(0);
-    expect(screen.queryByText(caseTitle(second))).toBeNull();
+    expect(
+      screen.getAllByText(CASE_KIND.titleOf(third)).length,
+    ).toBeGreaterThan(0);
+    expect(screen.queryByText(CASE_KIND.titleOf(second))).toBeNull();
   });
 
   it.each(['rows', 'table'])(
@@ -76,7 +78,7 @@ describe(RecordListWidget, () => {
       mountList({ as, link: 'helpdesk/home/ticket-file' });
 
       const [link] = await screen.findAllByRole('link', {
-        name: new RegExp(caseTitle(first)),
+        name: new RegExp(CASE_KIND.titleOf(first)),
       });
 
       expect(link.getAttribute('href')).toContain(
@@ -88,7 +90,7 @@ describe(RecordListWidget, () => {
   it('leaves the heading to a tab around it', async () => {
     mountList({ title: 'My queue' }, { label: 'In a tab' });
 
-    await screen.findAllByText(caseTitle(first));
+    await screen.findAllByText(CASE_KIND.titleOf(first));
 
     expect(screen.queryByRole('heading', { name: 'My queue' })).toBeNull();
   });
@@ -115,7 +117,7 @@ describe(RecordListWidget, () => {
     await userEvent.click(again);
 
     expect(
-      (await screen.findAllByText(caseTitle(first))).length,
+      (await screen.findAllByText(CASE_KIND.titleOf(first))).length,
     ).toBeGreaterThan(0);
   });
 
@@ -132,7 +134,7 @@ describe(RecordListWidget, () => {
     });
     TestBed.inject(Session).use(userMother.buyer({ id: 'demo:7' }));
     const repository = TestBed.inject(CaseRepositoryFake);
-    repository.setCases([first, second, third]);
+    repository.set([first, second, third]);
     repository.refuse(refusal);
     TestBed.createComponent(RecordListWidget);
     return repository;

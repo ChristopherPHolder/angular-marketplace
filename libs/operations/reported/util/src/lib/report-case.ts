@@ -1,9 +1,9 @@
 import {
+  ABUSE_REPORT_KIND,
   AbuseReport,
   AbuseReportPriority,
   AbuseReportReason,
   AbuseReportSubject,
-  isAbuseReportOpen,
 } from '@marketplace/entities/abuse-report/model';
 import { groupBy } from '@marketplace/toolkit/collections';
 
@@ -70,7 +70,7 @@ function toCase(all: readonly AbuseReport[]): ReportCase {
   const reports = all.toSorted((a, b) =>
     b.reportedAt.localeCompare(a.reportedAt),
   );
-  const open = reports.filter(isAbuseReportOpen);
+  const open = reports.filter(ABUSE_REPORT_KIND.isOpen);
   // What is over doesn't make what is new more urgent.
   const counted = open.length ? open : reports;
   const first = reports[reports.length - 1];

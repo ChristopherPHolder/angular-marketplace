@@ -6,12 +6,15 @@ export const shippingDesk: Words = {
   'Attach it': 'Anhängen',
   'Carrier claim': 'Reklamation beim Versanddienst',
   'Carrier claims': 'Reklamationen beim Versanddienst',
+  Chosen: 'Gewählt',
   'Claim before the deadline passes.':
     'Reklamieren Sie, bevor die Frist abläuft.',
   'Claim recovery': 'Erstattung aus Reklamationen',
   'Claims filed with carriers.':
     'Bei Versanddiensten eingereichte Reklamationen.',
   'File a carrier claim': 'Reklamation beim Versanddienst einreichen',
+  Fit: 'Passform',
+  'Heaviest parcel: highest first': 'Schwerstes Paket: höchstes zuerst',
   'How much carriers pay back, and how slowly.':
     'Wie viel Versanddienste erstatten, und wie langsam.',
   'Link to the files': 'Link zu den Dateien',
@@ -19,11 +22,17 @@ export const shippingDesk: Words = {
   'Next claim deadline': 'Nächste Reklamationsfrist',
   'No claims are open': 'Keine Reklamationen offen',
   'No deadline runs': 'Keine Frist läuft',
+  'Open the carrier': 'Versanddienst öffnen',
+  'Open the pickup': 'Abholung öffnen',
+  'Open the rate card': 'Preisliste öffnen',
+  'Open the shipment': 'Sendung öffnen',
   'Per kilo': 'Pro Kilo',
   'Pictures and receipts make the difference.':
     'Fotos und Belege machen den Unterschied.',
   'The carrier has the claim.': 'Der Versanddienst hat die Reklamation.',
   'The evidence is with the claim.': 'Der Nachweis liegt der Reklamation bei.',
+  'to print': 'zu drucken',
+  Tolerance: 'Toleranz',
   'Value claimed': 'Geforderter Wert',
   'Add a carrier': 'Versanddienst hinzufügen',
   'All carriers work': 'Alle Versanddienste funktionieren',
@@ -39,8 +48,6 @@ export const shippingDesk: Words = {
   'No carrier is active': 'Kein Versanddienst aktiv',
   'No contract is ending': 'Kein Vertrag läuft aus',
   Outages: 'Ausfälle',
-  'Services, areas, contract and record.':
-    'Leistungen, Gebiete, Vertrag und Bilanz.',
   'Test with a label first': 'Zuerst mit einem Etikett testen',
   'The carrier is waiting for a contract.':
     'Der Versanddienst wartet auf einen Vertrag.',
@@ -65,16 +72,12 @@ export const shippingDesk: Words = {
   'First choice': 'Erste Wahl',
   'Free above': 'Kostenlos ab',
   'Free shipping': 'Kostenloser Versand',
-  'Heaviest parcel: highest first': 'Schwerstes Paket: höchstes zuerst',
   'Name shown to buyers': 'Name, den Käufer sehen',
-  'New carriers show up here by themselves.':
-    'Neue Versanddienste erscheinen hier von selbst.',
   'No options offered': 'Keine Optionen angeboten',
   Option: 'Option',
   'Option uptake': 'Nutzung der Optionen',
   'Order options at checkout': 'Optionen an der Kasse ordnen',
   'Preselect the first': 'Erste vorauswählen',
-  'Price, promise and where it applies.': 'Preis, Zusage und Geltungsbereich.',
   Promise: 'Zusage',
   'Promises kept': 'Eingehaltene Zusagen',
   'Second choice': 'Zweite Wahl',
@@ -130,15 +133,11 @@ export const shippingDesk: Words = {
   'Freight spend': 'Frachtausgaben',
   Load: 'Ladung',
   'Loads booked and on the road.': 'Gebuchte Ladungen und Ladungen unterwegs.',
-  'New deliveries show up here by themselves.':
-    'Neue Lieferungen erscheinen hier von selbst.',
   'Next loading': 'Nächste Verladung',
   'No loading planned': 'Keine Verladung geplant',
   'Ready on': 'Bereit am',
   'Request a freight quote': 'Frachtangebot anfragen',
   'Tail lift needed': 'Hebebühne erforderlich',
-  'The load, the route, the carrier and the price.':
-    'Ladung, Route, Versanddienst und Preis.',
   'The slot is held for your load.':
     'Der Termin ist für Ihre Ladung reserviert.',
   'Total weight in kilograms': 'Gesamtgewicht in Kilogramm',
@@ -147,8 +146,6 @@ export const shippingDesk: Words = {
   'Address correction': 'Adresskorrektur',
   'Amount in dispute': 'Strittiger Betrag',
   Argument: 'Begründung',
-  'Billed against agreed, line by line.':
-    'Berechnet gegen vereinbart, Zeile für Zeile.',
   'Billing accuracy': 'Abrechnungsgenauigkeit',
   'Bills checked': 'Geprüfte Rechnungen',
   'Bills from carriers and their state.':
@@ -196,8 +193,6 @@ export const shippingDesk: Words = {
   'Print labels in bulk': 'Etiketten in großen Mengen drucken',
   'Ready before': 'Bereit vor',
   'Recipient address': 'Empfängeradresse',
-  'Route, weight, price and every scan.':
-    'Route, Gewicht, Preis und jeder Scan.',
   'Shipping today': 'Versand heute',
   'The label is ready to print.': 'Das Etikett ist druckbereit.',
   'The labels are collected into one file.':
@@ -252,11 +247,7 @@ export const shippingDesk: Words = {
   'The carrier has confirmed the window.':
     'Der Versanddienst hat das Zeitfenster bestätigt.',
   'The new window is requested.': 'Das neue Zeitfenster ist angefragt.',
-  'Time window, parcels and what was taken.':
-    'Zeitfenster, Pakete und was mitgenommen wurde.',
   'When the dock isn’t ready.': 'Wenn die Rampe nicht bereit ist.',
-  'Bands by weight and zone, with surcharges.':
-    'Stufen nach Gewicht und Zone, mit Zuschlägen.',
   'Bring in a new price list without typing it.':
     'Eine neue Preisliste übernehmen, ohne sie abzutippen.',
   'Cheapest lanes': 'Günstigste Strecken',
@@ -334,8 +325,6 @@ export const shippingDesk: Words = {
   'Buyers get this text from now.': 'Käufer erhalten diesen Text ab jetzt.',
   'Design tracking messages': 'Sendungsnachrichten gestalten',
   Detail: 'Einzelheiten',
-  'Every step of one parcel, newest first.':
-    'Jeder Schritt eines Pakets, neueste zuerst.',
   'Exception feed': 'Ausnahmenliste',
   Fault: 'Fehler',
   'Marked delivered but missing': 'Als zugestellt markiert, aber nicht da',
@@ -379,12 +368,8 @@ export const shippingDesk: Words = {
   'Group postal codes that share a price.':
     'Postleitzahlen mit gleichem Preis gruppieren.',
   'Lead time by zone': 'Lieferzeit nach Zone',
-  'New rate cards show up here by themselves.':
-    'Neue Tariftabellen erscheinen hier von selbst.',
   'No access': 'Kein Zugang',
   'No zones yet': 'Noch keine Zonen',
-  'Postal codes, fees and weekdays.':
-    'Postleitzahlen, Gebühren und Wochentage.',
   'Repeated losses': 'Wiederholte Verluste',
   'Shipping zone': 'Versandzone',
   'Shipping zones': 'Versandzonen',

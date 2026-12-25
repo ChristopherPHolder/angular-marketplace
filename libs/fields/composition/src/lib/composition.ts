@@ -1,3 +1,5 @@
+import { finite, partsOf, textIn } from '@marketplace/fields/shared';
+
 /** One of the things something is made of, such as a fabric or a grape. */
 export interface Share {
   readonly name: string;
@@ -25,21 +27,4 @@ export function readComposition(value: unknown): readonly Share[] | undefined {
 export function sumOf(parts: readonly Share[]): number {
   const sum = parts.reduce((all, { share }) => all + share, 0);
   return Math.round(sum * 10) / 10;
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
-}
-
-function finite(value: unknown): number | undefined {
-  return typeof value === 'number' && Number.isFinite(value)
-    ? value
-    : undefined;
 }

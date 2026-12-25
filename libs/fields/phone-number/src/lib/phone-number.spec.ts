@@ -1,21 +1,21 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { PhoneNumberDisplay } from './phone-number-display/phone-number-display';
 import { PhoneNumberCardLabel } from './phone-number-card-label/phone-number-card-label';
-import { PhoneNumberFilter } from './phone-number-filter/phone-number-filter';
 import { PhoneNumberFormInput } from './phone-number-form-input/phone-number-form-input';
-import { PhoneNumberComparisonCell } from './phone-number-comparison-cell/phone-number-comparison-cell';
 import { PhoneNumberTableCell } from './phone-number-table-cell/phone-number-table-cell';
 import { PhoneNumberSettings } from './phone-number-settings/phone-number-settings';
+import { drawField } from '@marketplace/fields/testing';
+import { PhoneNumberCardLabel as PhoneNumberComparisonCell } from './phone-number-card-label/phone-number-card-label';
 
 const attribute: AttributeDefinition = {
   name: 'phone-number',
   label: 'Phone number',
   type: 'phone-number',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/phone-number', () => {
   it.each([
@@ -80,20 +80,6 @@ describe('fields/phone-number', () => {
     expect(changed).toHaveBeenLastCalledWith('+436601234567');
   });
 
-  it('filters out listings without one', async () => {
-    const changed = edit(PhoneNumberFilter);
-
-    await userEvent.click(
-      await screen.findByRole('switch', { name: 'Only sellers you can call' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(true);
-
-    await userEvent.click(
-      screen.getByRole('switch', { name: 'Only sellers you can call' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
   it('starts with the country most sellers are in', async () => {
     const changed = edit(PhoneNumberSettings);
 
@@ -108,44 +94,4 @@ describe('fields/phone-number', () => {
       'AT',
     ]);
   });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

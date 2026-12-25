@@ -1,87 +1,86 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { METRIC_VIEWS } from '@marketplace/entities/metric/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ListingQualityStore } from '@marketplace/seller-success/listing-quality/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * Making listings easier to find and buy.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Making listings easier to find and buy. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('seller-success/listing-quality'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Listings to improve',
-        resolve: {
-          page: pageLayout(
-            'seller-success/listing-quality/listings-to-improve',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/listing-quality/feature-listings-to-improve'
-            )
-          ).ListingsToImprovePage,
-      },
-      {
-        path: 'listing-diagnosis/:id',
-        title: 'Listing diagnosis',
-        resolve: {
-          page: pageLayout('seller-success/listing-quality/listing-diagnosis'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/listing-quality/feature-listing-diagnosis'
-            )
-          ).ListingDiagnosisPage,
-      },
-      {
-        path: 'fix-a-listing/:id',
-        title: 'Fix a listing',
-        resolve: {
-          page: pageLayout('seller-success/listing-quality/fix-a-listing'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/listing-quality/feature-fix-a-listing'
-            )
-          ).FixAListingPage,
-      },
-      {
-        path: 'quality-score',
-        title: 'Quality score',
-        resolve: {
-          page: pageLayout('seller-success/listing-quality/quality-score'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/listing-quality/feature-quality-score'
-            )
-          ).QualityScorePage,
-      },
-      {
-        path: 'rewrite-titles-in-bulk',
-        title: 'Rewrite titles in bulk',
-        resolve: {
-          page: pageLayout(
-            'seller-success/listing-quality/rewrite-titles-in-bulk',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/listing-quality/feature-rewrite-titles-in-bulk'
-            )
-          ).RewriteTitlesInBulkPage,
-      },
-    ],
+    domain: 'seller-success/listing-quality',
+    access: 'signed-in',
+    store: ListingQualityStore,
+    views: LISTING_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'listings-to-improve',
+      title: 'Listings to improve',
+      intro: 'Listings that could do better, worst first.',
+    },
+    {
+      page: 'detail',
+      name: 'listing-diagnosis',
+      title: 'Listing diagnosis',
+    },
+    {
+      page: 'change',
+      name: 'fix-a-listing',
+      title: 'Fix a listing',
+      intro: 'Improve title, pictures and details.',
+      submit: 'Save the changes',
+      done: 'Saved. The score updates soon.',
+    },
+    {
+      page: 'overview',
+      name: 'quality-score',
+      title: 'Quality score',
+      intro: 'How good your listings are, over time.',
+      views: METRIC_VIEWS,
+      all: 'metrics',
+      notes: [
+        {
+          heading: 'Pictures first',
+          text: 'More and clearer pictures lift the score most.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'rewrite-titles-in-bulk',
+      title: 'Rewrite titles in bulk',
+      intro: 'Apply one pattern to many titles.',
+      submit: 'Preview titles',
+      done: 'Your preview is being prepared.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Pattern',
+          schema: {
+            fields: [
+              {
+                name: 'whichListings',
+                label: 'Which listings?',
+                type: 'choice',
+                required: true,
+                options: toOptions(['All live', 'Low scoring', 'One category']),
+              },
+              {
+                name: 'titlePattern',
+                label: 'Title pattern',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'keepBrandName',
+                label: 'Keep the brand name',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

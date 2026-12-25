@@ -54,8 +54,8 @@ export function provideHiringFakes({
     provideJobRepositoryFake(),
     provideJobApplicationRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(JobRepositoryFake).setJobs(jobs);
-      inject(JobApplicationRepositoryFake).setJobApplications(applications);
+      inject(JobRepositoryFake).set(jobs);
+      inject(JobApplicationRepositoryFake).set(applications);
     }),
   ]);
 }

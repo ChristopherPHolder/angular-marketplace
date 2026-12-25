@@ -32,6 +32,15 @@ describe(RecordBreakdownWidget, () => {
     expect(await rows()).toEqual(['Ordered €50', 'Paid €30']);
   });
 
+  it('shows only some groups, in the words a market has for them', async () => {
+    mountBreakdown({
+      by: 'status',
+      names: [{ value: 'placed', label: 'Still to pay' }],
+    });
+
+    expect(await rows()).toEqual(['Still to pay 1']);
+  });
+
   it('shows no more groups than the market wants', async () => {
     mountBreakdown({ by: 'status', count: 1 });
 
@@ -81,7 +90,7 @@ describe(RecordBreakdownWidget, () => {
       ],
     });
     const repository = TestBed.inject(OrderRepositoryFake);
-    repository.setOrders(orders);
+    repository.set(orders);
     repository.refuse(refusal);
     TestBed.createComponent(RecordBreakdownWidget);
     return repository;

@@ -5,17 +5,17 @@ import {
   withComponentInputBinding,
 } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   GuidesSeed,
   provideGuidesFakes,
 } from '@marketplace/discovery/guides/testing';
-import { guideTitle } from '@marketplace/entities/guide/model';
+import { GUIDE_KIND } from '@marketplace/entities/guide/model';
 import {
   GuideRepositoryFake,
   guideMother,
 } from '@marketplace/entities/guide/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { GuideIndexPage } from '../guide-index-page/guide-index-page';
 
 describe(GuideIndexPage, () => {
@@ -30,7 +30,7 @@ describe(GuideIndexPage, () => {
       }),
     ).toBeInstanceOf(HTMLElement);
     expect(
-      (await screen.findAllByText(guideTitle(guides[0]))).length,
+      (await screen.findAllByText(GUIDE_KIND.titleOf(guides[0]))).length,
     ).toBeGreaterThan(0);
   });
 
@@ -81,7 +81,7 @@ describe(GuideIndexPage, () => {
     await userEvent.click(again);
 
     expect(
-      (await screen.findAllByText(guideTitle(guides[0]))).length,
+      (await screen.findAllByText(GUIDE_KIND.titleOf(guides[0]))).length,
     ).toBeGreaterThan(0);
   });
 

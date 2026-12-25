@@ -3,7 +3,7 @@ import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Image } from '@marketplace/design-system/image';
 import { Order, orderItemCount } from '@marketplace/entities/order/model';
 
-/** What people look for in an order. Every larger view has it in it. */
+/** What people look for in an order. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-order-highlight',
   imports: [Image, MoneyPipe, TextPipe],

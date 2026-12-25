@@ -1,24 +1,17 @@
-@if (users.hasValue()) {
-  @if (!users.value().items.length) {
-    <ds-empty-state
-      [heading]="'Everybody was here lately' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="users"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="users.hasValue() && !users.value().items.length"
+  empty="Everybody was here lately"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the people"
+  like="list"
+>
+  <ng-template>
     <ul class="items" [attr.aria-label]="options.title | text">
-      @for (item of users.value().items; track item.id) {
-        <li><entity-user-row [user]="item" /></li>
+      @for (item of users.value()!.items; track item.id) {
+        <li><core-kind-row [kind]="userKind" [one]="item" /></li>
       }
     </ul>
-  }
-} @else if (users.error()) {
-  <core-error-message
-    message="We couldn’t load the people"
-    (retry)="users.reload()"
-  />
-} @else {
-  <ds-loading-state like="list" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

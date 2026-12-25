@@ -1,77 +1,84 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { CATEGORY_VIEWS } from '@marketplace/entities/category/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PermitsStore } from '@marketplace/seller-success/permits/data-access';
+import { CERTIFICATE_VIEWS } from '@marketplace/entities/certificate/ui';
 
-/**
- * Permission to sell in protected categories.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Permission to sell in protected categories. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('seller-success/permits'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Category permits',
-        resolve: {
-          page: pageLayout('seller-success/permits/category-permits'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/permits/feature-category-permits'
-            )
-          ).CategoryPermitsPage,
-      },
-      {
-        path: 'category-permit/:id',
-        title: 'Category permit',
-        resolve: { page: pageLayout('seller-success/permits/category-permit') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/permits/feature-category-permit'
-            )
-          ).CategoryPermitPage,
-      },
-      {
-        path: 'apply-to-sell-a-category',
-        title: 'Apply to sell a category',
-        resolve: {
-          page: pageLayout('seller-success/permits/apply-to-sell-a-category'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/permits/feature-apply-to-sell-a-category'
-            )
-          ).ApplyToSellACategoryPage,
-      },
-      {
-        path: 'permit-coverage',
-        title: 'Permit coverage',
-        resolve: { page: pageLayout('seller-success/permits/permit-coverage') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/permits/feature-permit-coverage'
-            )
-          ).PermitCoveragePage,
-      },
-      {
-        path: 'renew-a-permit/:id',
-        title: 'Renew a permit',
-        resolve: { page: pageLayout('seller-success/permits/renew-a-permit') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/permits/feature-renew-a-permit'
-            )
-          ).RenewAPermitPage,
-      },
-    ],
+    domain: 'seller-success/permits',
+    access: 'signed-in',
+    store: PermitsStore,
+    views: CERTIFICATE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'category-permits',
+      title: 'Category permits',
+      intro: 'Permits you hold and their expiry.',
+    },
+    {
+      page: 'detail',
+      name: 'category-permit',
+      title: 'Category permit',
+    },
+    {
+      page: 'ask',
+      name: 'apply-to-sell-a-category',
+      title: 'Apply to sell a category',
+      intro: 'Some goods need permission first.',
+      submit: 'Apply',
+      done: 'Your application is in review.',
+      steps: [
+        {
+          name: 'Application',
+          schema: {
+            fields: [
+              {
+                name: 'category',
+                label: 'Category',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'businessLicenceLink',
+                label: 'Business licence link',
+                type: 'link',
+                required: true,
+              },
+              {
+                name: 'whereSource',
+                label: 'Where do you source it?',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'permit-coverage',
+      title: 'Permit coverage',
+      intro: 'Categories open to you and those still locked.',
+      views: CATEGORY_VIEWS,
+      all: 'categories',
+      notes: [
+        {
+          heading: 'Start early',
+          text: 'Reviews take longer before the holidays.',
+        },
+      ],
+    },
+    {
+      page: 'change',
+      name: 'renew-a-permit',
+      title: 'Renew a permit',
+      intro: 'Send updated proof before it runs out.',
+      submit: 'Renew it',
+      done: 'The permit is renewed.',
+    },
+  ],
+);

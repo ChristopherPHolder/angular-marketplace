@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readDocumentRequestOptions } from './document-request-options';
 
 /** What the studio asks about “Document request”. */
-export const documentrequestSettings = widgetSettings(
+export const documentRequestSettings = widgetSettings(
   readDocumentRequestOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

@@ -5,12 +5,11 @@ import {
   signedAmount,
 } from '@marketplace/entities/ledger-entry/model';
 
-/** What people look for in an entry. Every larger view has it in it. */
+/** What people look for in an entry. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-ledger-entry-highlight',
 
   templateUrl: './ledger-entry-highlight.html',
-  styleUrl: './ledger-entry-highlight.scss',
 })
 export class LedgerEntryHighlight {
   readonly ledgerEntry = input.required<LedgerEntry>();

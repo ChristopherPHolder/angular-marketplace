@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readGalleryBlockOptions } from './gallery-block-options';
 
 /** What the studio asks about “Gallery block”. */
-export const galleryblockSettings = widgetSettings(readGalleryBlockOptions, [
+export const galleryBlockSettings = widgetSettings(readGalleryBlockOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'pictures',

@@ -39,7 +39,8 @@ export function problemsOf(configuration: MarketConfiguration) {
       check('Widget', widget, plan.widgets);
       // Nobody knows yet what one looks like that isn't built.
       const built = builtWidget(widget);
-      if (built && design) check(`Design of ${widget}`, design, built.designs);
+      if (built && design)
+        check(`Design of ${widget}`, design, built.designs ?? []);
     }
     const missing = missingOnPage(slots, (name) => builtWidget(name)?.onPage);
     for (const { widget, key, isNeeded } of missing) {

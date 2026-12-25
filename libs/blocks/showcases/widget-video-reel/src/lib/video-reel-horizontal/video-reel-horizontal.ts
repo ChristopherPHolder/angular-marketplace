@@ -7,7 +7,6 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Swiper, SwiperSlide } from '@marketplace/design-system/swiper';
 import { Video } from '@marketplace/design-system/video';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { MovingCarousel } from '@marketplace/interactions/moving-a-carousel';
 import { VideoReelOptions } from '../video-reel-options';
 
@@ -17,7 +16,6 @@ import { VideoReelOptions } from '../video-reel-options';
   imports: [
     BlockHeading,
     Icon,
-    ListingTitlePipe,
     MarketLink,
     MediaImage,
     MoneyPipe,

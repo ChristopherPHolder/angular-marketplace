@@ -3,6 +3,6 @@ export * from './lib/certificate-card-label/certificate-card-label';
 export * from './lib/certificate-filter/certificate-filter';
 export * from './lib/certificate-form-input/certificate-form-input';
 export * from './lib/certificate-comparison-cell/certificate-comparison-cell';
-export * from './lib/certificate-table-cell/certificate-table-cell';
-export * from './lib/certificate-settings/certificate-settings';
+export { CertificateComparisonCell as CertificateTableCell } from './lib/certificate-comparison-cell/certificate-comparison-cell';
+export { PlainSettings as CertificateSettings } from '@marketplace/fields/shared';
 export type { Certificate } from './lib/certificate';

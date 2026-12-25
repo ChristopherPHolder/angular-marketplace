@@ -5,6 +5,7 @@ import { FlowCanvas, StepState } from '@marketplace/automation/workflows/ui';
 import { readFlow, triggerOf } from '@marketplace/automation/workflows/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { choiceIn } from '@marketplace/core/kinds/util';
 import {
   ItemsSkeleton,
   PageHeading,
@@ -12,6 +13,7 @@ import {
   Slot,
 } from '@marketplace/core/layout/ui';
 import { TextPipe, TimePipe } from '@marketplace/core/localization/ui';
+import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Permissions } from '@marketplace/core/permissions/util';
 import { describePage } from '@marketplace/core/seo/data-access';
@@ -19,11 +21,7 @@ import { Alert } from '@marketplace/design-system/alert';
 import { Badge } from '@marketplace/design-system/badge';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
-import {
-  WORKFLOW_RUN_STATUSES,
-  workflowRunOption,
-} from '@marketplace/entities/workflow-run/model';
-import { injectRouteId } from '@marketplace/core/navigation/data-access';
+import { WORKFLOW_RUN_STATUSES } from '@marketplace/entities/workflow-run/model';
 
 const STATES: Readonly<Record<string, StepState>> = {
   done: 'done',
@@ -69,7 +67,7 @@ export class RunPage {
   );
   protected readonly status = computed(() =>
     this.run.hasValue()
-      ? workflowRunOption(WORKFLOW_RUN_STATUSES, this.run.value().status)
+      ? choiceIn(WORKFLOW_RUN_STATUSES, this.run.value().status)
       : undefined,
   );
   protected readonly startedBy = computed(() => {

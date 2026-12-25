@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface RateMovementNumbers {
   readonly price: number;
@@ -32,6 +32,13 @@ export const RATE_MOVEMENT_FIELDS: readonly PlayedNumber<
     max: 20,
     step: 1,
   },
+];
+
+export const RATE_MOVEMENT_OUTCOMES: readonly Outcome<
+  keyof RateMovementResult
+>[] = [
+  { name: 'next', label: 'New price', unit: 'money' },
+  { name: 'difference', label: 'Difference', unit: 'money' },
 ];
 
 /** Works out what the numbers come to. */

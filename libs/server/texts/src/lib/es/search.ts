@@ -55,6 +55,7 @@ export const search: Words = {
   'How to buy': 'Forma de compra',
   'In your own words, as you would to somebody in a shop. We come back with a few things that fit.':
     'Con tus palabras, como se lo dirías a alguien en una tienda. Volvemos con algunas cosas que encajan.',
+  'In your words': 'Con tus palabras',
   'It belongs to a book. The same edition has the same number everywhere.':
     'Es de un libro. La misma edición tiene el mismo número en todas partes.',
   'It is on every package of the same article.':
@@ -252,4 +253,5 @@ export const search: Words = {
     'Lo que la gente busca por su cuenta.',
   'What somebody asks for.': 'Lo que alguien pide.',
   'What was found.': 'Lo que se encontró.',
+  'Your photo': 'Tu foto',
 };

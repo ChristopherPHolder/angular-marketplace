@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readExpressCheckoutOptions } from './express-checkout-options';
 
 /** What the studio asks about “Express checkout”. */
-export const expresscheckoutSettings = widgetSettings(
+export const expressCheckoutSettings = widgetSettings(
   readExpressCheckoutOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

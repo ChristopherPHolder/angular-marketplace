@@ -6,10 +6,13 @@ export const shippingDesk: Words = {
   'Attach it': 'Adjuntarlo',
   'Carrier claim': 'Reclamación al transportista',
   'Carrier claims': 'Reclamaciones a transportistas',
+  Chosen: 'Elegido',
   'Claim before the deadline passes.': 'Reclama antes de que venza el plazo.',
   'Claim recovery': 'Recuperación por reclamaciones',
   'Claims filed with carriers.': 'Reclamaciones presentadas a transportistas.',
   'File a carrier claim': 'Presentar una reclamación al transportista',
+  Fit: 'Ajuste al paquete',
+  'Heaviest parcel: highest first': 'Paquete más pesado: de mayor a menor',
   'How much carriers pay back, and how slowly.':
     'Cuánto devuelven los transportistas y con qué lentitud.',
   'Link to the files': 'Enlace a los archivos',
@@ -17,11 +20,17 @@ export const shippingDesk: Words = {
   'Next claim deadline': 'Próximo plazo de reclamación',
   'No claims are open': 'No hay reclamaciones abiertas',
   'No deadline runs': 'No corre ningún plazo',
+  'Open the carrier': 'Abrir el transportista',
+  'Open the pickup': 'Abrir la recogida',
+  'Open the rate card': 'Abrir la lista de tarifas',
+  'Open the shipment': 'Abrir el envío',
   'Per kilo': 'Por kilo',
   'Pictures and receipts make the difference.':
     'Las fotos y los recibos marcan la diferencia.',
   'The carrier has the claim.': 'El transportista ya tiene la reclamación.',
   'The evidence is with the claim.': 'Las pruebas están con la reclamación.',
+  'to print': 'por imprimir',
+  Tolerance: 'Tolerancia',
   'Value claimed': 'Valor reclamado',
   'Add a carrier': 'Añadir un transportista',
   'All carriers work': 'Todos los transportistas funcionan',
@@ -37,8 +46,6 @@ export const shippingDesk: Words = {
   'No carrier is active': 'Ningún transportista activo',
   'No contract is ending': 'Ningún contrato está por vencer',
   Outages: 'Interrupciones',
-  'Services, areas, contract and record.':
-    'Servicios, zonas, contrato e historial.',
   'Test with a label first': 'Prueba primero con una etiqueta',
   'The carrier is waiting for a contract.':
     'El transportista está a la espera de un contrato.',
@@ -62,17 +69,12 @@ export const shippingDesk: Words = {
   'First choice': 'Primera opción',
   'Free above': 'Gratis a partir de',
   'Free shipping': 'Envío gratis',
-  'Heaviest parcel: highest first': 'Paquete más pesado: de mayor a menor',
   'Name shown to buyers': 'Nombre que ven los compradores',
-  'New carriers show up here by themselves.':
-    'Los transportistas nuevos aparecen aquí solos.',
   'No options offered': 'No se ofrecen opciones',
   Option: 'Opción',
   'Option uptake': 'Uso de las opciones',
   'Order options at checkout': 'Ordenar las opciones en el pago',
   'Preselect the first': 'Preseleccionar la primera',
-  'Price, promise and where it applies.':
-    'Precio, compromiso y dónde se aplica.',
   Promise: 'Compromiso',
   'Promises kept': 'Compromisos cumplidos',
   'Second choice': 'Segunda opción',
@@ -127,15 +129,11 @@ export const shippingDesk: Words = {
   'Freight spend': 'Gasto en transporte de carga',
   Load: 'Carga',
   'Loads booked and on the road.': 'Cargas reservadas y en camino.',
-  'New deliveries show up here by themselves.':
-    'Las entregas nuevas aparecen aquí solas.',
   'Next loading': 'Próxima carga',
   'No loading planned': 'No hay cargas previstas',
   'Ready on': 'Listo el',
   'Request a freight quote': 'Pedir un presupuesto de carga',
   'Tail lift needed': 'Se necesita plataforma elevadora',
-  'The load, the route, the carrier and the price.':
-    'La carga, la ruta, el transportista y el precio.',
   'The slot is held for your load.': 'La franja está reservada para tu carga.',
   'Total weight in kilograms': 'Peso total en kilogramos',
   'What heavy goods cost to move.': 'Cuánto cuesta mover mercancía pesada.',
@@ -143,8 +141,6 @@ export const shippingDesk: Words = {
   'Address correction': 'Corrección de dirección',
   'Amount in dispute': 'Importe en disputa',
   Argument: 'Argumento',
-  'Billed against agreed, line by line.':
-    'Facturado frente a lo acordado, línea por línea.',
   'Billing accuracy': 'Precisión de la facturación',
   'Bills checked': 'Facturas revisadas',
   'Bills from carriers and their state.':
@@ -193,7 +189,6 @@ export const shippingDesk: Words = {
   'Print labels in bulk': 'Imprimir etiquetas en bloque',
   'Ready before': 'Listo antes de',
   'Recipient address': 'Dirección del destinatario',
-  'Route, weight, price and every scan.': 'Ruta, peso, precio y cada escaneo.',
   'Shipping today': 'Envíos de hoy',
   'The label is ready to print.': 'La etiqueta está lista para imprimir.',
   'The labels are collected into one file.':
@@ -249,11 +244,7 @@ export const shippingDesk: Words = {
   'The carrier has confirmed the window.':
     'El transportista ha confirmado la franja.',
   'The new window is requested.': 'Se ha solicitado la nueva franja.',
-  'Time window, parcels and what was taken.':
-    'Franja, paquetes y lo que se recogió.',
   'When the dock isn’t ready.': 'Cuando el muelle no está listo.',
-  'Bands by weight and zone, with surcharges.':
-    'Tramos por peso y zona, con recargos.',
   'Bring in a new price list without typing it.':
     'Incorpora una lista de precios nueva sin teclearla.',
   'Cheapest lanes': 'Rutas más baratas',
@@ -330,8 +321,6 @@ export const shippingDesk: Words = {
     'A partir de ahora los compradores reciben este texto.',
   'Design tracking messages': 'Diseñar mensajes de seguimiento',
   Detail: 'Detalle',
-  'Every step of one parcel, newest first.':
-    'Cada paso de un paquete, lo más reciente primero.',
   'Exception feed': 'Lista de incidencias',
   Fault: 'Fallo',
   'Marked delivered but missing': 'Marcado como entregado pero no aparece',
@@ -375,12 +364,8 @@ export const shippingDesk: Words = {
   'Group postal codes that share a price.':
     'Agrupa códigos postales que comparten precio.',
   'Lead time by zone': 'Plazo de entrega por zona',
-  'New rate cards show up here by themselves.':
-    'Las nuevas tablas de tarifas aparecen aquí solas.',
   'No access': 'Sin acceso',
   'No zones yet': 'Aún no hay zonas',
-  'Postal codes, fees and weekdays.':
-    'Códigos postales, tarifas y días de la semana.',
   'Repeated losses': 'Pérdidas repetidas',
   'Shipping zone': 'Zona de envío',
   'Shipping zones': 'Zonas de envío',

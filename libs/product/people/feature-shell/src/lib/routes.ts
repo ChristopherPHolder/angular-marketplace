@@ -1,24 +1,20 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PeopleStore } from '@marketplace/product/people/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * The people who make and keep things.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The people who make and keep things. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('product/people')],
-    children: [
-      {
-        path: ':id',
-        title: 'Person behind it',
-        resolve: { page: pageLayout('product/people/person-behind-it') },
-        loadComponent: async () =>
-          (await import('@marketplace/product/people/feature-person-behind-it'))
-            .PersonBehindItPage,
-      },
-    ],
+    domain: 'product/people',
+    store: PeopleStore,
+    views: LISTING_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'detail',
+      name: 'person-behind-it',
+      title: 'Person behind it',
+    },
+  ],
+);

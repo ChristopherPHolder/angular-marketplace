@@ -4,22 +4,5 @@
   "sourceRoot": "libs/compliance",
   "prefix": "compliance",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:compliance"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/compliance/ng-package.json",
-        "tsConfig": "libs/compliance/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/compliance/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:compliance"]
 }

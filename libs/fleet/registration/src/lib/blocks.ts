@@ -8,8 +8,6 @@ export const blocks: AreaBlocks = {
       label: 'Today',
       area: 'fleet',
       about: 'Deliveries of the day.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'fleet/routes',
@@ -17,31 +15,24 @@ export const blocks: AreaBlocks = {
       area: 'fleet',
       about: 'Planning who drives where.',
       uses: ['fleet/drivers', 'fleet/vehicles'],
-      isAlwaysOn: false,
     },
     {
       name: 'fleet/my-tour',
       label: 'My tour',
       area: 'fleet',
       about: 'The round of whoever drives it.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'fleet/drivers',
       label: 'Drivers',
       area: 'fleet',
       about: 'People who drive for you.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'fleet/vehicles',
       label: 'Vehicles',
       area: 'fleet',
       about: 'Your vans, trucks and bikes.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'fleet/maintenance',
@@ -49,15 +40,12 @@ export const blocks: AreaBlocks = {
       area: 'fleet',
       about: 'Keeping vehicles safe.',
       uses: ['fleet/vehicles'],
-      isAlwaysOn: false,
     },
     {
       name: 'fleet/delivery-areas',
       label: 'Delivery areas',
       area: 'fleet',
       about: 'Where you deliver yourself.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'fleet/time-windows',
@@ -65,7 +53,6 @@ export const blocks: AreaBlocks = {
       area: 'fleet',
       about: 'When buyers can ask for delivery.',
       uses: ['fleet/delivery-areas'],
-      isAlwaysOn: false,
     },
     {
       name: 'fleet/failed-deliveries',
@@ -73,15 +60,12 @@ export const blocks: AreaBlocks = {
       area: 'fleet',
       about: 'What did not reach anybody.',
       uses: ['fleet/routes'],
-      isAlwaysOn: false,
     },
     {
       name: 'fleet/costs',
       label: 'Costs',
       area: 'fleet',
       about: 'What delivering costs.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +75,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/today',
       path: 'fleet/today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'fleet/routes/routes',
@@ -99,7 +82,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/routes',
       path: 'fleet/routes',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'fleet/routes/route',
@@ -108,7 +90,6 @@ export const blocks: AreaBlocks = {
       path: 'fleet/routes/route',
       about: 'routes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'fleet/routes/plan-a-route',
@@ -116,7 +97,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/routes',
       path: 'fleet/routes/plan-a-route',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'fleet/my-tour/my-tour',
@@ -124,7 +104,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/my-tour',
       path: 'fleet/my-tour',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'fleet/my-tour/stop',
@@ -133,7 +112,6 @@ export const blocks: AreaBlocks = {
       path: 'fleet/my-tour/stop',
       about: 'shipments',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'fleet/my-tour/proof-of-delivery',
@@ -141,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/my-tour',
       path: 'fleet/my-tour/proof-of-delivery',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'fleet/drivers/drivers',
@@ -149,7 +126,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/drivers',
       path: 'fleet/drivers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'fleet/drivers/driver',
@@ -158,7 +134,6 @@ export const blocks: AreaBlocks = {
       path: 'fleet/drivers/driver',
       about: 'users',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'fleet/vehicles/vehicles',
@@ -166,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/vehicles',
       path: 'fleet/vehicles',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'fleet/vehicles/vehicle',
@@ -175,7 +149,6 @@ export const blocks: AreaBlocks = {
       path: 'fleet/vehicles/vehicle',
       about: 'vehicles',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'fleet/vehicles/add-a-vehicle',
@@ -183,7 +156,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/vehicles',
       path: 'fleet/vehicles/add-a-vehicle',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'fleet/maintenance/maintenance-plan',
@@ -191,7 +163,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/maintenance',
       path: 'fleet/maintenance',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'fleet/maintenance/report-a-defect',
@@ -199,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/maintenance',
       path: 'fleet/maintenance/report-a-defect',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'fleet/delivery-areas/delivery-areas',
@@ -207,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/delivery-areas',
       path: 'fleet/delivery-areas',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'fleet/delivery-areas/delivery-area',
@@ -216,7 +185,6 @@ export const blocks: AreaBlocks = {
       path: 'fleet/delivery-areas/delivery-area',
       about: 'delivery-areas',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'fleet/delivery-areas/draw-a-delivery-area',
@@ -224,7 +192,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/delivery-areas',
       path: 'fleet/delivery-areas/draw-a-delivery-area',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'fleet/time-windows/time-windows',
@@ -232,7 +199,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/time-windows',
       path: 'fleet/time-windows',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'fleet/time-windows/edit-time-windows',
@@ -240,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/time-windows',
       path: 'fleet/time-windows/edit-time-windows',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'fleet/failed-deliveries/failed-deliveries',
@@ -248,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/failed-deliveries',
       path: 'fleet/failed-deliveries',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'fleet/failed-deliveries/try-again',
@@ -256,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/failed-deliveries',
       path: 'fleet/failed-deliveries/try-again',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'fleet/costs/cost-per-delivery',
@@ -264,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'fleet/costs',
       path: 'fleet/costs',
       kind: 'landing',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -272,61 +234,54 @@ export const blocks: AreaBlocks = {
       name: 'fleet/today/drivers-on-the-road',
       label: 'Drivers on the road',
       module: 'fleet/today',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'fleet/routes/late-stops',
       label: 'Late stops',
       module: 'fleet/routes',
-      designs: ['compact-rows', 'table'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fleet/my-tour/next-stop',
       label: 'Next stop',
       module: 'fleet/my-tour',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'fleet/vehicles/vehicles-off-the-road',
       label: 'Vehicles off the road',
       module: 'fleet/vehicles',
-      designs: ['cards', 'rows'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fleet/maintenance/next-inspections',
       label: 'Next inspections',
       module: 'fleet/maintenance',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'fleet/time-windows/bookable-times',
       label: 'Bookable times',
       module: 'fleet/time-windows',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'fleet/failed-deliveries/failed-today',
       label: 'Failed today',
       module: 'fleet/failed-deliveries',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'fleet/costs/delivery-cost-trend',
       label: 'Delivery cost trend',
       module: 'fleet/costs',
-      designs: [],
-      isForStaff: false,
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'fleet/costs/delivery-cost-trend': () =>
+      import('@marketplace/fleet/costs/widget-delivery-cost-trend').then(
+        (m) => m.deliveryCostTrendSettings,
+      ),
+  },
 };

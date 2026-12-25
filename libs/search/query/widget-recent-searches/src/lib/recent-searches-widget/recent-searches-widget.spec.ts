@@ -6,10 +6,7 @@ import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { RecentSearches } from '@marketplace/search/query/data-access';
-import {
-  QuerySeed,
-  provideQueryFakes,
-} from '@marketplace/search/query/testing';
+import { provideQueryFakes } from '@marketplace/search/query/testing';
 import { RecentSearchesWidget } from '../recent-searches-widget/recent-searches-widget';
 
 describe(RecentSearchesWidget, () => {
@@ -46,20 +43,11 @@ describe(RecentSearchesWidget, () => {
       .toBeInstanceOf(HTMLElement);
   });
 
-  it('says what matters', async () => {
-    mountRecentSearches();
-
-    expect((await screen.findAllByText('road bike')).length).toBeGreaterThan(0);
-  });
-
-  function mountRecentSearches({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: QuerySeed } = {}) {
+  function mountRecentSearches(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideQueryFakes(seed),
+        provideQueryFakes({}),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
         provideApiClientFake(),

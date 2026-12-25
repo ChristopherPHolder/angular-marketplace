@@ -18,7 +18,7 @@
         }
       </core-page-heading>
       <p class="when">
-        <entity-venue-event-label [venueEvent]="one" />
+        <core-kind-label [kind]="venueEventKind" [one]="one" />
         <time [attr.datetime]="one.startsAt">{{
           one.startsAt | time: 'with-day'
         }}</time>

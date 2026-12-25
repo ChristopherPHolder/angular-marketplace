@@ -164,8 +164,7 @@ describe(EventPagePage, () => {
     });
     TestBed.createComponent(EventPagePage);
     return {
-      getEvent: () =>
-        TestBed.inject(VenueEventRepositoryFake).getVenueEvents()[0],
+      getEvent: () => TestBed.inject(VenueEventRepositoryFake).all()[0],
     };
   }
 });
