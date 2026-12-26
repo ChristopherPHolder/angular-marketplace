@@ -1,6 +1,7 @@
 import { ResourceRef, computed, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ListRequest, Page } from '@marketplace/core/api/util';
+import { More } from '@marketplace/core/kinds/data-access';
 import { Thing } from '@marketplace/core/kinds/util';
 import { PageLink } from '@marketplace/core/navigation/ui';
 import { Permissions } from '@marketplace/core/permissions/util';
@@ -44,14 +45,17 @@ export function injectOpenPage<P extends SharedPage>() {
   };
 }
 
-type Lists = (
+type Lists = ((
   request?: () => ListRequest | undefined,
-) => ResourceRef<Page<Thing> | undefined>;
+) => ResourceRef<Page<Thing> | undefined>) &
+  Partial<Pick<More<Thing>, 'some'>>;
 type Finds = (id: () => string) => ResourceRef<Thing | undefined>;
 
 /** How a store lists what a page shows: `store.list()`, or `store.listings()` for another kind. */
 export function listsOf(store: AnyStore, all = 'list'): Lists {
-  return (request) => (store as unknown as Record<string, Lists>)[all](request);
+  const lists = (store as unknown as Record<string, Lists>)[all];
+  // Its own list is a method, which needs its store.
+  return lists.some ? lists : lists.bind(store);
 }
 
 export function findsOf(store: AnyStore, one = 'one'): Finds {

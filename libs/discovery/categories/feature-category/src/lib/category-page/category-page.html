@@ -12,28 +12,15 @@
           [items]="wayHere()"
         />
       </div>
-      <header [style.background]="backdrop()">
-        @if (category(); as category) {
-          <div class="words">
-            <h1>{{ category.name }}</h1>
-            @if (category.description) {
-              <p>{{ category.description }}</p>
-            }
-          </div>
-          @if (category.picture; as picture) {
-            <core-media-image
-              bare
-              quick
-              priority
-              ratio="auto"
-              [picture]="picture"
-              [sizes]="{ phone: '45vw', desktop: '30rem' }"
-            />
-          }
-        } @else {
+      <core-picture-banner
+        [heading]="category()?.name"
+        [text]="category()?.description"
+        [picture]="category()?.picture"
+      >
+        @if (!category()) {
           <ds-loading-state like="heading" [label]="'Loading' | text" />
         }
-      </header>
+      </core-picture-banner>
       <nav [attr.aria-label]="'Categories' | text">
         @for (category of near(); track category.id) {
           <a

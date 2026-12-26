@@ -3,7 +3,7 @@
   "discovery/categories/category-index": "list",
   "discovery/categories/category": "list: categories",
   "discovery/collections/collection-index": "list",
-  "discovery/collections/collection": "detail: collections",
+  "discovery/collections/collection": "list: collections",
   "discovery/recommendations/picked-for-you": "overview",
   "discovery/guides/guide-index": "list",
   "discovery/guides/guide": "detail: guides",

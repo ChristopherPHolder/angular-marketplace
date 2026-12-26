@@ -49,6 +49,21 @@ export abstract class KindLoader<T extends Thing> {
     });
   }
 
+  /** The same for ids that are only known once something else is here. */
+  some(
+    ids: () => readonly string[] | undefined,
+  ): ResourceRef<readonly T[] | undefined> {
+    return this.shared.follow(() => {
+      const all = ids();
+      return (
+        all && {
+          id: this.idFor(`ids:${all.join()}`),
+          loader: () => this.repository.find(all),
+        }
+      );
+    });
+  }
+
   /** One page of them, the way the request describes. Nothing is loaded while there is none. */
   list(
     request: () => ListRequest | undefined = () => ({}),
@@ -68,16 +83,27 @@ export abstract class KindLoader<T extends Thing> {
   }
 }
 
+/** What a store shows besides its own. */
+export interface More<T> {
+  /** A page of them. */
+  (request?: () => ListRequest | undefined): ResourceRef<Page<T> | undefined>;
+  /** The ones that something else names. */
+  readonly some: (
+    ids: () => readonly string[] | undefined,
+  ) => ResourceRef<readonly T[] | undefined>;
+}
+
 /** Lists what a store shows besides its own: `readonly listings = moreOf(ListingLoader)`. */
 export function moreOf<T extends Thing>(
   loader: Type<KindLoader<T>>,
   always: ListRequest = {},
-): (
-  request?: () => ListRequest | undefined,
-) => ResourceRef<Page<T> | undefined> {
+): More<T> {
   const loads = inject(loader);
-  return (request = () => ({})) =>
-    loads.list(() => withAlways(request(), always));
+  return Object.assign(
+    (request: () => ListRequest | undefined = () => ({})) =>
+      loads.list(() => withAlways(request(), always)),
+    { some: (ids: () => readonly string[] | undefined) => loads.some(ids) },
+  );
 }
 
 /** The same for one of them: `readonly listing = oneOf(ListingLoader)`. */

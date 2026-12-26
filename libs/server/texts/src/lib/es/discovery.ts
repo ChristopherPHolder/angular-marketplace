@@ -31,6 +31,7 @@ export const discovery: Words = {
   'Event calendar': 'Calendario de eventos',
   'Everybody who sells here has shown us who they are.':
     'Todos los que venden aquí nos han demostrado quiénes son.',
+  'Everything in it is gone': 'Ya no queda nada',
   'Fairs, open days and workshops in the coming weeks.':
     'Ferias, puertas abiertas y talleres de las próximas semanas.',
   February: 'febrero',
@@ -48,8 +49,10 @@ export const discovery: Words = {
   Landing: 'Portada',
   'Let go': 'Dejar ir',
   'Look around': 'Echar un vistazo',
+  'Look at what others picked instead.': 'Mira lo que han elegido otros.',
   March: 'marzo',
   May: 'mayo',
+  'More collections': 'Más colecciones',
   'More guides': 'Más guías',
   'New collections show up here by themselves.':
     'Las nuevas colecciones aparecen aquí solas.',

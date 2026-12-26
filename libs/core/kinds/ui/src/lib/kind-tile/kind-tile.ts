@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import {
   Kind,
+  KindField,
   Thing,
   factsOf,
   fieldNamed,
@@ -35,15 +36,22 @@ export class KindTile<T extends Thing> {
   protected readonly picture = computed(() =>
     firstPicture(this.one(), fieldNamed(this.kind(), this.kind().look.image)),
   );
-  /** A number or a date rather than what sort it is. */
+  /**
+   * A number or a date rather than what sort it is. Without a unit nobody knows
+   * what a number counts, so then it is who or where.
+   */
   protected readonly main = computed(() => {
     const kind = this.kind();
     const facts = factsOf(kind, this.one());
     return (
       fieldNamed(kind, kind.look.amount) ??
-      facts.find((field) => isNumeric(field)) ??
+      facts.find((field) => isNumeric(field) && saysWhatItCounts(field)) ??
+      fieldNamed(kind, kind.look.subtitle) ??
       facts.find((field) => field.kind !== 'choice') ??
       facts[0]
     );
   });
 }
+
+const saysWhatItCounts = ({ kind, unit }: KindField): boolean =>
+  kind !== 'number' || unit !== undefined;
