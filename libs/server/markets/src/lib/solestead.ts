@@ -17,7 +17,6 @@ import {
   PICKED_FOR_YOU,
   RESULTS,
   section,
-  sections,
 } from './page-parts';
 import { POINTS_PAGES } from './personal-pages';
 import { cleanShop } from './presets';
@@ -188,7 +187,8 @@ export const solestead: MarketDefinition = {
       },
       [DETAILS]: {
         template: 'two-columns',
-        options: { media: 'wide', actions: 'bar' },
+        // There is a lot to say about a worn pair. It gets the whole width.
+        options: { media: 'wide', actions: 'bar', reading: 'below' },
         slots: {
           media: [
             section('stack', [
@@ -198,7 +198,18 @@ export const solestead: MarketDefinition = {
           summary: [
             section(
               'stack',
-              ['listing/details/key-facts', 'listing/variants/variant-picker'],
+              [
+                'listing/details/key-facts',
+                {
+                  widget: 'listing/reviews/rating-summary',
+                  options: { title: '' },
+                },
+                'listing/variants/variant-picker',
+                {
+                  widget: 'purchase/offers/offer-button',
+                  options: { look: 'quiet' },
+                },
+              ],
               { gap: 'large' },
             ),
           ],
@@ -209,30 +220,11 @@ export const solestead: MarketDefinition = {
             ]),
           ],
           main: [
-            section('stack', [
-              {
-                widget: 'purchase/offers/offer-button',
-                options: { look: 'quiet' },
-              },
-            ]),
-            sections('accordion', [
-              {
-                ...section('stack', [
-                  'listing/details/description',
-                  'listing/details/specifications',
-                ]),
-                label: 'About this pair',
-              },
-              {
-                ...section('stack', [
-                  'listing/reviews/rating-summary',
-                  'listing/reviews/review-list',
-                ]),
-                label: 'Reviews',
-              },
-            ]),
+            section('stack', ['listing/details/description']),
+            section('stack', ['listing/details/specifications']),
           ],
           related: [
+            section('stack', ['listing/reviews/review-list']),
             section('stack', [
               {
                 widget: 'discovery/recommendations/similar-listings',

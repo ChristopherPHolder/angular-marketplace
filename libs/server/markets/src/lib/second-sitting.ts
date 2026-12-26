@@ -124,7 +124,7 @@ export const secondSitting: MarketDefinition = {
       }),
       [DETAILS]: {
         template: 'two-columns',
-        options: { media: 'wide' },
+        options: { media: 'wide', reading: 'below' },
         slots: {
           main: [
             section('stack', ['listing/details/description']),

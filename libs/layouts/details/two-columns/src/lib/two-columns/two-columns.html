@@ -20,16 +20,26 @@
         <ng-container [ngTemplateOutlet]="actions.content" />
       </div>
     }
-    @if (slots()['main']; as main) {
-      <section><ng-container [ngTemplateOutlet]="main.content" /></section>
-    }
-    @if (slots()['side']; as side) {
-      <section class="side">
-        <ng-container [ngTemplateOutlet]="side.content" />
-      </section>
+    @if (options().reading === 'beside') {
+      <ng-container [ngTemplateOutlet]="reading" />
     }
   </div>
 </div>
+@if (options().reading === 'below' && (slots()['main'] || slots()['side'])) {
+  <div class="below"><ng-container [ngTemplateOutlet]="reading" /></div>
+}
+<ng-template #reading>
+  @if (slots()['main']; as main) {
+    <section class="main">
+      <ng-container [ngTemplateOutlet]="main.content" />
+    </section>
+  }
+  @if (slots()['side']; as side) {
+    <section class="side">
+      <ng-container [ngTemplateOutlet]="side.content" />
+    </section>
+  }
+</ng-template>
 @if (slots()['related']; as related) {
   <section class="related">
     <ng-container [ngTemplateOutlet]="related.content" />
