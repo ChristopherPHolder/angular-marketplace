@@ -45,6 +45,11 @@
     {{ (way() === 'buy' ? options().button : 'Write to the seller') | text }}
   </button>
   @if (way() === 'buy') {
+    <entity-listing-delivery
+      class="note"
+      [listing]="listing()"
+      [quantity]="quantity()"
+    />
     <p class="note">{{ options().note | text }}</p>
   }
 } @else {

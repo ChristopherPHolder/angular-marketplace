@@ -10,6 +10,7 @@ import {
   PAYMENT_METHOD_OPTIONS,
   PaymentMethod,
 } from '@marketplace/entities/payment/model';
+import type { DeliveryWish } from '@marketplace/entities/listing/model';
 import type { BagLine } from '@marketplace/purchase/bag/util';
 
 /** Where it goes. */
@@ -115,10 +116,30 @@ export function readGuest(answers: FormValues): Guest {
   return { name, email, ...(phone && { phone }) };
 }
 
+/** What people can do about it: another country, or without it. */
+export const NOT_SENT_THERE = 'The seller doesn’t send this to your country';
+
+/**
+ * Where it goes and how, as far as somebody has answered. A form that asks for
+ * an address sends a parcel until they choose something else.
+ */
+export function deliveryWish(
+  answers: FormValues,
+  isSent: boolean,
+): DeliveryWish {
+  const country = String(answers['country'] ?? '');
+  return { mode: modeIn(answers, isSent), ...(country && { country }) };
+}
+
+const modeIn = (answers: FormValues, isSent: boolean): OrderDeliveryMode =>
+  ORDER_DELIVERY_MODE_OPTIONS.find(
+    ({ label }) => label === answers['shouldCome'],
+  )?.value ?? (isSent ? 'parcel' : 'digital');
+
 /** What the form of a market asked, by the names of its questions. */
 export function readAnswers(answers: FormValues): CheckoutAnswers {
   const text = (name: string) => String(answers[name] ?? '').trim();
-  const [street, delivery] = [text('streetNumber'), answers['shouldCome']];
+  const street = text('streetNumber');
   const more = Object.entries(FOR_THE_SELLER)
     .filter(([name]) => text(name))
     .map(([name, label]) => `${label}: ${text(name)}`);
@@ -136,9 +157,7 @@ export function readAnswers(answers: FormValues): CheckoutAnswers {
         ...(phone && { phone }),
       },
     }),
-    deliveryMode:
-      ORDER_DELIVERY_MODE_OPTIONS.find(({ label }) => label === delivery)
-        ?.value ?? (street ? 'parcel' : 'digital'),
+    deliveryMode: modeIn(answers, Boolean(street)),
     method: methodNamed(answers['wantPay']),
     ...(note && { note }),
   };

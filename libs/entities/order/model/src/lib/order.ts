@@ -46,14 +46,16 @@ export type OrderDraft = Omit<
   | 'buyerName'
   | 'sellerName'
   | 'subtotal'
-  | 'delivery'
   | 'tax'
   | 'total'
   | 'addressName'
   | 'placedAt'
   | 'expectedAt'
   | 'status'
+  | 'delivery'
 > & {
+  /** What sending costs, where that is known already. */
+  readonly delivery?: Money;
   /** Without it, a new one starts as `placed`. */
   readonly status?: OrderStatus;
 };

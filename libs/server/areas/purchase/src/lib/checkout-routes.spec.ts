@@ -71,6 +71,41 @@ describe('the checkout', () => {
     ]);
   });
 
+  it('charges what each seller asks for that country, in one parcel', async () => {
+    const home = {
+      city: 'Port Alder',
+      country: 'AT',
+      coordinates: { latitude: 0, longitude: 0 },
+    };
+    const { pay, all } = await openShop([
+      listing('demo:lamp', {
+        location: home,
+        attributes: {
+          'ships-to': ['home | 4 | 1 | 3', 'neighbours | 9 | 2 | 5'],
+        },
+      }),
+      listing('demo:shade', {
+        location: { ...home, country: 'DE' },
+        attributes: { 'ships-to': ['neighbours | 7 | 2 | 5'] },
+      }),
+      listing('demo:vase', { sellerId: 'demo:south' }),
+    ]);
+    const lines = ['demo:lamp', 'demo:shade', 'demo:vase'].map((listingId) => ({
+      listingId,
+      quantity: 1,
+    }));
+
+    await pay({ lines });
+
+    expect(await all('order')).toMatchObject([
+      { sellerId: 'demo:north', delivery: euros(7) },
+      { sellerId: 'demo:south', delivery: euros(5.9) },
+    ]);
+    const answer = await pay({ lines, address: { ...ADDRESS, country: 'PT' } });
+    expect(answer.statusCode).toBe(409);
+    expect(await all('order')).toHaveLength(2);
+  });
+
   it('waits for the money of a bank', async () => {
     const { pay, all } = await openShop();
 

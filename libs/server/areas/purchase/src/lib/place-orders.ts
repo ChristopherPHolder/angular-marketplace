@@ -3,7 +3,11 @@ import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { paymentsFor } from '@marketplace/core/selling/util';
 import type { Address } from '@marketplace/entities/address/model';
 import type { Bid } from '@marketplace/entities/bid/model';
-import type { Listing } from '@marketplace/entities/listing/model';
+import {
+  type Listing,
+  deliveryCosts,
+  isSentTo,
+} from '@marketplace/entities/listing/model';
 import { Offer, amountOnTheTable } from '@marketplace/entities/offer/model';
 import type {
   Order,
@@ -35,6 +39,8 @@ import { groupBy } from '@marketplace/toolkit/collections';
 interface Purchase {
   readonly sellerId: string;
   readonly lines: readonly OrderLine[];
+  /** What the lines are about, for what it costs to send them. */
+  readonly listings: readonly Listing[];
   /** Nobody else has a say about this price any more. */
   readonly isAgreed: boolean;
 }
@@ -60,6 +66,7 @@ export const placeOrders = Effect.fn('placeOrders')(function* (
   if (purchases.some(({ sellerId }) => sellerId === buyer.sellerId)) {
     return yield* new Conflict({ message: 'You can’t buy from yourself' });
   }
+  yield* checkSent(purchases, wish);
   const orders = yield* orderAll(market, buyer, purchases, wish);
   // What they agreed on is done, and can't be bought a second time.
   if (agreed) {
@@ -87,6 +94,7 @@ export const placeGuestOrders = Effect.fn('placeGuestOrders')(function* (
   }
   yield* checkWay(wish, configuration, { isGuest: true });
   const purchases = yield* findBag(market, lines);
+  yield* checkSent(purchases, wish);
   const person = yield* market.data.create(
     'user',
     {
@@ -115,7 +123,7 @@ const orderAll = Effect.fnUntraced(function* (
   const { id: buyerId } = buyer.user;
   const drafts = yield* Effect.forEach(
     purchases,
-    ({ sellerId, lines, isAgreed }) => {
+    Effect.fnUntraced(function* ({ sellerId, lines, listings, isAgreed }) {
       const draft = {
         buyerId,
         sellerId,
@@ -123,13 +131,37 @@ const orderAll = Effect.fnUntraced(function* (
         deliveryMode: wish.deliveryMode,
         ...(wish.note && { note: wish.note }),
       };
-      return isAgreed ? Effect.succeed(draft) : data.ask('order', draft, buyer);
-    },
+      const asked = isAgreed ? draft : yield* data.ask('order', draft, buyer);
+      // Others may have changed the prices, so only now it is known what it is worth.
+      const { lines: sold } = asked as unknown as typeof draft;
+      const sent = sold.flatMap(({ listingId, quantity, price }) => {
+        const listing = listings.find(({ id }) => id === listingId);
+        return listing ? [{ listing: { ...listing, price }, quantity }] : [];
+      });
+      return { ...asked, delivery: deliveryCosts(sent, wayOf(wish))?.price };
+    }),
   );
   const addressId = yield* findAddress(market, buyer, wish.address);
   return yield* Effect.forEach(drafts, (draft) =>
     order(market, buyer, { ...draft, addressId } as OrderDraft, wish),
   );
+});
+
+const wayOf = ({ deliveryMode: mode, address }: CheckoutAnswers) => ({
+  mode,
+  country: address?.country,
+});
+
+const checkSent = Effect.fnUntraced(function* (
+  purchases: readonly Purchase[],
+  wish: CheckoutAnswers,
+) {
+  const all = purchases.flatMap(({ listings }) => listings);
+  if (!all.every((listing) => isSentTo(listing, wayOf(wish)))) {
+    return yield* new Conflict({
+      message: 'Something in it isn’t sent to this country',
+    });
+  }
 });
 
 /** What the page of this market wouldn't have offered. */
@@ -172,6 +204,7 @@ const findBag = Effect.fnUntraced(function* (
     ([sellerId, items]): Purchase => ({
       sellerId,
       lines: items.map(toLine),
+      listings: items.map(({ listing }) => listing),
       isAgreed: false,
     }),
   );
@@ -228,6 +261,7 @@ const findAgreed = Effect.fnUntraced(function* (
   return {
     sellerId: listing.sellerId,
     lines: [toLine({ listing: sold, listingId: listing.id, quantity: 1 })],
+    listings: [listing],
     isAgreed,
   };
 });

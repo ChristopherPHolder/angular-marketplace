@@ -68,6 +68,12 @@
         }}</a>
       </ds-alert>
     }
+    @if (staysAway()) {
+      <ds-alert tone="warning">{{
+        'Not everything is sent to this country. Choose another one, or pick it up if you can.'
+          | text
+      }}</ds-alert>
+    }
   </ng-template>
   <ng-template coreSlot="main" use="last">
     <core-form-flow [flow]="flow" submitLabel="Pay now" (sent)="pay()" />
@@ -78,7 +84,8 @@
     } @else if (lines().length) {
       <purchase-checkout-lines
         [lines]="lines()"
-        [isSent]="isSent"
+        [deliveries]="deliveries()"
+        [isBag]="!isAgreed()"
         (removed)="store.remove($event)"
       />
     } @else {

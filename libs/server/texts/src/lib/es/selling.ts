@@ -20,6 +20,8 @@ export const selling: Words = {
   'Sell more': 'Vender más',
   'Square, such as your logo or you at work':
     'Cuadrada, como tu logotipo o tú trabajando',
+  'The same as in one of your shipping profiles?':
+    '¿Igual que en uno de tus perfiles de envío?',
   'Wide, such as your shop or your best things':
     'Ancha, como tu tienda o tus mejores artículos',
   'Within a day': 'En un día',

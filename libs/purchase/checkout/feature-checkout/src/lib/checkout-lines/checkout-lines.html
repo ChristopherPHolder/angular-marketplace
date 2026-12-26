@@ -14,16 +14,20 @@
             <ds-icon name="warning" [size]="16" />
             {{ problem.text | text: problem.values }}
           </span>
-          <button
-            type="button"
-            dsButton
-            variant="secondary"
-            size="small"
-            [attr.aria-label]="'Take {title} out' | text: { title: line.name }"
-            (click)="removed.emit(line.id)"
-          >
-            {{ 'Take it out' | text }}
-          </button>
+          @if (isBag()) {
+            <button
+              type="button"
+              dsButton
+              variant="secondary"
+              size="small"
+              [attr.aria-label]="
+                'Take {title} out' | text: { title: line.name }
+              "
+              (click)="removed.emit(line.id)"
+            >
+              {{ 'Take it out' | text }}
+            </button>
+          }
         }
       </div>
       <span class="sum">
@@ -35,12 +39,32 @@
     </li>
   }
 </ul>
+@if (deliveries(); as deliveries) {
+  <dl>
+    @for (delivery of deliveries; track delivery.sellerId) {
+      <div>
+        <dt>
+          {{
+            (deliveries.length > 1 ? 'Delivery from {seller}' : 'Delivery')
+              | text: { seller: delivery.sellerName }
+          }}
+          @if (delivery.days; as days) {
+            <small>{{ 'There in {from} to {to} days' | text: days }}</small>
+          }
+        </dt>
+        <dd>
+          @if (delivery.price.amount) {
+            {{ delivery.price | money }}
+          } @else {
+            {{ 'Free' | text }}
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+}
 <p class="total">
   <span>{{ 'Together' | text }}</span>
   <strong>{{ total() | money }}</strong>
 </p>
-@if (isSent()) {
-  <p class="note">
-    {{ 'Tax is in the price. The seller adds what delivery costs.' | text }}
-  </p>
-}
+<p class="note">{{ 'Tax is in the price.' | text }}</p>

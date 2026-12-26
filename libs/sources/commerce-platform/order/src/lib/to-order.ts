@@ -74,5 +74,6 @@ export function fromOrder(order: OrderDraft): ShopOrderInput {
     shipping_address_ref: order.addressId,
     fulfillment: DELIVERY_MODE_WORDS[order.deliveryMode],
     note: order.note ?? null,
+    ...(order.delivery && { shipping: toCents(order.delivery) }),
   };
 }

@@ -5,6 +5,7 @@ import { userEvent } from '@testing-library/user-event';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { SellerQuestions } from '@marketplace/core/configuration/util';
 import { EMPTY_EDITOR, EditorValues } from '@marketplace/selling/editor/util';
+import { ShippingProfile } from '@marketplace/selling/shipping/util';
 import { SaleForm } from './sale-form';
 
 describe(SaleForm, () => {
@@ -56,6 +57,32 @@ describe(SaleForm, () => {
     ]);
   });
 
+  it('takes what a shipping profile says', async () => {
+    const values = mountForm({
+      profiles: [
+        {
+          id: 'small',
+          name: 'Small parcels',
+          readyInDays: 2,
+          freeFrom: 80,
+          regions: [{ region: 'home', shipping: 3, fromDays: 1, toDays: 2 }],
+        },
+      ],
+    });
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Small parcels' }),
+    );
+
+    expect(values().attributes).toEqual({
+      'ships-to': ['home | 3 | 3 | 4'],
+      'ships-free-from': 80,
+    });
+    expect(
+      await screen.findByLabelText(/Free from an order of/),
+    ).toHaveProperty('value', '80');
+  });
+
   it('counts the pieces from the versions', async () => {
     const values = mountForm({
       start: { attributes: { variants: ['Size=S | 2', 'Size=M | 3'] } },
@@ -82,7 +109,9 @@ describe(SaleForm, () => {
     currencies = [],
     asks,
     start = {},
+    profiles = [],
   }: {
+    profiles?: readonly ShippingProfile[];
     currencies?: readonly string[];
     asks?: SellerQuestions;
     modules?: readonly string[];
@@ -100,6 +129,7 @@ describe(SaleForm, () => {
     });
     const { componentInstance } = TestBed.createComponent(Sale);
     componentInstance.values.update((values) => ({ ...values, ...start }));
+    componentInstance.profiles.set(profiles);
     TestBed.tick();
     return componentInstance.values;
   }
@@ -109,11 +139,13 @@ describe(SaleForm, () => {
   imports: [SaleForm],
   template: `<selling-sale-form
     [values]="values()"
+    [profiles]="profiles()"
     (changed)="change($event)"
   />`,
 })
 class Sale {
   readonly values = signal<EditorValues>(EMPTY_EDITOR);
+  readonly profiles = signal<readonly ShippingProfile[]>([]);
 
   protected change(changes: Partial<EditorValues>): void {
     this.values.update((values) => ({ ...values, ...changes }));

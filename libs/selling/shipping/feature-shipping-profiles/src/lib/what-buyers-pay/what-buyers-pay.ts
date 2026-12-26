@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
-import { REGIONS } from '@marketplace/selling/editor/util';
+import { REGIONS } from '@marketplace/entities/listing/model';
 import {
   ShippingProfile,
   shippingFor,

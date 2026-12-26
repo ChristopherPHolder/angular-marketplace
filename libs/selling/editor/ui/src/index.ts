@@ -5,7 +5,6 @@ export * from './lib/photo-board/photo-board';
 export * from './lib/place-form/place-form';
 export * from './lib/price-form/price-form';
 export * from './lib/readiness-list/readiness-list';
-export * from './lib/region-terms/region-terms';
 export * from './lib/sale-form/sale-form';
 export * from './lib/version-matrix/version-matrix';
 export * from './lib/words-form/words-form';

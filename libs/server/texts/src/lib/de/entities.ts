@@ -4,6 +4,9 @@ import { Words } from '../words';
 export const entities: Words = {
   comments: 'Kommentare',
   Featured: 'Empfohlen',
+  'Delivery {price}': 'Lieferung {price}',
+  'Free from an order of {amount}':
+    'Kostenlos ab einer Bestellung von {amount}',
   'It is too long for a comment': 'Für einen Kommentar ist das zu lang',
   'It says nothing yet': 'Da steht noch nichts',
   'No comments here': 'Hier sind keine Kommentare',
@@ -65,6 +68,7 @@ export const entities: Words = {
   'The last day can’t be before the first':
     'Der letzte Tag kann nicht vor dem ersten liegen',
   'The table as text': 'Die Tabelle als Text',
+  'There in {from} to {to} days': 'In {from} bis {to} Tagen da',
   Timeline: 'Zeitleiste',
   Training: 'Fortbildung',
   Unpaid: 'Unbezahlt',
@@ -78,6 +82,7 @@ export const entities: Words = {
   'What we said': 'Was wir geantwortet haben',
   'What we sent': 'Was wir geschickt haben',
   'What went in': 'Was hineinging',
+  'Where it is sent': 'Wohin versendet wird',
   'Which step': 'Welcher Schritt',
   Who: 'Wer',
   absences: 'Abwesenheiten',

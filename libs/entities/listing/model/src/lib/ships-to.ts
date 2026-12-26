@@ -22,6 +22,35 @@ export const REGIONS: readonly {
   { region: 'world', label: 'Everywhere else' },
 ];
 
+/** Which countries share a border, or nearly. Of those people can choose. */
+const NEIGHBOURS: Readonly<Record<string, readonly string[]>> = {
+  AT: ['CH', 'DE', 'IT'],
+  BE: ['DE', 'FR', 'GB', 'NL'],
+  CH: ['AT', 'DE', 'FR', 'IT'],
+  DE: ['AT', 'BE', 'CH', 'FR', 'NL'],
+  ES: ['FR', 'PT'],
+  FR: ['BE', 'CH', 'DE', 'ES', 'GB', 'IT'],
+  GB: ['BE', 'FR', 'NL'],
+  IT: ['AT', 'CH', 'FR'],
+  NL: ['BE', 'DE', 'GB'],
+  PT: ['ES'],
+};
+
+/** Where a country is, seen from another one. Both by their codes. Nobody is far from a place nobody named. */
+export function regionOf(from: string, to: string): string {
+  if (!from || !to || from === to) return 'home';
+  if (NEIGHBOURS[from]?.includes(to)) return 'neighbours';
+  return Object.hasOwn(NEIGHBOURS, to) ? 'europe' : 'world';
+}
+
+const FREE_FROM = 'ships-free-from';
+
+/** From an order of so much on, sending is free. */
+export const freeFromIn = (attributes: AttributeValues): number | undefined => {
+  const value = Number(attributes[FREE_FROM]);
+  return value > 0 ? value : undefined;
+};
+
 const number = (text: string | undefined) => {
   const value = Number(text);
   return text && Number.isFinite(value) ? value : undefined;
@@ -48,11 +77,13 @@ export function regionsIn(attributes: AttributeValues): readonly RegionTerms[] {
 export function withRegions(
   attributes: AttributeValues,
   regions: readonly RegionTerms[],
+  freeFrom = freeFromIn(attributes),
 ): AttributeValues {
-  const { 'ships-to': _, ...others } = attributes;
+  const { 'ships-to': _, [FREE_FROM]: __, ...others } = attributes;
   if (!regions.length) return others;
   return {
     ...others,
+    ...(freeFrom && { [FREE_FROM]: freeFrom }),
     'ships-to': regions.map(({ region, shipping, fromDays, toDays, amount }) =>
       [region, shipping, fromDays, toDays, ...(amount ? [amount] : [])].join(
         ' | ',

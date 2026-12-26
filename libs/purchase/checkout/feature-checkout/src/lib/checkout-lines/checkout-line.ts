@@ -18,6 +18,8 @@ export interface CheckoutLine {
   readonly quantity: number;
   readonly price: Money;
   readonly sum: Money;
+  /** Once it is here. It says where it is sent. */
+  readonly listing?: Listing;
   /** What the seller asked for first. */
   readonly before?: Money;
   /** Why it can’t be bought like this any more. */
@@ -33,7 +35,17 @@ export const lineOfItem = (
   const sum = { ...price, amount: price.amount * quantity };
   const problem = itemProblem(item, configuration);
   const picture = pictures[0]?.src;
-  return { id, name, version, picture, quantity, price, sum, problem };
+  return {
+    id,
+    name,
+    version,
+    picture,
+    quantity,
+    price,
+    sum,
+    listing,
+    problem,
+  };
 };
 
 export const lineOfBid = (bid: Bid, listing?: Listing): CheckoutLine => ({
@@ -42,6 +54,7 @@ export const lineOfBid = (bid: Bid, listing?: Listing): CheckoutLine => ({
   picture: listing?.pictures[0]?.src,
   quantity: 1,
   price: bid.amount,
+  listing,
   sum: bid.amount,
 });
 
@@ -54,6 +67,7 @@ export const lineOfOffer = (offer: Offer, listing?: Listing): CheckoutLine => {
     picture: listing?.pictures[0]?.src,
     quantity: 1,
     price,
+    listing,
     sum: price,
     ...(price.amount < askingPrice.amount && { before: askingPrice }),
   };

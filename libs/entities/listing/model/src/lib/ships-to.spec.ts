@@ -1,4 +1,4 @@
-import { regionsIn, toggleRegion, withRegions } from './regions';
+import { regionsIn, toggleRegion, withRegions } from './ships-to';
 
 describe(toggleRegion, () => {
   it('goes from near to far, whatever was chosen first', () => {
