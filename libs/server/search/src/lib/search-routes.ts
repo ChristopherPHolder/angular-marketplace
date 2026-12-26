@@ -13,14 +13,12 @@ import {
   CurrentMarket,
   InMarket,
   Item,
-  familyOf,
   inMarket,
 } from '@marketplace/server/open-market';
 import { FromVisitor } from '@marketplace/server/session';
+import { findIn } from './find-in';
 import { SearchIndexes } from './search-indexes';
 
-const PAGE_SIZE = 24;
-const LAST_PAGE = 500;
 const SUGGESTIONS = 8;
 
 const Found = Schema.Struct({
@@ -73,24 +71,12 @@ const handlers = HttpApiBuilder.group(
           const market = yield* CurrentMarket;
           const wanted = fromSearchParams(query);
           const index = yield* indexes.of(market);
-          const { categoryId } = wanted.filters;
-          const found = yield* index.search({
-            ...wanted,
-            filters: Array.isArray(categoryId)
-              ? {
-                  ...wanted.filters,
-                  categoryId: familiesOf(
-                    yield* market.data.all('category'),
-                    categoryId,
-                  ),
-                }
-              : wanted.filters,
-            text: wanted.text.slice(0, 200),
-            page: Math.min(wanted.page, LAST_PAGE),
-            market: market.name,
-            pageSize: PAGE_SIZE,
-            facets: facetsOf(yield* market.configuration),
-          });
+          const found = yield* findIn(
+            index,
+            market,
+            wanted,
+            facetsOf(yield* market.configuration),
+          );
           const listings = yield* market.data.find('listing', found.items);
           // An index is always a little behind: something may be gone since.
           return { ...found, items: listings.filter(isPublic) };
@@ -121,14 +107,6 @@ const handlers = HttpApiBuilder.group(
 export const searchRoutes = HttpApiBuilder.layer(SearchApi).pipe(
   Layer.provide(handlers),
 );
-
-/** An index only compares. It doesn't know what is below a category. */
-function familiesOf(
-  categories: readonly Item[],
-  ids: readonly string[],
-): readonly string[] {
-  return [...new Set(ids.flatMap((id) => [...familyOf(categories, id)]))];
-}
 
 /** Whatever the market lets people pick from a list. */
 function facetsOf({ catalog }: MarketConfiguration): readonly string[] {

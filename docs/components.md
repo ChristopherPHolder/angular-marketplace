@@ -6,15 +6,15 @@ How many components there are, and what they are for. `npm run map` counts them.
 
 | Where                   | Components | What they are                                              |
 | ----------------------- | ---------: | ---------------------------------------------------------- |
-| Pages of areas          |        454 | Those that are like no other                               |
-| Widgets                 |        595 | With the designs to choose from                            |
-| Shared parts of domains |        145 | What several pages and widgets of a domain show            |
+| Pages of areas          |        456 | Those that are like no other                               |
+| Widgets                 |        594 | With the designs to choose from                            |
+| Shared parts of domains |        146 | What several pages and widgets of a domain show            |
 | Entities                |        139 | How a kind of thing looks, where it matters                |
-| Core                    |        210 | Pages and views for every kind of thing, charts, documents |
+| Core                    |        211 | Pages and views for every kind of thing, charts, documents |
 | Fields                  |        216 | 34 types, shown in 7 places                                |
 | Layouts                 |        118 | Frames, page templates and arrangements                    |
 | Design system           |        132 | Buttons, dialogs, tables                                   |
-| **Total**               |  **2,022** | With the shell                                             |
+| **Total**               |  **2,025** | With the shell                                             |
 
 <!-- /map -->
 

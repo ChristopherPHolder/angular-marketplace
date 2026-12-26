@@ -4,6 +4,7 @@ import {
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
 } from '@angular/core';
+import { provideActionsFake } from '@marketplace/core/actions/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
@@ -31,6 +32,7 @@ export function provideResultsFakes(
 ): EnvironmentProviders {
   return makeEnvironmentProviders([
     provideMarket({ market: 'wheels', name: 'Wheels' }),
+    provideActionsFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
     provideNoLayouts(),

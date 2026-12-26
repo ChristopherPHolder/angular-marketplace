@@ -1,0 +1,67 @@
+<header>
+  <h2>
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- a link has both -->
+    <a
+      [coreMarketLink]="place().path"
+      [marketLinkParams]="place().params"
+      (click)="opened.emit()"
+      >{{ search().name }}</a
+    >
+  </h2>
+  @if (fresh(); as count) {
+    <ds-badge tone="primary" variant="solid">{{
+      '{count} new' | text: { count }
+    }}</ds-badge>
+  }
+</header>
+<p>
+  @if (newest(); as newest) {
+    <span>{{ '{count} found' | text: { count: newest.total } }}</span>
+  }
+  @for (filter of filters(); track filter.name) {
+    <span
+      >{{ filter.label | text }}
+      <strong><search-active-filter-value [filter]="filter" /></strong
+    ></span>
+  }
+</p>
+@if (shown().length) {
+  <ul>
+    @for (one of shown(); track one.id) {
+      <li>
+        <a
+          [coreMarketLink]="'listing/details/' + one.id"
+          [attr.aria-label]="
+            one.isNew ? ('New' | text) + ': ' + one.title : one.title
+          "
+          [title]="one.title"
+        >
+          @if (one.picture; as picture) {
+            <core-media-image
+              ratio="1"
+              [picture]="{ ...picture, alt: '' }"
+              [sizes]="{ phone: '6rem', desktop: '9rem' }"
+              [interactionSharedPicture]="'listing/' + one.id"
+            />
+          } @else {
+            <span class="words">{{ one.title }}</span>
+          }
+          @if (one.isNew) {
+            <ds-badge size="small" tone="primary" variant="solid">{{
+              'New' | text
+            }}</ds-badge>
+          }
+        </a>
+      </li>
+    }
+  </ul>
+}
+<footer>
+  <ds-switch
+    [checked]="search().status === 'watching'"
+    [disabled]="busy()"
+    (checkedChange)="moved.emit($event ? 'watching' : 'quiet')"
+    >{{ 'Tell me about new ones' | text }}</ds-switch
+  >
+  <core-next-steps [steps]="remove" [busy]="busy()" (chosen)="removed.emit()" />
+</footer>

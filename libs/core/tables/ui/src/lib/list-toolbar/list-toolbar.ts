@@ -17,7 +17,8 @@ export interface ListOrder {
 
 /**
  * Above every list: words to look for, how many there are, and the order.
- * Texts are in English and go through the market's texts.
+ * Texts are in English and go through the market's texts. Content goes before
+ * the order, such as a button to save the search.
  */
 @Component({
   selector: 'core-list-toolbar',

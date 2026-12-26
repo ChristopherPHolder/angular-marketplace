@@ -12,10 +12,11 @@
     {{ '{count} found' | text: { count: total() ?? 0 } }}
   }
 </p>
+<ng-content />
 @if (orders().length > 1) {
   <select
     dsSelect
-    [attr.aria-label]="'Order' | text"
+    [attr.aria-label]="'Sort by' | text"
     [value]="sort()"
     (valueChange)="sortChange.emit($event)"
   >

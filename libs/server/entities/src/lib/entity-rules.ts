@@ -118,6 +118,15 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     staff: ['operations.order-admin.manage'],
     people: ['userId'],
   },
+  'saved-search': {
+    plural: 'saved-searches',
+    read: 'theirs',
+    create: 'signed-in',
+    // What somebody looks for is nobody else's business.
+    staff: [],
+    people: ['userId'],
+    fixedFields: ['query'],
+  },
   metric: {
     plural: 'metrics',
     read: ['insights.summary.view', 'analytics.health.view'],

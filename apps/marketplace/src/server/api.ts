@@ -34,7 +34,11 @@ import {
 } from '@marketplace/server/publishing';
 import { reportRoutes } from '@marketplace/server/reports';
 import { RequestStore, requestRoutes } from '@marketplace/server/requests';
-import { SearchIndexes, searchRoutes } from '@marketplace/server/search';
+import {
+  SearchIndexes,
+  searchAlerts,
+  searchRoutes,
+} from '@marketplace/server/search';
 import { FromVisitor } from '@marketplace/server/session';
 import { settingsRoutes } from '@marketplace/server/settings';
 import { sessionRoutes } from '@marketplace/server/sign-in';
@@ -72,7 +76,10 @@ const marketRoutes = (personalOf?: FirstOf) =>
     historyRoutes,
     entityRoutes,
     Layer.provide(requestRoutes, RequestStore.layer),
-    Layer.provide(searchRoutes, SearchIndexes.layer),
+    Layer.provide(
+      Layer.mergeAll(searchRoutes, searchAlerts),
+      SearchIndexes.layer,
+    ),
     Layer.provide(
       Layer.mergeAll(personalRoutes, groupPrices),
       PersonalBook.layerOf(personalOf),

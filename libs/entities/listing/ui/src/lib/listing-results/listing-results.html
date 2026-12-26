@@ -7,7 +7,11 @@
   [total]="shown.result()?.total"
   (textChange)="shown.search($event)"
   (sortChange)="shown.sortBy($event)"
-/>
+>
+  @if (canSave()) {
+    <core-save-search smallOnPhones [search]="shown.asked()" />
+  }
+</core-list-toolbar>
 @if (shown.error()) {
   <core-error-message
     message="We couldn’t search just now"
@@ -38,7 +42,15 @@
       heading="Nothing here yet"
       [isNarrowed]="isNarrowed()"
       (cleared)="shown.startOver()"
-    />
+    >
+      @if (canSave()) {
+        <core-save-search
+          slot="narrowed"
+          label="Tell me when there is something"
+          [search]="shown.asked()"
+        />
+      }
+    </core-list-empty>
   }
 } @else {
   <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />

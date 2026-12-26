@@ -36,7 +36,10 @@ export const OWN_PLACES: readonly OwnSection[] = [
       place('Orders', 'orders/history'),
       place('Returns', 'orders/returns'),
       place('Invoices', 'orders/invoices'),
+      place('My offers', 'purchase/offers/my-offers'),
+      place('My bids', 'purchase/auctions/my-bids'),
       place('Favourites', 'discovery/saved'),
+      place('Saved searches', 'search/saved-searches'),
     ],
   },
   {

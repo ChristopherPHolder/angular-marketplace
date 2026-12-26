@@ -35,7 +35,7 @@ describe(ListToolbar, () => {
     const { sortChange } = mountToolbar({ sort: '-askedAt' });
 
     await userEvent.selectOptions(
-      await screen.findByRole('combobox', { name: 'Order' }),
+      await screen.findByRole('combobox', { name: 'Sort by' }),
       'Most helpful first',
     );
 

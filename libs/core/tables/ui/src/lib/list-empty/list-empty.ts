@@ -6,7 +6,8 @@ import { IconName } from '@marketplace/design-system/icon';
 
 /**
  * Says why a list is empty. When words or filters are to blame, it offers to
- * show everything. Content is what to do about it otherwise, such as a link.
+ * show everything, and `slot="narrowed"` is what else could help then. Content is
+ * what to do about it otherwise, such as a link.
  */
 @Component({
   selector: 'core-list-empty',
@@ -22,6 +23,7 @@ import { IconName } from '@marketplace/design-system/icon';
         >
           {{ 'Show everything' | text }}
         </button>
+        <ng-content select="[slot=narrowed]" />
       </ds-empty-state>
     } @else {
       <ds-empty-state [icon]="icon()" [heading]="heading() | text">

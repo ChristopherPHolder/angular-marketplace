@@ -55,7 +55,7 @@ describe(ActiveFiltersWidget, () => {
   it('says a range in words', async () => {
     await mountActiveFilters({ url: '/?f.price=..500' });
 
-    expect(await screen.findByText(/Up to 500/)).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText(/Up to €500/)).toBeInstanceOf(HTMLElement);
   });
 
   it('isn’t there when somebody sees everything', async () => {

@@ -194,7 +194,7 @@ export const domains: readonly Domain[] = [
     manage: 'search.saved-searches.manage',
     isAlwaysOn: false,
     uses: ['search/query', 'search/filters'],
-    pages: ['saved-searches', 'search-alert'],
+    pages: ['saved-searches'],
   },
   {
     module: 'search/wanted',

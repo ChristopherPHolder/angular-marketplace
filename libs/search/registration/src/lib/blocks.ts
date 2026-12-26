@@ -135,14 +135,7 @@ export const blocks: AreaBlocks = {
       label: 'Saved searches',
       module: 'search/saved-searches',
       path: 'search/saved-searches',
-      kind: 'results',
-    },
-    {
-      name: 'search/saved-searches/search-alert',
-      label: 'Search alert',
-      module: 'search/saved-searches',
-      path: 'search/saved-searches/search-alert',
-      kind: 'checkout',
+      kind: 'landing',
     },
     {
       name: 'search/wanted/wanted-ads',

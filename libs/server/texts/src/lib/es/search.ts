@@ -4,6 +4,7 @@ import { Words } from '../words';
 export const search: Words = {
   'A present': 'Un regalo',
   'A whole household': 'Toda una casa',
+  '1 new': '1 nuevo',
   'Added within': 'Añadido en los últimos',
   'Advanced search': 'Búsqueda avanzada',
   'All filters': 'Todos los filtros',
@@ -19,8 +20,6 @@ export const search: Words = {
   'As new': 'Como nuevo',
   Ask: 'Preguntar',
   'Can’t find it? Let it find you': '¿No lo encuentras? Deja que te encuentre',
-  'Choose how soon you want to hear about new matches.':
-    'Elige cuándo quieres enterarte de las novedades.',
   'Close by': 'Cerca',
   'Describe it': 'Descríbelo',
   'Describe what you want': 'Describe lo que quieres',
@@ -65,20 +64,21 @@ export const search: Words = {
   'It looks like a part or serial number. Sellers often write them into the description.':
     'Parece un número de pieza o de serie. Los vendedores suelen ponerlo en la descripción.',
   'Just me': 'Solo yo',
-  'Keep the alert': 'Guardar la alerta',
   'Kind of number': 'Tipo de número',
   'Licence plate': 'Matrícula',
   'Link to the photo': 'Enlace a la foto',
   'Look around one of your places': 'Busca cerca de uno de tus lugares',
   'Look at what others kept': 'Mira lo que guardaron otros',
   'Look for it': 'Buscarlo',
+  'Look for something, narrow it down and press “Save this search”. From then on we look for you.':
+    'Busca algo, afina la búsqueda y pulsa «Guardar esta búsqueda». Desde entonces buscamos por ti.',
   'Look it up': 'Buscarlo',
   'Look up by number': 'Buscar por número',
   'Look where you want to be': 'Busca donde quieras estar',
   'Move the map, and the list follows.': 'Mueve el mapa y la lista lo sigue.',
   'Move the map, or zoom out a little.': 'Mueve el mapa o aléjalo un poco.',
   'My company': 'Mi empresa',
-  'New match for your search: {what}': 'Novedad para tu búsqueda: {what}',
+  'New for your search “{search}”': 'Novedad para tu búsqueda «{search}»',
   'New or used?': '¿Nuevo o usado?',
   'New since your last visit': 'Nuevo desde tu última visita',
   'New these days': 'Novedades de estos días',
@@ -93,7 +93,6 @@ export const search: Words = {
   'Now and then': 'De vez en cuando',
   'Once a day': 'Una vez al día',
   'Once a week': 'Una vez a la semana',
-  'Only below this price': 'Solo por debajo de este precio',
   'Only with pictures': 'Solo con fotos',
   'Part number': 'Número de pieza',
   'People looking for something. Maybe you have it in the attic.':
@@ -103,22 +102,23 @@ export const search: Words = {
   'Press, and talk. Nothing is kept but the words.':
     'Pulsa y habla. Solo se guardan las palabras.',
   'Quick to get': 'Que llegue pronto',
-  'Quiet at night': 'Silencio de noche',
   'Remove {filter}': 'Quitar {filter}',
   'Results for “{what}”': 'Resultados de «{what}»',
   'Right away': 'Al momento',
   'Save an address, and you can look from there':
     'Guarda una dirección y podrás buscar desde allí',
   'Save this search': 'Guardar esta búsqueda',
+  'Saved by': 'Guardada por',
+  'Saved search': 'Búsqueda guardada',
   'Saved searches': 'Búsquedas guardadas',
-  'Saved. We tell you about new ones':
-    'Guardada. Te avisaremos cuando haya novedades',
+  'Saved. We tell you when something new fits.':
+    'Guardada. Te avisamos cuando haya algo nuevo que encaje.',
   'Say exactly what you want, and leave out what doesn’t matter.':
     'Di exactamente qué quieres y deja lo que no importe.',
+  'Say what you are looking for first': 'Di primero qué buscas',
   'Say what you want, and let sellers come to you.':
     'Di qué quieres y deja que vengan los vendedores.',
   'Say what you’re looking for': 'Di qué buscas',
-  'Search alert': 'Alerta de búsqueda',
   'Search by photo': 'Buscar con una foto',
   'Search on a map': 'Buscar en el mapa',
   'Search with a photo': 'Buscar con una foto',
@@ -134,6 +134,8 @@ export const search: Words = {
     'Haz una foto de lo que te guste. Buscamos la misma forma y color.',
   'Take a picture of what you like, and we look for something like it.':
     'Haz una foto de lo que te gusta y buscaremos algo parecido.',
+  'Tell me about new ones': 'Avísame de lo nuevo',
+  'Tell me when there is something': 'Avísame cuando haya algo',
   'Tell us what you need': 'Dinos qué necesitas',
   'That it is special': 'Que sea especial',
   'That it lasts': 'Que dure',
@@ -164,8 +166,10 @@ export const search: Words = {
   'We are looking. The answer is in your messages in a moment':
     'Estamos buscando. En un momento tendrás la respuesta en tus mensajes',
   'We couldn’t load the addresses': 'No pudimos cargar las direcciones',
+  'We couldn’t load your saved searches':
+    'No pudimos cargar tus búsquedas guardadas',
   'We found it.': 'Encontrado.',
-  'We let you know.': 'Te avisaremos.',
+  'We tell you': 'Te avisamos',
   'We tell you when something new comes in that fits.':
     'Te avisamos cuando entre algo nuevo que encaje.',
   'We tell you when something new fits.':
@@ -196,6 +200,7 @@ export const search: Words = {
   'Write what you are after. Sellers who have it get in touch, and you decide.':
     'Escribe qué buscas. Quien lo tenga se pondrá en contacto, y tú decides.',
   'You could also look for': 'También podrías buscar',
+  'You haven’t saved a search yet': 'Aún no has guardado ninguna búsqueda',
   'You looked for': 'Buscaste',
   'You narrowed it down to': 'Lo has limitado a',
   'You see everything there is': 'Ves todo lo que hay',

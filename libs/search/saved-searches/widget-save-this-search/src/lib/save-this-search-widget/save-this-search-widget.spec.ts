@@ -1,38 +1,30 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import { provideApiClientFake } from '@marketplace/core/api/testing';
-import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
-import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import { ActionsFake } from '@marketplace/core/actions/testing';
+import { provideWidget } from '@marketplace/core/widgets/util';
 import { provideSavedSearchesFakes } from '@marketplace/search/saved-searches/testing';
 import { SaveThisSearchWidget } from '../save-this-search-widget/save-this-search-widget';
 
 describe(SaveThisSearchWidget, () => {
-  it('does it, and says so', async () => {
-    mountSaveThisSearch();
+  it('saves what the address asks for', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideWidget({}),
+        provideSavedSearchesFakes(),
+        provideRouter([{ path: '**', children: [] }]),
+      ],
+    });
+    await TestBed.inject(Router).navigateByUrl('/?q=lamp&sort=price');
+    TestBed.createComponent(SaveThisSearchWidget);
 
     await userEvent.click(
       await screen.findByRole('button', { name: 'Save this search' }),
     );
 
-    expect(
-      await screen.findByRole('button', {
-        name: 'Saved. We tell you about new ones',
-      }),
-    ).toBeInstanceOf(HTMLElement);
+    expect(TestBed.inject(ActionsFake).ran()).toEqual([
+      { name: 'search.save', params: { query: 'q=lamp' } },
+    ]);
   });
-
-  function mountSaveThisSearch(placed: Partial<PlacedWidget> = {}) {
-    TestBed.configureTestingModule({
-      providers: [
-        provideWidget(placed),
-        provideSavedSearchesFakes({}),
-        provideRouter([{ path: '**', children: [] }]),
-        provideBrowserStorageFake(),
-        provideApiClientFake(),
-      ],
-    });
-    TestBed.createComponent(SaveThisSearchWidget);
-  }
 });

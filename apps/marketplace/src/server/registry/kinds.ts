@@ -13,6 +13,7 @@ import { COLLECTION_KIND } from '@marketplace/entities/collection/model';
 import { GUIDE_KIND } from '@marketplace/entities/guide/model';
 import { REVIEW_KIND } from '@marketplace/entities/review/model';
 import { COMMENT_KIND } from '@marketplace/entities/comment/model';
+import { SAVED_SEARCH_KIND } from '@marketplace/entities/saved-search/model';
 import { QUESTION_KIND } from '@marketplace/entities/question/model';
 import { BOOKING_KIND } from '@marketplace/entities/booking/model';
 import { OFFER_KIND } from '@marketplace/entities/offer/model';
@@ -124,6 +125,7 @@ export const kinds: Readonly<Record<string, Pick<Kind<Thing>, 'read'>>> = {
   guide: GUIDE_KIND,
   review: REVIEW_KIND,
   comment: COMMENT_KIND,
+  'saved-search': SAVED_SEARCH_KIND,
   question: QUESTION_KIND,
   booking: BOOKING_KIND,
   offer: OFFER_KIND,

@@ -55,6 +55,20 @@ export const searchArea: AreaRegistration = {
     },
     () => import('./widgets').then((m) => m.loads),
   ),
-  actions: [],
+  actions: [
+    {
+      name: 'search.save',
+      module: 'search/saved-searches',
+      signedIn: true,
+      load: () =>
+        import('@marketplace/search/saved-searches/data-access').then(
+          (m) => m.searchSave,
+        ),
+      loadState: () =>
+        import('@marketplace/search/saved-searches/data-access').then(
+          (m) => m.searchSaveState,
+        ),
+    },
+  ],
   loadBlocks: () => import('./blocks').then((m) => m.blocks),
 };

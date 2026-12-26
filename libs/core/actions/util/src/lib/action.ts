@@ -7,7 +7,11 @@ export interface Action {
   readonly params?: ActionParams;
 }
 
-/** Runs in an injection context, so it may call `inject()` before its first `await`. */
+/**
+ * Runs in an injection context, so it may call `inject()` before its first `await`.
+ * With `turnOn` among the params, something that is on already stays on: a visitor
+ * asked for it, and couldn’t see that it is.
+ */
 export type ActionHandler = (params: ActionParams) => void | Promise<void>;
 
 /**

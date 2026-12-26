@@ -28,7 +28,7 @@ export interface DemoRules<T extends Raw, Draft, Raw extends Kept> {
   /** Adds names and sums, every time it was made or changed. */
   readonly settle: (item: Raw, now: string) => T;
   /** Remembers when it was changed. */
-  readonly touch?: (item: T, now: string) => T;
+  readonly touch?: (item: T, now: string, before: T) => T;
   /** Why this can't be made, in words for people. Asked before there is anything. */
   readonly check?: (draft: Draft, now: string) => string | undefined;
   /** Why it can't be like this, in words for people. Asked for a new one and after every change. */
@@ -87,7 +87,7 @@ export function demoSource<T extends Raw, Draft, Raw extends Kept>({
           message: `This ${label} is ${before.status} and can't become ${changed.status}`,
         });
       }
-      const after = settle(touch(changed, now), now);
+      const after = settle(touch(changed, now, before), now);
       const reason = problem(after, before, now);
       if (reason) return yield* new Conflict({ message: reason });
       return table.put(after);

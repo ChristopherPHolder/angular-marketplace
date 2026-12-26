@@ -7,4 +7,9 @@ export {
 export { liveRoutes } from './lib/live-routes';
 export { liveUpdates } from './lib/live-updates';
 export { tellEverybody } from './lib/tell-everybody';
-export { remindAboutSale, tellPeople, tellPerson } from './lib/tell-people';
+export {
+  remindAboutSale,
+  sellerBehind,
+  tellPeople,
+  tellPerson,
+} from './lib/tell-people';

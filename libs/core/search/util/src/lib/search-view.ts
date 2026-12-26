@@ -5,6 +5,11 @@ import { SearchQuery, SearchResult } from './search-query';
 /** A search as a component shows and changes it. `SearchStore` is one. */
 export interface SearchView<T> {
   readonly query: Signal<SearchQuery>;
+  /**
+   * Everything that is asked for in one line, see `writtenSearch()`: also what
+   * the page itself always asks. Empty when it asks nothing.
+   */
+  readonly asked: Signal<string>;
   readonly result: Signal<SearchResult<T> | undefined>;
   readonly pages: Signal<number>;
   readonly isLoading: Signal<boolean>;

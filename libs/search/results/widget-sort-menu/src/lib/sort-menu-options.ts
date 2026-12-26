@@ -10,7 +10,7 @@ export interface SortMenuOptions {
 }
 
 export const SORT_MENU_DEFAULTS: SortMenuOptions = {
-  label: 'Order',
+  label: 'Sort by',
   oldest: false,
   looks: false,
   count: 'none',
