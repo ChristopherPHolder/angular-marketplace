@@ -1,6 +1,7 @@
 import { it } from '@effect/vitest';
 import { Effect, Layer } from 'effect';
 import { TestClock } from 'effect/testing';
+import { KeptData } from '@marketplace/server/storage';
 import { AreaMarket, AreaMarkets } from '@marketplace/server/plugins';
 import type { PricingRule } from '@marketplace/selling/repricing/util';
 import { MANAGE_PRICES, PricingRules } from './pricing-rules';
@@ -112,6 +113,7 @@ describe(PricingRules, () => {
           named: () => Effect.succeed(market),
         }),
       ),
+      Layer.provide(KeptData.layerMemory),
     );
     return { market, changed, layer };
   }

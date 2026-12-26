@@ -1,7 +1,8 @@
 import { Effect } from 'effect';
 import type { Order } from '@marketplace/entities/order/model';
 import { Addition, Signature } from '@marketplace/purchase/contracts/util';
-import { AreaMarket, forEachMarket } from '@marketplace/server/plugins';
+import { AreaMarket, keptForEachMarket } from '@marketplace/server/plugins';
+import type { Records } from '@marketplace/toolkit/storage';
 
 /** What people did with a contract. The rest of it is in its order. */
 export interface KeptContract {
@@ -10,15 +11,13 @@ export interface KeptContract {
 }
 
 /**
- * Who signed what. In memory: a client keeps it where it has to stay for years.
+ * Who signed what.
  * An order that is here already was agreed on: its seller signed when they took
  * it, and its buyer before it went on.
  */
 export const makeContractDrawer = Effect.gen(function* () {
-  const keptIn = yield* forEachMarket(() =>
-    Effect.sync(() => new Map<string, KeptContract>()),
-  );
-  const find = (all: ReadonlyMap<string, KeptContract>, order: Order) =>
+  const keptIn = yield* keptForEachMarket<KeptContract>('purchase/contracts');
+  const find = (all: Records<KeptContract>, order: Order) =>
     all.get(order.id) ?? { additions: [], signatures: signaturesOf(order) };
   return {
     find: (market: AreaMarket, order: Order): Effect.Effect<KeptContract> =>

@@ -25,7 +25,7 @@ import {
   CurrentAreaMarket,
   InAreaMarket,
   areaPath,
-  forEachMarket,
+  keptForEachMarket,
   inMarket,
 } from '@marketplace/server/plugins';
 import {
@@ -66,8 +66,8 @@ const handlers = HttpApiBuilder.group(
   LoyaltyApi,
   'loyalty',
   Effect.fnUntraced(function* (all) {
-    const takenIn = yield* forEachMarket(() =>
-      Effect.sync(() => new Map<string, readonly Taken[]>()),
+    const takenIn = yield* keptForEachMarket<readonly Taken[]>(
+      'account/loyalty-rewards',
     );
 
     const open = Effect.gen(function* () {
@@ -109,7 +109,7 @@ const handlers = HttpApiBuilder.group(
         };
       };
       const take = (voucher: Taken) =>
-        void taken.set(user.id, [voucher, ...(taken.get(user.id) ?? [])]);
+        taken.set(user.id, [voucher, ...(taken.get(user.id) ?? [])]);
       return { now, answer, take };
     });
 

@@ -72,7 +72,7 @@ const handlers = HttpApiBuilder.group(
   ModerationApi,
   'moderation',
   Effect.fnUntraced(function* (all) {
-    const deskOf = yield* forEachMarket(() => makeModerationDesk);
+    const deskOf = yield* forEachMarket(makeModerationDesk);
 
     /** Whoever sent the request, at the desk of their market. */
     const atDesk = Effect.gen(function* () {

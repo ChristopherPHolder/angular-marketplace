@@ -20,7 +20,7 @@ import {
   CurrentAreaMarket,
   InAreaMarket,
   areaPath,
-  forEachMarket,
+  keptForEachMarket,
   inMarket,
 } from '@marketplace/server/plugins';
 import {
@@ -74,9 +74,8 @@ const handlers = HttpApiBuilder.group(
   HandoversApi,
   'handovers',
   Effect.fnUntraced(function* (all) {
-    const handoversIn = yield* forEachMarket(() =>
-      Effect.sync(() => new Map<string, Handover>()),
-    );
+    const handoversIn =
+      yield* keptForEachMarket<Handover>('services/handovers');
     return all
       .handle(
         'read',
@@ -113,8 +112,8 @@ const handlers = HttpApiBuilder.group(
 );
 
 /**
- * What both saw when something went and when it came back. In memory: a client
- * keeps it with the pictures. Nobody changes what is signed.
+ * What both saw when something went and when it came back. Nobody changes what is
+ * signed.
  */
 export const handovers = HttpApiBuilder.layer(HandoversApi).pipe(
   Layer.provide(handlers),

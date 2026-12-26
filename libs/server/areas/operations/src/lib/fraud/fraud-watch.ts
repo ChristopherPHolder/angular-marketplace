@@ -18,6 +18,7 @@ import {
   scoreOf,
 } from '@marketplace/operations/fraud/util';
 import { AreaMarket } from '@marketplace/server/plugins';
+import { KeptData } from '@marketplace/server/storage';
 import { groupBy, indexBy } from '@marketplace/toolkit/collections';
 import { sumMoney } from '@marketplace/toolkit/money';
 
@@ -41,20 +42,26 @@ interface Known {
 }
 
 /** What one market knows about fraud: its rules, and what was decided so far. */
-export const makeFraudWatch = (data: AreaMarket['data']) =>
-  Effect.sync(() => {
-    let rules: FraudRules = FRAUD_RULES_DEFAULTS;
-    const decisions = new Map<string, NonNullable<FraudFile['decided']>>();
-    const takers = new Map<string, Person>();
+export const makeFraudWatch = ({ name, data }: AreaMarket) =>
+  Effect.map(KeptData, (kept) => {
+    const own = `${name}/operations/fraud`;
+    const written = kept.records<FraudRules>(`${own}-rules`);
+    const decisions = kept.records<NonNullable<FraudFile['decided']>>(
+      `${own}-decisions`,
+    );
+    const takers = kept.records<Person>(`${own}-takers`);
+    const rulesNow = () => written.get('rules') ?? FRAUD_RULES_DEFAULTS;
 
     const score = (
       payments: readonly Payment[],
       { facts }: Known,
-    ): readonly ScoredPayment[] =>
-      payments.flatMap((payment) => {
+    ): readonly ScoredPayment[] => {
+      const rules = rulesNow();
+      return payments.flatMap((payment) => {
         const known = facts.get(payment.id);
         return known ? [{ payment, ...scoreOf(known, rules) }] : [];
       });
+    };
 
     const caseOf = (
       id: string,
@@ -62,6 +69,7 @@ export const makeFraudWatch = (data: AreaMarket['data']) =>
       known: Known,
       always = false,
     ): FraudCase | undefined => {
+      const rules = rulesNow();
       const user = known.users.get(id);
       const recent = payments.filter(
         ({ createdAt }) => known.now - Date.parse(createdAt) < RECENT,
@@ -199,12 +207,12 @@ export const makeFraudWatch = (data: AreaMarket['data']) =>
           }),
       ),
 
-      rules: Effect.sync(() => rules),
-      changeRules: (next: FraudRules) => Effect.sync(() => void (rules = next)),
+      rules: Effect.sync(rulesNow),
+      changeRules: (next: FraudRules) =>
+        Effect.sync(() => written.set('rules', next)),
 
-      take: (id: string, by: Person) =>
-        Effect.sync(() => void takers.set(id, by)),
-      giveBack: (id: string) => Effect.sync(() => void takers.delete(id)),
+      take: (id: string, by: Person) => Effect.sync(() => takers.set(id, by)),
+      giveBack: (id: string) => Effect.sync(() => takers.delete(id)),
       takenBy: (id: string) => Effect.sync(() => takers.get(id)),
 
       settle: (id: string, decision: FraudDecision, by: Person) =>

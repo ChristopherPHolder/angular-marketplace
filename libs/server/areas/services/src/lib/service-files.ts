@@ -1,7 +1,7 @@
 import { Context, Effect, Layer } from 'effect';
 import type { Listing } from '@marketplace/entities/listing/model';
 import type { Quote } from '@marketplace/entities/quote/model';
-import { AreaMarket, forEachMarket } from '@marketplace/server/plugins';
+import { AreaMarket, keptForEachMarket } from '@marketplace/server/plugins';
 import { Damage, kindOfThing } from '@marketplace/services/insurance/util';
 import { HandedIn } from '@marketplace/services/paperwork/util';
 import { writePlace } from '@marketplace/services/transport/util';
@@ -42,9 +42,7 @@ export class ServiceFiles extends Context.Service<
   static readonly layer = Layer.effect(
     ServiceFiles,
     Effect.gen(function* () {
-      const filesIn = yield* forEachMarket(() =>
-        Effect.sync(() => new Map<string, ServiceFile>()),
-      );
+      const filesIn = yield* keptForEachMarket<ServiceFile>('services/files');
       const find = Effect.fn('ServiceFiles.find')(function* (
         market: AreaMarket,
         quote: Quote,
@@ -67,9 +65,8 @@ export class ServiceFiles extends Context.Service<
       return ServiceFiles.of({
         find,
         open: (market, quoteId, choice) =>
-          Effect.map(
-            filesIn(market),
-            (files) => void files.set(quoteId, newFile(choice)),
+          Effect.map(filesIn(market), (files) =>
+            files.set(quoteId, newFile(choice)),
           ),
         change: Effect.fn('ServiceFiles.change')(
           function* (market, quote, changes) {

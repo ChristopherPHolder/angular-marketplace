@@ -145,10 +145,9 @@ Staff can also open a market in the studio. With `DATA_FILE` it is still there a
 
 **Still only in memory**, so gone after a restart:
 
-- what areas keep themselves in `libs/server/areas`: pricing rules, shipping profiles, fraud and moderation decisions, account closings, loyalty rewards taken, handovers and service files, held seats and scanned tickets, contracts
-- settings saved through `server/settings`
 - the stand-ins of outside systems (`commerce-platform`, `identity-provider`, `payment-provider` and the others)
 - tracked views, limits on attempts, unfinished sign-ins and e-mail codes
+- who holds how many seats this moment, and who looks at which listing in moderation
 
 **To replace it:** for one server, have more places take a `Storage`. For more than one, this is the wrong shape: write sources against a real database, one contract at a time, and give `Sessions` a shared store.
 

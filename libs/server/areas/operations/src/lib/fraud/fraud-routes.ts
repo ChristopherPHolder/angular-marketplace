@@ -112,7 +112,7 @@ const handlers = HttpApiBuilder.group(
   FraudApi,
   'fraud',
   Effect.fnUntraced(function* (all) {
-    const watchOf = yield* forEachMarket(({ data }) => makeFraudWatch(data));
+    const watchOf = yield* forEachMarket(makeFraudWatch);
     const watch = Effect.flatMap(CurrentAreaMarket, watchOf);
     const fileOf = Effect.fnUntraced(function* (userId: string) {
       const file = yield* (yield* watch).file(userId);

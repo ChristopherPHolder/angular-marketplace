@@ -21,6 +21,7 @@ import {
   inMarket,
 } from '@marketplace/server/open-market';
 import { CurrentVisitor, FromVisitor } from '@marketplace/server/session';
+import { KeptData } from '@marketplace/server/storage';
 import { FIRST_ROWS } from './first-rows';
 import { CurrentPage, OnPage } from './settings-page';
 
@@ -65,8 +66,9 @@ const SettingsApi = HttpApi.make('settings').add(
 );
 
 const handlers = HttpApiBuilder.group(SettingsApi, 'settings', (all) =>
-  Effect.sync(() => {
-    const saved = new Map<string, Body>();
+  Effect.map(KeptData, (kept) => {
+    const saved = kept.records<Body>('settings');
+    const oldestFirst = new Set(saved.entries().map(([key]) => key));
     return all
       .handle(
         'read',
@@ -84,8 +86,13 @@ const handlers = HttpApiBuilder.group(SettingsApi, 'settings', (all) =>
           }
           saved.delete(key);
           saved.set(key, payload);
-          const [oldest] = saved.keys();
-          if (saved.size > MOST) saved.delete(oldest);
+          oldestFirst.delete(key);
+          oldestFirst.add(key);
+          const [oldest] = oldestFirst;
+          if (oldestFirst.size > MOST) {
+            oldestFirst.delete(oldest);
+            saved.delete(oldest);
+          }
           if (isForStaff) {
             const { audit } = yield* CurrentMarket;
             yield* audit.add(
@@ -101,7 +108,7 @@ const handlers = HttpApiBuilder.group(SettingsApi, 'settings', (all) =>
 );
 
 /**
- * `/settings/:area/:domain/:page` of one market, in memory. Whose they are
+ * `/settings/:area/:domain/:page` of one market. Whose they are
  * depends on the page: everybody's who runs the market, a seller's, or one
  * person's. A list starts with its first rows, until somebody changes it.
  */

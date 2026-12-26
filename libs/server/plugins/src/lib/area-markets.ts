@@ -10,6 +10,7 @@ import {
 import { HttpApiMiddleware } from 'effect/http-api';
 import { NotFound, refusals } from '@marketplace/server/http';
 import { marketInAddress } from '@marketplace/server/open-market';
+import { KeptData } from '@marketplace/server/storage';
 import { AreaMarket } from './area-market';
 
 /** Every market there is right now, as far as an area needs it. */
@@ -73,6 +74,16 @@ export const forEachMarket = Effect.fnUntraced(function* <State, R>(
   });
   return ({ name }: AreaMarket) => Cache.get(states, name);
 });
+
+/**
+ * What an area keeps for each market, and finds again after a restart.
+ *
+ * @param what begins with the area, such as `selling/shipping-profiles`
+ */
+export const keptForEachMarket = <Kept>(what: string) =>
+  forEachMarket(({ name }) =>
+    Effect.map(KeptData, (kept) => kept.records<Kept>(`${name}/${what}`)),
+  );
 
 /**
  * Looks at every market now and then, for what happens without a request. One
