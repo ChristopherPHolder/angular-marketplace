@@ -47,6 +47,7 @@ import { SAID_ANYWHERE } from './said-anywhere';
 import { sendingOf } from './sending';
 import { Photographed, photographedOf } from './photographs/photographed';
 import { placeOf, placePictures } from './photographs/places';
+import { sizeOf } from './photographs/sizes';
 import { talkAbout } from './talk-about';
 import { titleOf, titleOfPhotographed } from './titles';
 import { VenueKind, VenueWorld, makeVenues } from './venues';
@@ -717,16 +718,24 @@ function exampleFor(
 
 /** What people see in the picture anyway: the kind, the colour, what it is made of. */
 function saidBy(
-  { kind, color, material }: Photographed,
+  thing: Photographed,
   choice: AttributeDefinition | undefined,
   definitions: readonly AttributeDefinition[],
 ): Readonly<Record<string, unknown>> {
+  const { kind, color, material } = thing;
+  const size = sizeOf(thing);
+  const sized = definitions.find(({ type }) => type === 'dimensions');
+  const isTall = definitions.some(
+    ({ name, unit }) => name === 'height' && unit === 'cm',
+  );
   const colored = definitions.find(({ type }) => type === 'colour');
   const made = definitions.find(
     ({ options }) => material && options?.includes(material),
   );
   return {
     ...(choice && { [choice.name]: kind }),
+    ...(sized && size && { [sized.name]: size }),
+    ...(isTall && size && { height: { value: size.height, unit: size.unit } }),
     ...(colored && color && { [colored.name]: color }),
     ...(made && {
       [made.name]: made.type === 'multiple-choice' ? [material] : material,

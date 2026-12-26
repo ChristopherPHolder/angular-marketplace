@@ -190,11 +190,11 @@ const MAKERS: Readonly<Record<string, Maker>> = {
           : WORDS[language].grades,
       ),
     ),
-  'person-or-company': (chance, { label, settings }, { brand }) => {
+  'person-or-company': (chance, { settings }, { brand }) => {
     if (settings?.['who'] === 'brand') return { name: brand };
     return settings?.['who'] === 'company'
       ? { name: shopName(chance.between(1, 20)) }
-      : { name: personName(chance.between(4, 80)), role: label };
+      : { name: personName(chance.between(4, 80)) };
   },
   country: (_, attribute, { city }) => city.country,
   language: (chance) =>

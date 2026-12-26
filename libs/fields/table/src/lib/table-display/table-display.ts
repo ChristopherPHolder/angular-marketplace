@@ -24,6 +24,10 @@ import { readTable, tableIn } from '../table';
       font-weight: inherit;
       text-align: start;
     }
+    /* A date over three lines is no date any more. */
+    .short {
+      white-space: nowrap;
+    }
     .visually-hidden {
       position: absolute;
       inline-size: 1px;

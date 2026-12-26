@@ -59,8 +59,18 @@ summary {
 }
 
 @media (width < 48rem) {
+  // What doesn't fit beside the small picture goes on below it, in full width.
+  .row {
+    display: flow-root;
+  }
+  .media {
+    float: inline-start;
+    inline-size: var(--thumbnail);
+    margin-inline-end: calc(var(--space) * 3);
+  }
   .actions {
-    flex: 1 0 100%;
+    clear: both;
+    padding-block-start: calc(var(--space) * 3);
   }
   .main {
     padding-block: calc(var(--space) * 4);

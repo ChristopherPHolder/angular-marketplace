@@ -27,7 +27,7 @@ export const solarPanel: ListingType = {
       filter: 'range',
     }),
     attribute('mounting', 'Mounting it costs about', 'price'),
-    attribute('warranty', 'Warranty', 'duration', { unit: 'years' }),
+    attribute('warranty', 'Warranty', 'duration', { unit: 'year' }),
     attribute('battery', 'Comes with a battery', 'yes-or-no', {
       filter: 'yes-no',
     }),

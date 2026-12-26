@@ -16,16 +16,6 @@
             [ngTemplateOutlet]="form"
             [ngTemplateOutletContext]="{ $implicit: step }"
           />
-          @if (!$first) {
-            <button
-              type="button"
-              dsButton
-              variant="ghost"
-              (click)="flow().goTo($index - 1)"
-            >
-              {{ 'Back' | text }}
-            </button>
-          }
         }
       </ds-step>
     }
@@ -64,5 +54,16 @@
     [busy]="flow().isBusy()"
     (valueChange)="flow().keep($event)"
     (submitted)="submit($event)"
-  />
+  >
+    @if (flow().step(); as step) {
+      <button
+        type="button"
+        dsButton
+        variant="ghost"
+        (click)="flow().goTo(step - 1)"
+      >
+        {{ 'Back' | text }}
+      </button>
+    }
+  </core-schema-form>
 </ng-template>

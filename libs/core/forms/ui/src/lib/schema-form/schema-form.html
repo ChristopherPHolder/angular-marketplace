@@ -27,7 +27,11 @@
     />
   }
 
-  <button class="submit" type="submit" [attr.aria-disabled]="busy() || null">
-    {{ (busy() ? busyLabel() : submitLabel()) | text }}
-  </button>
+  <div class="buttons">
+    <button class="submit" type="submit" [attr.aria-disabled]="busy() || null">
+      {{ (busy() ? busyLabel() : submitLabel()) | text }}
+    </button>
+    <!-- Such as the way back to the step before. -->
+    <ng-content />
+  </div>
 </form>
