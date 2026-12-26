@@ -1,22 +1,44 @@
-import { Service, computed, inject } from '@angular/core';
-import { MarketStore } from '@marketplace/core/configuration/util';
+import { Service, computed, inject, signal } from '@angular/core';
+import { MarketStore, SentTexts } from '@marketplace/core/configuration/util';
 import { Money, formatMoney } from '@marketplace/toolkit/money';
 import { TextValues, fillIn } from './fill-in';
 import { Phrase } from './phrase';
+
+/** The texts of a market, by language. */
+type ByLanguage = Readonly<Record<string, Readonly<Record<string, string>>>>;
 
 /** Words, prices, dates and numbers the way this market writes them. */
 @Service()
 export class Texts {
   private readonly market = inject(MarketStore);
+  private readonly sent = inject(SentTexts);
+  private readonly later = signal<Readonly<Record<string, ByLanguage>>>({});
+  private readonly latecomers = computed(
+    () => this.later()[this.market.configuration().market],
+  );
 
   readonly language = computed(() => this.market.configuration().language);
 
   /** @param english the text in the code, which is also the key a market replaces it by */
   text(english: string, values?: TextValues): string {
+    this.sent.use(english);
+    const { texts, language } = this.market.configuration();
     return fillIn(
-      this.market.configuration().texts[english] ?? english,
+      texts[english] ?? this.latecomers()?.[language]?.[english] ?? english,
       values,
     );
+  }
+
+  /** Adds what the server left out of a page. What a market says already stays. */
+  add(
+    market: string,
+    language: string,
+    texts: Readonly<Record<string, string>>,
+  ): void {
+    this.later.update((later) => ({
+      ...later,
+      [market]: { ...later[market], [language]: texts },
+    }));
   }
 
   /**

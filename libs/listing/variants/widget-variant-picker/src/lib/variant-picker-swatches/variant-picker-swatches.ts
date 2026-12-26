@@ -42,7 +42,8 @@ import { VariantPickerOptions } from '../variant-picker-options';
       color: var(--color-on-primary);
     }
     [data-state='sold-out'] {
-      opacity: 0.55;
+      border-style: dashed;
+      color: var(--color-text-muted);
       text-decoration: line-through;
     }
     .swatch {
@@ -52,6 +53,9 @@ import { VariantPickerOptions } from '../variant-picker-options';
       border-radius: 50%;
       box-shadow: 0 0 0 1px var(--color-border);
       cursor: pointer;
+    }
+    .swatch[data-state='sold-out'] {
+      opacity: 0.55;
     }
     .swatch[aria-pressed='true'] {
       box-shadow: 0 0 0 2px var(--color-primary);

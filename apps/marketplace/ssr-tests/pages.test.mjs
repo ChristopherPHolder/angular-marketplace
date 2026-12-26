@@ -95,6 +95,33 @@ test('a page has its content, language and colors before any script runs', async
   assert.match(html, /--color-primary:\s*#0c5a69/);
 });
 
+test('a page brings the words it shows, not the whole language', async () => {
+  const { html } = await get('/wohnhafen');
+  const [, state] = html.match(/<script id="ng-state"[^>]*>(.*?)<\/script>/s);
+  const { texts } = JSON.parse(state)['market:wohnhafen'];
+
+  assert.equal(texts['Sign in'], 'Anmelden');
+  assert.ok(Object.keys(texts).length < 1000, 'texts sent along');
+});
+
+test('the first pictures of a page do not wait for its scripts', async () => {
+  const picturesOf = async (path) => {
+    const { html } = await get(path);
+    const page = html.slice(html.indexOf('<main'));
+    return (page.match(/<img\b[^>]*>/g) ?? []).map((one) => ({
+      isEager: one.includes('loading="eager"'),
+      isUrgent: one.includes('fetchpriority="high"'),
+    }));
+  };
+  const results = await picturesOf('/wohnhafen/search/results');
+  const start = await picturesOf('/solestead');
+
+  assert.ok(results.slice(0, 4).every((one) => one.isEager && one.isUrgent));
+  assert.ok(results.slice(4).every((one) => !one.isEager));
+  // The picture at the top of a start page comes before all others.
+  assert.deepEqual(start.map(({ isUrgent }) => isUrgent).lastIndexOf(true), 0);
+});
+
 test('the title of a page is in the language of the market', async () => {
   const { html } = await get('/wohnhafen/listing/sellers/seller-directory');
 

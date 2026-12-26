@@ -23,6 +23,7 @@
       <span class="picture">
         @if (one.cover; as picture) {
           <core-media-image
+            priority
             ratio="auto"
             [picture]="picture"
             [sizes]="{ phone: '100vw', desktop: '45vw' }"

@@ -23,6 +23,20 @@ describe('servePages', () => {
     expect(icon.headers['cache-control']).toBe('public, max-age=3600');
   });
 
+  it('sends the smaller file of a picture when that is enough', async () => {
+    const get = await setup();
+
+    const small = await get('/loft.avif?w=320');
+    const large = await get('/loft.avif?w=960');
+    const only = await get('/attic.avif?w=320');
+
+    expect([small.body, large.body, only.body]).toEqual([
+      'small loft',
+      'loft',
+      'attic',
+    ]);
+  });
+
   it.each([
     '/',
     '/sneakers/search/results?q=a',
@@ -98,6 +112,9 @@ async function setup() {
   await writeFile(join(files, 'assets/index-xc_ZG-Yc.js'), 'asset');
   await writeFile(join(files, 'assets/long-ABCD1234.js'), LONG_FILE);
   await writeFile(join(files, 'favicon.ico'), 'icon');
+  await writeFile(join(files, 'loft.avif'), 'loft');
+  await writeFile(join(files, 'loft-480.avif'), 'small loft');
+  await writeFile(join(files, 'attic.avif'), 'attic');
   await mkdir(join(files, 'media'));
   onTestFinished(() => rm(files, { recursive: true }));
   const server = await startServer({

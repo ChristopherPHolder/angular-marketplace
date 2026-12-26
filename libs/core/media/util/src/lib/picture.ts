@@ -94,6 +94,15 @@ export function srcsetOf({
     .join(', ');
 }
 
+/** A card's width, and a phone's in low resolution. */
+const SMALL = 480;
+
+/** The file that a list probably loaded already, to show until the right one is here. */
+export function smallFileOf({ src, smaller }: Picture): string | undefined {
+  if (smaller) return smaller[0]?.src;
+  return canResize(src) ? resizedTo(src, SMALL) : undefined;
+}
+
 export function sizesOf({ phone, desktop }: PictureSizes): string {
   return `${DESKTOP} ${desktop}, ${phone}`;
 }

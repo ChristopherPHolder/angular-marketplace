@@ -106,6 +106,8 @@ describe('marketGuard', () => {
     api.onGet(`markets${url}/configuration`, configuration);
     await navigate(url);
     const sentAlong = TestBed.inject(TransferState);
+    // The last thing that happens to a page before it is sent.
+    sentAlong.toJson();
     TestBed.resetTestingModule();
     return sentAlong;
   }

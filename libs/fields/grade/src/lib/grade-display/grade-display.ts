@@ -28,7 +28,7 @@ import { GradeStep } from '../grade-step/grade-step';
       font-size: 0.875em;
     }
     field-grade-step:not(.own) {
-      opacity: 0.55;
+      opacity: 0.75;
     }
     .own {
       font-size: 1.5em;

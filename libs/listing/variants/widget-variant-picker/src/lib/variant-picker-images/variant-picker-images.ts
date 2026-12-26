@@ -43,10 +43,6 @@ import { VariantPickerOptions } from '../variant-picker-options';
       background: var(--color-primary);
       color: var(--color-on-primary);
     }
-    [data-state='sold-out'] {
-      opacity: 0.55;
-      text-decoration: line-through;
-    }
     .picture {
       inline-size: 5.5rem;
       padding: 0;
@@ -57,6 +53,15 @@ import { VariantPickerOptions } from '../variant-picker-options';
       color: inherit;
       font: 0.8125rem var(--font-body);
       cursor: pointer;
+    }
+    [data-state='sold-out'] {
+      border-style: dashed;
+      color: var(--color-text-muted);
+      text-decoration: line-through;
+
+      core-media-image {
+        opacity: 0.55;
+      }
     }
     .picture[aria-pressed='true'] {
       border-color: var(--color-primary);

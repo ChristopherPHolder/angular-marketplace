@@ -105,17 +105,21 @@ export abstract class KindLoader<T extends Thing> {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<T> | undefined> {
-    const nameNow = () => nameOf(untracked(request));
-    const found = resource({
-      id: this.idFor(nameNow()),
-      params: request,
-      loader: ({ params }) => this.repository.list(params),
+    const found = this.shared.follow(() => {
+      const asked = request();
+      if (!asked) return undefined;
+      const id = this.seenAs(nameOf(asked));
+      return {
+        id,
+        known: () => this.pages.get(id),
+        loader: () => this.repository.list(asked),
+      };
     });
-    startWith(found, this.pages.get(this.seenAs(nameNow())));
     effect(() => {
+      const asked = request();
       const page = found.hasValue() ? found.value() : undefined;
-      if (!page || found.isLoading()) return;
-      this.pages.add(this.seenAs(nameNow()), page);
+      if (!asked || !page || found.isLoading()) return;
+      this.pages.add(this.seenAs(nameOf(asked)), page);
       this.remember(page.items);
     });
     return found;
@@ -144,8 +148,8 @@ export abstract class KindLoader<T extends Thing> {
   }
 }
 
-const nameOf = (request: ListRequest | undefined) =>
-  request ? `list:${JSON.stringify(toQueryParams(request))}` : 'no list';
+const nameOf = (request: ListRequest) =>
+  `list:${JSON.stringify(toQueryParams(request))}`;
 
 /** What a store shows besides its own. */
 export interface More<T> {

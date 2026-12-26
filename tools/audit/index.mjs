@@ -87,12 +87,13 @@ async function audit(market, device) {
       }),
     });
 
-    for (const { name, click } of STEPS) {
+    for (const { name, click, onlyIfThere } of STEPS) {
       if (!click) {
         await flow.navigate(`${server.origin}/${market}`, { name });
         continue;
       }
       const wanted = click.replaceAll('$market', `/${market}`);
+      if (onlyIfThere && !(await isThere(page, wanted))) continue;
       // Lighthouse doesn't wait for the click, so it can't say what went wrong with it.
       let problem;
       const step = flow.navigate(
@@ -115,6 +116,12 @@ async function audit(market, device) {
   } finally {
     await browser.close();
   }
+}
+
+function isThere(page, selector) {
+  return page.$$eval(selector, (links) =>
+    links.some((one) => one.checkVisibility()),
+  );
 }
 
 /**
