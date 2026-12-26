@@ -28,7 +28,7 @@ export const denseMarketplace: Preset = {
             section('stack', ['discovery/categories/category-grid']),
             section('stack', [PICKED_FOR_YOU]),
             section('stack', ['blocks/listings/listing-grid']),
-            section('columns', [
+            section('stack', [
               'discovery/trends/trending-now',
               'discovery/landing/market-highlights',
             ]),

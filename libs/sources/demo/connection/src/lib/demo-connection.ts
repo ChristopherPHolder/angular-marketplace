@@ -86,6 +86,13 @@ export class DemoStart {
     return new Date(new Date(from).getTime() + days * DAY).toISOString();
   }
 
+  /** At that hour of that day, whatever time it is now. */
+  atHour(hour: number, days: number): string {
+    const date = new Date(this.at(days));
+    date.setUTCHours(hour, 0, 0, 0);
+    return date.toISOString();
+  }
+
   /** When an auction is over: the same for the lot and for every bid on it. */
   auctionEnd(listingId: string, from?: string): string {
     const { market } = this.configuration;

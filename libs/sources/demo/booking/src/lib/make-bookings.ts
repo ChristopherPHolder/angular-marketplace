@@ -24,9 +24,9 @@ export function makeBookings(
       saleMode === 'booking'
         ? 'stay'
         : chance.pick(['viewing', 'reservation', 'appointment'] as const);
-    const starts =
-      Math.floor(chance.next() * 90) - 30 + chance.between(9, 17) / 24;
-    const days = kind === 'stay' ? chance.between(2, 9) : 1 / 24;
+    const starts = Math.floor(chance.next() * 90) - 30;
+    const hour = chance.between(9, 17);
+    const days = kind === 'stay' ? chance.between(2, 9) : 0;
     const isOver = starts + days < 0;
     const total = kind === 'stay' ? price.amount * days : undefined;
     return {
@@ -37,8 +37,8 @@ export function makeBookings(
       listingId,
       guestId: demo.world.somebody(chance).id,
       kind,
-      startsAt: demo.at(starts),
-      endsAt: demo.at(starts + days),
+      startsAt: demo.atHour(hour, starts),
+      endsAt: demo.atHour(days ? hour : hour + 1, starts + days),
       people: chance.between(1, kind === 'stay' ? 6 : 2),
       total: total ? demo.money(total) : undefined,
       deposit: total ? demo.money(total * 0.2) : undefined,

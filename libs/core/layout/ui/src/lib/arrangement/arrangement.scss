@@ -38,11 +38,6 @@ li {
 .rows {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
-
-  li {
-    padding-block: calc(var(--space) * 4);
-    border-block-end: 1px solid var(--color-border);
-  }
 }
 
 .mosaic {

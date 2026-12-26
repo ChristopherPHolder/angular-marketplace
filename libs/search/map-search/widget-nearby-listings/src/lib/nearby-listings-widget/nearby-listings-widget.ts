@@ -28,14 +28,28 @@ import { NearbyListingsPoint } from '../nearby-listings-point';
       display: grid;
       gap: calc(var(--space) * 4);
     }
+    core-map {
+      display: block;
+      block-size: 22rem;
+    }
+    @container (width < 44rem) {
+      core-map {
+        order: -1;
+      }
+    }
     @container (width >= 44rem) {
       .beside {
         grid-template-columns: 1fr 2fr;
       }
-    }
-    core-map {
-      display: block;
-      block-size: 22rem;
+      /* As high as the map, however many there are. */
+      ul {
+        block-size: 28rem;
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+      core-map {
+        block-size: 28rem;
+      }
     }
     button {
       display: grid;

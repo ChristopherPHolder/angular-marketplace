@@ -1,6 +1,6 @@
 import { ResourceRef, inject, resource } from '@angular/core';
 import { ApiClient } from '@marketplace/core/api/util';
-import { MarketStore, text } from '@marketplace/core/configuration/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
 
 /**
  * What others look for that starts with a text, from the search engine. Loads

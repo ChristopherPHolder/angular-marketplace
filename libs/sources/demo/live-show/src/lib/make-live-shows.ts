@@ -28,7 +28,10 @@ export function makeLiveShows(
         ? 'New finds, shown one by one.'
         : undefined,
       userId: demo.world.people[(number * 3) % 40].id,
-      startsAt: demo.at(status === 'live' ? -0.01 : day || 1),
+      startsAt:
+        status === 'live'
+          ? demo.at(-0.01)
+          : demo.atHour(16 + (number % 5), day || 1),
       minutes: chance.between(2, 8) * 15,
       listingIds: count(
         chance.between(1, 5),
