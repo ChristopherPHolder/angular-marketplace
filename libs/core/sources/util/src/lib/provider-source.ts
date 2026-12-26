@@ -3,6 +3,9 @@ import type { ListRequest, Page } from '@marketplace/core/api/util';
 import type { DataSource } from './data-source';
 import { Conflict, NotFound, NotPossible, SourceError } from './source-errors';
 
+/** Most of them limit how often we may ask. */
+const AT_ONCE = 10;
+
 type Way = 'create' | 'change' | 'remove';
 
 interface Theirs {
@@ -93,7 +96,7 @@ export function readOnlySource<
       ),
     find: (ids) =>
       Effect.forEach(ids, (id) => account.one(resource, toOwnId(id)), {
-        concurrency: 'unbounded',
+        concurrency: AT_ONCE,
       }).pipe(
         Effect.map((found) =>
           found.filter((one) => one !== undefined).map(toOurs),
