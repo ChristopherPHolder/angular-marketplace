@@ -3,6 +3,32 @@
   margin: 0 0 calc(var(--space) * 5);
   color: var(--color-text-muted);
 }
+ds-alert {
+  margin-block-end: calc(var(--space) * 5);
+}
+article > a {
+  justify-self: start;
+}
+aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  margin-block-end: calc(var(--space) * 5);
+  padding: calc(var(--space) * 5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+aside div {
+  flex: 1 1 18rem;
+}
+aside p {
+  margin: calc(var(--space) * 1) 0 0;
+  color: var(--color-text-muted);
+}
+aside h2 {
+  font-size: 1.125rem;
+}
 article {
   display: grid;
   gap: calc(var(--space) * 6);

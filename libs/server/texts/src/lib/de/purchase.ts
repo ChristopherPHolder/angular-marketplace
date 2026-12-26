@@ -77,6 +77,7 @@ export const purchase: Words = {
   'It works. The checkout shows what you save':
     'Der Code gilt. An der Kasse sehen Sie, was Sie sparen',
   'Keep for later': 'Für später aufheben',
+  'Keep it in your account': 'In Ihrem Konto aufbewahren',
   'Kept for later': 'Für später',
   'Latest bids': 'Neueste Gebote',
   'Let it come by itself': 'Lassen Sie es von selbst kommen',
@@ -125,6 +126,7 @@ export const purchase: Words = {
   'Place your bid': 'Jetzt bieten',
   'Price with tax': 'Preis mit Steuer',
   'Price without tax': 'Preis ohne Steuer',
+  'Put it in my account': 'In mein Konto übernehmen',
   'Put it in the bag': 'In den Warenkorb',
   'Rates differ by country and by what it is. This is what to expect, not the bill.':
     'Die Sätze hängen vom Land und von der Ware ab. Das ist ein Richtwert, keine Rechnung.',
@@ -145,6 +147,8 @@ export const purchase: Words = {
   'Send the offer': 'Preisvorschlag senden',
   'Seven percent less': 'Sieben Prozent weniger',
   Sign: 'Unterschreiben',
+  'Sign in to see how far it is.':
+    'Melden Sie sich an, um zu sehen, wie weit es ist.',
   'Sign the contract': 'Vertrag unterschreiben',
   'Six percent on top': 'Sechs Prozent Aufschlag',
   'Skip one month': 'Einen Monat aussetzen',
@@ -202,6 +206,8 @@ export const purchase: Words = {
     'Der Verkäufer möchte etwas mehr. Sie sind dran.',
   'Their e-mail': 'E-Mail der beschenkten Person',
   'Their name': 'Name der beschenkten Person',
+  'Then you can write to the seller, send something back and find the invoice.':
+    'Dann können Sie dem Verkäufer schreiben, etwas zurückschicken und die Rechnung finden.',
   'There are only {count} left': 'Es sind nur noch {count} da',
   'There is only one left': 'Es ist nur noch eins da',
   'They said no. You can try once more with a higher one.':
@@ -216,6 +222,9 @@ export const purchase: Words = {
   'This can’t be bought directly': 'Das lässt sich nicht direkt kaufen',
   'This can’t be bought for that price any more':
     'Zu diesem Preis lässt sich das nicht mehr kaufen',
+  'This is in your account': 'Das ist in Ihrem Konto',
+  'This is in your account now, with everything else you bought.':
+    'Das ist jetzt in Ihrem Konto, bei allem anderen, was Sie gekauft haben.',
   'This is paid already': 'Das ist schon bezahlt',
   'This is sold out': 'Das ist ausverkauft',
   'This market has no such payment': 'So kann man hier nicht zahlen',
@@ -271,8 +280,6 @@ export const purchase: Words = {
   'Where you lead, and where somebody was quicker.':
     'Wo Sie vorn liegen und wo jemand schneller war.',
   'Which order is it?': 'Um welche Bestellung geht es?',
-  'With an account, you see what you buy next in one place.':
-    'Mit einem Konto sehen Sie Ihre nächsten Einkäufe an einem Ort.',
   'With the card or wallet you used last. You check everything before you pay.':
     'Mit der zuletzt benutzten Karte oder Wallet. Sie prüfen alles, bevor Sie zahlen.',
   Withdraw: 'Zurückziehen',
