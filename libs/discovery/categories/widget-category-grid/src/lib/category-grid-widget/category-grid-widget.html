@@ -1,34 +1,44 @@
-<core-widget-frame
-  [of]="categories"
-  [heading]="label ? '' : options.title"
-  [isEmpty]="categories.hasValue() && !categories.value().items.length"
-  empty="This market doesn’t sort what it has yet"
-  [whenEmpty]="options.whenEmpty"
-  failure="We couldn’t load the categories"
-  like="tile"
-  [count]="4"
->
-  <ng-template>
-    @switch (design) {
-      @case ('circles') {
-        <discovery-category-grid-circles [categories]="shown()" />
+@if (design === 'picture-card') {
+  <entity-picture-card
+    of="category"
+    link="discovery/categories/category-index"
+    linkLabel="All categories"
+    [heading]="options.title"
+    [pictures]="pictures()"
+  />
+} @else {
+  <core-widget-frame
+    [of]="categories"
+    [heading]="label ? '' : options.title"
+    [isEmpty]="categories.hasValue() && !categories.value().items.length"
+    empty="This market doesn’t sort what it has yet"
+    [whenEmpty]="options.whenEmpty"
+    failure="We couldn’t load the categories"
+    like="tile"
+    [count]="4"
+  >
+    <ng-template>
+      @switch (design) {
+        @case ('circles') {
+          <discovery-category-grid-circles [categories]="shown()" />
+        }
+        @default {
+          <core-arrangement even [label]="options.title | text" small>
+            <core-kind-tile
+              [kind]="categoryKind"
+              *coreEach="let category of shown()"
+              [one]="category"
+              [link]="'discovery/categories/category/' + category.id"
+            />
+          </core-arrangement>
+        }
       }
-      @default {
-        <core-arrangement even [label]="options.title | text" small>
-          <core-kind-tile
-            [kind]="categoryKind"
-            *coreEach="let category of shown()"
-            [one]="category"
-            [link]="'discovery/categories/category/' + category.id"
-          />
-        </core-arrangement>
-      }
-    }
-    <a
-      dsLink
-      look="standalone"
-      coreMarketLink="discovery/categories/category-index"
-      >{{ 'All categories' | text }}</a
-    >
-  </ng-template>
-</core-widget-frame>
+      <a
+        dsLink
+        look="standalone"
+        coreMarketLink="discovery/categories/category-index"
+        >{{ 'All categories' | text }}</a
+      >
+    </ng-template>
+  </core-widget-frame>
+}

@@ -108,3 +108,79 @@ a:focus-visible .words {
     inset-block-end: calc(var(--space) * 12);
   }
 }
+
+/*
+ * A low strip across the page, with the words beside the thing. What stands on
+ * its lower part says how much it covers. Every slide has a color of its own,
+ * from around the main color of the market.
+ */
+:host(.banner) {
+  .hero {
+    --covered: var(--hero-covered, 0px);
+
+    min-block-size: calc(clamp(13rem, 24cqi, 22rem) + var(--covered));
+    box-sizing: border-box;
+    padding-block-end: var(--covered);
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    color: var(--color-text);
+  }
+
+  a {
+    --tint: color-mix(in oklab, var(--color-primary) 22%, var(--color-surface));
+
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    // To both sides of the window and under what covers it, which moves nothing
+    // and can't scroll. Only what somebody sees whole is a link.
+    border-image: linear-gradient(
+        var(--tint) 45%,
+        var(--color-background) calc(100% - 1px)
+      )
+      fill 0 / 0 / 0 100vw var(--covered);
+  }
+
+  @supports (color: oklch(from red l c h)) {
+    a {
+      --tint: oklch(
+        from var(--color-primary) 0.9 0.055 calc(h + var(--turn) * 75)
+      );
+    }
+  }
+
+  core-media-image {
+    position: relative;
+    inset: auto;
+    order: 1;
+    block-size: clamp(10rem, 20cqi, 19rem);
+    background: none;
+  }
+
+  // A thing that is seen whole has no edges to come closer from.
+  a.on core-media-image {
+    animation: none;
+  }
+
+  .words {
+    padding-block: calc(var(--space) * 4);
+    padding-inline-end: 0;
+    background: none;
+    font-size: clamp(0.9375rem, 0.8rem + 0.5cqi, 1.25rem);
+  }
+
+  h1,
+  h2 {
+    font-size: clamp(1.5rem, 1rem + 2.4cqi, 3.25rem);
+  }
+
+  .buttons {
+    inset-block-end: calc(var(--covered) + var(--space) * 3);
+  }
+
+  @media (width < 48rem) {
+    .buttons {
+      display: none;
+    }
+  }
+}

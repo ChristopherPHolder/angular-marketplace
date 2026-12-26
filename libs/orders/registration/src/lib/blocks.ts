@@ -240,6 +240,12 @@ export const blocks: AreaBlocks = {
       name: 'orders/history/latest-order',
       label: 'Latest order',
       module: 'orders/history',
+      designs: ['full', 'picture-card'],
+    },
+    {
+      name: 'orders/history/buy-again',
+      label: 'Buy again',
+      module: 'orders/history',
     },
     {
       name: 'orders/delivery/delivery-estimate',
@@ -294,6 +300,10 @@ export const blocks: AreaBlocks = {
     'orders/protection/protection-badge': () =>
       import('@marketplace/orders/protection/widget-protection-badge').then(
         (m) => m.protectionBadgeSettings,
+      ),
+    'orders/history/buy-again': () =>
+      import('@marketplace/orders/history/widget-buy-again').then(
+        (m) => m.buyAgainSettings,
       ),
     'orders/delivery/delivery-estimate': () =>
       import('@marketplace/orders/delivery/widget-delivery-estimate').then(

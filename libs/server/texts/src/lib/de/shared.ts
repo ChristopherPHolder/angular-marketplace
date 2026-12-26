@@ -21,6 +21,7 @@ export const shared: Words = {
   'per night': 'pro Nacht',
   'per week': 'pro Woche',
   'Reviews: highest first': 'Meiste Bewertungen zuerst',
+  'See more': 'Mehr sehen',
   'Share of total': 'Anteil',
   'Somebody else won: {title}': 'Jemand anderes hat es ersteigert: {title}',
   'Still kept for you: {title}. Pay within {days} days, or somebody else gets it.':

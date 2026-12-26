@@ -1,26 +1,35 @@
-<core-widget-frame
-  [of]="listings"
-  [heading]="label ? '' : options.title"
-  [isEmpty]="!listing()"
-  empty="There is no deal today. Come back tomorrow"
-  [whenEmpty]="options.whenEmpty"
-  failure="We couldn’t load the listings"
-  like="card"
->
-  <ng-template>
-    @switch (design) {
-      @case ('tile') {
-        <discovery-deal-of-the-day-tile
-          [listing]="listing()!"
-          [saved]="saved()"
-        />
+@if (design === 'picture-card') {
+  <entity-picture-card
+    link="discovery/deals"
+    linkLabel="All deals"
+    [heading]="options.title"
+    [pictures]="pictures()"
+  />
+} @else {
+  <core-widget-frame
+    [of]="listings"
+    [heading]="label ? '' : options.title"
+    [isEmpty]="!listing()"
+    empty="There is no deal today. Come back tomorrow"
+    [whenEmpty]="options.whenEmpty"
+    failure="We couldn’t load the listings"
+    like="card"
+  >
+    <ng-template>
+      @switch (design) {
+        @case ('tile') {
+          <discovery-deal-of-the-day-tile
+            [listing]="listing()!"
+            [saved]="saved()"
+          />
+        }
+        @default {
+          <discovery-deal-of-the-day-hero
+            [listing]="listing()!"
+            [saved]="saved()"
+          />
+        }
       }
-      @default {
-        <discovery-deal-of-the-day-hero
-          [listing]="listing()!"
-          [saved]="saved()"
-        />
-      }
-    }
-  </ng-template>
-</core-widget-frame>
+    </ng-template>
+  </core-widget-frame>
+}

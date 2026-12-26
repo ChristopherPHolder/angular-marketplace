@@ -10,6 +10,7 @@
   @for (slide of slides(); track slide.id) {
     <a
       [class.on]="$index === turns.at()"
+      [style.--turn]="$index"
       [coreMarketLink]="slide.link"
       [attr.inert]="$index === turns.at() ? null : ''"
     >
@@ -18,7 +19,13 @@
           ratio="auto"
           [picture]="picture"
           [priority]="$first"
-          [sizes]="{ phone: '100vw', desktop: '100vw' }"
+          [bare]="isBanner"
+          [whole]="isBanner"
+          [sizes]="
+            isBanner
+              ? { phone: '50vw', desktop: '40vw' }
+              : { phone: '100vw', desktop: '100vw' }
+          "
         />
       }
       <div class="words">

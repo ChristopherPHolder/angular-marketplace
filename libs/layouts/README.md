@@ -4,6 +4,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 
 - `arrangement/accordion`: The "accordion" arrangement, for phones and for desktops.
 - `arrangement/bento`: The "bento" arrangement, for phones and for desktops.
+- `arrangement/card-wall`: The "card wall" arrangement, for phones and for desktops.
 - `arrangement/columns`: The "columns" arrangement, for phones and for desktops.
 - `arrangement/drawer`: The "drawer" arrangement, for phones and for desktops.
 - `arrangement/even-grid`: The "even grid" arrangement, for phones and for desktops.

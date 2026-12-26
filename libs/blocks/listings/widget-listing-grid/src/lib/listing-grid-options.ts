@@ -3,6 +3,8 @@ export interface ListingGridOptions {
   readonly title: string;
   readonly show: 'newest' | 'most-wanted' | 'cheapest';
   readonly category: string;
+  /** Only one kind of thing from the catalog, such as `kitchen`. */
+  readonly type: string;
   readonly count: number;
   readonly link: string;
   /**
@@ -19,6 +21,7 @@ export const LISTING_GRID_DEFAULTS: ListingGridOptions = {
   title: 'Worth a look',
   show: 'most-wanted',
   category: '',
+  type: '',
   count: 8,
   link: 'search/results',
   card: 'small',

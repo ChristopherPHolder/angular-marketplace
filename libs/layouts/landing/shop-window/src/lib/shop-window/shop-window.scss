@@ -106,3 +106,44 @@ footer {
     padding-block: calc(var(--space) * 8) calc(var(--space) * 12);
   }
 }
+
+/* Without a sheet, the first parts stand right on the picture in the window. */
+:host([data-ground='none']) {
+  --reach: 0px;
+  --hero-covered: calc(var(--space) * 12);
+
+  .hero {
+    margin-block-end: calc(var(--hero-covered, 0px) * -1);
+    padding: 0;
+    background: none;
+  }
+
+  .shop {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  @media (width < 48rem) {
+    .shop {
+      padding-block-start: 0;
+    }
+  }
+
+  @media (width >= 48rem) {
+    --hero-covered: clamp(6rem, 12vw, 13rem);
+
+    .shop {
+      inline-size: calc(100% - var(--frame-edge, calc(var(--space) * 8)) * 2);
+      max-inline-size: 1500px;
+    }
+
+    .main {
+      flex-basis: 100%;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+  }
+}

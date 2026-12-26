@@ -16,6 +16,11 @@ export const listingGridSettings = widgetSettings(readListingGridOptions, [
     label: 'Id of a category, or empty for all of them',
     type: 'text',
   },
+  {
+    name: 'type',
+    label: 'A type from the catalog, or empty for all of them',
+    type: 'text',
+  },
   { name: 'count', label: 'How many', type: 'number', min: 3, max: 24 },
   { name: 'link', label: 'Where all of them are', type: 'text' },
   {

@@ -8,6 +8,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { Link } from '@marketplace/design-system/link';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
 import { CATEGORY_KIND } from '@marketplace/entities/category/model';
+import { PictureCard } from '@marketplace/entities/listing/ui';
 import { CategoryGridCircles } from '../category-grid-circles/category-grid-circles';
 import {
   CategoryGridOptions,
@@ -24,6 +25,7 @@ import {
     KindTile,
     Link,
     MarketLink,
+    PictureCard,
     TextPipe,
     WidgetFrame,
   ],
@@ -64,4 +66,12 @@ export class CategoryGridWidget {
     const fitting = all.filter(({ listings }) => listings > 0);
     return (fitting.length ? fitting : all).slice(0, this.options.count);
   });
+  protected readonly pictures = computed(() =>
+    this.shown().map(({ id, name, picture }) => ({
+      id,
+      label: name,
+      path: `discovery/categories/category/${id}`,
+      picture,
+    })),
+  );
 }

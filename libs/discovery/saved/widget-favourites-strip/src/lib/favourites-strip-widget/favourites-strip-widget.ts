@@ -7,7 +7,11 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SavedStore } from '@marketplace/discovery/saved/data-access';
-import { ListingCollection } from '@marketplace/entities/listing/ui';
+import {
+  ListingCollection,
+  PictureCard,
+  injectCardPictures,
+} from '@marketplace/entities/listing/ui';
 import {
   FavouritesStripOptions,
   readFavouritesStripOptions,
@@ -23,6 +27,7 @@ import {
     ListingCollection,
     LoadingState,
     MarketLink,
+    PictureCard,
     TextPipe,
   ],
   templateUrl: './favourites-strip-widget.html',
@@ -58,5 +63,7 @@ export class FavouritesStripWidget {
       this.options.count,
     ),
   );
+  private readonly toPictures = injectCardPictures();
+  protected readonly pictures = computed(() => this.toPictures(this.shown()));
   protected readonly like = this.design === 'carousel' ? 'carousel' : 'rows';
 }

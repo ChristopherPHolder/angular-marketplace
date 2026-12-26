@@ -1,0 +1,86 @@
+// Not encapsulated: what is in a card belongs to somebody else, and `nth-child`
+// with a selector in it isn't something Angular can rewrite.
+
+// Cards without content take no place, and don't count for the rows.
+$there: '.card:not(:has(core-widget-host > [hidden], core-widget-host > * > [hidden]))';
+
+@mixin rows($columns) {
+  layout-card-wall > .cards {
+    grid-template-columns: repeat($columns, minmax(0, 1fr));
+  }
+
+  @for $rows from 1 through 4 {
+    layout-card-wall
+      > [data-rows='#{$rows}']
+      > .card:nth-child(n + #{$rows * $columns + 1} of #{$there}) {
+      display: none;
+    }
+  }
+}
+
+layout-card-wall {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+}
+
+layout-card-wall > .cards {
+  --distance: calc(var(--space) * var(--gap));
+
+  display: grid;
+  gap: var(--distance);
+}
+
+// All cards of a row are as tall as the tallest, down to what the widget draws.
+layout-card-wall > .cards > .card {
+  &,
+  & > core-widget-host,
+  & > core-widget-host > :not([hidden], ng-container) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+  }
+}
+
+@container (width < 40rem) {
+  layout-card-wall > .cards {
+    display: flex;
+    gap: calc(var(--distance) / 2);
+    // As tall as four pictures make it, so nothing moves while cards come in.
+    min-block-size: calc(20rem + 60cqi);
+    // To both sides of the screen, so that the next one looks in.
+    margin-inline: calc(var(--space) * -4);
+    padding-inline: calc(var(--space) * 4);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: calc(var(--space) * 4);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    // The row holds on to its start. Otherwise it would hold on to the first
+    // card, and go along when somebody's own cards come in before it.
+    &::before {
+      content: '';
+      flex: 0 0 1px;
+      margin-inline-end: calc(var(--distance) / -2 - 1px);
+      scroll-snap-align: start;
+    }
+  }
+
+  layout-card-wall > .cards > .card {
+    flex: 0 0 min(78%, 20rem);
+    scroll-snap-align: start;
+  }
+}
+
+@container (40rem <= width < 60rem) {
+  @include rows(2);
+}
+
+@container (60rem <= width < 72rem) {
+  @include rows(3);
+}
+
+@container (width >= 72rem) {
+  @include rows(4);
+}

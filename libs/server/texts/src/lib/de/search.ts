@@ -80,6 +80,7 @@ export const search: Words = {
     'Verschieben Sie die Karte oder zoomen Sie etwas heraus.',
   'My company': 'Meine Firma',
   'New for your search “{search}”': 'Neu für Ihre Suche „{search}“',
+  'New in your saved searches': 'Neu in Ihren gespeicherten Suchen',
   'New or used?': 'Neu oder gebraucht?',
   'New since your last visit': 'Neu seit Ihrem letzten Besuch',
   'New these days': 'Neu in diesen Tagen',

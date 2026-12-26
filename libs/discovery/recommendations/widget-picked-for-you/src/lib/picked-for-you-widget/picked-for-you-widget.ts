@@ -6,7 +6,11 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Interests } from '@marketplace/discovery/recommendations/data-access';
-import { ListingCollection } from '@marketplace/entities/listing/ui';
+import {
+  ListingCollection,
+  PictureCard,
+  injectCardPictures,
+} from '@marketplace/entities/listing/ui';
 import {
   PickedForYouOptions,
   readPickedForYouOptions,
@@ -24,6 +28,7 @@ import {
     ListingCollection,
     LoadingState,
     MarketLink,
+    PictureCard,
     TextPipe,
   ],
   templateUrl: './picked-for-you-widget.html',
@@ -53,6 +58,7 @@ export class PickedForYouWidget {
   private readonly widget = injectWidget<PickedForYouOptions>();
   protected readonly label = this.widget.label;
   protected readonly options = readPickedForYouOptions(this.widget.options);
+  protected readonly isCard = this.widget.design === 'picture-card';
   protected readonly like =
     this.widget.design === 'carousel' ? 'carousel' : 'grid';
   protected readonly suggestions = inject(Interests).suggest(
@@ -62,6 +68,10 @@ export class PickedForYouWidget {
     this.suggestions.isPersonal()
       ? this.options.title
       : this.options.titleWhenNew,
+  );
+  private readonly toPictures = injectCardPictures();
+  protected readonly pictures = computed(() =>
+    this.toPictures(this.suggestions.listings() ?? []),
   );
   protected readonly isNothing = computed(
     () =>

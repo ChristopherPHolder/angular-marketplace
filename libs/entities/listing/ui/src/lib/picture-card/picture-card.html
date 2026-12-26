@@ -1,0 +1,42 @@
+@if (shown().length) {
+  <header>
+    @if (lead(); as lead) {
+      <p>{{ lead | text }}</p>
+    }
+    <h2>{{ heading() | text }}</h2>
+  </header>
+  <ul [attr.data-count]="shown().length">
+    @for (one of shown(); track one.id) {
+      <li>
+        <div class="picture" [interactionSharedPicture]="of() + '/' + one.id">
+          @if (one.picture; as picture) {
+            <core-media-image
+              ratio="auto"
+              [picture]="picture"
+              [sizes]="
+                shown().length === 1
+                  ? { phone: '80vw', desktop: '25vw' }
+                  : { phone: '40vw', desktop: '12vw' }
+              "
+            />
+          } @else {
+            <ds-icon name="image" />
+          }
+        </div>
+        <a [coreMarketLink]="one.path">{{ one.label }}</a>
+        @if (one.note; as note) {
+          <strong>{{ note }}</strong>
+        }
+      </li>
+    }
+  </ul>
+  @if (link(); as path) {
+    <a
+      dsLink
+      look="standalone"
+      [coreMarketLink]="path"
+      [marketLinkParams]="linkParams()"
+      >{{ linkLabel() | text }}</a
+    >
+  }
+}

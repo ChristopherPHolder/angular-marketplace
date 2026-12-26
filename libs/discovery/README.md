@@ -49,6 +49,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `landing/widget-market-highlights`: Find something worth looking at (landing). The "market highlights" widget.
 - `landing/widget-newsletter-signup`: Find something worth looking at (landing). The "newsletter signup" widget.
 - `recommendations/data-access`: Find something worth looking at (recommendations). Loads, keeps and changes it.
+- `recommendations/feature-looked-at`: Find something worth looking at (recommendations). The "looked at" page.
 - `recommendations/feature-picked-for-you`: Find something worth looking at (recommendations). The "picked for you" page.
 - `recommendations/feature-shell`: Find something worth looking at (recommendations). The routes.
 - `recommendations/testing`: Find something worth looking at (recommendations). Fakes and sample data for tests.

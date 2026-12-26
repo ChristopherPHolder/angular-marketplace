@@ -307,6 +307,11 @@ export const layouts: readonly LayoutDefinition[] = [
   },
   {
     kind: 'arrangement',
+    name: 'card-wall',
+    load: () => import('./arrangement/card-wall').then((m) => m.CardWall),
+  },
+  {
+    kind: 'arrangement',
     name: 'pop-up',
     load: () => import('./arrangement/pop-up').then((m) => m.PopUp),
   },

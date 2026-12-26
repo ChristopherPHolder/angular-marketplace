@@ -1,5 +1,12 @@
 @if (subject(); as listing) {
-  @if (others().length) {
+  @if (isCard) {
+    <entity-picture-card
+      lead="Because you looked at"
+      [heading]="listing.title"
+      [pictures]="pictures()"
+      [link]="'discovery/categories/category/' + listing.categoryId"
+    />
+  } @else if (others().length) {
     <header>
       <entity-listing-picture
         plain

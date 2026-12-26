@@ -67,6 +67,7 @@ export const sharedBlocks: SharedBlocks = {
     { kind: 'arrangement', name: 'scroll-scenes', label: 'Scroll scenes' },
     { kind: 'arrangement', name: 'resizable-panes', label: 'Resizable panes' },
     { kind: 'arrangement', name: 'drawer', label: 'Drawer' },
+    { kind: 'arrangement', name: 'card-wall', label: 'Card wall' },
     { kind: 'arrangement', name: 'pop-up', label: 'Pop up' },
     { kind: 'arrangement', name: 'sticky-bar', label: 'Sticky bar' },
   ],

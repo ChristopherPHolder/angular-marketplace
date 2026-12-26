@@ -23,7 +23,7 @@
           "uses": [],
           "designs": {
             "category menu": ["tree", "tiles"],
-            "category grid": ["equal", "circles"]
+            "category grid": ["equal", "circles", "picture card"]
           }
         },
         {
@@ -40,7 +40,7 @@
         {
           "name": "recommendations",
           "purpose": "What might suit somebody, from what they looked at.",
-          "pages": ["picked for you"],
+          "pages": ["picked for you", "looked at"],
           "widgets": [
             "similar listings",
             "recently viewed",
@@ -50,11 +50,11 @@
             "picked for your group"
           ],
           "uses": [],
-          "signedInPages": ["picked for you"],
           "designs": {
             "similar listings": ["carousel", "grid"],
-            "because you looked": ["carousel", "grid"],
-            "picked for you": ["grid", "carousel"],
+            "recently viewed": ["rows", "carousel", "picture card"],
+            "because you looked": ["carousel", "grid", "picture card"],
+            "picked for you": ["grid", "carousel", "picture card"],
             "bought together": ["equation", "list"]
           }
         },
@@ -81,6 +81,9 @@
           "pages": ["favourites", "saved sellers"],
           "widgets": ["favourites strip"],
           "uses": [],
+          "designs": {
+            "favourites strip": ["rows", "carousel", "picture card"]
+          },
           "access": "signed-in"
         },
         {
@@ -97,7 +100,7 @@
           "widgets": ["deal of the day", "deal countdown"],
           "uses": [],
           "designs": {
-            "deal of the day": ["hero", "tile"]
+            "deal of the day": ["hero", "tile", "picture card"]
           }
         },
         {
@@ -520,8 +523,9 @@
           "name": "history",
           "purpose": "What somebody ordered so far.",
           "pages": ["orders", "order", "buy again"],
-          "widgets": ["latest order"],
-          "uses": []
+          "widgets": ["latest order", "buy again"],
+          "uses": [],
+          "designs": { "latest order": ["full", "picture card"] }
         },
         {
           "name": "delivery",
@@ -985,6 +989,7 @@
           ],
           "widgets": ["sign in prompt"],
           "uses": [],
+          "designs": { "sign in prompt": ["note", "card"] },
           "access": "anyone",
           "alwaysOn": true
         },
@@ -1214,6 +1219,7 @@
           "uses": [],
           "designs": {
             "search hero": ["centred", "split", "with map", "with picture"],
+            "slider hero": ["full", "banner"],
             "product hero": ["single", "trio", "stage", "turning"],
             "editorial hero": ["magazine", "portrait"]
           }
@@ -1225,7 +1231,13 @@
           "uses": [],
           "designs": {
             "listing carousel": ["peek", "coverflow", "full bleed"],
-            "listing grid": ["even", "masonry", "featured first", "small rows"]
+            "listing grid": [
+              "even",
+              "masonry",
+              "featured first",
+              "small rows",
+              "picture card"
+            ]
           }
         },
         {
@@ -11798,6 +11810,7 @@
         "scroll scenes",
         "resizable panes",
         "drawer",
+        "card wall",
         "pop-up",
         "sticky bar"
       ]

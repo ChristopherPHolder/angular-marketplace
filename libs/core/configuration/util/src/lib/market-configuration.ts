@@ -124,8 +124,11 @@ export interface Section {
 
 /** What makes a part of a page stand out: a heading, and a ground across the whole window. */
 export interface SectionLook {
-  /** The colors come from the theme: `--color-surface`, `--color-tint`, `--color-strong`. */
-  readonly ground?: 'soft' | 'tinted' | 'strong' | 'picture';
+  /**
+   * The colors come from the theme: `--color-surface`, `--color-tint`,
+   * `--color-strong`. A `panel` is only as wide as the page.
+   */
+  readonly ground?: 'soft' | 'tinted' | 'strong' | 'picture' | 'panel';
   /** For `picture`: its address on the market's own server. */
   readonly picture?: string;
   /** A few words in a pill above the title. */

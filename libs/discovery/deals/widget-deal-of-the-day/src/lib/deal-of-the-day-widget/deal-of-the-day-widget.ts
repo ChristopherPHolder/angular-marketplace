@@ -1,7 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
+import { Texts } from '@marketplace/core/localization/util';
 import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { DealsStore } from '@marketplace/discovery/deals/data-access';
+import {
+  PictureCard,
+  injectCardPictures,
+} from '@marketplace/entities/listing/ui';
 import { DealOfTheDayHero } from '../deal-of-the-day-hero/deal-of-the-day-hero';
 import {
   DealOfTheDayOptions,
@@ -13,7 +18,7 @@ import { savedOn } from '../saved-on';
 /** What costs least compared to before, for one day. */
 @Component({
   selector: 'discovery-deal-of-the-day-widget',
-  imports: [DealOfTheDayHero, DealOfTheDayTile, WidgetFrame],
+  imports: [DealOfTheDayHero, DealOfTheDayTile, PictureCard, WidgetFrame],
   templateUrl: './deal-of-the-day-widget.html',
   styles: `
     :host {
@@ -32,14 +37,24 @@ export class DealOfTheDayWidget {
     filters: { status: 'live' },
     pageSize: 48,
   }));
-  /** The one that got cheapest. */
-  protected readonly listing = computed(() => {
+  /** What got cheapest first. */
+  private readonly deals = computed(() => {
     const all = this.listings.hasValue()
       ? (this.listings.value()?.items ?? [])
       : [];
     return all
       .toSorted((one, other) => savedOn(other) - savedOn(one))
-      .find((one) => savedOn(one) > 0);
+      .filter((one) => savedOn(one) > 0);
+  });
+  protected readonly listing = computed(() => this.deals()[0]);
+  private readonly texts = inject(Texts);
+  private readonly toPictures = injectCardPictures();
+  protected readonly pictures = computed(() => {
+    const deals = this.deals().slice(0, 4);
+    return this.toPictures(deals).map((one, index) => ({
+      ...one,
+      note: `${one.note} (${this.texts.amount(-savedOn(deals[index]), '%')})`,
+    }));
   });
   protected readonly saved = computed(() => {
     const listing = this.listing();

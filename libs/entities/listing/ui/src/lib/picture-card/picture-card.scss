@@ -1,0 +1,126 @@
+:host {
+  box-sizing: border-box;
+  display: grid;
+  // The pictures take what is left, so that cards beside each other end together.
+  grid-template-rows: auto 1fr auto;
+  gap: calc(var(--space) * 4);
+  block-size: 100%;
+  padding: calc(var(--space) * 5);
+  border-radius: var(--radius-card, var(--radius));
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+p {
+  margin: 0 0 var(--space);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  font: 650 1.1875rem / 1.25 var(--font-heading);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: calc(var(--space) * 4) calc(var(--space) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul[data-count='1'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+ul[data-count='3'] li:first-child {
+  grid-column: 1 / -1;
+}
+
+li {
+  position: relative;
+  display: grid;
+  grid-template: minmax(6.5rem, 1fr) auto / minmax(0, 1fr);
+  min-inline-size: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+ul[data-count='4'] .picture {
+  aspect-ratio: 1;
+}
+
+.picture {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: clip;
+  margin-block-end: calc(var(--space) * 1.5);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  color: var(--color-text-muted);
+}
+
+core-media-image {
+  position: absolute;
+  inset: 0;
+  transition: scale var(--motion) var(--ease-out);
+}
+
+li a {
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+strong {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  li:hover core-media-image {
+    scale: 1.05;
+  }
+
+  li:hover a {
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  core-media-image {
+    transition: none;
+  }
+}

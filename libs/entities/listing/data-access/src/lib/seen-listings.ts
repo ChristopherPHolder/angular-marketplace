@@ -28,6 +28,10 @@ export class SeenListings {
     this.kept.keep([listingId, ...others].slice(0, MOST));
   }
 
+  forget(listingId: string): void {
+    this.kept.keep(this.kept.latest().filter((id) => id !== listingId));
+  }
+
   clear(): void {
     this.kept.keep([]);
   }

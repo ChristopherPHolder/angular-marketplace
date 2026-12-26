@@ -1,8 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { ORDER_STATUSES } from '@marketplace/entities/order/model';
+import { PictureCard } from '@marketplace/entities/listing/ui';
 import { HistoryStore } from '@marketplace/orders/history/data-access';
 import {
   LatestOrderOptions,
@@ -19,9 +21,19 @@ import { LatestOrderView } from '../latest-order-view/latest-order-view';
     ErrorMessage,
     LatestOrderSkeleton,
     LatestOrderView,
+    PictureCard,
     TextPipe,
   ],
-  template: `@if (orders.hasValue()) {
+  template: `@if (isCard) {
+      <entity-picture-card
+        of="order"
+        linkLabel="All about it"
+        [lead]="options.title"
+        [heading]="status()"
+        [pictures]="pictures()"
+        [link]="path()"
+      />
+    } @else if (orders.hasValue()) {
       @if (!orders.value().items.length) {
         <ds-empty-state
           [heading]="'You haven’t ordered anything yet' | text"
@@ -65,4 +77,25 @@ export class LatestOrderWidget {
     sort: '-placedAt',
     pageSize: 1,
   }));
+
+  protected readonly isCard = this.widget.design === 'picture-card';
+  private readonly order = computed(() =>
+    this.orders.hasValue() ? this.orders.value().items[0] : undefined,
+  );
+  protected readonly path = computed(
+    () => `orders/history/order/${this.order()?.id}`,
+  );
+  protected readonly status = computed(
+    () =>
+      ORDER_STATUSES.find(({ value }) => value === this.order()?.status)
+        ?.label ?? '',
+  );
+  protected readonly pictures = computed(() =>
+    (this.order()?.lines ?? []).map(({ listingId, listingName, picture }) => ({
+      id: listingId,
+      label: listingName,
+      path: this.path(),
+      picture,
+    })),
+  );
 }

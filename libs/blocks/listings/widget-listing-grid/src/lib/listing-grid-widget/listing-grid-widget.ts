@@ -1,7 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ListingsStore } from '@marketplace/blocks/listings/data-access';
 import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
+import {
+  PictureCard,
+  injectCardPictures,
+} from '@marketplace/entities/listing/ui';
 import { ListingGridEven } from '../listing-grid-even/listing-grid-even';
 import { ListingGridFeaturedFirst } from '../listing-grid-featured-first/listing-grid-featured-first';
 import { ListingGridMasonry } from '../listing-grid-masonry/listing-grid-masonry';
@@ -29,6 +33,7 @@ const SORT = {
     ListingGridFeaturedFirst,
     ListingGridMasonry,
     ListingGridSmallRows,
+    PictureCard,
     WidgetFrame,
   ],
   templateUrl: './listing-grid-widget.html',
@@ -47,8 +52,15 @@ export class ListingGridWidget {
     filters: {
       status: 'live',
       ...(this.options.category && { categoryId: this.options.category }),
+      ...(this.options.type && { type: this.options.type }),
     },
     sort: SORT[this.options.show],
     pageSize: this.options.count,
   }));
+  private readonly toPictures = injectCardPictures();
+  protected readonly pictures = computed(() =>
+    this.toPictures(
+      this.listings.hasValue() ? this.listings.value().items : [],
+    ),
+  );
 }

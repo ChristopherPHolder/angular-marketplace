@@ -22,3 +22,6 @@ export * from './lib/listing-sponsored-card/listing-sponsored-card';
 export * from './lib/listing-story/listing-story';
 export * from './lib/listing-tile/listing-tile';
 export * from './lib/listing-views';
+export * from './lib/picture-card/card-picture';
+export * from './lib/picture-card/card-pictures';
+export * from './lib/picture-card/picture-card';
