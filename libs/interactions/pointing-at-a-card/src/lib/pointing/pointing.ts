@@ -67,11 +67,13 @@ export class Pointing {
   protected readonly dismissed = signal(false);
   private timer?: ReturnType<typeof setTimeout>;
 
+  /** Whether somebody does, whatever this market shows then. */
+  readonly isPointedAt = computed(
+    () => (this.pointed() || this.focused()) && !this.dismissed(),
+  );
   /** What to show at this moment. */
   readonly effect = computed<PointingChoice>(() =>
-    (this.pointed() || this.focused()) && !this.dismissed()
-      ? this.choice()
-      : 'nothing',
+    this.isPointedAt() ? this.choice() : 'nothing',
   );
 
   constructor() {

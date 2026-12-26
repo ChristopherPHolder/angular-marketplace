@@ -2,7 +2,6 @@ import {
   Component,
   booleanAttribute,
   computed,
-  inject,
   input,
   output,
 } from '@angular/core';
@@ -15,22 +14,21 @@ import {
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
 import { Pointing } from '@marketplace/interactions/pointing-at-a-card';
-import { ListingPicture } from '../listing-picture/listing-picture';
+import { Swiping } from '@marketplace/interactions/swiping-a-card';
+import { ListingCardPicture } from '../listing-card-picture/listing-card-picture';
 
-/**
- * Only the picture, the name and the price, without a frame. The slot `actions`
- * is for a button on the picture.
- */
+/** Only the picture, the name and the price, without a frame. */
 @Component({
   selector: 'entity-listing-minimal-card',
-  imports: [CardLink, ListingPicture, MarketLink, Opening, PriceLabel],
+  imports: [CardLink, ListingCardPicture, MarketLink, Opening, PriceLabel],
   templateUrl: './listing-minimal-card.html',
   styleUrl: './listing-minimal-card.scss',
-  hostDirectives: [Pointing],
+  hostDirectives: [
+    Pointing,
+    { directive: Swiping, inputs: ['interactionSwiping'] },
+  ],
 })
 export class ListingMinimalCard {
-  protected readonly pointing = inject(Pointing, { self: true });
-
   readonly listing = input.required<Listing>();
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();

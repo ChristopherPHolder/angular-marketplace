@@ -11,18 +11,6 @@
     [alt]="first()?.alt ?? ''"
     [fit]="first()?.isCutOut ? 'contain' : 'cover'"
   />
-  @if (second(); as other) {
-    <ds-image
-      class="second"
-      alt=""
-      [class.shown]="turned()"
-      [style.background]="backdrop()"
-      [src]="other.src"
-      [srcset]="srcsetOf(other)"
-      [sizes]="sizes()"
-      [fit]="other.isCutOut ? 'contain' : 'cover'"
-    />
-  }
 </div>
 @if (!plain()) {
   <span class="notes">

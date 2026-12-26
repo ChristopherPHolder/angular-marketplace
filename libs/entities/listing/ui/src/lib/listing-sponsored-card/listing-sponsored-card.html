@@ -4,7 +4,12 @@
     'Paid for by {seller}' | text: { seller: listing().sellerName }
   }}</span>
 </div>
-<entity-listing-picture [listing]="listing()" ratio="2 / 1" plain />
+<entity-listing-card-picture
+  [listing]="listing()"
+  [buttons]="!!link()"
+  ratio="2 / 1"
+  plain
+/>
 <div class="body">
   <div class="title">
     @if (link(); as path) {

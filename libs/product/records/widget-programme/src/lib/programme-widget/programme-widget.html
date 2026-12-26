@@ -22,7 +22,11 @@
   <ng-template>
     @if (minutes()) {
       <p>
-        {{ '{count} items' | text: { count: count() } }} ·
+        {{
+          (count() === 1 ? '1 item' : '{count} items')
+            | text: { count: count() }
+        }}
+        ·
         {{ length(minutes()) }}
       </p>
     }

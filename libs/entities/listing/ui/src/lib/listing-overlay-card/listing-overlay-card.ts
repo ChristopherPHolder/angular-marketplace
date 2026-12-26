@@ -13,14 +13,20 @@ import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
-import { ListingPicture } from '../listing-picture/listing-picture';
+import { Pointing } from '@marketplace/interactions/pointing-at-a-card';
+import { Swiping } from '@marketplace/interactions/swiping-a-card';
+import { ListingCardPicture } from '../listing-card-picture/listing-card-picture';
 
 /** The picture is the card, with the name and the price written on it. */
 @Component({
   selector: 'entity-listing-overlay-card',
-  imports: [CardLink, ListingPicture, MarketLink, Opening, PriceLabel],
+  imports: [CardLink, ListingCardPicture, MarketLink, Opening, PriceLabel],
   templateUrl: './listing-overlay-card.html',
   styleUrl: './listing-overlay-card.scss',
+  hostDirectives: [
+    Pointing,
+    { directive: Swiping, inputs: ['interactionSwiping'] },
+  ],
 })
 export class ListingOverlayCard {
   readonly listing = input.required<Listing>();

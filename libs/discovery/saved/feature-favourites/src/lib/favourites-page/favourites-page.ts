@@ -14,7 +14,6 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { ListToolbar } from '@marketplace/core/tables/ui';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
-import { Icon } from '@marketplace/design-system/icon';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SavedStore } from '@marketplace/discovery/saved/data-access';
 import { LISTING_KIND } from '@marketplace/entities/listing/model';
@@ -29,7 +28,6 @@ import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
     Each,
     EmptyState,
     ErrorMessage,
-    Icon,
     KindWays,
     ListToolbar,
     ListingMinimalCard,
@@ -41,22 +39,10 @@ import { ListingMinimalCard } from '@marketplace/entities/listing/ui';
     TextPipe,
   ],
   templateUrl: './favourites-page.html',
-  styles: `
-    .one {
-      display: grid;
-      align-content: space-between;
-      justify-items: start;
-      gap: calc(var(--space) * 2);
-    }
-    .one > :first-child {
-      inline-size: 100%;
-    }
-  `,
 })
 export class FavouritesPage {
   protected readonly listingKind = LISTING_KIND;
-  protected readonly store = inject(SavedStore);
-  protected readonly items = this.store.list();
+  protected readonly items = inject(SavedStore).list();
   protected readonly words = signal('');
   protected readonly shown = computed(() => {
     const words = this.words().trim().toLowerCase();

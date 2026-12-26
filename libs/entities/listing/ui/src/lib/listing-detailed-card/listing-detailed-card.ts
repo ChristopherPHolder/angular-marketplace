@@ -29,7 +29,9 @@ import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
-import { ListingPicture } from '../listing-picture/listing-picture';
+import { Pointing } from '@marketplace/interactions/pointing-at-a-card';
+import { Swiping } from '@marketplace/interactions/swiping-a-card';
+import { ListingCardPicture } from '../listing-card-picture/listing-card-picture';
 
 /** Everything somebody needs to decide without opening it. */
 @Component({
@@ -41,7 +43,7 @@ import { ListingPicture } from '../listing-picture/listing-picture';
     DatePipe,
     Icon,
     KindLabel,
-    ListingPicture,
+    ListingCardPicture,
     MarketLink,
     NumberPipe,
     Opening,
@@ -51,6 +53,10 @@ import { ListingPicture } from '../listing-picture/listing-picture';
   ],
   templateUrl: './listing-detailed-card.html',
   styleUrl: './listing-detailed-card.scss',
+  hostDirectives: [
+    Pointing,
+    { directive: Swiping, inputs: ['interactionSwiping'] },
+  ],
 })
 export class ListingDetailedCard {
   protected readonly listingKind = LISTING_KIND;

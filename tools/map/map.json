@@ -10124,18 +10124,21 @@
     {
       "via": "action",
       "name": "saved.toggle",
+      "toggles": true,
       "from": "listing/details",
       "to": "discovery/saved"
     },
     {
       "via": "action",
       "name": "saved.toggle",
+      "toggles": true,
       "from": "search/results",
       "to": "discovery/saved"
     },
     {
       "via": "action",
-      "name": "compare.add",
+      "name": "compare.toggle",
+      "toggles": true,
       "from": "listing/details",
       "to": "discovery/compare"
     },

@@ -79,6 +79,10 @@ export class ListingCollection {
   protected readonly shownCard = computed(
     () => this.card() ?? USUAL_CARDS[this.like()],
   );
+  /** In a carousel a finger moves the carousel. */
+  protected readonly swiping = computed(() =>
+    this.like() === 'carousel' ? 'nothing' : '',
+  );
   protected readonly isSmall = computed(() =>
     SMALL_CARDS.includes(this.shownCard()),
   );

@@ -49,13 +49,21 @@ export const discoveryArea: AreaRegistration = {
         import('@marketplace/discovery/saved/data-access').then(
           (m) => m.savedToggle,
         ),
+      loadState: () =>
+        import('@marketplace/discovery/saved/data-access').then(
+          (m) => m.savedToggleState,
+        ),
     },
     {
-      name: 'compare.add',
+      name: 'compare.toggle',
       module: 'discovery/compare',
       load: () =>
         import('@marketplace/discovery/compare/data-access').then(
-          (m) => m.compareAdd,
+          (m) => m.compareToggle,
+        ),
+      loadState: () =>
+        import('@marketplace/discovery/compare/data-access').then(
+          (m) => m.compareToggleState,
         ),
     },
   ],

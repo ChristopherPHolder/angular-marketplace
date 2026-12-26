@@ -9,7 +9,7 @@ import {
   listingMother,
   provideListingRepositoryFake,
 } from '@marketplace/entities/listing/testing';
-import { compareAdd } from './compare-add';
+import { compareToggle } from './compare-toggle';
 import { CompareStore } from './compare-store';
 
 describe(CompareStore, () => {
@@ -23,15 +23,25 @@ describe(CompareStore, () => {
     expect(store.isFull()).toBe(true);
   });
 
-  it('never has the same one twice', async () => {
+  it('never has the same one twice', () => {
     const store = createStore();
     store.add('demo:1');
 
-    await TestBed.runInInjectionContext(() =>
-      compareAdd({ listingId: 'demo:1' }),
-    );
+    store.add('demo:1');
 
     expect(store.ids()).toEqual(['demo:1']);
+  });
+
+  it('takes one out when somebody asks for it again', async () => {
+    const store = createStore();
+    const toggle = (listingId: string) =>
+      TestBed.runInInjectionContext(() => compareToggle({ listingId }));
+    await toggle('demo:1');
+    await toggle('demo:2');
+
+    await toggle('demo:1');
+
+    expect(store.ids()).toEqual(['demo:2']);
   });
 
   it('loads them in the order they came', async () => {

@@ -8,22 +8,42 @@
     @let path = link() && link() + '/' + listing.id;
     @switch (shownCard()) {
       @case ('minimal') {
-        <entity-listing-minimal-card [listing]="listing" [link]="path" />
+        <entity-listing-minimal-card
+          [interactionSwiping]="swiping()"
+          [listing]="listing"
+          [link]="path"
+        />
       }
       @case ('overlay') {
-        <entity-listing-overlay-card [listing]="listing" [link]="path" />
+        <entity-listing-overlay-card
+          [interactionSwiping]="swiping()"
+          [listing]="listing"
+          [link]="path"
+        />
       }
       @case ('row') {
         <entity-listing-row [listing]="listing" [link]="path" />
       }
       @case ('horizontal') {
-        <entity-listing-horizontal-card [listing]="listing" [link]="path" />
+        <entity-listing-horizontal-card
+          [interactionSwiping]="swiping()"
+          [listing]="listing"
+          [link]="path"
+        />
       }
       @case ('detailed') {
-        <entity-listing-detailed-card [listing]="listing" [link]="path" />
+        <entity-listing-detailed-card
+          [interactionSwiping]="swiping()"
+          [listing]="listing"
+          [link]="path"
+        />
       }
       @default {
-        <entity-listing-card [listing]="listing" [link]="path" />
+        <entity-listing-card
+          [interactionSwiping]="swiping()"
+          [listing]="listing"
+          [link]="path"
+        />
       }
     }
   </ng-container>

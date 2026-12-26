@@ -1,0 +1,244 @@
+:host {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+}
+
+.frame {
+  position: relative;
+  overflow: clip;
+  block-size: 100%;
+  border-radius: inherit;
+}
+
+.track {
+  --way: 1;
+
+  block-size: 100%;
+  transition: opacity var(--motion);
+
+  &:dir(rtl) {
+    --way: -1;
+  }
+}
+
+ds-image {
+  block-size: 100%;
+  inline-size: 100%;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+ds-image:not(:first-child) {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+}
+
+/* A mouse fades from one to the next. */
+.track:not(.slides) ds-image {
+  opacity: 0;
+  scale: 1.04;
+  transition:
+    opacity var(--motion),
+    scale calc(var(--motion) * 2) var(--ease-out);
+
+  &.shown {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* A finger pulls them past, and lets go of one. */
+.slides {
+  transform: translateX(calc(var(--at) * var(--way) * -100%));
+  transition:
+    translate calc(var(--motion) * 1.5) var(--ease-out),
+    transform calc(var(--motion) * 1.5) var(--ease-out);
+
+  ds-image:not(:first-child) {
+    inset-inline-start: calc(var(--place) * 100%);
+  }
+
+  &.held {
+    transition: none;
+  }
+}
+
+video {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  object-fit: cover;
+  transition: opacity var(--motion);
+
+  &.plays {
+    opacity: 1;
+  }
+}
+
+/* What letting go would do, behind the picture. */
+.answer {
+  position: absolute;
+  inset-block: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 40%;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity var(--motion),
+    scale var(--motion) var(--ease-out);
+
+  &.near {
+    opacity: 1;
+    scale: 1;
+  }
+
+  &.save {
+    left: 0;
+    color: var(--color-primary);
+  }
+
+  &.skip {
+    right: 0;
+    color: var(--color-text-muted);
+  }
+}
+
+.notes {
+  position: absolute;
+  inset-block: var(--picture-notes, calc(var(--space) * 3) auto);
+  inset-inline-start: calc(var(--space) * 3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+
+.dots {
+  position: absolute;
+  inset-block-end: calc(var(--space) * 2);
+  inset-inline: 0;
+  display: var(--picture-dots, flex);
+  justify-content: center;
+  gap: 5px;
+  pointer-events: none;
+
+  i {
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: 0 0 2px rgb(0 0 0 / 55%);
+    opacity: 0.6;
+    transition:
+      inline-size var(--motion) var(--ease-out),
+      opacity var(--motion);
+  }
+
+  .shown {
+    inline-size: 14px;
+    opacity: 1;
+  }
+}
+
+/* Above the link that covers the whole card. */
+.buttons,
+.arrows button,
+.skipped {
+  position: absolute;
+  z-index: 2;
+}
+
+.arrows button {
+  inset-block-start: calc(50% - 16px);
+  display: none;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  color: var(--color-text);
+  cursor: pointer;
+
+  &:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}
+
+.previous {
+  inset-inline-start: calc(var(--space) * 2);
+}
+
+.next {
+  inset-inline-end: calc(var(--space) * 2);
+}
+
+.buttons {
+  inset-block-start: calc(var(--space) * 2);
+  inset-inline-end: calc(var(--space) * 2);
+  display: grid;
+  gap: calc(var(--space) * 2);
+
+  > * {
+    transition:
+      opacity var(--motion),
+      translate var(--motion) var(--ease-out);
+  }
+}
+
+.skip[dsButton] {
+  --ds-button-radius: 50%;
+  --height: 36px;
+}
+
+/* They come from the edge of the picture. */
+@mixin away {
+  opacity: 0;
+  translate: calc(var(--space) * 2) 0;
+  pointer-events: none;
+}
+
+.extra {
+  display: var(--picture-extras, grid);
+}
+
+:host(.waits-for-swipe:not(.open)) .extra {
+  @include away;
+}
+
+@media (hover: hover) {
+  :host(:not(.open)) .extra,
+  :host(.waits-for-mouse:not(.open)) .buttons > :not(.on) {
+    @include away;
+  }
+
+  :host(.open) .arrows button {
+    display: grid;
+  }
+
+  :host(:not(.open)) .dots {
+    opacity: 0;
+  }
+
+  .dots {
+    transition: opacity var(--motion);
+  }
+}
+
+.skipped {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  transition: opacity var(--motion);
+
+  @starting-style {
+    opacity: 0;
+  }
+}

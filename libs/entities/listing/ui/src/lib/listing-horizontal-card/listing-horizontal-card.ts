@@ -13,14 +13,20 @@ import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
-import { ListingPicture } from '../listing-picture/listing-picture';
+import { Pointing } from '@marketplace/interactions/pointing-at-a-card';
+import { Swiping } from '@marketplace/interactions/swiping-a-card';
+import { ListingCardPicture } from '../listing-card-picture/listing-card-picture';
 
 /** The picture beside the text, also on a phone, for lists people read. */
 @Component({
   selector: 'entity-listing-horizontal-card',
-  imports: [CardLink, ListingPicture, MarketLink, Opening, PriceLabel],
+  imports: [CardLink, ListingCardPicture, MarketLink, Opening, PriceLabel],
   templateUrl: './listing-horizontal-card.html',
   styleUrl: './listing-horizontal-card.scss',
+  hostDirectives: [
+    Pointing,
+    { directive: Swiping, inputs: ['interactionSwiping'] },
+  ],
 })
 export class ListingHorizontalCard {
   readonly listing = input.required<Listing>();

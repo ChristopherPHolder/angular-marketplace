@@ -6,7 +6,11 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
+import {
+  ActionToggle,
+  ActionsMenu,
+  MenuAction,
+} from '@marketplace/core/actions/ui';
 import { ActionParams } from '@marketplace/core/actions/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { LoadFailure } from '@marketplace/core/errors/ui';
@@ -62,8 +66,6 @@ const ACTIONS: readonly MenuAction[] = [
     icon: 'message',
     isMain: true,
   },
-  { name: 'saved.toggle', label: 'Save it for later', icon: 'heart' },
-  { name: 'compare.add', label: 'Compare', icon: 'copy' },
   { name: 'report.start', label: 'Report it', icon: 'flag' },
 ];
 
@@ -71,6 +73,7 @@ const ACTIONS: readonly MenuAction[] = [
 @Component({
   selector: 'listing-listing-details-page',
   imports: [
+    ActionToggle,
     ActionsMenu,
     Alert,
     KindInspector,

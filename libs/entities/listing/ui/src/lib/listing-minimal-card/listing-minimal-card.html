@@ -1,10 +1,9 @@
-<entity-listing-picture
+<entity-listing-card-picture
   [listing]="listing()"
-  [turned]="pointing.effect() === 'second-image'"
+  [buttons]="!!link()"
   ratio="1"
   plain
 />
-<div class="buttons"><ng-content select="[slot=actions]" /></div>
 <div class="line">
   <div class="title">
     @if (link(); as path) {
