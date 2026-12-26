@@ -8,4 +8,8 @@ export const STEPS = [
     name: 'Open a category',
     click: 'a[href*="/discovery/categories/category/"]',
   },
+  {
+    name: 'Open a listing from it',
+    click: 'main a[href*="/listing/details/"]',
+  },
 ];

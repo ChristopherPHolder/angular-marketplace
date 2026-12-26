@@ -1,7 +1,7 @@
 {
   "discovery/landing/landing": "overview",
   "discovery/categories/category-index": "list",
-  "discovery/categories/category": "detail: categories",
+  "discovery/categories/category": "list: categories",
   "discovery/collections/collection-index": "list",
   "discovery/collections/collection": "detail: collections",
   "discovery/recommendations/picked-for-you": "overview",

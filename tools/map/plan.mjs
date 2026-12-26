@@ -10,7 +10,7 @@ const read = (file) => readFileSync(new URL(file, import.meta.url), 'utf8');
 
 export const map = JSON.parse(read('./map.json'));
 
-/** `list`, or `detail: orders` for a page about one order. By `<area>/<domain>/<page>`. */
+/** `list`, or `detail: orders` for a page about one order. `list: categories` lists what is in one. By `<area>/<domain>/<page>`. */
 const PAGES = JSON.parse(read('./pages.json'));
 
 /**

@@ -87,7 +87,7 @@ export const blocks: AreaBlocks = {
       module: 'discovery/categories',
       path: 'discovery/categories/category',
       about: 'categories',
-      kind: 'details',
+      kind: 'results',
     },
     {
       name: 'discovery/collections/collection-index',
