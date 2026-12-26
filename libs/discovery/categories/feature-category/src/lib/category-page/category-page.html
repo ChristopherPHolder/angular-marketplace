@@ -1,0 +1,66 @@
+<core-page-layout page="discovery/categories/category" [context]="context()">
+  @if (one.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="one.error()" (retry)="one.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <div class="way">
+        <ds-breadcrumb
+          [label]="'You are here' | text"
+          [moreLabel]="'Show the steps in between' | text"
+          [items]="wayHere()"
+        />
+      </div>
+      <header [style.background]="backdrop()">
+        @if (category(); as category) {
+          <div class="words">
+            <h1>{{ category.name }}</h1>
+            @if (category.description) {
+              <p>{{ category.description }}</p>
+            }
+          </div>
+          @if (category.picture; as picture) {
+            <core-media-image
+              bare
+              quick
+              priority
+              ratio="auto"
+              [picture]="picture"
+              [sizes]="{ phone: '45vw', desktop: '30rem' }"
+            />
+          }
+        } @else {
+          <ds-loading-state like="heading" [label]="'Loading' | text" />
+        }
+      </header>
+      <nav [attr.aria-label]="'Categories' | text">
+        @for (category of near(); track category.id) {
+          <a
+            [coreMarketLink]="'discovery/categories/category/' + category.id"
+            [attr.aria-current]="category.id === id() ? 'page' : null"
+          >
+            @if (category.picture; as picture) {
+              <core-media-image
+                ratio="1"
+                [picture]="{ ...picture, alt: '' }"
+                [sizes]="{ phone: '3rem', desktop: '3rem' }"
+              />
+            }
+            <span>{{ category.name }}</span>
+            <small>{{ category.listings | number }}</small>
+          </a>
+        }
+      </nav>
+    </ng-template>
+    <ng-template coreSlot="filters" use="default">
+      <core-search-filters
+        [filters]="search.query().filters"
+        (filtersChange)="search.filter($event)"
+      />
+    </ng-template>
+    <ng-template coreSlot="main" use="default">
+      <entity-listing-results [search]="search" />
+    </ng-template>
+  }
+</core-page-layout>

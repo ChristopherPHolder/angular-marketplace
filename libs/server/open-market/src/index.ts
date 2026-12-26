@@ -1,5 +1,5 @@
 export * from './lib/audit-log';
-export { countListings } from './lib/category-tree';
+export { countListings, familyOf } from './lib/category-tree';
 export * from './lib/entity-changes';
 export * from './lib/history';
 export type { Item } from '@marketplace/server/http';

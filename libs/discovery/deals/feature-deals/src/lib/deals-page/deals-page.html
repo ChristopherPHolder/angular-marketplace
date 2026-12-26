@@ -6,52 +6,12 @@
     />
   </ng-template>
   <ng-template coreSlot="filters" use="default">
-    <core-search-filters [filters]="filters()" (filtersChange)="show($event)" />
+    <core-search-filters
+      [filters]="search.query().filters"
+      (filtersChange)="search.filter($event)"
+    />
   </ng-template>
   <ng-template coreSlot="main" use="default">
-    <core-list-toolbar
-      searchLabel="Search in listings"
-      [orders]="orders"
-      [text]="search.query().text"
-      [sort]="search.query().sort"
-      [total]="search.result()?.total"
-      (textChange)="search.search($event)"
-      (sortChange)="search.sortBy($event)"
-    />
-    @if (search.error()) {
-      <core-error-message
-        message="We couldn’t search just now"
-        (retry)="search.reload()"
-      />
-    } @else if (search.result(); as result) {
-      @if (result.items.length) {
-        <core-search-counts
-          [facets]="result.facets"
-          [filters]="filters()"
-          (filtersChange)="show($event)"
-        />
-        <div class="results" [attr.aria-busy]="search.isLoading()">
-          <entity-listing-collection
-            [label]="'What we found' | text"
-            link="listing/details"
-            [all]="result.items"
-          />
-        </div>
-        <core-list-pages
-          [count]="search.pages()"
-          [page]="search.query().page"
-          (pageChange)="search.goToPage($event)"
-        />
-      } @else {
-        <core-list-empty
-          icon="search"
-          heading="Nothing here yet"
-          [isNarrowed]="isNarrowed()"
-          (cleared)="clear()"
-        />
-      }
-    } @else {
-      <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
-    }
+    <entity-listing-results [search]="search" />
   </ng-template>
 </core-page-layout>

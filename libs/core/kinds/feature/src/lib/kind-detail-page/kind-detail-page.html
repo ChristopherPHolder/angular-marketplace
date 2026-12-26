@@ -57,12 +57,14 @@
           <core-moments [moments]="moments()" />
         </section>
       }
-      <core-kind-inspector
-        [kind]="kind"
-        [one]="shown"
-        [editable]="canEdit()"
-        (saved)="save($event)"
-      />
+      @if (open.isPrivate) {
+        <core-kind-inspector
+          [kind]="kind"
+          [one]="shown"
+          [editable]="canEdit()"
+          (saved)="save($event)"
+        />
+      }
     </ng-template>
     <ng-template [coreSlot]="factsSlot" use="default">
       @if (views.page?.facts; as facts) {

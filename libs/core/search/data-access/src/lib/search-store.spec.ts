@@ -76,6 +76,16 @@ describe(SearchStore, () => {
     expect(url()).toBe('/cheap?sort=rent');
   });
 
+  it('doesn’t mix up searches that always ask for something else', async () => {
+    const { harness, page } = await openSearch('/search', ResultsPage);
+    await expect.poll(() => page.store.result()?.total).toBe(3);
+
+    const cheap = await harness.navigateByUrl('/cheap', CheapPage);
+
+    expect(cheap.store.result()).toBeUndefined();
+    await expect.poll(() => cheap.store.result()?.total).toBe(2);
+  });
+
   it('shows more below what is there', async () => {
     const { store, api, url } = await openResults('/search?sort=rent');
     api.onGet('search', answerSearch(homes, { pageSize: 2 }));
@@ -143,6 +153,7 @@ describe(SearchStore, () => {
     const page = await harness.navigateByUrl(url, type);
     return {
       api,
+      harness,
       page,
       url: () => TestBed.inject(Router).url,
     };

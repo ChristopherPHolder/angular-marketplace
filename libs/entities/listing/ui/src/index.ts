@@ -10,6 +10,7 @@ export * from './lib/listing-overlay-card/listing-overlay-card';
 export * from './lib/listing-picture/listing-picture';
 export * from './lib/listing-pictures/listing-pictures';
 export * from './lib/listing-price-tag/listing-price-tag';
+export * from './lib/listing-results/listing-results';
 export * from './lib/listing-row/listing-row';
 export * from './lib/listing-sponsored-card/listing-sponsored-card';
 export * from './lib/listing-story/listing-story';

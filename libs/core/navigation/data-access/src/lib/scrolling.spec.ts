@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { Router, provideRouter, withInMemoryScrolling } from '@angular/router';
-import { provideAnchors } from './anchors';
+import { provideScrolling } from './scrolling';
 
-describe(provideAnchors, () => {
+describe(provideScrolling, () => {
   it('scrolls to the part of the page in the address, after the router did', async () => {
     const { router, readScrolled } = await startApp();
 
@@ -21,6 +21,27 @@ describe(provideAnchors, () => {
     await expect.poll(readScrolled).toHaveLength(1);
   });
 
+  it('shows another page from its top at once', async () => {
+    const { router, scrolledByRouter } = await startApp();
+    await router.navigateByUrl('/offers');
+    scrolledByRouter.mockClear();
+
+    await router.navigateByUrl('/offer');
+
+    // The router itself scrolls only a moment after this.
+    expect(scrolledByRouter).toHaveBeenCalledTimes(1);
+  });
+
+  it('stays where it is when only filters change', async () => {
+    const { router, scrolledByRouter } = await startApp();
+    await router.navigateByUrl('/offers');
+    scrolledByRouter.mockClear();
+
+    await router.navigateByUrl('/offers?color=red');
+
+    expect(scrolledByRouter).not.toHaveBeenCalled();
+  });
+
   /** A whole app, because the router only scrolls once one has started. */
   async function startApp() {
     const root = document.createElement('core-root');
@@ -32,7 +53,7 @@ describe(provideAnchors, () => {
           [{ path: '**', children: [] }],
           withInMemoryScrolling({ anchorScrolling: 'enabled' }),
         ),
-        provideAnchors(),
+        provideScrolling(),
       ],
     });
     const scrolled: string[] = [];
@@ -49,6 +70,7 @@ describe(provideAnchors, () => {
     return {
       router: app.injector.get(Router),
       readScrolled: () => scrolled,
+      scrolledByRouter: byRouter,
     };
   }
 });

@@ -1,11 +1,11 @@
 import { DOCUMENT, inject } from '@angular/core';
 import {
   Router,
-  UrlTree,
   ViewTransitionInfo,
   ViewTransitionsFeature,
   withViewTransitions,
 } from '@angular/router';
+import { changesPage } from '@marketplace/core/navigation/util';
 import { Interactions } from '@marketplace/core/interactions/util';
 import { changingPage } from '../changing-page';
 import { SharedPictures } from '../shared-picture/shared-picture';
@@ -37,12 +37,8 @@ function playPageTransition({ transition }: ViewTransitionInfo): void {
   const wantsLessMotion = view?.matchMedia?.(
     '(prefers-reduced-motion: reduce)',
   ).matches;
-  // Only filters or a tab changed: the page itself is still the same one.
-  const staysOnPage =
-    pathOf(navigation?.previousNavigation?.finalUrl) ===
-    pathOf(navigation?.finalUrl);
 
-  if (choice === 'nothing' || wantsLessMotion || staysOnPage) {
+  if (choice === 'nothing' || wantsLessMotion || !changesPage(navigation)) {
     transition.skipTransition();
     return;
   }
@@ -69,8 +65,4 @@ function playPageTransition({ transition }: ViewTransitionInfo): void {
     // Skipped, because the next page came in between.
     () => undefined,
   );
-}
-
-function pathOf(url: UrlTree | undefined): string | undefined {
-  return url?.toString().replace(/[?#].*/, '');
 }

@@ -66,7 +66,7 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 
 | Piece                                                       | Part of              | Domains |     Pages |   Widgets | Libraries |     Parts | Components |
 | ----------------------------------------------------------- | -------------------- | ------: | --------: | --------: | --------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying               |      10 |        16 |        23 |         1 |        62 |         41 |
+| [`discovery`](#discovery)                                   | Buying               |      10 |        16 |        23 |         1 |        63 |         42 |
 | [`search`](#search)                                         | Buying               |      11 |        13 |        28 |         1 |        58 |         52 |
 | [`listing`](#listing)                                       | Buying               |      12 |        14 |        30 |         1 |        66 |         73 |
 | [`purchase`](#purchase)                                     | Buying               |      12 |        20 |        22 |         1 |        58 |         40 |
@@ -140,7 +140,7 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | [`treasury`](#treasury)                                     | Running the company  |      12 |        60 |        36 |         1 |        25 |          0 |
 | [`field-service`](#field-service)                           | For everyone         |      12 |        60 |        36 |         1 |        25 |          0 |
 | [`records`](#records)                                       | Running a market     |      12 |       214 |         5 |         1 |        22 |          8 |
-| [Entities](connections.md#entities)                         |                      |         |           |           |       108 |       373 |        130 |
+| [Entities](connections.md#entities)                         |                      |         |           |           |       108 |       373 |        131 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |         |           |           |        17 |       170 |          0 |
 | [Core](core.md)                                             |                      |         |           |           |        41 |       130 |        206 |
 | [Fields](components.md#fields)                              |                      |         |           |           |         1 |        37 |        216 |
@@ -149,16 +149,16 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | Design system                                               |                      |         |           |           |         1 |        94 |        132 |
 | Toolkit                                                     |                      |         |           |           |         1 |        14 |          0 |
 | Shell                                                       |                      |         |           |           |         1 |        10 |         11 |
-| Server                                                      |                      |         |           |           |         1 |        35 |          0 |
-| **Total**                                                   |                      | **854** | **3,072** | **1,762** |   **309** | **3,519** |  **1,967** |
+| Server                                                      |                      |         |           |           |         1 |        36 |          0 |
+| **Total**                                                   |                      | **854** | **3,072** | **1,762** |   **309** | **3,521** |  **1,969** |
 
 | Type           | Parts | Holds                                                          |
 | -------------- | ----: | -------------------------------------------------------------- |
-| `feature`      |   199 | A page opened by a route, or a few that always change together |
+| `feature`      |   200 | A page opened by a route, or a few that always change together |
 | `widget`       |   421 | A self-contained piece that a layout can place on any page     |
 | `ui`           |   389 | Presentational components                                      |
 | `data-access`  |   977 | State and API calls                                            |
-| `testing`      |   191 | Fakes and sample data for the tests of other parts             |
+| `testing`      |   192 | Fakes and sample data for the tests of other parts             |
 | `shell`        |   830 | A domain's routes, and how the app gives them an address       |
 | `registration` |    76 | The names of what an area has, and where to load it            |
 | `util`         |   225 | Types and plain functions                                      |

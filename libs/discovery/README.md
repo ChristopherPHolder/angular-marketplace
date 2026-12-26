@@ -3,6 +3,7 @@
 One library with these parts. Import each by its own path, such as `@marketplace/discovery/categories/data-access`.
 
 - `categories/data-access`: Find something worth looking at (categories). Loads, keeps and changes it.
+- `categories/feature-category`: Find something worth looking at (categories). The "category" page.
 - `categories/feature-category-index`: Find something worth looking at (categories). The "category index" page.
 - `categories/feature-shell`: Find something worth looking at (categories). The routes.
 - `categories/testing`: Find something worth looking at (categories). Fakes and sample data for tests.
