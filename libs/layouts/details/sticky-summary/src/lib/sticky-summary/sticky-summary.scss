@@ -24,13 +24,14 @@ aside {
     display: contents;
   }
   .media {
+    /* From one edge of the window to the other. */
+    --radius-card: 0;
+    --media-edge: calc(var(--space) * 4);
+
     order: -1;
   }
   .summary {
-    position: sticky;
-    inset-block-start: var(--frame-top, 0px);
-    z-index: 2;
-    padding: calc(var(--space) * 3) calc(var(--space) * 4);
+    padding: calc(var(--space) * 4);
     border-block-end: 1px solid var(--color-border);
     background: var(--color-surface);
   }
@@ -50,6 +51,7 @@ aside {
       calc(var(--space) * 8);
   }
   .actions {
+    container: bar / inline-size;
     position: sticky;
     inset-block-end: var(--frame-bottom, 0px);
     z-index: 2;
@@ -59,8 +61,9 @@ aside {
         (var(--space) * 3) +
           var(--frame-safe-bottom, env(safe-area-inset-bottom))
       );
-    background: var(--color-primary);
-    color: var(--color-on-primary);
+    border-block-start: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-background) 88%, transparent);
+    backdrop-filter: blur(16px) saturate(1.5);
   }
 }
 

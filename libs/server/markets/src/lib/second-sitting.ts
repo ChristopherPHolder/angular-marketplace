@@ -121,7 +121,8 @@ export const secondSitting: MarketDefinition = {
         text: 'Tables, lamps and armchairs from people nearby, ready to be picked up.',
       }),
       [DETAILS]: {
-        template: 'compact',
+        template: 'two-columns',
+        options: { media: 'wide' },
         slots: {
           main: [
             section('stack', ['listing/details/description']),

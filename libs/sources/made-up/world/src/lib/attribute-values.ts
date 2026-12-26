@@ -24,6 +24,7 @@ export interface AboutListing {
 
 /** By what a number is called: from, to, and the steps it comes in. */
 const NUMBERS: readonly (readonly [RegExp, number, number, number?])[] = [
+  [/experience/, 1, 25],
   [/bath/, 1, 3],
   [/room|bed/, 1, 6],
   [/floor(?!.*(area|size|space))|storey|level/, 0, 9],
@@ -43,7 +44,6 @@ const NUMBERS: readonly (readonly [RegExp, number, number, number?])[] = [
   [/storage|memory|\bgb\b/, 64, 1_024, 64],
   [/age/, 1, 12],
   [/resolution|megapixel/, 12, 61],
-  [/experience/, 1, 25],
   [/edition|number of|pieces|quantity/, 1, 60],
 ];
 const UNITS: Readonly<Record<string, readonly [number, number, number?]>> = {

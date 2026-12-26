@@ -65,8 +65,7 @@ export const appLike: Preset = {
         },
       },
       [DETAILS]: {
-        template: 'compact',
-        options: { unfolded: true, thumbnail: 'medium' },
+        template: 'two-columns',
         slots: {
           media: [section('stack', ['listing/details/gallery'])],
           summary: [section('stack', ['listing/details/key-facts'])],

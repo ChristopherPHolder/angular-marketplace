@@ -48,7 +48,7 @@
       "dependsOn": ["build"],
       "executor": "nx:run-commands",
       "options": {
-        "command": "node --test apps/marketplace/browser-tests/start-pages.test.mjs"
+        "command": "node --test apps/marketplace/browser-tests/pages.test.mjs"
       }
     },
     "serve-ssr": {

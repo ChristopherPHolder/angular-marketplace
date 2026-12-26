@@ -21,8 +21,8 @@ const NEWS_LASTS = 7000;
 
 /**
  * A box with the price, how many, and a wide button. Or plain: only the last
- * two, for a page that says the rest right above. In a bar at the bottom of the
- * window that becomes one line, with the name and the price again.
+ * two, for a page that says the rest right above. In what a layout names a `bar`
+ * at the bottom of the window, either is one line with the name and the price.
  */
 @Component({
   selector: 'purchase-buy-box-stacked',
@@ -38,39 +38,30 @@ const NEWS_LASTS = 7000;
       background: var(--color-surface);
     }
     :host(.plain) {
-      display: var(--bar-row, grid);
-      align-items: center;
       padding: 0;
       border: 0;
       background: none;
     }
     .words {
-      display: var(--bar-only, none);
       flex: 1;
       min-inline-size: 0;
+      font-size: 1.5rem;
+    }
+    .words strong,
+    :host(.plain) .words {
+      display: none;
     }
     .words strong {
-      display: block;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    :host(.plain) .go {
-      flex: none;
-      inline-size: auto;
-    }
-    .price {
-      font-size: 1.5rem;
-    }
     .many {
-      display: var(--bar-rest, flex);
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: calc(var(--space) * 3);
       color: var(--color-text-muted);
-    }
-    .note {
-      display: var(--bar-rest, block);
     }
     .left {
       display: inline-grid;
@@ -85,7 +76,7 @@ const NEWS_LASTS = 7000;
       font-weight: 600;
     }
     .sold {
-      display: var(--bar-rest, flex);
+      display: flex;
       align-items: center;
       gap: calc(var(--space) * 1.5);
       color: var(--color-warning);
@@ -113,6 +104,33 @@ const NEWS_LASTS = 7000;
       color: var(--color-text-muted);
       font-size: 0.875rem;
       text-wrap: pretty;
+    }
+    @container bar (width > 0) {
+      :host,
+      :host(.plain) {
+        display: flex;
+        align-items: center;
+        padding: 0;
+        border: 0;
+        background: none;
+      }
+      .words,
+      :host(.plain) .words {
+        display: block;
+        font-size: inherit;
+      }
+      .words strong {
+        display: block;
+      }
+      .many,
+      .sold,
+      .note {
+        display: none;
+      }
+      .go {
+        flex: none;
+        inline-size: auto;
+      }
     }
   `,
   host: { '[class.plain]': 'plain()' },

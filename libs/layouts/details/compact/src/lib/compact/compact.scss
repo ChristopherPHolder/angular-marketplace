@@ -18,11 +18,12 @@
 .row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: calc(var(--space) * 3);
 }
 
 .media {
+  container: filled / size;
   flex: 0 0 var(--thumbnail);
   block-size: var(--thumbnail);
   overflow: hidden;
@@ -74,10 +75,8 @@ summary {
     padding: calc(var(--space) * 4) calc(var(--space) * 6);
   }
   .row {
-    position: sticky;
-    inset-block-start: var(--frame-top, 0px);
-    z-index: 2;
     flex-wrap: nowrap;
+    align-items: center;
     gap: calc(var(--space) * 5);
     padding: calc(var(--space) * 3);
     border: 1px solid var(--color-border);

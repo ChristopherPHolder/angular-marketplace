@@ -40,6 +40,7 @@
 }
 
 .media {
+  container: filled / size;
   display: grid;
   background: var(--color-surface);
   margin-block-start: calc(var(--frame-over, 0px) * -1);
@@ -83,7 +84,7 @@ h2 {
 
 @media (width < 48rem) {
   .media {
-    min-block-size: 80vw;
+    block-size: 80vw;
   }
   nav {
     position: sticky;
