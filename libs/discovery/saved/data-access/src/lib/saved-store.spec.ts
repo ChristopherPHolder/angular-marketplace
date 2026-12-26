@@ -69,6 +69,17 @@ describe(SavedStore, () => {
     expect(store.listingIds()).toEqual([]);
   });
 
+  it('keeps what a visitor asked for and had saved long ago', async () => {
+    const store = createStore();
+    store.toggle('demo:1');
+
+    await TestBed.runInInjectionContext(() =>
+      savedToggle({ listingId: 'demo:1', turnOn: 'yes' }),
+    );
+
+    expect(store.listingIds()).toEqual(['demo:1']);
+  });
+
   function createStore() {
     TestBed.configureTestingModule({
       providers: [

@@ -21,7 +21,7 @@ flowchart TB
     platform["<b>Running the platform</b><br/>developers<br/>platform<br/>integrations<br/>identity"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
   end
-  entities["<b>Entities</b><br/>listing, order, user, seller and 105 more"]
+  entities["<b>Entities</b><br/>listing, order, user, seller and 106 more"]
   core["<b>Core</b><br/>configuration, widgets, notifications and 38 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
@@ -67,7 +67,7 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | Piece                                                       | Part of              | Domains |     Pages |   Widgets | Libraries |     Parts | Components |
 | ----------------------------------------------------------- | -------------------- | ------: | --------: | --------: | --------: | --------: | ---------: |
 | [`discovery`](#discovery)                                   | Buying               |      10 |        16 |        27 |         1 |        68 |         50 |
-| [`search`](#search)                                         | Buying               |      11 |        13 |        29 |         1 |        59 |         53 |
+| [`search`](#search)                                         | Buying               |      11 |        12 |        29 |         1 |        63 |         55 |
 | [`listing`](#listing)                                       | Buying               |      12 |        14 |        34 |         1 |        70 |         86 |
 | [`purchase`](#purchase)                                     | Buying               |      12 |        21 |        22 |         1 |        70 |         53 |
 | [`orders`](#orders)                                         | Buying               |      11 |        20 |        12 |         1 |        78 |         92 |
@@ -140,9 +140,9 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | [`treasury`](#treasury)                                     | Running the company  |      12 |        60 |        36 |         1 |        25 |          0 |
 | [`field-service`](#field-service)                           | For everyone         |      12 |        60 |        36 |         1 |        25 |          0 |
 | [`records`](#records)                                       | Running a market     |      12 |       214 |         5 |         1 |        22 |          8 |
-| [Entities](connections.md#entities)                         |                      |         |           |           |       109 |       376 |        139 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |         |           |           |        17 |       171 |          0 |
-| [Core](core.md)                                             |                      |         |           |           |        41 |       130 |        210 |
+| [Entities](connections.md#entities)                         |                      |         |           |           |       110 |       379 |        139 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |         |           |           |        17 |       172 |          0 |
+| [Core](core.md)                                             |                      |         |           |           |        41 |       130 |        211 |
 | [Fields](components.md#fields)                              |                      |         |           |           |         1 |        37 |        216 |
 | [Layouts](layouts.md)                                       |                      |         |           |           |         1 |        62 |        118 |
 | [Interactions](layouts.md#interactions)                     |                      |         |           |           |         1 |        18 |          0 |
@@ -150,19 +150,19 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | Toolkit                                                     |                      |         |           |           |         1 |        14 |          0 |
 | Shell                                                       |                      |         |           |           |         1 |        11 |         13 |
 | Server                                                      |                      |         |           |           |         1 |        36 |          0 |
-| **Total**                                                   |                      | **854** | **3,071** | **1,771** |   **310** | **3,552** |  **2,022** |
+| **Total**                                                   |                      | **854** | **3,070** | **1,771** |   **311** | **3,560** |  **2,025** |
 
 | Type           | Parts | Holds                                                          |
 | -------------- | ----: | -------------------------------------------------------------- |
-| `feature`      |   210 | A page opened by a route, or a few that always change together |
+| `feature`      |   211 | A page opened by a route, or a few that always change together |
 | `widget`       |   430 | A self-contained piece that a layout can place on any page     |
-| `ui`           |   391 | Presentational components                                      |
-| `data-access`  |   978 | State and API calls                                            |
-| `testing`      |   194 | Fakes and sample data for the tests of other parts             |
+| `ui`           |   392 | Presentational components                                      |
+| `data-access`  |   979 | State and API calls                                            |
+| `testing`      |   195 | Fakes and sample data for the tests of other parts             |
 | `shell`        |   830 | A domain's routes, and how the app gives them an address       |
 | `registration` |    76 | The names of what an area has, and where to load it            |
-| `util`         |   231 | Types and plain functions                                      |
-| `server`       |   205 | Runs on the server only                                        |
+| `util`         |   234 | Types and plain functions                                      |
+| `server`       |   206 | Runs on the server only                                        |
 | `contract`     |     7 | What the app needs from a source, as an interface              |
 
 <!-- /size -->
@@ -203,7 +203,7 @@ Look for something specific, in whichever way suits. Every way of searching ends
 | `chat-search`    | Searching in a conversation.               | describe what you want                  | search chat                                                                                                                                    |
 | `guided-search`  | A few questions instead of a search field. | help me choose                          | finder teaser                                                                                                                                  |
 | `number-search`  | Finding one thing by its number.           | look up by number                       | number field                                                                                                                                   |
-| `saved-searches` | Searches that go on by themselves.         | saved searches, search alert            | save this search, new matches                                                                                                                  |
+| `saved-searches` | Searches that go on by themselves.         | saved searches                          | save this search, new matches                                                                                                                  |
 | `wanted`         | What people are looking for themselves.    | wanted ads, wanted ad, post a wanted ad | wanted card                                                                                                                                    |
 
 ### Listing

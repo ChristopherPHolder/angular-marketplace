@@ -228,7 +228,7 @@
         {
           "name": "saved-searches",
           "purpose": "Searches that go on by themselves.",
-          "pages": ["saved searches", "search alert"],
+          "pages": ["saved searches"],
           "widgets": ["save this search", "new matches"],
           "uses": ["query", "filters"],
           "access": "signed-in"
@@ -9840,6 +9840,7 @@
     "guide",
     "review",
     "comment",
+    "saved-search",
     "question",
     "booking",
     "offer",
@@ -10169,6 +10170,20 @@
       "toggles": true,
       "from": "search/results",
       "to": "discovery/saved"
+    },
+    {
+      "via": "action",
+      "name": "search.save",
+      "toggles": true,
+      "from": "search/results",
+      "to": "search/saved-searches"
+    },
+    {
+      "via": "action",
+      "name": "search.save",
+      "toggles": true,
+      "from": "discovery/categories",
+      "to": "search/saved-searches"
     },
     {
       "via": "action",
@@ -11409,6 +11424,7 @@
         "entities/guide",
         "entities/review",
         "entities/comment",
+        "entities/saved-search",
         "entities/question",
         "entities/booking",
         "entities/offer",

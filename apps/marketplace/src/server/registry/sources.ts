@@ -13,6 +13,7 @@ import { createDemoCollectionSource } from '@marketplace/sources/demo/collection
 import { createDemoGuideSource } from '@marketplace/sources/demo/guide';
 import { createDemoReviewSource } from '@marketplace/sources/demo/review';
 import { createDemoCommentSource } from '@marketplace/sources/demo/comment';
+import { createDemoSavedSearchSource } from '@marketplace/sources/demo/saved-search';
 import { createDemoQuestionSource } from '@marketplace/sources/demo/question';
 import { createDemoBookingSource } from '@marketplace/sources/demo/booking';
 import { createDemoOfferSource } from '@marketplace/sources/demo/offer';
@@ -192,6 +193,7 @@ export const sources: readonly PlannedSource[] = [
   { source: 'demo', kind: 'guide', create: createDemoGuideSource },
   { source: 'demo', kind: 'review', create: createDemoReviewSource },
   { source: 'demo', kind: 'comment', create: createDemoCommentSource },
+  { source: 'demo', kind: 'saved-search', create: createDemoSavedSearchSource },
   { source: 'demo', kind: 'question', create: createDemoQuestionSource },
   { source: 'demo', kind: 'booking', create: createDemoBookingSource },
   { source: 'demo', kind: 'offer', create: createDemoOfferSource },

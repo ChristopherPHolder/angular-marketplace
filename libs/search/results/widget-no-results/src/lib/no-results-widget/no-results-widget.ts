@@ -18,6 +18,7 @@ import { NoResultsView } from '../no-results-view/no-results-view';
     <search-no-results-view
       [options]="options"
       [query]="search.query()"
+      [asked]="search.asked()"
       [listings]="newest()"
       (cleared)="clear($event)"
       (restarted)="restart()"

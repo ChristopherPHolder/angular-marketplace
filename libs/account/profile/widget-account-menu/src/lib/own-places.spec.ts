@@ -10,7 +10,10 @@ describe(ownSections, () => {
       'My purchases',
       'Orders',
       'Invoices',
+      'My offers',
+      'My bids',
       'Favourites',
+      'Saved searches',
     ]);
   });
 

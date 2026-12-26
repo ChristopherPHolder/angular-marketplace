@@ -27,7 +27,9 @@ import {
   fromSearchParams,
   otherParams,
   pageCount,
+  readSearch,
   toSearchParams,
+  writtenSearch,
 } from '@marketplace/core/search/util';
 
 export interface SearchOptions {
@@ -149,6 +151,11 @@ export class SearchStore<T = unknown> implements SearchView<T> {
   private readonly always = computed(() => {
     const { always } = this.options;
     return alwaysAsked(typeof always === 'function' ? always() : always);
+  });
+  readonly asked = computed(() => {
+    const { text, filters } = this.query();
+    const always = readSearch(this.always());
+    return writtenSearch({ text, filters: { ...filters, ...always.filters } });
   });
   /** Everything that is asked for. Searches that differ in what is always asked are different ones. */
   private readonly name = computed(

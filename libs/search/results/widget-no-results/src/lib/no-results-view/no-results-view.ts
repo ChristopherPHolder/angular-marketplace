@@ -2,6 +2,7 @@ import { Component, computed, inject, input, output } from '@angular/core';
 import { isFilterSet } from '@marketplace/core/catalog/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { SaveSearch } from '@marketplace/core/search/ui';
 import { SearchQuery } from '@marketplace/core/search/util';
 import { Button } from '@marketplace/design-system/button';
 import { Chip, ChipGroup } from '@marketplace/design-system/chip';
@@ -15,7 +16,15 @@ const sentence = (name: string) => `${name[0].toUpperCase()}${name.slice(1)}`;
 /** What somebody asked for, piece by piece, to take away what is too much. */
 @Component({
   selector: 'search-no-results-view',
-  imports: [Button, Chip, ChipGroup, Icon, ListingMinimalCard, TextPipe],
+  imports: [
+    Button,
+    Chip,
+    ChipGroup,
+    Icon,
+    ListingMinimalCard,
+    SaveSearch,
+    TextPipe,
+  ],
   templateUrl: './no-results-view.html',
   styles: `
     ul {
@@ -58,6 +67,8 @@ const sentence = (name: string) => `${name[0].toUpperCase()}${name.slice(1)}`;
 export class NoResultsView {
   readonly options = input.required<NoResultsOptions>();
   readonly query = input.required<SearchQuery>();
+  /** The same in one line, to keep it. */
+  readonly asked = input.required<string>();
   readonly listings = input.required<readonly Listing[]>();
   readonly cleared = output<string>();
   readonly restarted = output<void>();

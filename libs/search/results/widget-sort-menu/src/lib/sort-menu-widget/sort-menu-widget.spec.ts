@@ -48,7 +48,7 @@ describe(SortMenuWidget, () => {
     mountSortMenu();
 
     await userEvent.selectOptions(
-      await screen.findByRole('combobox', { name: 'Order' }),
+      await screen.findByRole('combobox', { name: 'Sort by' }),
       'Cheapest first',
     );
 
@@ -60,7 +60,7 @@ describe(SortMenuWidget, () => {
     await TestBed.inject(Router).navigateByUrl('/?sort=-price');
 
     const menu = await screen.findByRole<HTMLSelectElement>('combobox', {
-      name: 'Order',
+      name: 'Sort by',
     });
     await expect
       .poll(() => menu.selectedOptions[0].textContent?.trim())
@@ -71,7 +71,7 @@ describe(SortMenuWidget, () => {
     mountSortMenu({ options: { oldest: true } });
 
     await userEvent.selectOptions(
-      await screen.findByRole('combobox', { name: 'Order' }),
+      await screen.findByRole('combobox', { name: 'Sort by' }),
       'Oldest first',
     );
 

@@ -4,12 +4,15 @@ import {
   Listing,
   LISTING_KIND,
   ListingDraft,
+  ListingStatus,
 } from '@marketplace/entities/listing/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
 import { ListingRecord, makeListings } from './make-listings';
+
+const NOT_SEEN_YET: readonly ListingStatus[] = ['draft', 'review'];
 
 /** Listings that live in memory. What people change stays until the server stops. */
 export function createDemoListingSource(
@@ -40,5 +43,10 @@ export function createDemoListingSource(
       id,
     }),
     settle,
+    // It is new from the moment everybody can see it, not since the first draft.
+    touch: (item, now, before) =>
+      item.status === 'live' && NOT_SEEN_YET.includes(before.status)
+        ? { ...item, publishedAt: now }
+        : item,
   });
 }

@@ -8,6 +8,8 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `filters/data-access`: Look for something specific, in whichever way suits (filters). Loads, keeps and changes it.
 - `filters/feature-shell`: Look for something specific, in whichever way suits (filters). The routes.
 - `filters/testing`: Look for something specific, in whichever way suits (filters). Fakes and sample data for tests.
+- `filters/ui`: Look for something specific, in whichever way suits (filters). How it looks.
+- `filters/util`: Look for something specific, in whichever way suits (filters). Types and plain functions.
 - `filters/widget-active-filters`: Look for something specific, in whichever way suits (filters). The "active filters" widget.
 - `filters/widget-filter-panel`: Look for something specific, in whichever way suits (filters). The "filter panel" widget.
 - `filters/widget-price-histogram`: Look for something specific, in whichever way suits (filters). The "price histogram" widget.
@@ -52,8 +54,10 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `results/widget-search-trail`: Look for something specific, in whichever way suits (results). The "search trail" widget.
 - `results/widget-sort-menu`: Look for something specific, in whichever way suits (results). The "sort menu" widget.
 - `saved-searches/data-access`: Look for something specific, in whichever way suits (saved searches). Loads, keeps and changes it.
+- `saved-searches/feature-saved-searches`: Look for something specific, in whichever way suits (saved searches). The "saved searches" page.
 - `saved-searches/feature-shell`: Look for something specific, in whichever way suits (saved searches). The routes.
 - `saved-searches/testing`: Look for something specific, in whichever way suits (saved searches). Fakes and sample data for tests.
+- `saved-searches/util`: Look for something specific, in whichever way suits (saved searches). Types and plain functions.
 - `saved-searches/widget-save-this-search`: Look for something specific, in whichever way suits (saved searches). The "save this search" widget.
 - `voice-search/data-access`: Look for something specific, in whichever way suits (voice search). Loads, keeps and changes it.
 - `voice-search/testing`: Look for something specific, in whichever way suits (voice search). Fakes and sample data for tests.

@@ -89,6 +89,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `reward`: Provides reward from demo. Runs on the server only.
 - `role`: Provides role from demo. Runs on the server only.
 - `route`: Provides route from demo. Runs on the server only.
+- `saved-search`: Provides saved search from demo. Runs on the server only.
 - `search`: Provides search from demo. Runs on the server only.
 - `season`: Provides season from demo. Runs on the server only.
 - `segment`: Provides segment from demo. Runs on the server only.

@@ -2,12 +2,12 @@
   @if (limits.min !== undefined && limits.max !== undefined) {
     {{
       '{from} to {to}'
-        | text: { from: (limits.min | number), to: (limits.max | number) }
+        | text: { from: amount(limits.min), to: amount(limits.max) }
     }}
   } @else if (limits.min !== undefined) {
-    {{ 'From {count}' | text: { count: (limits.min | number) } }}
+    {{ 'From {count}' | text: { count: amount(limits.min) } }}
   } @else {
-    {{ 'Up to {count}' | text: { count: (limits.max ?? 0 | number) } }}
+    {{ 'Up to {count}' | text: { count: amount(limits.max ?? 0) } }}
   }
   {{ filter().attribute?.unit }}
 } @else if (isYes()) {

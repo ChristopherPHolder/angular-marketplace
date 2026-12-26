@@ -4,6 +4,7 @@ import {
   injectSearch,
   provideSharedSearch,
 } from '@marketplace/core/search/data-access';
+import { SaveSearch } from '@marketplace/core/search/ui';
 import { shareWithPage } from '@marketplace/core/page-state/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
@@ -38,10 +39,10 @@ const LOOKS: readonly { readonly look: ResultLook; readonly label: string }[] =
     { look: 'list', label: 'List' },
   ];
 
-/** In which order the results come. */
+/** In which order the results come, and a way to keep the search. */
 @Component({
   selector: 'search-sort-menu-widget',
-  imports: [Button, Icon, NumberPipe, Select, TextPipe],
+  imports: [Button, Icon, NumberPipe, SaveSearch, Select, TextPipe],
   providers: [provideSharedSearch()],
   template: `<div class="row">
       <label>
@@ -56,6 +57,7 @@ const LOOKS: readonly { readonly look: ResultLook; readonly label: string }[] =
           }
         </select>
       </label>
+      <core-save-search smallOnPhones [search]="search.asked()" />
       @if (options.looks) {
         <div class="looks" role="group" [attr.aria-label]="'Show as' | text">
           @for (one of looks; track one.look) {

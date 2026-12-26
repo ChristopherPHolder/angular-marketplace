@@ -1,0 +1,51 @@
+<core-page-layout page="search/saved-searches/saved-searches">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Saved searches"
+      intro="We tell you when something new fits."
+    />
+    @if (work.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (mine(); as mine) {
+      <ul [coreMovingList]="mine">
+        @for (search of mine; track search.id) {
+          <li>
+            <search-saved-search-card
+              [search]="search"
+              [newest]="newest()[search.query]"
+              [busy]="work.isBusy()"
+              (opened)="look(search)"
+              (moved)="move(search, $event)"
+              (removed)="remove(search)"
+            />
+          </li>
+        }
+      </ul>
+      @if (!mine.length) {
+        <ds-empty-state
+          icon="bookmark"
+          [level]="2"
+          [heading]="'You haven’t saved a search yet' | text"
+        >
+          <p>
+            {{
+              'Look for something, narrow it down and press “Save this search”. From then on we look for you.'
+                | text
+            }}
+          </p>
+          <a dsButton coreMarketLink="search/results">{{
+            'Look around' | text
+          }}</a>
+        </ds-empty-state>
+      }
+    } @else if (searches.error()) {
+      <core-error-message
+        message="We couldn’t load your saved searches"
+        (retry)="searches.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

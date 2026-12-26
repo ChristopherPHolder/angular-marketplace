@@ -1,7 +1,7 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, booleanAttribute, computed, input } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { SearchCounts } from '@marketplace/core/search/ui';
+import { SaveSearch, SearchCounts } from '@marketplace/core/search/ui';
 import { SearchView } from '@marketplace/core/search/util';
 import {
   ListEmpty,
@@ -25,7 +25,7 @@ const ORDERS: readonly ListOrder[] = [
  * filters have a place of their own on a page: `<core-search-filters>`.
  *
  * ```html
- * <entity-listing-results [search]="search" />
+ * <entity-listing-results canSave [search]="search" />
  * ```
  */
 @Component({
@@ -37,6 +37,7 @@ const ORDERS: readonly ListOrder[] = [
     ListToolbar,
     ListingCollection,
     LoadingState,
+    SaveSearch,
     SearchCounts,
     TextPipe,
   ],
@@ -49,6 +50,8 @@ const ORDERS: readonly ListOrder[] = [
 })
 export class ListingResults {
   readonly search = input.required<SearchView<Listing>>();
+  /** Whether people can keep this search, to hear about new ones. */
+  readonly canSave = input(false, { transform: booleanAttribute });
 
   protected readonly orders = ORDERS;
   protected readonly query = computed(() => this.search().query());

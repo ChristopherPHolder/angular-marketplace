@@ -305,6 +305,9 @@
       ],
       "@marketplace/entities/role/*": ["./libs/entities/role/*/src/index.ts"],
       "@marketplace/entities/route/*": ["./libs/entities/route/*/src/index.ts"],
+      "@marketplace/entities/saved-search/*": [
+        "./libs/entities/saved-search/*/src/index.ts"
+      ],
       "@marketplace/entities/season/*": [
         "./libs/entities/season/*/src/index.ts"
       ],

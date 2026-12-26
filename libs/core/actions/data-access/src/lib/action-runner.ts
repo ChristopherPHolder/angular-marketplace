@@ -70,7 +70,11 @@ export class ActionRunner extends Actions {
         case 'unavailable':
           return;
         case 'sign-in':
-          return await this.signInFirst(action);
+          return await this.signInFirst(
+            definition.loadState
+              ? { name, params: { ...params, turnOn: 'yes' } }
+              : action,
+          );
         case 'ready': {
           this.track(action);
           const handle = await definition.load();

@@ -58,7 +58,6 @@ export const denseMarketplace: Preset = {
             section('stack', [
               'search/filters/price-histogram',
               'search/filters/filter-panel',
-              'search/saved-searches/save-this-search',
             ]),
           ],
           main: [

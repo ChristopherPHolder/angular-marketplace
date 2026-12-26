@@ -1,31 +1,22 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Field } from '@marketplace/core/catalog/ui';
-import { FilterValue, RangeFilter } from '@marketplace/core/catalog/util';
-import {
-  AttributeDefinition,
-  MarketStore,
-} from '@marketplace/core/configuration/util';
-import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-
-/** One thing the results are narrowed down by. */
-export interface ActiveFilter {
-  readonly name: string;
-  readonly label: string;
-  readonly value: FilterValue;
-  /** What the catalog says about it. Prices and the like are no attributes. */
-  readonly attribute?: AttributeDefinition;
-}
+import { RangeFilter } from '@marketplace/core/catalog/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
+import { TextPipe } from '@marketplace/core/localization/ui';
+import { Texts } from '@marketplace/core/localization/util';
+import { ActiveFilter } from '@marketplace/search/filters/util';
 
 /** What somebody asked for, in words. */
 @Component({
   selector: 'search-active-filter-value',
-  imports: [Field, NumberPipe, TextPipe],
+  imports: [Field, TextPipe],
   templateUrl: './active-filter-value.html',
 })
 export class ActiveFilterValue {
   readonly filter = input.required<ActiveFilter>();
 
   private readonly market = inject(MarketStore);
+  private readonly texts = inject(Texts);
   protected readonly catalog = computed(
     () => this.market.configuration().catalog,
   );
@@ -40,4 +31,11 @@ export class ActiveFilterValue {
       ? (value as RangeFilter)
       : undefined;
   });
+
+  protected amount(value: number): string {
+    return this.texts.amount(
+      value,
+      this.filter().name === 'price' ? 'money' : '',
+    );
+  }
 }
