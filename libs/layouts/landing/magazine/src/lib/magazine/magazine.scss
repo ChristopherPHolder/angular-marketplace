@@ -50,13 +50,13 @@ footer {
   }
   .spread {
     display: grid;
-    grid-template: auto 1fr / minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .cover {
     --hero-height: min(72dvh, 760px);
   }
   .stories {
-    grid-area: 1 / 2 / span 2;
+    grid-area: 1 / 2;
     align-self: start;
     inline-size: clamp(15rem, 27vw, 24rem);
     margin-inline-start: calc(var(--space) * 8);
@@ -65,8 +65,7 @@ footer {
     .spread {
       grid-template-columns: auto minmax(0, 1fr);
     }
-    .cover,
-    .main {
+    .cover {
       grid-column: 2;
     }
     .stories {
@@ -79,6 +78,7 @@ footer {
     border-block-start: calc(var(--space) * 1.5) solid var(--color-text);
   }
   .main {
+    grid-column: 1 / -1;
     margin-block-start: calc(var(--space) * 12);
     padding-block-start: calc(var(--space) * 12);
     border-block-start: 4px double var(--color-text);

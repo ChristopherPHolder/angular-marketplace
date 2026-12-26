@@ -34,7 +34,10 @@ export function makeGuides(demo: DemoStart, chance: Chance): readonly Guide[] {
       body: guideBlocks(guide, cover),
       authorName: personName(chance.pick([3, 27, 54])),
       minutes: chance.between(2, 14),
-      startsAt: isEvent ? demo.at(chance.between(2, 80)) : undefined,
+      // People go out after work.
+      startsAt: isEvent
+        ? demo.atHour(17 + (number % 4), chance.between(2, 80))
+        : undefined,
       views: Math.round(chance.mostlyLow(30, 9_000)),
       publishedAt:
         status === 'draft' ? undefined : demo.at(-chance.mostlyLow(1, 300)),

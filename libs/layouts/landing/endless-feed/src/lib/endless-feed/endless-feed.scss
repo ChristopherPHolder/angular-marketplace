@@ -74,12 +74,6 @@ footer {
       minmax(0, 620px) minmax(150px, 1fr);
     gap: 0 calc(var(--space) * 8);
   }
-  :host([data-width='wide']) {
-    grid-template-columns: minmax(150px, 220px) minmax(0, 1000px) minmax(
-        150px,
-        220px
-      );
-  }
   .hero {
     grid-area: hero;
     padding-block-end: calc(var(--space) * 6);
@@ -105,5 +99,23 @@ footer {
     grid-area: end;
     justify-items: start;
     gap: calc(var(--space) * 4);
+  }
+}
+
+/* With room to use, one side is enough: what comes with the feed is at its end. */
+@media (width >= 75rem) {
+  :host([data-width='wide']) {
+    grid-template:
+      'hero hero' auto 'feed extra' 1fr / minmax(0, 1120px)
+      220px;
+
+    .extra {
+      justify-self: stretch;
+    }
+    .end {
+      grid-area: extra;
+      inset-block: auto calc(var(--space) * 6);
+      align-self: end;
+    }
   }
 }

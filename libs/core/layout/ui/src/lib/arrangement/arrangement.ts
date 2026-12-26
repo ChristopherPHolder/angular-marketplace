@@ -18,7 +18,7 @@ import { Each } from '../each/each';
  * - `mosaic`: tiles of different sizes, the first one large
  * - `masonry`: columns without gaps, for pictures of every shape
  * - `wall`: edge to edge
- * - `rows`: below each other, with a line between them
+ * - `rows`: below each other, for rows that draw the line below them
  * - `carousel`: on to the side, a few at a time
  */
 export type ArrangementName =
