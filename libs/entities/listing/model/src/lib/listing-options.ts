@@ -34,7 +34,7 @@ export const LISTING_STATUSES = [
     value: 'reserved',
     label: 'Reserved',
     tone: 'warning',
-    next: ['live', 'sold', 'rejected'],
+    next: ['live', 'sold', 'expired', 'rejected'],
     isOpen: true,
   },
   {

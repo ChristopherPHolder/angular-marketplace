@@ -10,7 +10,6 @@ Even with `DATA_FILE`, the server forgets what the stand-ins of outside systems 
 
 - Later e-mails about what somebody bought as a guest carry no link to it. Only the first one does.
 - Nobody really takes the money: a card is paid at once, and a bank transfer waits until the seller says it is there.
-- Whoever wins an auction and never pays isn't reminded. The lot stays reserved until the seller puts it back.
 - The demo's auctions all end within two weeks of its start. After that, only new lots can be bid on.
 - A guest who writes to a seller gets no e-mail with the answer. The seller sees the address and the phone number in the conversation, and answers there.
 - Prices in several currencies (`selling.currencies`) aren't converted: a search by price and its order compare the numbers.

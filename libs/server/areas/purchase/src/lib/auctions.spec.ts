@@ -6,6 +6,8 @@ import type { Listing } from '@marketplace/entities/listing/model';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { AreaMarkets } from '@marketplace/server/plugins';
 import { createPluginServer } from '@marketplace/server/testing';
+import { memoryStorage } from '@marketplace/toolkit/storage';
+import { lookAfterWinners } from './auction-winners';
 import { endAuctions } from './auctions';
 import { purchaseServer } from './purchase-server';
 
@@ -36,6 +38,7 @@ const bid = (
     bidderId: `demo:${who}`,
     listingId: 'demo:lot',
     amount: euros(amount),
+    endsAt: EARLIER,
   });
 
 describe('an auction whose time is up', () => {
@@ -102,6 +105,47 @@ describe('an auction whose time is up', () => {
   });
 });
 
+describe('a winner who doesn’t pay', () => {
+  const reserved = lot({ status: 'reserved' });
+  const bids = [
+    bid('demo:1', 'cleo', 60, 'lost'),
+    bid('demo:2', 'dora', 70, 'lost'),
+    bid('demo:3', 'cleo', 80, 'lost'),
+    bid('demo:4', 'ada', 90, 'won'),
+  ];
+
+  it('is reminded once, while there is still time', async () => {
+    const { lookAfter, statuses, told } = await open([reserved], bids);
+
+    await lookAfter(1);
+    expect(told).toEqual([]);
+    await lookAfter(3);
+    await lookAfter(4);
+
+    expect(told).toEqual([{ to: 'demo:ada', topic: 'auction.won' }]);
+    expect(await statuses('bid')).toEqual(['lost', 'lost', 'lost', 'won']);
+  });
+
+  it('loses it to whoever bid second, who has one chance as well', async () => {
+    const { lookAfter, statuses, told } = await open([reserved], bids);
+
+    await lookAfter(6);
+
+    expect(await statuses('bid')).toEqual(['lost', 'lost', 'won', 'lost']);
+    expect(await statuses('listing')).toEqual(['reserved']);
+    expect(told).toEqual([
+      { to: 'demo:ada', topic: 'auction.lost' },
+      { to: 'demo:cleo', topic: 'auction.won' },
+      { to: 'demo:ben', topic: 'auction.ended' },
+    ]);
+
+    await lookAfter(6);
+
+    expect(await statuses('bid')).toEqual(['lost', 'lost', 'lost', 'lost']);
+    expect(await statuses('listing')).toEqual(['expired']);
+  });
+});
+
 describe('a new bid', () => {
   it.each([
     ['after the end', { endsAt: EARLIER }, 'ada', 409],
@@ -128,8 +172,24 @@ async function open(listing: readonly Listing[], bids: readonly Bid[]) {
     },
     configuration: { modules: ['purchase/auctions'] },
   });
+  const chances = memoryStorage().records<{ since: string }>('chances');
   return {
     ...server,
+    /** As if whoever can pay now had been waiting for so long. */
+    lookAfter: async (days: number) => {
+      const winner = (await server.run(server.data.all('bid'))).find(
+        ({ status }) => status === 'won',
+      );
+      const since = new Date(Date.now() - days * 86_400_000).toISOString();
+      const id = String(winner?.id);
+      chances.set(id, { ...chances.get(id), since });
+      await server.run(
+        Effect.gen(function* () {
+          const markets = yield* AreaMarkets;
+          yield* lookAfterWinners(yield* markets.named('sneakers'), chances);
+        }),
+      );
+    },
     end: () =>
       server.run(
         Effect.gen(function* () {

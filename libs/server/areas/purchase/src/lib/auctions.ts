@@ -8,6 +8,12 @@ import {
   beforeChanges,
   lookAfterMarkets,
 } from '@marketplace/server/plugins';
+import {
+  KEPT_DAYS,
+  auctionWinners,
+  tellSeller,
+  tellWhoCanPay,
+} from './auction-winners';
 
 /** People look at the clock while it runs out, so it can't take long. */
 const EVERY = '5 seconds';
@@ -63,18 +69,12 @@ const tellEverybody = Effect.fnUntraced(function* (
 ) {
   const values = { title };
   if (highest) {
-    yield* people.tell(highest.bidderId, {
-      topic: 'auction.won',
-      text: 'You won: {title}. Pay now, and it is yours.',
-      values,
-      tone: 'success',
-      about: highest.id,
-      action: {
-        label: 'Pay now',
-        name: 'checkout.start',
-        params: { bidId: highest.id },
-      },
-    });
+    yield* tellWhoCanPay(
+      people,
+      highest,
+      'You won: {title}. Pay within {days} days, and it is yours.',
+      { title, days: KEPT_DAYS },
+    );
   }
   const others = new Set(bids.map(({ bidderId }) => bidderId));
   others.delete(highest?.bidderId ?? '');
@@ -85,15 +85,14 @@ const tellEverybody = Effect.fnUntraced(function* (
       values,
     });
   }
-  const [seller] = yield* data.find('seller', [sellerId]);
-  if (typeof seller?.['userId'] !== 'string') return;
-  yield* people.tell(seller['userId'], {
-    topic: 'auction.ended',
-    text: highest
+  yield* tellSeller(
+    { data, people },
+    sellerId,
+    highest
       ? 'Your auction is over, and the winner can pay: {title}'
       : 'Nobody bid on this one: {title}. Try again with a lower price.',
     values,
-  });
+  );
 });
 
 /** A page that was open for a while still has the button. */
@@ -114,7 +113,8 @@ const checkBid = Effect.fnUntraced(function* (
 });
 
 /** What happens to auctions without anybody pressing a button, and what can't. */
-export const auctions = Layer.merge(
+export const auctions = Layer.mergeAll(
   lookAfterMarkets({ every: EVERY, what: 'auctions', look: endAuctions }),
+  auctionWinners,
   beforeChanges('bid', checkBid),
 );
