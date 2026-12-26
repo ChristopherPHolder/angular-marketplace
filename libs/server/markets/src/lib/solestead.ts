@@ -47,9 +47,8 @@ export const solestead: MarketDefinition = {
       'radius-button': '999px',
       'radius-card': '24px',
       shadow: '0 24px 60px -24px rgb(17 17 19 / 28%)',
-      'font-body': 'Archivo, "Helvetica Neue", Arial, sans-serif',
-      'font-heading':
-        '"Archivo Wide", Archivo, "Helvetica Neue", Arial, sans-serif',
+      'font-body': 'Archivo, "Archivo Stand-in", sans-serif',
+      'font-heading': '"Archivo Wide", "Archivo Wide Stand-in", sans-serif',
       motion: '320ms',
     },
     frameOptions: { width: 'full', header: 'clear', footer: 'dark' },
