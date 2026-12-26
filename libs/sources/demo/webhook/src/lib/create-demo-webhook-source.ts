@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Webhook,
@@ -29,12 +29,12 @@ export function createDemoWebhookSource(
   return demoSource<Webhook, WebhookDraft, WebhookRecord>({
     kind: WEBHOOK_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'active',
       secretHint: 'whs_…',
       failuresInARow: 0,
       successRate: 100,
-      createdAt: demo.at(0),
+      createdAt: now,
       ...draft,
       id,
     }),

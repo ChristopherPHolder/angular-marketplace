@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   API_KEY_KIND,
@@ -29,15 +29,15 @@ export function createDemoApiKeySource(
   return demoSource<ApiKey, ApiKeyDraft, ApiKeyRecord>({
     kind: API_KEY_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'active',
       hint: `mk_${draft.mode}_…`,
       requests: 0,
-      createdAt: demo.at(0),
+      createdAt: now,
       ...draft,
       id,
     }),
     settle,
-    problem: (after) => apiKeyProblem(after, demo.now()),
+    problem: (after, _before, now) => apiKeyProblem(after, new Date(now)),
   });
 }

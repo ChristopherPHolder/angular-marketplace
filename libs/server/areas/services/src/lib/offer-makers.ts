@@ -1,19 +1,24 @@
+import { Effect, Schema, SchemaGetter } from 'effect';
 import type { Listing } from '@marketplace/entities/listing/model';
 import type { QuoteDraft } from '@marketplace/entities/quote/model';
-import { HttpError } from '@marketplace/server/http';
+import {
+  Invalid,
+  anyFields,
+  numberBetween,
+  oneOf,
+  textUpTo,
+} from '@marketplace/server/http';
 import {
   EXAMPLE_LENDERS,
   costOf,
   fitOf,
   fitWish,
   planLoan,
-  toRepaymentWay,
 } from '@marketplace/services/finance/util';
 import {
   COVERS,
   EXCESSES,
   INSURED_KINDS,
-  InsuranceChoice,
   WORTHS,
   priceOfCover,
 } from '@marketplace/services/insurance/util';
@@ -23,7 +28,6 @@ import {
 } from '@marketplace/services/paperwork/util';
 import {
   CARRIAGE_SERVICES,
-  TransportChoice,
   carriageService,
   priceOfTransport,
   readPlace,
@@ -43,59 +47,56 @@ export interface OfferContext {
   readonly listing: Listing | undefined;
 }
 
-interface OfferMaker {
-  /** JSON schema of what somebody chose. Nothing else gets through. */
-  readonly choice: object;
-  readonly make: (choice: Choice, context: OfferContext) => MadeOffer;
+export interface OfferMaker<Chosen> {
+  /** What somebody chose. Nothing else gets through. */
+  readonly choice: Schema.Codec<Chosen, unknown>;
+  readonly make: (
+    choice: Chosen,
+    context: OfferContext,
+  ) => Effect.Effect<MadeOffer, Invalid>;
 }
 
-const oneOf = (values: readonly (string | number)[]) => ({ enum: values });
-const amount = (minimum: number, maximum: number) => ({
-  type: 'number',
-  minimum,
-  maximum,
-});
-const yesNo = { type: 'boolean' };
-const place = { type: 'string', maxLength: 200 };
-const choiceOf = (properties: object) => ({
-  type: 'object',
-  required: Object.keys(properties),
-  properties,
-  additionalProperties: false,
-});
+const offerMaker = <Chosen extends Choice>(maker: OfferMaker<Chosen>) => maker;
+
+const place = textUpTo(200);
+/** There is nothing to choose, and whatever somebody sends stays out. */
+const nothing = anyFields.pipe(
+  Schema.decodeTo(Schema.Struct({}), {
+    decode: SchemaGetter.transform(() => ({})),
+    encode: SchemaGetter.transform(() => ({})),
+  }),
+);
 
 /**
  * Who answers when somebody asks for an offer, and with what. The prices are
  * worked out here again, from what was chosen: a browser can say anything. A
  * client puts their own banks and insurers in their place.
  */
-export const OFFER_MAKERS: Readonly<Record<string, OfferMaker>> = {
-  loan: {
-    choice: choiceOf({
-      price: amount(1, 10_000_000),
-      down: amount(0, 10_000_000),
-      months: amount(1, 600),
+export const OFFER_MAKERS = {
+  loan: offerMaker({
+    choice: Schema.Struct({
+      price: numberBetween(1, 10_000_000),
+      down: numberBetween(0, 10_000_000),
+      months: numberBetween(1, 600),
       lender: oneOf(['', ...EXAMPLE_LENDERS.map(({ name }) => name)]),
       way: oneOf(['equal', 'falling', 'last-large']),
-      extra: amount(0, 100_000),
-      income: amount(0, 1_000_000),
-      costs: amount(0, 1_000_000),
-      loans: amount(0, 1_000_000),
+      extra: numberBetween(0, 100_000),
+      income: numberBetween(0, 1_000_000),
+      costs: numberBetween(0, 1_000_000),
+      loans: numberBetween(0, 1_000_000),
     }),
-    make(choice, { money }) {
-      const wish = choice as unknown as Parameters<typeof planLoan>[0];
+    make: Effect.fnUntraced(function* (choice, { money }) {
       const { chosen, loan, payments } = planLoan({
-        ...fitWish(wish),
-        lender: wish.lender,
-        way: toRepaymentWay(wish.way),
-        extra: wish.extra,
+        ...choice,
+        ...fitWish(choice),
       });
       if (!chosen) {
-        throw new HttpError(422, 'Nobody lends this much for that long');
+        return yield* new Invalid({
+          message: 'Nobody lends this much for that long',
+        });
       }
       const { monthly, total } = costOf(payments);
-      const household = choice as unknown as Parameters<typeof fitOf>[1];
-      const isTooMuch = fitOf(monthly, household) === 'too-much';
+      const isTooMuch = fitOf(monthly, choice) === 'too-much';
       return {
         status: isTooMuch ? 'declined' : 'offered',
         title: 'Loan',
@@ -109,21 +110,19 @@ export const OFFER_MAKERS: Readonly<Record<string, OfferMaker>> = {
           ? 'After this payment, almost nothing would be left of your month.'
           : 'The bank looks at your last three payslips before it pays.',
       };
-    },
-  },
-  insurance: {
-    choice: choiceOf({
+    }),
+  }),
+  insurance: offerMaker({
+    choice: Schema.Struct({
       cover: oneOf(COVERS.map(({ name }) => name)),
       kind: oneOf(INSURED_KINDS.map(({ value }) => value)),
-      worth: amount(WORTHS.from, WORTHS.to),
-      claims: amount(0, 20),
+      worth: numberBetween(WORTHS.from, WORTHS.to),
+      claims: numberBetween(0, 20),
       excess: oneOf(EXCESSES.map((excess) => excess.amount)),
     }),
-    make(choice, { money }) {
-      const { cover, monthly, yearly } = priceOfCover(
-        choice as unknown as InsuranceChoice,
-      );
-      return {
+    make: (choice, { money }) => {
+      const { cover, monthly, yearly } = priceOfCover(choice);
+      return Effect.succeed({
         status: 'offered',
         title: `${cover.name} cover`,
         provider: 'Calm Cover',
@@ -131,35 +130,38 @@ export const OFFER_MAKERS: Readonly<Record<string, OfferMaker>> = {
         monthly: money(monthly),
         months: 12,
         includes: cover.includes,
-        conditions: choice['excess']
+        conditions: choice.excess
           ? 'You pay the first part of every damage yourself.'
           : undefined,
-      };
+      });
     },
-  },
-  transport: {
-    choice: {
-      ...choiceOf({
-        from: place,
-        to: place,
-        kilograms: amount(1, 40_000),
-        canRoll: yesNo,
-        hasStairs: yesNo,
-        service: oneOf(CARRIAGE_SERVICES.map(({ id }) => id)),
-        day: { type: 'string', pattern: '^(\\d{4}-\\d{2}-\\d{2})?$' },
-      }),
-    },
-    make(choice, { money }) {
-      const from = readPlace(String(choice['from']));
-      const to = readPlace(String(choice['to']));
-      if (!from || !to) throw new HttpError(422, 'We can’t find this place');
-      const wanted = { ...choice, from, to } as unknown as TransportChoice;
-      const price = priceOfTransport(wanted);
-      if (!price) throw new HttpError(422, 'This is too heavy for the road');
-      const { canRoll, hasStairs } = wanted;
+  }),
+  transport: offerMaker({
+    choice: Schema.Struct({
+      from: place,
+      to: place,
+      kilograms: numberBetween(1, 40_000),
+      canRoll: Schema.Boolean,
+      hasStairs: Schema.Boolean,
+      service: oneOf(CARRIAGE_SERVICES.map(({ id }) => id)),
+      day: Schema.String.check(Schema.isPattern(/^(\d{4}-\d{2}-\d{2})?$/)),
+    }),
+    make: Effect.fnUntraced(function* (choice, { money }) {
+      const from = readPlace(choice.from);
+      const to = readPlace(choice.to);
+      if (!from || !to) {
+        return yield* new Invalid({ message: 'We can’t find this place' });
+      }
+      const price = priceOfTransport({ ...choice, from, to });
+      if (!price) {
+        return yield* new Invalid({
+          message: 'This is too heavy for the road',
+        });
+      }
+      const { canRoll, hasStairs, service } = choice;
       return {
         status: 'offered',
-        title: carriageService(wanted.service).name,
+        title: carriageService(service).name,
         provider: 'Heavy Haul',
         total: money(price.total),
         includes: [
@@ -169,29 +171,30 @@ export const OFFER_MAKERS: Readonly<Record<string, OfferMaker>> = {
           ...(hasStairs ? ['Up and down the stairs'] : []),
         ],
       };
-    },
-  },
-  valuation: {
-    choice: choiceOf({}),
-    make: (_, { money }) => ({
-      status: 'offered',
-      title: 'An expert has a look',
-      provider: 'Quillstone Values',
-      total: money(49),
-      includes: ['A visit or a video call', 'A signed paper with the value'],
     }),
-  },
-  paperwork: {
-    choice: choiceOf({ job: oneOf(PAPERWORK_JOBS.map(({ id }) => id)) }),
-    make(choice, { money }) {
-      const job = paperworkJob(String(choice['job']));
-      return {
+  }),
+  valuation: offerMaker({
+    choice: nothing,
+    make: (_, { money }) =>
+      Effect.succeed({
+        status: 'offered',
+        title: 'An expert has a look',
+        provider: 'Quillstone Values',
+        total: money(49),
+        includes: ['A visit or a video call', 'A signed paper with the value'],
+      }),
+  }),
+  paperwork: offerMaker({
+    choice: Schema.Struct({ job: oneOf(PAPERWORK_JOBS.map(({ id }) => id)) }),
+    make: (choice, { money }) => {
+      const job = paperworkJob(choice.job);
+      return Effect.succeed({
         status: 'offered',
         title: job.name,
         provider: 'Marrowby Desk',
         total: money(job.price),
         includes: ['Every form filled in', 'The fees of the office'],
-      };
+      });
     },
-  },
+  }),
 };

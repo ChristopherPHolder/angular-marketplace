@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Notification,
@@ -18,19 +18,19 @@ export function createDemoNotificationSource(
 ): DataSource<Notification, NotificationDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: NotificationRecord): Notification => ({
+  const settle = (item: NotificationRecord, now: string): Notification => ({
     ...item,
     recipientName: demo.nameOf('user', item.recipientId),
-    readAt: item.readAt ?? (item.status === 'read' ? demo.at(0) : undefined),
+    readAt: item.readAt ?? (item.status === 'read' ? now : undefined),
   });
   const table = demo.tableOf(NOTIFICATION_KIND, makeNotifications, settle);
 
   return demoSource<Notification, NotificationDraft, NotificationRecord>({
     kind: NOTIFICATION_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'unread',
-      sentAt: demo.at(0),
+      sentAt: now,
       ...draft,
       id,
     }),

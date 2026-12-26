@@ -1,5 +1,9 @@
-import { ApiError } from '@marketplace/core/api/util';
-import { ProviderAccount } from '@marketplace/core/sources/util';
+import { Effect } from 'effect';
+import {
+  ProviderAccount,
+  SourceError,
+  SourceUnavailable,
+} from '@marketplace/core/sources/util';
 import type {
   DataWarehouseRecords,
   DataWarehouseResource,
@@ -24,8 +28,8 @@ export class DataWarehouseAccount extends ProviderAccount {
   readonly provider = 'data warehouse';
   protected readonly address = 'https://warehouse.invalid/v1';
 
-  protected headersOf() {
-    return { Authorization: `Bearer ${this.reach.key}` };
+  protected headersOf(key: string) {
+    return { Authorization: `Bearer ${key}` };
   }
 
   protected reasonIn({ reason }: { reason?: string }) {
@@ -33,51 +37,52 @@ export class DataWarehouseAccount extends ProviderAccount {
   }
 
   /** Everything of one kind, however many pages that takes. */
-  async all<R extends DataWarehouseResource>(
+  all<R extends DataWarehouseResource>(
     resource: R,
-  ): Promise<readonly DataWarehouseRecords[R][]> {
-    return this.query<R>(`select * from ${resource}`);
+  ): Effect.Effect<readonly DataWarehouseRecords[R][], SourceError> {
+    return this.query(`select * from ${resource}`);
   }
 
-  async one<R extends DataWarehouseResource>(
+  one<R extends DataWarehouseResource>(
     resource: R,
     id: string,
-  ): Promise<DataWarehouseRecords[R] | undefined> {
-    const [found] = await this.query<R>(
-      `select * from ${resource} where id = :id`,
-      { id },
+  ): Effect.Effect<DataWarehouseRecords[R] | undefined, SourceError> {
+    return Effect.map(
+      this.query<DataWarehouseRecords[R]>(
+        `select * from ${resource} where id = :id`,
+        { id },
+      ),
+      ([found]) => found,
     );
-    return found;
   }
 
-  private async query<R extends DataWarehouseResource>(
+  private readonly query = Effect.fnUntraced(function* <Row>(
+    this: DataWarehouseAccount,
     statement: string,
     parameters: Readonly<Record<string, string>> = {},
-  ): Promise<readonly DataWarehouseRecords[R][]> {
-    const asked = await this.send('POST', `/${this.market}/jobs`, {
-      statement,
-      parameters,
-    });
-    let job = (await asked.json()) as Job;
+  ): Effect.fn.Return<readonly Row[], SourceError> {
+    const jobs = `/${this.market}/jobs`;
+    let job = yield* this.ask<Job>('POST', jobs, { statement, parameters });
     for (let looks = 0; job.state === 'RUNNING'; looks++) {
-      if (looks === MOST_LOOKS)
-        throw new ApiError(
-          503,
-          'Counting takes longer than anybody would wait',
-        );
-      await this.reach.wait(FIRST_LOOK * 2 ** looks);
-      job = (await (
-        await this.send('GET', `/${this.market}/jobs/${job.id}`)
-      ).json()) as Job;
+      if (looks === MOST_LOOKS) {
+        return yield* new SourceUnavailable({
+          message: 'Counting takes longer than anybody would wait',
+        });
+      }
+      yield* Effect.sleep(FIRST_LOOK * 2 ** looks);
+      job = yield* this.ask<Job>('GET', `${jobs}/${job.id}`);
     }
-    if (job.state === 'FAILED')
-      throw new ApiError(502, 'The data warehouse could not answer');
+    if (job.state === 'FAILED') {
+      return yield* new SourceUnavailable({
+        message: 'The data warehouse could not answer',
+      });
+    }
     const { columns = [], rows = [] } = job;
     return rows.map(
       (row) =>
         Object.fromEntries(
           columns.map((column, index) => [column, row[index]]),
-        ) as unknown as DataWarehouseRecords[R],
+        ) as Row,
     );
-  }
+  });
 }

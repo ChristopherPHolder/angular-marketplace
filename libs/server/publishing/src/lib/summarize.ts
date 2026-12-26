@@ -1,22 +1,18 @@
+import { Effect, Schema } from 'effect';
 import { OpenMarket } from '@marketplace/server/open-market';
 
-const text = { type: 'string' } as const;
-
-export const summary = {
-  type: 'object',
-  properties: {
-    market: text,
-    name: text,
-    description: text,
-    preset: text,
-    language: text,
-    theme: { type: 'object', additionalProperties: text },
-  },
-} as const;
+export const Summary = Schema.Struct({
+  market: Schema.String,
+  name: Schema.String,
+  description: Schema.String,
+  preset: Schema.String,
+  language: Schema.String,
+  theme: Schema.Record(Schema.String, Schema.String),
+});
 
 /** What the start page shows about a market. */
-export function summarize({ definition, configuration }: OpenMarket) {
-  const { market, name, language, theme } = configuration;
-  const { description, preset } = definition;
-  return { market, name, description, preset: preset.name, language, theme };
-}
+export const summarize = ({ definition, configuration }: OpenMarket) =>
+  Effect.map(configuration, ({ market, name, language, theme }) => {
+    const { description, preset } = definition;
+    return { market, name, description, preset: preset.name, language, theme };
+  });

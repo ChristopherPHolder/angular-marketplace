@@ -27,9 +27,9 @@ export class PaymentProviderAccount extends ProviderRecords<
   protected readonly firstPage = 'limit=100';
   protected override readonly changesWith = 'POST';
 
-  protected headersOf({ method, once }: ProviderRequest) {
+  protected headersOf(key: string, { method, once }: ProviderRequest) {
     return {
-      Authorization: `Basic ${btoa(`${this.reach.key}:`)}`,
+      Authorization: `Basic ${btoa(`${key}:`)}`,
       ...(method !== 'GET' && { 'Idempotency-Key': once }),
     };
   }

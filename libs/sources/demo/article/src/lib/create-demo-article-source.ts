@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Article,
@@ -20,7 +20,7 @@ export function createDemoArticleSource(
 ): DataSource<Article, ArticleDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: ArticleRecord): Article => ({
+  const settle = (item: ArticleRecord, now: string): Article => ({
     ...item,
     authorName: demo.nameOf('user', item.authorId),
     editorName: item.editorId ? demo.nameOf('user', item.editorId) : undefined,
@@ -28,8 +28,7 @@ export function createDemoArticleSource(
       ? demo.nameOf('user', item.reviewerId)
       : undefined,
     publishedAt:
-      item.publishedAt ??
-      (item.status === 'published' ? demo.at(0) : undefined),
+      item.publishedAt ?? (item.status === 'published' ? now : undefined),
     changes:
       item.changes && articleStamp(item.changes) !== articleStamp(item)
         ? item.changes
@@ -47,15 +46,15 @@ export function createDemoArticleSource(
   return demoSource<Article, ArticleDraft, ArticleRecord>({
     kind: ARTICLE_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'draft',
-      updatedAt: demo.at(0),
+      updatedAt: now,
       views: 0,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
 
     problem: (after) => articleProblem(after) ?? taken(after),
   });

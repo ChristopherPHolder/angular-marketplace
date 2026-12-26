@@ -1,17 +1,11 @@
 // @vitest-environment node
+import { Layer } from 'effect';
 import { createMarketServer } from '@marketplace/server/testing';
-import { fileRoutes, uploadRoutes } from './media-routes';
+import { mediaRoutes } from './media-routes';
 import { MediaStore } from './media-store';
 
 const createTestServer = () =>
-  createMarketServer(
-    async (app) => {
-      const store = new MediaStore();
-      await app.register(fileRoutes, { prefix: '/files', store });
-      await app.register(uploadRoutes, { prefix: '/uploads', store });
-    },
-    { prefix: '/media' },
-  );
+  createMarketServer(mediaRoutes.pipe(Layer.provide(MediaStore.layer())));
 
 const SHOE = { name: 'shoe.png', type: 'image/png', size: 100 };
 

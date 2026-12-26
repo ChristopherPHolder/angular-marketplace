@@ -1,18 +1,19 @@
-import { ApiError } from '@marketplace/core/api/util';
+import { Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { TextSource } from '@marketplace/core/localization/contract';
+import { NotFound, OnServer } from '@marketplace/core/sources/util';
 import type { ContentSystemConnection } from '@marketplace/sources/content-system/connection';
 
 /** The texts of the app, as a client's own editors translate them. */
 export function createContentSystemLocalizationSource(
   market: MarketConfiguration,
   connection: ContentSystemConnection,
-): TextSource {
+): OnServer<TextSource> {
   const account = connection.account(market);
   return {
-    async translation({ language }) {
+    translation: Effect.fnUntraced(function* ({ language }) {
       for (const wanted of [language, language.split('-')[0]]) {
-        const texts = await account.texts(wanted);
+        const texts = yield* account.texts(wanted);
         if (texts) {
           return {
             language: wanted,
@@ -20,8 +21,10 @@ export function createContentSystemLocalizationSource(
           };
         }
       }
-      throw new ApiError(404, `Nobody translated this into ${language}`);
-    },
+      return yield* new NotFound({
+        message: `Nobody translated this into ${language}`,
+      });
+    }),
   };
 }
 

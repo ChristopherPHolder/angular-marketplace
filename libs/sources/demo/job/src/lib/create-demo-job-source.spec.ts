@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { JobDraft } from '@marketplace/entities/job/model';
@@ -45,35 +47,41 @@ const draft: JobDraft = {
 };
 
 describe(createDemoJobSource, () => {
-  it('says since when people can apply', async () => {
-    const source = setup();
-    const { id, publishedAt } = await source.create(draft);
+  it.effect('says since when people can apply', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const { id, publishedAt } = yield* source.create(draft);
 
-    const open = await source.change(id, { status: 'open' });
+      const open = yield* source.change(id, { status: 'open' });
 
-    expect(publishedAt).toBeUndefined();
-    expect(open.publishedAt).toBeDefined();
-  });
+      expect(publishedAt).toBeUndefined();
+      expect(open.publishedAt).toBeDefined();
+    }),
+  );
 
-  it('is never open without saying what it pays', async () => {
-    const source = setup();
-    const nothing = { amount: 0, currency: 'EUR' };
-    const { id } = await source.create({
-      ...draft,
-      payFrom: nothing,
-      payTo: nothing,
-    });
+  it.effect('is never open without saying what it pays', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const nothing = { amount: 0, currency: 'EUR' };
+      const { id } = yield* source.create({
+        ...draft,
+        payFrom: nothing,
+        payTo: nothing,
+      });
 
-    await expect(source.change(id, { status: 'open' })).rejects.toMatchObject({
-      status: 409,
-      message: 'Say what it pays before you publish it',
-    });
-  });
+      expect(
+        yield* Effect.flip(source.change(id, { status: 'open' })),
+      ).toMatchObject({
+        _tag: 'Conflict',
+        message: 'Say what it pays before you publish it',
+      });
+    }),
+  );
 });
 
 function setup() {
   return createDemoJobSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

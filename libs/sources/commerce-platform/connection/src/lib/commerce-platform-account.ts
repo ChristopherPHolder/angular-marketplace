@@ -25,8 +25,8 @@ export class CommercePlatformAccount extends ProviderRecords<
   protected readonly address = 'https://shop.invalid/api/v3';
   protected readonly firstPage = 'limit=50&cursor=';
 
-  protected headersOf() {
-    return { 'X-Shop-Token': this.reach.key };
+  protected headersOf(key: string) {
+    return { 'X-Shop-Token': key };
   }
 
   protected reasonIn({ errors }: { errors?: readonly { message: string }[] }) {

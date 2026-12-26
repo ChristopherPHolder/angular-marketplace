@@ -1,5 +1,7 @@
+import { it } from '@effect/vitest';
+import { Effect, Redacted } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
-import { fixedClock } from '@marketplace/toolkit/testing';
+import { fixedClock, withoutWaiting } from '@marketplace/toolkit/testing';
 import { createContentSystemConnection } from './create-content-system-connection';
 
 const harbour = mergeConfiguration({
@@ -16,69 +18,83 @@ const harbour = mergeConfiguration({
 const { now } = fixedClock();
 
 describe(createContentSystemConnection, () => {
-  it('collects every page', async () => {
-    const all = await createContentSystemConnection({ now })
-      .account(harbour)
-      .all('articles');
+  it.effect('collects every page', () =>
+    Effect.gen(function* () {
+      const all = yield* createContentSystemConnection({ now })
+        .account(harbour)
+        .all('articles');
 
-    expect(all.length).toBeGreaterThan(30);
-    expect(new Set(all.map(({ id }) => id)).size).toBe(all.length);
-  });
+      expect(all.length).toBeGreaterThan(30);
+      expect(new Set(all.map(({ id }) => id)).size).toBe(all.length);
+    }),
+  );
 
-  it('shows its key the way they want it', async () => {
-    const { account, requests } = setup(
-      Response.json({ data: { items: [], next: null } }),
-    );
+  it.effect('shows its key the way they want it', () =>
+    Effect.gen(function* () {
+      const { account, requests } = setup(
+        Response.json({ data: { items: [], next: null } }),
+      );
 
-    await account.all('articles');
+      yield* account.all('articles');
 
-    expect(Object.fromEntries(requests[0].headers)).toMatchObject({
-      authorization: 'Bearer secret',
-    });
-  });
+      expect(Object.fromEntries(requests[0].headers)).toMatchObject({
+        authorization: 'Bearer secret',
+      });
+    }),
+  );
 
-  it('waits as long as they ask for, and tries again', async () => {
-    const { account, waits } = setup(
-      Response.json({ errors: [{ status: 429, message: 'Busy', retryIn: 4 }] }),
-      Response.json({ data: { items: [], next: null } }),
-    );
+  it.effect('waits as long as they ask for, and tries again', () =>
+    Effect.gen(function* () {
+      const { account } = setup(
+        Response.json({
+          errors: [{ status: 429, message: 'Busy', retryIn: 4 }],
+        }),
+        Response.json({ data: { items: [], next: null } }),
+      );
 
-    expect(await account.all('articles')).toEqual([]);
-    expect(waits).toEqual([4000]);
-  });
+      const { answer, waits } = yield* withoutWaiting(account.all('articles'));
 
-  it('passes on why they refused', async () => {
-    const { account } = setup(
-      Response.json({ errors: [{ status: 400, message: 'Not today' }] }),
-    );
+      expect(answer).toEqual([]);
+      expect(waits).toEqual([4000]);
+    }),
+  );
 
-    await expect(account.all('articles')).rejects.toMatchObject({
-      status: 422,
-      message: 'Not today',
-    });
-  });
+  it.effect('passes on why they refused', () =>
+    Effect.gen(function* () {
+      const { account } = setup(
+        Response.json({ errors: [{ status: 400, message: 'Not today' }] }),
+      );
 
-  it('has the texts of the app, or says that nobody translated them', async () => {
-    const account = createContentSystemConnection({ now }).account(harbour);
+      expect(yield* Effect.flip(account.all('articles'))).toMatchObject({
+        _tag: 'Invalid',
+        message: 'Not today',
+      });
+    }),
+  );
 
-    expect(await account.texts('de')).toMatchObject({ Search: 'Suchen' });
-    expect(await account.texts('tlh')).toBeNull();
-  });
+  it.effect(
+    'has the texts of the app, or says that nobody translated them',
+    () =>
+      Effect.gen(function* () {
+        const account = createContentSystemConnection({ now }).account(harbour);
+
+        expect(yield* account.texts('de')).toMatchObject({ Search: 'Suchen' });
+        expect(yield* account.texts('tlh')).toBeNull();
+      }),
+  );
 });
 
 /** Answers in this order, whatever is asked. */
 function setup(...answers: Response[]) {
   const requests: Request[] = [];
-  const waits: number[] = [];
 
   const connection = createContentSystemConnection({
     fetch: async (input, init) => {
       requests.push(new Request(input, init));
       return answers.shift() ?? new Response(null, { status: 500 });
     },
-    key: 'secret',
+    key: Redacted.make('secret'),
     now,
-    wait: async (milliseconds) => void waits.push(milliseconds),
   });
-  return { account: connection.account(harbour), requests, waits };
+  return { account: connection.account(harbour), requests };
 }

@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   STOCK_ITEM_KIND,
@@ -37,16 +37,16 @@ export function createDemoStockItemSource(
   return demoSource<StockItem, StockItemDraft, StockItemRecord>({
     kind: STOCK_ITEM_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'available',
       reserved: 0,
       onOrder: 0,
-      updatedAt: demo.at(0),
+      updatedAt: now,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
 
     problem: (after) => stockItemProblem(after),
   });

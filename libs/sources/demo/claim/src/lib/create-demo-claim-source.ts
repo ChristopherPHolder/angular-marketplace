@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Claim,
@@ -28,9 +28,9 @@ export function createDemoClaimSource(
   return demoSource<Claim, ClaimDraft, ClaimRecord>({
     kind: CLAIM_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'open',
-      openedAt: demo.at(0),
+      openedAt: now,
       ...draft,
       id,
     }),

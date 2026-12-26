@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Order,
@@ -44,7 +44,7 @@ export function createDemoOrderSource(
   return demoSource<Order, OrderDraft, OrderRecord>({
     kind: ORDER_KIND,
     table,
-    begin: (draft, id) => {
+    begin: (draft, id, now) => {
       const number = Number(id.slice('demo:'.length));
       return {
         status: 'placed',
@@ -55,7 +55,7 @@ export function createDemoOrderSource(
             ? 5.9
             : 0,
         ),
-        placedAt: demo.at(0),
+        placedAt: now,
         ...draft,
         id,
       };

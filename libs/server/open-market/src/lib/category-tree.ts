@@ -1,4 +1,4 @@
-import { Item } from './item';
+import { Item } from '@marketplace/server/http';
 
 /** A category and everything below it: who opens "Shoes" wants the boots too. */
 export function familyOf(

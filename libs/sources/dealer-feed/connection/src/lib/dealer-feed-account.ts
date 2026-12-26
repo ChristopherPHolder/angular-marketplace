@@ -1,6 +1,9 @@
+import { Effect } from 'effect';
 import {
   ProviderAccount,
   ProviderRequest,
+  ProviderResponse,
+  SourceError,
   secondsIn,
 } from '@marketplace/core/sources/util';
 import type {
@@ -24,10 +27,10 @@ export class DealerFeedAccount extends ProviderAccount {
   protected readonly address = 'https://feed.invalid/export';
   private readonly files = new Map<string, NightlyFile>();
 
-  protected headersOf({ path }: ProviderRequest) {
+  protected headersOf(key: string, { path }: ProviderRequest) {
     const file = this.files.get(path);
     return {
-      Authorization: `Basic ${btoa(`${this.market}:${this.reach.key}`)}`,
+      Authorization: `Basic ${btoa(`${this.market}:${key}`)}`,
       ...(file && { 'If-None-Match': file.tag }),
     };
   }
@@ -36,34 +39,45 @@ export class DealerFeedAccount extends ProviderAccount {
     return message;
   }
 
-  protected override isFine(response: Response): boolean {
-    return response.ok || response.status === 304;
+  protected override isFine(response: ProviderResponse): boolean {
+    return super.isFine(response) || response.status === 304;
   }
 
-  protected override pauseIn(response: Response): number {
+  protected override pauseIn(response: ProviderResponse): number {
     return secondsIn(response, 30);
   }
 
   /** Everything of one kind, however many pages that takes. */
-  async all<R extends DealerFeedResource>(
+  all<R extends DealerFeedResource>(
     resource: R,
-  ): Promise<readonly DealerFeedRecords[R][]> {
-    const path = this.path(resource);
-    const response = await this.send('GET', path);
-    const known = this.files.get(path);
-    if (known && response.status === 304)
-      return known.rows as readonly DealerFeedRecords[R][];
-    const rows = parseTable(await response.text());
-    this.files.set(path, { tag: response.headers.get('ETag') ?? '', rows });
-    return rows as unknown as readonly DealerFeedRecords[R][];
+  ): Effect.Effect<readonly DealerFeedRecords[R][], SourceError> {
+    return this.newest(this.path(resource)) as Effect.Effect<
+      readonly DealerFeedRecords[R][],
+      SourceError
+    >;
   }
 
-  async one<R extends DealerFeedResource>(
+  one<R extends DealerFeedResource>(
     resource: R,
     id: string,
-  ): Promise<DealerFeedRecords[R] | undefined> {
-    return (await this.all(resource)).find((row) => row.id === id);
+  ): Effect.Effect<DealerFeedRecords[R] | undefined, SourceError> {
+    return Effect.map(this.all(resource), (all) =>
+      all.find((row) => row.id === id),
+    );
   }
+
+  private readonly newest = Effect.fnUntraced(function* (
+    this: DealerFeedAccount,
+    path: string,
+  ): Effect.fn.Return<readonly unknown[], SourceError> {
+    const response = yield* this.send('GET', path);
+    const known = this.files.get(path);
+    if (known && response.status === 304) return known.rows;
+    const text = yield* this.textOf(response);
+    const rows = parseTable(text);
+    this.files.set(path, { tag: response.headers['etag'] ?? '', rows });
+    return rows;
+  });
 
   private path(resource: DealerFeedResource): string {
     return `/${this.market}/${resource}.csv`;

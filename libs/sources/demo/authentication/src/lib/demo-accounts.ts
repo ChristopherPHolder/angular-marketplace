@@ -1,5 +1,8 @@
+import { Clock, Effect } from 'effect';
 import type { AccountSource } from '@marketplace/core/authentication/contract';
 import type { NewAccount } from '@marketplace/core/authentication/util';
+import type { SourceError } from '@marketplace/core/sources/util';
+import type { DemoSignIn } from '@marketplace/sources/demo/connection';
 import { Records, memoryStorage } from '@marketplace/toolkit/storage';
 import type { DemoPerson } from './demo-people';
 import { hashPassword, isPasswordOf } from './password';
@@ -11,7 +14,9 @@ const CODE_WORKS_FOR = 10 * MINUTE;
 export interface DemoPeople {
   byEmail(email: string): DemoPerson | undefined;
   /** Somebody new, with a profile like everybody else. */
-  add(newcomer: Pick<NewAccount, 'name' | 'email'>): Promise<DemoPerson>;
+  add(
+    newcomer: Pick<NewAccount, 'name' | 'email'>,
+  ): Effect.Effect<DemoPerson, SourceError>;
 }
 
 export interface DemoAccountOptions {
@@ -28,7 +33,7 @@ export interface DemoAccountOptions {
     /** Until they choose another one. */
     readonly password: string;
   };
-  readonly sendCode?: (email: string, code: string) => Promise<void>;
+  readonly sendCode?: DemoSignIn['sendCode'];
 }
 
 interface Waiting {
@@ -46,7 +51,6 @@ export class DemoAccounts implements AccountSource {
 
   constructor(
     private readonly people: DemoPeople,
-    private readonly now: () => Date,
     private readonly options: DemoAccountOptions = {},
   ) {
     const storage = memoryStorage();
@@ -78,61 +82,78 @@ export class DemoAccounts implements AccountSource {
   }
 
   /** In an open demo any password will do, until somebody chooses one. */
-  async isPassword(personId: string, password: string): Promise<boolean> {
-    const chosen = this.saved.passwords.get(personId);
-    if (chosen) return isPasswordOf(chosen, password);
-    const { admin } = this.options;
-    if (admin?.person.id === personId) return password === admin.password;
-    return this.isOpen && password !== '';
+  isPassword(personId: string, password: string): Effect.Effect<boolean> {
+    return Effect.suspend(() => {
+      const chosen = this.saved.passwords.get(personId);
+      if (chosen) return isPasswordOf(chosen, password);
+      const { admin } = this.options;
+      return Effect.succeed(
+        admin?.person.id === personId
+          ? password === admin.password
+          : this.isOpen && password !== '',
+      );
+    });
   }
 
-  async register({ name, email, password }: NewAccount): Promise<void> {
+  register({ name, email, password }: NewAccount) {
     // Always, so that the time it takes says nothing about the address.
-    const hash = await hashPassword(password);
-    if (!this.find(email)) this.waiting.set(email, { name, email, hash });
+    return Effect.map(hashPassword(password), (hash) => {
+      if (!this.find(email)) this.waiting.set(email, { name, email, hash });
+    });
   }
 
   /** An open demo sends nothing and says the code. It opens nothing for an unknown address. */
-  async sendCode(email: string): Promise<string | undefined> {
-    const [number] = crypto.getRandomValues(new Uint32Array(1));
-    const code = String(number % 1_000_000).padStart(6, '0');
-    this.codes.set(email, { code, until: this.time() + CODE_WORKS_FOR });
-    if (this.isOpen) return code;
-    if (this.find(email) || this.waiting.has(email)) {
-      await this.options.sendCode?.(email, code);
-    }
-    return undefined;
+  sendCode(email: string): Effect.Effect<string | undefined, SourceError> {
+    return Effect.flatMap(Clock.currentTimeMillis, (now) => {
+      const [number] = crypto.getRandomValues(new Uint32Array(1));
+      const code = String(number % 1_000_000).padStart(6, '0');
+      this.codes.set(email, { code, until: now + CODE_WORKS_FOR });
+      if (this.isOpen) return Effect.succeed(code);
+      const isKnown = this.find(email) || this.waiting.has(email);
+      const sent = isKnown && this.options.sendCode?.(email, code);
+      return Effect.as(sent || Effect.void, undefined);
+    });
   }
 
-  async redeemCode(
+  redeemCode(
     email: string,
     code: string,
-  ): Promise<DemoPerson | undefined> {
-    const sent = this.codes.get(email);
-    if (!sent || sent.code !== code || sent.until < this.time()) {
-      return undefined;
-    }
-    this.codes.delete(email);
-    return this.find(email) ?? this.open(email);
+  ): Effect.Effect<DemoPerson | undefined, SourceError> {
+    return Effect.flatMap(Clock.currentTimeMillis, (now) => {
+      const sent = this.codes.get(email);
+      if (!sent || sent.code !== code || sent.until < now) {
+        return Effect.undefined;
+      }
+      this.codes.delete(email);
+      const known = this.find(email);
+      return known ? Effect.succeed(known) : this.open(email);
+    });
   }
 
   /** Nobody can take the people of the demo away from everybody else. */
-  async changePassword(personId: string, password: string): Promise<void> {
-    if (!this.byId(personId)) return;
-    this.saved.passwords.set(personId, await hashPassword(password));
+  changePassword(personId: string, password: string): Effect.Effect<void> {
+    return Effect.suspend(() =>
+      this.byId(personId)
+        ? Effect.map(hashPassword(password), (hash) =>
+            this.saved.passwords.set(personId, hash),
+          )
+        : Effect.void,
+    );
   }
 
-  private async open(email: string): Promise<DemoPerson | undefined> {
+  private open(
+    email: string,
+  ): Effect.Effect<DemoPerson | undefined, SourceError> {
     const account = this.waiting.get(email);
-    if (!account) return undefined;
+    if (!account) return Effect.undefined;
     this.waiting.delete(email);
-    const person = await this.people.add({ name: account.name, email });
-    this.saved.people.set(email, person);
-    this.saved.passwords.set(person.id, account.hash);
-    return person;
-  }
-
-  private time(): number {
-    return this.now().getTime();
+    return Effect.tap(
+      this.people.add({ name: account.name, email }),
+      (person) =>
+        Effect.sync(() => {
+          this.saved.people.set(email, person);
+          this.saved.passwords.set(person.id, account.hash);
+        }),
+    );
   }
 }

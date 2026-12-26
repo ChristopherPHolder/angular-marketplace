@@ -1,23 +1,11 @@
 // @vitest-environment node
-import { marketInAddress } from '@marketplace/server/open-market';
+import { Layer } from 'effect';
 import { createMarketServer } from '@marketplace/server/testing';
 import { configurationRoutes } from './configuration-routes';
 import { marketListRoutes } from './market-list-routes';
 
 const createTestServer = () =>
-  createMarketServer(
-    async (app, { markets, start }) => {
-      await app.register(marketListRoutes, { markets, start });
-      await app.register(
-        async (market) => {
-          market.addHook('onRequest', marketInAddress(markets));
-          await market.register(configurationRoutes);
-        },
-        { prefix: '/markets/:market' },
-      );
-    },
-    { prefix: '' },
-  );
+  createMarketServer(Layer.mergeAll(marketListRoutes, configurationRoutes));
 
 const BOATS = {
   market: 'boats',

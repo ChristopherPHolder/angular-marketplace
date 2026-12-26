@@ -1,9 +1,12 @@
-import type { AreaMarket } from '@marketplace/server/plugins';
+import { it } from '@effect/vitest';
+import { Effect, Layer } from 'effect';
+import { TestClock } from 'effect/testing';
+import { AreaMarket, AreaMarkets } from '@marketplace/server/plugins';
 import type { PricingRule } from '@marketplace/selling/repricing/util';
 import { MANAGE_PRICES, PricingRules } from './pricing-rules';
 
 const euros = (amount: number) => ({ amount, currency: 'EUR' });
-const NOW = new Date('2026-05-29T12:00:00Z');
+const NOW = Date.parse('2026-05-29T12:00:00Z');
 const listing = (id: string, sellerId: string, amount: number) => ({
   id,
   sellerId,
@@ -26,30 +29,42 @@ const follow: PricingRule = {
 };
 
 describe(PricingRules, () => {
-  it('changes prices in the name of whoever set it up', async () => {
-    const { market, changed } = openMarket();
-    const rules = new PricingRules();
-    rules.keep(market, 'demo:kicks', { rules: [follow], personId: 'demo:ben' });
+  it.effect('changes prices in the name of whoever set it up', () => {
+    const { market, changed, layer } = openMarket();
+    return Effect.gen(function* () {
+      yield* TestClock.setTime(NOW);
+      const rules = yield* PricingRules;
+      yield* rules.keep(market, 'demo:kicks', {
+        rules: [follow],
+        personId: 'demo:ben',
+      });
 
-    await expect(rules.applyAll(market, NOW)).resolves.toBe(1);
+      expect(yield* rules.applyAll(market)).toBe(1);
 
-    expect(changed).toEqual([
-      {
-        id: 'demo:lamp',
-        changes: { price: euros(80), previousPrice: euros(100) },
-        by: 'Ben',
-      },
-    ]);
+      expect(changed).toEqual([
+        {
+          id: 'demo:lamp',
+          changes: { price: euros(80), previousPrice: euros(100) },
+          by: 'Ben',
+        },
+      ]);
+    }).pipe(Effect.provide(layer));
   });
 
-  it('stops once that person may no longer change prices', async () => {
-    const { market, changed } = openMarket({ permissions: [] });
-    const rules = new PricingRules();
-    rules.keep(market, 'demo:kicks', { rules: [follow], personId: 'demo:ben' });
+  it.effect('stops once that person may no longer change prices', () => {
+    const { market, changed, layer } = openMarket({ permissions: [] });
+    return Effect.gen(function* () {
+      yield* TestClock.setTime(NOW);
+      const rules = yield* PricingRules;
+      yield* rules.keep(market, 'demo:kicks', {
+        rules: [follow],
+        personId: 'demo:ben',
+      });
 
-    await rules.applyAll(market, NOW);
+      yield* rules.applyAll(market);
 
-    expect(changed).toEqual([]);
+      expect(changed).toEqual([]);
+    }).pipe(Effect.provide(layer));
   });
 
   /** Only what the rules use of a market. */
@@ -62,29 +77,42 @@ describe(PricingRules, () => {
     ];
     const changed: unknown[] = [];
     const market = {
+      name: 'sneakers',
       data: {
-        all: async (_: string, { filters = {} } = {}) =>
-          items.filter((item) =>
-            Object.entries(filters).every(
-              ([name, value]) => item[name as keyof typeof item] === value,
+        all: (_: string, { filters = {} } = {}) =>
+          Effect.succeed(
+            items.filter((item) =>
+              Object.entries(filters).every(
+                ([name, value]) => item[name as keyof typeof item] === value,
+              ),
             ),
           ),
-        change: async (
+        change: (
           _: string,
           id: string,
           changes: object,
           by: { user?: { name: string } },
-        ) => changed.push({ id, changes, by: by.user?.name }),
+        ) =>
+          Effect.sync(() => changed.push({ id, changes, by: by.user?.name })),
       },
       people: {
-        find: async (id: string) => ({
-          id,
-          name: 'Ben',
-          sellerId: 'demo:kicks',
-          permissions,
-        }),
+        find: (id: string) =>
+          Effect.succeed({
+            id,
+            name: 'Ben',
+            sellerId: 'demo:kicks',
+            permissions,
+          }),
       },
     } as unknown as AreaMarket;
-    return { market, changed };
+    const layer = PricingRules.layer.pipe(
+      Layer.provide(
+        Layer.succeed(AreaMarkets, {
+          all: Effect.succeed([market]),
+          named: () => Effect.succeed(market),
+        }),
+      ),
+    );
+    return { market, changed, layer };
   }
 });

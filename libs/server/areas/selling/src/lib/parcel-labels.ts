@@ -1,3 +1,4 @@
+import { Effect } from 'effect';
 import type { DocumentParty } from '@marketplace/core/documents/util';
 import { Address, addressLines } from '@marketplace/entities/address/model';
 import type { Order } from '@marketplace/entities/order/model';
@@ -13,30 +14,30 @@ const MOST = 100;
  *
  * @param orderIds only these, or everything that waits
  */
-export async function parcelLabels(
+export const parcelLabels = Effect.fn('parcelLabels')(function* (
   { data }: AreaMarket,
   sellerId: string,
   orderIds?: readonly string[],
-): Promise<LabelsAnswer> {
+): Effect.fn.Return<LabelsAnswer> {
   const orders = (orderIds
-    ? await data.find('order', orderIds.slice(0, MOST))
-    : await data.all('order', {
+    ? yield* data.find('order', orderIds.slice(0, MOST))
+    : yield* data.all('order', {
         filters: { sellerId, status: 'preparing' },
         pageSize: MOST,
       })) as unknown as readonly Order[];
   const mine = orders.filter((order) => order.sellerId === sellerId);
-  const shipments = (
-    await Promise.all(
-      mine.map(({ id }) => data.all('shipment', { filters: { orderId: id } })),
-    )
-  ).flat() as unknown as readonly Shipment[];
+  const shipments = (yield* Effect.forEach(
+    mine,
+    ({ id }) => data.all('shipment', { filters: { orderId: id } }),
+    { concurrency: 'unbounded' },
+  )).flat() as unknown as readonly Shipment[];
   const toSend = shipments.filter(
     ({ status, direction }) =>
       status === 'preparing' && direction === 'outbound',
   );
   const addresses = new Map(
     (
-      (await data.find('address', [
+      (yield* data.find('address', [
         ...new Set(
           toSend.flatMap(({ fromAddressId, toAddressId }) => [
             fromAddressId,
@@ -77,7 +78,7 @@ export async function parcelLabels(
       )
       .map(({ id, number }) => ({ id, number })),
   };
-}
+});
 
 /** The name stands above the address, so the address doesn't say it again. */
 function partyAt(address: Address | undefined, name: string): DocumentParty {

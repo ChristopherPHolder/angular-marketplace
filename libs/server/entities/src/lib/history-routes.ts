@@ -1,154 +1,141 @@
-import { FastifyPluginAsync } from 'fastify';
-import { EntityAddress, openEntity, visibleItem } from './entity-routes';
-import { KIND_BY_PLURAL } from './entity-rules';
+import { Effect, Layer, Schema } from 'effect';
 import {
-  HttpError,
-  anyObject,
-  nothing,
-  sourceId,
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import {
+  BodyLimit,
+  KB,
+  NotFound,
+  anyFields,
+  maybe,
+  noAccess,
+  oneOf,
+  refusals,
+  textUpTo,
 } from '@marketplace/server/http';
-import { Visitor, signedInOnly } from '@marketplace/server/session';
-import { HistoryEntry, Item } from '@marketplace/server/open-market';
+import {
+  Access,
+  FromVisitor,
+  Visitor,
+  whenSignedIn,
+} from '@marketplace/server/session';
+import { HistoryEntry, InMarket } from '@marketplace/server/open-market';
+import { entityInAddress, openEntity, visibleItem } from './entity-routes';
 
 /** What a browser gets: nothing about who works here, unless they do as well. */
-interface ShownEntry
-  extends Pick<
-    HistoryEntry,
-    | 'id'
-    | 'at'
-    | 'kind'
-    | 'side'
-    | 'personId'
-    | 'personName'
-    | 'changes'
-    | 'text'
-  > {
-  readonly isMine: boolean;
-}
+const ShownEntry = Schema.Struct({
+  id: Schema.String,
+  at: Schema.String,
+  kind: Schema.String,
+  side: maybe(Schema.String),
+  personId: maybe(Schema.String),
+  personName: maybe(Schema.String),
+  changes: maybe(Schema.Array(anyFields)),
+  text: maybe(Schema.String),
+  isMine: Schema.Boolean,
+});
 
-interface Written {
-  readonly kind: 'said' | 'noted';
-  readonly text: string;
-}
+const HistoryApi = HttpApi.make('history').add(
+  HttpApiGroup.make('history')
+    .add(
+      HttpApiEndpoint.get('all', '/:entities/:id', {
+        params: entityInAddress,
+        success: Schema.Struct({ items: Schema.Array(ShownEntry) }),
+        error: refusals,
+      }),
+      HttpApiEndpoint.post('write', '/:entities/:id', {
+        params: entityInAddress,
+        payload: Schema.Struct({
+          kind: oneOf(['said', 'noted']),
+          text: textUpTo(4000, 1),
+        }),
+        success: ShownEntry.pipe(HttpApiSchema.status(201)),
+        error: refusals,
+      }).annotate(BodyLimit, 16 * KB),
+      HttpApiEndpoint.delete('forget', '/:entities/:id/:entry', {
+        params: { ...entityInAddress, entry: Schema.String },
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }),
+    )
+    .prefix('/api/markets/:market/history')
+    .annotateEndpoints(Access, whenSignedIn)
+    .middleware(InMarket)
+    .middleware(FromVisitor),
+);
 
-const text = { type: 'string' } as const;
-const entry = {
-  type: 'object',
-  properties: {
-    id: text,
-    at: text,
-    kind: text,
-    side: text,
-    personId: text,
-    personName: text,
-    changes: { type: 'array', items: anyObject },
-    text,
-    isMine: { type: 'boolean' },
-  },
-} as const;
-const params = {
-  type: 'object',
-  properties: {
-    entities: { type: 'string', enum: [...KIND_BY_PLURAL.keys()] },
-    id: sourceId,
-  },
-} as const;
+const handlers = HttpApiBuilder.group(HistoryApi, 'history', (all) =>
+  all
+    .handle(
+      'all',
+      Effect.fnUntraced(function* ({ params }) {
+        const { kind, item, access, visitor, market } =
+          yield* openFollowed(params);
+        const side = yield* access.sideOf(item);
+        const hidden = yield* access.hiddenFields(item);
+        const items = (yield* market.history.of(kind, item.id))
+          .filter(
+            (one) => one.kind !== 'noted' || isOfSameSide(one, side, visitor),
+          )
+          .map((one) => show(one, visitor, access.seesAll, hidden));
+        return {
+          items: items.filter(({ changes }) => !changes || changes.length),
+        };
+      }),
+    )
+    .handle(
+      'write',
+      Effect.fnUntraced(function* ({ params, payload }) {
+        const { kind, item, access, visitor, market } =
+          yield* openFollowed(params);
+        const side = yield* access.sideOf(item);
+        if (!side) return yield* noAccess();
+        const written = yield* market.history.wrote(
+          payload.kind,
+          { kind, item, visitor, side },
+          payload.text.trim(),
+        );
+        return show(written, visitor, access.seesAll, []);
+      }),
+    )
+    .handle(
+      'forget',
+      Effect.fnUntraced(function* ({ params }) {
+        const { kind, item, visitor, market } = yield* openFollowed(params);
+        const note = (yield* market.history.of(kind, item.id)).find(
+          ({ id }) => id === params.entry,
+        );
+        // What both sides read stays, or nobody could rely on it.
+        if (note?.kind !== 'noted' || note.personId !== visitor.user?.id) {
+          return yield* new NotFound();
+        }
+        yield* market.history.forget(note.id);
+      }),
+    ),
+);
 
 /**
  * `/:entities/:id`: what happened to one thing, and what people wrote about it.
  * Only for the two sides and for staff, also where everybody sees the thing.
  */
-export const historyRoutes: FastifyPluginAsync = async (app) => {
-  app.addHook('onRequest', signedInOnly);
+export const historyRoutes = HttpApiBuilder.layer(HistoryApi).pipe(
+  Layer.provide(handlers),
+);
 
-  app.get<{ Params: EntityAddress }>(
-    '/:entities/:id',
-    {
-      schema: {
-        params,
-        response: {
-          200: {
-            type: 'object',
-            properties: { items: { type: 'array', items: entry } },
-          },
-        },
-      },
-    },
-    async (request) => {
-      const { kind, access, visitor, market, data } = openEntity(request);
-      const item = await followedItem(data, kind, request.params.id, access);
-      const side = await access.sideOf(item);
-      const hidden = await access.hiddenFields(item);
-      const items = market.history
-        .of(kind, item.id)
-        .filter(
-          (one) => one.kind !== 'noted' || isOfSameSide(one, side, visitor),
-        )
-        .map((one) => show(one, visitor, access.seesAll, hidden));
-      return {
-        items: items.filter(({ changes }) => !changes || changes.length),
-      };
-    },
-  );
-
-  app.post<{ Params: EntityAddress; Body: Written }>(
-    '/:entities/:id',
-    {
-      bodyLimit: 16 * 1024,
-      schema: {
-        params,
-        body: {
-          type: 'object',
-          required: ['kind', 'text'],
-          properties: {
-            kind: { type: 'string', enum: ['said', 'noted'] },
-            text: { type: 'string', minLength: 1, maxLength: 4000 },
-          },
-        },
-        response: { 201: entry },
-      },
-    },
-    async (request, reply) => {
-      const { kind, access, visitor, market, data } = openEntity(request);
-      const item = await followedItem(data, kind, request.params.id, access);
-      const side = await access.sideOf(item);
-      if (!side) throw new HttpError(403, "You don't have access to this");
-      const { body } = request;
-      const written = market.history.wrote(
-        body.kind,
-        { kind, item, visitor, side },
-        body.text.trim(),
-      );
-      return reply.code(201).send(show(written, visitor, access.seesAll, []));
-    },
-  );
-
-  app.delete<{ Params: EntityAddress & { entry: string } }>(
-    '/:entities/:id/:entry',
-    { schema: { params, response: { 204: nothing } } },
-    async (request, reply) => {
-      const { kind, access, visitor, market, data } = openEntity(request);
-      const item = await followedItem(data, kind, request.params.id, access);
-      const note = market.history
-        .of(kind, item.id)
-        .find(({ id }) => id === request.params.entry);
-      // What both sides read stays, or nobody could rely on it.
-      if (note?.kind !== 'noted' || note.personId !== visitor.user?.id) {
-        throw new HttpError(404, "This doesn't exist");
-      }
-      market.history.forget(note.id);
-      reply.code(204);
-    },
-  );
-};
-
-async function followedItem(
-  ...[data, kind, id, access]: [...Parameters<typeof visibleItem>]
-): Promise<Item> {
-  const item = await visibleItem(data, kind, id, access);
-  if (await access.canFollow(item)) return item;
-  throw new HttpError(404, "This doesn't exist");
-}
+const openFollowed = Effect.fnUntraced(function* (address: {
+  readonly entities: string;
+  readonly id: string;
+}) {
+  const opened = yield* openEntity(address.entities);
+  const { data, kind, access } = opened;
+  const item = yield* visibleItem(data, kind, address.id, access);
+  if (!(yield* access.canFollow(item))) return yield* new NotFound();
+  return { ...opened, item };
+});
 
 /** A note is for the people it was written among. */
 function isOfSameSide(
@@ -166,7 +153,7 @@ function show(
   visitor: Visitor,
   isStaff: boolean,
   hidden: readonly string[],
-): ShownEntry {
+): typeof ShownEntry.Type {
   const isMine = personId !== undefined && personId === visitor.user?.id;
   const isNamed = isStaff || isMine || side !== 'staff';
   return {
@@ -175,7 +162,9 @@ function show(
     kind,
     side,
     ...(isNamed ? { personId, personName } : {}),
-    changes: changes?.filter(({ field }) => !hidden.includes(field)),
+    changes: changes
+      ?.filter(({ field }) => !hidden.includes(field))
+      .map((change) => ({ ...change })),
     text,
     isMine,
   };

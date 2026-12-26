@@ -1,10 +1,11 @@
+import { Effect } from 'effect';
 import { CHANGE_TOPIC, LiveChange } from '@marketplace/core/realtime/util';
 import {
   ENTITY_RULES,
-  EntityAccess,
-  EntityChange,
-  lookUp,
+  entityAccess,
+  makeLookup,
 } from '@marketplace/server/entities';
+import { EntityChange } from '@marketplace/server/open-market';
 import { LiveHub } from './live-hub';
 import { sellerBehind } from './tell-people';
 
@@ -20,38 +21,35 @@ const BETWEEN: Readonly<Record<string, readonly string[]>> = {
  * Tells everybody in a market that something isn't what they see any more. Only
  * which one, and only what a visitor may see: a draft stays between its people.
  */
-export async function tellEverybody(
-  hub: LiveHub,
-  { market, kind, item }: EntityChange,
-): Promise<void> {
-  const { market: name } = market.configuration;
-  if (kind in BETWEEN) return tellBoth(hub, { market, kind, item });
-  if (!SHOWN.includes(kind) || !hub.isAnybodyIn(name)) return;
-  const access = new EntityAccess(ENTITY_RULES[kind], {}, lookUp(market.data));
-  if (!(await access.canSee(item))) return;
-  hub.tellMarket(name, CHANGE_TOPIC, changeOf(kind, item));
-}
+export const tellEverybody = Effect.fn('tellEverybody')(function* (
+  change: EntityChange,
+) {
+  const { market, kind, item } = change;
+  if (kind in BETWEEN) return yield* tellBoth(change);
+  const hub = yield* LiveHub;
+  if (!SHOWN.includes(kind) || !(yield* hub.isAnybodyIn(market.name))) return;
+  const lookup = yield* makeLookup(market.data);
+  const { canSee } = entityAccess(ENTITY_RULES[kind], {}, lookup);
+  if (!(yield* canSee(item))) return;
+  yield* hub.tellMarket(market.name, CHANGE_TOPIC, changeOf(kind, item));
+});
 
 /** Nobody else hears that these two talk, or about what. */
-async function tellBoth(
-  hub: LiveHub,
-  { market, kind, item }: Pick<EntityChange, 'market' | 'kind' | 'item'>,
-): Promise<void> {
-  const people = [
+const tellBoth = Effect.fnUntraced(function* ({
+  market,
+  kind,
+  item,
+}: EntityChange) {
+  const hub = yield* LiveHub;
+  const people = new Set([
     ...BETWEEN[kind].map((field) => item[field]),
-    await sellerBehind(market.data, item),
-  ];
-  for (const id of new Set(people)) {
-    if (typeof id === 'string') {
-      hub.send(
-        id,
-        market.configuration.market,
-        CHANGE_TOPIC,
-        changeOf(kind, item),
-      );
-    }
+    yield* sellerBehind(market.data, item),
+  ]);
+  for (const id of people) {
+    if (typeof id !== 'string') continue;
+    yield* hub.send(id, market.name, CHANGE_TOPIC, changeOf(kind, item));
   }
-}
+});
 
 function changeOf(kind: string, item: EntityChange['item']): LiveChange {
   const listingId = kind === 'listing' ? item.id : item['listingId'];

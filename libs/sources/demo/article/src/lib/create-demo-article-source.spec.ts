@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { ArticleDraft } from '@marketplace/entities/article/model';
@@ -44,49 +46,57 @@ const draft: ArticleDraft = {
 };
 
 describe(createDemoArticleSource, () => {
-  it('keeps changes until they are published, and says when that was', async () => {
-    const source = setup();
-    const { id } = await source.create({
-      ...draft,
-      status: 'published',
-    } as ArticleDraft);
-    const changes = {
-      title: 'The pier is closed',
-      summary: 'Too windy.',
-      body: draft.body,
-    };
+  it.effect(
+    'keeps changes until they are published, and says when that was',
+    () =>
+      Effect.gen(function* () {
+        const source = setup();
+        const { id } = yield* source.create({
+          ...draft,
+          status: 'published',
+        } as ArticleDraft);
+        const changes = {
+          title: 'The pier is closed',
+          summary: 'Too windy.',
+          body: draft.body,
+        };
 
-    const waiting = await source.change(id, { changes });
-    const online = await source.change(id, publishArticle(waiting));
+        const waiting = yield* source.change(id, { changes });
+        const online = yield* source.change(id, publishArticle(waiting));
 
-    expect(waiting).toMatchObject({ title: draft.title, changes });
-    expect(online).toMatchObject({
-      title: 'The pier is closed',
-      changes: undefined,
-    });
-    expect(online.publishedAt).toBeDefined();
-  });
+        expect(waiting).toMatchObject({ title: draft.title, changes });
+        expect(online).toMatchObject({
+          title: 'The pier is closed',
+          changes: undefined,
+        });
+        expect(online.publishedAt).toBeDefined();
+      }),
+  );
 
-  it('has one address for each', async () => {
-    const source = setup();
-    await source.create(draft);
+  it.effect('has one address for each', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      yield* source.create(draft);
 
-    await expect(source.create(draft)).rejects.toMatchObject({
-      status: 409,
-      message: 'Another one has this address already',
-    });
-  });
+      expect(yield* Effect.flip(source.create(draft))).toMatchObject({
+        _tag: 'Conflict',
+        message: 'Another one has this address already',
+      });
+    }),
+  );
 
-  it('has nothing in it that breaks a rule', async () => {
-    const { items } = await setup().list({ pageSize: 200 });
+  it.effect('has nothing in it that breaks a rule', () =>
+    Effect.gen(function* () {
+      const { items } = yield* setup().list({ pageSize: 200 });
 
-    expect(items.map(articleProblem).filter(Boolean)).toEqual([]);
-  });
+      expect(items.map(articleProblem).filter(Boolean)).toEqual([]);
+    }),
+  );
 });
 
 function setup() {
   return createDemoArticleSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

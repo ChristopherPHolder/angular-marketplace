@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Supplier,
@@ -25,14 +25,14 @@ export function createDemoSupplierSource(
   return demoSource<Supplier, SupplierDraft, Supplier>({
     kind: SUPPLIER_KIND,
     table,
-    begin: (draft, id) => {
+    begin: (draft, id, now) => {
       const number = Number(id.slice('demo:'.length));
       return {
         status: 'proposed',
         number: `L-${700 + number}`,
         onTime: 100,
         faulty: 0,
-        since: demo.at(0),
+        since: now,
         ...draft,
         id,
       };

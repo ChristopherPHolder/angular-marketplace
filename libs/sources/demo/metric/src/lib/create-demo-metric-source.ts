@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Metric,
@@ -24,7 +24,7 @@ export function createDemoMetricSource(
   return demoSource<Metric, MetricDraft, Metric>({
     kind: METRIC_KIND,
     table,
-    begin: (draft, id) => ({ measuredAt: demo.at(0), ...draft, id }),
+    begin: (draft, id, now) => ({ measuredAt: now, ...draft, id }),
     settle,
   });
 }

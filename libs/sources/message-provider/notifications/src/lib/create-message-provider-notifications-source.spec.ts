@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import type { Delivery } from '@marketplace/core/notifications/contract';
 import { createMessageProviderConnection } from '@marketplace/sources/message-provider/connection';
@@ -16,61 +18,71 @@ const accepted: Delivery = {
 };
 
 describe(createMessageProviderNotificationsSource, () => {
-  it('fills in the values, and gives an email a subject', async () => {
-    const { source, sent } = setup();
+  it.effect('fills in the values, and gives an email a subject', () =>
+    Effect.gen(function* () {
+      const { source, sent } = setup();
 
-    await source.deliver(accepted);
+      yield* source.deliver(accepted);
 
-    expect(await sent()).toMatchObject([
-      {
-        channel: 'EMAIL',
-        recipient: { external_id: 'demo:1' },
-        subject: 'Harbour: The Pier accepted your offer',
-        body: 'The Pier accepted your offer',
-        tags: ['offer.accepted'],
-      },
-    ]);
-  });
+      expect(yield* sent()).toMatchObject([
+        {
+          channel: 'EMAIL',
+          recipient: { external_id: 'demo:1' },
+          subject: 'Harbour: The Pier accepted your offer',
+          body: 'The Pier accepted your offer',
+          tags: ['offer.accepted'],
+        },
+      ]);
+    }),
+  );
 
-  it('uses the words of the market', async () => {
-    const { source, sent } = setup({
-      '{seller} accepted your offer': '{seller} said yes',
-    });
+  it.effect('uses the words of the market', () =>
+    Effect.gen(function* () {
+      const { source, sent } = setup({
+        '{seller} accepted your offer': '{seller} said yes',
+      });
 
-    await source.deliver({ ...accepted, by: 'push' });
+      yield* source.deliver({ ...accepted, by: 'push' });
 
-    expect(await sent()).toMatchObject([
-      { channel: 'PUSH', body: 'The Pier said yes' },
-    ]);
-  });
+      expect(yield* sent()).toMatchObject([
+        { channel: 'PUSH', body: 'The Pier said yes' },
+      ]);
+    }),
+  );
 
-  it('sends the same message once per channel', async () => {
-    const { source, sent } = setup();
+  it.effect('sends the same message once per channel', () =>
+    Effect.gen(function* () {
+      const { source, sent } = setup();
 
-    await source.deliver(accepted);
-    await source.deliver(accepted);
-    await source.deliver({ ...accepted, by: 'text-message' });
+      yield* source.deliver(accepted);
+      yield* source.deliver(accepted);
+      yield* source.deliver({ ...accepted, by: 'text-message' });
 
-    expect((await sent()).map(({ channel }) => channel)).toEqual([
-      'SMS',
-      'EMAIL',
-    ]);
-  });
+      expect((yield* sent()).map(({ channel }) => channel)).toEqual([
+        'SMS',
+        'EMAIL',
+      ]);
+    }),
+  );
 
-  it('keeps a text message short', async () => {
-    const { source, sent } = setup();
-    const message = { id: '8', topic: 'news', text: 'a'.repeat(200) };
+  it.effect('keeps a text message short', () =>
+    Effect.gen(function* () {
+      const { source, sent } = setup();
+      const message = { id: '8', topic: 'news', text: 'a'.repeat(200) };
 
-    await source.deliver({ to: 'demo:1', by: 'text-message', message });
+      yield* source.deliver({ to: 'demo:1', by: 'text-message', message });
 
-    expect((await sent())[0].body).toBe(`${'a'.repeat(159)}…`);
-  });
+      expect((yield* sent())[0].body).toBe(`${'a'.repeat(159)}…`);
+    }),
+  );
 
-  it('says so when they don’t know somebody', async () => {
-    const unknown = setup().source.deliver({ ...accepted, to: 'demo:900' });
+  it.effect('says so when they don’t know somebody', () =>
+    Effect.gen(function* () {
+      const unknown = setup().source.deliver({ ...accepted, to: 'demo:900' });
 
-    await expect(unknown).rejects.toMatchObject({ status: 404 });
-  });
+      expect(yield* Effect.flip(unknown)).toMatchObject({ _tag: 'NotFound' });
+    }),
+  );
 });
 
 function setup(texts: Readonly<Record<string, string>> = {}) {

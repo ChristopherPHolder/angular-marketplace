@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Invoice,
@@ -18,7 +18,7 @@ export function createDemoInvoiceSource(
 ): DataSource<Invoice, InvoiceDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: InvoiceRecord): Invoice => {
+  const settle = (item: InvoiceRecord, now: string): Invoice => {
     const total = item.lines.reduce(
       (sum, { price, quantity }) => sum + price.amount * quantity,
       0,
@@ -30,7 +30,7 @@ export function createDemoInvoiceSource(
       net: demo.money(net),
       tax: demo.money(total - net),
       total: demo.money(total),
-      paidAt: item.paidAt ?? (item.status === 'paid' ? demo.at(0) : undefined),
+      paidAt: item.paidAt ?? (item.status === 'paid' ? now : undefined),
     };
   };
   const table = demo.tableOf(INVOICE_KIND, makeInvoices, settle);
@@ -38,12 +38,12 @@ export function createDemoInvoiceSource(
   return demoSource<Invoice, InvoiceDraft, InvoiceRecord>({
     kind: INVOICE_KIND,
     table,
-    begin: (draft, id) => {
+    begin: (draft, id, now) => {
       const number = Number(id.slice('demo:'.length));
       return {
         status: 'draft',
         number: `I-${10_400 + number}`,
-        issuedAt: demo.at(0),
+        issuedAt: now,
         ...draft,
         id,
       };

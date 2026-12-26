@@ -1,227 +1,211 @@
-import { FastifyPluginAsync, FastifyRequest } from 'fastify';
-import { HttpError, anyObject, listQuery } from '@marketplace/server/http';
-import { domains } from '@marketplace/server/domains';
+import { Effect, Layer, Schema } from 'effect';
 import {
-  Visitor,
-  can,
-  requirePermission,
-  requireSignedIn,
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import { MarketConfiguration } from '@marketplace/core/configuration/util';
+import {
+  BodyLimit,
+  KB,
+  answerOf,
+  listQuery,
+  maybe,
+  moment,
+  refusals,
+  textUpTo,
+} from '@marketplace/server/http';
+import {
+  CurrentMarket,
+  InMarket,
+  OpenMarket,
+  inMarket,
+} from '@marketplace/server/open-market';
+import {
+  Access,
+  FromVisitor,
+  allowedTo,
+  onlyWith,
+  signedIn,
 } from '@marketplace/server/session';
-import { OpenMarket } from '@marketplace/server/open-market';
 import {
+  Draft as MarketDraft,
   SectionName,
   changesSchema,
   permissionToChange,
 } from '@marketplace/server/versions';
+import { InStudio } from './in-studio';
 
-const PUBLISH = 'studio.publishing.manage';
-/** Everybody who works in the studio sees the draft, whatever part of it is theirs. */
-const LOOK = domains
-  .filter(({ module }) => module.startsWith('studio/'))
-  .map(({ view }) => view);
+const toPublish = onlyWith('studio.publishing.manage');
 
-const text = { type: 'string' } as const;
-const revision = { type: 'integer', minimum: 1 } as const;
-const version = {
-  type: 'object',
-  properties: {
-    number: { type: 'integer' },
-    publishedAt: text,
-    by: text,
-    note: text,
-    sections: { type: 'array', items: text },
-  },
-} as const;
-const plan = {
-  type: 'object',
-  properties: {
-    at: text,
-    by: text,
-    note: text,
-    sections: { type: 'array', items: text },
-  },
-} as const;
-const note = { type: 'string', maxLength: 500 } as const;
-const versionNumber = {
-  type: 'object',
-  properties: { number: { type: 'integer' } },
-} as const;
-const draft = {
-  type: 'object',
-  properties: {
-    plan,
-    revision: { type: 'integer' },
-    published: anyObject,
-    changes: anyObject,
-    changedAt: text,
-    by: text,
-    problems: {
-      type: 'array',
-      items: { type: 'object', properties: { section: text, text } },
-    },
-  },
-} as const;
-
-type Changed = Readonly<Partial<Record<SectionName, unknown>>>;
-
-/** `/draft` and `/versions` of one market: what the studio changes, and when others see it. */
-export const versionRoutes: FastifyPluginAsync = async (app) => {
-  app.addHook('onRequest', async ({ visitor }) => {
-    requireSignedIn(visitor);
-    if (!LOOK.some((permission) => can(visitor, permission))) {
-      throw new HttpError(403, "You don't have access to this");
-    }
-  });
-
-  app.get('/draft', { schema: { response: { 200: draft } } }, async (request) =>
-    draftOf(request.market),
-  );
-
-  app.post<{ Body: { revision: number; changes: Changed } }>(
-    '/draft',
-    {
-      bodyLimit: 512 * 1024,
-      schema: {
-        body: {
-          type: 'object',
-          required: ['revision', 'changes'],
-          properties: { revision, changes: changesSchema },
-        },
-        response: { 200: draft },
-      },
-    },
-    async ({ market, visitor, body }) => {
-      for (const section of Object.keys(body.changes)) {
-        requirePermission(visitor, permissionToChange(section as SectionName));
-      }
-      market.versions.save(body.revision, body.changes, nameOf(visitor));
-      return draftOf(market);
-    },
-  );
-
-  app.get(
-    '/versions',
-    {
-      schema: {
-        querystring: listQuery,
-        response: { 200: { type: 'array', items: version } },
-      },
-    },
-    async ({ market }) => market.versions.versions,
-  );
-
-  app.post<{ Body: { revision: number; note?: string } }>(
-    '/versions',
-    {
-      onRequest: mayPublish,
-      schema: {
-        body: {
-          type: 'object',
-          required: ['revision'],
-          properties: { revision, note },
-        },
-        response: { 201: version },
-      },
-    },
-    async ({ market, visitor, body }, reply) => {
-      const { revision, note } = body;
-      const published = market.versions.publish(
-        revision,
-        note,
-        nameOf(visitor),
-      );
-      market.audit.add(
-        visitor,
-        `Published version ${published.number}`,
-        market.configuration.name,
-      );
-      return reply.code(201).send(published);
-    },
-  );
-
-  app.get<{ Params: { number: number } }>(
-    '/versions/:number',
-    { schema: { params: versionNumber, response: { 200: anyObject } } },
-    async ({ market, params }) =>
-      market.versions.configurationOf(params.number),
-  );
-
-  app.put<{ Body: { revision: number; at: string; note?: string } }>(
-    '/plan',
-    {
-      onRequest: mayPublish,
-      schema: {
-        body: {
-          type: 'object',
-          required: ['revision', 'at'],
-          properties: {
-            revision,
-            note,
-            at: { type: 'string', format: 'date-time' },
-          },
-        },
-        response: { 200: plan },
-      },
-    },
-    async ({ market, visitor, body }) => {
-      const { revision, at, note } = body;
-      const planned = market.versions.schedule(
-        revision,
-        at,
-        note,
-        nameOf(visitor),
-      );
-      market.audit.add(
-        visitor,
-        `Planned a version for ${planned.at}`,
-        market.configuration.name,
-      );
-      return planned;
-    },
-  );
-
-  app.delete(
-    '/plan',
-    { onRequest: mayPublish },
-    async ({ market, visitor }, reply) => {
-      market.versions.cancelPlan();
-      market.audit.add(
-        visitor,
-        'Cancelled the planned version',
-        market.configuration.name,
-      );
-      return reply.code(204).send();
-    },
-  );
-
-  app.post<{ Params: { number: number }; Body: { revision: number } }>(
-    '/versions/:number/restore',
-    {
-      onRequest: mayPublish,
-      schema: {
-        params: versionNumber,
-        body: {
-          type: 'object',
-          required: ['revision'],
-          properties: { revision },
-        },
-        response: { 200: draft },
-      },
-    },
-    async ({ market, visitor, params, body }) => {
-      market.versions.restore(body.revision, params.number, nameOf(visitor));
-      return draftOf(market);
-    },
-  );
+const text = Schema.String;
+const revision = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1));
+const note = Schema.optionalKey(textUpTo(500));
+const numbered = {
+  ...inMarket,
+  number: Schema.FiniteFromString.check(Schema.isInt()),
 };
 
-const mayPublish = async ({ visitor }: FastifyRequest) =>
-  requirePermission(visitor, PUBLISH);
+const Version = Schema.Struct({
+  number: Schema.Int,
+  publishedAt: text,
+  by: maybe(text),
+  note: maybe(text),
+  sections: Schema.Array(text),
+});
+const Plan = Schema.Struct({
+  at: text,
+  by: text,
+  note: maybe(text),
+  sections: Schema.Array(text),
+});
+const Configuration = answerOf<MarketConfiguration>();
+const Draft = Schema.Struct({
+  plan: maybe(Plan),
+  revision: Schema.Int,
+  published: Configuration,
+  changes: answerOf<MarketDraft['changes']>(),
+  changedAt: maybe(text),
+  by: maybe(text),
+  problems: Schema.Array(Schema.Struct({ section: text, text })),
+});
 
-const nameOf = ({ user }: Visitor) => user?.name ?? '';
+const VersionsApi = HttpApi.make('versions').add(
+  HttpApiGroup.make('versions')
+    .add(
+      HttpApiEndpoint.get('draft', '/draft', {
+        params: inMarket,
+        success: Draft,
+        error: refusals,
+      }),
+      HttpApiEndpoint.post('save', '/draft', {
+        params: inMarket,
+        payload: Schema.Struct({ revision, changes: changesSchema }),
+        success: Draft,
+        error: refusals,
+      }).annotate(BodyLimit, 512 * KB),
+      HttpApiEndpoint.get('all', '/versions', {
+        params: inMarket,
+        query: listQuery,
+        success: Schema.Array(Version),
+        error: refusals,
+      }),
+      HttpApiEndpoint.post('publish', '/versions', {
+        params: inMarket,
+        payload: Schema.Struct({ revision, note }),
+        success: Version.pipe(HttpApiSchema.status(201)),
+        error: refusals,
+      }).annotate(Access, toPublish),
+      HttpApiEndpoint.get('one', '/versions/:number', {
+        params: numbered,
+        success: Configuration,
+        error: refusals,
+      }),
+      HttpApiEndpoint.post('restore', '/versions/:number/restore', {
+        params: numbered,
+        payload: Schema.Struct({ revision }),
+        success: Draft,
+        error: refusals,
+      }).annotate(Access, toPublish),
+      HttpApiEndpoint.put('plan', '/plan', {
+        params: inMarket,
+        payload: Schema.Struct({ revision, at: moment, note }),
+        success: Plan,
+        error: refusals,
+      }).annotate(Access, toPublish),
+      HttpApiEndpoint.delete('cancel', '/plan', {
+        params: inMarket,
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }).annotate(Access, toPublish),
+    )
+    .prefix('/api/markets/:market')
+    .middleware(InStudio)
+    .middleware(InMarket)
+    .middleware(FromVisitor),
+);
 
-const draftOf = ({ versions }: OpenMarket) => ({
-  ...versions.draft,
-  plan: versions.plan,
-  published: versions.published,
+const handlers = HttpApiBuilder.group(VersionsApi, 'versions', (all) =>
+  all
+    .handle('draft', () => Effect.flatMap(CurrentMarket, draftOf))
+    .handle(
+      'save',
+      Effect.fnUntraced(function* ({ payload: { revision, changes } }) {
+        const market = yield* CurrentMarket;
+        for (const section of Object.keys(changes)) {
+          yield* allowedTo(permissionToChange(section as SectionName));
+        }
+        const { user } = yield* signedIn;
+        yield* market.versions.save(revision, changes, user.name);
+        return yield* draftOf(market);
+      }),
+    )
+    .handle('all', () =>
+      Effect.flatMap(CurrentMarket, ({ versions }) => versions.versions),
+    )
+    .handle(
+      'publish',
+      Effect.fnUntraced(function* ({ payload: { revision, note } }) {
+        const { versions } = yield* CurrentMarket;
+        const { user } = yield* signedIn;
+        const published = yield* versions.publish(revision, note, user.name);
+        yield* writeDown(`Published version ${published.number}`);
+        return published;
+      }),
+    )
+    .handle('one', ({ params }) =>
+      Effect.flatMap(CurrentMarket, ({ versions }) =>
+        versions.configurationOf(params.number),
+      ),
+    )
+    .handle(
+      'restore',
+      Effect.fnUntraced(function* ({ params, payload: { revision } }) {
+        const market = yield* CurrentMarket;
+        const { user } = yield* signedIn;
+        yield* market.versions.restore(revision, params.number, user.name);
+        return yield* draftOf(market);
+      }),
+    )
+    .handle(
+      'plan',
+      Effect.fnUntraced(function* ({ payload: { revision, at, note } }) {
+        const { versions } = yield* CurrentMarket;
+        const { user } = yield* signedIn;
+        const planned = yield* versions.schedule(revision, at, note, user.name);
+        yield* writeDown(`Planned a version for ${planned.at}`);
+        return planned;
+      }),
+    )
+    .handle(
+      'cancel',
+      Effect.fnUntraced(function* () {
+        const { versions } = yield* CurrentMarket;
+        yield* versions.cancelPlan;
+        yield* writeDown('Cancelled the planned version');
+      }),
+    ),
+);
+
+/** `/draft` and `/versions` of one market: what the studio changes, and when others see it. */
+export const versionRoutes = HttpApiBuilder.layer(VersionsApi).pipe(
+  Layer.provide(handlers),
+  Layer.provide(InStudio.layer),
+);
+
+const draftOf = Effect.fnUntraced(function* ({ versions }: OpenMarket) {
+  return {
+    ...(yield* versions.draft),
+    plan: yield* versions.plan,
+    published: yield* versions.published,
+  };
+});
+
+/** For whoever looks up later who did it. */
+const writeDown = Effect.fnUntraced(function* (did: string) {
+  const { audit, configuration } = yield* CurrentMarket;
+  const { name } = yield* configuration;
+  yield* audit.add(yield* signedIn, did, name);
 });

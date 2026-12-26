@@ -1,36 +1,51 @@
+import { Clock, Duration, Effect } from 'effect';
+import { TooMany } from './refusals';
+
 /** Counts what goes wrong per key, such as an email address, within a period. */
-export class RateLimiter {
-  private readonly counts = new Map<string, { count: number; until: number }>();
-
-  constructor(
-    private readonly max: number,
-    private readonly period: number,
-    private readonly now: () => number = Date.now,
-  ) {}
-
-  isBlocked(key: string): boolean {
-    return (this.current(key)?.count ?? 0) >= this.max;
-  }
-
-  count(key: string): void {
-    this.forgetOld();
-    const { count = 0, until = this.now() + this.period } =
-      this.current(key) ?? {};
-    this.counts.set(key, { count: count + 1, until });
-  }
-
-  clear(key: string): void {
-    this.counts.delete(key);
-  }
-
-  private current(key: string) {
-    const found = this.counts.get(key);
-    return found && found.until > this.now() ? found : undefined;
-  }
-
-  private forgetOld(): void {
-    for (const [key, { until }] of this.counts) {
-      if (until <= this.now()) this.counts.delete(key);
-    }
-  }
+export interface RateLimiter {
+  readonly isBlocked: (key: string) => Effect.Effect<boolean>;
+  readonly count: (key: string) => Effect.Effect<void>;
+  readonly clear: (key: string) => Effect.Effect<void>;
+  /** Fails once there were too many of them. */
+  readonly check: (key: string) => Effect.Effect<void, TooMany>;
 }
+
+export const makeRateLimiter = ({
+  most,
+  period,
+}: {
+  readonly most: number;
+  readonly period: Duration.Input;
+}): Effect.Effect<RateLimiter> =>
+  Effect.sync(() => {
+    const counts = new Map<string, { count: number; until: number }>();
+    const current = (key: string, now: number) => {
+      const found = counts.get(key);
+      return found && found.until > now ? found : undefined;
+    };
+    const isBlocked = (key: string) =>
+      Effect.map(
+        Clock.currentTimeMillis,
+        (now) => (current(key, now)?.count ?? 0) >= most,
+      );
+    return {
+      isBlocked,
+      count: (key) =>
+        Effect.map(Clock.currentTimeMillis, (now) => {
+          for (const [old, { until }] of counts) {
+            if (until <= now) counts.delete(old);
+          }
+          const { count = 0, until = now + Duration.toMillis(period) } =
+            current(key, now) ?? {};
+          counts.set(key, { count: count + 1, until });
+        }),
+      clear: (key) => Effect.sync(() => void counts.delete(key)),
+      check: Effect.fnUntraced(function* (key) {
+        if (yield* isBlocked(key)) {
+          return yield* new TooMany({
+            message: 'Too many attempts. Try again later',
+          });
+        }
+      }),
+    };
+  });

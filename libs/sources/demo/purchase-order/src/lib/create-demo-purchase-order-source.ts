@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   PURCHASE_ORDER_KIND,
@@ -23,7 +23,7 @@ export function createDemoPurchaseOrderSource(
 ): DataSource<PurchaseOrder, PurchaseOrderDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: PurchaseOrderRecord): PurchaseOrder => ({
+  const settle = (item: PurchaseOrderRecord, now: string): PurchaseOrder => ({
     ...item,
     supplierName: demo.nameOf('supplier', item.supplierId),
     orderedByName: demo.nameOf('user', item.orderedById),
@@ -37,19 +37,19 @@ export function createDemoPurchaseOrderSource(
     })),
     total: purchaseOrderTotal(item.lines, market.currency),
     receivedAt:
-      item.receivedAt ?? (item.status === 'received' ? demo.at(0) : undefined),
+      item.receivedAt ?? (item.status === 'received' ? now : undefined),
   });
   const table = demo.tableOf(PURCHASE_ORDER_KIND, makePurchaseOrders, settle);
 
   return demoSource<PurchaseOrder, PurchaseOrderDraft, PurchaseOrderRecord>({
     kind: PURCHASE_ORDER_KIND,
     table,
-    begin: (draft, id) => {
+    begin: (draft, id, now) => {
       const number = Number(id.slice('demo:'.length));
       return {
         status: 'draft',
         number: `B-${6_000 + number}`,
-        createdAt: demo.at(0),
+        createdAt: now,
         ...draft,
         id,
       };

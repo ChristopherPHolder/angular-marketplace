@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Payout,
@@ -35,13 +35,13 @@ export function createDemoPayoutSource(
   return demoSource<Payout, PayoutDraft, PayoutRecord>({
     kind: PAYOUT_KIND,
     table,
-    begin: (draft, id) => {
+    begin: (draft, id, now) => {
       const number = Number(id.slice('demo:'.length));
       return {
         status: 'scheduled',
         reference: `U-${2_000 + number}`,
         orders: 1,
-        createdAt: demo.at(0),
+        createdAt: now,
         ...draft,
         id,
       };

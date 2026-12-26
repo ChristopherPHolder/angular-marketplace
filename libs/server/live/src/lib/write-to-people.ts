@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { Effect } from 'effect';
 import { NotificationSource } from '@marketplace/core/notifications/contract';
 import { NewNotification } from '@marketplace/core/notifications/util';
 import { OpenMarket } from '@marketplace/server/open-market';
@@ -7,20 +8,20 @@ import { OpenMarket } from '@marketplace/server/open-market';
 const QUIET = ['inbox', 'nothing'];
 
 /** An email for somebody who isn't looking at the app right now. */
-export async function writeTo(
+export const writeTo = Effect.fn('writeTo')(function* (
   personId: string,
   notification: NewNotification,
-  { configuration, data }: OpenMarket,
-): Promise<void> {
-  const rule = configuration.notifications.find(
+  { configuration, data }: Pick<OpenMarket, 'configuration' | 'data'>,
+) {
+  const rule = (yield* configuration).notifications.find(
     ({ topic }) => topic === notification.topic,
   );
   if (rule && QUIET.includes(rule.show)) return;
   const source = data.service<NotificationSource>('notifications');
   if (!source?.channels.includes('email')) return;
-  await source.deliver({
+  yield* source.deliver({
     to: personId,
     by: 'email',
     message: { ...notification, id: randomUUID() },
   });
-}
+});

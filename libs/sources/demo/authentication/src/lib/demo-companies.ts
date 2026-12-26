@@ -1,7 +1,9 @@
+import { Effect } from 'effect';
 import type {
   CompanySource,
   NewCompany,
 } from '@marketplace/core/authentication/contract';
+import { rightNow } from '@marketplace/sources/demo/connection';
 import type { WorldSeller } from '@marketplace/sources/made-up/world';
 import { DemoPerson, demoPerson } from './demo-people';
 import { DemoTeamOptions, DemoTeams, OWNER } from './demo-teams';
@@ -10,6 +12,8 @@ interface DemoCompaniesOptions extends DemoTeamOptions {
   readonly sellers: readonly WorldSeller[];
   /** Anybody who can sign in, also somebody who opened an account just now. */
   readonly byId: (personId: string) => DemoPerson | undefined;
+  /** Since when the first teams work there. */
+  readonly firstDay: string;
 }
 
 /** Runs one shop, and helps in another. */
@@ -34,24 +38,48 @@ export class DemoCompanies implements CompanySource {
     this.addFirstTeams();
   }
 
-  async list(personId: string) {
-    const person = this.options.byId(personId);
-    if (!person) return [];
-    if (isStaff(person)) {
-      const { organization = '' } = person;
-      return [{ id: 'staff', role: 'Staff', name: organization }];
-    }
-    return this.teams.of(person).map(({ team, role }) => ({
-      id: team.id,
-      role: role.name,
-      name: team.name,
-    }));
+  list(personId: string) {
+    return Effect.sync(() => {
+      const person = this.options.byId(personId);
+      if (!person) return [];
+      if (isStaff(person)) {
+        const { organization = '' } = person;
+        return [{ id: 'staff', role: 'Staff', name: organization }];
+      }
+      return this.teams.of(person).map(({ team, role }) => ({
+        id: team.id,
+        role: role.name,
+        name: team.name,
+      }));
+    });
   }
 
-  async actFor(
+  actFor(personId: string, companyId: string | undefined) {
+    return Effect.map(rightNow, (now) => this.workAt(personId, companyId, now));
+  }
+
+  open({ id, name, ownerId }: NewCompany) {
+    return Effect.map(rightNow, (now) => {
+      const owner = this.options.byId(ownerId);
+      if (!owner || this.teams.has(id)) return;
+      this.teams.add(id, name, [ownerOf(owner, now)], now);
+    });
+  }
+
+  /** Whoever runs a shop works there when they sign in, and not for nobody. */
+  atWork(person: DemoPerson): Effect.Effect<DemoPerson> {
+    return Effect.map(rightNow, (now) => {
+      if (person.organization) return person;
+      const own = this.teams.of(person).find(({ role }) => role.isOwner);
+      return (own && this.workAt(person.id, own.team.id, now)) ?? person;
+    });
+  }
+
+  private workAt(
     personId: string,
     companyId: string | undefined,
-  ): Promise<DemoPerson | undefined> {
+    now: string,
+  ): DemoPerson | undefined {
     const person = this.options.byId(personId);
     if (!person) return undefined;
     const { id, name, email, role, isShared } = person;
@@ -60,7 +88,7 @@ export class DemoCompanies implements CompanySource {
     if (isStaff(person)) return companyId === 'staff' ? person : undefined;
     const work = this.teams.of(person).find((one) => one.team.id === companyId);
     if (!work) return undefined;
-    this.teams.join(companyId, work.member.id);
+    this.teams.join(companyId, work.member.id, now);
     return {
       ...same,
       organization: work.team.name,
@@ -69,40 +97,27 @@ export class DemoCompanies implements CompanySource {
     };
   }
 
-  async open({ id, name, ownerId }: NewCompany): Promise<void> {
-    const owner = this.options.byId(ownerId);
-    if (!owner || (await this.teams.find(id))) return;
-    this.teams.add(id, name, [ownerOf(owner, this.options.now())]);
-  }
-
-  /** Whoever runs a shop works there when they sign in, and not for nobody. */
-  async atWork(person: DemoPerson): Promise<DemoPerson> {
-    if (person.organization) return person;
-    const own = this.teams.of(person).find(({ role }) => role.isOwner);
-    return (own && (await this.actFor(person.id, own.team.id))) ?? person;
-  }
-
   private addFirstTeams(): void {
-    const { sellers, byId, now } = this.options;
+    const { sellers, byId, firstDay: joinedAt } = this.options;
     const milo = demoPerson(SELLER);
     if (!milo?.sellerId) return;
-    const joinedAt = now().toISOString();
-    this.teams.add(milo.sellerId, milo.organization ?? '', [
-      ownerOf(milo, now()),
+    const team = [
+      ownerOf(milo, joinedAt),
       ...COLLEAGUES.flatMap(([id, roleId, isHere]) => {
         const { name = '', email = '' } = byId(id) ?? {};
         return name
           ? [{ personId: id, name, email, roleId, ...(isHere && { joinedAt }) }]
           : [];
       }),
-    ]);
+    ];
+    this.teams.add(milo.sellerId, milo.organization ?? '', team, joinedAt);
     const other = sellers.find(
       ({ id, kind }) => id !== milo.sellerId && kind === 'professional',
     );
     if (!other) return;
     const owner = byId(other.userId);
-    this.teams.add(other.id, other.name, [
-      ...(owner ? [ownerOf(owner, now())] : []),
+    const helpers = [
+      ...(owner ? [ownerOf(owner, joinedAt)] : []),
       {
         personId: milo.id,
         name: milo.name,
@@ -110,16 +125,17 @@ export class DemoCompanies implements CompanySource {
         roleId: 'looks',
         joinedAt,
       },
-    ]);
+    ];
+    this.teams.add(other.id, other.name, helpers, joinedAt);
   }
 }
 
-const ownerOf = ({ id, name, email }: DemoPerson, since: Date) => ({
+const ownerOf = ({ id, name, email }: DemoPerson, joinedAt: string) => ({
   personId: id,
   name,
   email,
   roleId: OWNER,
-  joinedAt: since.toISOString(),
+  joinedAt,
 });
 
 const isStaff = ({ role }: DemoPerson) => role === 'staff';

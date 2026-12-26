@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   WORKFLOW_RUN_KIND,
@@ -30,7 +30,7 @@ export function createDemoWorkflowRunSource(
   return demoSource<WorkflowRun, WorkflowRunDraft, WorkflowRunRecord>({
     kind: WORKFLOW_RUN_KIND,
     table,
-    begin: (draft, id) => {
+    begin: (draft, id, now) => {
       const number = Number(id.slice('demo:'.length));
       return {
         status: 'running',
@@ -39,7 +39,7 @@ export function createDemoWorkflowRunSource(
         steps: [],
         values: {},
         depth: 0,
-        startedAt: demo.at(0),
+        startedAt: now,
         ...draft,
         id,
       };

@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Document,
@@ -33,22 +33,22 @@ export function createDemoDocumentSource(
   return demoSource<Document, DocumentDraft, DocumentRecord>({
     kind: DOCUMENT_KIND,
     table,
-    begin: (draft, id) => {
+    begin: (draft, id, now) => {
       const number = Number(id.slice('demo:'.length));
       return {
         status: 'draft',
         number: `D-${2_000 + number}`,
         version: 1,
         confirmedByIds: [],
-        updatedAt: demo.at(0),
+        updatedAt: now,
         ...draft,
         id,
       };
     },
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
 
-    problem: (after, before) =>
-      documentProblem(after, before, new Date(demo.at(0))),
+    problem: (after, before, now) =>
+      documentProblem(after, before, new Date(now)),
   });
 }

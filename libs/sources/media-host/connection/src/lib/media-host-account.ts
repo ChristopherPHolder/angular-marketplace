@@ -1,7 +1,10 @@
+import { Effect } from 'effect';
 import {
   PageRequest,
   ProviderPage,
   ProviderRecords,
+  ProviderResponse,
+  SourceError,
 } from '@marketplace/core/sources/util';
 import type { MediaHostInputs, MediaHostRecords } from './media-host-records';
 import type {
@@ -28,9 +31,9 @@ export class MediaHostAccount extends ProviderRecords<
   protected readonly firstPage = 'max_results=40';
   protected override readonly changesWith = 'PATCH';
 
-  protected headersOf() {
+  protected headersOf(key: string) {
     return {
-      Authorization: `Basic ${btoa(`${this.market}:${this.reach.key}`)}`,
+      Authorization: `Basic ${btoa(`${this.market}:${key}`)}`,
     };
   }
 
@@ -48,25 +51,25 @@ export class MediaHostAccount extends ProviderRecords<
     return { items, next: after && ask(after) };
   }
 
-  protected override pauseIn({ headers }: Response): number {
-    return Number(headers.get('Retry-After-Ms') ?? 1000);
+  protected override pauseIn({ headers }: ProviderResponse): number {
+    return Number(headers['retry-after-ms'] ?? 1000);
   }
 
   /** Reserves a place for one file, for a quarter of an hour. */
-  async announce(file: FileAnnouncement): Promise<UploadTicketRecord> {
-    const response = await this.send('POST', `/${this.market}/uploads`, file);
-    return (await response.json()) as UploadTicketRecord;
+  announce(
+    file: FileAnnouncement,
+  ): Effect.Effect<UploadTicketRecord, SourceError> {
+    return this.ask('POST', `/${this.market}/uploads`, file);
   }
 
   /** Whether the file is there by now, and what they see in it. */
-  async arrival(ticket: string): Promise<UploadState> {
-    const response = await this.send('GET', this.upload(ticket));
-    return (await response.json()) as UploadState;
+  arrival(ticket: string): Effect.Effect<UploadState, SourceError> {
+    return this.ask('GET', this.upload(ticket));
   }
 
   /** Deletes the file as well. */
-  async discard(ticket: string): Promise<void> {
-    await this.send('DELETE', this.upload(ticket));
+  discard(ticket: string): Effect.Effect<void, SourceError> {
+    return Effect.asVoid(this.send('DELETE', this.upload(ticket)));
   }
 
   private upload(ticket: string): string {

@@ -1,5 +1,7 @@
+import { it } from '@effect/vitest';
+import { Effect, Redacted } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
-import { fixedClock } from '@marketplace/toolkit/testing';
+import { fixedClock, withoutWaiting } from '@marketplace/toolkit/testing';
 import { createMapProviderConnection } from './create-map-provider-connection';
 
 const harbour = mergeConfiguration({
@@ -16,75 +18,85 @@ const harbour = mergeConfiguration({
 const { now } = fixedClock();
 
 describe(createMapProviderConnection, () => {
-  it('collects every page', async () => {
-    const all = await createMapProviderConnection({ now })
-      .account(harbour)
-      .all('places');
+  it.effect('collects every page', () =>
+    Effect.gen(function* () {
+      const all = yield* createMapProviderConnection({ now })
+        .account(harbour)
+        .all('places');
 
-    expect(all.length).toBeGreaterThan(50);
-    expect(new Set(all.map(({ id }) => id)).size).toBe(all.length);
-  });
+      expect(all.length).toBeGreaterThan(50);
+      expect(new Set(all.map(({ id }) => id)).size).toBe(all.length);
+    }),
+  );
 
-  it('shows its key the way they want it', async () => {
-    const { account, requests } = setup(
-      Response.json({ results: [], next: null }),
-    );
+  it.effect('shows its key the way they want it', () =>
+    Effect.gen(function* () {
+      const { account, requests } = setup(
+        Response.json({ results: [], next: null }),
+      );
 
-    await account.all('places');
+      yield* account.all('places');
 
-    expect(new URL(requests[0].url).searchParams.get('key')).toBe('secret');
-  });
+      expect(new URL(requests[0].url).searchParams.get('key')).toBe('secret');
+    }),
+  );
 
-  it('waits as long as they ask for, and tries again', async () => {
-    const { account, waits } = setup(
-      new Response('{}', {
-        status: 429,
-        headers: { 'Retry-After': 'Mon, 09 Mar 2026 12:00:20 GMT' },
-      }),
-      Response.json({ results: [], next: null }),
-    );
+  it.effect('waits as long as they ask for, and tries again', () =>
+    Effect.gen(function* () {
+      const { account } = setup(
+        new Response('{}', {
+          status: 429,
+          headers: { 'Retry-After': 'Mon, 09 Mar 2026 12:00:20 GMT' },
+        }),
+        Response.json({ results: [], next: null }),
+      );
 
-    expect(await account.all('places')).toEqual([]);
-    expect(waits).toEqual([20000]);
-  });
+      const { answer, waits } = yield* withoutWaiting(account.all('places'));
 
-  it('passes on why they refused', async () => {
-    const { account } = setup(
-      Response.json({ error_message: 'Not today' }, { status: 400 }),
-    );
+      expect(answer).toEqual([]);
+      expect(waits).toEqual([20000]);
+    }),
+  );
 
-    await expect(account.all('places')).rejects.toMatchObject({
-      status: 422,
-      message: 'Not today',
-    });
-  });
+  it.effect('passes on why they refused', () =>
+    Effect.gen(function* () {
+      const { account } = setup(
+        Response.json({ error_message: 'Not today' }, { status: 400 }),
+      );
 
-  it('never sees its own key in an answer', async () => {
-    const next = 'https://maps.invalid/v3/harbour/places?from=50';
-    const { account, requests } = setup(
-      Response.json({ results: [], next }),
-      Response.json({ results: [], next: null }),
-    );
+      expect(yield* Effect.flip(account.all('places'))).toMatchObject({
+        _tag: 'Invalid',
+        message: 'Not today',
+      });
+    }),
+  );
 
-    await account.all('places');
+  it.effect('never sees its own key in an answer', () =>
+    Effect.gen(function* () {
+      const next = 'https://maps.invalid/v3/harbour/places?from=50';
+      const { account, requests } = setup(
+        Response.json({ results: [], next }),
+        Response.json({ results: [], next: null }),
+      );
 
-    expect(requests[1].url).toBe(`${next}&key=secret`);
-  });
+      yield* account.all('places');
+
+      expect(requests[1].url).toBe(`${next}&key=secret`);
+    }),
+  );
 });
 
 /** Answers in this order, whatever is asked. */
 function setup(...answers: Response[]) {
   const requests: Request[] = [];
-  const waits: number[] = [];
 
   const connection = createMapProviderConnection({
     fetch: async (input, init) => {
       requests.push(new Request(input, init));
       return answers.shift() ?? new Response(null, { status: 500 });
     },
-    key: 'secret',
+    key: Redacted.make('secret'),
     now,
-    wait: async (milliseconds) => void waits.push(milliseconds),
   });
-  return { account: connection.account(harbour), requests, waits };
+  return { account: connection.account(harbour), requests };
 }

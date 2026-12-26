@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Recall,
@@ -19,12 +19,11 @@ export function createDemoRecallSource(
 ): DataSource<Recall, RecallDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: RecallRecord): Recall => ({
+  const settle = (item: RecallRecord, now: string): Recall => ({
     ...item,
     itemName: demo.nameOf('item', item.itemId),
     ownerName: item.ownerId ? demo.nameOf('user', item.ownerId) : undefined,
-    startedAt:
-      item.startedAt ?? (item.status === 'open' ? demo.at(0) : undefined),
+    startedAt: item.startedAt ?? (item.status === 'open' ? now : undefined),
   });
   const table = demo.tableOf(RECALL_KIND, makeRecalls, settle);
 

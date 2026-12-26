@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { JobApplicationDraft } from '@marketplace/entities/job-application/model';
@@ -33,27 +35,34 @@ const draft: JobApplicationDraft = {
 };
 
 describe(createDemoJobApplicationSource, () => {
-  it('keeps nothing for longer than people agreed to', async () => {
-    const source = setup();
+  it.effect('keeps nothing for longer than people agreed to', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    const { appliedAt, deleteAt } = await source.create(draft);
-    const longer = await source.create({ ...draft, mayKeep: true });
+      const { appliedAt, deleteAt } = yield* source.create(draft);
+      const longer = yield* source.create({ ...draft, mayKeep: true });
 
-    expect(daysBetween(appliedAt, deleteAt)).toBe(180);
-    expect(daysBetween(longer.appliedAt, longer.deleteAt)).toBe(730);
-  });
+      expect(daysBetween(appliedAt, deleteAt)).toBe(180);
+      expect(daysBetween(longer.appliedAt, longer.deleteAt)).toBe(730);
+    }),
+  );
 
-  it('turns nobody away without a word', async () => {
-    const source = setup();
-    const { id } = await source.create(draft);
+  it.effect('turns nobody away without a word', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const { id } = yield* source.create(draft);
 
-    await expect(
-      source.change(id, { status: 'rejected' }),
-    ).rejects.toMatchObject({ status: 409 });
-    await expect(
-      source.change(id, { status: 'rejected', reason: 'Too far away' }),
-    ).resolves.toMatchObject({ status: 'rejected' });
-  });
+      expect(
+        yield* Effect.flip(source.change(id, { status: 'rejected' })),
+      ).toMatchObject({ _tag: 'Conflict' });
+      expect(
+        yield* source.change(id, {
+          status: 'rejected',
+          reason: 'Too far away',
+        }),
+      ).toMatchObject({ status: 'rejected' });
+    }),
+  );
 
   const daysBetween = (from: string, to: string) =>
     (Date.parse(to) - Date.parse(from)) / 86_400_000;
@@ -62,6 +71,6 @@ describe(createDemoJobApplicationSource, () => {
 function setup() {
   return createDemoJobApplicationSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

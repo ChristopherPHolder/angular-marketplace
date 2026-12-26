@@ -22,7 +22,7 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [17](0017-designs-kits-and-fields.md)           | Grow through designs, kits and fields                          | Replaced |
 | [18](0018-layouts-and-interactions.md)          | Layout and behavior are configured in separate layers          | Accepted |
 | [19](0019-one-html-for-every-screen.md)         | One HTML for every screen                                      | Accepted |
-| [20](0020-fastify.md)                           | Fastify instead of Express                                     | Accepted |
+| [20](0020-fastify.md)                           | Fastify instead of Express                                     | Replaced |
 | [21](0021-rebuild-only-when-types-change.md)    | Rebuild a library only when the types it uses change           | Replaced |
 | [22](0022-by-what-it-does.md)                   | Name product widgets by what they do                           | Accepted |
 | [23](0023-nothing-twice.md)                     | Nothing twice                                                  | Accepted |
@@ -34,3 +34,4 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [30](0030-tests-in-contexts.md)                 | A context for every test file, not a process                   | Accepted |
 | [31](0031-one-build-from-source.md)             | One build, from source                                         | Accepted |
 | [32](0032-describe-dont-generate.md)            | Describe what differs, instead of generating it                | Accepted |
+| [33](0033-effect.md)                            | The server is written with Effect                              | Accepted |

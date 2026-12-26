@@ -1,44 +1,51 @@
-import { OpenHolds } from './open-holds';
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
+import { TestClock } from 'effect/testing';
+import { makeOpenHolds } from './open-holds';
 
 const RULES = { most: 4, minutes: 10 };
 
-describe(OpenHolds, () => {
-  it('counts what somebody holds for the same evening', () => {
-    const holds = new OpenHolds(() => 0);
-    holds.begin('ada', { eventId: 'demo:1', places: 3 }, RULES);
+describe('open holds', () => {
+  it.effect('counts what somebody holds for the same evening', () =>
+    Effect.gen(function* () {
+      const holds = yield* makeOpenHolds;
+      yield* holds.begin('ada', { eventId: 'demo:1', places: 3 }, RULES);
 
-    expect(
-      holds.begin('ada', { eventId: 'demo:1', places: 2 }, RULES),
-    ).toBeUndefined();
-    expect(
-      holds.begin('ada', { eventId: 'demo:2', places: 2 }, RULES),
-    ).toBeDefined();
-    expect(
-      holds.begin('milo', { eventId: 'demo:1', places: 4 }, RULES),
-    ).toBeDefined();
-  });
+      expect(
+        yield* holds.begin('ada', { eventId: 'demo:1', places: 2 }, RULES),
+      ).toBeUndefined();
+      expect(
+        yield* holds.begin('ada', { eventId: 'demo:2', places: 2 }, RULES),
+      ).toBeDefined();
+      expect(
+        yield* holds.begin('milo', { eventId: 'demo:1', places: 4 }, RULES),
+      ).toBeDefined();
+    }),
+  );
 
-  it('forgets a hold when its time is over', () => {
-    let now = 0;
-    const holds = new OpenHolds(() => now);
-    holds.begin('ada', { eventId: 'demo:1', places: 4 }, RULES);
+  it.effect('forgets a hold when its time is over', () =>
+    Effect.gen(function* () {
+      const holds = yield* makeOpenHolds;
+      yield* holds.begin('ada', { eventId: 'demo:1', places: 4 }, RULES);
 
-    now = 10 * 60_000;
+      yield* TestClock.adjust('10 minutes');
 
-    expect(
-      holds.begin('ada', { eventId: 'demo:1', places: 4 }, RULES),
-    ).toBeDefined();
-  });
+      expect(
+        yield* holds.begin('ada', { eventId: 'demo:1', places: 4 }, RULES),
+      ).toBeDefined();
+    }),
+  );
 
-  it('has room again once a hold is given back', () => {
-    const holds = new OpenHolds(() => 0);
-    const first = holds.begin('ada', { eventId: 'demo:1', places: 4 }, RULES);
-    if (first) first.code = 'abc';
+  it.effect('has room again once a hold is given back', () =>
+    Effect.gen(function* () {
+      const holds = yield* makeOpenHolds;
+      const wish = { eventId: 'demo:1', places: 4 };
+      const first = yield* holds.begin('ada', wish, RULES);
+      if (first) yield* holds.giveCode(first, 'abc');
 
-    holds.endByCode('abc');
+      yield* holds.endByCode('abc');
 
-    expect(
-      holds.begin('ada', { eventId: 'demo:1', places: 4 }, RULES),
-    ).toBeDefined();
-  });
+      expect(yield* holds.begin('ada', wish, RULES)).toBeDefined();
+    }),
+  );
 });

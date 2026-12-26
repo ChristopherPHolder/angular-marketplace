@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Seller,
@@ -30,14 +30,14 @@ export function createDemoSellerSource(
   return demoSource<Seller, SellerDraft, SellerRecord>({
     kind: SELLER_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'pending',
       rating: 0,
       reviews: 0,
       sales: 0,
       answersWithin: 24,
       verified: false,
-      joinedAt: demo.at(0),
+      joinedAt: now,
       ...draft,
       id,
     }),

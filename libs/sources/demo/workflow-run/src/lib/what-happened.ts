@@ -27,7 +27,7 @@ export function whatHappened(
   const listing = world.listings[(index * 11) % world.listings.length];
   const buyerName = demo.nameOf('user', order.buyerId);
   const daysAgo = (day: string) =>
-    (demo.now().getTime() - Date.parse(day)) / DAY;
+    (demo.firstDay.getTime() - Date.parse(day)) / DAY;
   switch (topic) {
     case 'order.placed':
     case 'order.shipped': {

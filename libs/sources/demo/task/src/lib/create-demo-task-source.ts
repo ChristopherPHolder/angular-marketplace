@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Task,
@@ -19,7 +19,7 @@ export function createDemoTaskSource(
 ): DataSource<Task, TaskDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: TaskRecord): Task => ({
+  const settle = (item: TaskRecord, now: string): Task => ({
     ...item,
     assigneeName: item.assigneeId
       ? demo.nameOf('user', item.assigneeId)
@@ -29,17 +29,16 @@ export function createDemoTaskSource(
       item.aboutKind && item.aboutId
         ? demo.nameOf(item.aboutKind, item.aboutId)
         : undefined,
-    finishedAt:
-      item.status === 'done' ? (item.finishedAt ?? demo.at(0)) : undefined,
+    finishedAt: item.status === 'done' ? (item.finishedAt ?? now) : undefined,
   });
   const table = demo.tableOf(TASK_KIND, makeTasks, settle);
 
   return demoSource<Task, TaskDraft, TaskRecord>({
     kind: TASK_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'open',
-      createdAt: demo.at(0),
+      createdAt: now,
       ...draft,
       id,
     }),

@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Repair,
@@ -29,10 +29,10 @@ export function createDemoRepairSource(
   return demoSource<Repair, RepairDraft, RepairRecord>({
     kind: REPAIR_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'received',
       minutesWorked: 0,
-      receivedAt: demo.at(0),
+      receivedAt: now,
       ...draft,
       id,
     }),

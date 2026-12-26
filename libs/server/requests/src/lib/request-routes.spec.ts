@@ -1,15 +1,11 @@
 // @vitest-environment node
+import { Layer } from 'effect';
 import { createMarketServer } from '@marketplace/server/testing';
 import { requestRoutes } from './request-routes';
 import { RequestStore } from './request-store';
 
 const createTestServer = () =>
-  createMarketServer((app) =>
-    app.register(requestRoutes, {
-      prefix: '/requests',
-      store: new RequestStore(),
-    }),
-  );
+  createMarketServer(requestRoutes.pipe(Layer.provide(RequestStore.layer)));
 
 const REQUESTS = '/api/markets/sneakers/requests';
 const testDrive = {

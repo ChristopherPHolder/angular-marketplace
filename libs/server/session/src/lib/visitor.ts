@@ -1,13 +1,12 @@
-import '@fastify/cookie';
-import { FastifyRequest, onRequestAsyncHookHandler } from 'fastify';
-import { SessionUser } from '@marketplace/core/session/util';
-import { HttpError } from '@marketplace/server/http';
+import { Clock, Context, Effect } from 'effect';
+import type { SessionUser } from '@marketplace/core/session/util';
+import { Forbidden, NotSignedIn, noAccess } from '@marketplace/server/http';
 import { toSessionUser } from './person';
-import { OpenSession, SessionStore } from './session-store';
+import type { OpenSession } from './sessions';
 
 export const SESSION_COOKIE = 'session';
 
-/** Whoever sent a request. */
+/** Whoever sent a request, or in whose name something happens. */
 export interface Visitor {
   readonly session?: OpenSession;
   readonly user?: SessionUser;
@@ -16,53 +15,48 @@ export interface Visitor {
 
 export type SignedIn = Visitor & Required<Pick<Visitor, 'session' | 'user'>>;
 
-declare module 'fastify' {
-  interface FastifyRequest {
-    visitor: Visitor;
-  }
-}
-
-/** Who somebody is, from their cookie and nothing else they say. */
-export function readVisitor(
-  sessions: SessionStore,
-  request: FastifyRequest,
-): Visitor {
-  const session = sessions.find(request.cookies[SESSION_COOKIE]);
-  return session ? visitorOf(session) : {};
-}
+/** Who sent the request that is being answered. Every endpoint can ask. */
+export class CurrentVisitor extends Context.Service<CurrentVisitor, Visitor>()(
+  'marketplace/server/session/CurrentVisitor',
+) {}
 
 export function visitorOf(session: OpenSession): SignedIn {
   const { person } = session;
   return { session, user: toSessionUser(person), sellerId: person.sellerId };
 }
 
-export function requireSignedIn(visitor: Visitor): SignedIn {
-  const { session, user } = visitor;
-  if (!session || !user) throw new HttpError(401, 'Sign in first');
-  return { ...visitor, session, user };
-}
+/** For whoever has a visitor already. Endpoints ask with `signedIn`. */
+export const asSignedIn = (
+  visitor: Visitor,
+): Effect.Effect<SignedIn, NotSignedIn> =>
+  isSignedIn(visitor)
+    ? Effect.succeed(visitor)
+    : new NotSignedIn({ message: 'Sign in first' });
+
+const isSignedIn = (visitor: Visitor): visitor is SignedIn =>
+  Boolean(visitor.session && visitor.user);
+
+/** Somebody without a session is somebody else after they signed in. */
+export const signedIn = Effect.flatMap(CurrentVisitor, asSignedIn);
 
 /** Before something sensitive: they said a moment ago that it's still them. */
-export function requireConfirmed(visitor: Visitor): SignedIn {
-  const signedIn = requireSignedIn(visitor);
-  if (signedIn.session.confirmedUntil <= Date.now()) {
-    throw new HttpError(403, "Confirm that it's you first");
+export const confirmed = Effect.gen(function* () {
+  const visitor = yield* signedIn;
+  if (visitor.session.confirmedUntil <= (yield* Clock.currentTimeMillis)) {
+    return yield* new Forbidden({ message: "Confirm that it's you first" });
   }
-  return signedIn;
-}
+  return visitor;
+});
 
 export function can({ user }: Visitor, permission: string): boolean {
   return user?.permissions.includes(permission) ?? false;
 }
 
-export function requirePermission(visitor: Visitor, permission: string): void {
-  requireSignedIn(visitor);
-  if (!can(visitor, permission)) {
-    throw new HttpError(403, "You don't have access to this");
-  }
-}
-
-/** For routes: `{ onRequest: signedInOnly }`, before anybody reads the body. */
-export const signedInOnly: onRequestAsyncHookHandler = async ({ visitor }) => {
-  requireSignedIn(visitor);
-};
+/** Fails unless they may do at least one of these. */
+export const allowedTo = Effect.fnUntraced(function* (
+  ...permissions: readonly string[]
+) {
+  const visitor = yield* signedIn;
+  if (!permissions.some((one) => can(visitor, one))) return yield* noAccess();
+  return visitor;
+});

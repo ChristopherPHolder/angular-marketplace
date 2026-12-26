@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { StockItemDraft } from '@marketplace/entities/stock-item/model';
@@ -37,30 +39,36 @@ const draft: StockItemDraft = {
 };
 
 describe(createDemoStockItemSource, () => {
-  it('never goes below zero', async () => {
-    const source = setup();
-    const { id } = await source.create(draft);
+  it.effect('never goes below zero', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const { id } = yield* source.create(draft);
 
-    await expect(source.change(id, { quantity: -1 })).rejects.toMatchObject({
-      status: 409,
-    });
+      expect(
+        yield* Effect.flip(source.change(id, { quantity: -1 })),
+      ).toMatchObject({
+        _tag: 'Conflict',
+      });
 
-    expect(await source.find([id])).toMatchObject([{ quantity: 12 }]);
-  });
+      expect(yield* source.find([id])).toMatchObject([{ quantity: 12 }]);
+    }),
+  );
 
-  it('has something to reorder, and expects what was ordered', async () => {
-    const { world } = createDemoConnection({ now: fixedClock().now }).market(
-      harbour,
-    );
-    const { items } = await setup().list({ pageSize: 200 });
+  it.effect('has something to reorder, and expects what was ordered', () =>
+    Effect.gen(function* () {
+      const { world } = createDemoConnection({
+        firstDay: fixedClock().now(),
+      }).market(harbour);
+      const { items } = yield* setup().list({ pageSize: 200 });
 
-    const coming = world.company.purchaseOrders
-      .filter(({ status }) => ['ordered', 'partly-received'].includes(status))
-      .reduce((sum, order) => sum + openQuantity(order), 0);
-    expect(items.reduce((sum, { onOrder }) => sum + onOrder, 0)).toBe(coming);
-    expect(items.filter(isRunningLow).length).toBeGreaterThan(5);
-    expect(items.map(stockItemProblem).filter(Boolean)).toEqual([]);
-  });
+      const coming = world.company.purchaseOrders
+        .filter(({ status }) => ['ordered', 'partly-received'].includes(status))
+        .reduce((sum, order) => sum + openQuantity(order), 0);
+      expect(items.reduce((sum, { onOrder }) => sum + onOrder, 0)).toBe(coming);
+      expect(items.filter(isRunningLow).length).toBeGreaterThan(5);
+      expect(items.map(stockItemProblem).filter(Boolean)).toEqual([]);
+    }),
+  );
 
   function openQuantity({
     lines,
@@ -80,6 +88,6 @@ describe(createDemoStockItemSource, () => {
 function setup() {
   return createDemoStockItemSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

@@ -1,151 +1,198 @@
+import { Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
 import { Payment, PAYMENT_KIND } from '@marketplace/entities/payment/model';
 import {
-  FraudDecision,
+  FraudCase,
+  FraudFile,
   FraudRules,
+  PastPayment,
   readFraudRules,
 } from '@marketplace/operations/fraud/util';
-import { HttpError, anyObject, sourceId } from '@marketplace/server/http';
-import { AreaMarket, AreaPlugin } from '@marketplace/server/plugins';
 import {
+  BodyLimit,
+  Forbidden,
+  Item,
+  KB,
+  NotFound,
+  anyFields,
+  answerOf,
+  oneOf,
+  refusals,
+  sourceId,
+  textUpTo,
+} from '@marketplace/server/http';
+import {
+  AreaMarket,
+  CurrentAreaMarket,
+  InAreaMarket,
+  areaPath,
+  forEachMarket,
+  inMarket,
+} from '@marketplace/server/plugins';
+import {
+  Access,
+  FromVisitor,
   Visitor,
-  can,
-  requirePermission,
-  requireSignedIn,
+  onlyWith,
+  signedIn,
 } from '@marketplace/server/session';
-import { FastifyRequest } from 'fastify';
-import { FraudWatch } from './fraud-watch';
+import { makeFraudWatch } from './fraud-watch';
 
-const LOOK = 'operations.fraud.view';
 const DECIDE = 'operations.fraud.manage';
+const mayLook = onlyWith(DECIDE, 'operations.fraud.view');
+const mayDecide = onlyWith(DECIDE);
 
-interface About {
-  readonly userId: string;
-}
+const aboutSomebody = { ...inMarket, userId: sourceId };
+const file = answerOf<FraudFile>();
+const rules = answerOf<FraudRules>();
 
-const params = {
-  type: 'object',
-  properties: { userId: sourceId },
-} as const;
+const FraudApi = HttpApi.make('fraud').add(
+  HttpApiGroup.make('fraud')
+    .add(
+      HttpApiEndpoint.get('cases', '/cases', {
+        params: inMarket,
+        success: answerOf<readonly FraudCase[]>(),
+        error: refusals,
+      }).annotate(Access, mayLook),
+      HttpApiEndpoint.get('file', '/cases/:userId', {
+        params: aboutSomebody,
+        success: file,
+        error: refusals,
+      }).annotate(Access, mayLook),
+      HttpApiEndpoint.put('take', '/cases/:userId/taker', {
+        params: aboutSomebody,
+        success: file,
+        error: refusals,
+      }).annotate(Access, mayDecide),
+      HttpApiEndpoint.delete('giveBack', '/cases/:userId/taker', {
+        params: aboutSomebody,
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }).annotate(Access, mayDecide),
+      HttpApiEndpoint.post('decide', '/cases/:userId/decisions', {
+        params: aboutSomebody,
+        payload: Schema.Struct({
+          verdict: oneOf(['fine', 'watch', 'block']),
+          reason: textUpTo(2000, 1),
+        }),
+        success: file,
+        error: refusals,
+      }).annotate(Access, mayDecide),
+      HttpApiEndpoint.get('rules', '/rules', {
+        params: inMarket,
+        success: rules,
+        error: refusals,
+      }).annotate(Access, mayLook),
+      HttpApiEndpoint.put('changeRules', '/rules', {
+        params: inMarket,
+        payload: anyFields,
+        success: rules,
+        error: refusals,
+      })
+        .annotate(Access, mayDecide)
+        .annotate(BodyLimit, 64 * KB),
+      HttpApiEndpoint.get('past', '/past', {
+        params: inMarket,
+        success: answerOf<readonly PastPayment[]>(),
+        error: refusals,
+      }).annotate(Access, mayDecide),
+    )
+    .prefix(`${areaPath('operations')}/fraud`)
+    .middleware(InAreaMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  FraudApi,
+  'fraud',
+  Effect.fnUntraced(function* (all) {
+    const watchOf = yield* forEachMarket(({ data }) => makeFraudWatch(data));
+    const watch = Effect.flatMap(CurrentAreaMarket, watchOf);
+    const fileOf = Effect.fnUntraced(function* (userId: string) {
+      const file = yield* (yield* watch).file(userId);
+      return file ?? (yield* new NotFound());
+    });
+
+    return all
+      .handle('cases', () => Effect.flatMap(watch, ({ cases }) => cases))
+      .handle('file', ({ params }) => fileOf(params.userId))
+      .handle(
+        'take',
+        Effect.fnUntraced(function* ({ params: { userId } }) {
+          const { user } = yield* signedIn;
+          yield* fileOf(userId);
+          const { take } = yield* watch;
+          yield* take(userId, { id: user.id, name: user.name });
+          return yield* fileOf(userId);
+        }),
+      )
+      .handle(
+        'giveBack',
+        Effect.fnUntraced(function* ({ params: { userId } }) {
+          const { user } = yield* signedIn;
+          const { takenBy, giveBack } = yield* watch;
+          if ((yield* takenBy(userId))?.id !== user.id) {
+            return yield* new Forbidden({
+              message: 'Only who took it can give it back',
+            });
+          }
+          yield* giveBack(userId);
+        }),
+      )
+      .handle(
+        'decide',
+        Effect.fnUntraced(function* ({ params: { userId }, payload }) {
+          const { verdict, reason } = payload;
+          const visitor = yield* signedIn;
+          const { data, audit } = yield* CurrentAreaMarket;
+          const { settle } = yield* watch;
+          const { name } = yield* fileOf(userId);
+          if (visitor.user.id === userId) {
+            return yield* new Forbidden({
+              message: 'Somebody else has to decide about you',
+            });
+          }
+          yield* Effect.gen(function* () {
+            if (verdict === 'block') yield* block(data, userId, visitor);
+            yield* settle(userId, payload, visitor.user);
+            yield* audit.add(visitor, `${DID[verdict]}: ${reason}`, name);
+          }).pipe(
+            // Whoever closes their browser now must not leave some payments open.
+            Effect.uninterruptible,
+          );
+          return yield* fileOf(userId);
+        }),
+      )
+      .handle('rules', () => Effect.flatMap(watch, ({ rules }) => rules))
+      .handle(
+        'changeRules',
+        Effect.fnUntraced(function* ({ payload }) {
+          const { audit } = yield* CurrentAreaMarket;
+          const { changeRules } = yield* watch;
+          const rules = readFraudRules(payload);
+          yield* changeRules(rules);
+          const visitor = yield* signedIn;
+          yield* audit.add(visitor, 'Changed the settings', 'Fraud rules');
+          return rules;
+        }),
+      )
+      .handle('past', () => Effect.flatMap(watch, ({ past }) => past));
+  }),
+);
 
 /**
  * Accounts whose payments look wrong: `/cases`, `/rules`, and `/past`, to try
  * rules on. Everything about people is only for those who fight fraud.
  */
-export const fraudRoutes: AreaPlugin = async (app, { marketOf }) => {
-  const watches = new WeakMap<AreaMarket, FraudWatch>();
-  const watchOf = (request: FastifyRequest) => {
-    const market = marketOf(request);
-    const watch = watches.get(market) ?? new FraudWatch(market.data);
-    watches.set(market, watch);
-    return watch;
-  };
-  const mayLook = async ({ visitor }: FastifyRequest) => {
-    if (!can(visitor, DECIDE)) requirePermission(visitor, LOOK);
-  };
-  const mayDecide = async ({ visitor }: FastifyRequest) =>
-    requirePermission(visitor, DECIDE);
-  const fileOf = async (request: FastifyRequest, userId: string) => {
-    const file = await watchOf(request).file(userId);
-    if (!file) throw new HttpError(404, "This doesn't exist");
-    return file;
-  };
-
-  app.get('/cases', { onRequest: mayLook }, (request) =>
-    watchOf(request).cases(),
-  );
-
-  app.get<{ Params: About }>(
-    '/cases/:userId',
-    { onRequest: mayLook, schema: { params } },
-    (request) => fileOf(request, request.params.userId),
-  );
-
-  app.put<{ Params: About }>(
-    '/cases/:userId/taker',
-    { onRequest: mayDecide, schema: { params } },
-    async (request) => {
-      const { user } = requireSignedIn(request.visitor);
-      const { userId } = request.params;
-      await fileOf(request, userId);
-      watchOf(request).take(userId, { id: user.id, name: user.name });
-      return fileOf(request, userId);
-    },
-  );
-
-  app.delete<{ Params: About }>(
-    '/cases/:userId/taker',
-    { onRequest: mayDecide, schema: { params } },
-    async (request, reply) => {
-      const { user } = requireSignedIn(request.visitor);
-      const { userId } = request.params;
-      const watch = watchOf(request);
-      if (watch.takenBy(userId)?.id !== user.id) {
-        throw new HttpError(403, 'Only who took it can give it back');
-      }
-      watch.giveBack(userId);
-      return reply.code(204).send();
-    },
-  );
-
-  app.post<{ Params: About; Body: FraudDecision }>(
-    '/cases/:userId/decisions',
-    {
-      onRequest: mayDecide,
-      schema: {
-        params,
-        body: {
-          type: 'object',
-          required: ['verdict', 'reason'],
-          additionalProperties: false,
-          properties: {
-            verdict: { enum: ['fine', 'watch', 'block'] },
-            reason: { type: 'string', minLength: 1, maxLength: 2000 },
-          },
-        },
-      },
-    },
-    async (request) => {
-      const { visitor } = request;
-      const { userId } = request.params;
-      const { verdict, reason } = request.body;
-      const market = marketOf(request);
-      const { name } = await fileOf(request, userId);
-      const { user } = requireSignedIn(visitor);
-      if (user.id === userId) {
-        throw new HttpError(403, 'Somebody else has to decide about you');
-      }
-      if (verdict === 'block') await block(market, userId, visitor);
-      watchOf(request).settle(userId, request.body, user);
-      market.audit.add(visitor, `${DID[verdict]}: ${reason}`, name);
-      return fileOf(request, userId);
-    },
-  );
-
-  app.get(
-    '/rules',
-    { onRequest: mayLook },
-    (request) => watchOf(request).rules,
-  );
-
-  app.put<{ Body: FraudRules }>(
-    '/rules',
-    { onRequest: mayDecide, bodyLimit: 64 * 1024, schema: { body: anyObject } },
-    async (request) => {
-      const watch = watchOf(request);
-      watch.rules = readFraudRules(request.body);
-      marketOf(request).audit.add(
-        request.visitor,
-        'Changed the settings',
-        'Fraud rules',
-      );
-      return watch.rules;
-    },
-  );
-
-  app.get('/past', { onRequest: mayDecide }, (request) =>
-    watchOf(request).past(),
-  );
-};
+export const fraudRoutes = HttpApiBuilder.layer(FraudApi).pipe(
+  Layer.provide(handlers),
+);
 
 const DID = {
   fine: 'Found nothing wrong',
@@ -154,20 +201,20 @@ const DID = {
 } as const;
 
 /** The account first, so nothing new comes in while the payments are stopped. */
-async function block(
-  { data }: AreaMarket,
+const block = Effect.fn('blockForFraud')(function* (
+  data: AreaMarket['data'],
   userId: string,
   by: Visitor,
-): Promise<void> {
-  await data.change('user', userId, { status: 'blocked' }, by);
-  const payments = (await data.all('payment', {
+) {
+  yield* data.change('user', userId, { status: 'blocked' }, by);
+  const payments = (yield* data.all('payment', {
     filters: { payerId: userId },
-  })) as unknown as readonly Payment[];
+  })) as readonly (Item & Payment)[];
   const stoppable = payments.filter(
     (one) =>
       PAYMENT_KIND.isOpen(one) && PAYMENT_KIND.canBecome(one, 'cancelled'),
   );
   for (const { id } of stoppable) {
-    await data.change('payment', id, { status: 'cancelled' }, by);
+    yield* data.change('payment', id, { status: 'cancelled' }, by);
   }
-}
+});

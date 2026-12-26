@@ -1,5 +1,7 @@
-import { ApiError, DataSource } from '@marketplace/core/api/util';
-import type { Kind, Thing } from '@marketplace/core/kinds/util';
+import { Effect } from 'effect';
+import type { ListRequest, Page } from '@marketplace/core/api/util';
+import type { DataSource } from './data-source';
+import { Conflict, NotFound, NotPossible, SourceError } from './source-errors';
 
 type Way = 'create' | 'change' | 'remove';
 
@@ -7,22 +9,42 @@ interface Theirs {
   readonly id: string;
 }
 
+interface Thing {
+  readonly id: string;
+  readonly status?: string;
+}
+
+/** As much as we need of a `Kind`, which needs what our sources promise. */
+interface KindOfThing<T extends Thing> {
+  readonly label: string;
+  readonly labelMany: string;
+  select(all: readonly T[], request?: ListRequest): Page<T>;
+  canBecome(one: Pick<T, 'status'>, next: string): boolean;
+}
+
 interface ReadableAccount<Row, Resource> {
   readonly provider: string;
-  all(resource: Resource): Promise<readonly Row[]>;
-  one(resource: Resource, id: string): Promise<Row | undefined>;
+  all(resource: Resource): Effect.Effect<readonly Row[], SourceError>;
+  one(
+    resource: Resource,
+    id: string,
+  ): Effect.Effect<Row | undefined, SourceError>;
 }
 
 interface WritableAccount<Row, Input, Resource>
   extends ReadableAccount<Row, Resource> {
-  create(resource: Resource, input: Input): Promise<Row>;
-  change(resource: Resource, id: string, input: Input): Promise<Row>;
-  remove(resource: Resource, id: string): Promise<void>;
+  create(resource: Resource, input: Input): Effect.Effect<Row, SourceError>;
+  change(
+    resource: Resource,
+    id: string,
+    input: Input,
+  ): Effect.Effect<Row, SourceError>;
+  remove(resource: Resource, id: string): Effect.Effect<void, SourceError>;
 }
 
 /** What is special about one kind of thing at a provider. The rest works the same for all of them. */
 export interface ReadRules<T extends Thing, Row, Resource> {
-  readonly kind: Kind<T>;
+  readonly kind: KindOfThing<T>;
   readonly account: ReadableAccount<NoInfer<Row>, NoInfer<Resource>>;
   /** What they call it, in their addresses. */
   readonly resource: Resource;
@@ -54,24 +76,29 @@ export function readOnlySource<
   toOwnId,
   toOurs,
 }: ReadRules<T, Row, Resource>): DataSource<T, Draft> {
-  const refuse = async (what: string): Promise<never> => {
+  const refuse = (what: string) => {
     const things = kind.labelMany.toLowerCase();
-    throw new ApiError(
-      405,
-      `Nobody can ${what} ${things} in the ${account.provider} from here`,
+    return Effect.fail(
+      new NotPossible({
+        message: `Nobody can ${what} ${things} in the ${account.provider} from here`,
+      }),
     );
   };
   return {
     cannot: ['create', 'change', 'remove'],
     // They can't search or sort by our terms, so we take all and choose here.
-    list: async (request) =>
-      kind.select((await account.all(resource)).map(toOurs), request),
-    async find(ids) {
-      const found = await Promise.all(
-        ids.map((id) => account.one(resource, toOwnId(id))),
-      );
-      return found.filter((one) => one !== undefined).map(toOurs);
-    },
+    list: (request) =>
+      Effect.map(account.all(resource), (all) =>
+        kind.select(all.map(toOurs), request),
+      ),
+    find: (ids) =>
+      Effect.forEach(ids, (id) => account.one(resource, toOwnId(id)), {
+        concurrency: 'unbounded',
+      }).pipe(
+        Effect.map((found) =>
+          found.filter((one) => one !== undefined).map(toOurs),
+        ),
+      ),
     create: () => refuse('make'),
     change: () => refuse('change'),
     remove: () => refuse('remove'),
@@ -96,22 +123,23 @@ export function providerSource<
   const source: DataSource<T, Draft> = {
     ...reading,
     cannot,
-    create: async (draft) =>
-      toOurs(await account.create(resource, toTheirs(draft))),
-    async change(id, changes) {
-      const theirs = await account.one(resource, toOwnId(id));
-      if (!theirs) throw new ApiError(404, `There is no ${label} ${id}`);
+    create: (draft) =>
+      Effect.map(account.create(resource, toTheirs(draft)), toOurs),
+    change: Effect.fnUntraced(function* (id, changes) {
+      const theirs = yield* account.one(resource, toOwnId(id));
+      if (!theirs) {
+        return yield* new NotFound({ message: `There is no ${label} ${id}` });
+      }
       const before = toOurs(theirs);
       const { status } = changes as { readonly status?: string };
       if (status && !kind.canBecome(before, status)) {
-        throw new ApiError(
-          409,
-          `This ${label} is ${before.status} and can't become ${status}`,
-        );
+        return yield* new Conflict({
+          message: `This ${label} is ${before.status} and can't become ${status}`,
+        });
       }
       const after = toTheirs({ ...before, ...changes } as unknown as Draft);
-      return toOurs(await account.change(resource, theirs.id, after));
-    },
+      return toOurs(yield* account.change(resource, theirs.id, after));
+    }),
     remove: (id) => account.remove(resource, toOwnId(id)),
   };
   return {

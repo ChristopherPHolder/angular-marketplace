@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Guide,
@@ -18,11 +18,10 @@ export function createDemoGuideSource(
 ): DataSource<Guide, GuideDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: Guide): Guide => ({
+  const settle = (item: Guide, now: string): Guide => ({
     ...item,
     publishedAt:
-      item.publishedAt ??
-      (item.status === 'published' ? demo.at(0) : undefined),
+      item.publishedAt ?? (item.status === 'published' ? now : undefined),
   });
   const table = demo.tableOf(GUIDE_KIND, makeGuides, settle);
 

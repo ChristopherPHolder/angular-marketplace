@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { Case, CASE_KIND, CaseDraft } from '@marketplace/entities/case/model';
 import {
@@ -29,18 +29,18 @@ export function createDemoCaseSource(
   return demoSource<Case, CaseDraft, CaseRecord>({
     kind: CASE_KIND,
     table,
-    begin: (draft, id) => {
+    begin: (draft, id, now) => {
       const number = Number(id.slice('demo:'.length));
       return {
         status: 'new',
         number: `C-${500 + number}`,
-        openedAt: demo.at(0),
-        updatedAt: demo.at(0),
+        openedAt: now,
+        updatedAt: now,
         ...draft,
         id,
       };
     },
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
   });
 }

@@ -1,120 +1,134 @@
+import { DateTime, Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
 import type { Booking } from '@marketplace/entities/booking/model';
-import { HttpError, anyObject } from '@marketplace/server/http';
-import { AreaMarket, AreaPlugin } from '@marketplace/server/plugins';
-import { requireSignedIn } from '@marketplace/server/session';
+import {
+  Conflict,
+  NotFound,
+  answerOf,
+  oneOf,
+  refusals,
+  textUpTo,
+  wholeBetween,
+} from '@marketplace/server/http';
+import {
+  CurrentAreaMarket,
+  InAreaMarket,
+  areaPath,
+  forEachMarket,
+  inMarket,
+} from '@marketplace/server/plugins';
+import {
+  Access,
+  FromVisitor,
+  signedIn,
+  whenSignedIn,
+} from '@marketplace/server/session';
 import {
   HANDOVER_POINTS,
   Handover,
-  HandoverMark,
-  HandoverMoment,
   nextMoment,
 } from '@marketplace/services/rentals/util';
+import { id } from './common';
 
-interface BookingParams {
-  readonly bookingId: string;
-}
+const PATH = '/rentals/:bookingId/handover';
+const params = { ...inMarket, bookingId: id };
+const handover = answerOf<Handover>();
 
-const params = {
-  type: 'object',
-  required: ['bookingId'],
-  properties: { bookingId: { type: 'string', maxLength: 200 } },
-} as const;
+const HandoversApi = HttpApi.make('handovers').add(
+  HttpApiGroup.make('handovers')
+    .add(
+      HttpApiEndpoint.get('read', PATH, {
+        params,
+        success: handover,
+        error: refusals,
+      }),
+      HttpApiEndpoint.post('sign', PATH, {
+        params,
+        payload: Schema.Struct({
+          moment: oneOf(['pickUp', 'giveBack']),
+          marks: Schema.Array(
+            Schema.Struct({
+              point: oneOf(HANDOVER_POINTS),
+              note: textUpTo(200, 1),
+            }),
+          ).check(Schema.isMaxLength(HANDOVER_POINTS.length)),
+          pictures: wholeBetween(0, 20),
+        }),
+        success: handover.pipe(HttpApiSchema.status(201)),
+        error: refusals,
+      }),
+    )
+    .annotateEndpoints(Access, whenSignedIn)
+    .prefix(areaPath('services'))
+    .middleware(InAreaMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  HandoversApi,
+  'handovers',
+  Effect.fnUntraced(function* (all) {
+    const handoversIn = yield* forEachMarket(() =>
+      Effect.sync(() => new Map<string, Handover>()),
+    );
+    return all
+      .handle(
+        'read',
+        Effect.fnUntraced(function* ({ params }) {
+          const { id } = yield* ownRental(params.bookingId);
+          const signed = yield* handoversIn(yield* CurrentAreaMarket);
+          return signed.get(id) ?? {};
+        }),
+      )
+      .handle(
+        'sign',
+        Effect.fnUntraced(function* ({ params, payload }) {
+          const { id, startsAt } = yield* ownRental(params.bookingId);
+          const at = DateTime.formatIso(yield* DateTime.now);
+          if (startsAt.slice(0, 10) > at.slice(0, 10)) {
+            return yield* new Conflict({
+              message: 'It is still with its owner',
+            });
+          }
+          const { moment, marks, pictures } = payload;
+          const signed = yield* handoversIn(yield* CurrentAreaMarket);
+          const before = signed.get(id) ?? {};
+          if (nextMoment(before) !== moment) {
+            return yield* new Conflict({
+              message: 'Both of you signed this already',
+            });
+          }
+          const after = { ...before, [moment]: { at, marks, pictures } };
+          signed.set(id, after);
+          return after;
+        }),
+      );
+  }),
+);
 
 /**
  * What both saw when something went and when it came back. In memory: a client
  * keeps it with the pictures. Nobody changes what is signed.
  */
-export const handovers: AreaPlugin = async (app, { marketOf }) => {
-  const signed = new WeakMap<AreaMarket, Map<string, Handover>>();
-
-  app.get<{ Params: BookingParams }>(
-    '/rentals/:bookingId/handover',
-    { schema: { params, response: { 200: anyObject } } },
-    async (request) => {
-      const { user } = requireSignedIn(request.visitor);
-      const market = marketOf(request);
-      const { id } = await rentalOf(market, request.params.bookingId, user.id);
-      return signed.get(market)?.get(id) ?? {};
-    },
-  );
-
-  app.post<{
-    Params: BookingParams;
-    Body: {
-      moment: HandoverMoment;
-      marks: readonly HandoverMark[];
-      pictures: number;
-    };
-  }>(
-    '/rentals/:bookingId/handover',
-    {
-      schema: {
-        params,
-        body: {
-          type: 'object',
-          required: ['moment', 'marks', 'pictures'],
-          properties: {
-            moment: { enum: ['pickUp', 'giveBack'] },
-            marks: {
-              type: 'array',
-              maxItems: HANDOVER_POINTS.length,
-              items: {
-                type: 'object',
-                required: ['point', 'note'],
-                properties: {
-                  point: { enum: HANDOVER_POINTS },
-                  note: { type: 'string', minLength: 1, maxLength: 200 },
-                },
-                additionalProperties: false,
-              },
-            },
-            pictures: { type: 'integer', minimum: 0, maximum: 20 },
-          },
-          additionalProperties: false,
-        },
-        response: { 201: anyObject },
-      },
-    },
-    async (request, reply) => {
-      const { user } = requireSignedIn(request.visitor);
-      const market = marketOf(request);
-      const { id, startsAt } = await rentalOf(
-        market,
-        request.params.bookingId,
-        user.id,
-      );
-      const now = new Date().toISOString();
-      if (startsAt.slice(0, 10) > now.slice(0, 10)) {
-        throw new HttpError(409, 'It is still with its owner');
-      }
-      const { moment, marks, pictures } = request.body;
-      const before = signed.get(market)?.get(id) ?? {};
-      if (nextMoment(before) !== moment) {
-        throw new HttpError(409, 'Both of you signed this already');
-      }
-      const after = { ...before, [moment]: { at: now, marks, pictures } };
-      signed.set(market, new Map(signed.get(market)).set(id, after));
-      reply.code(201);
-      return after;
-    },
-  );
-};
+export const handovers = HttpApiBuilder.layer(HandoversApi).pipe(
+  Layer.provide(handlers),
+);
 
 /** Somebody else's looks the same as one that doesn't exist. */
-async function rentalOf(
-  { data }: AreaMarket,
-  bookingId: string,
-  guestId: string,
-): Promise<Booking> {
-  const booking = (await data.findOne(
-    'booking',
-    bookingId,
-  )) as unknown as Booking;
+const ownRental = Effect.fnUntraced(function* (bookingId: string) {
+  const { user } = yield* signedIn;
+  const { data } = yield* CurrentAreaMarket;
+  const found = yield* data.findOne('booking', bookingId);
+  const booking = found as unknown as Booking;
   const isRental =
     ['stay', 'reservation'].includes(booking.kind) &&
     ['confirmed', 'completed'].includes(booking.status);
-  if (booking.guestId !== guestId || !isRental) {
-    throw new HttpError(404, "This doesn't exist");
-  }
+  if (booking.guestId !== user.id || !isRental) return yield* new NotFound();
   return booking;
-}
+});

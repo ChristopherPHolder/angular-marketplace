@@ -1,21 +1,43 @@
-import { ApiError } from '@marketplace/core/api/util';
+import { Clock, Duration, Effect, Redacted } from 'effect';
+import {
+  Headers,
+  HttpClient,
+  HttpClientRequest,
+  type HttpClientResponse,
+  type HttpMethod,
+} from 'effect/http';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
+import {
+  Conflict,
+  Invalid,
+  NotFound,
+  NotPossible,
+  SourceError,
+  SourceUnavailable,
+} from './source-errors';
 
 /** How to get to a provider. Replaced in tests, and by a stand-in in the demo. */
 export interface Reach {
-  readonly fetch: typeof globalThis.fetch;
-  /** The secret key. It never leaves our server. */
-  readonly key: string;
-  readonly wait: (milliseconds: number) => Promise<void>;
-  readonly now: () => Date;
+  readonly client: HttpClient.HttpClient;
+  /** It never leaves our server. */
+  readonly key: Redacted.Redacted<string>;
 }
 
+export type ProviderResponse = HttpClientResponse.HttpClientResponse;
+
 export interface ProviderRequest {
-  readonly method: string;
+  readonly method: HttpMethod.HttpMethod;
   readonly path: string;
   readonly body?: unknown;
   /** The same for every attempt, for providers that promise to do nothing twice. */
   readonly once: string;
+}
+
+export interface Pause {
+  /** The first is 1. */
+  readonly attempt: number;
+  /** Some say when they listen again, and not how long that is. */
+  readonly now: number;
 }
 
 /** Trying more often only makes a busy system busier. */
@@ -40,206 +62,167 @@ export abstract class ProviderAccount {
     this.market = configuration.market;
   }
 
-  /** How they want to see our key, and whatever else they ask for. */
+  /** How they want to see our key, or our other credential, and whatever else they ask for. */
   protected abstract headersOf(
+    credential: string,
     request: ProviderRequest,
-  ): HeadersInit | Promise<HeadersInit>;
+  ): Headers.Input;
 
   /** Why they refused, wherever that stands in their answer. */
   protected abstract reasonIn(answer: object): string | undefined;
 
+  /** What proves that it is us. For most of them, that is the key itself. */
+  protected credential(
+    _request: ProviderRequest,
+  ): Effect.Effect<string, SourceError> {
+    return Effect.succeed(this.key);
+  }
+
   /** How long they want us to wait, in milliseconds. */
-  protected pauseIn(response: Response, _attempt: number): number {
+  protected pauseIn(response: ProviderResponse, _pause: Pause): number {
     return secondsIn(response, 1);
   }
 
-  protected isFine(response: Response): boolean {
-    return response.ok;
+  protected isFine({ status }: ProviderResponse): boolean {
+    return status >= 200 && status < 300;
   }
 
   /** Whether something changed on our side, so asking again right away can help. */
-  protected canAskAgain(_response: Response): boolean {
+  protected canAskAgain(_response: ProviderResponse): boolean {
     return false;
   }
 
-  protected async send(
-    method: string,
+  /** For the few places where they want it in an address or a body. */
+  protected get key(): string {
+    return Redacted.value(this.reach.key);
+  }
+
+  /** @param once made up, unless somebody knows a better one */
+  protected readonly send = Effect.fnUntraced(function* (
+    this: ProviderAccount,
+    method: HttpMethod.HttpMethod,
     path: string,
     body?: unknown,
     once: string = crypto.randomUUID(),
-  ): Promise<Response> {
+  ): Effect.fn.Return<ProviderResponse, SourceError> {
     const request: ProviderRequest = { method, path, body, once };
     for (let attempt = 1; ; attempt++) {
-      const response = await this.reachOut(path, {
-        method,
-        headers: await this.allHeadersOf(request),
-        ...(body !== undefined && { body: written(body) }),
-      });
+      const response = yield* this.reachOut(
+        this.written(request, yield* this.credential(request)),
+      );
       if (this.isFine(response)) return response;
       if (attempt < ATTEMPTS) {
         if (this.canAskAgain(response)) continue;
         if (response.status === 429) {
-          await this.reach.wait(this.pauseIn(response, attempt));
+          const now = yield* Clock.currentTimeMillis;
+          const pause = this.pauseIn(response, { attempt, now });
+          yield* Effect.sleep(Duration.millis(pause));
           continue;
         }
       }
-      const answer = (await response.json().catch(() => ({}))) as object;
-      throw this.refusal(response.status, this.reasonIn(answer));
+      const answer = yield* Effect.orElseSucceed(response.json, () => null);
+      return yield* this.refusal(
+        response.status,
+        this.reasonIn(Object(answer ?? {})),
+      );
     }
-  }
+  });
 
-  protected refusal(status: number, reason?: string): ApiError {
-    return new ApiError(
-      ourStatus(status),
-      reason ?? `The ${this.provider} refused, and didn’t say why`,
+  /** Asks, and reads what they say to that. */
+  protected ask<T>(
+    method: HttpMethod.HttpMethod,
+    path: string,
+    body?: unknown,
+    once?: string,
+  ): Effect.Effect<T, SourceError> {
+    return Effect.flatMap(this.send(method, path, body, once), (response) =>
+      this.read<T>(response),
     );
   }
 
-  protected async reachOut(path: string, init: RequestInit): Promise<Response> {
-    try {
-      return await this.reach.fetch(this.address + path, init);
-    } catch {
-      throw new ApiError(0, `The ${this.provider} doesn’t answer`);
+  /** What stands in an answer. We believe them that it looks like they promised. */
+  protected read<T>(
+    response: ProviderResponse,
+  ): Effect.Effect<T, SourceUnavailable> {
+    return Effect.flatMap(this.textOf(response), (text) =>
+      Effect.try({
+        try: () => JSON.parse(text) as T,
+        catch: (cause) => this.unreadable(response, cause),
+      }),
+    );
+  }
+
+  protected textOf(
+    response: ProviderResponse,
+  ): Effect.Effect<string, SourceUnavailable> {
+    return Effect.mapError(response.text, (cause) =>
+      this.unreadable(response, cause),
+    );
+  }
+
+  protected refusal(status: number, reason?: string): SourceError {
+    const message =
+      reason ?? `The ${this.provider} refused, and didn’t say why`;
+    switch (status) {
+      case 404:
+        return new NotFound({ message });
+      case 405:
+        return new NotPossible({ message });
+      case 409:
+        return new Conflict({ message });
+      case 400:
+      case 422:
+        return new Invalid({ message });
+      default:
+        // Also a wrong key: that is our problem, and nothing a visitor could
+        // solve by signing in.
+        return new SourceUnavailable({ message, status });
     }
   }
 
-  private async allHeadersOf(request: ProviderRequest): Promise<Headers> {
-    const headers = new Headers(await this.headersOf(request));
+  protected reachOut(
+    request: HttpClientRequest.HttpClientRequest,
+  ): Effect.Effect<ProviderResponse, SourceUnavailable> {
+    return Effect.mapError(
+      this.reach.client.execute(request),
+      (cause) =>
+        new SourceUnavailable({
+          message: `The ${this.provider} doesn’t answer`,
+          cause,
+        }),
+    );
+  }
+
+  private unreadable({ status }: ProviderResponse, cause: unknown) {
+    return new SourceUnavailable({
+      message: `Nobody can read what the ${this.provider} answered`,
+      status,
+      cause,
+    });
+  }
+
+  private written(
+    request: ProviderRequest,
+    credential: string,
+  ): HttpClientRequest.HttpClientRequest {
+    const { method, path, body } = request;
+    const empty = HttpClientRequest.make(method)(this.address + path, {
+      headers: this.headersOf(credential, request),
+    });
+    if (body === undefined) return empty;
     // A form says itself what it is.
-    if (request.body !== undefined && !isForm(request.body))
-      headers.set('Content-Type', this.contentType);
-    return headers;
-  }
-}
-
-/** One page of a list, and the path to the one after it. */
-export interface ProviderPage<T> {
-  readonly items: readonly T[];
-  readonly next?: string | null | false;
-}
-
-export interface PageRequest {
-  /** How many came before this page. */
-  readonly before: number;
-  /** The path to the same list, asked like this. */
-  readonly ask: (query: string) => string;
-}
-
-/**
- * An account with lists of things: every kind has a path of its own, and every thing one
- * below that. `Inputs` are the kinds that can be made and changed from here.
- */
-export abstract class ProviderRecords<
-  Records extends object,
-  Inputs extends object = object,
-> extends ProviderAccount {
-  /** The query for the first page of a list. */
-  protected abstract readonly firstPage: string;
-  protected readonly changesWith: string = 'PUT';
-
-  protected abstract pageIn(
-    answer: unknown,
-    request: PageRequest,
-    response: Response,
-  ): ProviderPage<unknown>;
-
-  /** Everything of one kind, however many pages that takes. */
-  async all<R extends keyof Records & string>(
-    resource: R,
-  ): Promise<readonly Records[R][]> {
-    const found: Records[R][] = [];
-    const ask = (query: string) => this.listPath(resource, query);
-    let path: string | null | false | undefined = ask(this.firstPage);
-    while (path) {
-      const response = await this.send('GET', path);
-      const { items, next } = this.pageIn(
-        await response.json(),
-        { before: found.length, ask },
-        response,
-      );
-      found.push(...(items as readonly Records[R][]));
-      path = next;
-    }
-    return found;
-  }
-
-  async one<R extends keyof Records & string>(
-    resource: R,
-    id: string,
-  ): Promise<Records[R] | undefined> {
-    try {
-      return await this.read<R>(
-        await this.send('GET', this.path(resource, id)),
-      );
-    } catch (error) {
-      if (error instanceof ApiError && error.isMissing) return undefined;
-      throw error;
-    }
-  }
-
-  async create<R extends keyof Inputs & keyof Records & string>(
-    resource: R,
-    input: Inputs[R],
-  ): Promise<Records[R]> {
-    return this.read<R>(
-      await this.send('POST', this.path(resource), this.wrap(input)),
-    );
-  }
-
-  async change<R extends keyof Inputs & keyof Records & string>(
-    resource: R,
-    id: string,
-    input: Inputs[R],
-  ): Promise<Records[R]> {
-    return this.read<R>(
-      await this.send(
-        this.changesWith,
-        this.path(resource, id),
-        this.wrap(input),
-      ),
-    );
-  }
-
-  async remove(resource: keyof Inputs & string, id: string): Promise<void> {
-    await this.send('DELETE', this.path(resource, id));
-  }
-
-  protected path(resource: string, id?: string): string {
-    return `/${this.market}/${resource}${id ? `/${encodeURIComponent(id)}` : ''}`;
-  }
-
-  protected listPath(resource: string, query: string): string {
-    return `${this.path(resource)}?${query}`;
-  }
-
-  /** For providers that put everything into something else. */
-  protected wrap(input: unknown): unknown {
-    return input;
-  }
-
-  protected unwrap(answer: unknown): unknown {
-    return answer;
-  }
-
-  private async read<R extends keyof Records>(
-    response: Response,
-  ): Promise<Records[R]> {
-    return this.unwrap(await response.json()) as Records[R];
+    return body instanceof URLSearchParams
+      ? HttpClientRequest.bodyUrlParams(empty, body)
+      : HttpClientRequest.bodyText(
+          empty,
+          JSON.stringify(body),
+          this.contentType,
+        );
   }
 }
 
 /** What stands in `Retry-After`, in milliseconds. */
-export const secondsIn = (response: Response, otherwise: number): number =>
-  Number(response.headers.get('Retry-After') ?? otherwise) * 1000;
-
-const isForm = (body: unknown): body is URLSearchParams =>
-  body instanceof URLSearchParams;
-
-const written = (body: unknown) => (isForm(body) ? body : JSON.stringify(body));
-
-/** A wrong key is our problem, and nothing a visitor could solve by signing in. */
-function ourStatus(status: number): number {
-  if (status === 401 || status === 403 || status >= 500) return 502;
-  if (status === 429) return 503;
-  return status === 400 ? 422 : status;
-}
+export const secondsIn = (
+  { headers }: ProviderResponse,
+  otherwise: number,
+): number => Number(headers['retry-after'] ?? otherwise) * 1000;

@@ -19,15 +19,14 @@
     "@angular/platform-server": "~22.3.0",
     "@angular/router": "~22.3.0",
     "@angular/ssr": "~22.3.0",
-    "@fastify/compress": "^9.4.3",
-    "@fastify/cookie": "^11.1.6",
-    "@fastify/static": "^11.0.0",
-    "fastify": "^5.12.10",
+    "@effect/platform-node": "^4.2.2",
+    "effect": "^4.2.2",
     "rxjs": "~7.8.0"
   },
   "devDependencies": {
     "@angular/compiler-cli": "~22.3.0",
     "@angular/language-service": "~22.3.0",
+    "@effect/vitest": "^4.2.2",
     "@eslint/js": "^10.0.0",
     "@nx/eslint": "24.1.1",
     "@nx/eslint-plugin": "24.1.1",

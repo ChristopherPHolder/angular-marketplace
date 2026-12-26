@@ -1,53 +1,61 @@
-import { FastifyPluginAsync } from 'fastify';
-import { TrackedEvent } from '@marketplace/core/tracking/util';
-import { nothing } from '@marketplace/server/http';
+import { Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import {
+  BodyLimit,
+  KB,
+  WithoutToken,
+  refusals,
+  textUpTo,
+} from '@marketplace/server/http';
+import { FromVisitor } from '@marketplace/server/session';
 import { TrackedEvents } from './tracked-events';
 
-const name = { type: 'string', maxLength: 200 } as const;
+const name = textUpTo(200);
 
-const eventOf = (type: TrackedEvent['type'], about: string) => ({
-  type: 'object',
-  required: ['type', about],
-  properties: { type: { const: type }, [about]: name },
-});
+const Seen = Schema.Union([
+  Schema.Struct({ type: Schema.Literal('page-view'), path: name }),
+  Schema.Struct({ type: Schema.Literal('widget-view'), widget: name }),
+  Schema.Struct({ type: Schema.Literal('click'), target: name }),
+]);
+
+const TrackingApi = HttpApi.make('tracking').add(
+  HttpApiGroup.make('tracking')
+    .add(
+      HttpApiEndpoint.post('count', '/api/tracking', {
+        // Browsers send a beacon as plain text, unless they ask us for permission first.
+        payload: Schema.fromJsonString(
+          Schema.Array(Seen).check(Schema.isMaxLength(100)),
+        ).pipe(HttpApiSchema.asText()),
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      })
+        .annotate(BodyLimit, 64 * KB)
+        .annotate(WithoutToken, true),
+    )
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  TrackingApi,
+  'tracking',
+  Effect.fnUntraced(function* (all) {
+    const events = yield* TrackedEvents;
+    return all.handle('count', ({ payload }) =>
+      Effect.forEach(payload, events.add, { discard: true }),
+    );
+  }),
+);
 
 /**
  * `POST /tracking`. A beacon can't add a header, so this is a write without
  * protection against forgery. All it can do is count.
  */
-export const trackingRoutes: FastifyPluginAsync<{
-  readonly events: TrackedEvents;
-}> = async (app, { events }) => {
-  // Browsers send a beacon as plain text, unless they ask us for permission first.
-  app.addContentTypeParser(
-    'text/plain',
-    { parseAs: 'string' },
-    app.getDefaultJsonParser('error', 'error'),
-  );
-
-  app.post<{ Body: TrackedEvent[] }>(
-    '/',
-    {
-      bodyLimit: 64 * 1024,
-      config: { withoutToken: true },
-      schema: {
-        body: {
-          type: 'array',
-          maxItems: 100,
-          items: {
-            anyOf: [
-              eventOf('page-view', 'path'),
-              eventOf('widget-view', 'widget'),
-              eventOf('click', 'target'),
-            ],
-          },
-        },
-        response: { 204: nothing },
-      },
-    },
-    async (request, reply) => {
-      for (const event of request.body) events.add(event);
-      reply.code(204);
-    },
-  );
-};
+export const trackingRoutes = HttpApiBuilder.layer(TrackingApi).pipe(
+  Layer.provide(handlers),
+);

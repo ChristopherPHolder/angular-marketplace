@@ -1,15 +1,17 @@
 // @vitest-environment node
+import { Effect, Queue } from 'effect';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { sellerMother } from '@marketplace/entities/seller/testing';
-import { EntityChange } from '@marketplace/server/entities';
-import { Item, MarketData } from '@marketplace/server/open-market';
+import { NewNotification } from '@marketplace/core/notifications/util';
+import { Item } from '@marketplace/server/open-market';
+import { createMarketServer } from '@marketplace/server/testing';
 import { LiveHub } from './live-hub';
 import { tellPeople } from './tell-people';
 
 const ADA = 'demo:ada';
 const BEN = 'demo:ben';
 
-describe(tellPeople, () => {
+describe('tellPeople', () => {
   it('tells the seller of a listing about an offer', async () => {
     const told = await tellAbout({
       kind: 'offer',
@@ -118,42 +120,53 @@ describe(tellPeople, () => {
   });
 
   /** Who hears what: `[person, topic]`. */
-  async function tellAbout(change: {
+  async function tellAbout({
+    by,
+    ...change
+  }: {
     kind: string;
     item: Item;
     before?: Item;
     by: string;
   }): Promise<[string, string][]> {
-    const told: [string, string][] = [];
-    const hub = {
-      countFor: () => 1,
-      notify: (person: string, _: string, { topic }: { topic: string }) =>
-        told.push([person, topic]),
-    } as unknown as LiveHub;
-    const kinds: Readonly<Record<string, unknown[]>> = {
-      listing: [
-        listingMother.build({ id: 'demo:shoe', sellerId: 'demo:kicks' }),
-      ],
-      seller: [sellerMother.build({ id: 'demo:kicks', userId: BEN })],
-      // Highest first, the new one among them.
-      bid: [
-        { id: 'demo:new', bidderId: BEN },
-        { id: 'demo:old', bidderId: ADA },
-      ],
-    };
-    const data = {
-      find: async (kind: string) => kinds[kind],
-      findOne: async () => ({ id: 'demo:7', sellerId: 'demo:kicks' }),
-      all: async (kind: string) => kinds[kind],
-    } as unknown as MarketData;
-
-    await tellPeople(hub, {
-      market: { data, configuration: { market: 'sneakers' } },
-      kind: change.kind,
-      item: change.item,
-      before: change.before,
-      visitor: { user: { id: change.by } },
-    } as unknown as EntityChange);
-    return told;
+    const order: Item = { id: 'demo:7', sellerId: 'demo:kicks' };
+    // Highest first, the new one among them.
+    const bid: Item[] = [
+      { id: 'demo:new', listingId: 'demo:shoe', bidderId: BEN },
+      { id: 'demo:old', listingId: 'demo:shoe', bidderId: ADA },
+    ];
+    const server = await createMarketServer(LiveHub.layer, {
+      items: {
+        listing: [
+          listingMother.build({ id: 'demo:shoe', sellerId: 'demo:kicks' }),
+        ],
+        seller: [sellerMother.build({ id: 'demo:kicks', userId: BEN })],
+        order: [order],
+        bid,
+      },
+    });
+    const market = await server.market();
+    const told = Effect.gen(function* () {
+      const { listen } = yield* LiveHub;
+      const everybody = yield* Effect.forEach([ADA, BEN], (personId) =>
+        Effect.map(listen({ personId, market: market.name }), (heard) => ({
+          personId,
+          heard,
+        })),
+      );
+      yield* tellPeople({
+        ...change,
+        market,
+        visitor: { user: { id: by, name: by, permissions: [] } },
+      });
+      const all: [string, string][] = [];
+      for (const { personId, heard } of everybody) {
+        for (const { message } of heard ? yield* Queue.clear(heard) : []) {
+          all.push([personId, (message as NewNotification).topic]);
+        }
+      }
+      return all;
+    });
+    return server.run(Effect.scoped(told));
   }
 });

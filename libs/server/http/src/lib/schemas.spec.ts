@@ -1,32 +1,23 @@
 // @vitest-environment node
-import Fastify from 'fastify';
-import { openObject } from './schemas';
+import { Schema } from 'effect';
+import { openFields } from './schemas';
 
 describe('what a form can send', () => {
-  it('can be a workflow with conditions', async () => {
+  const isFine = Schema.is(openFields);
+
+  it('can be a workflow with conditions', () => {
     const rules = [{ field: 'total', is: 'more', value: 500 }];
     const definition = { steps: [{ id: 's2', settings: { rules } }] };
 
-    await expect(send({ definition })).resolves.toBe(200);
+    expect(isFine({ definition })).toBe(true);
   });
 
-  it('can’t go on without end', async () => {
+  it('can’t go on without end', () => {
     const nested = Array.from({ length: 40 }).reduce(
       (inner: object) => ({ inner }),
       {},
     );
 
-    await expect(send(nested)).resolves.toBe(400);
+    expect(isFine(nested)).toBe(false);
   });
 });
-
-async function send(payload: object): Promise<number> {
-  const app = Fastify();
-  app.post('/', { schema: { body: openObject } }, async () => ({}));
-  const { statusCode } = await app.inject({
-    method: 'POST',
-    url: '/',
-    payload,
-  });
-  return statusCode;
-}

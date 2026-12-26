@@ -1,8 +1,8 @@
 // @vitest-environment node
-import { AddressInfo } from 'node:net';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { sellerMother } from '@marketplace/entities/seller/testing';
 import { createTestServer } from './create-test-server';
+import { startServerOnPort } from './start-server';
 
 describe('liveRoutes', () => {
   it('tells a seller about an offer the moment it is made', async () => {
@@ -43,7 +43,7 @@ describe('liveRoutes', () => {
     const { server, listen } = await setup();
     const { isOver } = await listen('ben');
 
-    await server.app.close();
+    await server.close();
 
     await expect.poll(isOver).toBe(true);
   });
@@ -87,33 +87,36 @@ describe('liveRoutes', () => {
   });
 });
 
-/** Over a real connection: an answer that never ends can't be injected. */
+/** Over a real connection, which somebody can close. */
 async function setup() {
-  const server = await createTestServer({
-    items: {
-      listing: [
-        listingMother.build({
-          id: 'demo:1',
-          status: 'live',
-          sellerId: 'demo:kicks',
-        }),
-      ],
-      seller: [sellerMother.build({ id: 'demo:kicks', userId: 'demo:ben' })],
-      offer: [],
-      bid: [],
+  const server = await createTestServer(
+    {
+      items: {
+        listing: [
+          listingMother.build({
+            id: 'demo:1',
+            status: 'live',
+            sellerId: 'demo:kicks',
+          }),
+        ],
+        seller: [sellerMother.build({ id: 'demo:kicks', userId: 'demo:ben' })],
+        offer: [],
+        bid: [],
+      },
     },
-  });
-  await server.app.listen({ port: 0, host: '127.0.0.1' });
-  const { port } = server.app.server.address() as AddressInfo;
+    startServerOnPort,
+  );
 
   return {
     server,
     listen: async (name: 'ada' | 'ben' | 'nobody', market?: string) => {
       const client =
         name === 'nobody' ? server.visitor() : await server.signedIn(name);
-      const response = await fetch(
-        `http://127.0.0.1:${port}/api/events${market ? `?market=${market}` : ''}`,
-        { headers: { cookie: `session=${client.cookies['session']}` } },
+      const address = new URL('/api/events', 'http://localhost');
+      if (market) address.searchParams.set('market', market);
+      const cookie = `session=${client.cookies['session']}`;
+      const response = await server.fetch(
+        new Request(address, { headers: { cookie } }),
       );
       let text = '';
       let isOver = false;

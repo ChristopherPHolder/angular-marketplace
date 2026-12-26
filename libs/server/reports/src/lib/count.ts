@@ -1,3 +1,4 @@
+import { DateTime, Effect } from 'effect';
 import {
   BreakdownPart,
   ComparedWith,
@@ -7,7 +8,7 @@ import {
   daysIn,
   toDay,
 } from '@marketplace/core/reporting/util';
-import { HttpError } from '@marketplace/server/http';
+import { NotFound, Unreadable } from '@marketplace/server/http';
 import { OpenMarket } from '@marketplace/server/open-market';
 import { onDay, partOf, together } from './made-up-metric';
 import { madeUpNumber } from './made-up-number';
@@ -43,10 +44,10 @@ export const STEPS = [
 ] as const;
 
 /** One number over time. */
-export async function count(subject: Subject): Promise<MetricReport> {
+export const count = Effect.fn('count')(function* (subject: Subject) {
   const { metric, range, against } = subject;
-  const only = await findOnly(subject);
-  const today = toDay(new Date());
+  const only = yield* findOnly(subject);
+  const today = toDay(DateTime.toDate(yield* DateTime.now));
   const daysOf = (days: DateRange, about: Subject) =>
     daysIn(days).map((day) => {
       if (day > today && !FORECASTS.includes(metric)) return null;
@@ -61,7 +62,7 @@ export async function count(subject: Subject): Promise<MetricReport> {
       ? { ...subject, audience: { sellerId: 'similar' } }
       : subject,
   );
-  return {
+  const report: MetricReport = {
     metric,
     range,
     days,
@@ -70,19 +71,20 @@ export async function count(subject: Subject): Promise<MetricReport> {
     before: together(metric, daysBefore),
     ...(only ? { about: only.part.label } : {}),
   };
-}
+  return report;
+});
 
 /** The same number in parts, the largest first. */
-export async function countParts(
+export const countParts = Effect.fn('countParts')(function* (
   subject: Subject,
   by: string,
-): Promise<readonly BreakdownPart[]> {
-  if (by === 'step') return countSteps(subject);
-  const { metric, market, audience } = subject;
-  const [{ value, before, about }, parts] = await Promise.all([
-    count(subject),
-    partsBy(by, metric, market, audience),
-  ]);
+): Effect.fn.Return<readonly BreakdownPart[], NotFound | Unreadable> {
+  if (by === 'step') return yield* countSteps(subject);
+  const { metric } = subject;
+  const [{ value, before, about }, parts] = yield* Effect.all(
+    [count(subject), partsBy(by, subject)],
+    { concurrency: 'unbounded' },
+  );
   const shares = parts.map((_, index) => shareOf(index, parts.length));
   // Some grew and some didn't, but together they are what the whole was.
   const moved = parts.map(({ label }, index) => {
@@ -96,28 +98,32 @@ export async function countParts(
     value: partOf(metric, value, shares[index]),
     before: partOf(metric, before, moved[index] / all),
   }));
-}
+});
 
-function countSteps(subject: Subject): Promise<readonly BreakdownPart[]> {
-  return Promise.all(
-    STEPS.map(async ([metric, label]) => {
-      const { value, before } = await count({ ...subject, metric });
-      return { label, value, before };
-    }),
+const countSteps = (subject: Subject) =>
+  Effect.forEach(
+    STEPS,
+    ([metric, label]) =>
+      Effect.map(count({ ...subject, metric }), ({ value, before }) => ({
+        label,
+        value,
+        before,
+      })),
+    { concurrency: 'unbounded' },
   );
-}
 
 /** The one part it is about, and how much of the whole that is. */
-async function findOnly({ only, metric, market, audience }: Subject) {
+const findOnly = Effect.fnUntraced(function* (subject: Subject) {
+  const { only } = subject;
   if (!only) return undefined;
-  const found = await findPart(only.by, only.id, metric, market, audience);
+  const found = yield* findPart(only.by, only.id, subject);
   // Nobody hears whether it is somebody else's.
-  if (!found) throw new HttpError(404, "This doesn't exist");
+  if (!found) return yield* new NotFound();
   return {
     part: found.part,
     share: shareOf(found.index, Math.max(found.count, 1)),
   };
-}
+});
 
 /** Each part has a bit less than the one before, and all of them are the whole. */
 function shareOf(index: number, count: number): number {
@@ -131,4 +137,4 @@ function wholeOn(subject: Subject, metric: string, day: string): number {
 }
 
 const keyOf = ({ market, audience }: Subject) =>
-  `${market.configuration.market} ${audience.sellerId ?? 'everybody'}`;
+  `${market.name} ${audience.sellerId ?? 'everybody'}`;

@@ -1,3 +1,5 @@
+import type { Effect } from 'effect';
+import type { SourceError } from '@marketplace/core/sources/util';
 import { NotificationMessage } from '@marketplace/core/notifications/util';
 
 export interface Delivery {
@@ -10,6 +12,6 @@ export interface Delivery {
 /** Brings notifications to people who aren't looking at the app right now. */
 export interface NotificationSource {
   readonly channels: readonly Delivery['by'][];
-  /** Resolves once it was accepted, which isn't the same as read. */
-  deliver(delivery: Delivery): Promise<void>;
+  /** Done once it was accepted, which isn't the same as read. */
+  deliver(delivery: Delivery): Effect.Effect<void, SourceError>;
 }

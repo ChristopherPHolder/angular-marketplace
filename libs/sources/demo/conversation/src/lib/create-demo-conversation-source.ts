@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Conversation,
@@ -18,7 +18,7 @@ export function createDemoConversationSource(
 ): DataSource<Conversation, ConversationDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: ConversationRecord): Conversation => ({
+  const settle = (item: ConversationRecord, now: string): Conversation => ({
     ...item,
     startedByName: demo.nameOf('user', item.startedById),
     withName: demo.nameOf('user', item.withId),
@@ -29,7 +29,7 @@ export function createDemoConversationSource(
       ...one,
       authorName: demo.nameOf('user', one.authorId),
     })),
-    lastMessageAt: item.messages.at(-1)?.sentAt ?? demo.at(0),
+    lastMessageAt: item.messages.at(-1)?.sentAt ?? now,
   });
   const table = demo.tableOf(CONVERSATION_KIND, makeConversations, settle);
 

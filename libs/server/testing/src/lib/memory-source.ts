@@ -1,6 +1,12 @@
-import { ApiError, ListRequest, Page } from '@marketplace/core/api/util';
-import { Item, ItemSource } from '@marketplace/server/open-market';
-import { Body } from '@marketplace/server/http';
+import { Effect } from 'effect';
+import { ListRequest } from '@marketplace/core/api/util';
+import { ItemSource } from '@marketplace/server/open-market';
+import {
+  Body,
+  Item,
+  NotFound,
+  SourceUnavailable,
+} from '@marketplace/server/http';
 
 /** A system that keeps what a test gives it, and knows only its own ids. */
 export class MemorySource implements ItemSource {
@@ -15,50 +21,59 @@ export class MemorySource implements ItemSource {
     this.items = new Map(items.map((one) => [one.id, one]));
   }
 
-  async list({ filters = {}, page = 1, pageSize = 24 }: ListRequest = {}) {
-    this.check();
-    const found = [...this.items.values()].filter((item) =>
-      Object.entries(filters).every(([name, value]) => item[name] === value),
+  list({ filters = {}, page = 1, pageSize = 24 }: ListRequest = {}) {
+    return this.whenUp(() => {
+      const found = [...this.items.values()].filter((item) =>
+        Object.entries(filters).every(([name, value]) => item[name] === value),
+      );
+      const start = (page - 1) * pageSize;
+      const items = found.slice(start, start + pageSize);
+      return Effect.succeed({ items, total: found.length, page, pageSize });
+    });
+  }
+
+  find(ids: readonly string[]) {
+    return this.whenUp(() =>
+      Effect.succeed(
+        ids.flatMap((id) => this.items.get(`${this.name}:${id}`) ?? []),
+      ),
     );
-    const start = (page - 1) * pageSize;
-    return {
-      items: found.slice(start, start + pageSize),
-      total: found.length,
-      page,
-      pageSize,
-    } satisfies Page<Item>;
   }
 
-  async find(ids: readonly string[]): Promise<readonly Item[]> {
-    this.check();
-    return ids.flatMap((id) => this.items.get(`${this.name}:${id}`) ?? []);
+  create(draft: Body) {
+    return this.whenUp(() =>
+      this.keep({ ...draft, id: `${this.name}:new-${this.items.size + 1}` }),
+    );
   }
 
-  async create(draft: Body): Promise<Item> {
-    this.check();
-    const item = { ...draft, id: `${this.name}:new-${this.items.size + 1}` };
+  change(id: string, changes: Body) {
+    return Effect.flatMap(this.get(id), (before) =>
+      this.keep({ ...before, ...changes }),
+    );
+  }
+
+  remove(id: string) {
+    return Effect.map(this.get(id), (item) => void this.items.delete(item.id));
+  }
+
+  private keep(item: Item) {
     this.items.set(item.id, item);
-    return item;
+    return Effect.succeed(item);
   }
 
-  async change(id: string, changes: Body): Promise<Item> {
-    const item = { ...this.get(id), ...changes };
-    this.items.set(item.id, item);
-    return item;
+  private get(id: string) {
+    return this.whenUp((): Effect.Effect<Item, NotFound> => {
+      const item = this.items.get(`${this.name}:${id}`);
+      return item ? Effect.succeed(item) : new NotFound();
+    });
   }
 
-  async remove(id: string): Promise<void> {
-    this.items.delete(this.get(id).id);
-  }
-
-  private get(id: string): Item {
-    this.check();
-    const item = this.items.get(`${this.name}:${id}`);
-    if (!item) throw new ApiError(404, "This doesn't exist");
-    return item;
-  }
-
-  private check(): void {
-    if (this.isDown) throw new Error('No connection');
+  private whenUp<A, E>(answer: () => Effect.Effect<A, E>) {
+    return Effect.suspend(
+      (): Effect.Effect<A, E | SourceUnavailable> =>
+        this.isDown
+          ? new SourceUnavailable({ message: 'No connection' })
+          : answer(),
+    );
   }
 }

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { DateTime, Effect } from 'effect';
 import { Records } from '@marketplace/toolkit/storage';
-import { Item } from './item';
+import { Item } from '@marketplace/server/http';
 import { Visitor } from '@marketplace/server/session';
 
 /**
@@ -61,75 +62,82 @@ const OWN_HISTORY = ['workflow-run'];
 const MOST = 5000;
 
 /** What happened to the things of one market. */
-export class History {
-  private kept: readonly HistoryEntry[] = [];
-
-  constructor(private readonly saved?: Records<HistoryEntry>) {
-    this.kept = (saved?.entries() ?? []).map(([, entry]) => entry).reverse();
-  }
-
+export interface History {
   /** The latest first. */
-  get entries(): readonly HistoryEntry[] {
-    return this.kept;
-  }
-
-  of(kind: string, id: string): readonly HistoryEntry[] {
-    return this.kept.filter(
-      ({ about }) => about.kind === kind && about.id === id,
-    );
-  }
-
-  created(happened: Happened): void {
-    if (OWN_HISTORY.includes(happened.kind)) return;
-    this.keep('created', happened, {});
-  }
-
-  removed(happened: Happened): void {
-    this.keep('removed', happened, {});
-  }
-
-  changed(happened: Happened, before: Item): void {
-    if (OWN_HISTORY.includes(happened.kind)) return;
-    const changes = changesBetween(before, happened.item);
-    if (changes.length) this.keep('changed', happened, { changes });
-  }
-
-  wrote(
+  readonly entries: Effect.Effect<readonly HistoryEntry[]>;
+  readonly of: (
+    kind: string,
+    id: string,
+  ) => Effect.Effect<readonly HistoryEntry[]>;
+  readonly created: (happened: Happened) => Effect.Effect<void>;
+  readonly removed: (happened: Happened) => Effect.Effect<void>;
+  readonly changed: (happened: Happened, before: Item) => Effect.Effect<void>;
+  readonly wrote: (
     kind: 'said' | 'noted',
     happened: Happened,
     text: string,
-  ): HistoryEntry {
-    return this.keep(kind, happened, { text });
-  }
-
-  forget(id: string): void {
-    this.kept = this.kept.filter((entry) => entry.id !== id);
-    this.saved?.delete(id);
-  }
-
-  private keep(
-    kind: HistoryEntry['kind'],
-    { kind: entity, item, visitor, side }: Happened,
-    more: Pick<HistoryEntry, 'changes' | 'text'>,
-  ): HistoryEntry {
-    const entry: HistoryEntry = {
-      id: randomUUID(),
-      at: new Date().toISOString(),
-      kind,
-      about: { kind: entity, id: item.id, name: nameOf(item) },
-      personId: visitor?.user?.id,
-      personName: visitor?.user?.name,
-      side,
-      ...(side === 'seller' ? { sellerId: visitor?.sellerId } : {}),
-      ...more,
-    };
-    this.saved?.set(entry.id, entry);
-    const all = [entry, ...this.kept];
-    for (const old of all.slice(MOST)) this.saved?.delete(old.id);
-    this.kept = all.slice(0, MOST);
-    return entry;
-  }
+  ) => Effect.Effect<HistoryEntry>;
+  readonly forget: (id: string) => Effect.Effect<void>;
 }
+
+export const makeHistory = (
+  saved?: Records<HistoryEntry>,
+): Effect.Effect<History> =>
+  Effect.sync(() => {
+    let kept: readonly HistoryEntry[] = (saved?.entries() ?? [])
+      .map(([, entry]) => entry)
+      .reverse();
+
+    const keep = (
+      kind: HistoryEntry['kind'],
+      { kind: entity, item, visitor, side }: Happened,
+      more: Pick<HistoryEntry, 'changes' | 'text'> = {},
+    ) =>
+      Effect.map(DateTime.now, (now): HistoryEntry => {
+        const entry: HistoryEntry = {
+          id: randomUUID(),
+          at: DateTime.formatIso(now),
+          kind,
+          about: { kind: entity, id: item.id, name: nameOf(item) },
+          personId: visitor?.user?.id,
+          personName: visitor?.user?.name,
+          side,
+          ...(side === 'seller' ? { sellerId: visitor?.sellerId } : {}),
+          ...more,
+        };
+        saved?.set(entry.id, entry);
+        const all = [entry, ...kept];
+        for (const old of all.slice(MOST)) saved?.delete(old.id);
+        kept = all.slice(0, MOST);
+        return entry;
+      });
+
+    return {
+      entries: Effect.sync(() => kept),
+      of: (kind, id) =>
+        Effect.sync(() =>
+          kept.filter(({ about }) => about.kind === kind && about.id === id),
+        ),
+      created: (happened) =>
+        OWN_HISTORY.includes(happened.kind)
+          ? Effect.void
+          : Effect.asVoid(keep('created', happened)),
+      removed: (happened) => Effect.asVoid(keep('removed', happened)),
+      changed: (happened, before) => {
+        if (OWN_HISTORY.includes(happened.kind)) return Effect.void;
+        const changes = changesBetween(before, happened.item);
+        return changes.length
+          ? Effect.asVoid(keep('changed', happened, { changes }))
+          : Effect.void;
+      },
+      wrote: (kind, happened, text) => keep(kind, happened, { text }),
+      forget: (id) =>
+        Effect.sync(() => {
+          kept = kept.filter((entry) => entry.id !== id);
+          saved?.delete(id);
+        }),
+    };
+  });
 
 function changesBetween(before: Item, after: Item): readonly FieldChange[] {
   const fields = new Set([...Object.keys(before), ...Object.keys(after)]);

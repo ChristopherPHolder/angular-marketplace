@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { VenueDraft } from '@marketplace/entities/venue/model';
@@ -46,24 +48,28 @@ const draft: VenueDraft = {
 };
 
 describe(createDemoVenueSource, () => {
-  it('stays closed while two rows have the same name', async () => {
-    const source = setup();
-    const [part] = draft.plan.parts;
-    const { id } = await source.create({
-      ...draft,
-      plan: { ...draft.plan, parts: [part, part] },
-    });
+  it.effect('stays closed while two rows have the same name', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const [part] = draft.plan.parts;
+      const { id } = yield* source.create({
+        ...draft,
+        plan: { ...draft.plan, parts: [part, part] },
+      });
 
-    await expect(source.change(id, { status: 'open' })).rejects.toMatchObject({
-      status: 409,
-      message: 'Two places have the same name',
-    });
-  });
+      expect(
+        yield* Effect.flip(source.change(id, { status: 'open' })),
+      ).toMatchObject({
+        _tag: 'Conflict',
+        message: 'Two places have the same name',
+      });
+    }),
+  );
 });
 
 function setup() {
   return createDemoVenueSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

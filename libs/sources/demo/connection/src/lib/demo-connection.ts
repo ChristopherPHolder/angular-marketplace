@@ -1,5 +1,7 @@
+import { DateTime, Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { Kind, Thing } from '@marketplace/core/kinds/util';
+import type { SourceError } from '@marketplace/core/sources/util';
 import type { Money } from '@marketplace/toolkit/money';
 import {
   Chance,
@@ -11,8 +13,11 @@ import { Storage, memoryStorage } from '@marketplace/toolkit/storage';
 import { DemoTable } from './demo-table';
 
 export interface DemoOptions {
-  /** What time it is. Everything in the demo happened shortly before. */
-  readonly now?: () => Date;
+  /**
+   * Everything in the demo happened shortly before. The day a market opens
+   * unless somebody says otherwise.
+   */
+  readonly firstDay?: Date;
   /** Where changes are kept. In memory unless somebody says otherwise. */
   readonly storage?: Storage;
   readonly signIn?: DemoSignIn;
@@ -27,10 +32,19 @@ export interface DemoSignIn {
   /** Who runs the markets, when the demo isn't open. */
   readonly admin?: { readonly email: string; readonly password: string };
   /** Gets a code to its owner, when the demo isn't open. */
-  readonly sendCode?: (email: string, code: string) => Promise<void>;
+  readonly sendCode?: (
+    email: string,
+    code: string,
+  ) => Effect.Effect<void, SourceError>;
 }
 
 const DAY = 86_400_000;
+
+/** What time it is, the way it is written down. */
+export const rightNow: Effect.Effect<string> = Effect.map(
+  DateTime.now,
+  DateTime.formatIso,
+);
 
 /** What every kind of listing in here has. */
 export interface ListingFacts {
@@ -56,7 +70,7 @@ export class DemoStart {
   constructor(
     readonly configuration: MarketConfiguration,
     readonly world: World,
-    readonly now: () => Date,
+    readonly firstDay: Date,
   ) {}
 
   /** In what this market is paid in, without halves of a cent. */
@@ -67,16 +81,16 @@ export class DemoStart {
     };
   }
 
-  /** So many days from now, or before now. */
-  at(days: number): string {
-    return new Date(this.now().getTime() + days * DAY).toISOString();
+  /** So many days from the first day, or before it. Later on, say from when. */
+  at(days: number, from: string | Date = this.firstDay): string {
+    return new Date(new Date(from).getTime() + days * DAY).toISOString();
   }
 
   /** When an auction is over: the same for the lot and for every bid on it. */
-  auctionEnd(listingId: string): string {
+  auctionEnd(listingId: string, from?: string): string {
     const { market } = this.configuration;
     const chance = new Chance(`${market}/auction of ${listingId}`);
-    return this.at(0.1 + chance.mostlyLow(0, 12));
+    return this.at(0.1 + chance.mostlyLow(0, 12), from);
   }
 
   nameOf(kind: WorldKind, id: string): string {
@@ -92,12 +106,11 @@ export class DemoMarket extends DemoStart {
 
   constructor(
     configuration: MarketConfiguration,
-    now: () => Date,
+    firstDay: Date,
     private readonly storage: Storage = memoryStorage(),
   ) {
-    const firstDay = now();
-    super(configuration, makeWorld(configuration, firstDay), now);
-    this.start = new DemoStart(configuration, this.world, () => firstDay);
+    super(configuration, makeWorld(configuration, firstDay), firstDay);
+    this.start = new DemoStart(configuration, this.world, firstDay);
   }
 
   /**
@@ -123,10 +136,10 @@ export class DemoMarket extends DemoStart {
   tableOf<T extends Thing, Raw>(
     { name, titleOf }: Pick<Kind<T>, 'name' | 'titleOf'>,
     first: (start: DemoStart, chance: Chance) => readonly Raw[],
-    settle: (item: Raw) => T,
+    settle: (item: Raw, now: string) => T,
   ): DemoTable<T> {
     return this.table<T>(name, titleOf, (start, chance) =>
-      first(start, chance).map(settle),
+      first(start, chance).map((item) => settle(item, start.at(0))),
     );
   }
 
@@ -165,7 +178,7 @@ export class DemoConnection {
   private readonly markets = new Map<string, DemoMarket>();
 
   constructor(
-    private readonly now: () => Date,
+    private readonly firstDay?: Date,
     readonly storage: Storage = memoryStorage(),
     readonly signIn: DemoSignIn = { isOpen: true },
   ) {}
@@ -175,7 +188,8 @@ export class DemoConnection {
     const { market } = configuration;
     const known = this.markets.get(market);
     if (known) return known;
-    const made = new DemoMarket(configuration, this.now, this.storage);
+    const firstDay = this.firstDay ?? new Date();
+    const made = new DemoMarket(configuration, firstDay, this.storage);
     this.markets.set(market, made);
     return made;
   }
@@ -183,9 +197,9 @@ export class DemoConnection {
 
 /** One per server: two of them would not see each other's changes. */
 export function createDemoConnection({
-  now = () => new Date(),
+  firstDay,
   storage,
   signIn,
 }: DemoOptions = {}): DemoConnection {
-  return new DemoConnection(now, storage, signIn);
+  return new DemoConnection(firstDay, storage, signIn);
 }

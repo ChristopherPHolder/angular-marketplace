@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Segment,
@@ -19,25 +19,25 @@ export function createDemoSegmentSource(
 ): DataSource<Segment, SegmentDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: SegmentRecord): Segment => ({
+  const settle = (item: SegmentRecord, now: string): Segment => ({
     ...item,
     ownerName: demo.nameOf('user', item.ownerId),
     size: sizeOf(demo, item),
-    updatedAt: item.updatedAt ?? demo.at(0),
+    updatedAt: item.updatedAt ?? now,
   });
   const table = demo.tableOf(SEGMENT_KIND, makeSegments, settle);
 
   return demoSource<Segment, SegmentDraft, SegmentRecord>({
     kind: SEGMENT_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'draft',
-      updatedAt: demo.at(0),
+      updatedAt: now,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
 
     problem: (after) => segmentProblem(after),
   });

@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   COURSE_PROGRESS_KIND,
@@ -36,10 +36,10 @@ export function createDemoCourseProgressSource(
   return demoSource<CourseProgress, CourseProgressDraft, CourseProgressRecord>({
     kind: COURSE_PROGRESS_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'started',
-      startedAt: demo.at(0),
-      seenAt: demo.at(0),
+      startedAt: now,
+      seenAt: now,
       ...draft,
       id,
     }),

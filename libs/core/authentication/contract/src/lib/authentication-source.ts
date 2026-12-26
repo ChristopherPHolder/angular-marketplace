@@ -1,3 +1,5 @@
+import type { Effect } from 'effect';
+import type { SourceError } from '@marketplace/core/sources/util';
 import {
   Company,
   Credentials,
@@ -30,16 +32,23 @@ export interface AuthenticatedPerson {
 /** Whatever knows who people are: our own accounts, or an identity provider. */
 export interface AuthenticationSource {
   /** `undefined` when they don't match, without saying which one was wrong. */
-  signIn(credentials: Credentials): Promise<AuthenticatedPerson | undefined>;
+  signIn(
+    credentials: Credentials,
+  ): Effect.Effect<AuthenticatedPerson | undefined, SourceError>;
   /** Whether it's still them, before something sensitive. */
-  confirm(personId: string, password: string): Promise<boolean>;
-  signOut(person: AuthenticatedPerson): Promise<void>;
+  confirm(
+    personId: string,
+    password: string,
+  ): Effect.Effect<boolean, SourceError>;
+  signOut(person: AuthenticatedPerson): Effect.Effect<void, SourceError>;
   /**
    * Somebody as they are now, also while they aren't here: for what happens in
    * their name. `undefined` once they left. A provider that only knows who signs
    * in has no such thing, and nothing happens in anybody's name.
    */
-  find?(personId: string): Promise<AuthenticatedPerson | undefined>;
+  find?(
+    personId: string,
+  ): Effect.Effect<AuthenticatedPerson | undefined, SourceError>;
   /** A provider that does this on pages of its own has none. */
   readonly accounts?: AccountSource;
   /** Only where people act for companies. */
@@ -52,23 +61,28 @@ export interface AccountSource {
    * Keeps the account closed until a code proves the address. When there is one
    * already it does nothing and doesn't say so, or strangers could find out.
    */
-  register(account: NewAccount): Promise<void>;
+  register(account: NewAccount): Effect.Effect<void, SourceError>;
   /**
    * Sends a code that works once and for a few minutes, if somebody has this
    * address. Only a stand-in that sends nothing gives the code back.
    */
-  sendCode(email: string): Promise<string | undefined>;
+  sendCode(email: string): Effect.Effect<string | undefined, SourceError>;
   /** Opens a new account as well. */
   redeemCode(
     email: string,
     code: string,
-  ): Promise<AuthenticatedPerson | undefined>;
-  changePassword(personId: string, password: string): Promise<void>;
+  ): Effect.Effect<AuthenticatedPerson | undefined, SourceError>;
+  changePassword(
+    personId: string,
+    password: string,
+  ): Effect.Effect<void, SourceError>;
 }
 
 export interface CompanySource {
   /** Those somebody may act for. */
-  list(personId: string): Promise<readonly Omit<Company, 'isCurrent'>[]>;
+  list(
+    personId: string,
+  ): Effect.Effect<readonly Omit<Company, 'isCurrent'>[], SourceError>;
   /**
    * The same person with what they may do there, or for themselves without a
    * company. `undefined` when that company doesn't know them.
@@ -76,12 +90,12 @@ export interface CompanySource {
   actFor(
     personId: string,
     companyId: string | undefined,
-  ): Promise<AuthenticatedPerson | undefined>;
+  ): Effect.Effect<AuthenticatedPerson | undefined, SourceError>;
   /**
    * The market let a new company in. Whoever asked for it runs it from now on.
    * Missing where a provider hears about companies in its own way.
    */
-  open?(company: NewCompany): Promise<void>;
+  open?(company: NewCompany): Effect.Effect<void, SourceError>;
   /** Missing where a provider keeps the people of a company on pages of its own. */
   readonly teams?: TeamSource;
 }
@@ -98,17 +112,27 @@ export interface NewCompany {
  * told: whether somebody may ask for it is up to the caller.
  */
 export interface TeamSource {
-  find(companyId: string): Promise<CompanyTeam | undefined>;
+  find(companyId: string): Effect.Effect<CompanyTeam | undefined, SourceError>;
   /** Somebody with this address may act for the company, as soon as they have an account. */
   invite(
     companyId: string,
     invitation: CompanyInvitation,
-  ): Promise<CompanyMember>;
-  giveRole(companyId: string, memberId: string, roleId: string): Promise<void>;
-  remove(companyId: string, memberId: string): Promise<void>;
+  ): Effect.Effect<CompanyMember, SourceError>;
+  giveRole(
+    companyId: string,
+    memberId: string,
+    roleId: string,
+  ): Effect.Effect<void, SourceError>;
+  remove(companyId: string, memberId: string): Effect.Effect<void, SourceError>;
   /** A new one without an id. */
-  saveRole(companyId: string, role: SavedRole): Promise<CompanyRole>;
-  removeRole(companyId: string, roleId: string): Promise<void>;
+  saveRole(
+    companyId: string,
+    role: SavedRole,
+  ): Effect.Effect<CompanyRole, SourceError>;
+  removeRole(
+    companyId: string,
+    roleId: string,
+  ): Effect.Effect<void, SourceError>;
 }
 
 export type SavedRole = Pick<CompanyRole, 'name' | 'permissions'> & {

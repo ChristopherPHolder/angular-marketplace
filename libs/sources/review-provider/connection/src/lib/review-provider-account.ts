@@ -2,6 +2,7 @@ import {
   PageRequest,
   ProviderPage,
   ProviderRecords,
+  ProviderResponse,
   secondsIn,
 } from '@marketplace/core/sources/util';
 import type {
@@ -28,8 +29,8 @@ export class ReviewProviderAccount extends ProviderRecords<
   protected readonly firstPage = 'page=1';
   protected override readonly changesWith = 'PATCH';
 
-  protected headersOf() {
-    return { Authorization: `Token ${this.reach.key}` };
+  protected headersOf(key: string) {
+    return { Authorization: `Token ${key}` };
   }
 
   protected reasonIn({ message }: { message?: string }) {
@@ -43,7 +44,7 @@ export class ReviewProviderAccount extends ProviderRecords<
     return { items, next: page < pages && ask(`page=${page + 1}`) };
   }
 
-  protected override pauseIn(response: Response): number {
+  protected override pauseIn(response: ProviderResponse): number {
     return secondsIn(response, 5);
   }
 }

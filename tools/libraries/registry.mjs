@@ -348,11 +348,11 @@ export const sharedBlocks: SharedBlocks = ${JSON.stringify(sharedBlocks)};
       : [],
   );
   files[`${SERVER}/area-plugins.ts`] =
-    `${HEADER}import { RegisteredAreaPlugin } from '@marketplace/server/plugins';
+    `${HEADER}import { AreaPlugin } from '@marketplace/server/plugins';
 ${plugins.map(({ area, plugin }) => `import { ${plugin} } from '${importPathOf(`server/areas/${area}`)}';`).join('\n')}
 
-/** The areas with routes of their own on the server. */
-export const areaPlugins: readonly RegisteredAreaPlugin[] = [${plugins.map(({ area, plugin }) => `{ area: '${area}', plugin: ${plugin} }`).join(',\n')}];
+/** The areas with something of their own on the server. */
+export const areaPlugins: readonly AreaPlugin[] = [${plugins.map(({ plugin }) => plugin).join(', ')}];
 `;
 
   const facts = domains.map(({ area, domain, path }) => {

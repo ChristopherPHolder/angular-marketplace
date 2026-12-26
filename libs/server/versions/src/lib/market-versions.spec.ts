@@ -1,6 +1,9 @@
 // @vitest-environment node
+import { Effect } from 'effect';
+import { TestClock } from 'effect/testing';
+import { it } from '@effect/vitest';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
-import { MarketVersions } from './market-versions';
+import { makeMarketVersions } from './market-versions';
 
 const MONDAY = '2026-05-04T09:00:00.000Z';
 const TUESDAY = '2026-05-05T09:00:00.000Z';
@@ -11,80 +14,99 @@ const start = mergeConfiguration({
   modules: ['purchase/bag'],
 });
 
-/** A market whose clock a test can turn, and whose bag needs a checkout. */
-function setup() {
-  let now = Date.parse(MONDAY);
-  const versions = new MarketVersions(
-    start,
-    (chosen) =>
+/** A market on a Monday, whose bag needs a checkout. */
+const setUp = Effect.gen(function* () {
+  yield* TestClock.setTime(Date.parse(MONDAY));
+  return yield* makeMarketVersions(start, {
+    expandModules: (chosen) =>
       chosen.includes('purchase/bag')
         ? [...new Set([...chosen, 'purchase/checkout'])]
         : chosen,
-    () => now,
+  });
+});
+
+describe(makeMarketVersions, () => {
+  it.effect(
+    'switches on what the chosen modules need, now and in later versions',
+    () =>
+      Effect.gen(function* () {
+        const versions = yield* setUp;
+        expect((yield* versions.published).modules).toEqual([
+          'purchase/bag',
+          'purchase/checkout',
+        ]);
+
+        const { revision } = yield* versions.save(
+          1,
+          { modules: ['purchase/bag', 'listing/reviews'] },
+          'Elif',
+        );
+        yield* versions.publish(revision, undefined, 'Elif');
+
+        const { modules } = yield* versions.published;
+        expect(modules).toContain('purchase/checkout');
+      }),
   );
-  return { versions, wait: (until: string) => (now = Date.parse(until)) };
-}
 
-describe(MarketVersions, () => {
-  it('switches on what the chosen modules need, now and in later versions', () => {
-    const { versions } = setup();
-    expect(versions.published.modules).toEqual([
-      'purchase/bag',
-      'purchase/checkout',
-    ]);
+  it.effect(
+    'shows a planned version from its moment on, and keeps what was drafted since',
+    () =>
+      Effect.gen(function* () {
+        const versions = yield* setUp;
+        const { revision } = yield* versions.save(
+          1,
+          { name: 'Sneakers & Co' },
+          'Elif',
+        );
+        yield* versions.schedule(revision, TUESDAY, 'New name', 'Elif');
+        yield* versions.save(revision, { currency: 'CHF' }, 'Finn');
+        expect((yield* versions.published).name).toBe('Sneakers');
 
-    const { revision } = versions.save(
-      1,
-      { modules: ['purchase/bag', 'listing/reviews'] },
-      'Elif',
-    );
-    versions.publish(revision, undefined, 'Elif');
+        yield* TestClock.setTime(Date.parse(TUESDAY));
 
-    expect(versions.published.modules).toContain('purchase/checkout');
-  });
+        expect(yield* versions.published).toMatchObject({
+          name: 'Sneakers & Co',
+          currency: start.currency,
+        });
+        expect((yield* versions.versions)[0]).toMatchObject({
+          number: 2,
+          publishedAt: TUESDAY,
+          note: 'New name',
+          sections: ['name'],
+        });
+        expect((yield* versions.draft).changes).toEqual({ currency: 'CHF' });
+        expect(yield* versions.plan).toBeUndefined();
+      }),
+  );
 
-  it('shows a planned version from its moment on, and keeps what was drafted since', () => {
-    const { versions, wait } = setup();
-    const first = versions.save(1, { name: 'Sneakers & Co' }, 'Elif');
-    versions.schedule(first.revision, TUESDAY, 'New name', 'Elif');
-    versions.save(first.revision, { currency: 'CHF' }, 'Finn');
-    expect(versions.published.name).toBe('Sneakers');
+  it.effect("doesn't let two people undo each other's work", () =>
+    Effect.gen(function* () {
+      const versions = yield* setUp;
+      yield* versions.save(1, { name: 'One' }, 'Elif');
 
-    wait(TUESDAY);
+      const { message } = yield* Effect.flip(
+        versions.save(1, { name: 'Two' }, 'Finn'),
+      );
 
-    expect(versions.published).toMatchObject({
-      name: 'Sneakers & Co',
-      currency: start.currency,
-    });
-    expect(versions.versions[0]).toMatchObject({
-      number: 2,
-      publishedAt: TUESDAY,
-      note: 'New name',
-      sections: ['name'],
-    });
-    expect(versions.draft.changes).toEqual({ currency: 'CHF' });
-    expect(versions.plan).toBeUndefined();
-  });
+      expect(message).toBe('Somebody changed this in the meantime');
+      expect((yield* versions.draft).changes).toEqual({ name: 'One' });
+    }),
+  );
 
-  it("doesn't let two people undo each other's work", () => {
-    const { versions } = setup();
-    versions.save(1, { name: 'One' }, 'Elif');
+  it.effect('publishes nothing that people could not read', () =>
+    Effect.gen(function* () {
+      const versions = yield* setUp;
+      const { revision, problems } = yield* versions.save(
+        1,
+        { theme: { 'color-text': '#eeeeee', 'color-background': '#ffffff' } },
+        'Elif',
+      );
 
-    expect(() => versions.save(1, { name: 'Two' }, 'Finn')).toThrow(
-      'Somebody changed this in the meantime',
-    );
-    expect(versions.draft.changes).toEqual({ name: 'One' });
-  });
-
-  it('publishes nothing that people could not read', () => {
-    const { versions } = setup();
-    const { revision, problems } = versions.save(
-      1,
-      { theme: { 'color-text': '#eeeeee', 'color-background': '#ffffff' } },
-      'Elif',
-    );
-
-    expect(problems[0]).toMatchObject({ section: 'theme' });
-    expect(() => versions.publish(revision, undefined, 'Elif')).toThrow();
-  });
+      expect(problems[0]).toMatchObject({ section: 'theme' });
+      const refused = yield* Effect.flip(
+        versions.publish(revision, undefined, 'Elif'),
+      );
+      expect(refused._tag).toBe('Invalid');
+    }),
+  );
 });

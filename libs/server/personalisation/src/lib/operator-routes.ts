@@ -1,158 +1,181 @@
-import { FastifyPluginAsync, FastifyRequest } from 'fastify';
+import { Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import { PersonalLayers, Subjects } from '@marketplace/core/configuration/util';
 import {
   Body,
-  HttpError,
-  anyObject,
-  nothing,
-  openObject,
+  BodyLimit,
+  NotFound,
+  answerOf,
+  openFields,
+  refusals,
+  textUpTo,
 } from '@marketplace/server/http';
-import { requirePermission } from '@marketplace/server/session';
-import { PersonalBook } from './personal-book';
-import { SETTING_LIMIT, subjectParams } from './setting-schemas';
+import {
+  CurrentMarket,
+  InMarket,
+  inMarket,
+} from '@marketplace/server/open-market';
+import {
+  Access,
+  CurrentVisitor,
+  FromVisitor,
+  onlyWith,
+} from '@marketplace/server/session';
+import { MarketBook, PersonalBook } from './personal-book';
+import { SETTING_LIMIT, subject } from './setting-schemas';
 
-const VIEW = 'operations.personalisation.view';
-const MANAGE = 'operations.personalisation.manage';
+const mayLook = onlyWith('operations.personalisation.view');
+const mayChange = onlyWith('operations.personalisation.manage');
 
-const groupParams = {
-  type: 'object',
-  properties: { id: { type: 'string', pattern: '^[a-z0-9-]{1,40}$' } },
-} as const;
+const aGroup = {
+  ...inMarket,
+  id: Schema.String.check(Schema.isPattern(/^[a-z0-9-]{1,40}$/)),
+};
+const aSetting = {
+  ...inMarket,
+  owner: Schema.String.check(
+    Schema.isPattern(
+      /^(market|group:[a-z0-9-]{1,40}|person:[A-Za-z0-9:_-]{1,80})$/,
+    ),
+  ),
+  subject,
+};
 
-const groupBody = {
-  type: 'object',
-  required: ['label', 'members'],
-  properties: {
-    label: { type: 'string', minLength: 1, maxLength: 60 },
-    members: {
-      type: 'array',
-      maxItems: 1000,
-      items: { type: 'string', minLength: 1, maxLength: 80 },
-    },
-  },
-} as const;
+/** What is set, with people as a list. */
+type Everything = Omit<MarketBook, 'people'> & {
+  readonly people: readonly {
+    readonly id: string;
+    readonly values: Subjects;
+  }[];
+};
 
-const OWNER = '^(market|group:[a-z0-9-]{1,40}|person:[A-Za-z0-9:_-]{1,80})$';
+const OperatorApi = HttpApi.make('operator').add(
+  HttpApiGroup.make('operator')
+    .add(
+      HttpApiEndpoint.get('all', '/', {
+        params: inMarket,
+        success: answerOf<Everything>(),
+        error: refusals,
+      }).annotate(Access, mayLook),
+      /** What one person ends up with, and from where. */
+      HttpApiEndpoint.get('person', '/people/:id', {
+        params: { ...inMarket, id: Schema.String },
+        success: answerOf<PersonalLayers>(),
+        error: refusals,
+      }).annotate(Access, mayLook),
+      HttpApiEndpoint.put('saveGroup', '/groups/:id', {
+        params: aGroup,
+        payload: Schema.Struct({
+          label: textUpTo(60, 1),
+          members: Schema.Array(textUpTo(80, 1)).check(
+            Schema.isMaxLength(1000),
+          ),
+        }),
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }).annotate(Access, mayChange),
+      HttpApiEndpoint.delete('removeGroup', '/groups/:id', {
+        params: aGroup,
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }).annotate(Access, mayChange),
+      HttpApiEndpoint.put('set', '/settings/:owner/:subject', {
+        params: aSetting,
+        payload: openFields,
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      })
+        .annotate(Access, mayChange)
+        .annotate(BodyLimit, SETTING_LIMIT),
+      HttpApiEndpoint.delete('takeBack', '/settings/:owner/:subject', {
+        params: aSetting,
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }).annotate(Access, mayChange),
+    )
+    .prefix('/api/markets/:market/personal/operator')
+    .middleware(InMarket)
+    .middleware(FromVisitor),
+);
 
-const settingParams = {
-  type: 'object',
-  properties: {
-    owner: { type: 'string', pattern: OWNER },
-    ...subjectParams.properties,
-  },
-} as const;
+const noGroup = () => new NotFound({ message: "This group doesn't exist" });
 
-type SettingAddress = { Params: { owner: string; subject: string } };
+/** For the audit log of the market. */
+const note = Effect.fnUntraced(function* (did: string, toWhat: string) {
+  const { audit } = yield* CurrentMarket;
+  yield* audit.add(yield* CurrentVisitor, did, toWhat);
+});
+
+const handlers = HttpApiBuilder.group(
+  OperatorApi,
+  'operator',
+  Effect.fnUntraced(function* (all) {
+    const book = yield* PersonalBook;
+    const write = Effect.fnUntraced(function* (
+      { owner, subject }: { readonly owner: string; readonly subject: string },
+      values?: Body,
+    ) {
+      const { name } = yield* CurrentMarket;
+      if (!(yield* book.set(name, owner, subject, values))) {
+        return yield* noGroup();
+      }
+      yield* note('Changed what people get', `${owner} ${subject}`);
+    });
+    return all
+      .handle(
+        'all',
+        Effect.fnUntraced(function* () {
+          const { name } = yield* CurrentMarket;
+          const { groups, people, market } = yield* book.read(name);
+          return {
+            market,
+            groups,
+            people: [...people].map(([id, values]) => ({ id, values })),
+          };
+        }),
+      )
+      .handle(
+        'person',
+        Effect.fnUntraced(function* ({ params }) {
+          const { name } = yield* CurrentMarket;
+          return yield* book.layersFor(name, params.id);
+        }),
+      )
+      .handle(
+        'saveGroup',
+        Effect.fnUntraced(function* ({ params, payload }) {
+          const { name } = yield* CurrentMarket;
+          const { label, members } = payload;
+          yield* book.saveGroup(name, {
+            id: params.id,
+            label,
+            members: [...new Set(members)],
+          });
+          yield* note('Changed a group', label);
+        }),
+      )
+      .handle(
+        'removeGroup',
+        Effect.fnUntraced(function* ({ params }) {
+          const { name } = yield* CurrentMarket;
+          if (!(yield* book.removeGroup(name, params.id))) {
+            return yield* noGroup();
+          }
+          yield* note('Removed a group', params.id);
+        }),
+      )
+      .handle('set', ({ params, payload }) => write(params, payload))
+      .handle('takeBack', ({ params }) => write(params));
+  }),
+);
 
 /** `/personal/operator`: the groups and what they get, for whoever runs a market. */
-export const operatorRoutes: FastifyPluginAsync<{
-  readonly book: PersonalBook;
-}> = async (app, { book }) => {
-  const mayLook = async (request: FastifyRequest) =>
-    requirePermission(request.visitor, VIEW);
-  const mayChange = async (request: FastifyRequest) =>
-    requirePermission(request.visitor, MANAGE);
-
-  app.get(
-    '/',
-    { onRequest: mayLook, schema: { response: { 200: anyObject } } },
-    async ({ market }) => {
-      const {
-        groups,
-        people,
-        market: own,
-      } = book.read(market.configuration.market);
-      return {
-        market: own,
-        groups,
-        people: [...people].map(([id, values]) => ({ id, values })),
-      };
-    },
-  );
-
-  /** What one person ends up with, and from where. */
-  app.get<{ Params: { id: string } }>(
-    '/people/:id',
-    { onRequest: mayLook, schema: { response: { 200: anyObject } } },
-    async ({ market, params }) =>
-      book.layersFor(market.configuration.market, params.id),
-  );
-
-  app.put<{
-    Params: { id: string };
-    Body: { label: string; members: string[] };
-  }>(
-    '/groups/:id',
-    {
-      onRequest: mayChange,
-      schema: {
-        params: groupParams,
-        body: groupBody,
-        response: { 204: nothing },
-      },
-    },
-    async ({ market, params, body, visitor }, reply) => {
-      book.saveGroup(market.configuration.market, {
-        id: params.id,
-        label: body.label,
-        members: [...new Set(body.members)],
-      });
-      market.audit.add(visitor, 'Changed a group', body.label);
-      reply.code(204);
-    },
-  );
-
-  app.delete<{ Params: { id: string } }>(
-    '/groups/:id',
-    {
-      onRequest: mayChange,
-      schema: { params: groupParams, response: { 204: nothing } },
-    },
-    async ({ market, params, visitor }, reply) => {
-      if (!book.removeGroup(market.configuration.market, params.id)) {
-        throw new HttpError(404, "This group doesn't exist");
-      }
-      market.audit.add(visitor, 'Removed a group', params.id);
-      reply.code(204);
-    },
-  );
-
-  const write = (
-    { market, params, visitor }: FastifyRequest<SettingAddress>,
-    values?: Body,
-  ) => {
-    const { owner, subject } = params;
-    if (!book.set(market.configuration.market, owner, subject, values)) {
-      throw new HttpError(404, "This group doesn't exist");
-    }
-    market.audit.add(visitor, 'Changed what people get', `${owner} ${subject}`);
-  };
-
-  app.put<SettingAddress & { Body: Body }>(
-    '/settings/:owner/:subject',
-    {
-      onRequest: mayChange,
-      bodyLimit: SETTING_LIMIT,
-      schema: {
-        params: settingParams,
-        body: openObject,
-        response: { 204: nothing },
-      },
-    },
-    async (request, reply) => {
-      write(request, request.body);
-      reply.code(204);
-    },
-  );
-
-  app.delete<SettingAddress>(
-    '/settings/:owner/:subject',
-    {
-      onRequest: mayChange,
-      schema: { params: settingParams, response: { 204: nothing } },
-    },
-    async (request, reply) => {
-      write(request);
-      reply.code(204);
-    },
-  );
-};
+export const operatorRoutes = HttpApiBuilder.layer(OperatorApi).pipe(
+  Layer.provide(handlers),
+);

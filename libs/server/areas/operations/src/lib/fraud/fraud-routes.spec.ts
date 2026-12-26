@@ -59,7 +59,7 @@ describe('fraud', () => {
       decided: { reason: 'The card was stolen', byName: 'Hugo' },
     });
     await expect(
-      server.data.findOne('payment', 'demo:1'),
+      server.run(server.data.findOne('payment', 'demo:1')),
     ).resolves.toMatchObject({ status: 'cancelled' });
     expect(server.audited).toMatchObject([
       { who: 'Hugo', did: 'Blocked for fraud: The card was stolen' },
@@ -79,13 +79,9 @@ describe('fraud', () => {
 
     expect(await names()).toEqual(['Otto']);
 
-    await server.data.create(
-      'payment',
-      payment('demo:9', 'demo:nia', {
-        createdAt: new Date(Date.now() + HOUR).toISOString(),
-      }) as never,
-      {} as never,
-    );
+    const createdAt = new Date(Date.now() + HOUR).toISOString();
+    const another = payment('demo:9', 'demo:nia', { createdAt });
+    await server.run(server.data.create('payment', { ...another }, {}));
     expect(await names()).toContain('Nia');
   });
 

@@ -1,11 +1,6 @@
-import {
-  ApprovalChain,
-  readChain,
-} from '@marketplace/automation/approvals/util';
-import {
-  DecisionTable,
-  readTable,
-} from '@marketplace/automation/decision-tables/util';
+import { Effect } from 'effect';
+import { readChain } from '@marketplace/automation/approvals/util';
+import { readTable } from '@marketplace/automation/decision-tables/util';
 import {
   Flow,
   FlowStep,
@@ -16,78 +11,74 @@ import {
   Workflow,
   publishedDefinition,
 } from '@marketplace/entities/workflow/model';
-import { AutomationWorld, Refusal, Thing } from './automation-world';
+import { Conflict, Item } from '@marketplace/server/http';
+import { AutomationWorld } from './automation-world';
 
-export type KeptRun = Thing & WorkflowRun;
-export type KeptWorkflow = Thing & Workflow;
+export type KeptRun = Item & WorkflowRun;
+export type KeptWorkflow = Item & Workflow;
 /** What a run is about, as it is now. */
 export interface About {
   readonly kind: string;
-  readonly item: Thing;
+  readonly item: Item;
 }
 
+export type AutomationItems = ReturnType<typeof automationItems>;
+
 /** Workflows, tables, chains and runs, read as what they are. */
-export class AutomationItems {
-  constructor(private readonly world: AutomationWorld) {}
+export function automationItems({ items }: AutomationWorld) {
+  const one = Effect.fnUntraced(function* (
+    kind: string,
+    id: string,
+    otherwise: string,
+  ) {
+    const [found] = yield* items.find(kind, [id]);
+    if (!found) return yield* new Conflict({ message: otherwise });
+    return found;
+  });
 
-  async workflow(id: string): Promise<KeptWorkflow> {
-    const [found] = await this.world.items.find('workflow', [id]);
-    if (!found) throw new Refusal('This workflow doesn’t exist');
-    return found as KeptWorkflow;
-  }
+  const published = (id: unknown, kind: Workflow['kind']) =>
+    Effect.map(items.find('workflow', [String(id)]), ([found]) => {
+      const workflow = found as KeptWorkflow | undefined;
+      const isUsable =
+        workflow?.kind === kind && workflow.status !== 'archived';
+      return isUsable ? publishedDefinition(workflow) : undefined;
+    });
 
-  /** All that are switched on and can start by themselves. */
-  async switchedOn(): Promise<readonly KeptWorkflow[]> {
-    const filters = { kind: 'flow', status: 'on' };
-    const all = await this.world.items.all('workflow', { filters });
-    return all as readonly KeptWorkflow[];
-  }
-
-  async run(id: string): Promise<KeptRun> {
-    const [found] = await this.world.items.find('workflow-run', [id]);
-    if (!found) throw new Refusal('This run doesn’t exist');
-    return found as KeptRun;
-  }
-
-  async waiting(): Promise<readonly KeptRun[]> {
-    const filters = { status: 'waiting' };
-    const all = await this.world.items.all('workflow-run', { filters });
-    return all as readonly KeptRun[];
-  }
-
-  async change(run: KeptRun, changes: Partial<WorkflowRun>): Promise<KeptRun> {
-    const after = await this.world.items.change(
-      'workflow-run',
-      run.id,
-      changes,
-    );
-    return after as KeptRun;
-  }
-
-  async table({ settings }: FlowStep): Promise<DecisionTable> {
-    return readTable(await this.published(settings['tableId'], 'table'));
-  }
-
-  async chain({ settings }: FlowStep): Promise<ApprovalChain> {
-    return readChain(await this.published(settings['chainId'], 'approval'));
-  }
-
-  async about({
-    aboutKind: kind,
-    aboutId,
-  }: KeptRun): Promise<About | undefined> {
-    if (!kind || !aboutId) return undefined;
-    const [item] = await this.world.items.find(kind, [aboutId]);
-    if (!item) throw new Refusal('What this was about is gone');
-    return { kind, item };
-  }
-
-  private async published(id: unknown, kind: Workflow['kind']) {
-    const [found] = await this.world.items.find('workflow', [String(id)]);
-    const workflow = found as KeptWorkflow | undefined;
-    const isUsable = workflow?.kind === kind && workflow.status !== 'archived';
-    return isUsable ? publishedDefinition(workflow) : undefined;
-  }
+  return {
+    workflow: (id: string) =>
+      Effect.map(
+        one('workflow', id, 'This workflow doesn’t exist'),
+        (found) => found as KeptWorkflow,
+      ),
+    /** All that are switched on and can start by themselves. */
+    switchedOn: Effect.map(
+      items.all('workflow', { filters: { kind: 'flow', status: 'on' } }),
+      (all) => all as readonly KeptWorkflow[],
+    ),
+    run: (id: string) =>
+      Effect.map(
+        one('workflow-run', id, 'This run doesn’t exist'),
+        (found) => found as KeptRun,
+      ),
+    waiting: Effect.map(
+      items.all('workflow-run', { filters: { status: 'waiting' } }),
+      (all) => all as readonly KeptRun[],
+    ),
+    change: ({ id }: KeptRun, changes: Partial<WorkflowRun>) =>
+      Effect.map(
+        items.change('workflow-run', id, changes),
+        (after) => after as KeptRun,
+      ),
+    table: ({ settings }: FlowStep) =>
+      Effect.map(published(settings['tableId'], 'table'), readTable),
+    chain: ({ settings }: FlowStep) =>
+      Effect.map(published(settings['chainId'], 'approval'), readChain),
+    about: Effect.fnUntraced(function* ({ aboutKind: kind, aboutId }: KeptRun) {
+      if (!kind || !aboutId) return undefined;
+      const item = yield* one(kind, aboutId, 'What this was about is gone');
+      return { kind, item } satisfies About;
+    }),
+  };
 }
 
 /** What runs now. */

@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { createSignInServer } from '@marketplace/server/testing';
+import { ask } from '@marketplace/server/http/testing';
 import { sessionRoutes } from './session-routes';
 
 describe('sessionRoutes', () => {
@@ -31,9 +32,10 @@ describe('sessionRoutes', () => {
 
     const { cookies } = await client.signIn('ada@example.com');
 
-    expect(cookies).toMatchObject([
-      { name: 'session', httpOnly: true, sameSite: 'Lax', path: '/' },
-    ]);
+    expect(cookies.map(({ name }) => name)).toEqual(['session']);
+    expect(cookies[0].rules.split('; ')).toEqual(
+      expect.arrayContaining(['HttpOnly', 'SameSite=Lax', 'Path=/']),
+    );
   });
 
   it('starts a new session, even for somebody who has one', async () => {
@@ -50,38 +52,39 @@ describe('sessionRoutes', () => {
   });
 
   it('takes the first write of a visit with the token it just gave', async () => {
-    const { app } = await createSignInServer(sessionRoutes);
+    const server = await createSignInServer(sessionRoutes);
     const payload = { email: 'ada@example.com', password: 'demo' };
 
-    const without = await app.inject({
+    const without = await ask(server, {
       method: 'POST',
       url: '/api/session',
       payload,
     });
-    const visit = await app.inject({ url: '/api/session' });
+    const visit = await ask(server, { url: '/api/session' });
     const token = visit.cookies.find(({ name }) => name === 'XSRF-TOKEN');
-    const withToken = await app.inject({
+    const withToken = await ask(server, {
       method: 'POST',
       url: '/api/session',
-      cookies: { 'XSRF-TOKEN': token?.value ?? '' },
-      headers: { 'x-xsrf-token': token?.value },
+      headers: {
+        cookie: `XSRF-TOKEN=${token?.value}`,
+        'x-xsrf-token': token?.value ?? '',
+      },
       payload,
     });
 
     expect(without.statusCode).toBe(403);
     expect(withToken.statusCode).toBe(201);
     // The app has to be able to read it, or it can't send it back.
-    expect(token?.httpOnly).toBeFalsy();
+    expect(token?.rules).not.toContain('HttpOnly');
   });
 
   it('refuses a write from another site', async () => {
-    const { app } = await createSignInServer(sessionRoutes);
+    const server = await createSignInServer(sessionRoutes);
 
-    const answer = await app.inject({
+    const answer = await ask(server, {
       method: 'POST',
       url: '/api/session',
-      cookies: { 'XSRF-TOKEN': 'ours' },
-      headers: { 'x-xsrf-token': 'guessed' },
+      headers: { cookie: 'XSRF-TOKEN=ours', 'x-xsrf-token': 'guessed' },
       payload: { email: 'ada@example.com', password: 'demo' },
     });
 

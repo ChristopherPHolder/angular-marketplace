@@ -1,47 +1,50 @@
-import { ModerationDesk } from './moderation-desk';
+import { Effect } from 'effect';
+import { TestClock } from 'effect/testing';
+import { it } from '@effect/vitest';
+import { makeModerationDesk } from './moderation-desk';
 
 const DORA = { id: 'demo:dora', name: 'Dora' };
 const HUGO = { id: 'demo:hugo', name: 'Hugo' };
 
-describe(ModerationDesk, () => {
-  it('knows who looks at what, one listing each', () => {
-    const { desk } = createDesk();
+describe('the desk of those who check listings', () => {
+  it.effect('knows who looks at what, one listing each', () =>
+    Effect.gen(function* () {
+      const desk = yield* makeModerationDesk;
 
-    desk.look(DORA, 'demo:1');
-    desk.look(HUGO, 'demo:2');
-    desk.look(DORA, 'demo:3');
+      yield* desk.look(DORA, 'demo:1');
+      yield* desk.look(HUGO, 'demo:2');
+      yield* desk.look(DORA, 'demo:3');
 
-    expect(desk.seenBy(HUGO).looks).toEqual([
-      { listingId: 'demo:3', personName: 'Dora', isMine: false },
-      { listingId: 'demo:2', personName: 'Hugo', isMine: true },
-    ]);
-  });
+      expect((yield* desk.seenBy(HUGO)).looks).toEqual([
+        { listingId: 'demo:3', personName: 'Dora', isMine: false },
+        { listingId: 'demo:2', personName: 'Hugo', isMine: true },
+      ]);
+    }),
+  );
 
-  it('forgets people who closed their browser', () => {
-    const { desk, wait } = createDesk();
-    desk.look(DORA, 'demo:1');
-    wait(60_000);
-    desk.look(HUGO, 'demo:2');
-    wait(60_000);
+  it.effect('forgets people who closed their browser', () =>
+    Effect.gen(function* () {
+      const desk = yield* makeModerationDesk;
+      yield* desk.look(DORA, 'demo:1');
+      yield* TestClock.adjust('1 minute');
+      yield* desk.look(HUGO, 'demo:2');
+      yield* TestClock.adjust('1 minute');
 
-    expect(desk.seenBy(HUGO).looks).toMatchObject([{ listingId: 'demo:2' }]);
-  });
+      expect((yield* desk.seenBy(HUGO)).looks).toMatchObject([
+        { listingId: 'demo:2' },
+      ]);
+    }),
+  );
 
-  it('keeps the latest question about a listing', () => {
-    const { desk } = createDesk();
-    desk.ask(DORA, 'demo:1', 'Is this one real?');
-    desk.ask(HUGO, 'demo:1', 'The stitching looks odd');
+  it.effect('keeps the latest question about a listing', () =>
+    Effect.gen(function* () {
+      const desk = yield* makeModerationDesk;
+      yield* desk.ask(DORA, 'demo:1', 'Is this one real?');
+      yield* desk.ask(HUGO, 'demo:1', 'The stitching looks odd');
 
-    expect(desk.seenBy(DORA).secondLooks).toMatchObject([
-      { question: 'The stitching looks odd', isMine: false },
-    ]);
-  });
-
-  function createDesk() {
-    let now = Date.parse('2026-03-09T12:00:00Z');
-    return {
-      desk: new ModerationDesk(() => now),
-      wait: (milliseconds: number) => (now += milliseconds),
-    };
-  }
+      expect((yield* desk.seenBy(DORA)).secondLooks).toMatchObject([
+        { question: 'The stitching looks odd', isMine: false },
+      ]);
+    }),
+  );
 });

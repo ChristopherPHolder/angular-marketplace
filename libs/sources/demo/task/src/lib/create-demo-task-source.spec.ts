@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { TaskDraft } from '@marketplace/entities/task/model';
@@ -35,26 +37,30 @@ const draft: TaskDraft = {
 };
 
 describe(createDemoTaskSource, () => {
-  it('is only done once every step is, and then says when', async () => {
-    const source = setup();
-    const { id, steps } = await source.create(draft);
+  it.effect('is only done once every step is, and then says when', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const { id, steps } = yield* source.create(draft);
 
-    await expect(source.change(id, { status: 'done' })).rejects.toMatchObject({
-      status: 409,
-      message: 'There are steps left to do',
-    });
-    const done = await source.change(id, {
-      status: 'done',
-      steps: steps.map((step) => ({ ...step, done: true })),
-    });
+      expect(
+        yield* Effect.flip(source.change(id, { status: 'done' })),
+      ).toMatchObject({
+        _tag: 'Conflict',
+        message: 'There are steps left to do',
+      });
+      const done = yield* source.change(id, {
+        status: 'done',
+        steps: steps.map((step) => ({ ...step, done: true })),
+      });
 
-    expect(done.finishedAt).toBeDefined();
-  });
+      expect(done.finishedAt).toBeDefined();
+    }),
+  );
 });
 
 function setup() {
   return createDemoTaskSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

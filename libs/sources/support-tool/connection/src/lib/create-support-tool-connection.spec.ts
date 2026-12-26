@@ -1,5 +1,7 @@
+import { it } from '@effect/vitest';
+import { Effect, Redacted } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
-import { fixedClock } from '@marketplace/toolkit/testing';
+import { fixedClock, withoutWaiting } from '@marketplace/toolkit/testing';
 import { createSupportToolConnection } from './create-support-tool-connection';
 
 const harbour = mergeConfiguration({
@@ -16,71 +18,83 @@ const harbour = mergeConfiguration({
 const { now } = fixedClock();
 
 describe(createSupportToolConnection, () => {
-  it('collects every page', async () => {
-    const all = await createSupportToolConnection({ now })
-      .account(harbour)
-      .all('tickets');
+  it.effect('collects every page', () =>
+    Effect.gen(function* () {
+      const all = yield* createSupportToolConnection({ now })
+        .account(harbour)
+        .all('tickets');
 
-    expect(all.length).toBeGreaterThan(40);
-    expect(new Set(all.map(({ id }) => id)).size).toBe(all.length);
-  });
+      expect(all.length).toBeGreaterThan(40);
+      expect(new Set(all.map(({ id }) => id)).size).toBe(all.length);
+    }),
+  );
 
-  it('shows its key the way they want it', async () => {
-    const { account, requests } = setup(Response.json([]));
+  it.effect('shows its key the way they want it', () =>
+    Effect.gen(function* () {
+      const { account, requests } = setup(Response.json([]));
 
-    await account.all('tickets');
+      yield* account.all('tickets');
 
-    expect(Object.fromEntries(requests[0].headers)).toMatchObject({
-      authorization: `Basic ${btoa('secret:x')}`,
-    });
-  });
+      expect(Object.fromEntries(requests[0].headers)).toMatchObject({
+        authorization: `Basic ${btoa('secret:x')}`,
+      });
+    }),
+  );
 
-  it('waits as long as they ask for, and tries again', async () => {
-    const { account, waits } = setup(
-      new Response('{}', { status: 429, headers: { 'Retry-After': '10' } }),
-      Response.json([]),
-    );
+  it.effect('waits as long as they ask for, and tries again', () =>
+    Effect.gen(function* () {
+      const { account } = setup(
+        new Response('{}', { status: 429, headers: { 'Retry-After': '10' } }),
+        Response.json([]),
+      );
 
-    expect(await account.all('tickets')).toEqual([]);
-    expect(waits).toEqual([10000]);
-  });
+      const { answer, waits } = yield* withoutWaiting(account.all('tickets'));
 
-  it('passes on why they refused', async () => {
-    const { account } = setup(
-      Response.json({ description: 'Not today' }, { status: 400 }),
-    );
+      expect(answer).toEqual([]);
+      expect(waits).toEqual([10000]);
+    }),
+  );
 
-    await expect(account.all('tickets')).rejects.toMatchObject({
-      status: 422,
-      message: 'Not today',
-    });
-  });
+  it.effect('passes on why they refused', () =>
+    Effect.gen(function* () {
+      const { account } = setup(
+        Response.json({ description: 'Not today' }, { status: 400 }),
+      );
 
-  it('knows every one of threads that tickets mention', async () => {
-    const account = createSupportToolConnection({ now }).account(harbour);
-    const known = new Set((await account.all('threads')).map(({ id }) => id));
+      expect(yield* Effect.flip(account.all('tickets'))).toMatchObject({
+        _tag: 'Invalid',
+        message: 'Not today',
+      });
+    }),
+  );
 
-    const mentioned = (await account.all('tickets')).map(
-      (one) => one.thread_id,
-    );
+  it.effect('knows every one of threads that tickets mention', () =>
+    Effect.gen(function* () {
+      const account = createSupportToolConnection({ now }).account(harbour);
+      const known = new Set(
+        (yield* account.all('threads')).map(({ id }) => id),
+      );
 
-    expect(mentioned.filter((id) => id && !known.has(id))).toEqual([]);
-  });
+      const mentioned = (yield* account.all('tickets')).map(
+        (one) => one.thread_id,
+      );
+
+      expect(mentioned.filter((id) => id && !known.has(id))).toEqual([]);
+    }),
+  );
 });
 
 /** Answers in this order, whatever is asked. */
 function setup(...answers: Response[]) {
   const requests: Request[] = [];
-  const waits: number[] = [];
 
   const connection = createSupportToolConnection({
     fetch: async (input, init) => {
       requests.push(new Request(input, init));
       return answers.shift() ?? new Response(null, { status: 500 });
     },
-    key: 'secret',
+    key: Redacted.make('secret'),
     now,
-    wait: async (milliseconds) => void waits.push(milliseconds),
   });
-  return { account: connection.account(harbour), requests, waits };
+  return { account: connection.account(harbour), requests };
 }

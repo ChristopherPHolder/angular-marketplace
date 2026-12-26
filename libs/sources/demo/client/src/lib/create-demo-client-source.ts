@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Client,
@@ -24,11 +24,11 @@ export function createDemoClientSource(
   return demoSource<Client, ClientDraft, Client>({
     kind: CLIENT_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'trial',
       markets: 0,
       usage: 0,
-      signedAt: demo.at(0),
+      signedAt: now,
       ...draft,
       id,
     }),

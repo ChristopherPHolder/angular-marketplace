@@ -1,149 +1,183 @@
-import { FastifyRequest } from 'fastify';
+import { Effect, Layer, Schema } from 'effect';
 import {
-  ClosingRequest,
-  ClosingState,
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import {
   LEAVING_REASONS,
   OWN_RECORDS,
   OwnRecords,
-  RecordCount,
   isTheirs,
 } from '@marketplace/account/privacy/util';
-import { HttpError, item, nothing } from '@marketplace/server/http';
-import { AreaPlugin, MarketItem } from '@marketplace/server/plugins';
 import {
-  requireConfirmed,
-  requireSignedIn,
-  signedInOnly,
+  Conflict,
+  NotFound,
+  item,
+  maybe,
+  oneOf,
+  refusals,
+  textUpTo,
+} from '@marketplace/server/http';
+import {
+  CurrentAreaMarket,
+  InAreaMarket,
+  MarketItem,
+  areaPath,
+  inMarket,
+} from '@marketplace/server/plugins';
+import {
+  Access,
+  FromVisitor,
+  confirmed,
+  signedIn,
+  whenConfirmed,
+  whenSignedIn,
 } from '@marketplace/server/session';
 import { Closings } from './closings';
 import { KINDS_TO_FINISH, isUnfinished } from './open-records';
 
-const HOUR = 60 * 60 * 1000;
+const counts = Schema.Array(
+  Schema.Struct({ kind: Schema.String, count: Schema.Int }),
+);
+const closingState = Schema.Struct({
+  open: counts,
+  closing: maybe(
+    Schema.Struct({ askedAt: Schema.String, closesAt: Schema.String }),
+  ),
+});
 
-const counts = {
-  type: 'array',
-  items: {
-    type: 'object',
-    properties: { kind: { type: 'string' }, count: { type: 'integer' } },
-  },
-} as const;
-const closing = {
-  type: 'object',
-  properties: {
-    askedAt: { type: 'string' },
-    closesAt: { type: 'string' },
-  },
-} as const;
-const closingState = {
-  type: 'object',
-  properties: { open: counts, closing },
-} as const;
-const closingRequest = {
-  type: 'object',
-  additionalProperties: false,
-  properties: {
-    reason: { type: 'string', enum: LEAVING_REASONS.map(({ value }) => value) },
-    text: { type: 'string', maxLength: 1000 },
-  },
-} as const;
+const PrivacyApi = HttpApi.make('privacy').add(
+  HttpApiGroup.make('privacy')
+    .add(
+      HttpApiEndpoint.get('counts', '/records', {
+        params: inMarket,
+        success: counts,
+        error: refusals,
+      }),
+      HttpApiEndpoint.get('records', '/records/:kind', {
+        params: { ...inMarket, kind: Schema.String },
+        success: Schema.Array(item),
+        error: refusals,
+      }),
+      HttpApiEndpoint.get('closing', '/closing', {
+        params: inMarket,
+        success: closingState,
+        error: refusals,
+      }),
+      HttpApiEndpoint.delete('stay', '/closing', {
+        params: inMarket,
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }),
+    )
+    .annotateEndpoints(Access, whenSignedIn)
+    .add(
+      HttpApiEndpoint.post('close', '/closing', {
+        params: inMarket,
+        payload: Schema.Struct({
+          reason: Schema.optionalKey(
+            oneOf(LEAVING_REASONS.map(({ value }) => value)),
+          ),
+          text: Schema.optionalKey(textUpTo(1000)),
+        }),
+        success: closingState,
+        error: refusals,
+      }).annotate(Access, whenConfirmed),
+    )
+    .prefix(`${areaPath('account')}/privacy`)
+    .middleware(InAreaMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  PrivacyApi,
+  'privacy',
+  Effect.fnUntraced(function* (all) {
+    const closings = yield* Closings;
+
+    const openNow = Effect.map(
+      countAll(
+        OWN_RECORDS.filter(({ kind }) => KINDS_TO_FINISH.includes(kind)),
+        isUnfinished,
+      ),
+      (unfinished) => unfinished.filter(({ count }) => count > 0),
+    );
+
+    return all
+      .handle('counts', () => countAll(OWN_RECORDS))
+      .handle(
+        'records',
+        Effect.fnUntraced(function* ({ params }) {
+          const records = OWN_RECORDS.find(({ kind }) => kind === params.kind);
+          if (!records) return yield* new NotFound();
+          return yield* recordsOf(records);
+        }),
+      )
+      .handle(
+        'closing',
+        Effect.fnUntraced(function* () {
+          const { user } = yield* signedIn;
+          const market = yield* CurrentAreaMarket;
+          return {
+            open: yield* openNow,
+            closing: yield* closings.of(market, user.id),
+          };
+        }),
+      )
+      .handle(
+        'close',
+        Effect.fnUntraced(function* ({ payload }) {
+          const { session, user } = yield* confirmed;
+          if (session.person.isShared) {
+            return yield* new Conflict({
+              message: 'Several people share this account',
+            });
+          }
+          const open = yield* openNow;
+          if (open.length) {
+            return yield* new Conflict({ message: 'Something is still open' });
+          }
+          const market = yield* CurrentAreaMarket;
+          const closing = yield* closings.ask(market, user.id, payload);
+          return { open, closing };
+        }),
+      )
+      .handle(
+        'stay',
+        Effect.fnUntraced(function* () {
+          const { user } = yield* signedIn;
+          yield* closings.takeBack(yield* CurrentAreaMarket, user.id);
+        }),
+      );
+  }),
+);
 
 /** Everything about oneself, to take away or to leave behind. */
-export const privacyRoutes: AreaPlugin = async (app, { marketOf }) => {
-  const closings = new Closings();
-  const timer = setInterval(() => {
-    closings.closeDue().catch((error) => app.log.error(error));
-  }, HOUR);
-  // Waiting for this must not keep the server from stopping.
-  timer.unref();
-  app.addHook('onClose', async () => clearInterval(timer));
+export const privacyRoutes = HttpApiBuilder.layer(PrivacyApi).pipe(
+  Layer.provide(handlers),
+);
 
-  /** Only what belongs to whoever asks. */
-  const recordsOf = async (
-    request: FastifyRequest,
-    records: OwnRecords,
-  ): Promise<readonly MarketItem[]> => {
-    const { user } = requireSignedIn(request.visitor);
-    const all = await marketOf(request).data.all(records.kind);
-    return all.filter((one) => isTheirs(records, one, user.id));
-  };
-  const countAll = (
-    request: FastifyRequest,
-    kinds: readonly OwnRecords[],
-    counts: (kind: string, one: MarketItem) => boolean = () => true,
-  ): Promise<readonly RecordCount[]> =>
-    Promise.all(
-      kinds.map(async (records) => ({
+/** Only what belongs to whoever asks. */
+const recordsOf = Effect.fnUntraced(function* (records: OwnRecords) {
+  const { user } = yield* signedIn;
+  const { data } = yield* CurrentAreaMarket;
+  const all = yield* data.all(records.kind);
+  return all.filter((one) => isTheirs(records, one, user.id));
+});
+
+const countAll = (
+  kinds: readonly OwnRecords[],
+  counts: (kind: string, one: MarketItem) => boolean = () => true,
+) =>
+  Effect.forEach(
+    kinds,
+    (records) =>
+      Effect.map(recordsOf(records), (all) => ({
         kind: records.kind,
-        count: (await recordsOf(request, records)).filter((one) =>
-          counts(records.kind, one),
-        ).length,
+        count: all.filter((one) => counts(records.kind, one)).length,
       })),
-    );
-  const stateFor = async (request: FastifyRequest): Promise<ClosingState> => {
-    const { user } = requireSignedIn(request.visitor);
-    const unfinished = await countAll(
-      request,
-      OWN_RECORDS.filter(({ kind }) => KINDS_TO_FINISH.includes(kind)),
-      isUnfinished,
-    );
-    return {
-      open: unfinished.filter(({ count }) => count > 0),
-      closing: closings.of(marketOf(request), user.id),
-    };
-  };
-
-  app.get(
-    '/records',
-    { onRequest: signedInOnly, schema: { response: { 200: counts } } },
-    (request) => countAll(request, OWN_RECORDS),
+    { concurrency: 'unbounded' },
   );
-
-  app.get<{ Params: { kind: string } }>(
-    '/records/:kind',
-    {
-      onRequest: signedInOnly,
-      schema: { response: { 200: { type: 'array', items: item } } },
-    },
-    async (request) => {
-      const records = OWN_RECORDS.find(
-        ({ kind }) => kind === request.params.kind,
-      );
-      if (!records) throw new HttpError(404, "This doesn't exist");
-      return recordsOf(request, records);
-    },
-  );
-
-  app.get(
-    '/closing',
-    { onRequest: signedInOnly, schema: { response: { 200: closingState } } },
-    stateFor,
-  );
-
-  app.post<{ Body: ClosingRequest }>(
-    '/closing',
-    {
-      onRequest: async ({ visitor }) => void requireConfirmed(visitor),
-      schema: { body: closingRequest, response: { 200: closingState } },
-    },
-    async (request) => {
-      const { session, user } = requireConfirmed(request.visitor);
-      if (session.person.isShared) {
-        throw new HttpError(409, 'Several people share this account');
-      }
-      const { open } = await stateFor(request);
-      if (open.length) throw new HttpError(409, 'Something is still open');
-      const closing = closings.ask(marketOf(request), user.id, request.body);
-      return { open, closing };
-    },
-  );
-
-  app.delete(
-    '/closing',
-    { onRequest: signedInOnly, schema: { response: { 204: nothing } } },
-    async (request, reply) => {
-      const { user } = requireSignedIn(request.visitor);
-      closings.takeBack(marketOf(request), user.id);
-      reply.code(204);
-    },
-  );
-};

@@ -4,17 +4,18 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { brotliDecompressSync } from 'node:zlib';
-import { createServer } from './create-server';
+import { Question, ask } from '@marketplace/server/http/testing';
+import { startServer } from './testing/start-server';
 
 const LONG_FILE = 'asset'.repeat(500);
 
-describe('pages', () => {
+describe('servePages', () => {
   it('keeps files with a hash in their name for a year, and others for an hour', async () => {
-    const app = await setup();
+    const get = await setup();
 
-    const chunk = await app.inject('/chunk-ABCD1234.js');
-    const asset = await app.inject('/assets/index-xc_ZG-Yc.js');
-    const icon = await app.inject('/favicon.ico');
+    const chunk = await get('/chunk-ABCD1234.js');
+    const asset = await get('/assets/index-xc_ZG-Yc.js');
+    const icon = await get('/favicon.ico');
 
     expect(chunk.body).toBe('chunk');
     expect(chunk.headers['cache-control']).toContain('immutable');
@@ -28,14 +29,17 @@ describe('pages', () => {
     '/sneakers/listing/details/listing-details/demo%3A1.5',
     // A folder with files in it, such as `public/media`.
     '/media',
+    // Nothing a file could be called.
+    '/favicon.ico/more',
+    '/%00',
   ])('draws a page for %s, that a proxy may keep', async (url) => {
-    const app = await setup();
+    const get = await setup();
 
-    const { body, headers } = await app.inject(url);
+    const { body, headers } = await get(url);
 
     expect(body).toBe(`Page ${url}`);
     expect(headers).toMatchObject({
-      vary: 'Cookie',
+      vary: 'Cookie, Accept-Encoding',
       'cache-control': expect.stringContaining('s-maxage'),
       'x-content-type-options': 'nosniff',
     });
@@ -43,31 +47,30 @@ describe('pages', () => {
   });
 
   it('keeps the page of somebody signed in to themselves', async () => {
-    const app = await setup();
+    const get = await setup();
 
-    const { headers } = await app.inject({
-      url: '/sneakers',
-      cookies: { session: 'abc' },
+    const { headers } = await get('/sneakers', {
+      headers: { cookie: 'session=abc' },
     });
 
     expect(headers['cache-control']).toBe('private, no-store');
   });
 
   it('says so when there is no page, and draws none for a write', async () => {
-    const app = await setup();
+    const get = await setup();
 
-    const missing = await app.inject('/nowhere');
-    const written = await app.inject({ method: 'POST', url: '/sneakers' });
+    const missing = await get('/nowhere');
+    const written = await get('/sneakers', { method: 'POST' });
 
     expect([missing.statusCode, written.statusCode]).toEqual([404, 404]);
   });
 
   it('sends pages and files packed to browsers that can unpack them', async () => {
-    const app = await setup();
+    const get = await setup();
     const headers = { 'accept-encoding': 'gzip, br' };
 
-    const page = await app.inject({ url: `/${'long'.repeat(500)}`, headers });
-    const file = await app.inject({ url: '/assets/long-ABCD1234.js', headers });
+    const page = await get(`/${'long'.repeat(500)}`, { headers });
+    const file = await get('/assets/long-ABCD1234.js', { headers });
 
     for (const { headers, rawPayload } of [page, file]) {
       expect(headers['content-encoding']).toBe('br');
@@ -79,9 +82,9 @@ describe('pages', () => {
   });
 
   it('answers when a page breaks, and nobody keeps that', async () => {
-    const app = await setup();
+    const get = await setup();
 
-    const { statusCode, headers } = await app.inject('/broken');
+    const { statusCode, headers } = await get('/broken');
 
     expect(statusCode).toBe(500);
     expect(headers['cache-control']).toBe('no-store');
@@ -96,23 +99,22 @@ async function setup() {
   await writeFile(join(files, 'assets/long-ABCD1234.js'), LONG_FILE);
   await writeFile(join(files, 'favicon.ico'), 'icon');
   await mkdir(join(files, 'media'));
-  const app = createServer({
+  onTestFinished(() => rm(files, { recursive: true }));
+  const server = await startServer({
     markets: [],
     sourcesFor: () => [],
     pages: {
       files,
       draw: async ({ url }) => {
-        if (url === '/nowhere') return null;
-        if (url === '/broken') throw new Error('This page broke');
-        return new Response(`Page ${url}`, {
+        const address = url?.replace('http://localhost', '');
+        if (address === '/nowhere') return null;
+        if (address === '/broken') throw new Error('This page broke');
+        return new Response(`Page ${address}`, {
           headers: { 'Content-Type': 'text/html' },
         });
       },
     },
   });
-  onTestFinished(async () => {
-    await app.close();
-    await rm(files, { recursive: true });
-  });
-  return app;
+  return (url: string, question: Omit<Question, 'url'> = {}) =>
+    ask(server, { url, ...question });
 }

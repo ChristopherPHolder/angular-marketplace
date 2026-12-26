@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Offer,
@@ -29,10 +29,10 @@ export function createDemoOfferSource(
   return demoSource<Offer, OfferDraft, OfferRecord>({
     kind: OFFER_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'open',
       askingPrice: demo.listing(draft.listingId)?.price ?? draft.amount,
-      madeAt: demo.at(0),
+      madeAt: now,
       ...draft,
       id,
     }),

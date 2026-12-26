@@ -13,7 +13,7 @@ export function makeInvoices(demo: DemoStart): readonly InvoiceRecord[] {
   return demo.world.orders.slice(0, 90).map((order, index) => {
     const isPaid = !['placed', 'cancelled'].includes(order.status);
     const issued =
-      (Date.parse(order.placedAt) - demo.now().getTime()) / 86_400_000;
+      (Date.parse(order.placedAt) - demo.firstDay.getTime()) / 86_400_000;
     return {
       id: `demo:${index + 1}`,
       status: isPaid

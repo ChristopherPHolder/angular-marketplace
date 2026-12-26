@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { SegmentDraft } from '@marketplace/entities/segment/model';
@@ -31,31 +33,35 @@ const draft: SegmentDraft = {
 };
 
 describe(createDemoSegmentSource, () => {
-  it('counts who belongs to it', async () => {
-    const source = setup();
-    const { id, size } = await source.create(draft);
+  it.effect('counts who belongs to it', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const { id, size } = yield* source.create(draft);
 
-    expect(size).toBeGreaterThan(0);
-    expect(await source.change(id, { conditions: [] })).toMatchObject({
-      size: 0,
-    });
-    await expect(source.change(id, { status: 'active' })).rejects.toMatchObject(
-      { status: 409 },
-    );
-  });
+      expect(size).toBeGreaterThan(0);
+      expect(yield* source.change(id, { conditions: [] })).toMatchObject({
+        size: 0,
+      });
+      expect(
+        yield* Effect.flip(source.change(id, { status: 'active' })),
+      ).toMatchObject({ _tag: 'Conflict' });
+    }),
+  );
 
-  it('has somebody in every one that is in use', async () => {
-    const { items } = await setup().list({ filters: { status: 'active' } });
+  it.effect('has somebody in every one that is in use', () =>
+    Effect.gen(function* () {
+      const { items } = yield* setup().list({ filters: { status: 'active' } });
 
-    expect(items.filter(({ size }) => !size).map(({ name }) => name)).toEqual(
-      [],
-    );
-  });
+      expect(items.filter(({ size }) => !size).map(({ name }) => name)).toEqual(
+        [],
+      );
+    }),
+  );
 });
 
 function setup() {
   return createDemoSegmentSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

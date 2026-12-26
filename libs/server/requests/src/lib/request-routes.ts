@@ -1,23 +1,43 @@
-import '@marketplace/server/open-market';
-import { FastifyPluginAsync } from 'fastify';
+import { Effect, Layer, Schema } from 'effect';
 import {
-  HttpError,
-  RateLimiter,
-  anyObject,
-  openObject,
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import {
+  BodyLimit,
+  Invalid,
+  KB,
+  anyFields,
+  clientAddress,
+  makeRateLimiter,
+  maybe,
+  openFields,
   pageOf,
+  refusals,
   sourceId,
+  textUpTo,
+  wholeInAddress,
 } from '@marketplace/server/http';
 import { Domain, domains } from '@marketplace/server/domains';
 import {
-  requirePermission,
-  requireSignedIn,
-  signedInOnly,
+  CurrentMarket,
+  InMarket,
+  inMarket,
+} from '@marketplace/server/open-market';
+import {
+  Access,
+  CurrentVisitor,
+  FromVisitor,
+  allowedTo,
+  signedIn,
+  whenSignedIn,
 } from '@marketplace/server/session';
-import { NewRequest, RequestStore } from './request-store';
+import { RequestStore } from './request-store';
 
 const PAGE_SIZE = 24;
-const TEN_MINUTES = 10 * 60 * 1000;
 const DOMAINS: ReadonlyMap<string, Domain> = new Map(
   domains.map((domain) => [domain.module, domain]),
 );
@@ -25,100 +45,100 @@ const DOMAINS: ReadonlyMap<string, Domain> = new Map(
 const LOOK = 'operations/support-access/request-access-to-an-account';
 
 /** `<area>/<domain>/<form>` */
-const kind = {
-  type: 'string',
-  maxLength: 200,
-  pattern: '^[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+$',
-} as const;
+const kind = textUpTo(200).check(
+  Schema.isPattern(/^[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+$/),
+);
 
-const sent = {
-  type: 'object',
-  required: ['id', 'kind', 'answers', 'status', 'sentAt'],
-  properties: {
-    id: { type: 'string' },
-    kind: { type: 'string' },
-    about: { type: 'string' },
-    answers: anyObject,
-    status: { type: 'string' },
-    sentAt: { type: 'string' },
-  },
-} as const;
+const Sent = Schema.Struct({
+  id: Schema.String,
+  kind: Schema.String,
+  about: maybe(Schema.String),
+  answers: anyFields,
+  status: Schema.String,
+  sentAt: Schema.String,
+});
 
-interface ListQuery {
-  readonly kind?: string;
-  readonly page: number;
-  readonly pageSize: number;
-}
+const RequestsApi = HttpApi.make('requests').add(
+  HttpApiGroup.make('requests')
+    .add(
+      HttpApiEndpoint.get('own', '/', {
+        params: inMarket,
+        query: {
+          kind: Schema.optionalKey(kind),
+          page: Schema.optionalKey(wholeInAddress(1, 100_000)),
+          pageSize: Schema.optionalKey(wholeInAddress(1, 100)),
+        },
+        success: pageOf(Sent),
+        error: refusals,
+      }).annotate(Access, whenSignedIn),
+      // Asking doesn't take an account. Only reading it back does.
+      HttpApiEndpoint.post('send', '/', {
+        params: inMarket,
+        payload: Schema.Struct({
+          kind,
+          about: Schema.optionalKey(sourceId),
+          answers: openFields,
+        }),
+        success: Sent.pipe(HttpApiSchema.status(201)),
+        error: refusals,
+      }).annotate(BodyLimit, 32 * KB),
+    )
+    .prefix('/api/markets/:market/requests')
+    .middleware(InMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  RequestsApi,
+  'requests',
+  Effect.fnUntraced(function* (all) {
+    const store = yield* RequestStore;
+    const perSender = yield* makeRateLimiter({
+      most: 30,
+      period: '10 minutes',
+    });
+    return all
+      .handle(
+        'own',
+        Effect.fnUntraced(function* ({ query }) {
+          const { user } = yield* signedIn;
+          const { name } = yield* CurrentMarket;
+          const { page = 1, pageSize = PAGE_SIZE } = query;
+          const found = yield* store.of(name, user.id, query.kind);
+          const start = (page - 1) * pageSize;
+          const items = found.slice(start, start + pageSize);
+          return { items, total: found.length, page, pageSize };
+        }),
+      )
+      .handle(
+        'send',
+        Effect.fnUntraced(function* ({ payload }) {
+          const visitor = yield* CurrentVisitor;
+          const market = yield* CurrentMarket;
+          const sender = visitor.user?.id ?? (yield* clientAddress);
+          yield* perSender.check(sender);
+          const module = payload.kind.split('/').slice(0, 2).join('/');
+          const domain = DOMAINS.get(module);
+          if (!domain) {
+            return yield* new Invalid({ message: 'Nobody answers this here' });
+          }
+          if (domain.access === 'permission') yield* allowedTo(domain.manage);
+          yield* perSender.count(sender);
+          if (payload.kind === LOOK) {
+            const { theirEMail, whyNeedLook } = payload.answers;
+            yield* market.audit.addLook(
+              visitor,
+              String(theirEMail),
+              String(whyNeedLook),
+            );
+          }
+          return yield* store.add(market.name, visitor.user?.id, payload);
+        }),
+      );
+  }),
+);
 
 /** `/requests`: asking for a test drive or a quote, and what became of it. */
-export const requestRoutes: FastifyPluginAsync<{
-  readonly store: RequestStore;
-}> = async (app, { store }) => {
-  const perSender = new RateLimiter(30, TEN_MINUTES);
-
-  app.get<{ Querystring: ListQuery }>(
-    '/',
-    {
-      onRequest: signedInOnly,
-      schema: {
-        querystring: {
-          type: 'object',
-          properties: {
-            kind,
-            page: { type: 'integer', minimum: 1, default: 1 },
-            pageSize: {
-              type: 'integer',
-              minimum: 1,
-              maximum: 100,
-              default: PAGE_SIZE,
-            },
-          },
-        },
-        response: { 200: pageOf(sent) },
-      },
-    },
-    async ({ visitor, market, query }) => {
-      const { user } = requireSignedIn(visitor);
-      const { page, pageSize } = query;
-      const { market: name } = market.configuration;
-      const found = store.of(name, user.id, query.kind);
-      const start = (page - 1) * pageSize;
-      const items = found.slice(start, start + pageSize);
-      return { items, total: found.length, page, pageSize };
-    },
-  );
-
-  // Asking doesn't take an account. Only reading it back does.
-  app.post<{ Body: NewRequest }>(
-    '/',
-    {
-      bodyLimit: 32 * 1024,
-      schema: {
-        body: {
-          type: 'object',
-          required: ['kind', 'answers'],
-          properties: { kind, about: sourceId, answers: openObject },
-        },
-        response: { 201: sent },
-      },
-    },
-    async ({ visitor, market, body, ip }, reply) => {
-      const sender = visitor.user?.id ?? ip;
-      if (perSender.isBlocked(sender)) {
-        throw new HttpError(429, 'Too many attempts. Try again later');
-      }
-      const domain = DOMAINS.get(body.kind.split('/').slice(0, 2).join('/'));
-      if (!domain) throw new HttpError(422, 'Nobody answers this here');
-      if (domain.access === 'permission') {
-        requirePermission(visitor, domain.manage);
-      }
-      perSender.count(sender);
-      if (body.kind === LOOK) {
-        const { theirEMail, whyNeedLook } = body.answers;
-        market.audit.addLook(visitor, String(theirEMail), String(whyNeedLook));
-      }
-      reply.code(201);
-      return store.add(market.configuration.market, visitor.user?.id, body);
-    },
-  );
-};
+export const requestRoutes = HttpApiBuilder.layer(RequestsApi).pipe(
+  Layer.provide(handlers),
+);

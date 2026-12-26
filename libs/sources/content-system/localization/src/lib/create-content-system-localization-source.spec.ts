@@ -1,39 +1,50 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createContentSystemConnection } from '@marketplace/sources/content-system/connection';
 import { createContentSystemLocalizationSource } from './create-content-system-localization-source';
 
 describe(createContentSystemLocalizationSource, () => {
-  it('answers in the closest language there is', async () => {
-    const { language, texts } = await setup().translation({
-      market: 'harbour',
-      language: 'de-AT',
-    });
+  it.effect('answers in the closest language there is', () =>
+    Effect.gen(function* () {
+      const { language, texts } = yield* setup().translation({
+        market: 'harbour',
+        language: 'de-AT',
+      });
 
-    expect(language).toBe('de');
-    expect(texts['Search']).toBe('Suchen');
-  });
+      expect(language).toBe('de');
+      expect(texts['Search']).toBe('Suchen');
+    }),
+  );
 
-  it('lets the market’s own words win, in its own language only', async () => {
-    const source = setup();
+  it.effect('lets the market’s own words win, in its own language only', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    const german = await source.translation({
-      market: 'harbour',
-      language: 'de',
-    });
-    const french = await source.translation({
-      market: 'harbour',
-      language: 'fr',
-    });
+      const german = yield* source.translation({
+        market: 'harbour',
+        language: 'de',
+      });
+      const french = yield* source.translation({
+        market: 'harbour',
+        language: 'fr',
+      });
 
-    expect(german.texts['Add to bag']).toBe('Ab ins Boot');
-    expect(french.texts['Add to bag']).toBe('Ajouter au panier');
-  });
+      expect(german.texts['Add to bag']).toBe('Ab ins Boot');
+      expect(french.texts['Add to bag']).toBe('Ajouter au panier');
+    }),
+  );
 
-  it('says so when nobody translated it', async () => {
-    const unknown = setup().translation({ market: 'harbour', language: 'tlh' });
+  it.effect('says so when nobody translated it', () =>
+    Effect.gen(function* () {
+      const unknown = setup().translation({
+        market: 'harbour',
+        language: 'tlh',
+      });
 
-    await expect(unknown).rejects.toMatchObject({ status: 404 });
-  });
+      expect(yield* Effect.flip(unknown)).toMatchObject({ _tag: 'NotFound' });
+    }),
+  );
 });
 
 function setup() {

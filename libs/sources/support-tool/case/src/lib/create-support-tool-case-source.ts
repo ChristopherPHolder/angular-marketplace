@@ -1,5 +1,4 @@
-import { providerSource } from '@marketplace/core/sources/util';
-import type { DataSource } from '@marketplace/core/api/util';
+import { DataSource, providerSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { Case, CASE_KIND, CaseDraft } from '@marketplace/entities/case/model';
 import {

@@ -1,4 +1,4 @@
-import { DataSource } from '@marketplace/core/api/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Booking,
@@ -28,9 +28,9 @@ export function createDemoBookingSource(
   return demoSource<Booking, BookingDraft, BookingRecord>({
     kind: BOOKING_KIND,
     table,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'requested',
-      bookedAt: demo.at(0),
+      bookedAt: now,
       ...draft,
       id,
     }),

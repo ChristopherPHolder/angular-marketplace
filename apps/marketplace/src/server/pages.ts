@@ -1,74 +1,98 @@
-import fastifyStatic from '@fastify/static';
-import { FastifyPluginAsync } from 'fastify';
-import { IncomingMessage } from 'node:http';
-import { Readable } from 'node:stream';
-import { ReadableStream } from 'node:stream/web';
+import type { IncomingMessage } from 'node:http';
+import { Effect, PlatformError } from 'effect';
+import {
+  HttpRouter,
+  HttpServerError,
+  HttpServerRequest,
+  HttpServerResponse,
+  HttpStaticServer,
+} from 'effect/http';
 import { SESSION_COOKIE } from '@marketplace/server/session';
 
 export interface PagesOptions {
   /** The folder with everything the browser downloads. */
   readonly files: string;
-  /** Draws a page. Nothing when there is none at this address. */
-  readonly draw: (request: IncomingMessage) => Promise<Response | null>;
+  /** Draws a page, or answers nothing when there is none. */
+  readonly draw: (
+    request: IncomingMessage | Request,
+  ) => Promise<Response | null>;
 }
 
 /**
  * With a part of their content in their name, so they never change. Vite's have
  * small letters too, but a folder of their own.
  */
-const HASHED = /[\\/]assets[\\/].+-[\w-]{8}\.\w+$|-[A-Z0-9]{8}\.\w+$/;
+const HASHED = /\/assets\/.+-[\w-]{8}\.\w+$|-[A-Z0-9]{8}\.\w+$/;
 
-/** The files of the app, and a page for every other address. */
-export const pages: FastifyPluginAsync<PagesOptions> = async (
-  app,
-  { files, draw },
-) => {
-  // A route for each file. One for all of them compares every request with the
-  // whole folder, which is slow with thousands of chunks, and it would take
-  // the addresses of pages.
-  app.register(fastifyStatic, {
-    root: files,
-    wildcard: false,
-    index: false,
-    cacheControl: false,
-    setHeaders: (reply, path) => {
-      reply.header(
-        'Cache-Control',
-        HASHED.test(path)
-          ? 'public, max-age=31536000, immutable'
-          : 'public, max-age=3600',
-      );
-    },
-  });
+/** The files of the app, and a page for every address that nobody else wants. */
+export const servePages = ({ files, draw }: PagesOptions) =>
+  HttpRouter.use((router) =>
+    Effect.gen(function* () {
+      const file = yield* HttpStaticServer.make({
+        root: files,
+        // A folder such as `/media` is also the address of a page.
+        index: undefined,
+      });
+      const answer = Effect.gen(function* () {
+        const request = yield* HttpServerRequest.HttpServerRequest;
+        const { method, url, cookies, source } = request;
+        if (method !== 'GET' && method !== 'HEAD') return NOTHING_HERE;
+        const page = Effect.map(
+          Effect.tryPromise(() => draw(source as IncomingMessage | Request)),
+          (drawn) =>
+            withDefaults(
+              drawn ? HttpServerResponse.fromWeb(drawn) : NOTHING_HERE,
+              pageHeaders(cookies[SESSION_COOKIE] !== undefined),
+            ),
+        );
+        return yield* file.pipe(
+          Effect.map((found) =>
+            withDefaults(found, { 'cache-control': cacheFor(url) }),
+          ),
+          Effect.catchIf(isNoFile, () => page),
+          Effect.catchCause((cause) =>
+            Effect.as(Effect.logError(`page ${url}`, cause), BROKEN),
+          ),
+        );
+      });
+      yield* router.add('*', '/*', answer);
+    }),
+  );
 
-  app.get('/*', async (request, reply) => {
-    try {
-      const page = await draw(request.raw);
-      if (!page) return reply.code(404).send();
-      reply.headers(pageHeaders(request.headers.cookie));
-      for (const [name, value] of page.headers) reply.header(name, value);
-      return reply
-        .code(page.status)
-        .send(page.body && Readable.fromWeb(page.body as ReadableStream));
-    } catch (error) {
-      request.log.error(error, `page ${request.url}`);
-      return reply.code(500).header('Cache-Control', 'no-store').send();
-    }
-  });
-};
+const NOTHING_HERE = HttpServerResponse.empty({ status: 404 });
+const BROKEN = HttpServerResponse.empty({
+  status: 500,
+  headers: { 'cache-control': 'no-store' },
+});
+
+/** Also when no file could have such a name, or a folder of it is a file. */
+const isNoFile = ({ reason }: HttpServerError.HttpServerError) =>
+  reason._tag === 'RouteNotFound' ||
+  (reason._tag === 'InternalError' &&
+    reason.cause instanceof PlatformError.PlatformError &&
+    NO_SUCH_NAME.test(String(reason.cause.reason.cause)));
+
+const NO_SUCH_NAME = /\b(ENAMETOOLONG|ENOTDIR)\b/;
+
+const cacheFor = (url: string) =>
+  HASHED.test(url.split('?', 1)[0])
+    ? 'public, max-age=31536000, immutable'
+    : 'public, max-age=3600';
+
+/** What an answer says about itself counts more. */
+const withDefaults = (
+  response: HttpServerResponse.HttpServerResponse,
+  headers: Readonly<Record<string, string>>,
+) =>
+  HttpServerResponse.setHeaders(response, { ...headers, ...response.headers });
 
 /**
  * A page is the same for every visitor and every device, so a proxy may keep it
  * for a minute. Who is signed in and which language somebody chose are cookies.
  */
-function pageHeaders(cookies = ''): Record<string, string> {
-  const isPersonal = cookies
-    .split('; ')
-    .some((one) => one.startsWith(`${SESSION_COOKIE}=`));
-  return {
-    'Cache-Control': isPersonal
-      ? 'private, no-store'
-      : 'public, max-age=0, s-maxage=60, stale-while-revalidate=600',
-    Vary: 'Cookie',
-  };
-}
+const pageHeaders = (isPersonal: boolean) => ({
+  'cache-control': isPersonal
+    ? 'private, no-store'
+    : 'public, max-age=0, s-maxage=60, stale-while-revalidate=600',
+  vary: 'Cookie',
+});

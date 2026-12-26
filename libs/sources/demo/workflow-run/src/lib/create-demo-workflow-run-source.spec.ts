@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import { fixedClock } from '@marketplace/toolkit/testing';
@@ -23,34 +25,40 @@ const harbour = mergeConfiguration({
 });
 
 describe(createDemoWorkflowRunSource, () => {
-  it('says in words what each step did', async () => {
-    const { items } = await setup().list({ pageSize: 200 });
+  it.effect('says in words what each step did', () =>
+    Effect.gen(function* () {
+      const { items } = yield* setup().list({ pageSize: 200 });
 
-    const names = items.flatMap(({ steps }) => steps.map(({ name }) => name));
-    expect(names.filter((name) => /^[a-z]/.test(name))).toEqual([]);
-  });
+      const names = items.flatMap(({ steps }) => steps.map(({ name }) => name));
+      expect(names.filter((name) => /^[a-z]/.test(name))).toEqual([]);
+    }),
+  );
 
-  it('tells the whole way of a run, one step after the other', async () => {
-    const { items } = await setup().list({ pageSize: 200 });
+  it.effect('tells the whole way of a run, one step after the other', () =>
+    Effect.gen(function* () {
+      const { items } = yield* setup().list({ pageSize: 200 });
 
-    for (const { steps, status, values } of items) {
-      expect(steps[0].type).toBe('trigger');
-      const text = JSON.stringify(steps.map(({ input }) => input));
-      expect(text, JSON.stringify(values)).not.toMatch(/\{\w+\}/);
-      const last = steps[steps.length - 1];
-      expect(
-        ['running', 'waiting', 'failed'].includes(status)
-          ? last.result
-          : 'done',
-      ).toBe(status === 'done' ? 'done' : status);
-    }
-    expect(new Set(items.map(({ status }) => status)).size).toBeGreaterThan(2);
-  });
+      for (const { steps, status, values } of items) {
+        expect(steps[0].type).toBe('trigger');
+        const text = JSON.stringify(steps.map(({ input }) => input));
+        expect(text, JSON.stringify(values)).not.toMatch(/\{\w+\}/);
+        const last = steps[steps.length - 1];
+        expect(
+          ['running', 'waiting', 'failed'].includes(status)
+            ? last.result
+            : 'done',
+        ).toBe(status === 'done' ? 'done' : status);
+      }
+      expect(new Set(items.map(({ status }) => status)).size).toBeGreaterThan(
+        2,
+      );
+    }),
+  );
 });
 
 function setup() {
   return createDemoWorkflowRunSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }
