@@ -6,6 +6,10 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
+import {
+  TrackerFake,
+  provideTrackerFake,
+} from '@marketplace/core/tracking/testing';
 import { ActionsMenu } from './actions-menu';
 
 describe(ActionsMenu, () => {
@@ -45,7 +49,7 @@ describe(ActionsMenu, () => {
     ).not.toBe('primary');
   });
 
-  it('copies the link', async () => {
+  it('copies the link, which counts as sharing it', async () => {
     const user = userEvent.setup();
     mountMenu();
     await user.click(await screen.findByRole('button', { name: 'More' }));
@@ -58,10 +62,15 @@ describe(ActionsMenu, () => {
       .poll(() => screen.getByRole('status').textContent)
       .toBe('Copied');
     await expect(navigator.clipboard.readText()).resolves.toBe(location.href);
+    expect(TestBed.inject(TrackerFake).events()).toEqual([
+      { type: 'click', target: 'link.share', listing: 'demo:4' },
+    ]);
   });
 
   function mountMenu(...unavailable: readonly string[]) {
-    TestBed.configureTestingModule({ providers: [provideActionsFake()] });
+    TestBed.configureTestingModule({
+      providers: [provideActionsFake(), provideTrackerFake()],
+    });
     const actions = TestBed.inject(ActionsFake);
     actions.setUnavailable(...unavailable);
     TestBed.createComponent(ActionsMenu, {

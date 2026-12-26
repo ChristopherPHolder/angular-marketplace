@@ -1,12 +1,7 @@
 @if (consent.isOpen()) {
   <section aria-labelledby="consent-heading">
     <h2 id="consent-heading">{{ options.title | text }}</h2>
-    <p>
-      {{ options.text | text }}
-      <a dsLink coreMarketLink="account/privacy">{{
-        'What we do with your data' | text
-      }}</a>
-    </p>
+    <p>{{ options.text | text }}</p>
     @if (isChoosing()) {
       <account-purpose-choices
         [purposes]="consent.purposes()"
@@ -18,6 +13,7 @@
         dsButton
         type="button"
         variant="secondary"
+        size="small"
         (click)="consent.choose([])"
       >
         {{ 'Only what is needed' | text }}
@@ -27,6 +23,7 @@
           dsButton
           type="button"
           variant="secondary"
+          size="small"
           (click)="consent.choose(allowed())"
         >
           {{ 'Save my choice' | text }}
@@ -36,19 +33,22 @@
           dsButton
           type="button"
           variant="secondary"
+          size="small"
           (click)="consent.choose(consent.purposes())"
         >
           {{ 'Allow all of it' | text }}
         </button>
-        <button
-          dsButton
-          type="button"
-          variant="ghost"
-          (click)="isChoosing.set(true)"
-        >
+      }
+    </div>
+    <p class="more">
+      @if (!isChoosing()) {
+        <button class="link" type="button" (click)="isChoosing.set(true)">
           {{ 'Let me choose' | text }}
         </button>
       }
-    </div>
+      <a dsLink coreMarketLink="account/privacy">{{
+        'What we do with your data' | text
+      }}</a>
+    </p>
   </section>
 }

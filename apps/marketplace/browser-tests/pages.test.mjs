@@ -35,12 +35,32 @@ describe(
       await server?.stop();
     });
 
+    const QUESTION = 'account-consent-banner-widget button';
+    /** It comes a moment after the page. */
+    const isAsked = async (within = 2000) => {
+      const isThere = () =>
+        browser.evaluate(`Boolean(document.querySelector('${QUESTION}'))`);
+      for (let waited = 0; waited < within; waited += 50) {
+        if (await isThere()) return true;
+        await sleep(50);
+      }
+      return false;
+    };
+    const answer = () =>
+      browser.evaluate(`document.querySelector('${QUESTION}').click()`);
+    const answered = new Set();
+    const answerOnce = async (market) => {
+      if (!answered.has(market) && (await isAsked())) await answer();
+      answered.add(market);
+    };
+
     for (const { width, height } of SCREENS) {
       test(`show every title and control whole, ${width} pixels wide`, async () => {
         await browser.resize(width, height);
         const problems = {};
         for (const page of await readPages(server.origin)) {
           await browser.open(`${server.origin}/${page}`);
+          await answerOnce(page.split('/')[0]);
           const found = await browser.evaluate(`(${findProblems})()`);
           if (found.length) problems[page] = found;
         }
@@ -48,6 +68,27 @@ describe(
         assert.deepEqual(problems, {});
       });
     }
+
+    // No page has this question in it, so nothing else would miss it.
+    test('ask once what a visit may be used for, over the page and not over its end', async () => {
+      await browser.resize(390, 844);
+      await browser.open(`${server.origin}/harbour-lane`);
+      await browser.evaluate('localStorage.clear()');
+      await browser.open(`${server.origin}/harbour-lane`);
+      assert.ok(await isAsked());
+
+      const isEndInSight = await browser.evaluate(`(() => {
+        scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
+        const [question, end] = ['account-consent-banner-widget', 'mkt-market-footer']
+          .map((name) => document.querySelector(name).getBoundingClientRect());
+        return end.bottom <= question.top;
+      })()`);
+      assert.ok(isEndInSight);
+
+      await answer();
+      await browser.open(`${server.origin}/harbour-lane/search/results`);
+      assert.equal(await isAsked(500), false);
+    });
 
     // jsdom has no layout and no scrolling that could take the finger away.
     test('turn the pictures of a card under a finger', async () => {

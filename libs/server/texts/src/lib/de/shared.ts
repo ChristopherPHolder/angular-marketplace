@@ -11,6 +11,7 @@ export const shared: Words = {
   'Markets: highest first': 'Meiste Märkte zuerst',
   'Nobody bid on this one: {title}. Try again with a lower price.':
     'Niemand hat geboten: {title}. Versuchen Sie es mit einem niedrigeren Preis.',
+  'Nobody counts this here yet': 'Das zählt hier noch niemand',
   'Nobody paid for {title}. It is offline, and you can try again.':
     '{title} wurde nicht bezahlt. Es ist offline, und Sie können es noch einmal versuchen.',
   'Of its limits used: highest first': 'Am stärksten ausgelastet zuerst',

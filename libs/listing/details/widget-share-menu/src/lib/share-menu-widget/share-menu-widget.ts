@@ -1,6 +1,7 @@
 import { Component, DOCUMENT, computed, inject, signal } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
+import { Tracker } from '@marketplace/core/tracking/util';
 import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
@@ -75,6 +76,7 @@ export class ShareMenuWidget {
   private readonly store = inject(DetailsStore);
   private readonly document = inject(DOCUMENT);
   private readonly texts = inject(Texts);
+  private readonly tracker = inject(Tracker);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly options = readShareMenuOptions(this.widget.options);
   protected readonly listing = this.store.one(() => this.listingId);
@@ -87,4 +89,13 @@ export class ShareMenuWidget {
   );
   protected readonly names = NAMES;
   protected readonly isCopied = signal(false);
+
+  /** That it was shared, and not where or with whom. */
+  protected count(): void {
+    this.tracker.track({
+      type: 'click',
+      target: 'link.share',
+      listing: this.listingId,
+    });
+  }
 }

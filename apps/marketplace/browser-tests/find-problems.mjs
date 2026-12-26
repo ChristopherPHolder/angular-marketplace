@@ -9,6 +9,8 @@ export function findProblems() {
   for (const element of document.querySelectorAll(
     'h1, h2, h3, a, button, input, select, textarea',
   )) {
+    // Bars that stay in place need no scrolling, but the one before did.
+    scrollTo({ top: 0, behavior: 'instant' });
     if (!isShown(element)) continue;
     // Smooth scrolling would still be on its way.
     element.scrollIntoView({ block: 'center', behavior: 'instant' });

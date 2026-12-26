@@ -16,7 +16,11 @@ const VERSUS: Readonly<Record<ComparedWith, string>> = {
   imports: [Change, NumberPipe, Sparkline, TextPipe],
   template: `
     <h3>{{ label() | text }}</h3>
-    @if (report(); as report) {
+    @if (report()?.isUnknown) {
+      <p class="value" aria-hidden="true">–</p>
+      <p class="muted">{{ 'Nobody counts this here yet' | text }}</p>
+      <div class="room"></div>
+    } @else if (report(); as report) {
       <p class="value">{{ report.value | number: format() }}</p>
       <p>
         <core-change

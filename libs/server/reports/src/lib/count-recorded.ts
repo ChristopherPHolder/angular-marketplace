@@ -50,7 +50,7 @@ interface Side {
 
 const lookUp = Effect.fnUntraced(function* (
   subject: Subject,
-  { folding, happened }: Recorded,
+  { folding, since, happened }: Recorded,
 ): Effect.fn.Return<Compared<Side>, Unreadable> {
   const {
     market: { data },
@@ -59,6 +59,10 @@ const lookUp = Effect.fnUntraced(function* (
     only,
   } = subject;
   const { days, today } = yield* daysOf(subject);
+  // Where counting starts today, today is the first day.
+  const first = since && since < today ? since : today;
+  const known = (days: readonly (string | null)[]) =>
+    since ? days.map((day) => (day && day >= first ? day : null)) : days;
   const everything = yield* happened({
     data,
     today,
@@ -73,14 +77,14 @@ const lookUp = Effect.fnUntraced(function* (
     : all;
   const now: Side = {
     happened: own,
-    fold: (some) => fold(folding, some, days.now),
+    fold: (some) => fold(folding, some, known(days.now)),
   };
   if (against !== 'similar') {
     return {
       now,
       before: {
         happened: own,
-        fold: (some) => fold(folding, some, days.before),
+        fold: (some) => fold(folding, some, known(days.before)),
       },
     };
   }
@@ -93,7 +97,8 @@ const lookUp = Effect.fnUntraced(function* (
     now,
     before: {
       happened: others,
-      fold: (some) => fold(folding, some, days.before, Math.max(otherShops, 1)),
+      fold: (some) =>
+        fold(folding, some, known(days.before), Math.max(otherShops, 1)),
     },
   };
 });

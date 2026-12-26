@@ -3,7 +3,13 @@
 <ds-card>
   <h2>{{ label }}</h2>
   <p>{{ '{days}, compared with {others}' | text: periods() }}</p>
-  @if (isEmpty()) {
+  @if (chosen.report()?.isUnknown) {
+    <ds-empty-state
+      icon="chart"
+      [level]="3"
+      [heading]="'Nobody counts this here yet' | text"
+    />
+  } @else if (isEmpty()) {
     <ds-empty-state
       icon="chart"
       [level]="3"

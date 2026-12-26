@@ -72,7 +72,7 @@ export class ActionRunner extends Actions {
         case 'sign-in':
           return await this.signInFirst(action);
         case 'ready': {
-          this.tracker.track({ type: 'click', target: name });
+          this.track(action);
           const handle = await definition.load();
           await runInInjectionContext(this.injector, () => handle(params));
         }
@@ -80,6 +80,17 @@ export class ActionRunner extends Actions {
     } catch (error) {
       this.errors.report(error, `action ${name}`);
     }
+  }
+
+  private track(action: Action): void {
+    // Taking something back is no other time somebody wanted it.
+    if (this.isOn(action)) return;
+    const { listingId } = action.params ?? {};
+    this.tracker.track({
+      type: 'click',
+      target: action.name,
+      ...(listingId ? { listing: listingId } : {}),
+    });
   }
 
   /** Loaded when the first button asks, and after the page is there. */

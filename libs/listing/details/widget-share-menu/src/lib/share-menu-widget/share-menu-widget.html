@@ -14,7 +14,7 @@
         [interactionSharing]="shared()"
         choice="own-menu"
         #sharing="interactionSharing"
-        (shared)="isCopied.set($event === 'copied')"
+        (shared)="count(); isCopied.set($event === 'copied')"
       >
         <ds-icon name="share" /> {{ 'Share' | text }}
       </button>
@@ -31,7 +31,7 @@
                 [href]="target.url"
                 target="_blank"
                 rel="noopener"
-                (click)="sharing.close()"
+                (click)="count(); sharing.close()"
                 >{{ names[target.name] | text }}</a
               >
             </li>

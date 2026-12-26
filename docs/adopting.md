@@ -146,8 +146,10 @@ Staff can also open a market in the studio. With `DATA_FILE` it is still there a
 **Still only in memory**, so gone after a restart:
 
 - the stand-ins of outside systems (`commerce-platform`, `identity-provider`, `payment-provider` and the others)
-- tracked views, limits on attempts, unfinished sign-ins and e-mail codes
+- limits on attempts, unfinished sign-ins and e-mail codes
 - who holds how many seats this moment, and who looks at which listing in moderation
+
+Views and clicks are written every 10 seconds, so a crash loses the last ones. A person is told apart from others for a day only, and only in memory.
 
 **To replace it:** for one server, have more places take a `Storage`. For more than one, this is the wrong shape: write sources against a real database, one contract at a time, and give `Sessions` a shared store.
 

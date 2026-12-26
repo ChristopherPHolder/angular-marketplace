@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { ActionParams, Actions } from '@marketplace/core/actions/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Tracker } from '@marketplace/core/tracking/util';
 import { Button } from '@marketplace/design-system/button';
 import { Icon, IconName } from '@marketplace/design-system/icon';
 import { Menu, MenuItem } from '@marketplace/design-system/menu';
@@ -36,6 +37,7 @@ export interface MenuAction {
 })
 export class ActionsMenu {
   private readonly runner = inject(Actions);
+  private readonly tracker = inject(Tracker);
   private readonly window = inject(DOCUMENT).defaultView;
 
   /** The most useful first. */
@@ -59,6 +61,12 @@ export class ActionsMenu {
         this.window.location.href,
       );
       this.said.set('Copied');
+      const { listingId } = this.params();
+      this.tracker.track({
+        type: 'click',
+        target: 'link.share',
+        ...(listingId ? { listing: listingId } : {}),
+      });
     } catch {
       this.said.set('This browser won’t let us copy it');
     }

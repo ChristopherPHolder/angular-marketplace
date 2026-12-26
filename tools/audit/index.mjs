@@ -124,12 +124,26 @@ function isThere(page, selector) {
   );
 }
 
-/**
- * Clicks the first link somebody could click right now: a carousel takes some
- * away, so it is chosen anew until it stays where it is.
- */
+/** Clicks a link, as somebody would. */
 async function follow(page, selector) {
-  const link = await page.waitForFunction(
+  const link = await resting(page, selector);
+  const [href, asksFirst] = await link.evaluate((one) => [
+    one.getAttribute('href'),
+    one.ariaHasPopup === 'dialog',
+  ]);
+  await link.click();
+  // Some markets show a listing in a sheet first, which leads on to its page.
+  if (asksFirst) {
+    await (await resting(page, `dialog[open] a[href="${href}"]`)).click();
+  }
+}
+
+/**
+ * The first link somebody could click right now: a carousel takes some away, and
+ * a sheet slides in, so it is chosen anew until it stays where it is.
+ */
+function resting(page, selector) {
+  return page.waitForFunction(
     async (wanted) => {
       const link = [...document.querySelectorAll(wanted)].find(
         (one) => one.checkVisibility() && !one.closest('[inert]'),
@@ -145,7 +159,6 @@ async function follow(page, selector) {
     { timeout: 10_000 },
     selector,
   );
-  await link.click();
 }
 
 function rowOf({ name, lhr }, market, device) {

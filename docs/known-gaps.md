@@ -4,7 +4,7 @@ What the app doesn't do, or not well. Whole features that wait are in [Later](la
 
 ## Kept only in memory
 
-Even with `DATA_FILE`, the server forgets what the stand-ins of outside systems keep, and how often pages were looked at. See [adopting](adopting.md#storage).
+Even with `DATA_FILE`, the server forgets what the stand-ins of outside systems keep. See [adopting](adopting.md#storage).
 
 ## Between areas
 
@@ -20,7 +20,8 @@ Even with `DATA_FILE`, the server forgets what the stand-ins of outside systems 
 
 - The address, tags and figures of an online article change without approval. Its text doesn't.
 - Ads don't count who saw or clicked them, and no demo market shows one.
-- Nobody counts who looks. Views, visitors, searches and clicks in reports are made up, in line with how much a shop has for sale. Orders, money, questions, ratings and claims are counted.
+- Reports count what there are records of, and what browsers tell us of people who agreed to it: views, visitors, clicks, and what was saved, shared or put in a bag. Nobody counts searches, places in search results, time on a page or what ads cost yet. In a demo these are made up, like its past. Where people are real, reports say that nobody counts them. A market without `account/privacy` never asks people, so there nobody who looks is counted.
+- How somebody came here isn't written down with an order, so a demo guesses it, and a market with real people doesn't split orders by it.
 - Uploads take pictures only.
 
 ## Long lists

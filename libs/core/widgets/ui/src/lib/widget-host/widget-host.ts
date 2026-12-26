@@ -184,20 +184,37 @@ export class WidgetHost {
     afterRenderEffect((onCleanup) => {
       const placed = this.placed();
       if (!placed || typeof IntersectionObserver === 'undefined') return;
+      const { nativeElement } = this.element;
+      const { widget, design } = placed.placement;
       const observer = new IntersectionObserver((entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         observer.disconnect();
         this.tracker.track({
           type: 'widget-view',
-          widget: placed.placement.widget,
-          design: placed.placement.design,
+          widget,
+          design,
         });
       });
-      observer.observe(this.element.nativeElement);
-      onCleanup(() => observer.disconnect());
+      observer.observe(nativeElement);
+      // Not through Angular, which would look for changes after every click.
+      const clicked = (event: Event) => {
+        const pressed = (event.target as Element).closest('a, button');
+        // In a widget inside of this one it was that one's click.
+        if (counted.has(event) || !nativeElement.contains(pressed)) return;
+        counted.add(event);
+        this.tracker.track({ type: 'widget-click', widget });
+      };
+      nativeElement.addEventListener('click', clicked);
+      onCleanup(() => {
+        observer.disconnect();
+        nativeElement.removeEventListener('click', clicked);
+      });
     });
   }
 }
+
+/** Clicks the innermost widget has told of already. */
+const counted = new WeakSet<Event>();
 
 const withFallbacks = (placement: WidgetPlacement): WidgetPlacement[] => [
   placement,

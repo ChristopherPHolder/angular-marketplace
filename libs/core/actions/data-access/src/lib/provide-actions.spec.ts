@@ -19,11 +19,12 @@ describe(provideActions, () => {
   it('runs the handler where it can inject, and counts it', async () => {
     const { actions, handled } = createActions();
 
-    await actions.run({ name: 'compare.add', params: { listing: 'demo:1' } });
+    const params = { listing: 'demo:1', listingId: 'demo:1' };
+    await actions.run({ name: 'compare.add', params });
 
     expect(handled).toEqual(['compare.add demo:1 on /']);
     expect(TestBed.inject(TrackerFake).events()).toEqual([
-      { type: 'click', target: 'compare.add' },
+      { type: 'click', target: 'compare.add', listing: 'demo:1' },
     ]);
   });
 
@@ -45,6 +46,9 @@ describe(provideActions, () => {
 
     signIn();
     await expect.poll(() => actions.isOn(save)).toBe(true);
+    // Whoever takes something back doesn't want it once more.
+    await actions.run(save);
+    expect(TestBed.inject(TrackerFake).events()).toEqual([]);
 
     isSaved.set(false);
     expect(actions.isOn(save)).toBe(false);
