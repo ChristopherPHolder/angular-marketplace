@@ -66,6 +66,7 @@ export class EventSourceRealtime extends Realtime {
   constructor() {
     super();
     this.reconnectForSomebodyElse();
+    this.letGoOnTheWayOut();
     inject(DestroyRef).onDestroy(() => this.disconnect());
   }
 
@@ -136,6 +137,24 @@ export class EventSourceRealtime extends Realtime {
     this.source?.close();
     this.source = undefined;
     this.state.set('off');
+  }
+
+  /**
+   * A browser keeps the page somebody left for the way back, with its
+   * connections. It has six for a server, so the next pages would soon wait.
+   */
+  private letGoOnTheWayOut(): void {
+    const view = inject(DOCUMENT).defaultView;
+    const leave = () => this.disconnect();
+    const comeBack = () => {
+      if (!this.source && !this.retry && this.topics.size > 0) this.connect();
+    };
+    view?.addEventListener('pagehide', leave);
+    view?.addEventListener('pageshow', comeBack);
+    inject(DestroyRef).onDestroy(() => {
+      view?.removeEventListener('pagehide', leave);
+      view?.removeEventListener('pageshow', comeBack);
+    });
   }
 
   /** The backend only sends what this person may see, for the company they act for, and what happens in this market. */
