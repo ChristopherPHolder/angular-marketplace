@@ -37,3 +37,11 @@ export function percentageOf(
 ): Money {
   return { amount: Math.round(amount * percentage) / 100, currency };
 }
+
+/** People like round numbers, and a round number is easier to agree on. */
+export function friendlyAmount(amount: number): number {
+  if (amount < 20) return Math.round(amount * 2) / 2;
+  if (amount < 200) return Math.round(amount);
+  if (amount < 2000) return Math.round(amount / 5) * 5;
+  return Math.round(amount / 50) * 50;
+}

@@ -1,0 +1,77 @@
+<core-page-layout
+  page="purchase/offers/offer"
+  [context]="{ offerId: id(), listingId: offer.value()?.listingId ?? '' }"
+>
+  @if (offer.hasValue()) {
+    @let shown = offer.value();
+    <ng-template coreSlot="main">
+      <a class="back" coreMarketLink="purchase/offers/my-offers">
+        <ds-icon name="arrow-left" [size]="16" />
+        {{ 'My offers' | text }}
+      </a>
+      <div class="names">
+        <h1>{{ shown.listingName }}</h1>
+        <core-kind-label [kind]="offerKind" [one]="shown" />
+      </div>
+      <ol [coreMovingList]="talk()" [attr.aria-label]="'What was said' | text">
+        @for (said of talk(); track said.text) {
+          <li [class]="said.by">
+            <strong>{{
+              said.text
+                | text: { amount: said.amount ? (said.amount | money) : '' }
+            }}</strong>
+            @if (said.message) {
+              <p>{{ said.message }}</p>
+            }
+            @if (said.at) {
+              <time [attr.datetime]="said.at">{{ said.at | date }}</time>
+            }
+          </li>
+        }
+      </ol>
+      <div class="now">
+        <p role="status">
+          {{ news() | text }}
+          @if (until(); as day) {
+            <span>{{ 'Until {day}' | text: { day: (day | date) } }}</span>
+          }
+        </p>
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <purchase-offer-answer
+          [offer]="shown"
+          [busy]="work.isBusy()"
+          (answered)="answer(shown, $event)"
+        />
+      </div>
+    </ng-template>
+    <ng-template coreSlot="side">
+      @if (listing.hasValue()) {
+        <entity-listing-horizontal-card
+          [listing]="listing.value()"
+          [link]="'listing/details/' + shown.listingId"
+        />
+      }
+      @if (canAsk()) {
+        <button
+          class="ask"
+          dsButton
+          variant="secondary"
+          type="button"
+          (click)="ask(shown)"
+        >
+          {{ 'Write to the seller' | text }}
+        </button>
+      }
+    </ng-template>
+  } @else if (offer.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="offer.error()" (retry)="offer.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="main">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

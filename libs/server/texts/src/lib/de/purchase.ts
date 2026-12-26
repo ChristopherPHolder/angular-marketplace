@@ -9,10 +9,12 @@ export const purchase: Words = {
   '6 months': '6 Monate',
   'A fair offer gets an answer sooner.':
     'Ein fairer Vorschlag bekommt schneller eine Antwort.',
+  'A word to the seller': 'Ein Wort an den Verkäufer',
   Accept: 'Annehmen',
   'Add a payment method': 'Zahlungsart hinzufügen',
   'Add the amount': 'Betrag hinzufügen',
   'Added to your balance.': 'Ihrem Guthaben hinzugefügt.',
+  'Agreed, and yours once you pay': 'Vereinbart, und Ihres, sobald Sie zahlen',
   'All bids stay secret until the end. Say what it is worth to you, you can only bid once.':
     'Alle Gebote bleiben bis zum Schluss geheim. Bieten Sie, was es Ihnen wert ist, Sie haben nur ein Gebot.',
   'All together': 'Alles zusammen',
@@ -31,6 +33,7 @@ export const purchase: Words = {
   'Buy the gift card': 'Geschenkkarte kaufen',
   'Change your bag': 'Warenkorb ändern',
   Checkout: 'Kasse',
+  'Close to the price. That often works.': 'Nah am Preis. Das klappt oft.',
   Confirmation: 'Bestätigung',
   'Costs nothing extra': 'Kostet nichts extra',
   'Delivery from {seller}': 'Lieferung von {seller}',
@@ -49,6 +52,8 @@ export const purchase: Words = {
   'Every three months': 'Alle drei Monate',
   'Every two weeks': 'Alle zwei Wochen',
   Expires: 'Läuft ab',
+  'Far below the price. Most sellers say no.':
+    'Weit unter dem Preis. Die meisten Verkäufer lehnen ab.',
   'Five percent less': 'Fünf Prozent weniger',
   'For a parcel in the country of the seller. The next step asks where you live.':
     'Für ein Paket im Land des Verkäufers. Wo Sie wohnen, fragt der nächste Schritt.',
@@ -63,6 +68,7 @@ export const purchase: Words = {
   'How many': 'Wie viele',
   'How much of it is tax?': 'Wie viel davon ist Steuer?',
   'How should it come?': 'Wie soll es kommen?',
+  'It costs less than that': 'Es kostet weniger als das',
   'It is held for you. We told the seller.':
     'Es ist für Sie zurückgelegt. Der Anbieter weiß Bescheid.',
   'It is in your bag': 'Es liegt im Warenkorb',
@@ -73,6 +79,7 @@ export const purchase: Words = {
   'It is on its way, wrapped as you like it.':
     'Sie ist unterwegs, verpackt, wie Sie es mögen.',
   'It is yours for seven days': 'Es ist sieben Tage für Sie reserviert',
+  'It is yours.': 'Es gehört Ihnen.',
   'It stands at {amount}': 'Aktuell bei {amount}',
   'It went for {amount}': 'Ging für {amount} weg',
   'It works. The checkout shows what you save':
@@ -83,6 +90,9 @@ export const purchase: Words = {
   'Latest bids': 'Neueste Gebote',
   'Let it come by itself': 'Lassen Sie es von selbst kommen',
   'Make a guest': 'Zum Gast machen',
+  'Make another offer': 'Neuen Preis vorschlagen',
+  'Many sellers take a little less. Say what you would pay, and see here what they answer.':
+    'Viele Verkäufer nehmen auch etwas weniger. Sagen Sie, was Sie zahlen würden, und sehen Sie hier die Antwort.',
   'Mark as paid': 'Als bezahlt markieren',
   'Money we hold until both sides are happy.':
     'Geld, das wir verwahren, bis beide Seiten zufrieden sind.',
@@ -99,12 +109,15 @@ export const purchase: Words = {
   'No orders yet': 'Noch keine Bestellungen',
   'No payments yet': 'Noch keine Zahlungen',
   'No promotions yet': 'Noch keine Aktionen',
+  'No, thanks': 'Nein, danke',
+  'Nobody answered in time.': 'Niemand hat rechtzeitig geantwortet.',
   'Nobody has bid yet. The first one leads':
     'Noch hat niemand geboten. Das erste Gebot führt',
   'Not everything is sent to this country. Choose another one, or pick it up if you can.':
     'Nicht alles wird in dieses Land versendet. Wählen Sie ein anderes, oder holen Sie es ab, wenn das geht.',
   'Not the seller. They see that the money is there, and send it.':
     'Nicht den Verkäufer. Er sieht, dass das Geld da ist, und verschickt es.',
+  'Offer {amount}': '{amount} vorschlagen',
   'Once you do, you see here whether you still lead.':
     'Sobald Sie bieten, sehen Sie hier, ob Sie noch führen.',
   'One code for each order. It counts for everything that isn’t reduced already.':
@@ -115,6 +128,8 @@ export const purchase: Words = {
     'Nur wer die Adresse dieser Seite hat, kann sie sehen. Bewahren Sie sie auf und schauen Sie hier nach, wann immer Sie wissen möchten, wie weit alles ist.',
   'Open an account': 'Konto eröffnen',
   'Open an order to see this': 'Öffnen Sie eine Bestellung, um das zu sehen',
+  'Open something that is open to offers, and say what you would pay.':
+    'Öffnen Sie etwas, das verhandelbar ist, und sagen Sie, was Sie zahlen würden.',
   'Pay a deposit': 'Anzahlung leisten',
   'Pay an order': 'Bestellung bezahlen',
   'Pay as a guest': 'Als Gast bezahlen',
@@ -143,9 +158,11 @@ export const purchase: Words = {
   'Save it': 'Speichern',
   'Saved. You can pay with it from now on.':
     'Gespeichert. Sie können ab jetzt damit bezahlen.',
+  'Say what you would pay': 'Sagen Sie, was Sie zahlen würden',
   'Say where it should go': 'Sagen Sie, wohin es soll',
   'See everything': 'Alles ansehen',
   'See the whole bag': 'Ganzen Warenkorb ansehen',
+  'See your offer': 'Preisvorschlag ansehen',
   'Send it on': 'Weiterschicken',
   'Send the offer': 'Preisvorschlag senden',
   'Seven percent less': 'Sieben Prozent weniger',
@@ -165,6 +182,7 @@ export const purchase: Words = {
     'Etwas in Ihrem Warenkorb ist ausverkauft, oder es sind weniger da, als Sie möchten.',
   Subscribe: 'Abonnieren',
   Subscriptions: 'Abonnements',
+  'Take it for {amount}': 'Für {amount} nehmen',
   'Take it out': 'Herausnehmen',
   'Take {title} out': '{title} herausnehmen',
   'Tax at the border': 'Steuer bei der Einfuhr',
@@ -193,13 +211,16 @@ export const purchase: Words = {
     'Die Codes, die Sie jetzt einlösen können.',
   'The first part in 30 days': 'Die erste Rate in 30 Tagen',
   'The first part today': 'Die erste Rate heute',
+  'The full price': 'Der volle Preis',
   'The link in our e-mail about your order leads to it. If you have an account, sign in to see what you bought.':
     'Der Link in unserer E-Mail zu Ihrer Bestellung führt zu ihr. Wenn Sie ein Konto haben, melden Sie sich an, um Ihre Einkäufe zu sehen.',
   'The offers you made, and what came back.':
     'Ihre Preisvorschläge und was daraus wurde.',
   'The price for this country': 'Der Preis für dieses Land',
+  'The price of this is fixed': 'Der Preis ist fest',
   'The seller answers within two days. You only pay when they say yes.':
     'Der Verkäufer antwortet innerhalb von zwei Tagen. Sie zahlen nur, wenn er zusagt.',
+  'The seller asks for {amount}': 'Der Verkäufer verlangt {amount}',
   'The seller doesn’t send this to your country':
     'In dieses Land versendet der Verkäufer nicht',
   'The seller gets paid': 'Der Verkäufer wird bezahlt',
@@ -209,8 +230,11 @@ export const purchase: Words = {
     'Der Verkäufer hält es für Sie zurück, und niemand sonst kann es solange kaufen.',
   'The seller holds it for you, and nobody else can buy it.':
     'Der Anbieter legt es für Sie zurück, und niemand sonst kann es kaufen.',
+  'The seller said no': 'Der Verkäufer hat abgelehnt',
+  'The seller said yes': 'Der Verkäufer hat zugesagt',
   'The seller would take a little more. It is your turn.':
     'Der Verkäufer möchte etwas mehr. Sie sind dran.',
+  'The seller would take {amount}': 'Der Verkäufer möchte {amount}',
   'Their e-mail': 'E-Mail der beschenkten Person',
   'Their name': 'Name der beschenkten Person',
   'Then you can write to the seller, send something back and find the invoice.':
@@ -244,6 +268,9 @@ export const purchase: Words = {
     'Wenige kurze Schritte, und es gehört Ihnen.',
   'This order can’t be paid any more':
     'Diese Bestellung kann nicht mehr bezahlt werden',
+  'This seller doesn’t take offers for it.':
+    'Dieser Verkäufer nimmt dafür keine Preisvorschläge an.',
+  'Time ran out': 'Die Zeit ist abgelaufen',
   'Time to bid': 'Zeit zum Bieten',
   'Two percent on top': 'Zwei Prozent Aufschlag',
   'Type it in at the checkout. What is left stays on the card.':
@@ -276,12 +303,15 @@ export const purchase: Words = {
   'What is in it': 'Was dabei ist',
   'What it costs': 'Was es kostet',
   'What was ordered': 'Was bestellt wurde',
+  'What would you like to buy?': 'Was möchten Sie kaufen?',
   'What you add waits here until you are ready.':
     'Was Sie hineinlegen, wartet hier, bis Sie so weit sind.',
   'What you are about to buy. Prices can change until you pay.':
     'Was Sie gleich kaufen. Preise können sich bis zur Zahlung ändern.',
   'What you pay in the end stands in the checkout.':
     'Was Sie am Ende zahlen, steht an der Kasse.',
+  'When you could pick it up, or why you like it.':
+    'Wann Sie es abholen könnten oder warum es Ihnen gefällt.',
   'When you say all is well, or when the three days are over.':
     'Wenn Sie sagen, dass alles in Ordnung ist, oder wenn die drei Tage um sind.',
   'Where you lead, and where somebody was quicker.':
@@ -289,9 +319,14 @@ export const purchase: Words = {
   'Which order is it?': 'Um welche Bestellung geht es?',
   'With the card or wallet you used last. You check everything before you pay.':
     'Mit der zuletzt benutzten Karte oder Wallet. Sie prüfen alles, bevor Sie zahlen.',
+  'With the seller': 'Beim Verkäufer',
   Withdraw: 'Zurückziehen',
+  'Worth a try. The seller may ask for a little more.':
+    'Einen Versuch wert. Vielleicht möchte der Verkäufer etwas mehr.',
   'Write to the seller': 'Dem Verkäufer schreiben',
   You: 'Sie',
+  'You are talking about {amount} already':
+    'Sie verhandeln schon über {amount}',
   'You bid {amount}': 'Ihr Gebot: {amount}',
   'You can’t bid on your own lot':
     'Auf Ihr eigenes Los können Sie nicht bieten',
@@ -304,12 +339,20 @@ export const purchase: Words = {
   'You have three days once it is with you. Tell us when something is wrong.':
     'Sie haben drei Tage, sobald es bei Ihnen ist. Sagen Sie uns, wenn etwas nicht stimmt.',
   'You haven’t bid on anything yet': 'Sie haben noch auf nichts geboten',
+  'You haven’t made an offer yet': 'Sie haben noch keinen Preis vorgeschlagen',
   'You haven’t offered anything yet': 'Sie haben noch nichts angeboten',
   'You don’t need an account to buy this. Do you have one?':
     'Dafür brauchen Sie kein Konto. Haben Sie eins?',
+  'You offer': 'Ihr Preisvorschlag',
+  'You offered {amount}': 'Sie haben {amount} geboten',
+  'You paid {amount}': 'Sie haben {amount} bezahlt',
   'You pay in the next step. We keep the money until it is with you.':
     'Sie zahlen im nächsten Schritt. Wir behalten das Geld, bis es bei Ihnen ist.',
   'You pay us': 'Sie zahlen an uns',
+  'You said no': 'Sie haben abgelehnt',
+  'You took it back': 'Sie haben es zurückgezogen',
+  'You took it back.': 'Sie haben es zurückgezogen.',
+  'You took it for {amount}': 'Sie nehmen es für {amount}',
   'You won this auction. Pay, and it is yours.':
     'Sie haben diese Auktion gewonnen. Sobald Sie bezahlen, gehört es Ihnen.',
   'You won this for {amount}': 'Sie haben es für {amount} ersteigert',
@@ -363,6 +406,8 @@ export const purchase: Words = {
   'The order was called off, so there is nothing to sign.':
     'Die Bestellung wurde storniert, also gibt es nichts zu unterschreiben.',
   'What is sold': 'Was verkauft wird',
+  '{percent}% below the price': '{percent} % unter dem Preis',
+  '{percent}% less': '{percent} % weniger',
   '{seller} sells to {buyer}:': '{seller} verkauft an {buyer}:',
   '{quantity} × {name}, {price} each': '{quantity} × {name}, je {price}',
   'The buyer pays {total}.': 'Der Käufer zahlt {total}.',

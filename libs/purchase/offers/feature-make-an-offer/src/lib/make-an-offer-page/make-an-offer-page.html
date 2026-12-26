@@ -1,0 +1,82 @@
+<core-page-layout
+  page="purchase/offers/make-an-offer"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  @if (!listingId()) {
+    <ng-template coreSlot="main" use="alone">
+      <ds-empty-state
+        icon="tag"
+        [level]="1"
+        [heading]="'What would you like to buy?' | text"
+      >
+        <p>
+          {{
+            'Open something that is open to offers, and say what you would pay.'
+              | text
+          }}
+        </p>
+        <a dsButton coreMarketLink="search/results">{{
+          'Look around' | text
+        }}</a>
+      </ds-empty-state>
+    </ng-template>
+  } @else if (listing.hasValue()) {
+    @let shown = listing.value();
+    <ng-template coreSlot="main">
+      <core-page-heading
+        heading="Make an offer"
+        intro="A fair offer gets an answer sooner."
+      />
+      @if (running(); as offer) {
+        <div class="running">
+          <h2>
+            {{
+              'You are talking about {amount} already'
+                | text: { amount: (offer.amount | money) }
+            }}
+          </h2>
+          <p>{{ offer.news | text }}</p>
+          <a dsButton [coreMarketLink]="'purchase/offers/offer/' + offer.id">{{
+            'See your offer' | text
+          }}</a>
+        </div>
+      } @else if (!isOpenToOffers(shown)) {
+        <ds-empty-state
+          icon="tag"
+          [level]="2"
+          [heading]="'The price of this is fixed' | text"
+        >
+          <p>{{ 'This seller doesn’t take offers for it.' | text }}</p>
+          <a dsButton [coreMarketLink]="'listing/details/' + shown.id">{{
+            'Have a look at it' | text
+          }}</a>
+        </ds-empty-state>
+      } @else if (isKnown()) {
+        @if (sending.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        <purchase-offer-form
+          [price]="shown.price"
+          [busy]="sending.isBusy()"
+          (sent)="send(shown, $event)"
+        />
+      } @else {
+        <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+      }
+    </ng-template>
+    <ng-template coreSlot="side">
+      <entity-listing-horizontal-card
+        [listing]="shown"
+        [link]="'listing/details/' + shown.id"
+      />
+    </ng-template>
+  } @else if (listing.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="listing.error()" (retry)="listing.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="main">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

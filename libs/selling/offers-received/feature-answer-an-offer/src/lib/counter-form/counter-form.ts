@@ -7,11 +7,12 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Input } from '@marketplace/design-system/input';
 import { Offer } from '@marketplace/entities/offer/model';
+import { AmountIdeas } from '@marketplace/entities/offer/ui';
 import {
   counterIdeas,
   counterProblem,
@@ -20,19 +21,12 @@ import {
 /** A price in between. The ideas are a start, and any other price is fine as well. */
 @Component({
   selector: 'selling-counter-form',
-  imports: [Button, FormField, Input, MoneyPipe, TextPipe],
-  template: `<div class="ideas" role="group" [attr.aria-label]="'Ideas' | text">
-      @for (idea of ideas(); track idea.label) {
-        <button
-          type="button"
-          [attr.aria-pressed]="wanted() === idea.amount.amount"
-          (click)="change('' + idea.amount.amount)"
-        >
-          <strong>{{ idea.amount | money }}</strong>
-          {{ idea.label | text }}
-        </button>
-      }
-    </div>
+  imports: [AmountIdeas, Button, FormField, Input, TextPipe],
+  template: `<entity-amount-ideas
+      [ideas]="ideas()"
+      [wanted]="wanted()"
+      (chosen)="change('' + $event)"
+    />
     <form (submit)="send($event)">
       <ds-form-field
         [label]="'You ask for' | text"
@@ -59,34 +53,6 @@ import {
       display: grid;
       justify-items: start;
       gap: calc(var(--space) * 4);
-    }
-    .ideas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: calc(var(--space) * 2);
-    }
-    .ideas button {
-      padding: calc(var(--space) * 2) calc(var(--space) * 4);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius);
-      background: var(--color-surface);
-      color: var(--color-text-muted);
-      font: inherit;
-      text-align: start;
-      cursor: pointer;
-
-      &[aria-pressed='true'] {
-        border-color: var(--color-primary);
-        box-shadow: inset 0 0 0 1px var(--color-primary);
-      }
-      &:focus-visible {
-        outline: 2px solid var(--color-focus);
-        outline-offset: 2px;
-      }
-    }
-    strong {
-      display: block;
-      color: var(--color-text);
     }
   `,
 })

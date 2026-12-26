@@ -1,0 +1,75 @@
+:host {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  align-items: center;
+  gap: calc(var(--space) * 2) calc(var(--space) * 4);
+  padding: calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  transition: border-color var(--motion) var(--ease-out);
+}
+
+:host(:hover) {
+  border-color: var(--color-primary);
+}
+
+/* What can be lost by waiting is the first thing to see. */
+:host([data-look='good']) {
+  border-color: var(--color-success);
+  box-shadow: inset 3px 0 0 var(--color-success);
+}
+
+:host([data-look='urgent']) {
+  box-shadow: inset 3px 0 0 var(--color-warning);
+}
+
+:host([data-look='over']) ds-image {
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+
+.words {
+  display: grid;
+  justify-items: start;
+  gap: var(--space);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.words > a {
+  color: inherit;
+  font: 600 1.125rem / 1.3 var(--font-heading);
+  text-decoration: none;
+}
+
+/* The link of the whole row lies above everything else. */
+.end {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: end;
+  gap: calc(var(--space) * 2);
+}
+
+@container things (max-width: 34rem) {
+  :host {
+    grid-template-columns: 4rem 1fr;
+    align-items: start;
+    column-gap: calc(var(--space) * 3);
+  }
+
+  .end {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 0.875rem;
+  }
+
+  .end:empty {
+    display: none;
+  }
+}

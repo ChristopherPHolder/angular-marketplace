@@ -1,0 +1,91 @@
+<core-page-layout page="purchase/offers/my-offers">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="My offers"
+      intro="The offers you made, and what came back."
+    />
+    @if (work.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (mine(); as mine) {
+      @for (group of groups; track group.name) {
+        @if (mine[group.name].length) {
+          <section>
+            <h2>{{ group.heading | text }}</h2>
+            <ul [coreMovingList]="mine[group.name]">
+              @for (one of mine[group.name]; track one.offer.id) {
+                @let offer = one.offer;
+                <li>
+                  <purchase-thing-row
+                    [listingId]="offer.listingId"
+                    [name]="offer.listingName"
+                    [link]="'purchase/offers/offer/' + offer.id"
+                    [picture]="one.picture"
+                    [look]="group.look"
+                  >
+                    <p>
+                      {{
+                        'You offered {amount}'
+                          | text: { amount: (offer.amount | money) }
+                      }}
+                      @if (offer.counterAmount; as wanted) {
+                        <strong>{{
+                          'The seller would take {amount}'
+                            | text: { amount: (wanted | money) }
+                        }}</strong>
+                      }
+                    </p>
+                    <div slot="end">
+                      @switch (group.name) {
+                        @case ('over') {
+                          <core-kind-label [kind]="offerKind" [one]="offer" />
+                        }
+                        @case ('waiting') {
+                          <span class="until">{{
+                            'Until {day}'
+                              | text: { day: (offer.expiresAt | date) }
+                          }}</span>
+                        }
+                        @default {
+                          <purchase-offer-answer
+                            [offer]="offer"
+                            [busy]="work.isBusy()"
+                            (answered)="answer(offer, $event)"
+                          />
+                        }
+                      }
+                    </div>
+                  </purchase-thing-row>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      }
+      @if (isEmpty()) {
+        <ds-empty-state
+          icon="tag"
+          [level]="2"
+          [heading]="'You haven’t made an offer yet' | text"
+        >
+          <p>
+            {{
+              'Many sellers take a little less. Say what you would pay, and see here what they answer.'
+                | text
+            }}
+          </p>
+          <a dsButton coreMarketLink="search/results">{{
+            'Look around' | text
+          }}</a>
+        </ds-empty-state>
+      }
+    } @else if (offers.error()) {
+      <core-error-message
+        message="We couldn’t load the offers"
+        (retry)="offers.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

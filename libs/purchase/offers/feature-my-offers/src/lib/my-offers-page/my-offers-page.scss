@@ -1,0 +1,34 @@
+section {
+  margin-block-end: calc(var(--space) * 8);
+  container: things / inline-size;
+}
+
+h2 {
+  margin: 0 0 calc(var(--space) * 3);
+  font: 600 1.375rem / 1.3 var(--font-heading);
+}
+
+ul {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+section p {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(var(--space) * 3);
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+strong {
+  color: var(--color-text);
+}
+
+.until {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
