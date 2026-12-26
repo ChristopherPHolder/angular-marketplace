@@ -39,6 +39,11 @@
       </aside>
     </div>
   }
+  @if (slots()['order']; as order) {
+    <div class="order">
+      <ng-container [ngTemplateOutlet]="order.content" />
+    </div>
+  }
   <div class="results">
     @if (slots()['map']; as map) {
       <div class="group" [coreOnly]="map.only">

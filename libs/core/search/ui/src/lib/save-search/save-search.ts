@@ -49,8 +49,8 @@ import { Icon } from '@marketplace/design-system/icon';
       scale: 0.8;
     }
     /* The words stay for who listens instead of looks. */
-    @media (width < 48rem) {
-      :host(.small-on-phones) span {
+    @container (width < 30rem) {
+      :host(.small-when-narrow) span {
         position: absolute;
         inline-size: 1px;
         block-size: 1px;
@@ -60,7 +60,7 @@ import { Icon } from '@marketplace/design-system/icon';
       }
     }
   `,
-  host: { '[class.small-on-phones]': 'smallOnPhones()' },
+  host: { '[class.small-when-narrow]': 'smallWhenNarrow()' },
 })
 export class SaveSearch {
   private readonly actions = inject(Actions);
@@ -72,7 +72,7 @@ export class SaveSearch {
   readonly size = input<ButtonSize>('medium');
   readonly wide = input(false, { transform: booleanAttribute });
   /** Only the icon, where a row has no room for words. */
-  readonly smallOnPhones = input(false, { transform: booleanAttribute });
+  readonly smallWhenNarrow = input(false, { transform: booleanAttribute });
 
   private readonly action = computed(() => ({
     name: 'search.save',

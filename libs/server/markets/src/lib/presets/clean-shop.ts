@@ -40,12 +40,8 @@ export const cleanShop: Preset = {
       [RESULTS]: {
         template: 'filters-beside',
         slots: {
-          summary: [
-            section('stack', [
-              'search/filters/active-filters',
-              'search/results/sort-menu',
-            ]),
-          ],
+          summary: [section('stack', ['search/filters/active-filters'])],
+          order: [section('stack', ['search/results/sort-menu'])],
           filters: [section('stack', ['search/filters/filter-panel'])],
           main: [
             section('stack', [

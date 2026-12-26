@@ -51,15 +51,19 @@ export class ResultMapWidget {
   protected readonly design = this.widget.design ?? 'split';
   protected readonly options = readResultMapOptions(this.widget.options);
   protected readonly search = injectSearch<Listing>();
+  /** Beside a list, the map shows what the list has loaded so far. */
+  protected readonly listings = computed(() =>
+    this.design === 'beside-a-list'
+      ? this.search.shown().items
+      : (this.search.result()?.items ?? []),
+  );
   protected readonly places = computed((): readonly MapPlace[] => {
     const { language } = this.market.configuration();
-    return (this.search.result()?.items ?? []).map(
-      ({ id, title, price, location }) => ({
-        id,
-        label: title,
-        coordinates: location.coordinates,
-        text: formatMoney(price, language),
-      }),
-    );
+    return this.listings().map(({ id, title, price, location }) => ({
+      id,
+      label: title,
+      coordinates: location.coordinates,
+      text: formatMoney(price, language),
+    }));
   });
 }

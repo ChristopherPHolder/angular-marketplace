@@ -19,6 +19,15 @@
   display: contents;
 }
 
+.order {
+  box-sizing: content-box;
+  flex: 0 1 20rem;
+  min-inline-size: 0;
+  max-inline-size: 50%;
+  margin-inline-start: auto;
+  padding: calc(var(--space) * 4) var(--edge) calc(var(--space) * 4) 0;
+}
+
 button {
   margin-inline: auto var(--edge);
 }

@@ -58,7 +58,7 @@ export const SLOT_NAMES: Readonly<
 > = {
   frame: ['header', 'navigation', 'main', 'aside', 'footer'],
   landing: ['hero', 'main', 'extra', 'footer'],
-  results: ['summary', 'filters', 'main', 'map', 'footer'],
+  results: ['summary', 'filters', 'order', 'main', 'map', 'footer'],
   details: ['media', 'summary', 'main', 'side', 'related', 'actions'],
   checkout: ['progress', 'main', 'summary', 'trust'],
   workspace: ['toolbar', 'navigation', 'main', 'detail'],

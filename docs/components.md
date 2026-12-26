@@ -90,7 +90,7 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 | deal of the day             | `discovery/deals`           | hero, tile                                                |
 | result list                 | `search/results`            | rows, detailed rows, table                                |
 | result grid                 | `search/results`            | small tiles, large tiles, masonry                         |
-| result map                  | `search/results`            | split, full screen                                        |
+| result map                  | `search/results`            | split, full screen, beside a list                         |
 | result gallery              | `search/results`            | swipe deck, wall                                          |
 | result calendar             | `search/results`            | month, agenda                                             |
 | search bar                  | `search/query`              | simple, with category, with place and dates               |

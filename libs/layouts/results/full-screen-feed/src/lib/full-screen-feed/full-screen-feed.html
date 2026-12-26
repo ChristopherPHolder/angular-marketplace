@@ -1,6 +1,7 @@
 @if (
   slots()['summary'] ||
   slots()['filters'] ||
+  slots()['order'] ||
   slots()['map'] ||
   slots()['footer']
 ) {
@@ -10,10 +11,20 @@
         <ng-container [ngTemplateOutlet]="summary.content" />
       </section>
     }
-    @if (slots()['filters'] || slots()['map'] || slots()['footer']) {
+    @if (
+      slots()['filters'] ||
+      slots()['order'] ||
+      slots()['map'] ||
+      slots()['footer']
+    ) {
       <div
         class="group"
-        [coreOnly]="[slots()['filters'], slots()['map'], slots()['footer']]"
+        [coreOnly]="[
+          slots()['filters'],
+          slots()['order'],
+          slots()['map'],
+          slots()['footer'],
+        ]"
       >
         <button
           dsButton
@@ -34,6 +45,11 @@
           [closeLabel]="'Show results' | text"
           [attr.aria-label]="'Filters and more' | text"
         >
+          @if (slots()['order']; as order) {
+            <section class="order">
+              <ng-container [ngTemplateOutlet]="order.content" />
+            </section>
+          }
           @if (slots()['filters']; as filters) {
             <section>
               <ng-container [ngTemplateOutlet]="filters.content" />

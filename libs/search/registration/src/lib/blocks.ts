@@ -171,7 +171,7 @@ export const blocks: AreaBlocks = {
       name: 'search/results/result-map',
       label: 'Result map',
       module: 'search/results',
-      designs: ['split', 'full-screen'],
+      designs: ['split', 'full-screen', 'beside-a-list'],
     },
     {
       name: 'search/results/result-gallery',

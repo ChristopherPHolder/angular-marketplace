@@ -1,7 +1,7 @@
 :host {
   /* A frame can take the name and the tools apart, to put its menu in between. */
   display: var(--header-display, flex);
-  /* The name of the market is never shortened: it gets a row of its own first. */
+  /* The name of the market is never shortened: it gets a row of its own first, or two lines on a phone. */
   flex-wrap: wrap;
   align-items: center;
   gap: 0 calc(var(--space) * 4);
@@ -115,15 +115,27 @@
   }
 }
 
+/* Buttons on a phone stand a little closer, so that the name keeps its size. */
+@container market-header (max-width: 380px) {
+  .brand {
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  .tools {
+    gap: 0;
+  }
+
+  .tools:has(> :nth-child(4)) > * {
+    margin-inline: -2px;
+  }
+}
+
 /* A name beside four buttons, on a usual phone. */
 @container market-header (max-width: 330px) {
   .brand:has(~ .tools > :nth-child(4)) {
     margin-inline-end: calc(var(--space) * -2);
     font-size: 1.125rem;
-
-    ~ .tools {
-      gap: 0;
-    }
   }
 }
 
@@ -144,10 +156,6 @@
     margin-inline-end: calc(var(--space) * -3);
     font-size: 0.9375rem;
   }
-
-  .tools {
-    gap: 0;
-  }
 }
 
 /* Once people scroll, where the market wants that. */
@@ -157,6 +165,10 @@
 
 /* A phone needs the room. The footer has them too. */
 @media (width < 48rem) {
+  :host {
+    flex-wrap: nowrap;
+  }
+
   mkt-social-links,
   .action {
     display: none;

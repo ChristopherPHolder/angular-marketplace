@@ -35,14 +35,18 @@ export const mapFirst: Preset = {
       [RESULTS]: {
         template: 'split-map',
         slots: {
-          summary: [section('stack', ['search/results/sort-menu'])],
+          order: [section('stack', ['search/results/sort-menu'])],
           filters: [
             section('stack', [
               'search/filters/quick-filters',
               'search/filters/active-filters',
             ]),
           ],
-          map: [section('stack', ['search/results/result-map'])],
+          map: [
+            section('stack', [
+              { widget: 'search/results/result-map', design: 'beside-a-list' },
+            ]),
+          ],
           main: [
             section('stack', [
               'search/results/result-list',

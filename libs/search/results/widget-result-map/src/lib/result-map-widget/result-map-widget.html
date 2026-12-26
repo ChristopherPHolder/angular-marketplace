@@ -5,28 +5,30 @@
       [level]="3"
     />
   } @else {
-    <p class="found" role="status">
-      {{ '{count} found' | text: { count: search.result()?.total ?? 0 } }}
-    </p>
-    @switch (design) {
-      @case ('full-screen') {
+    @if (design === 'beside-a-list') {
+      <search-result-map-full-screen
+        filling
+        [listings]="listings()"
+        [places]="places()"
+      />
+    } @else {
+      <p class="found" role="status">
+        {{ '{count} found' | text: { count: search.result()?.total ?? 0 } }}
+      </p>
+      @if (design === 'full-screen') {
         <search-result-map-full-screen
-          [listings]="search.result()?.items ?? []"
+          [listings]="listings()"
           [places]="places()"
         />
+      } @else {
+        <search-result-map-split [listings]="listings()" [places]="places()" />
       }
-      @default {
-        <search-result-map-split
-          [listings]="search.result()?.items ?? []"
-          [places]="places()"
-        />
-      }
+      <core-list-pages
+        [count]="search.pages()"
+        [page]="search.query().page"
+        (pageChange)="search.goToPage($event)"
+      />
     }
-    <core-list-pages
-      [count]="search.pages()"
-      [page]="search.query().page"
-      (pageChange)="search.goToPage($event)"
-    />
   }
 } @else if (search.error()) {
   <core-error-message
