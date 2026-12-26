@@ -5,7 +5,11 @@
     </ng-template>
   } @else if (isPaidAlready()) {
     <ng-template coreSlot="main" use="alone">
-      <ds-empty-state icon="check" [heading]="'This is paid already' | text">
+      <ds-empty-state
+        icon="check"
+        [level]="1"
+        [heading]="'This is paid already' | text"
+      >
         <p>{{ 'You find it with everything you bought.' | text }}</p>
         <a dsButton coreMarketLink="orders/history">{{
           'All your orders' | text
@@ -14,7 +18,11 @@
     </ng-template>
   } @else if (isEmpty()) {
     <ng-template coreSlot="main" use="alone">
-      <ds-empty-state icon="bag" [heading]="'Your bag is empty' | text">
+      <ds-empty-state
+        icon="bag"
+        [level]="1"
+        [heading]="'Your bag is empty' | text"
+      >
         <p>{{ 'What you add waits here until you are ready.' | text }}</p>
         <a dsButton coreMarketLink="search/results">{{
           'Have a look around' | text
