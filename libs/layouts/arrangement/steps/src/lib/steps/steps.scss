@@ -93,7 +93,7 @@ li [aria-current]::before {
   .buttons {
     position: sticky;
     z-index: 1;
-    inset-block-end: 0;
+    inset-block-end: var(--frame-bottom, 0px);
     padding-block: calc(var(--space) * 3)
       max(calc(var(--space) * 3), env(safe-area-inset-bottom));
     background: var(--color-background);

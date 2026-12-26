@@ -60,7 +60,7 @@ import { ADDRESS_VIEWS } from '@marketplace/entities/address/ui';
       padding: 0;
       list-style: none;
     }
-    entity-address-card {
+    core-kind-card {
       block-size: 100%;
     }
   `,

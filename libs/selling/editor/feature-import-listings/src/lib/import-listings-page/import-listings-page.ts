@@ -81,7 +81,7 @@ export class ImportListingsPage {
   protected readonly towns = inject(Maps).places(this.town);
   private readonly allCategories = this.store.categories();
   protected readonly categories = computed(() =>
-    this.allCategories.hasValue() ? this.allCategories.value().items : [],
+    this.allCategories.hasValue() ? this.allCategories.value() : [],
   );
   protected readonly fields = computed(() => {
     const type = this.market.configuration().catalog[this.kind().type];

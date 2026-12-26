@@ -7,6 +7,8 @@ import {
 import { Kind, Thing } from '@marketplace/core/kinds/util';
 import { Mother } from './believable';
 
+const MOST_ON_A_PAGE = 100;
+
 /**
  * Keeps things of one kind in memory and really lists, finds and changes them.
  * Tell it what there is with `set()`.
@@ -46,6 +48,9 @@ export abstract class KindRepositoryFake<T extends Thing, Draft>
 
   async list(request?: ListRequest): Promise<Page<T>> {
     this.check();
+    // The server refuses it as well.
+    if ((request?.pageSize ?? 0) > MOST_ON_A_PAGE)
+      throw new ApiError(400, `At most ${MOST_ON_A_PAGE} on a page`);
     return this.kind.select(this.items, request);
   }
 

@@ -12,8 +12,6 @@ import {
 } from '@marketplace/selling/editor/util';
 import { InventoryStore } from '@marketplace/selling/inventory/data-access';
 
-/** As many as a market has, in one go: the choice is a list to look through. */
-const ALL_CATEGORIES = 200;
 /** So many at once, and a file with a thousand rows doesn't stop the server. */
 const AT_ONCE = 4;
 
@@ -31,8 +29,9 @@ export class EditorStore {
     currency: this.market.configuration().currency,
   }));
 
-  categories(): ResourceRef<Page<Category> | undefined> {
-    return this.categoryLoader.list(() => ({ pageSize: ALL_CATEGORIES }));
+  /** What somebody can choose from, so all of them. */
+  categories(): ResourceRef<readonly Category[] | undefined> {
+    return this.categoryLoader.all();
   }
 
   one(id: () => string | undefined): ResourceRef<Listing | undefined> {

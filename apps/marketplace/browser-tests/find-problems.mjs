@@ -24,6 +24,11 @@ export function findProblems() {
     if (widget.getBoundingClientRect().width < 1)
       problems.push(`${widget.localName} has no width`);
   }
+  for (const card of document.querySelectorAll('ds-card, core-kind-card')) {
+    if (!card.textContent.trim() || !card.checkVisibility()) continue;
+    if (card.getBoundingClientRect().width < 1)
+      problems.push(`${placeOf(card)} has no width`);
+  }
   // A style of its own wins over `hidden`.
   for (const nothing of document.querySelectorAll('core-widget-host [hidden]'))
     if (nothing.checkVisibility())
