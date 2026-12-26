@@ -6,5 +6,12 @@ export const TWO_COLUMNS_OPTIONS = defineOptions({
     'Width of the pictures on large screens',
     'even',
   ),
+  reading: oneOf(
+    {
+      beside: 'Next to the pictures',
+      below: 'Below the pictures, across the whole width',
+    },
+    'Where the long part stands on large screens',
+  ),
   actions: oneOf(['bar', 'inline'], 'Buttons on phones'),
 });

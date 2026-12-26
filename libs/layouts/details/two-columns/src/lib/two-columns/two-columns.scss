@@ -19,7 +19,8 @@
     flex-direction: column;
   }
   .columns,
-  .text {
+  .text,
+  .below {
     display: contents;
   }
   .media {
@@ -27,10 +28,10 @@
     --radius-card: 0;
     --media-edge: calc(var(--space) * 4);
   }
-  .text > section {
+  :is(.text, .below) > section {
     padding: calc(var(--space) * 5) calc(var(--space) * 4) 0;
   }
-  .text > .side {
+  :is(.text, .below) > .side {
     margin: calc(var(--space) * 6) calc(var(--space) * 4) 0;
     padding-block-end: calc(var(--space) * 5);
   }
@@ -92,6 +93,23 @@
   }
   .side {
     padding: calc(var(--space) * 6);
+  }
+  .below {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--space) * 12);
+    margin-block-start: calc(var(--space) * 16);
+  }
+  .below > .main {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .below > .side {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 6));
+    flex: 0 0 clamp(15rem, 30%, 24rem);
+    padding: 0;
+    background: none;
   }
   .related {
     margin-block-start: calc(var(--space) * 20);

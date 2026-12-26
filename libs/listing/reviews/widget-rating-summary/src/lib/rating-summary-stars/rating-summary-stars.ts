@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, booleanAttribute, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Link } from '@marketplace/design-system/link';
@@ -11,7 +11,7 @@ import { ReviewSummary } from '@marketplace/listing/reviews/util';
   imports: [Link, MarketLink, NumberPipe, Rating, TextPipe],
   template: `<p>
     @if (summary().average; as average) {
-      <strong>{{ average | number }}</strong>
+      <strong>{{ average | number: { minimumFractionDigits: 1 } }}</strong>
       <ds-rating
         [value]="average"
         [label]="'{rating} out of 5 stars' | text: { rating: average }"
@@ -36,9 +36,21 @@ import { ReviewSummary } from '@marketplace/listing/reviews/util';
     strong {
       font: 700 2.5rem / 1 var(--font-heading);
     }
+    :host([data-look='line']) {
+      p {
+        gap: calc(var(--space) * 2);
+      }
+      strong {
+        font: inherit;
+        font-weight: 600;
+      }
+    }
   `,
+  host: { '[attr.data-look]': "isLine() ? 'line' : null" },
 })
 export class RatingSummaryStars {
   readonly summary = input.required<ReviewSummary>();
   readonly listingId = input<string>();
+  /** As small as text, such as below the name of what it is about. */
+  readonly isLine = input(false, { transform: booleanAttribute });
 }
