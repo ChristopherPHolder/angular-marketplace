@@ -33,6 +33,7 @@
           [plain]="design === 'plain'"
           [options]="options"
           [listing]="priced() ?? listing.value()!"
+          [usual]="listing.value()!.price"
           [inStock]="listing.value()!.quantity"
           [way]="way()"
           [isAvailable]="isAvailable()"

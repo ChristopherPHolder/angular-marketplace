@@ -22,6 +22,8 @@ export interface CheckoutLine {
   readonly listing?: Listing;
   /** What the seller asked for first. */
   readonly before?: Money;
+  /** The seller asks for another price in the country it goes to. */
+  readonly isPricedThere?: boolean;
   /** Why it can’t be bought like this any more. */
   readonly problem?: ItemProblem;
 }
@@ -30,7 +32,7 @@ export const lineOfItem = (
   item: BagItem,
   configuration: MarketConfiguration,
 ): CheckoutLine => {
-  const { id, version, quantity, listing } = item;
+  const { id, version, quantity, listing, isPricedThere } = item;
   const { title: name, price, pictures } = listing;
   const sum = { ...price, amount: price.amount * quantity };
   const problem = itemProblem(item, configuration);
@@ -44,6 +46,7 @@ export const lineOfItem = (
     price,
     sum,
     listing,
+    isPricedThere,
     problem,
   };
 };

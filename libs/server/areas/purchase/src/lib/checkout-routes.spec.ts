@@ -106,6 +106,36 @@ describe('the checkout', () => {
     expect(await all('order')).toHaveLength(2);
   });
 
+  it('charges the price the seller asks for in that country, with its versions', async () => {
+    const { pay, all } = await openShop([
+      listing('demo:lamp', {
+        price: euros(20),
+        location: {
+          city: 'Lindenau',
+          country: 'DE',
+          coordinates: { latitude: 0, longitude: 0 },
+        },
+        attributes: {
+          'ships-to': ['home | 4 | 1 | 3', 'neighbours | 9 | 2 | 5 | 25'],
+          variants: ['Size=M | 4', 'Size=L | 4 | 1 | 40'],
+        },
+      }),
+    ]);
+    const lines = ['m', 'l'].map((variant) => ({
+      listingId: 'demo:lamp',
+      quantity: 1,
+      variant,
+    }));
+
+    await pay({ lines });
+    await pay({ lines, deliveryMode: 'pickup' });
+
+    expect(await all('order')).toMatchObject([
+      { lines: [{ price: euros(25) }, { price: euros(50) }] },
+      { lines: [{ price: euros(20) }, { price: euros(40) }] },
+    ]);
+  });
+
   it('waits for the money of a bank', async () => {
     const { pay, all } = await openShop();
 

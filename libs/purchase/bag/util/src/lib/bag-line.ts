@@ -1,10 +1,12 @@
 import { PriceTerms, priceFor } from '@marketplace/core/configuration/util';
 import {
+  DeliveryWish,
   Listing,
   asVariant,
   atQuantity,
   chosenVariant,
   listingVariants,
+  priceThere,
 } from '@marketplace/entities/listing/model';
 import { Money, sumMoney } from '@marketplace/toolkit/money';
 
@@ -24,6 +26,8 @@ export interface BagItem extends BagLine {
   readonly listing: Listing;
   /** What people call the version, such as `Moss, M`. */
   readonly version?: string;
+  /** The seller asks for another price where it goes. */
+  readonly isPricedThere?: boolean;
 }
 
 export function lineId({
@@ -33,29 +37,38 @@ export function lineId({
   return variant ? `${listingId}#${variant}` : listingId;
 }
 
-/**
- * Lines whose listing or version is gone are left out.
- *
- * @param terms what somebody pays less, which the server takes off an order
- */
+/** What changes the price of a listing for somebody. */
+export interface BagTerms {
+  /** What they pay less, which the server takes off an order. */
+  readonly terms?: PriceTerms;
+  /** Where it goes, once they said so. Some sellers ask for another price there. */
+  readonly wish?: DeliveryWish;
+}
+
+/** Lines whose listing or version is gone are left out. */
 export function bagItems(
   lines: readonly BagLine[],
   listings: readonly Listing[],
-  terms?: PriceTerms,
+  { terms, wish }: BagTerms = {},
 ): BagItem[] {
-  const forThem = (listing: Listing): Listing =>
-    terms ? { ...listing, price: priceFor(listing.price, terms) } : listing;
+  const forThem = (usual: Listing, chosen: Listing): Listing => {
+    const price = wish ? priceThere(usual, wish, chosen.price) : chosen.price;
+    return { ...chosen, price: terms ? priceFor(price, terms) : price };
+  };
   return lines.flatMap((line) => {
     const listing = listings.find(({ id }) => id === line.listingId);
     if (!listing) return [];
+    const isPricedThere =
+      wish && priceThere(listing, wish).amount !== listing.price.amount;
     const item = {
       ...line,
+      ...(isPricedThere && { isPricedThere }),
       id: lineId(line),
       listing: atQuantity(listing, line.quantity),
     };
     const variants = listingVariants(listing);
     if (!variants.length) {
-      return [{ ...item, listing: forThem(item.listing) }];
+      return [{ ...item, listing: forThem(listing, item.listing) }];
     }
     // Whoever added it without one saw the first that is left.
     const variant = line.variant
@@ -68,7 +81,7 @@ export function bagItems(
             ...item,
             variant: variant.id,
             version,
-            listing: forThem(asVariant(item.listing, variant)),
+            listing: forThem(listing, asVariant(item.listing, variant)),
           },
         ]
       : [];

@@ -104,6 +104,30 @@ describe(CheckoutPage, () => {
     expect(screen.queryByText(problem)).toBeNull();
   });
 
+  it('asks for the price the seller wants in that country', async () => {
+    openPage({
+      listing: {
+        attributes: {
+          'ships-to': ['home | 0 | 1 | 3', 'europe | 0 | 4 | 8 | 25'],
+        },
+        location: { ...lamp().location, country: 'AT' },
+      },
+    });
+    await screen.findByText('Free');
+    expect(screen.queryByText('The price for this country')).toBeNull();
+
+    await fillInForm({
+      'Full name': 'Ada Field',
+      ...ADDRESS,
+      Country: 'Spain',
+    });
+
+    expect(
+      await screen.findByText('The price for this country'),
+    ).toBeInstanceOf(HTMLElement);
+    expect(screen.getAllByText('€50')).not.toHaveLength(0);
+  });
+
   it('sells to a guest, and shows them the way back to their order', async () => {
     const { api, bag } = openPage({ isGuest: true });
     api.onPost('markets/wheels/areas/purchase/guest-checkout', {

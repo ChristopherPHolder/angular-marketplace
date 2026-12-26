@@ -11,6 +11,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { NumberInput } from '@marketplace/design-system/number-input';
+import { Money } from '@marketplace/toolkit/money';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
 import { ListingDelivery } from '@marketplace/entities/listing/ui';
 import { PriceLabel } from '@marketplace/entities/price/ui';
@@ -147,6 +148,8 @@ const NEWS_LASTS = 7000;
 export class BuyBoxStacked {
   readonly options = input.required<BuyBoxOptions>();
   readonly listing = input.required<Listing>();
+  /** What one costs, whatever version somebody chose, and however many. */
+  readonly usual = input<Money>();
   /** Of all versions together: choosing another one doesn't sell anything. */
   readonly inStock = input(0);
   readonly way = input.required<BuyBoxWay | undefined>();

@@ -612,7 +612,10 @@ export function makeListings(
       const value = shownValue(attribute, about, apart);
       if (value !== undefined) attributes[attribute.name] ??= value;
     }
-    Object.assign(attributes, sendingOf(goods, sellers.indexOf(seller)));
+    Object.assign(
+      attributes,
+      sendingOf(goods, sellers.indexOf(seller), price.amount),
+    );
     // Only where people can see the condition do the rest have to agree with it.
     const saysCondition = definition.attributes.some(
       ({ name }) => name === 'condition',

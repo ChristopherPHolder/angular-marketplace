@@ -62,7 +62,7 @@ export const placeOrders = Effect.fn('placeOrders')(function* (
   const agreed = agreedIn(wish);
   const purchases = agreed
     ? [yield* findAgreed(market, buyer, agreed)]
-    : yield* findBag(market, wish.lines ?? []);
+    : yield* findBag(market, wish.lines ?? [], wish);
   if (purchases.some(({ sellerId }) => sellerId === buyer.sellerId)) {
     return yield* new Conflict({ message: 'You can’t buy from yourself' });
   }
@@ -93,7 +93,7 @@ export const placeGuestOrders = Effect.fn('placeGuestOrders')(function* (
     return yield* new NotSignedIn({ message: 'Sign in first' });
   }
   yield* checkWay(wish, configuration, { isGuest: true });
-  const purchases = yield* findBag(market, lines);
+  const purchases = yield* findBag(market, lines, wish);
   yield* checkSent(purchases, wish);
   const person = yield* market.data.create(
     'user',
@@ -182,13 +182,14 @@ const checkWay = Effect.fnUntraced(function* (
 const findBag = Effect.fnUntraced(function* (
   market: AreaMarket,
   asked: readonly BagLine[],
+  wish: CheckoutAnswers,
 ) {
   const lines = together(asked);
   const listings = (yield* market.data.find('listing', [
     ...new Set(lines.map(({ listingId }) => listingId)),
   ])) as unknown as readonly Listing[];
   const configuration = yield* market.configuration;
-  const items = bagItems(lines, listings);
+  const items = bagItems(lines, listings, { wish: wayOf(wish) });
   const isWrong =
     !items.length ||
     items.length < lines.length ||

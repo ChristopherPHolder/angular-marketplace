@@ -9,6 +9,9 @@
           <span>{{ line.version }}</span>
         }
         <span>{{ line.quantity | number }} × {{ line.price | money }}</span>
+        @if (line.isPricedThere) {
+          <span>{{ 'The price for this country' | text }}</span>
+        }
         @if (line.problem; as problem) {
           <span class="problem">
             <ds-icon name="warning" [size]="16" />

@@ -1,4 +1,4 @@
-import { deliveryCosts, isSentTo } from './delivery-costs';
+import { deliveryCosts, isSentTo, priceThere } from './delivery-costs';
 
 const euros = (amount: number) => ({ amount, currency: 'EUR' });
 
@@ -69,6 +69,29 @@ describe(isSentTo, () => {
       expect(isSentTo(listing, { mode, country })).toBe(expected);
     },
   );
+});
+
+describe(priceThere, () => {
+  const attributes = {
+    'ships-to': ['home | 4 | 1 | 3 | 70', 'neighbours | 9 | 2 | 5 | 90'],
+  };
+  const { listing } = line(100, attributes);
+
+  it.each([
+    ['DE', 'parcel', 100],
+    ['AT', 'parcel', 90],
+    ['AT', 'freight', 90],
+    ['AT', 'pickup', 100],
+    ['PT', 'parcel', 100],
+  ])('in %s as a %s is %d', (country, mode, expected) => {
+    expect(priceThere(listing, { mode, country })).toEqual(euros(expected));
+  });
+
+  it('moves a version or a dozen by the same share', () => {
+    const wish = { mode: 'parcel', country: 'AT' };
+
+    expect(priceThere(listing, wish, euros(33.33))).toEqual(euros(30));
+  });
 });
 
 function line(amount: number, attributes = {}, quantity = 1) {
