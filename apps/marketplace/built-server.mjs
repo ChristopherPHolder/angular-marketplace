@@ -18,6 +18,8 @@ export async function startServer() {
     env: { ...process.env, PORT: String(port), HOST: '127.0.0.1' },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
+  // Or it would run on after a test that stopped with an error.
+  process.once('exit', () => server.kill());
   await Promise.race([
     once(server.stdout, 'data'),
     once(server, 'exit').then(([code]) => {
