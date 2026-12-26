@@ -1,6 +1,7 @@
 :host {
   position: relative;
   display: flex;
+  align-items: center;
   gap: calc(var(--space) * 2);
   anchor-scope: --core-actions;
 }

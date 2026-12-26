@@ -4,18 +4,6 @@
  * with styles of its own for one of these wins, because its rules come later.
  */
 
-/* Buttons on a card wait for the mouse, where there is one. */
-@media (hover: hover) {
-  [data-on-pointing='show-buttons'] .buttons {
-    transition: opacity var(--motion);
-  }
-
-  /* Not hidden from the keyboard: the focus shows them too. */
-  [data-on-pointing='show-buttons']:not([data-pointing]) .buttons {
-    opacity: 0;
-  }
-}
-
 /*
  * The market's header sits inside the one of the frame, which is what sticks to
  * the top. Attributes twice, to win from what the frame says about itself.

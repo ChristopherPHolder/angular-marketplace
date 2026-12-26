@@ -196,7 +196,12 @@ export const blocks: AreaBlocks = {
     );
     return [...handled].flatMap(([action, link]) => {
       // Something that shows a part of a page, such as a dialog, is in a widget.
-      const { to, in: library = 'data-access', permission = 'manage' } = link;
+      const {
+        to,
+        in: library = 'data-access',
+        permission = 'manage',
+        toggles = false,
+      } = link;
       const found = domains.find(({ path }) => path === to);
       if (found.area !== area) return [];
       if (!has(`${to}/${library}`, camel(action))) return [];
@@ -205,8 +210,12 @@ export const blocks: AreaBlocks = {
         'signed-in': 'signedIn: true,',
         permission: `permission: '${permissionFor(area.name, found.domain.name, permission)}',`,
       }[accessTo(area, found.domain)];
+      // Something that is on or off, such as saving, also says which of both.
+      const loadState = toggles
+        ? `, loadState: ${load(`${to}/${library}`, `${camel(action)}State`)}`
+        : '';
       return [
-        `{ name: '${action}', module: '${to}', ${needs} load: ${load(`${to}/${library}`, camel(action))} }`,
+        `{ name: '${action}', module: '${to}', ${needs} load: ${load(`${to}/${library}`, camel(action))}${loadState} }`,
       ];
     });
   }

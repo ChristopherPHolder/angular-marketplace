@@ -17,7 +17,20 @@
           <entity-price-label summary class="amount" [price]="price" />
         }
 
-        <core-actions-menu [actions]="actions()" [params]="params()" />
+        <core-actions-menu [actions]="actions()" [params]="params()">
+          <core-action-toggle
+            name="saved.toggle"
+            icon="heart"
+            label="Save it for later"
+            [params]="params()"
+          />
+          <core-action-toggle
+            name="compare.toggle"
+            icon="compare"
+            label="Compare"
+            [params]="params()"
+          />
+        </core-actions-menu>
       </core-record-heading>
     </ng-template>
     <ng-template coreSlot="main" use="default">

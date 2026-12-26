@@ -49,3 +49,7 @@
     color-mix(in srgb, var(--color-surface) 92%, transparent) 55%
   );
 }
+/* The name is written where they would be. */
+entity-listing-card-picture {
+  --picture-dots: none;
+}

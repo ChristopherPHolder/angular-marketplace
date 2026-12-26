@@ -6,6 +6,7 @@
  */
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { startServer } from '../built-server.mjs';
 import { CHROME, openBrowser } from './browser.mjs';
 import { findProblems } from './find-problems.mjs';
@@ -47,6 +48,33 @@ describe(
         assert.deepEqual(problems, {});
       });
     }
+
+    // jsdom has no layout and no scrolling that could take the finger away.
+    test('turn the pictures of a card under a finger', async () => {
+      await browser.resize(390, 844);
+      await browser.open(`${server.origin}/solestead/search/results`);
+      const { x, y } = await browser.evaluate(`(() => {
+        const card = document.querySelector('entity-listing-card-picture');
+        card.scrollIntoView({ block: 'center' });
+        const { x, y, width, height } = card.getBoundingClientRect();
+        return { x: x + width - 20, y: y + height * 0.7 };
+      })()`);
+
+      const touch = (type, touchPoints = []) =>
+        browser.send('Input.dispatchTouchEvent', { type, touchPoints });
+      await touch('touchStart', [{ x, y }]);
+      for (let moved = 10; moved <= 100; moved += 10)
+        await touch('touchMove', [{ x: x - moved, y }]);
+      await touch('touchEnd');
+
+      const readPicture = () =>
+        browser.evaluate(
+          `document.querySelector('entity-listing-card-picture .track').style.getPropertyValue('--at')`,
+        );
+      for (let tries = 0; tries < 20 && (await readPicture()) !== '1'; tries++)
+        await sleep(50);
+      assert.equal(await readPicture(), '1');
+    });
   },
 );
 

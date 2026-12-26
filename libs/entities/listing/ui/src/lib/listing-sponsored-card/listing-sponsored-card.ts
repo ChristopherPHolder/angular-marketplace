@@ -15,7 +15,9 @@ import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
-import { ListingPicture } from '../listing-picture/listing-picture';
+import { Pointing } from '@marketplace/interactions/pointing-at-a-card';
+import { Swiping } from '@marketplace/interactions/swiping-a-card';
+import { ListingCardPicture } from '../listing-card-picture/listing-card-picture';
 
 /** Somebody paid for this place, and that is the first thing it says. */
 @Component({
@@ -23,7 +25,7 @@ import { ListingPicture } from '../listing-picture/listing-picture';
   imports: [
     Badge,
     CardLink,
-    ListingPicture,
+    ListingCardPicture,
     MarketLink,
     Opening,
     PriceLabel,
@@ -31,6 +33,10 @@ import { ListingPicture } from '../listing-picture/listing-picture';
   ],
   templateUrl: './listing-sponsored-card.html',
   styleUrl: './listing-sponsored-card.scss',
+  hostDirectives: [
+    Pointing,
+    { directive: Swiping, inputs: ['interactionSwiping'] },
+  ],
 })
 export class ListingSponsoredCard {
   readonly listing = input.required<Listing>();

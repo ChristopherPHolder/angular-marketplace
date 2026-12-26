@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { ActionParams, Actions } from '@marketplace/core/actions/util';
@@ -37,6 +37,19 @@ describe(provideActions, () => {
     expect(actions.isAvailable('compare.publish')).toBe(false);
   });
 
+  it('knows what is on, but only of somebody who is signed in', async () => {
+    const { actions, signIn, isSaved } = createActions();
+    const save = { name: 'saved.add', params: { listing: 'demo:1' } };
+    isSaved.set(true);
+    expect(actions.isOn(save)).toBe(false);
+
+    signIn();
+    await expect.poll(() => actions.isOn(save)).toBe(true);
+
+    isSaved.set(false);
+    expect(actions.isOn(save)).toBe(false);
+  });
+
   it('reports a failure and carries on', async () => {
     const { actions, reported } = createActions();
 
@@ -71,6 +84,7 @@ describe(provideActions, () => {
   function createActions() {
     const handled: string[] = [];
     const reported: string[] = [];
+    const isSaved = signal(false);
     const define = (name: string, module = 'discovery/compare') => ({
       name,
       module,
@@ -99,7 +113,11 @@ describe(provideActions, () => {
           },
         ]),
         provideActions([
-          { ...define('saved.add', 'discovery/saved'), signedIn: true },
+          {
+            ...define('saved.add', 'discovery/saved'),
+            signedIn: true,
+            loadState: async () => () => isSaved,
+          },
           define('offers.send', 'purchase/offers'),
         ]),
       ],
@@ -114,6 +132,7 @@ describe(provideActions, () => {
       router: TestBed.inject(Router),
       handled,
       reported,
+      isSaved,
       signIn: () =>
         TestBed.inject(Session).use({ id: '1', name: 'Ada', permissions: [] }),
     };

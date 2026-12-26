@@ -31,7 +31,6 @@ Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pr
 ## Looks
 
 - With one widget in a layout of two columns, the other half stays empty.
-- Pointing at a card lifts it or shows its second picture, only on the small cards. A video, buttons and swiping do nothing yet, although the studio offers them.
 
 ## Not tried
 

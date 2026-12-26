@@ -85,7 +85,7 @@ describe(ListingDetailsPage, () => {
         'offer.start',
         'message.start',
         'saved.toggle',
-        'compare.add',
+        'compare.toggle',
         'report.start',
       ],
     });

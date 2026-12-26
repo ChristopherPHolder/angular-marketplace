@@ -20,22 +20,11 @@
             link="listing/details"
           >
             <core-arrangement [label]="'Favourites' | text" small>
-              <div class="one" *coreEach="let listing of all">
-                <entity-listing-minimal-card
-                  [listing]="listing"
-                  [link]="'listing/details/' + listing.id"
-                />
-                <button
-                  type="button"
-                  dsButton
-                  size="small"
-                  variant="ghost"
-                  (click)="store.toggle(listing.id)"
-                >
-                  <ds-icon name="heart" [filled]="true" [size]="16" />
-                  {{ 'Let go' | text }}
-                </button>
-              </div>
+              <entity-listing-minimal-card
+                *coreEach="let listing of all"
+                [listing]="listing"
+                [link]="'listing/details/' + listing.id"
+              />
             </core-arrangement>
           </core-kind-ways>
         } @else {

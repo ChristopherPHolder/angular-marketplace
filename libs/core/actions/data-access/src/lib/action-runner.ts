@@ -2,14 +2,19 @@ import {
   EnvironmentInjector,
   InjectionToken,
   Service,
+  WritableSignal,
+  afterNextRender,
   inject,
   runInInjectionContext,
+  signal,
+  untracked,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   Action,
   ActionCheck,
   ActionDefinition,
+  ActionState,
   Actions,
   checkAction,
 } from '@marketplace/core/actions/util';
@@ -23,6 +28,8 @@ import { PendingAction } from './pending-action';
 export const ACTION_DEFINITIONS = new InjectionToken<
   readonly (readonly ActionDefinition[])[]
 >('ActionDefinitions');
+
+type State = WritableSignal<ReturnType<ActionState> | undefined>;
 
 @Service({ autoProvided: false })
 export class ActionRunner extends Actions {
@@ -40,8 +47,17 @@ export class ActionRunner extends Actions {
       .map((definition) => [definition.name, definition]),
   );
 
+  private readonly states = new Map<string, State>();
+
   isAvailable(name: string): boolean {
     return this.check(this.definitions.get(name)) !== 'unavailable';
+  }
+
+  isOn({ name, params = {} }: Action): boolean {
+    const definition = this.definitions.get(name);
+    if (!definition?.loadState || this.check(definition) !== 'ready')
+      return false;
+    return this.stateOf(name, definition.loadState)()?.(params) ?? false;
   }
 
   /** Never rejects. The handler tells people what happened, good or bad. */
@@ -64,6 +80,29 @@ export class ActionRunner extends Actions {
     } catch (error) {
       this.errors.report(error, `action ${name}`);
     }
+  }
+
+  /** Loaded when the first button asks, and after the page is there. */
+  private stateOf(name: string, load: () => Promise<ActionState>) {
+    const known = this.states.get(name);
+    if (known) return known;
+    const state: State = signal(undefined);
+    this.states.set(name, state);
+    // A template asks, and there nobody may start anything.
+    untracked(() =>
+      afterNextRender(
+        async () => {
+          try {
+            const read = await load();
+            state.set(runInInjectionContext(this.injector, read));
+          } catch (error) {
+            this.errors.report(error, `state of action ${name}`);
+          }
+        },
+        { injector: this.injector },
+      ),
+    );
+    return state;
   }
 
   private check(definition: ActionDefinition | undefined): ActionCheck {

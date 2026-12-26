@@ -9,5 +9,7 @@
 </ul>
 <span class="line">
   <strong class="figure">{{ order().total | money }}</strong>
-  <span class="muted">{{ '{count} items' | text: { count: count() } }}</span>
+  <span class="muted">{{
+    (count() === 1 ? '1 item' : '{count} items') | text: { count: count() }
+  }}</span>
 </span>

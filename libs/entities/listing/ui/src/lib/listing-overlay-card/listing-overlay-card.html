@@ -1,4 +1,8 @@
-<entity-listing-picture [listing]="listing()" ratio="4 / 5" />
+<entity-listing-card-picture
+  [listing]="listing()"
+  [buttons]="!!link()"
+  ratio="4 / 5"
+/>
 <div class="body">
   <div class="title">
     @if (link(); as path) {
