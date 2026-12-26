@@ -8,12 +8,13 @@ import { OnServer } from '@marketplace/core/sources/util';
 import { NotFound } from '@marketplace/server/http';
 import { de } from './de';
 import { es } from './es';
+import { forOne } from './for-one';
 import { Words, allWords } from './words';
 
 const OURS: Readonly<Record<string, Words>> = {
-  en: {},
-  de: allWords(de),
-  es: allWords(es),
+  en: forOne.en,
+  de: { ...allWords(de), ...forOne.de },
+  es: { ...allWords(es), ...forOne.es },
 };
 
 /** What a market says about its texts, and who else may know some. */

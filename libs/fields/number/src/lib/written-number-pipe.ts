@@ -27,8 +27,10 @@ export class WrittenNumberPipe implements PipeTransform {
     }
     if (format === 'count' && !number) return this.texts.text('None');
     const text = this.texts.number(number, { maximumFractionDigits: 3 });
-    return unit && as !== 'bare'
-      ? `${text}\u00a0${this.texts.text(unit)}`
-      : text;
+    if (!unit || as === 'bare') return text;
+    // There is a word for only one of some.
+    return number === 1
+      ? this.texts.amount(1, unit).replace(' ', '\u00a0')
+      : `${text}\u00a0${this.texts.text(unit)}`;
   }
 }
