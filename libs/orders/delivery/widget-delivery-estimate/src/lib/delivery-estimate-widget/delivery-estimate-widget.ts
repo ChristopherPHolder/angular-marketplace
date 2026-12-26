@@ -8,7 +8,7 @@ import {
 } from '../delivery-estimate-options';
 import { DeliveryEstimateView } from '../delivery-estimate-view/delivery-estimate-view';
 
-/** When the next parcel comes, and where it is until then. */
+/** When the next parcel comes, or that of the order on the page, and where it is until then. */
 @Component({
   selector: 'orders-delivery-estimate-widget',
   imports: [DeliveryEstimateView, WidgetFrame],
@@ -38,8 +38,10 @@ export class DeliveryEstimateWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(DeliveryStore);
   protected readonly options = readDeliveryEstimateOptions(this.widget.options);
+  private readonly orderId = this.widget.context['orderId'];
   protected readonly shipments = this.store.list(() => ({
     sort: '-sentAt',
+    filters: { ...(this.orderId && { orderId: this.orderId }) },
     pageSize: 1,
   }));
 }

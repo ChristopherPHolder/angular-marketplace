@@ -86,7 +86,7 @@ export type Translations = Readonly<
 export type Slots = Readonly<Record<string, readonly Section[]>>;
 
 export interface PageConfiguration {
-  /** The page template. */
+  /** The page template. Empty for a page whose parts stand below and beside each other. */
   readonly template: string;
   readonly options?: Options;
   readonly slots: Slots;

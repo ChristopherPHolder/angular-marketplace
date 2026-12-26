@@ -53,7 +53,7 @@ export function problemsOf(configuration: MarketConfiguration) {
     check('Page', name, plan.pages);
     // `personal/tabs` says which kind it means, `two-columns` leaves it to the page.
     const [template, kind = kindOf(name)] = page.template.split('/').reverse();
-    check(`Template of ${name}`, template, plan.layouts(kind));
+    if (template) check(`Template of ${name}`, template, plan.layouts(kind));
     checkSlots(page.slots);
   }
   for (const [name, choice] of Object.entries(configuration.interactions)) {

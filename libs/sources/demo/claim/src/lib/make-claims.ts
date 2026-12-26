@@ -38,13 +38,16 @@ export function makeClaims(
   demo: DemoStart,
   chance: Chance,
 ): readonly ClaimRecord[] {
-  const orders = demo.world.orders.filter(
-    ({ status }) => status !== 'placed' && status !== 'cancelled',
+  const orders = demo.world.orders.filter(({ status }) =>
+    ['shipped', 'delivered', 'returned'].includes(status),
   );
   return count(70, (number) => {
     const order = orders[(number * 3) % orders.length];
+    // Nobody knows yet what is wrong with what is still on its way.
     const [subject, description, reason, wish] =
-      PROBLEMS[number % PROBLEMS.length];
+      PROBLEMS[order.status === 'shipped' ? 0 : number % PROBLEMS.length];
+    const ordered =
+      (Date.parse(order.placedAt) - demo.firstDay.getTime()) / 86_400_000;
     const status = chance.weighted({
       open: 2,
       'waiting-for-seller': 3,
@@ -73,7 +76,10 @@ export function makeClaims(
         ? 'The buyer gets the money back and sends it back within a week.'
         : undefined,
       openedAt: demo.at(
-        isDecided ? -chance.between(8, 90) : -chance.between(0, 6),
+        Math.max(
+          ordered * 0.6,
+          isDecided ? -chance.between(8, 90) : -chance.between(0, 6),
+        ),
       ),
       answerBy: demo.at(isDecided ? -5 : chance.between(-1, 5)),
     };
