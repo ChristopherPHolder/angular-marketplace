@@ -5,7 +5,10 @@ import {
   HttpApiEndpoint,
   HttpApiGroup,
 } from 'effect/http-api';
-import { ORDER_DELIVERY_MODE_OPTIONS } from '@marketplace/entities/order/model';
+import {
+  ORDER_DELIVERY_MODE_OPTIONS,
+  type Order,
+} from '@marketplace/entities/order/model';
 import { PAYMENT_METHOD_OPTIONS } from '@marketplace/entities/payment/model';
 import type {
   CheckoutAnswer,
@@ -37,6 +40,7 @@ import {
   whenSignedIn,
 } from '@marketplace/server/session';
 import { makeGuestOrders } from './guest-orders';
+import { payOrder } from './pay-order';
 import { placeGuestOrders, placeOrders } from './place-orders';
 
 const words = (most: number) => textUpTo(most).check(Schema.isPattern(/\S/));
@@ -86,6 +90,12 @@ const CheckoutApi = HttpApi.make('checkout').add(
         success: answerOf<CheckoutAnswer>(),
         error: refusals,
       }).annotate(Access, whenSignedIn),
+      HttpApiEndpoint.post('payOrder', '/order-payments', {
+        params: inMarket,
+        payload: Schema.Struct({ orderId: sourceId, method: answers.method }),
+        success: answerOf<Order>(),
+        error: refusals,
+      }).annotate(Access, whenSignedIn),
       HttpApiEndpoint.post('payAsGuest', '/guest-checkout', {
         params: inMarket,
         payload: Schema.Struct({
@@ -133,6 +143,18 @@ const handlers = HttpApiBuilder.group(
             Effect.uninterruptible(placeOrders(market, buyer, payload)),
           );
           return { orders };
+        }),
+      )
+      .handle(
+        'payOrder',
+        Effect.fnUntraced(function* ({ payload }) {
+          const buyer = yield* signedIn;
+          const market = yield* CurrentAreaMarket;
+          const turn = yield* turnIn(market);
+          // Two clicks must not pay twice.
+          return yield* turn.withPermit(
+            Effect.uninterruptible(payOrder(market, buyer, payload)),
+          );
         }),
       )
       .handle(

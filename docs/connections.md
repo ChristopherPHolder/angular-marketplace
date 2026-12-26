@@ -215,7 +215,7 @@ How many parts depend on these, directly or through others. The app depends on a
 | `core/kinds/ui`               |          1,017 |
 | `core/reporting/ui`           |            891 |
 | `entities/listing/ui`         |            183 |
-| `entities/order/data-access`  |            265 |
+| `entities/order/data-access`  |            266 |
 | `purchase/bag/data-access`    |              9 |
 | `listing/reviews/data-access` |              5 |
 

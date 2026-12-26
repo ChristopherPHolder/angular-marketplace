@@ -347,7 +347,7 @@ export const domains: readonly Domain[] = [
     manage: 'purchase.checkout.manage',
     isAlwaysOn: false,
     uses: ['purchase/payments', 'purchase/taxes'],
-    pages: ['checkout', 'guest-order', 'confirmation'],
+    pages: ['checkout', 'pay-an-order', 'guest-order', 'confirmation'],
   },
   {
     module: 'purchase/payments',

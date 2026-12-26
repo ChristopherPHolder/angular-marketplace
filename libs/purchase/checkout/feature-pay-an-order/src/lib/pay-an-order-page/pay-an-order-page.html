@@ -1,0 +1,65 @@
+<core-page-layout page="purchase/checkout/pay-an-order">
+  @if (order.hasValue()) {
+    @let shown = order.value();
+
+    @if (shown.status === 'placed') {
+      <ng-template coreSlot="main">
+        <core-page-heading
+          heading="Pay an order"
+          intro="Pay it, and the seller starts right away."
+        />
+        @if (paying.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        @if (schema(); as schema) {
+          <core-schema-form
+            [schema]="schema"
+            submitLabel="Pay now"
+            busyLabel="One moment…"
+            [busy]="paying.isBusy()"
+            (submitted)="pay($event)"
+          />
+        } @else {
+          <p>
+            {{
+              'This market takes bank transfers only. Your order waits until the money is here.'
+                | text
+            }}
+          </p>
+        }
+      </ng-template>
+      <ng-template coreSlot="side">
+        <div class="order">
+          <h2>{{ 'Order {number}' | text: { number: shown.number } }}</h2>
+          <entity-order-inside [order]="shown" />
+          <entity-order-sums [order]="shown" />
+        </div>
+      </ng-template>
+    } @else {
+      <ng-template coreSlot="main" use="alone">
+        <ds-empty-state
+          [icon]="shown.status === 'cancelled' ? 'close' : 'check'"
+          [heading]="
+            (shown.status === 'cancelled'
+              ? 'This order can’t be paid any more'
+              : 'This is paid already'
+            ) | text
+          "
+          [level]="1"
+        >
+          <a dsButton [coreMarketLink]="'orders/history/order/' + shown.id">{{
+            'See the order' | text
+          }}</a>
+        </ds-empty-state>
+      </ng-template>
+    }
+  } @else if (order.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="order.error()" (retry)="order.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="main">
+      <ds-loading-state like="form" [count]="2" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

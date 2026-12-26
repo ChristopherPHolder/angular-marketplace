@@ -9,28 +9,22 @@ import { provideAddressRepositoryFake } from '@marketplace/entities/address/test
 import { provideBidRepositoryFake } from '@marketplace/entities/bid/testing';
 import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
 import {
-  OrderRepositoryFake,
+  orderMother,
   provideOrderRepositoryFake,
 } from '@marketplace/entities/order/testing';
 import { providePaymentRepositoryFake } from '@marketplace/entities/payment/testing';
 import { CheckoutStore } from './checkout-store';
 
 describe(CheckoutStore, () => {
-  it('sends what somebody filled in, and says so', async () => {
+  it('pays an order that waited, and says so', async () => {
     const { store, api } = createStore();
+    const path = 'markets/wheels/areas/purchase/order-payments';
+    const wish = { orderId: 'demo:8', method: 'card' } as const;
+    api.onPost(path, orderMother.build({ id: 'demo:8', status: 'paid' }));
 
-    await store.send('checkout', { note: 'Tuesday, please' }, 'demo:7');
+    await store.payOrder(wish);
 
-    expect(api.writes).toMatchObject([
-      {
-        path: 'markets/wheels/requests',
-        body: {
-          kind: 'purchase/checkout/checkout',
-          about: 'demo:7',
-          answers: { note: 'Tuesday, please' },
-        },
-      },
-    ]);
+    expect(api.writes).toMatchObject([{ path, body: wish }]);
     expect(TestBed.inject(Notifications).open()).toMatchObject([
       { topic: 'order.placed' },
     ]);
@@ -51,7 +45,6 @@ describe(CheckoutStore, () => {
     return {
       store: TestBed.inject(CheckoutStore),
       api: TestBed.inject(ApiClientFake),
-      orderFake: TestBed.inject(OrderRepositoryFake),
     };
   }
 });

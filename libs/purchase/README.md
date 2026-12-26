@@ -22,6 +22,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `checkout/data-access`: Commit and pay (checkout). Loads, keeps and changes it.
 - `checkout/feature-checkout`: Commit and pay (checkout). The "checkout" page.
 - `checkout/feature-guest-order`: Commit and pay (checkout). The "guest order" page.
+- `checkout/feature-pay-an-order`: Commit and pay (checkout). The "pay an order" page.
 - `checkout/feature-shell`: Commit and pay (checkout). The routes.
 - `checkout/testing`: Commit and pay (checkout). Fakes and sample data for tests.
 - `checkout/util`: Commit and pay (checkout). Types and plain functions.

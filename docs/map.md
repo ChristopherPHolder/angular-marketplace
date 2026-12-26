@@ -69,7 +69,7 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | [`discovery`](#discovery)                                   | Buying               |      10 |        16 |        27 |         1 |        68 |         50 |
 | [`search`](#search)                                         | Buying               |      11 |        13 |        29 |         1 |        59 |         53 |
 | [`listing`](#listing)                                       | Buying               |      12 |        14 |        34 |         1 |        70 |         86 |
-| [`purchase`](#purchase)                                     | Buying               |      12 |        20 |        22 |         1 |        63 |         45 |
+| [`purchase`](#purchase)                                     | Buying               |      12 |        21 |        22 |         1 |        64 |         46 |
 | [`orders`](#orders)                                         | Buying               |      11 |        20 |        12 |         1 |        78 |         92 |
 | [`selling`](#selling)                                       | Selling              |      14 |        29 |        17 |        16 |       104 |        108 |
 | [`insights`](#insights)                                     | Selling              |      13 |        22 |        17 |         1 |        46 |         16 |
@@ -150,11 +150,11 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | Toolkit                                                     |                      |         |           |           |         1 |        14 |          0 |
 | Shell                                                       |                      |         |           |           |         1 |        11 |         13 |
 | Server                                                      |                      |         |           |           |         1 |        36 |          0 |
-| **Total**                                                   |                      | **854** | **3,072** | **1,771** |   **310** | **3,541** |  **2,008** |
+| **Total**                                                   |                      | **854** | **3,073** | **1,771** |   **310** | **3,542** |  **2,009** |
 
 | Type           | Parts | Holds                                                          |
 | -------------- | ----: | -------------------------------------------------------------- |
-| `feature`      |   204 | A page opened by a route, or a few that always change together |
+| `feature`      |   205 | A page opened by a route, or a few that always change together |
 | `widget`       |   430 | A self-contained piece that a layout can place on any page     |
 | `ui`           |   389 | Presentational components                                      |
 | `data-access`  |   978 | State and API calls                                            |
@@ -229,20 +229,20 @@ Decide whether this is the one. The frame around whatever is sold. What only som
 
 Commit and pay. A market chooses how things are sold: at a fixed price, by offer, at auction or with a deposit. Its layout then places the matching widget.
 
-| Domain          | What it is for                               | Pages                                 | Widgets                                           |
-| --------------- | -------------------------------------------- | ------------------------------------- | ------------------------------------------------- |
-| `bag`           | What somebody is about to buy.               | bag                                   | buy box, bag summary, bag button, saved for later |
-| `offers`        | Agreeing on a price.                         | make an offer, offer, my offers       | offer button, offer status                        |
-| `auctions`      | Bidding until the time is up.                | auction, my bids                      | bid box, countdown, bid history                   |
-| `checkout`      | From a full bag to a paid order.             | checkout, guest order, confirmation   | order summary, express checkout                   |
-| `payments`      | How somebody pays.                           | payment methods, add a payment method | deposit, installment picker                       |
-| `vouchers`      | Codes that make something cheaper.           | vouchers                              | voucher field, voucher banner                     |
-| `gift-cards`    | Money to give away.                          | buy a gift card, redeem a gift card   | gift card balance                                 |
-| `reservations`  | Holding something for a while.               | reserve, my reservations              | reserve button                                    |
-| `subscriptions` | What comes again by itself.                  | subscriptions, subscription           | subscribe and save                                |
-| `escrow`        | Money that waits until both sides are happy. | escrow status                         | escrow explainer                                  |
-| `contracts`     | What both sides put in writing.              | sales contract                        | contract status                                   |
-| `taxes`         | What the state gets.                         |                                       | tax estimate, import duties                       |
+| Domain          | What it is for                               | Pages                                             | Widgets                                           |
+| --------------- | -------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
+| `bag`           | What somebody is about to buy.               | bag                                               | buy box, bag summary, bag button, saved for later |
+| `offers`        | Agreeing on a price.                         | make an offer, offer, my offers                   | offer button, offer status                        |
+| `auctions`      | Bidding until the time is up.                | auction, my bids                                  | bid box, countdown, bid history                   |
+| `checkout`      | From a full bag to a paid order.             | checkout, pay an order, guest order, confirmation | order summary, express checkout                   |
+| `payments`      | How somebody pays.                           | payment methods, add a payment method             | deposit, installment picker                       |
+| `vouchers`      | Codes that make something cheaper.           | vouchers                                          | voucher field, voucher banner                     |
+| `gift-cards`    | Money to give away.                          | buy a gift card, redeem a gift card               | gift card balance                                 |
+| `reservations`  | Holding something for a while.               | reserve, my reservations                          | reserve button                                    |
+| `subscriptions` | What comes again by itself.                  | subscriptions, subscription                       | subscribe and save                                |
+| `escrow`        | Money that waits until both sides are happy. | escrow status                                     | escrow explainer                                  |
+| `contracts`     | What both sides put in writing.              | sales contract                                    | contract status                                   |
+| `taxes`         | What the state gets.                         |                                                   | tax estimate, import duties                       |
 
 ### Orders
 

@@ -1,5 +1,6 @@
 import type { CheckoutRules } from '@marketplace/core/configuration/util';
 import type { FormValues } from '@marketplace/core/forms/util';
+import { paymentsFor } from '@marketplace/core/selling/util';
 import {
   ORDER_DELIVERY_MODE_OPTIONS,
   Order,
@@ -49,6 +50,12 @@ export interface CheckoutAnswer {
   readonly orders: readonly Order[];
 }
 
+/** For an order that is there already, and waits for its money. */
+export interface OrderPaymentWish {
+  readonly orderId: string;
+  readonly method: PaymentMethod;
+}
+
 /** Whoever buys without an account. The address is only for this order. */
 export interface Guest {
   readonly name: string;
@@ -78,6 +85,15 @@ export const isPaidAtOnce = (method: PaymentMethod): boolean =>
 /** Forms and markets name a way to pay the way people read it, such as `Bank transfer`. */
 export const methodNamed = (label: unknown): PaymentMethod =>
   PAYMENT_METHOD_OPTIONS.find((one) => one.label === label)?.value ?? 'card';
+
+export const labelOf = (method: PaymentMethod): string | undefined =>
+  PAYMENT_METHOD_OPTIONS.find(({ value }) => value === method)?.label;
+
+/** For an order that waits for a transfer: the ways that don't make it wait again. */
+export const waysToPayNow = (rules: CheckoutRules = {}) =>
+  paymentsFor(rules, { isGuest: false }).filter(({ value }) =>
+    isPaidAtOnce(methodNamed(value)),
+  );
 
 /** Those a seller has to know about, and an order has no field for. */
 const FOR_THE_SELLER: Readonly<Record<string, string>> = {

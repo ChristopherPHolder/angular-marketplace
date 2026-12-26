@@ -112,6 +112,7 @@ export const purchase: Words = {
   'Open an account': 'Konto eröffnen',
   'Open an order to see this': 'Öffnen Sie eine Bestellung, um das zu sehen',
   'Pay a deposit': 'Anzahlung leisten',
+  'Pay an order': 'Bestellung bezahlen',
   'Pay as a guest': 'Als Gast bezahlen',
   'Pay in parts': 'In Raten zahlen',
   'Pay it back': 'Zurückzahlen',
@@ -168,6 +169,8 @@ export const purchase: Words = {
   'Ten percent off your first order': 'Zehn Prozent auf Ihre erste Bestellung',
   'Thank you. Here you see how far your order is.':
     'Vielen Dank. Hier sehen Sie, wie weit Ihre Bestellung ist.',
+  'Thank you. The seller has your money and starts right away.':
+    'Vielen Dank. Der Verkäufer hat Ihr Geld und fängt gleich an.',
   'Thank you. We sent the confirmation to your e-mail address.':
     'Danke. Die Bestätigung ist an Ihre E-Mail-Adresse unterwegs.',
   'Thank you. Your order is in, and the seller knows.':
@@ -216,11 +219,15 @@ export const purchase: Words = {
   'This is paid already': 'Das ist schon bezahlt',
   'This is sold out': 'Das ist ausverkauft',
   'This market has no such payment': 'So kann man hier nicht zahlen',
+  'This market takes bank transfers only. Your order waits until the money is here.':
+    'Dieser Marktplatz nimmt nur Überweisungen an. Ihre Bestellung wartet, bis das Geld da ist.',
   'This one has no end': 'Diese Auktion hat kein Ende',
   'This one is sold in another way': 'Das wird auf andere Weise verkauft',
   'This one isn’t sold at an auction': 'Das wird nicht versteigert',
   'A few short steps, and it is yours.':
     'Wenige kurze Schritte, und es gehört Ihnen.',
+  'This order can’t be paid any more':
+    'Diese Bestellung kann nicht mehr bezahlt werden',
   'Time to bid': 'Zeit zum Bieten',
   'Two percent on top': 'Zwei Prozent Aufschlag',
   'Type it in at the checkout. What is left stays on the card.':
@@ -307,7 +314,6 @@ export const purchase: Words = {
   'Your offer': 'Ihr Angebot',
   'Your offer is on its way. The seller has two days to answer.':
     'Ihr Preisvorschlag ist unterwegs. Der Anbieter hat zwei Tage Zeit für die Antwort.',
-  'Your order is in. Thank you!': 'Ihre Bestellung ist da. Danke!',
   'a month': 'im Monat',
   'each time': 'pro Lieferung',
   orders: 'Bestellungen',

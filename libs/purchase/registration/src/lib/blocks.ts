@@ -128,6 +128,13 @@ export const blocks: AreaBlocks = {
       kind: 'checkout',
     },
     {
+      name: 'purchase/checkout/pay-an-order',
+      label: 'Pay an order',
+      module: 'purchase/checkout',
+      path: 'purchase/checkout/pay-an-order',
+      kind: 'checkout',
+    },
+    {
       name: 'purchase/checkout/guest-order',
       label: 'Guest order',
       module: 'purchase/checkout',

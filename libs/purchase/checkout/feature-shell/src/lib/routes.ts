@@ -27,6 +27,16 @@ export const routes = pagesOf(
     },
     {
       page: 'own',
+      name: 'pay-an-order',
+      title: 'Pay an order',
+      needsId: true,
+      signedIn: true,
+      load: async () =>
+        (await import('@marketplace/purchase/checkout/feature-pay-an-order'))
+          .PayAnOrderPage,
+    },
+    {
+      page: 'own',
       name: 'guest-order',
       title: 'Your order',
       load: async () =>
