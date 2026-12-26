@@ -97,7 +97,11 @@ export async function createPluginServer(
   const market: AreaMarket = {
     name: settings.market,
     configuration: Effect.succeed(settings),
-    data: itemsOf(items, services, tellListeners),
+    data: {
+      ...itemsOf(items, services, tellListeners),
+      ask: (kind, changes, by) =>
+        Effect.map(ask({ kind, changes, by }), (asked) => asked ?? {}),
+    },
     people: {
       companies,
       find: (id) =>
@@ -265,7 +269,7 @@ function itemsOf(
   start: NonNullable<PluginServerOptions['items']>,
   services: NonNullable<PluginServerOptions['services']>,
   tell: (change: MarketChange) => Effect.Effect<void>,
-): AreaMarket['data'] {
+): Omit<AreaMarket['data'], 'ask'> {
   const items = new Map<string, readonly Item[]>(
     Object.entries(start) as [string, readonly Item[]][],
   );

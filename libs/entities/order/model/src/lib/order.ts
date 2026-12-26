@@ -4,8 +4,13 @@ import type { OrderDeliveryMode, OrderStatus } from './order-options';
 
 export interface OrderLine {
   readonly listingId: string;
+  /** With its version, so nobody packs the wrong size: `Comet 3, Moss, M`. */
   readonly listingName: string;
   readonly quantity: number;
+  /** Id of the size, colour or version, for a listing that has some. */
+  readonly variant?: string;
+  /** What people call that, such as `Moss, M`. */
+  readonly version?: string;
   readonly price: Money;
   readonly picture?: Picture;
 }

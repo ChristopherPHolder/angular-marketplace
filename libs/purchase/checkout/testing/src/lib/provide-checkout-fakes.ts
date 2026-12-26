@@ -6,6 +6,7 @@ import {
 } from '@angular/core';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { provideNoLayouts } from '@marketplace/core/layout/testing';
+import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import { Address } from '@marketplace/entities/address/model';
@@ -54,6 +55,7 @@ export function provideCheckoutFakes(
     provideTrackerFake(),
     provideWidgetRegistryFake(),
     provideNoLayouts(),
+    provideBrowserStorageFake(),
     provideOrderRepositoryFake(),
     provideAddressRepositoryFake(),
     provideListingRepositoryFake(),

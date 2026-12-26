@@ -11,7 +11,7 @@ export interface FormFlowSettings {
   /** What is there already, such as the thing somebody changes. */
   readonly start?: () => FormValues;
   /** What to say when sending fails. The answers are still there then. */
-  readonly problem?: string;
+  readonly problem?: string | ((error: unknown) => string);
 }
 
 /**

@@ -25,6 +25,7 @@ const addresses = [
     street: '3 Ferry Quay',
     postalCode: '30150',
     city: 'Port Alder',
+    country: 'AT',
     phone: undefined,
   }),
   addressMother.build({
@@ -46,6 +47,7 @@ describe(AddressPickerWidget, () => {
       streetNumber: '3 Ferry Quay',
       postalCode: '30150',
       city: 'Port Alder',
+      country: 'AT',
       phone: '',
     });
   });

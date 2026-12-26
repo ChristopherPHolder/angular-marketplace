@@ -1,14 +1,10 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import {
-  BagStore,
-  bagItems,
-  bagTotal,
-} from '@marketplace/purchase/bag/data-access';
+import { BagStore } from '@marketplace/purchase/bag/data-access';
 import { BagSummaryDrawer } from '../bag-summary-drawer/bag-summary-drawer';
 import {
   BagSummaryOptions,
@@ -49,11 +45,8 @@ export class BagSummaryWidget {
   protected readonly store = inject(BagStore);
   protected readonly design = this.widget.design ?? 'panel';
   protected readonly options = readBagSummaryOptions(this.widget.options);
-  protected readonly listings = this.store.listings();
-  protected readonly items = computed(() =>
-    this.listings.hasValue()
-      ? bagItems(this.store.lines(), this.listings.value() ?? [])
-      : [],
-  );
-  protected readonly total = computed(() => bagTotal(this.items()));
+  private readonly bag = this.store.contents();
+  protected readonly listings = this.bag.listings;
+  protected readonly items = this.bag.items;
+  protected readonly total = this.bag.total;
 }

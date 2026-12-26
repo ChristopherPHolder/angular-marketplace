@@ -3,7 +3,7 @@ import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Link } from '@marketplace/design-system/link';
-import { BagItem } from '@marketplace/purchase/bag/data-access';
+import { BagItem } from '@marketplace/purchase/bag/util';
 import { Money } from '@marketplace/toolkit/money';
 import { BagSummaryLines } from '../bag-summary-lines/bag-summary-lines';
 import { BagSummaryOptions } from '../bag-summary-options';

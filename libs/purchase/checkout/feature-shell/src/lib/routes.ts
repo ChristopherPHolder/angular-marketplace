@@ -18,6 +18,7 @@ export const routes = pagesOf(
       page: 'own',
       name: 'checkout',
       title: 'Checkout',
+      signedIn: true,
       load: async () =>
         (await import('@marketplace/purchase/checkout/feature-checkout'))
           .CheckoutPage,

@@ -3,7 +3,6 @@ import { wordsOfBlocks, countWords } from '@marketplace/core/editor/util';
 import type { Article } from '@marketplace/entities/article/model';
 import type { Bid } from '@marketplace/entities/bid/model';
 import { Guide, GUIDE_KIND } from '@marketplace/entities/guide/model';
-import { Offer, amountOnTheTable } from '@marketplace/entities/offer/model';
 import { Order, ORDER_KIND } from '@marketplace/entities/order/model';
 import { Payment, PAYMENT_KIND } from '@marketplace/entities/payment/model';
 import { Item } from '@marketplace/server/http';
@@ -14,7 +13,7 @@ const AT_ONCE = { concurrency: 'unbounded' } as const;
 
 /**
  * What happens by itself once an order, parcel or article moves on: money goes
- * back, fewer are left, a lot costs what was bid last, a label waits for the seller, a guide says what its article says. In a real market
+ * back, a lot costs what was bid last, a label waits for the seller, a guide says what its article says. In a real market
  * the systems behind us do most of this, and this file goes away.
  *
  * @returns what changed because of it, so people hear about that as well
@@ -24,7 +23,6 @@ export const followUp = Effect.fn('followUp')(function* (change: EntityChange) {
   // Every word counts here, not only the status.
   if (kind === 'article') return yield* afterArticle(change);
   if (kind === 'bid' && !before) return yield* afterBid(change);
-  if (kind === 'order' && !before) return yield* afterSale(change);
   if (item['status'] === before?.['status']) return NOTHING;
   if (kind === 'order') return yield* afterOrder(change);
   if (kind === 'shipment') return yield* afterShipment(change);
@@ -62,58 +60,6 @@ const afterBid = Effect.fnUntraced(function* (change: EntityChange) {
     bids: Math.max(Number(before['bids'] ?? 0) + 1, length),
   });
   return [{ ...change, kind: 'listing', item, before }];
-});
-
-/**
- * Fewer are left. The last one stays: one can also mean that nobody counts
- * them, such as the seats of a course.
- */
-const afterSale = Effect.fnUntraced(function* (change: EntityChange) {
-  const { data } = change.market;
-  const { lines = [] } = change.item as Item & Partial<Order>;
-  const changes: EntityChange[] = [];
-  for (const { listingId, quantity } of lines) {
-    const [before] = yield* data.find('listing', [listingId]);
-    const left = Number(before?.['quantity'] ?? 0);
-    if (!before || left <= 1) continue;
-    const item = yield* data.change('listing', listingId, {
-      quantity: Math.max(1, left - quantity),
-    });
-    changes.push({ ...change, kind: 'listing', item, before });
-  }
-  return [...changes, ...(yield* payOffers(change))];
-});
-
-/** Whoever pays what both agreed on, doesn't have to do it again. */
-const payOffers = Effect.fnUntraced(function* (change: EntityChange) {
-  const { data } = change.market;
-  const { buyerId, lines = [] } = change.item as Item & Partial<Order>;
-  const found = yield* Effect.forEach(
-    lines,
-    ({ listingId, price }) => {
-      const filters = {
-        listingId,
-        buyerId: String(buyerId),
-        status: 'accepted',
-      };
-      return Effect.map(data.all('offer', { filters }), (offers) =>
-        offers.filter(
-          (offer) =>
-            amountOnTheTable(offer as Item & Offer).amount === price?.amount,
-        ),
-      );
-    },
-    AT_ONCE,
-  );
-  const paid = yield* Effect.forEach(
-    found.flat(),
-    (offer) => move(change, 'offer', offer, 'paid'),
-    AT_ONCE,
-  );
-  const isAgreed = found.length > 0 && found.every(({ length }) => length > 0);
-  return isAgreed
-    ? [...paid, yield* move(change, 'order', change.item, 'paid')]
-    : paid;
 });
 
 const afterOrder = (change: EntityChange) => {

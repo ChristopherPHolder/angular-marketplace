@@ -118,7 +118,7 @@ export abstract class DomainStore {
     return `${this.inMarket()}/settings/${this.domain}/${page}`;
   }
 
-  private inMarket(): string {
+  protected inMarket(): string {
     return `markets/${this.marketStore.configuration().market}`;
   }
 }

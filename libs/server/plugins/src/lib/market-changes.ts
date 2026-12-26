@@ -4,10 +4,10 @@ import { AreaMarket, MarketChange, MarketWish } from './area-market';
 
 export interface HearOptions {
   /**
-   * One change after the other, for whoever would get in their own way. Usually
-   * nobody waits for the one before.
+   * Whoever made the change waits for it, because what follows can't wait: the
+   * next one must not find what was just sold.
    */
-  readonly oneByOne?: boolean;
+  readonly atOnce?: boolean;
 }
 
 /** Hears about every change in every market. */
@@ -25,8 +25,8 @@ export class MarketChanges extends Context.Service<
 >()('marketplace/server/plugins/MarketChanges') {}
 
 /**
- * Hears about every change in every market, after it was stored. Nobody waits
- * for the listener, and nothing breaks when it fails. What it changes itself
+ * Hears about every change in every market, after it was stored. Usually nobody
+ * waits for the listener, and nothing breaks when it fails. What it changes itself
  * is heard as well, so it needs an end: after a few in a row nobody hears it.
  */
 export const onChanges = <E, R>(

@@ -54,7 +54,6 @@ for (const address of [
   '/encore-row/discovery/events',
   '/solestead/discovery/compare',
   '/solestead/purchase/bag',
-  '/solestead/purchase/checkout',
   '/solestead/search/query',
 ]) {
   test(`${address} is the same for every device, so one copy serves all`, async () => {

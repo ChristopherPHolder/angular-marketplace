@@ -4,7 +4,7 @@ import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { NumberInput } from '@marketplace/design-system/number-input';
 import { ListingRow } from '@marketplace/entities/listing/ui';
-import { BagItem } from '@marketplace/purchase/bag/data-access';
+import { BagItem } from '@marketplace/purchase/bag/util';
 
 /** One line for each thing, with how many of it. */
 @Component({

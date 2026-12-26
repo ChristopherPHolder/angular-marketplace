@@ -46,7 +46,8 @@ export class OrderPageLine {
   );
 
   protected run(name: 'bag.add' | 'review.write'): void {
-    const { listingId } = this.line();
-    void this.actions.run({ name, params: { listingId } });
+    const { listingId, variant } = this.line();
+    const params = { listingId, ...(variant && { variant }) };
+    void this.actions.run({ name, params });
   }
 }

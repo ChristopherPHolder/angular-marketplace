@@ -174,12 +174,14 @@ export interface NotificationRule {
 export interface ListingType {
   readonly label: string;
   readonly attributes: readonly AttributeDefinition[];
+  /** Nobody counts how many are left, such as the seats of an online course. */
+  readonly endless?: boolean;
   /** What only listings of this kind show on their page, next to what the market put there. */
   readonly slots?: Slots;
 }
 
 /** Something people own and buy for, such as their bike. */
-export interface OwnedKind extends Omit<ListingType, 'slots'> {
+export interface OwnedKind extends Omit<ListingType, 'slots' | 'endless'> {
   /**
    * The kinds of listing it is compared with, such as `tyre`. Missing means all
    * of them. Both are compared by the questions that have the same name.

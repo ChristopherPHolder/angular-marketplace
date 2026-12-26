@@ -11,6 +11,7 @@ const lamp = {
   status: 'live',
   quantity: 1,
   price: euros(80),
+  attributes: {},
 };
 const order = {
   id: 'demo:1',
@@ -42,11 +43,18 @@ const openServer = (items: Readonly<Record<string, readonly Item[]>>) =>
 
 describe('trade routes', () => {
   describe('what is left', () => {
-    async function openShop(quantity = 1) {
-      const server = await openServer({
-        listing: [{ ...lamp, quantity }],
-        order: [],
-        seller: [seller],
+    async function openShop(quantity = 1, more = {}) {
+      const server = await createPluginServer(sellingServer, {
+        items: {
+          listing: [{ ...lamp, quantity, ...more } as Item],
+          order: [],
+          seller: [seller],
+        },
+        configuration: {
+          catalog: {
+            course: { label: 'Course', endless: true, attributes: [] },
+          },
+        },
       });
       const { data, told, run } = server;
       const stock = async () => {
@@ -91,6 +99,34 @@ describe('trade routes', () => {
       ]);
 
       await expect.poll(stock).toEqual(['live', 3]);
+    });
+
+    it('counts each version for itself', async () => {
+      const { data, run, stock } = await openShop(9, {
+        attributes: { variants: ['Size=M | 1', 'Size=L | 4 | 2 | 35'] },
+      });
+      const line = { listingId: 'demo:lamp', quantity: 3, variant: 'l' };
+
+      const { id } = await run(
+        data.create('order', { ...order, lines: [line] }, {}),
+      );
+
+      expect(await stock()).toEqual(['live', 2]);
+      const { attributes } = await run(data.findOne('listing', 'demo:lamp'));
+      expect(attributes).toEqual({
+        variants: ['Size=M | 1', 'Size=L | 1 | 2 | 35'],
+      });
+
+      await run(data.change('order', id, { status: 'cancelled' }, {}));
+      expect(await stock()).toEqual(['live', 5]);
+    });
+
+    it('never runs out of a course', async () => {
+      const { data, run, stock } = await openShop(1, { type: 'course' });
+
+      await run(data.create('order', order, {}));
+
+      expect(await stock()).toEqual(['live', 1]);
     });
   });
 

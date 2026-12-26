@@ -109,11 +109,13 @@ const answersOf = ({
   street,
   postalCode,
   city,
+  country,
   phone = '',
 }: Address): FormValues => ({
   fullName: recipient,
   streetNumber: street,
   postalCode,
   city,
+  country,
   phone,
 });

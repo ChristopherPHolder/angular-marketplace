@@ -28,9 +28,9 @@ export type HearChange<E = unknown, R = never> = (
 export interface ListenOptions {
   /**
    * `at-once`: before whoever made the change gets an answer, for what they
-   * would miss at once. `one-by-one`: later, and never two at the same time.
+   * would miss at once.
    */
-  readonly when?: 'at-once' | 'later' | 'one-by-one';
+  readonly when?: 'at-once' | 'later';
 }
 
 /** Who hears about changes after they are stored. None of them can break one. */
@@ -100,10 +100,9 @@ export class EntityChanges extends Context.Service<
           }
           const subscription = yield* PubSub.subscribe(changes);
           yield* PubSub.take(subscription).pipe(
-            Effect.flatMap(({ change, because }) => {
-              const heard = tell(hear, change, because);
-              return when === 'later' ? Effect.forkChild(heard) : heard;
-            }),
+            Effect.flatMap(({ change, because }) =>
+              Effect.forkChild(tell(hear, change, because)),
+            ),
             Effect.forever,
             Effect.forkScoped,
           );

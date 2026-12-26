@@ -3,7 +3,7 @@ import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Card } from '@marketplace/design-system/card';
-import { BagItem, bagTotal } from '@marketplace/purchase/bag/data-access';
+import { BagItem, bagTotal } from '@marketplace/purchase/bag/util';
 
 /** What it costs together, and the way to pay. */
 @Component({

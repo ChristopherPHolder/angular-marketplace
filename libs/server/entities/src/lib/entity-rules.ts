@@ -370,7 +370,8 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
   order: {
     plural: 'orders',
     read: 'theirs',
-    create: 'anyone',
+    // Whoever buys uses the checkout, which knows the prices.
+    create: ['selling.sales.manage', 'operations.order-admin.manage'],
     teamNeeds: ['selling.sales.manage', 'selling.shipping.manage'],
     staff: ['operations.order-admin.manage'],
     look: ['operations.order-admin.view', 'operations.disputes.view'],

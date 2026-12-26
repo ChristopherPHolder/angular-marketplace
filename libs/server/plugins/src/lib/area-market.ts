@@ -9,7 +9,13 @@ import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { NewNotification } from '@marketplace/core/notifications/util';
 import { SessionUser } from '@marketplace/core/session/util';
 import { SourceError } from '@marketplace/core/sources/util';
-import { Body, Item, NotFound, Unavailable } from '@marketplace/server/http';
+import {
+  Body,
+  Item,
+  NotFound,
+  Refusal,
+  Unavailable,
+} from '@marketplace/server/http';
 import { Visitor } from '@marketplace/server/session';
 
 /** An order, a listing or anything else, with its source in the id: `demo:12`. */
@@ -43,7 +49,12 @@ export interface MarketItems {
     draft: Body,
     by: Visitor,
   ): Effect.Effect<MarketItem, SourceError>;
-  /** The same for a change. */
+  /**
+   * What would be stored if this person made it on a page. Others may have a say
+   * there, such as in what somebody pays, and `create` asks nobody.
+   */
+  ask(kind: string, draft: Body, by: Visitor): Effect.Effect<Body, Refusal>;
+  /** Changes something, as if they had done it on a page. */
   change(
     kind: string,
     id: string,

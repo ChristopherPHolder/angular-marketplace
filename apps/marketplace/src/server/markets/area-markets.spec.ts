@@ -4,6 +4,7 @@ import { Effect, Layer, Queue } from 'effect';
 import { LiveHub } from '@marketplace/server/live';
 import {
   EntityChange,
+  ChangeChecks,
   EntityChanges,
   Markets,
 } from '@marketplace/server/open-market';
@@ -125,6 +126,7 @@ const services = () =>
       Layer.mergeAll(
         Sessions.layer(),
         EntityChanges.layer,
+        ChangeChecks.layer,
         Markets.layer({
           definitions: madeUpMarkets(),
           sourcesFor: memorySources({
