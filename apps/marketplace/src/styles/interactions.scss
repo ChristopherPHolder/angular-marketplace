@@ -195,6 +195,15 @@ header:has([data-header]) {
   view-transition-name: market-header;
 }
 
+/* Both move over when a page has less around it, such as the checkout. */
+mkt-market-header > .brand {
+  view-transition-name: market-name;
+}
+
+mkt-market-header [interactionBagTarget] {
+  view-transition-name: market-bag;
+}
+
 [data-stays=''] {
   view-transition-name: market-menu;
 }
@@ -210,4 +219,9 @@ header:has([data-header]) {
 ::view-transition-group(shop-menu),
 ::view-transition-group(market-menu) {
   z-index: 2;
+}
+
+::view-transition-group(market-name),
+::view-transition-group(market-bag) {
+  z-index: 3;
 }

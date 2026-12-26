@@ -10,7 +10,12 @@
       [attr.name]="name"
       [open]="options().first === 'summary'"
     >
-      <summary>{{ 'Your order' | text }}</summary>
+      <summary>
+        {{ 'Your order' | text }}
+        @if (summary.brief; as brief) {
+          <span>{{ brief }}</span>
+        }
+      </summary>
       <div class="content">
         <ng-container [ngTemplateOutlet]="summary.content" />
       </div>

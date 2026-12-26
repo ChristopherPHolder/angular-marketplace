@@ -225,11 +225,23 @@ export class PageLayout {
       });
   });
 
+  /** By slot. On their own: with each new one, the page would start again. */
+  private readonly briefs = computed(
+    (): Readonly<Record<string, string | undefined>> =>
+      Object.fromEntries(
+        this.fixed()
+          .filter((slot) => slot.brief())
+          .map((slot) => [slot.coreSlot(), slot.brief()]),
+      ),
+  );
   protected readonly inputs = computed(() => ({
     slots: Object.fromEntries(
       this.parts().map(({ coreLayoutPart, template }) => {
         const { name, only, isSingle } = coreLayoutPart();
-        return [name, { content: template, only, isSingle }];
+        return [
+          name,
+          { content: template, only, isSingle, brief: this.briefs()[name] },
+        ];
       }),
     ) satisfies LayoutSlots,
     options: this.plan().options,

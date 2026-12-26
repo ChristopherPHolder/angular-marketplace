@@ -4,7 +4,10 @@ import { Actions } from '@marketplace/core/actions/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Consent } from '@marketplace/core/consent/util';
 import { FrameLayout, Slot } from '@marketplace/core/layout/ui';
-import { Navigation } from '@marketplace/core/navigation/data-access';
+import {
+  Navigation,
+  OpenPlace,
+} from '@marketplace/core/navigation/data-access';
 import { MenuList } from '@marketplace/core/navigation/ui';
 import { Modules } from '@marketplace/core/modules/util';
 import { NotificationOutlet } from '@marketplace/core/notifications/ui';
@@ -47,6 +50,7 @@ import { menuFor } from '../menu-for';
 export class MarketFrame {
   protected readonly actions = inject(Actions);
   protected readonly navigation = inject(Navigation);
+  protected readonly place = inject(OpenPlace);
   private readonly market = inject(MarketStore);
 
   protected readonly frame = computed(() => this.market.configuration().frame);

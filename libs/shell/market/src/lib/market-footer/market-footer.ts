@@ -3,7 +3,10 @@ import { RouterLink } from '@angular/router';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Modules } from '@marketplace/core/modules/util';
-import { Navigation } from '@marketplace/core/navigation/data-access';
+import {
+  Navigation,
+  OpenPlace,
+} from '@marketplace/core/navigation/data-access';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { WidgetHost } from '@marketplace/core/widgets/ui';
 import { Icon } from '@marketplace/design-system/icon';
@@ -39,6 +42,11 @@ const SERVICE = [
   },
 ] as const;
 
+const WHILE_PAYING: readonly string[] = [
+  'company-site/contact',
+  'account/privacy',
+];
+
 @Component({
   selector: 'mkt-market-footer',
   imports: [
@@ -64,7 +72,14 @@ export class MarketFooter {
     this.identity().phone?.replace(/[^\d+]/g, ''),
   );
 
+  /** Somebody pays: only what they may need for that stays. */
+  protected readonly isCalm = inject(OpenPlace).isCalm;
+
   protected service() {
-    return SERVICE.filter(({ module }) => this.modules.isOn(module));
+    return SERVICE.filter(
+      ({ module }) =>
+        this.modules.isOn(module) &&
+        (!this.isCalm() || WHILE_PAYING.includes(module)),
+    );
   }
 }

@@ -21,6 +21,7 @@ export const routes = pagesOf(
       name: 'checkout',
       title: 'Checkout',
       signedIn: needsAccount,
+      isCalm: true,
       load: async () =>
         (await import('@marketplace/purchase/checkout/feature-checkout'))
           .CheckoutPage,
@@ -31,6 +32,7 @@ export const routes = pagesOf(
       title: 'Pay an order',
       needsId: true,
       signedIn: true,
+      isCalm: true,
       load: async () =>
         (await import('@marketplace/purchase/checkout/feature-pay-an-order'))
           .PayAnOrderPage,

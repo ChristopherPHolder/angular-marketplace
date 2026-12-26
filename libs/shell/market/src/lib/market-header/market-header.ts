@@ -10,7 +10,10 @@ import {
 } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { Navigation } from '@marketplace/core/navigation/data-access';
+import {
+  Navigation,
+  OpenPlace,
+} from '@marketplace/core/navigation/data-access';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { WidgetHost } from '@marketplace/core/widgets/ui';
 import { WidgetRegistry } from '@marketplace/core/widgets/util';
@@ -50,11 +53,19 @@ export class MarketHeader {
   protected readonly identity = computed(() => this.market().identity ?? {});
   protected readonly choices = computed(() => this.identity().header ?? {});
 
+  /** Somebody pays: only the way back to the bag stays. */
+  protected readonly isCalm = inject(OpenPlace).isCalm;
+  protected readonly canSearch = computed(
+    () => this.choices().search !== false && !this.isCalm(),
+  );
   /** Where things fly to when somebody adds them. */
   protected readonly bag = BAG;
   protected readonly bell = BELL;
   protected readonly tools = computed(() =>
-    HEADER_TOOLS.filter(({ widget }) => this.widgets.find(widget)),
+    HEADER_TOOLS.filter(
+      ({ widget }) =>
+        this.widgets.find(widget) && (!this.isCalm() || widget === BAG),
+    ),
   );
 
   private readonly injector = inject(Injector);

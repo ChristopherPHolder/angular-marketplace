@@ -77,7 +77,8 @@ function routeOf(
     },
     loadComponent,
   };
-  if (page.page === 'own') return route;
+  if (page.page === 'own')
+    return page.isCalm ? { ...route, data: { isCalm: true } } : route;
   if (page.page === 'report')
     return { ...route, data: { report: page.report } };
   return { ...route, data: { open: openPage(about, page, pages) } };
