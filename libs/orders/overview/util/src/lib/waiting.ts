@@ -1,10 +1,13 @@
 import { Picture } from '@marketplace/core/media/util';
+import type { Bid } from '@marketplace/entities/bid/model';
 import { Claim, whoseTurn } from '@marketplace/entities/claim/model';
+import type { Listing } from '@marketplace/entities/listing/model';
 import { Order, canReturnOrder } from '@marketplace/entities/order/model';
 
 /** What only the buyer can do. */
 export type WaitingKind =
   | 'answer-claim'
+  | 'pay-lot'
   | 'pay'
   | 'pick-up'
   | 'report-late'
@@ -68,18 +71,39 @@ function taskFor(order: Order, now: Date): WaitingTask | undefined {
 
 const ORDER_OF_KINDS: readonly WaitingKind[] = [
   'answer-claim',
+  'pay-lot',
   'report-late',
   'pay',
   'last-days-to-return',
   'pick-up',
 ];
 
+export interface Waiting {
+  readonly orders: readonly Order[];
+  readonly claims: readonly Claim[];
+  /** Those that won an auction. */
+  readonly bids?: readonly Bid[];
+  /** What they won, for its pictures. */
+  readonly lots?: readonly Listing[];
+}
+
 /** Everything that stands still until its buyer does something, the most pressing first. */
 export function waitingForYou(
-  orders: readonly Order[],
-  claims: readonly Claim[],
+  { orders, claims, bids = [], lots = [] }: Waiting,
   now = new Date(),
 ): readonly WaitingTask[] {
+  const won = bids
+    .filter(({ status }) => status === 'won')
+    .map(
+      ({ id, listingId, listingName }): WaitingTask => ({
+        id: `bid-${id}`,
+        kind: 'pay-lot',
+        about: listingName,
+        picture: lots.find((lot) => lot.id === listingId)?.pictures[0],
+        path: 'purchase/checkout',
+        params: { bidId: id },
+      }),
+    );
   const answers = claims
     .filter((claim) => whoseTurn(claim) === 'buyer')
     .map((claim): WaitingTask => {
@@ -97,6 +121,7 @@ export function waitingForYou(
     });
   return [
     ...answers,
+    ...won,
     ...orders.flatMap((order) => taskFor(order, now) ?? []),
   ].toSorted(
     (one, other) =>

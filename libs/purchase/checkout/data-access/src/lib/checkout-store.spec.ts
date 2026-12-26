@@ -6,6 +6,7 @@ import {
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { Notifications } from '@marketplace/core/notifications/util';
 import { provideAddressRepositoryFake } from '@marketplace/entities/address/testing';
+import { provideBidRepositoryFake } from '@marketplace/entities/bid/testing';
 import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
 import {
   OrderRepositoryFake,
@@ -43,6 +44,7 @@ describe(CheckoutStore, () => {
         provideOrderRepositoryFake(),
         provideAddressRepositoryFake(),
         provideListingRepositoryFake(),
+        provideBidRepositoryFake(),
         providePaymentRepositoryFake(),
       ],
     });

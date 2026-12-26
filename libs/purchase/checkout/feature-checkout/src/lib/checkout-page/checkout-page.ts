@@ -18,7 +18,11 @@ import { Order } from '@marketplace/entities/order/model';
 import { BagStore } from '@marketplace/purchase/bag/data-access';
 import { CheckoutStore } from '@marketplace/purchase/checkout/data-access';
 import { readAnswers } from '@marketplace/purchase/checkout/util';
-import { lineOfItem, lineOfOffer } from '../checkout-lines/checkout-line';
+import {
+  lineOfBid,
+  lineOfItem,
+  lineOfOffer,
+} from '../checkout-lines/checkout-line';
 import { CheckoutLines } from '../checkout-lines/checkout-lines';
 import { CheckoutPlaced } from '../checkout-placed/checkout-placed';
 
@@ -53,6 +57,8 @@ export class CheckoutPage {
 
   /** What two people agreed on, instead of the bag: `?offerId=demo:7`. */
   readonly offerId = input<string>();
+  /** Or what somebody won in an auction: `?bidId=demo:7`. */
+  readonly bidId = input<string>();
 
   protected readonly flow = injectFormFlow(
     'purchase/checkout/checkout',
@@ -72,25 +78,40 @@ export class CheckoutPage {
   protected readonly offer = this.checkout.offer(
     () => this.offerId() || undefined,
   );
-  private readonly listing = this.checkout.listing(() =>
-    this.offer.hasValue() ? this.offer.value()?.listingId : undefined,
+  protected readonly bid = this.checkout.bid(() => this.bidId() || undefined);
+  /** Whichever of the two it is about, once it is here. */
+  private readonly agreed = computed(
+    () =>
+      (this.offer.hasValue() ? this.offer.value() : undefined) ??
+      (this.bid.hasValue() ? this.bid.value() : undefined),
+  );
+  private readonly isAgreed = computed(() =>
+    Boolean(this.offerId() || this.bidId()),
+  );
+  /** Somebody comes back to a message from last week. */
+  protected readonly isPaidAlready = computed(
+    () => this.agreed()?.status === 'paid',
+  );
+  private readonly listing = this.checkout.listing(
+    () => this.agreed()?.listingId,
   );
   protected readonly lines = computed(() => {
-    if (!this.offerId()) {
+    if (!this.isAgreed()) {
       return this.bag
         .items()
         .map((item) => lineOfItem(item, this.configuration()));
     }
-    const offer = this.offer.hasValue() ? this.offer.value() : undefined;
     const listing = this.listing.hasValue() ? this.listing.value() : undefined;
-    return offer ? [lineOfOffer(offer, listing)] : [];
+    if (this.offer.hasValue())
+      return [lineOfOffer(this.offer.value(), listing)];
+    return this.bid.hasValue() ? [lineOfBid(this.bid.value(), listing)] : [];
   });
   protected readonly hasProblem = computed(() =>
     this.lines().some(({ problem }) => problem),
   );
   protected readonly isEmpty = computed(
     () =>
-      !this.offerId() &&
+      !this.isAgreed() &&
       this.store.isReady() &&
       this.bag.listings.hasValue() &&
       !this.lines().length,
@@ -106,21 +127,26 @@ export class CheckoutPage {
   }
 
   protected async pay(): Promise<void> {
-    const offerId = this.offerId();
+    const [offerId, bidId] = [this.offerId(), this.bidId()];
     const isPaid = await this.flow.send(async () => {
       const orders = await this.checkout.pay({
         ...readAnswers(this.flow.answers()),
-        ...(offerId ? { offerId } : { lines: this.store.lines() }),
+        ...(offerId
+          ? { offerId }
+          : bidId
+            ? { bidId }
+            : { lines: this.store.lines() }),
       });
       this.orders.set(orders);
     });
     if (!isPaid) this.reload();
-    else if (!offerId) this.store.empty();
+    else if (!this.isAgreed()) this.store.empty();
   }
 
   /** Somebody else may have been quicker. */
   protected reload(): void {
     this.bag.listings.reload();
     this.offer.reload();
+    this.bid.reload();
   }
 }

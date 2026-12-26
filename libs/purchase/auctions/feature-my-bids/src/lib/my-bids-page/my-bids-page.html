@@ -1,0 +1,39 @@
+<core-page-layout page="purchase/auctions/my-bids">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="My bids"
+      intro="Where you lead, and where somebody was quicker."
+    />
+    @if (lots(); as lots) {
+      @for (group of groups; track group.name) {
+        @if (lots[group.name].length) {
+          <section>
+            <h2>{{ group.heading | text }}</h2>
+            <purchase-lot-list [lots]="lots[group.name]" />
+          </section>
+        }
+      }
+      @if (isEmpty()) {
+        <ds-empty-state
+          icon="gavel"
+          [level]="2"
+          [heading]="'You haven’t bid on anything yet' | text"
+        >
+          <p>
+            {{ 'Once you do, you see here whether you still lead.' | text }}
+          </p>
+          <a dsButton coreMarketLink="search/results">{{
+            'Look around' | text
+          }}</a>
+        </ds-empty-state>
+      }
+    } @else if (bids.error()) {
+      <core-error-message
+        message="We couldn’t load the bids"
+        (retry)="bids.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

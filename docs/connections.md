@@ -77,7 +77,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   shown["<b>Widgets it shows</b><br/>similar listings, from discovery/recommendations<br/>offer button, from purchase/offers<br/>buy box, from purchase/bag<br/>bid box, from purchase/auctions<br/>deposit, from purchase/payments<br/>contact seller, from communication/messages<br/>monthly cost, from services/finance<br/>transport estimate, from services/transport<br/>variant picker, from listing/variants<br/>size table, from product/sizes<br/>floor plan, from product/drawings<br/>seat map, from product/seating<br/>share of a day, from product/facts<br/>fits mine, from product/compatibility<br/>recall notice, from compliance/recalls"]
-  started["<b>Actions it starts</b><br/>bag.add, in purchase/bag<br/>saved.toggle, in discovery/saved<br/>compare.add, in discovery/compare<br/>offer.start, in purchase/offers<br/>message.start, in communication/messages<br/>report.start, in communication/abuse-reports<br/>requisition.start, in business/requisitions<br/>trade-in.start, in repairs/trade-in<br/>quote.start, in product/requests"]
+  started["<b>Actions it starts</b><br/>bag.add, in purchase/bag<br/>saved.toggle, in discovery/saved<br/>compare.toggle, in discovery/compare<br/>offer.start, in purchase/offers<br/>message.start, in communication/messages<br/>report.start, in communication/abuse-reports<br/>requisition.start, in business/requisitions<br/>trade-in.start, in repairs/trade-in<br/>quote.start, in product/requests"]
   shown --> page["<b>listing/details</b>"] --> started
 ```
 
@@ -107,7 +107,7 @@ An entity is a thing that several areas talk about. It holds the type, the contr
 | `question`           | community, listing, live, records                                                                                                                                                                                                                                                                                                                                                                      |
 | `booking`            | facilities, field-service, learning, listing, product, purchase, records, rentals, services, stores                                                                                                                                                                                                                                                                                                    |
 | `offer`              | communication, purchase, records, saleroom, selling                                                                                                                                                                                                                                                                                                                                                    |
-| `bid`                | purchase, records, saleroom, sourcing                                                                                                                                                                                                                                                                                                                                                                  |
+| `bid`                | orders, purchase, records, saleroom, sourcing                                                                                                                                                                                                                                                                                                                                                          |
 | `order`              | account, analytics, business, customers, field-service, fulfilment, insights, integrations, operations, orders, procurement, purchase, quoting, records, returns-center, rewards, rules-engine, seller-success, selling, stores, studio, sustainability, warehouse, wholesale                                                                                                                          |
 | `shipment`           | cross-border, fleet, fulfilment, operations, orders, procurement, quality, records, recurring, returns-center, selling, shipping-desk, sustainability, warehouse                                                                                                                                                                                                                                       |
 | `payment`            | commissions, cross-border, earnings, field-service, insurance, operations, orders, procurement, purchase, records, recurring, rentals, returns-center, stores, sustainability, treasury, wholesale                                                                                                                                                                                                     |
@@ -211,11 +211,11 @@ How many parts depend on these, directly or through others. The app depends on a
 | Part                          | Depended on by |
 | ----------------------------- | -------------: |
 | `core/api/data-access`        |              0 |
-| `core/kinds/ui`               |          1,015 |
-| `core/reporting/ui`           |            890 |
+| `core/kinds/ui`               |          1,014 |
+| `core/reporting/ui`           |            891 |
 | `entities/listing/ui`         |            182 |
 | `entities/order/data-access`  |            264 |
-| `purchase/bag/data-access`    |              7 |
+| `purchase/bag/data-access`    |              9 |
 | `listing/reviews/data-access` |              5 |
 
 <!-- /reach -->
@@ -293,7 +293,7 @@ These are examples to build against, not a limit. Layouts can place any widget a
 | bag.add            | `discovery/deals`         | `purchase/bag`                |
 | saved.toggle       | `listing/details`         | `discovery/saved`             |
 | saved.toggle       | `search/results`          | `discovery/saved`             |
-| compare.add        | `listing/details`         | `discovery/compare`           |
+| compare.toggle     | `listing/details`         | `discovery/compare`           |
 | offer.start        | `listing/details`         | `purchase/offers`             |
 | checkout.start     | `purchase/offers`         | `purchase/checkout`           |
 | message.open       | `communication/inbox`     | `communication/messages`      |
@@ -346,6 +346,9 @@ These are examples to build against, not a limit. Layouts can place any widget a
 | offer.received           | `purchase/offers`               | `selling/offers-received`       |
 | offer.accepted           | `selling/offers-received`       | `purchase/offers`               |
 | auction.outbid           | `purchase/auctions`             | `communication/inbox`           |
+| auction.won              | `purchase/auctions`             | `communication/inbox`           |
+| auction.lost             | `purchase/auctions`             | `communication/inbox`           |
+| auction.ended            | `purchase/auctions`             | `communication/inbox`           |
 | order.placed             | `purchase/checkout`             | `orders/history`                |
 | order.placed             | `purchase/checkout`             | `selling/sales`                 |
 | order.placed             | `purchase/checkout`             | `account/loyalty`               |

@@ -3,6 +3,8 @@ import { ListRequest, Page } from '@marketplace/core/api/util';
 import { KindStore } from '@marketplace/core/kinds/data-access';
 import { AddressLoader } from '@marketplace/entities/address/data-access';
 import { Address } from '@marketplace/entities/address/model';
+import { BidLoader } from '@marketplace/entities/bid/data-access';
+import { Bid } from '@marketplace/entities/bid/model';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
 import { OfferLoader } from '@marketplace/entities/offer/data-access';
@@ -38,10 +40,16 @@ export class CheckoutStore extends KindStore<Order, OrderDraft> {
   private readonly addressesLoader = inject(AddressLoader);
   private readonly listingsLoader = inject(ListingLoader);
   private readonly offersLoader = inject(OfferLoader);
+  private readonly bidsLoader = inject(BidLoader);
 
   /** Two people agreed on it, and now somebody pays. */
   offer(id: () => string | undefined): ResourceRef<Offer | undefined> {
     return this.offersLoader.one(id);
+  }
+
+  /** They won an auction, and now they pay. */
+  bid(id: () => string | undefined): ResourceRef<Bid | undefined> {
+    return this.bidsLoader.one(id);
   }
 
   /** Our server makes the orders, and knows what everything costs. */

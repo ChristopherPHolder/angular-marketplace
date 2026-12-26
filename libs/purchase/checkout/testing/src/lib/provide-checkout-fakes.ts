@@ -15,6 +15,11 @@ import {
   addressMother,
   provideAddressRepositoryFake,
 } from '@marketplace/entities/address/testing';
+import { Bid } from '@marketplace/entities/bid/model';
+import {
+  BidRepositoryFake,
+  provideBidRepositoryFake,
+} from '@marketplace/entities/bid/testing';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
@@ -40,6 +45,7 @@ export interface CheckoutSeed {
   readonly addresses?: readonly Address[];
   readonly listings?: readonly Listing[];
   readonly offers?: readonly Offer[];
+  readonly bids?: readonly Bid[];
 }
 
 /**
@@ -60,6 +66,7 @@ export function provideCheckoutFakes(
     provideAddressRepositoryFake(),
     provideListingRepositoryFake(),
     provideOfferRepositoryFake(),
+    provideBidRepositoryFake(),
     providePaymentRepositoryFake(),
     provideEnvironmentInitializer(() => {
       inject(OrderRepositoryFake).set(seed.orders ?? orderMother.list(5));
@@ -68,6 +75,7 @@ export function provideCheckoutFakes(
       );
       inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
       inject(OfferRepositoryFake).set(seed.offers ?? []);
+      inject(BidRepositoryFake).set(seed.bids ?? []);
     }),
   ]);
 }

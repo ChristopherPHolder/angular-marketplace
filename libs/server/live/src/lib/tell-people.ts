@@ -154,7 +154,8 @@ export const tellPeople = Effect.fn('tellPeople')(function* ({
   if (kind === 'bid' && !before) {
     yield* tell(yield* previousBidder(data, item), {
       topic: 'auction.outbid',
-      text: 'Somebody bid more than you',
+      text: 'Somebody bid more than you for {what}',
+      values: { what: String(item['listingName']) },
       tone: 'warning',
     });
     return;

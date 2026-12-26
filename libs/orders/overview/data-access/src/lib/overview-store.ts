@@ -5,7 +5,9 @@ import {
   OrderLoader,
   OrderRepository,
 } from '@marketplace/entities/order/data-access';
+import { BidLoader } from '@marketplace/entities/bid/data-access';
 import { ClaimLoader } from '@marketplace/entities/claim/data-access';
+import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { ShipmentLoader } from '@marketplace/entities/shipment/data-access';
 
 /** Everything somebody bought, at a glance. */
@@ -17,6 +19,8 @@ export class OverviewStore extends KindStore<Order, OrderDraft> {
   protected override readonly always = { side: 'buying' } as const;
   readonly claims = moreOf(ClaimLoader, { side: 'buying' });
   readonly claim = oneOf(ClaimLoader);
+  readonly bids = moreOf(BidLoader, { side: 'buying' });
+  readonly listings = moreOf(ListingLoader);
   readonly shipments = moreOf(ShipmentLoader, { side: 'buying' });
   readonly shipment = oneOf(ShipmentLoader);
 }

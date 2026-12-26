@@ -3,8 +3,10 @@
 One library with these parts. Import each by its own path, such as `@marketplace/purchase/auctions/data-access`.
 
 - `auctions/data-access`: Commit and pay (auctions). Loads, keeps and changes it.
+- `auctions/feature-my-bids`: Commit and pay (auctions). The "my bids" page.
 - `auctions/feature-shell`: Commit and pay (auctions). The routes.
 - `auctions/testing`: Commit and pay (auctions). Fakes and sample data for tests.
+- `auctions/util`: Commit and pay (auctions). Types and plain functions.
 - `auctions/widget-bid-box`: Commit and pay (auctions). The "bid box" widget.
 - `auctions/widget-bid-history`: Commit and pay (auctions). The "bid history" widget.
 - `auctions/widget-countdown`: Commit and pay (auctions). The "countdown" widget.

@@ -118,7 +118,7 @@ export const blocks: AreaBlocks = {
       label: 'My bids',
       module: 'purchase/auctions',
       path: 'purchase/auctions/my-bids',
-      kind: 'results',
+      kind: 'landing',
     },
     {
       name: 'purchase/checkout/checkout',

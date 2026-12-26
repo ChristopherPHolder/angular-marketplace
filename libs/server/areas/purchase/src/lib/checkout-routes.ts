@@ -53,6 +53,7 @@ const CheckoutApi = HttpApi.make('checkout').add(
             ).check(Schema.isMinLength(1), Schema.isMaxLength(100)),
           ),
           offerId: Schema.optionalKey(sourceId),
+          bidId: Schema.optionalKey(sourceId),
           address: Schema.optionalKey(
             Schema.Struct({
               recipient: words(200),

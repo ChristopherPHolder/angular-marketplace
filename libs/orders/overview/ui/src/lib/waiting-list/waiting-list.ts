@@ -18,6 +18,11 @@ const LOOKS: Readonly<Record<WaitingKind, Look>> = {
     name: 'Answer the seller',
     tone: 'danger',
   },
+  'pay-lot': {
+    icon: 'gavel',
+    name: 'Pay for what you won',
+    tone: 'warning',
+  },
   'report-late': { icon: 'truck', name: 'It is late', tone: 'danger' },
   pay: { icon: 'credit-card', name: 'Pay for it', tone: 'warning' },
   'last-days-to-return': {

@@ -15,11 +15,12 @@ const SORT = {
   newest: '-publishedAt',
   'most-wanted': '-favorites',
   cheapest: 'price',
+  'ending-soon': 'endsAt',
 };
 
 /**
  * Things for sale in a row: what is new, what people save most or what costs
- * least.
+ * least, or which auctions are over next.
  */
 @Component({
   selector: 'blocks-listing-carousel-widget',
@@ -44,6 +45,7 @@ export class ListingCarouselWidget {
   protected readonly listings = this.store.listings(() => ({
     filters: {
       status: 'live',
+      ...(this.options.show === 'ending-soon' && { saleMode: 'auction' }),
       ...(this.options.category && { categoryId: this.options.category }),
     },
     sort: SORT[this.options.show],

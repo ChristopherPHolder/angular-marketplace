@@ -6,6 +6,7 @@ import {
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
+import { Listing } from '@marketplace/entities/listing/model';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
@@ -31,6 +32,20 @@ describe(ListingCardPicture, () => {
     await expect
       .poll(() => getHeart().getAttribute('aria-pressed'))
       .toBe('true');
+  });
+
+  it('says when an auction ends, and nothing once it is over', async () => {
+    const inHours = (hours: number) => ({
+      saleMode: 'auction' as const,
+      endsAt: new Date(Date.now() + hours * 3_600_000 + 60_000).toISOString(),
+    });
+
+    await mountCard({ listing: inHours(5) });
+    expect(screen.getByText('Ends in 5 hours')).toBeInstanceOf(HTMLElement);
+
+    TestBed.resetTestingModule();
+    await mountCard({ listing: inHours(-5) });
+    expect(screen.queryByText(/^Ends/)).toBeNull();
   });
 
   it('has no buttons where nobody can buy it', async () => {
@@ -113,6 +128,7 @@ describe(ListingCardPicture, () => {
     swiping = 'nothing',
     pointing = 'nothing',
     link = 'listing/details/demo:1',
+    listing: more = {} as Partial<Listing>,
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -130,6 +146,8 @@ describe(ListingCardPicture, () => {
     const size = { width: 800, height: 600, alt: '' };
     const listing = listingMother.build({
       id: 'demo:1',
+      status: 'live',
+      ...more,
       title: 'Harbour loft',
       pictures: ['/front.jpg', '/side.jpg', '/back.jpg'].map((src) => ({
         ...size,

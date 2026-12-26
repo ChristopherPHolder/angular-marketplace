@@ -39,6 +39,8 @@ export interface CheckoutWish extends CheckoutAnswers {
   readonly lines?: readonly BagLine[];
   /** Or what two people agreed on. */
   readonly offerId?: string;
+  /** Or what they won in an auction. */
+  readonly bidId?: string;
 }
 
 /** One order for each seller. */

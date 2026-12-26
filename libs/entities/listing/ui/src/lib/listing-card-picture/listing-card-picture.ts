@@ -11,13 +11,17 @@ import {
 import { ActionToggle } from '@marketplace/core/actions/ui';
 import { Actions } from '@marketplace/core/actions/util';
 import { KindLabel } from '@marketplace/core/kinds/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { AgoPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { backdropOf, sizesOf, srcsetOf } from '@marketplace/core/media/util';
 import { Badge } from '@marketplace/design-system/badge';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { Image } from '@marketplace/design-system/image';
-import { Listing, LISTING_KIND } from '@marketplace/entities/listing/model';
+import {
+  Listing,
+  LISTING_KIND,
+  isAuctionRunning,
+} from '@marketplace/entities/listing/model';
 import { SharedPicture } from '@marketplace/interactions/changing-page';
 import {
   Pointing,
@@ -29,6 +33,8 @@ import { SwipeAction, Swiping } from '@marketplace/interactions/swiping-a-card';
 const MOST_PICTURES = 5;
 /** How far a picture follows a finger that asks for something there isn't. */
 const RESISTANCE = 0.25;
+/** From here on, whoever wants it should hurry. */
+const SOON = 3 * 3_600_000;
 
 /**
  * The pictures of a listing on a card, with the buttons for shoppers on them. It
@@ -43,6 +49,7 @@ const RESISTANCE = 0.25;
   selector: 'entity-listing-card-picture',
   imports: [
     ActionToggle,
+    AgoPipe,
     Badge,
     Button,
     Icon,
@@ -96,6 +103,14 @@ export class ListingCardPicture {
     this.pointing.choice() === 'play-video'
       ? this.listing().videoAddress
       : undefined,
+  );
+
+  /** Only of an auction somebody can still bid at. */
+  protected readonly endsAt = computed(() =>
+    isAuctionRunning(this.listing()) ? this.listing().endsAt : undefined,
+  );
+  protected readonly isSoon = computed(
+    () => Date.parse(this.endsAt() ?? '') - Date.now() < SOON,
   );
 
   private readonly chosen = linkedSignal({

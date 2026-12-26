@@ -2,6 +2,7 @@ import { Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { paymentsFor } from '@marketplace/core/selling/util';
 import type { Address } from '@marketplace/entities/address/model';
+import type { Bid } from '@marketplace/entities/bid/model';
 import type { Listing } from '@marketplace/entities/listing/model';
 import { Offer, amountOnTheTable } from '@marketplace/entities/offer/model';
 import type {
@@ -23,7 +24,7 @@ import {
   isPaidAtOnce,
 } from '@marketplace/purchase/checkout/util';
 import { Conflict, Invalid } from '@marketplace/server/http';
-import { AreaMarket } from '@marketplace/server/plugins';
+import { AreaMarket, MarketItem } from '@marketplace/server/plugins';
 import type { SignedIn } from '@marketplace/server/session';
 import { groupBy } from '@marketplace/toolkit/collections';
 
@@ -48,8 +49,9 @@ export const placeOrders = Effect.fn('placeOrders')(function* (
   const { data } = market;
   const configuration = yield* market.configuration;
   yield* checkWay(wish, configuration);
-  const purchases = wish.offerId
-    ? [yield* findAgreed(market, buyer, wish.offerId)]
+  const agreed = agreedIn(wish);
+  const purchases = agreed
+    ? [yield* findAgreed(market, buyer, agreed)]
     : yield* findBag(market, wish.lines ?? []);
   if (purchases.some(({ sellerId }) => sellerId === buyer.sellerId)) {
     return yield* new Conflict({ message: 'You can’t buy from yourself' });
@@ -73,8 +75,8 @@ export const placeOrders = Effect.fn('placeOrders')(function* (
     order(market, buyer, { ...draft, addressId } as OrderDraft, wish),
   );
   // What they agreed on is done, and can't be bought a second time.
-  if (wish.offerId) {
-    yield* data.change('offer', wish.offerId, { status: 'paid' }, buyer);
+  if (agreed) {
+    yield* data.change(agreed.kind, agreed.id, { status: 'paid' }, buyer);
   }
   return orders;
 });
@@ -123,22 +125,45 @@ const findBag = Effect.fnUntraced(function* (
   );
 });
 
+/** Where a price was agreed on: an offer the seller took, or a bid that won. */
+interface Agreed {
+  readonly kind: 'offer' | 'bid';
+  readonly id: string;
+}
+
+function agreedIn({ offerId, bidId }: CheckoutWish): Agreed | undefined {
+  if (offerId) return { kind: 'offer', id: offerId };
+  return bidId ? { kind: 'bid', id: bidId } : undefined;
+}
+
+/** Who may have it for how much. Nothing while it isn't theirs, or once it is paid. */
+function rightTo(kind: Agreed['kind'], item: MarketItem | undefined) {
+  if (kind === 'offer') {
+    const offer = item as unknown as Offer | undefined;
+    if (offer?.status !== 'accepted') return undefined;
+    const { listingId, buyerId } = offer;
+    return { listingId, buyerId, price: amountOnTheTable(offer) };
+  }
+  const bid = item as unknown as Bid | undefined;
+  if (bid?.status !== 'won') return undefined;
+  const { listingId, bidderId: buyerId, amount: price } = bid;
+  return { listingId, buyerId, price };
+}
+
 const findAgreed = Effect.fnUntraced(function* (
   { data }: AreaMarket,
   { user }: SignedIn,
-  offerId: string,
+  { kind, id }: Agreed,
 ) {
-  const [offer] = (yield* data.find('offer', [
-    offerId,
-  ])) as unknown as readonly Offer[];
-  const [listing] = offer
+  const [item] = yield* data.find(kind, [id]);
+  const right = rightTo(kind, item);
+  const [listing] = right
     ? ((yield* data.find('listing', [
-        offer.listingId,
+        right.listingId,
       ])) as unknown as readonly Listing[])
     : [];
   const isAgreed =
-    offer?.buyerId === user.id &&
-    offer.status === 'accepted' &&
+    right?.buyerId === user.id &&
     // Often it is reserved for them. Without any left, somebody has it.
     ['live', 'reserved'].includes(listing?.status) &&
     listing.quantity > 0;
@@ -147,10 +172,10 @@ const findAgreed = Effect.fnUntraced(function* (
       message: 'This can’t be bought for that price any more',
     });
   }
-  const item = { listing: { ...listing, price: amountOnTheTable(offer) } };
+  const sold = { ...listing, price: right.price };
   return {
-    sellerId: offer.sellerId,
-    lines: [toLine({ ...item, listingId: listing.id, quantity: 1 })],
+    sellerId: listing.sellerId,
+    lines: [toLine({ listing: sold, listingId: listing.id, quantity: 1 })],
     isAgreed,
   };
 });

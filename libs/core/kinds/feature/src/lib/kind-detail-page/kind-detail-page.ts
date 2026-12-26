@@ -72,7 +72,6 @@ export class KindDetailPage {
   protected readonly kind = this.views.kind;
   protected readonly look = this.kind.look;
   protected readonly isStaff = this.open.about.access === 'permission';
-  protected readonly actions = this.open.about.actions ?? [];
   protected readonly heading = headingOf(this.views);
   protected readonly amount = fieldNamed(this.kind, this.look.amount);
   protected readonly fallback = this.views.hasWidgets ? 'default' : 'always';
@@ -83,6 +82,12 @@ export class KindDetailPage {
   protected readonly one = findsOf(this.store, this.page.one)(this.id);
   protected readonly shown = computed((): Thing | undefined =>
     this.one.hasValue() ? this.one.value() : undefined,
+  );
+  protected readonly actions = computed(() =>
+    (this.open.about.actions ?? []).filter(
+      ({ onlyWhen }) =>
+        !onlyWhen || onlyWhen.includes(String(this.shown()?.status)),
+    ),
   );
   /** For blocks and actions about it: `{ vehicleId: 'demo:4' }`. */
   protected readonly context = computed(() => ({

@@ -102,6 +102,22 @@ describe(BidBoxWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
+  it('leads whoever won to the checkout', async () => {
+    mountBidBox({
+      seed: {
+        listings: [{ ...listing, status: 'reserved' }],
+        bids: [{ ...bid('demo:21', 'demo:9', 210), status: 'won' }],
+      },
+    });
+    await screen.findByText('You won this for €210');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Pay now' }));
+
+    expect(TestBed.inject(ActionsFake).ran()).toEqual([
+      { name: 'checkout.start', params: { bidId: 'demo:21' } },
+    ]);
+  });
+
   it.each(['simple', 'live'])(
     'follows what others bid, and says who leads, as “%s”',
     async (design) => {

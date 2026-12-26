@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { Effect } from 'effect';
 import type { ConfigurationLayer } from '@marketplace/core/configuration/util';
+import { bidMother } from '@marketplace/entities/bid/testing';
 import { Listing } from '@marketplace/entities/listing/model';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { offerMother } from '@marketplace/entities/offer/testing';
@@ -154,7 +155,7 @@ describe('the checkout', () => {
     const { pay, all } = await openShop(
       [listing('demo:lamp', { status: 'reserved', quantity: 1 })],
       'ada',
-      offers,
+      { offer: offers },
     );
     const statusOf = async (offerId: string) =>
       (await pay({ lines: undefined, offerId })).statusCode;
@@ -169,10 +170,46 @@ describe('the checkout', () => {
     expect(order['note']).toBeUndefined();
   });
 
-  it('takes only what the market takes', async () => {
-    const { pay } = await openShop(undefined, 'ada', [], {
-      selling: { checkout: { payments: ['Bank transfer'] } },
+  it('sells for the bid that won, once and only to its bidder', async () => {
+    const bids = [
+      { id: 'demo:b1', bidderId: 'demo:ada', status: 'won' as const },
+      { id: 'demo:b2', bidderId: 'demo:ada', status: 'lost' as const },
+      { id: 'demo:b3', bidderId: 'demo:ben', status: 'won' as const },
+    ].map((bid) =>
+      bidMother.build({ ...bid, listingId: 'demo:lamp', amount: euros(31) }),
+    );
+    const lot = listing('demo:lamp', {
+      saleMode: 'auction',
+      status: 'reserved',
+      quantity: 1,
     });
+    const { pay, all } = await openShop([lot], 'ada', { bid: bids });
+    const statusOf = async (bidId: string) =>
+      (await pay({ lines: undefined, bidId })).statusCode;
+
+    expect(await statusOf('demo:b1')).toBe(200);
+    expect(await statusOf('demo:b1')).toBe(409);
+    expect(await statusOf('demo:b2')).toBe(409);
+    expect(await statusOf('demo:b3')).toBe(409);
+    expect(await all('order')).toMatchObject([
+      { sellerId: 'demo:north', lines: [{ price: euros(31) }] },
+    ]);
+    expect(await all('bid')).toMatchObject([
+      { status: 'paid' },
+      { status: 'lost' },
+      { status: 'won' },
+    ]);
+  });
+
+  it('takes only what the market takes', async () => {
+    const { pay } = await openShop(
+      undefined,
+      'ada',
+      {},
+      {
+        selling: { checkout: { payments: ['Bank transfer'] } },
+      },
+    );
 
     expect((await pay()).statusCode).toBe(422);
     expect((await pay({ method: 'bank-transfer' })).statusCode).toBe(200);
@@ -191,7 +228,7 @@ describe('the checkout', () => {
   async function openShop(
     listings: readonly Listing[] = [listing('demo:lamp')],
     who: 'ada' | 'ben' = 'ada',
-    offer: readonly { id: string }[] = [],
+    items: Readonly<Record<string, readonly { id: string }[]>> = {},
     configuration: ConfigurationLayer = {},
   ) {
     const friends = beforeChanges('order', ({ changes }) =>
@@ -203,7 +240,7 @@ describe('the checkout', () => {
         layer: Layer.merge(purchaseServer.layer, friends),
       },
       {
-        items: { listing: listings, offer },
+        items: { listing: listings, ...items },
         configuration: {
           catalog: {
             course: { label: 'Course', endless: true, attributes: [] },

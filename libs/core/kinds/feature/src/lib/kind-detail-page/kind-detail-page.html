@@ -41,7 +41,7 @@
           [busy]="work.isBusy()"
           (chosen)="move($event)"
         />
-        <core-actions-menu [actions]="actions" [params]="context()" />
+        <core-actions-menu [actions]="actions()" [params]="context()" />
       </core-record-heading>
       @if (work.problem(); as problem) {
         <ds-alert tone="danger">{{ problem | text }}</ds-alert>

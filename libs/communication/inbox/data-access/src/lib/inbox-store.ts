@@ -18,6 +18,9 @@ export class InboxStore extends KindStore<Notification, NotificationDraft> {
   protected override readonly moves = ['read', 'archived'] as const;
   protected override readonly hears = [
     'auction.outbid',
+    'auction.won',
+    'auction.lost',
+    'auction.ended',
     'question.asked',
     'campaign.budget-spent',
     'insight.triggered',
