@@ -3,7 +3,6 @@ import { SAVED, type Subjects } from '@marketplace/core/configuration/util';
 import type { FoundPlace } from '@marketplace/core/maps/util';
 import { KIND_BY_PLURAL } from '@marketplace/server/entities';
 import type {
-  Seed,
   SeedRecord,
   Seeds,
 } from '@marketplace/sources/demo/connection';
@@ -106,36 +105,31 @@ const readJson = Schema.decodeUnknownEffect(
   Schema.fromJsonString(Schema.Unknown),
 );
 
-const readSeed = <T extends { readonly id: string } = SeedRecord>(
-  folder: string,
-  name: string,
-  choice: string,
-) =>
-  Effect.gen(function* () {
-    if (choice === 'made-up' || choice === 'empty') return choice;
-    const refuse = (why: string) =>
-      new WrongMarket({ message: `"seeds.${name}": ${why}` });
-    if (!choice.endsWith('.json')) {
-      return yield* refuse(
-        'say "made-up", "empty", or which .json file it is in',
-      );
-    }
-    const files = yield* FileSystem.FileSystem;
-    const { join } = yield* Path.Path;
-    const file = join(folder, choice);
-    if (!(yield* files.exists(file))) {
-      return yield* refuse(`there is no file ${file}`);
-    }
-    const records = yield* readJson(yield* files.readFileString(file)).pipe(
-      Effect.mapError(({ message }) =>
-        refuse(`${file} isn't JSON: ${message}`),
-      ),
+const readSeed = Effect.fnUntraced(function* <
+  T extends { readonly id: string } = SeedRecord,
+>(folder: string, name: string, choice: string) {
+  if (choice === 'made-up' || choice === 'empty') return choice;
+  const refuse = (why: string) =>
+    new WrongMarket({ message: `"seeds.${name}": ${why}` });
+  if (!choice.endsWith('.json')) {
+    return yield* refuse(
+      'say "made-up", "empty", or which .json file it is in',
     );
-    // What is in each of them is looked at when the market opens.
-    return Array.isArray(records)
-      ? (records as readonly T[])
-      : yield* refuse(`${file} has to hold a list`);
-  }).pipe(Effect.map((seed): Seed<T> => seed));
+  }
+  const files = yield* FileSystem.FileSystem;
+  const { join } = yield* Path.Path;
+  const file = join(folder, choice);
+  if (!(yield* files.exists(file))) {
+    return yield* refuse(`there is no file ${file}`);
+  }
+  const records = yield* readJson(yield* files.readFileString(file)).pipe(
+    Effect.mapError(({ message }) => refuse(`${file} isn't JSON: ${message}`)),
+  );
+  // What is in each of them is looked at when the market opens.
+  return Array.isArray(records)
+    ? (records as readonly T[])
+    : yield* refuse(`${file} has to hold a list`);
+});
 
 function closest(name: string): string {
   const all = [...KIND_BY_PLURAL.keys(), 'favourites', 'towns'];
