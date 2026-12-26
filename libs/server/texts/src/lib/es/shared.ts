@@ -10,6 +10,8 @@ export const shared: Words = {
   'Markets: highest first': 'Más mercados primero',
   'Nobody bid on this one: {title}. Try again with a lower price.':
     'Nadie ha pujado: {title}. Prueba con un precio más bajo.',
+  'Nobody paid for {title}. It is offline, and you can try again.':
+    'Nadie ha pagado {title}. Está fuera de línea y puedes intentarlo de nuevo.',
   'Of its limits used: highest first': 'Mayor uso de sus límites primero',
   'Pay for what you won': 'Paga lo que has ganado',
   'per hour': 'por hora',
@@ -19,9 +21,17 @@ export const shared: Words = {
   'Reviews: highest first': 'Con más opiniones primero',
   'Share of total': 'Parte del total',
   'Somebody else won: {title}': 'Lo ha ganado otra persona: {title}',
+  'Still kept for you: {title}. Pay within {days} days, or somebody else gets it.':
+    'Sigue reservado para ti: {title}. Paga en {days} días o será para otra persona.',
+  'The winner didn’t pay for {title}. Whoever bid second has the chance now.':
+    'No se ha pagado {title}. Ahora tiene la oportunidad la segunda puja más alta.',
+  'The winner didn’t pay, so it can be yours: {title}. Pay within {days} days.':
+    'La puja más alta no se ha pagado, así que puede ser tuyo: {title}. Paga en {days} días.',
   'Workflows before it: highest first': 'Más flujos previos primero',
-  'You won: {title}. Pay now, and it is yours.':
-    'Has ganado: {title}. Paga ahora y será tuyo.',
+  'You didn’t pay in time, so this isn’t kept for you any more: {title}':
+    'No has pagado a tiempo y ya no está reservado para ti: {title}',
+  'You won: {title}. Pay within {days} days, and it is yours.':
+    'Has ganado: {title}. Paga en {days} días y será tuyo.',
   'Your auction is over, and the winner can pay: {title}':
     'Tu subasta ha terminado y ya se puede pagar: {title}',
   '{count} {things} without a picture': '{count} {things} sin imagen',

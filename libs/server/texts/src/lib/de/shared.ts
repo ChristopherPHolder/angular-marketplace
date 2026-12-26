@@ -10,6 +10,8 @@ export const shared: Words = {
   'Markets: highest first': 'Meiste Märkte zuerst',
   'Nobody bid on this one: {title}. Try again with a lower price.':
     'Niemand hat geboten: {title}. Versuchen Sie es mit einem niedrigeren Preis.',
+  'Nobody paid for {title}. It is offline, and you can try again.':
+    '{title} wurde nicht bezahlt. Es ist offline, und Sie können es noch einmal versuchen.',
   'Of its limits used: highest first': 'Am stärksten ausgelastet zuerst',
   'Pay for what you won': 'Ersteigertes bezahlen',
   'per hour': 'pro Stunde',
@@ -19,9 +21,17 @@ export const shared: Words = {
   'Reviews: highest first': 'Meiste Bewertungen zuerst',
   'Share of total': 'Anteil',
   'Somebody else won: {title}': 'Jemand anderes hat es ersteigert: {title}',
+  'Still kept for you: {title}. Pay within {days} days, or somebody else gets it.':
+    'Noch für Sie zurückgelegt: {title}. Bezahlen Sie innerhalb von {days} Tagen, sonst bekommt es jemand anderes.',
+  'The winner didn’t pay for {title}. Whoever bid second has the chance now.':
+    '{title} wurde nicht bezahlt. Jetzt hat das zweithöchste Gebot die Chance.',
+  'The winner didn’t pay, so it can be yours: {title}. Pay within {days} days.':
+    'Das höchste Gebot wurde nicht bezahlt, deshalb kann es Ihnen gehören: {title}. Bezahlen Sie innerhalb von {days} Tagen.',
   'Workflows before it: highest first': 'Meiste vorherige Abläufe zuerst',
-  'You won: {title}. Pay now, and it is yours.':
-    'Ersteigert: {title}. Jetzt bezahlen, dann gehört es Ihnen.',
+  'You didn’t pay in time, so this isn’t kept for you any more: {title}':
+    'Nicht rechtzeitig bezahlt und deshalb nicht mehr für Sie zurückgelegt: {title}',
+  'You won: {title}. Pay within {days} days, and it is yours.':
+    'Ersteigert: {title}. Bezahlen Sie innerhalb von {days} Tagen, dann gehört es Ihnen.',
   'Your auction is over, and the winner can pay: {title}':
     'Ihre Auktion ist vorbei, und es kann bezahlt werden: {title}',
   '{count} {things} without a picture': '{count} {things} ohne Bild',

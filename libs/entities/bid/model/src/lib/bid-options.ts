@@ -17,7 +17,8 @@ export const BID_STATUSES = [
     next: ['won', 'lost', 'withdrawn'],
     isOpen: true,
   },
-  { value: 'won', label: 'Won', tone: 'success', next: ['paid'] },
+  // Whoever doesn't pay in time loses it to the one before.
+  { value: 'won', label: 'Won', tone: 'success', next: ['paid', 'lost'] },
   {
     value: 'paid',
     label: 'Paid',
@@ -25,7 +26,7 @@ export const BID_STATUSES = [
     next: [],
     step: 'Mark as paid',
   },
-  { value: 'lost', label: 'Lost', tone: 'neutral', next: [] },
+  { value: 'lost', label: 'Lost', tone: 'neutral', next: ['won'] },
   {
     value: 'withdrawn',
     label: 'Withdrawn',
