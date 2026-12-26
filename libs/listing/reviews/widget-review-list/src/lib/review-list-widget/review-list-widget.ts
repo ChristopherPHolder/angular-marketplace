@@ -1,13 +1,16 @@
 import { Component, inject } from '@angular/core';
-import { KindCard } from '@marketplace/core/kinds/ui';
 import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { Session } from '@marketplace/core/session/util';
 import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Link } from '@marketplace/design-system/link';
-import { REVIEW_VIEWS } from '@marketplace/entities/review/ui';
-import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
+import {
+  HelpfulReviews,
+  ReviewsStore,
+} from '@marketplace/listing/reviews/data-access';
+import { ReviewCard } from '@marketplace/listing/reviews/ui';
 import {
   ReviewListOptions,
   readReviewListOptions,
@@ -20,9 +23,9 @@ import { ReviewListWithPhotos } from '../review-list-with-photos/review-list-wit
   imports: [
     Arrangement,
     Each,
-    KindCard,
     Link,
     MarketLink,
+    ReviewCard,
     ReviewListWithPhotos,
     TextPipe,
     WidgetFrame,
@@ -39,11 +42,13 @@ import { ReviewListWithPhotos } from '../review-list-with-photos/review-list-wit
   `,
 })
 export class ReviewListWidget {
-  protected readonly reviewViews = REVIEW_VIEWS;
+  protected readonly helpful = inject(HelpfulReviews);
+  protected readonly session = inject(Session);
   private readonly widget = injectWidget<ReviewListOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(ReviewsStore);
-  private readonly listingId = this.widget.context['listingId'];
+  protected readonly listingId: string | undefined =
+    this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'cards';
   protected readonly options = readReviewListOptions(this.widget.options);
   protected readonly reviews = this.store.list(() => ({

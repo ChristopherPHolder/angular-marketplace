@@ -68,7 +68,7 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | ----------------------------------------------------------- | -------------------- | ------: | --------: | --------: | --------: | --------: | ---------: |
 | [`discovery`](#discovery)                                   | Buying               |      10 |        16 |        27 |         1 |        68 |         50 |
 | [`search`](#search)                                         | Buying               |      11 |        12 |        29 |         1 |        63 |         55 |
-| [`listing`](#listing)                                       | Buying               |      12 |        14 |        34 |         1 |        70 |         86 |
+| [`listing`](#listing)                                       | Buying               |      12 |        14 |        34 |         1 |        74 |         91 |
 | [`purchase`](#purchase)                                     | Buying               |      12 |        21 |        22 |         1 |        70 |         53 |
 | [`orders`](#orders)                                         | Buying               |      11 |        20 |        12 |         1 |        78 |         92 |
 | [`selling`](#selling)                                       | Selling              |      14 |        29 |        17 |        16 |       104 |        108 |
@@ -149,20 +149,20 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | Design system                                               |                      |         |           |           |         1 |        94 |        132 |
 | Toolkit                                                     |                      |         |           |           |         1 |        14 |          0 |
 | Shell                                                       |                      |         |           |           |         1 |        11 |         13 |
-| Server                                                      |                      |         |           |           |         1 |        36 |          0 |
-| **Total**                                                   |                      | **854** | **3,070** | **1,771** |   **311** | **3,560** |  **2,025** |
+| Server                                                      |                      |         |           |           |         1 |        37 |          0 |
+| **Total**                                                   |                      | **854** | **3,070** | **1,771** |   **311** | **3,565** |  **2,030** |
 
 | Type           | Parts | Holds                                                          |
 | -------------- | ----: | -------------------------------------------------------------- |
-| `feature`      |   211 | A page opened by a route, or a few that always change together |
+| `feature`      |   213 | A page opened by a route, or a few that always change together |
 | `widget`       |   430 | A self-contained piece that a layout can place on any page     |
-| `ui`           |   392 | Presentational components                                      |
+| `ui`           |   393 | Presentational components                                      |
 | `data-access`  |   979 | State and API calls                                            |
 | `testing`      |   195 | Fakes and sample data for the tests of other parts             |
 | `shell`        |   830 | A domain's routes, and how the app gives them an address       |
 | `registration` |    76 | The names of what an area has, and where to load it            |
-| `util`         |   234 | Types and plain functions                                      |
-| `server`       |   206 | Runs on the server only                                        |
+| `util`         |   235 | Types and plain functions                                      |
+| `server`       |   207 | Runs on the server only                                        |
 | `contract`     |     7 | What the app needs from a source, as an interface              |
 
 <!-- /size -->

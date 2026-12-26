@@ -1,0 +1,64 @@
+<form (submit)="send($event)">
+  <fieldset>
+    <legend>{{ 'How do you like it?' | text }}</legend>
+    <ds-rating-input
+      size="large"
+      [label]="'How do you like it?' | text"
+      [optionLabels]="meanings()"
+      [invalid]="wasSent() && !rating()"
+      [(value)]="rating"
+    />
+  </fieldset>
+  <ds-form-field [label]="'In a few words' | text">
+    <input dsInput maxlength="80" autocomplete="off" [(value)]="title" />
+  </ds-form-field>
+  <ds-form-field
+    [label]="'What should others know?' | text"
+    [help]="
+      'What surprised you, what it is good for, and what you would have liked to know before.'
+        | text
+    "
+  >
+    <textarea dsTextarea rows="5" maxlength="2000" [(value)]="text"></textarea>
+  </ds-form-field>
+  @if (kept().length) {
+    <ul>
+      @for (picture of kept(); track picture.src) {
+        <li>
+          <core-media-image
+            ratio="1"
+            [picture]="picture"
+            [sizes]="{ phone: '6rem', desktop: '6rem' }"
+          />
+          <button
+            type="button"
+            dsButton
+            variant="ghost"
+            size="small"
+            (click)="remove(picture)"
+          >
+            {{ 'Remove' | text }}
+          </button>
+        </li>
+      }
+    </ul>
+  }
+  @if (room() > 0) {
+    <core-picture-uploads
+      [uploads]="uploads.all()"
+      [most]="room()"
+      (added)="uploads.add($event)"
+      (removed)="uploads.remove($event)"
+      (retried)="uploads.retry($event)"
+    >
+      {{ 'Show how it looks at your place' | text }}
+    </core-picture-uploads>
+  }
+  @if (wasSent() && missing(); as text) {
+    <ds-alert tone="warning">{{ text | text }}</ds-alert>
+  }
+  <button dsButton size="large" type="submit" [loading]="busy()">
+    {{ (before() ? 'Save the changes' : 'Post the review') | text }}
+  </button>
+  <ng-content />
+</form>

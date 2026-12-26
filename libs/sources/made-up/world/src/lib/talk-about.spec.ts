@@ -1,6 +1,6 @@
 import { Chance } from './chance';
 import { goodsOf } from './goods';
-import { questionAbout, reviewAbout, talkAbout } from './talk-about';
+import { questionAbout, reviewsAbout, talkAbout } from './talk-about';
 import { TALK_WORDS } from './talk-words';
 
 describe(talkAbout, () => {
@@ -28,9 +28,9 @@ describe(talkAbout, () => {
   });
 
   it('answers a complaint differently from praise', () => {
-    const reviews = Array.from({ length: 60 }, (_, number) =>
-      reviewAbout(about('shoe'), 'en', new Chance(`${number}`)),
-    );
+    const reviews = Array.from({ length: 20 }, (_, number) =>
+      reviewsAbout(about('shoe'), 'en', new Chance(`${number}`)),
+    ).flat();
 
     for (const { stars, answer } of reviews) {
       expect(answer.startsWith('Thank you')).toBe(stars > 3);

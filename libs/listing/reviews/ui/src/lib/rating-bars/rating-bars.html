@@ -1,0 +1,36 @@
+@if (summary().average; as average) {
+  <p>
+    <strong>{{ average | number: { minimumFractionDigits: 1 } }}</strong>
+    <ds-rating
+      [value]="average"
+      [label]="'{rating} out of 5 stars' | text: { rating: average }"
+    />
+    <span>{{ '{count} reviews' | text: { count: summary().total } }}</span>
+  </p>
+}
+<ul [class.narrowed]="chosen()">
+  @for (row of rows(); track row.stars) {
+    <li>
+      <a
+        coreMarketLink="listing/reviews"
+        [marketLinkParams]="row.params"
+        [class.chosen]="row.isChosen"
+        [class.none]="!row.count"
+        [attr.aria-current]="row.isChosen || null"
+        [attr.aria-label]="
+          ('{count} stars' | text: { count: row.stars }) +
+          ': ' +
+          ('{count} reviews' | text: { count: row.count })
+        "
+      >
+        <span class="stars"
+          >{{ row.stars }} <ds-icon name="star" [filled]="true"
+        /></span>
+        <span class="track"
+          ><span class="part" [style.inline-size.%]="row.percent"></span
+        ></span>
+        <span class="count">{{ row.count | number }}</span>
+      </a>
+    </li>
+  }
+</ul>

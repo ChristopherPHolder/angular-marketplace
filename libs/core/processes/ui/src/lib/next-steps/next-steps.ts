@@ -20,6 +20,8 @@ import { Confirming } from '@marketplace/interactions/confirming';
 export class NextSteps<Value extends string = string> {
   readonly steps = input.required<readonly NextStep<Value>[]>();
   readonly busy = input(false, { transform: booleanAttribute });
+  /** For steps that nobody waits for, like those next to every entry of a list. */
+  readonly quiet = input(false, { transform: booleanAttribute });
   readonly chosen = output<Value>();
 
   protected readonly asking = signal<NextStep<Value> | undefined>(undefined);

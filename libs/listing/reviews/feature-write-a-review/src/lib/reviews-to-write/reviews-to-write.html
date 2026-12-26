@@ -1,0 +1,74 @@
+@if (open(); as open) {
+  @if (open.length) {
+    <ul>
+      @for (line of open; track line.listingId) {
+        <li>
+          <a
+            coreMarketLink="listing/reviews/write-a-review"
+            [marketLinkParams]="{ listingId: line.listingId }"
+          >
+            @if (line.picture; as picture) {
+              <core-media-image
+                ratio="1"
+                [picture]="{ ...picture, alt: '' }"
+                [sizes]="{ phone: '4.5rem', desktop: '4.5rem' }"
+              />
+            }
+            <span class="name">{{ line.listingName }}</span>
+            <span class="stars" aria-hidden="true">
+              @for (star of [1, 2, 3, 4, 5]; track star) {
+                <ds-icon name="star" [size]="20" />
+              }
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  } @else if (!written().length) {
+    <ds-empty-state
+      icon="star"
+      [level]="2"
+      [heading]="'Nothing to review yet' | text"
+    >
+      <p>
+        {{
+          'Once something you bought has arrived, you can say here what it is like.'
+            | text
+        }}
+      </p>
+    </ds-empty-state>
+  }
+  @if (written().length) {
+    <h2>{{ 'What you wrote' | text }}</h2>
+    <ul>
+      @for (review of written(); track review.id) {
+        <li>
+          <a
+            coreMarketLink="listing/reviews/write-a-review"
+            [marketLinkParams]="{ listingId: review.listingId }"
+          >
+            <span class="name"
+              >{{ review.listingName }}
+              <small
+                >{{ review.title }} · {{ review.writtenAt | date }}</small
+              ></span
+            >
+            @if (review.status === 'pending') {
+              <ds-badge tone="warning">{{ 'In review' | text }}</ds-badge>
+            } @else if (review.status !== 'published') {
+              <ds-badge>{{ 'Not shown' | text }}</ds-badge>
+            }
+            <ds-rating
+              [value]="review.rating"
+              [label]="
+                '{rating} out of 5 stars' | text: { rating: review.rating }
+              "
+            />
+          </a>
+        </li>
+      }
+    </ul>
+  }
+} @else {
+  <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+}

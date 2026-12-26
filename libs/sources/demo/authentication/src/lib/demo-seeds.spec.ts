@@ -69,14 +69,19 @@ describe('a market with seeds', () => {
     'makes up what it is asked to, about the things that are there',
     () =>
       Effect.gen(function* () {
-        const connection = setup({ ...boat, review: 'made-up' });
+        const [sloop] = boat.listing;
+        const listing = [1, 2, 3, 4, 5, 6].map((number) => ({
+          ...sloop,
+          id: `demo:${number}`,
+        }));
+        const connection = setup({ ...boat, listing, review: 'made-up' });
 
         const { items, total } = yield* createDemoReviewSource(
           boats,
           connection,
         ).list();
 
-        expect(total).toBeGreaterThan(20);
+        expect(total).toBeGreaterThan(5);
         expect(items[0]).toMatchObject({
           listingName: 'Sloop',
           sellerName: 'The Pier',

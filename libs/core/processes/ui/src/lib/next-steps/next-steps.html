@@ -15,7 +15,8 @@
     <button
       type="button"
       dsButton
-      [variant]="$first ? 'primary' : 'secondary'"
+      [variant]="quiet() ? 'ghost' : $first ? 'primary' : 'secondary'"
+      [size]="quiet() ? 'small' : 'medium'"
       [disabled]="busy()"
       (click)="choose(step)"
     >

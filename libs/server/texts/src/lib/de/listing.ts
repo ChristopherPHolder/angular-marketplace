@@ -4,6 +4,8 @@ import { Words } from '../words';
 export const listing: Words = {
   ' km': ' km',
   '% of the usual price': '% vom üblichen Preis',
+  'A few words help whoever thinks about buying the same.':
+    'Ein paar Worte helfen allen, die dasselbe kaufen möchten.',
   'A little less than others ask': 'Etwas weniger, als andere verlangen',
   'About this one': 'Über dieses Angebot',
   'About what others ask': 'Ungefähr so viel, wie andere verlangen',
@@ -13,6 +15,7 @@ export const listing: Words = {
     'Zuerst Alter und Zustand, dann die Jahreszeit. Zwei Vorbesitzer mehr kosten etwa fünf Prozent.',
   'All questions': 'Alle Fragen',
   'All reviews': 'Alle Bewertungen',
+  'All right': 'In Ordnung',
   'Almost gone': 'Fast weg',
   'Answers within hours': 'Antwortet innerhalb von Stunden',
   'Ask for these days': 'Diese Tage anfragen',
@@ -22,11 +25,13 @@ export const listing: Words = {
     'Von Käufern gefragt, vom Anbieter beantwortet.',
   Availability: 'Verfügbarkeit',
   'Back to the listing': 'Zurück zum Angebot',
+  'Best first': 'Beste zuerst',
   'Book a viewing': 'Besichtigung buchen',
   'Book this viewing': 'Diesen Termin buchen',
   'Bring your ID, and take your time. You don’t have to decide there.':
     'Bringen Sie Ihren Ausweis mit, und nehmen Sie sich Zeit. Sie müssen sich nicht vor Ort entscheiden.',
   'Change or cancel': 'Ändern oder absagen',
+  'Change your review': 'Ihre Bewertung ändern',
   'Choose something first': 'Wählen Sie zuerst etwas aus',
   'Choose the rest too': 'Bitte auch den Rest wählen',
   'Choose yours': 'Ihre Auswahl',
@@ -51,6 +56,7 @@ export const listing: Words = {
     'Von Leuten, die es wirklich gekauft haben.',
   'Full-screen gallery': 'Galerie',
   General: 'Allgemeines',
+  'Give it one to five stars': 'Geben Sie einen bis fünf Sterne',
   Good: 'Gut',
   'Good price': 'Guter Preis',
   'Good to know about this seller': 'Gut zu wissen über diesen Anbieter',
@@ -60,6 +66,9 @@ export const listing: Words = {
   'Hello, I saw your listing and would like to know more:':
     'Hallo, ich habe Ihre Anzeige gesehen und möchte mehr wissen:',
   'High price': 'Hoher Preis',
+  'How do you like it?': 'Wie gefällt es Ihnen?',
+  'How do you like what you bought?':
+    'Wie gefällt Ihnen, was Sie gekauft haben?',
   'How good is this price?': 'Wie gut ist dieser Preis?',
   'How we compare': 'Wie wir vergleichen',
   'I accept the [privacy policy]': 'Ich akzeptiere die [Datenschutzerklärung]',
@@ -91,8 +100,14 @@ export const listing: Words = {
   'Nobody has inspected this one yet': 'Das wurde noch nicht geprüft',
   'Nobody has reviewed this yet': 'Noch keine Bewertungen',
   Northford: 'Northford',
+  'Not good': 'Nicht gut',
+  'Not good at all': 'Gar nicht gut',
+  'Not shown': 'Wird nicht gezeigt',
   'Nothing free': 'Nichts frei',
   'Nothing more is known about this one yet': 'Mehr ist noch nicht bekannt',
+  'Nothing to review yet': 'Noch nichts zu bewerten',
+  'Once something you bought has arrived, you can say here what it is like.':
+    'Sobald etwas angekommen ist, können Sie hier sagen, wie es ist.',
   'Open a listing to see who sells it':
     'Öffnen Sie ein Angebot, um den Anbieter zu sehen',
   Owner: 'Besitzer',
@@ -114,17 +129,25 @@ export const listing: Words = {
   'Rating: highest first': 'Beste Bewertung zuerst',
   'Rating: lowest first': 'Schlechteste Bewertung zuerst',
   'Read all reviews': 'Alle Bewertungen lesen',
+  'Read it again': 'Noch einmal lesen',
   'Ready to be sent': 'Versandbereit',
   'Report it': 'Melden',
+  'Review something else': 'Etwas anderes bewerten',
   'Sales: highest first': 'Meiste Verkäufe zuerst',
   'Save it for later': 'Merken',
+  'Say in a sentence or two what it is like':
+    'Sagen Sie in ein, zwei Sätzen, wie es ist',
+  'Say it in a few words first': 'Sagen Sie es zuerst in wenigen Worten',
+  'Say what it is about': 'Sagen Sie, worum es geht',
   'Seller directory': 'Alle Anbieter',
   'Seller profile': 'Anbieterprofil',
   'Sellers often get more. Save it, and we tell you':
     'Oft kommt Nachschub. Merken Sie es sich, dann sagen wir Bescheid',
   'Send question': 'Frage senden',
   'Service history': 'Wartungen',
+  'Show all': 'Alle zeigen',
   'Show all {count} pictures': 'Alle {count} Bilder zeigen',
+  'Show how it looks at your place': 'Zeigen Sie, wie es bei Ihnen aussieht',
   'Show in full screen': 'Im Vollbild zeigen',
   'Show picture {number} in full screen': 'Bild {number} im Vollbild zeigen',
   'Show the phone number': 'Telefonnummer anzeigen',
@@ -137,6 +160,8 @@ export const listing: Words = {
   'Tell me when it gets cheaper': 'Bescheid geben, wenn es günstiger wird',
   'Tell others what you would have liked to know.':
     'Erzählen Sie, was Sie selbst gern gewusst hätten.',
+  'Thank you. Everybody can read it now.':
+    'Vielen Dank. Jetzt können es alle lesen.',
   'Thank you. It appears as soon as we have read it.':
     'Danke. Der Text erscheint, sobald wir ihn gelesen haben.',
   'The circle shows the area. The exact address comes after you agree on a time.':
@@ -169,6 +194,7 @@ export const listing: Words = {
   'There is no service history': 'Es sind keine Wartungen bekannt',
   'There is no video yet': 'Es gibt noch kein Video',
   'There is only one version of this': 'Das gibt es nur in einer Ausführung',
+  'This helped me': 'Das hat mir geholfen',
   'This seller has nothing else at the moment':
     'Dieser Anbieter hat gerade nichts anderes',
   'This seller is new here': 'Dieser Anbieter ist neu hier',
@@ -182,6 +208,8 @@ export const listing: Words = {
   'Watch it': 'Film ansehen',
   'Watch the price': 'Preis beobachten',
   'We are watching it for you': 'Wir behalten ihn für Sie im Blick',
+  'We can’t see that these people bought it here. Nobody else reads this until you publish it.':
+    'Wir sehen nicht, dass diese Menschen es hier gekauft haben. Niemand sonst liest das, bis Sie es veröffentlichen.',
   'We couldn’t load the questions': 'Die Fragen ließen sich nicht laden',
   'We couldn’t load the reviews': 'Die Bewertungen ließen sich nicht laden',
   'We couldn’t load this seller': 'Wir konnten diesen Anbieter nicht laden',
@@ -191,20 +219,36 @@ export const listing: Words = {
     'Deutlich unter dem, was andere für Ähnliches verlangen',
   'What buyers say': 'Was Käufer sagen',
   'What moves a price': 'Was den Preis bewegt',
+  'What people say about {what}': 'Was Menschen über {what} sagen',
+  'What should others know?': 'Was sollten andere wissen?',
+  'What surprised you, what it is good for, and what you would have liked to know before.':
+    'Was Sie überrascht hat, wofür es gut ist und was Sie gern vorher gewusst hätten.',
   'What things like this cost right now.': 'Was Ähnliches gerade kostet.',
+  'What you wrote': 'Was Sie geschrieben haben',
   'When it is free': 'Wann es frei ist',
+  'When you bought it here, everybody can read it at once. Otherwise we read it first.':
+    'Wenn Sie es hier gekauft haben, können es alle sofort lesen. Sonst lesen wir es zuerst.',
   'Where it is': 'Wo es ist',
   'Where it is, and what is around it. The exact address comes after you agree.':
     'Wo es ist und was es drumherum gibt. Die genaue Adresse kommt nach der Einigung.',
   'Who had it before': 'Wem es vorher gehörte',
+  'Whoever bought it here says so on their review.':
+    'Wer es hier gekauft hat, bei dem steht es dabei.',
+  'Whoever writes the first one helps everybody after them.':
+    'Wer die erste schreibt, hilft allen danach.',
+  'With pictures': 'Mit Bildern',
   Work: 'Arbeiten',
   'Works as it should, with small marks from use':
     'Funktioniert einwandfrei, mit kleinen Gebrauchsspuren',
   'Works, and shows its age': 'Funktioniert, man sieht das Alter',
+  'Worst first': 'Schlechteste zuerst',
   'Write a message': 'Nachricht schreiben',
   'Write a review': 'Bewertung schreiben',
   'Yes, it comes to {answer}': 'Ja, es kommt nach {answer}',
   'You have no viewings coming up': 'Sie haben keine Besichtigungen vor sich',
+  'You have reviewed this already': 'Das haben Sie schon bewertet',
+  'You sell this yourself': 'Das verkaufen Sie selbst',
+  'You wrote this one': 'Diese haben Sie geschrieben',
   'Your next viewing': 'Ihre nächste Besichtigung',
   'Your price': 'Ihr Preis',
   'Your question': 'Ihre Frage',
@@ -217,6 +261,7 @@ export const listing: Words = {
   questions: 'Fragen',
   reviews: 'Bewertungen',
   sellers: 'Anbieter',
+  'Waiting for you: {count}': 'Wartet auf Sie: {count}',
   '{count} reviews': '{count} Bewertungen',
   '{count} stars': '{count} Sterne',
   '360 view': '360-Grad-Ansicht',
@@ -262,4 +307,5 @@ export const listing: Words = {
   'Seen {count} times': '{count} Mal angesehen',
   'Share on {name}': 'Auf {name} teilen',
   'Where exactly: {place}': 'Genauer Ort: {place}',
+  '{seller} answers': '{seller} antwortet',
 };

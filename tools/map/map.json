@@ -10295,6 +10295,14 @@
     },
     {
       "via": "action",
+      "name": "review.helped",
+      "toggles": true,
+      "signedIn": true,
+      "from": "listing/reviews",
+      "to": "listing/reviews"
+    },
+    {
+      "via": "action",
       "name": "insurance.quote",
       "from": "orders/handover",
       "to": "services/insurance"

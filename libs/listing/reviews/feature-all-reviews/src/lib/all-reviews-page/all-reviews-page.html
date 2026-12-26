@@ -1,0 +1,167 @@
+<core-page-layout
+  page="listing/reviews/all-reviews"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  <ng-template coreSlot="main">
+    <core-page-heading
+      [heading]="title()"
+      intro="Whoever bought it here says so on their review."
+    />
+    <div class="page">
+      <aside>
+        @if (summary.hasValue()) {
+          @if (summary.value().total) {
+            <listing-rating-bars
+              [summary]="summary.value()"
+              [params]="kept()"
+              [chosen]="stars()"
+            />
+          }
+        } @else if (!summary.error()) {
+          <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+        }
+        @if (listing.hasValue()) {
+          <entity-listing-horizontal-card
+            [listing]="listing.value()"
+            [link]="'listing/details/' + listing.value().id"
+          />
+        }
+        <a
+          dsButton
+          variant="secondary"
+          coreMarketLink="listing/reviews/write-a-review"
+          [marketLinkParams]="{ listingId: listingId() }"
+          ><ds-icon name="star" [size]="18" /> {{ 'Write a review' | text }}</a
+        >
+      </aside>
+      <div class="said">
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        @if (waiting.hasValue() && waiting.value().items.length) {
+          <section class="waiting">
+            <h2>
+              {{
+                'Waiting for you: {count}'
+                  | text: { count: waiting.value().total }
+              }}
+            </h2>
+            <p>
+              {{
+                'We can’t see that these people bought it here. Nobody else reads this until you publish it.'
+                  | text
+              }}
+            </p>
+            <ul [coreMovingList]="waiting.value().items">
+              @for (review of waiting.value().items; track review.id) {
+                <li>
+                  <listing-review-card [review]="review" withListing>
+                    <core-next-steps
+                      [steps]="store.steps(review)"
+                      [busy]="work.isBusy()"
+                      (chosen)="move(review, $event)"
+                    />
+                  </listing-review-card>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+        @if (reviews.hasValue()) {
+          @let found = reviews.value();
+          @if (found.total || address.isNarrowed()) {
+            <div class="tools">
+              <p role="status">
+                {{ '{count} reviews' | text: { count: found.total } }}
+              </p>
+              @if (stars(); as stars) {
+                <ds-chip
+                  [removeLabel]="'Show all' | text"
+                  (removed)="address.show({ stars: '' })"
+                  >{{ '{count} stars' | text: { count: stars } }}</ds-chip
+                >
+              }
+              @if (summary.hasValue() && summary.value().withPictures) {
+                <ds-chip
+                  selectable
+                  [selected]="onlyPictures()"
+                  (selectedChange)="
+                    address.show({ withPictures: $event ? 'true' : '' })
+                  "
+                  >{{ 'With pictures' | text }}</ds-chip
+                >
+              }
+              <select
+                dsSelect
+                [attr.aria-label]="'Sort by' | text"
+                [value]="address.sort()"
+                (valueChange)="address.show({ sort: $event })"
+              >
+                @for (order of orders; track order.value) {
+                  <option [value]="order.value">
+                    {{ order.label | text }}
+                  </option>
+                }
+              </select>
+            </div>
+          }
+          <ul
+            [coreMovingList]="found.items"
+            [attr.aria-busy]="reviews.isLoading()"
+          >
+            @for (review of found.items; track review.id) {
+              <li>
+                <listing-review-card
+                  [review]="review"
+                  [helpful]="helpful.countOf(review)"
+                  [isOwn]="isOwn(review)"
+                  [withListing]="!listingId()"
+                >
+                  @if (isOwn(review)) {
+                    <a
+                      dsButton
+                      variant="ghost"
+                      size="small"
+                      coreMarketLink="listing/reviews/write-a-review"
+                      [marketLinkParams]="{ listingId: review.listingId }"
+                      >{{ 'Change it' | text }}</a
+                    >
+                  }
+                  @if (isStaff()) {
+                    <core-next-steps
+                      quiet
+                      [steps]="store.steps(review)"
+                      [busy]="work.isBusy()"
+                      (chosen)="move(review, $event)"
+                    />
+                  }
+                </listing-review-card>
+              </li>
+            }
+          </ul>
+          @if (!found.items.length) {
+            <core-list-empty
+              icon="star"
+              heading="No reviews yet"
+              hint="Whoever writes the first one helps everybody after them."
+              [isNarrowed]="address.isNarrowed()"
+              (cleared)="address.clear()"
+            />
+          }
+          <core-list-pages
+            [count]="address.pageCount(found.total)"
+            [page]="address.page()"
+            (pageChange)="address.show({ page: $event })"
+          />
+        } @else if (reviews.error()) {
+          <core-error-message
+            message="We couldn’t load the reviews"
+            (retry)="reviews.reload()"
+          />
+        } @else {
+          <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+        }
+      </div>
+    </div>
+  </ng-template>
+</core-page-layout>
