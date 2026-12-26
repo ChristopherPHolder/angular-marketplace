@@ -45,7 +45,17 @@ export const servePages = ({ files, draw }: PagesOptions) =>
               pageHeaders(cookies[SESSION_COOKIE] !== undefined),
             ),
         );
-        return yield* file.pipe(
+        const smaller = smallerFileFor(url);
+        const picked = smaller
+          ? file.pipe(
+              Effect.provideService(
+                HttpServerRequest.HttpServerRequest,
+                request.modify({ url: smaller }),
+              ),
+              Effect.catchIf(isNoFile, () => file),
+            )
+          : file;
+        return yield* picked.pipe(
           Effect.map((found) =>
             withDefaults(found, { 'cache-control': cacheFor(url) }),
           ),
@@ -58,6 +68,18 @@ export const servePages = ({ files, draw }: PagesOptions) =>
       yield* router.add('*', '/*', answer);
     }),
   );
+
+/** Pictures come in two sizes: `loft.avif`, and `loft-480.avif` next to it. */
+const SMALLER = 480;
+const SIZED_PICTURE = /^(\/[^?]+)\.avif\?w=(\d+)$/;
+
+/** What a media host would do: `loft.avif?w=320` doesn't need the whole picture. */
+const smallerFileFor = (url: string): string | undefined => {
+  const [, name, width] = SIZED_PICTURE.exec(url) ?? [];
+  return name && Number(width) <= SMALLER
+    ? `${name}-${SMALLER}.avif`
+    : undefined;
+};
 
 const NOTHING_HERE = HttpServerResponse.empty({ status: 404 });
 const BROKEN = HttpServerResponse.empty({

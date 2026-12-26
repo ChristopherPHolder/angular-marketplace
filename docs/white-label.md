@@ -31,6 +31,8 @@ Clients never see each other's data. The backend adds the client and market to e
 
 The English text in the code is the key of its translation. German and Spanish are in `libs/server/texts/src/lib`, with a file for each area and `shared.ts` for what more than one of them says. A test there names every text that buyers or sellers can read and that has no translation yet. The tools for running a market (`studio`, `operations`, `analytics` and `platform`), the settings of widgets and fields, and the list of demo markets stay English in this demo.
 
+A page carries only the texts it shows. The browser loads the rest of the language once the page works, and the next page waits for it.
+
 Settings are applied in layers, and a later one wins:
 
 ```mermaid

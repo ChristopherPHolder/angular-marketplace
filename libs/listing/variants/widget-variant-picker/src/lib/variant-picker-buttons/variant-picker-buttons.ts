@@ -67,7 +67,8 @@ import { VariantPickerOptions } from '../variant-picker-options';
       color: var(--color-on-primary);
     }
     [data-state='sold-out'] {
-      opacity: 0.55;
+      border-style: dashed;
+      color: var(--color-text-muted);
       text-decoration: line-through;
     }
   `,

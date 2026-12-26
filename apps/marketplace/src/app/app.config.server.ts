@@ -3,6 +3,7 @@ import { ApplicationConfig, mergeApplicationConfig } from '@angular/core';
 import { provideServerRendering, withRoutes } from '@angular/ssr';
 import { appConfig } from './app.config';
 import { serverRoutes } from './app.routes.server';
+import { provideFirstPictures } from './first-pictures';
 import { noBackendWhileBuilding } from '@marketplace/shell/backend';
 import { askOwnServer } from '../server/own-address';
 
@@ -15,6 +16,7 @@ const serverConfig: ApplicationConfig = {
       withRoutes(serverRoutes),
     ),
     provideHttpClient(withInterceptors([noBackendWhileBuilding, askOwnServer])),
+    provideFirstPictures(),
   ],
 };
 

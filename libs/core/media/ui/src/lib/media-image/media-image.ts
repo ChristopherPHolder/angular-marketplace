@@ -14,6 +14,7 @@ import {
   backdropOf,
   focusOf,
   sizesOf,
+  smallFileOf,
   srcsetOf,
 } from '@marketplace/core/media/util';
 
@@ -64,7 +65,7 @@ export class MediaImage {
   /** A cut-out stands in front of its color, unless the page has a scene for it. */
   readonly bare = input(false, { transform: booleanAttribute });
 
-  /** Shows its smallest file until the right one is here, for who comes from a list of them. */
+  /** Shows its small file until the right one is here, for who comes from a list of them. */
   readonly quick = input(false, { transform: booleanAttribute });
 
   private readonly image = viewChild<ElementRef<HTMLImageElement>>('image');
@@ -73,9 +74,9 @@ export class MediaImage {
     computation: () => false,
   });
   protected readonly preview = computed(() => {
-    const smallest = this.picture().smaller?.[0]?.src;
-    return this.quick() && smallest && !this.isLoaded()
-      ? `url("${encodeURI(smallest)}")`
+    const small = smallFileOf(this.picture());
+    return this.quick() && small && !this.isLoaded()
+      ? `url("${encodeURI(small)}")`
       : null;
   });
   protected readonly backdrop = computed(() =>

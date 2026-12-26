@@ -84,7 +84,7 @@ const handlers = HttpApiBuilder.group(
         Effect.fnUntraced(function* () {
           const market = yield* CurrentMarket;
           const configuration = yield* market.configuration;
-          // With every text of its language, because the app asks for no more of it.
+          // With every text of its language. A page drawn with them carries on only what it shows.
           const { texts } = yield* translate(market, configuration.language);
           const today = DateTime.formatIsoDateUtc(yield* DateTime.now);
           const tests = runningTests(configuration.tests, today);

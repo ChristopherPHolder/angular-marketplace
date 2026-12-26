@@ -8,6 +8,7 @@ import {
   MarketStore,
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
+import { allTexts } from '@marketplace/core/localization/data-access';
 import { SELLER_AREAS, mountArea, mountAt } from '@marketplace/shell/areas';
 import { MarketFrame, frameLayoutWithTools } from '@marketplace/shell/market';
 import { NotFoundPage } from '@marketplace/shell/not-found';
@@ -50,6 +51,7 @@ export const appRoutes: Routes = [
       {
         path: '',
         canActivate: [leaveStaffLook],
+        canActivateChild: [allTexts],
         resolve: { frame: frameLayoutWithTools },
         component: MarketFrame,
         children: [
