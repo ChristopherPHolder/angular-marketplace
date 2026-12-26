@@ -2,7 +2,6 @@ import { attribute } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
 import { BROWSING, COMPANY, MEMBERS, RUNNING, SELLING } from './module-groups';
 import {
-  CHECKOUT,
   DETAILS,
   HOW_IT_WORKS,
   LANDING,
@@ -116,8 +115,6 @@ export const handrail: MarketDefinition = {
         title: 'A good pair of hands, close to home',
         text: 'Painters, plumbers, electricians and gardeners who come when they say.',
       }),
-      // Nothing goes into a bag here: people agree on a day.
-      [CHECKOUT]: { slots: { summary: [] } },
       [DETAILS]: {
         template: 'sticky-summary',
         slots: {

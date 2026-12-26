@@ -28,6 +28,7 @@ export const purchase: Words = {
   'Buy a gift card': 'Comprar una tarjeta regalo',
   'Buy it now': 'Comprar ahora',
   'Buy the gift card': 'Comprar la tarjeta regalo',
+  'Change your bag': 'Cambiar la cesta',
   Checkout: 'Pago',
   Confirmation: 'Confirmación',
   'Costs nothing extra': 'Sin coste añadido',
@@ -63,6 +64,8 @@ export const purchase: Words = {
   'It is held for you. We told the seller.':
     'Está reservado para ti. Se lo hemos dicho al vendedor.',
   'It is in your bag': 'Está en tu cesta',
+  'It is on its way to you once your money is here.':
+    'Sale hacia ti en cuanto llegue tu dinero.',
   'It is on its way, wrapped as you like it.':
     'Va de camino, envuelta como te gusta.',
   'It is yours for seven days': 'Es tuyo durante siete días',
@@ -121,6 +124,7 @@ export const purchase: Words = {
   'Save it': 'Guardar',
   'Saved. You can pay with it from now on.':
     'Guardado. Ya puedes pagar con ella.',
+  'Say where it should go': 'Di adónde debe ir',
   'See everything': 'Verlo todo',
   'See the whole bag': 'Ver toda la cesta',
   'Send it on': 'Enviarlo',
@@ -135,11 +139,16 @@ export const purchase: Words = {
     'Alguien ha pujado más que tú por {what}',
   'Somebody was quicker, this one is gone':
     'Alguien fue más rápido, este ya no está',
+  'Something in your bag is sold out, or there are fewer left than you want.':
+    'Algo de tu cesta está agotado, o quedan menos de los que quieres.',
   Subscribe: 'Suscribirme',
   Subscriptions: 'Suscripciones',
+  'Take it out': 'Quitar',
   'Take {title} out': 'Quitar {title}',
   'Tax at the border': 'Impuestos en la frontera',
   'Tax in it': 'Impuestos incluidos',
+  'Tax is in the price. The seller adds what delivery costs.':
+    'El impuesto está incluido. El envío se suma aparte.',
   'Tax where you live': 'Impuesto donde vives',
   'Ten percent less': 'Un diez por ciento menos',
   'Ten percent now, and nobody else can buy it for seven days. You get it back if it isn’t as described.':
@@ -173,12 +182,19 @@ export const purchase: Words = {
     'El vendedor pide un poco más. Te toca a ti.',
   'Their e-mail': 'Su correo',
   'Their name': 'Su nombre',
+  'There are only {count} left': 'Solo quedan {count}',
+  'There is only one left': 'Solo queda uno',
   'They said no. You can try once more with a higher one.':
     'Ha dicho que no. Puedes probar otra vez con una oferta más alta.',
   'They said yes. Pay within two days to keep it.':
     'Ha dicho que sí. Paga en dos días para quedártelo.',
   'This auction is over. It ended at {amount}':
     'Esta subasta ha terminado. Se cerró en {amount}',
+  'This can’t be bought directly': 'Esto no se puede comprar directamente',
+  'This can’t be bought for that price any more':
+    'Ya no se puede comprar por ese precio',
+  'This is sold out': 'Esto está agotado',
+  'This market has no such payment': 'Aquí no se puede pagar así',
   'This one has no end': 'Esta no tiene final',
   'This one is sold in another way': 'Este se vende de otra forma',
   'This one isn’t sold at an auction': 'Este no se vende en subasta',
@@ -227,6 +243,7 @@ export const purchase: Words = {
   Withdraw: 'Retirar',
   'Write to the seller': 'Escribir al vendedor',
   You: 'Tú',
+  'You can’t buy from yourself': 'No puedes comprarte a ti mismo',
   'You have a look': 'Le echas un vistazo',
   'You have kept nothing for later': 'No has guardado nada para luego',
   'You have no contracts yet': 'Aún no tienes contratos',

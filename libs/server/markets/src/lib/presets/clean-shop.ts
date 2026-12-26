@@ -87,11 +87,6 @@ export const cleanShop: Preset = {
         template: 'one-page',
         slots: {
           main: [section('stack', ['account/addresses/address-picker'])],
-          summary: [
-            section('stack', [
-              { widget: 'purchase/bag/bag-summary', options: { button: '' } },
-            ]),
-          ],
         },
       },
     },

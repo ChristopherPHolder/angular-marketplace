@@ -52,8 +52,7 @@ export const decideReturn = Effect.fn('decideReturn')(function* (
   for (const listingId of decision.backInStock ?? []) {
     const line = order.lines.find((one) => one.listingId === listingId);
     const [listing] = yield* data.find('listing', [listingId]);
-    const left =
-      line && listing && afterCancelling(listing as never, line.quantity);
+    const left = line && listing && afterCancelling(listing as never, line);
     if (left) yield* data.change('listing', listingId, left, by);
   }
   return yield* data.change(

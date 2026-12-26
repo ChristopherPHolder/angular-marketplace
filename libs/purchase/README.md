@@ -12,6 +12,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `bag/feature-bag`: Commit and pay (bag). The "bag" page.
 - `bag/feature-shell`: Commit and pay (bag). The routes.
 - `bag/testing`: Commit and pay (bag). Fakes and sample data for tests.
+- `bag/util`: Commit and pay (bag). Types and plain functions.
 - `bag/widget-bag-button`: Commit and pay (bag). The "bag button" widget.
 - `bag/widget-bag-summary`: Commit and pay (bag). The "bag summary" widget.
 - `bag/widget-buy-box`: Commit and pay (bag). The "buy box" widget.
@@ -20,6 +21,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `checkout/feature-checkout`: Commit and pay (checkout). The "checkout" page.
 - `checkout/feature-shell`: Commit and pay (checkout). The routes.
 - `checkout/testing`: Commit and pay (checkout). Fakes and sample data for tests.
+- `checkout/util`: Commit and pay (checkout). Types and plain functions.
 - `checkout/widget-express-checkout`: Commit and pay (checkout). The "express checkout" widget.
 - `checkout/widget-order-summary`: Commit and pay (checkout). The "order summary" widget.
 - `contracts/data-access`: Commit and pay (contracts). Loads, keeps and changes it.

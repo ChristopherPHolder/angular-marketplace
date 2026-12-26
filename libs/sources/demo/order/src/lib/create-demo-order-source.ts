@@ -30,7 +30,9 @@ export function createDemoOrderSource(
       addressName: demo.nameOf('address', item.addressId),
       lines: item.lines.map((one) => ({
         ...one,
-        listingName: demo.nameOf('listing', one.listingId),
+        listingName: [demo.nameOf('listing', one.listingId), one.version]
+          .filter(Boolean)
+          .join(', '),
       })),
       subtotal,
       total,

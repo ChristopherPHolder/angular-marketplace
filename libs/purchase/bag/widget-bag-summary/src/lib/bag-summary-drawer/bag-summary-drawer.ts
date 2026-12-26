@@ -5,7 +5,7 @@ import { Button } from '@marketplace/design-system/button';
 import { Drawer } from '@marketplace/design-system/drawer';
 import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
-import { BagItem } from '@marketplace/purchase/bag/data-access';
+import { BagItem } from '@marketplace/purchase/bag/util';
 import { Money } from '@marketplace/toolkit/money';
 import { BagSummaryLines } from '../bag-summary-lines/bag-summary-lines';
 import { BagSummaryOptions } from '../bag-summary-options';

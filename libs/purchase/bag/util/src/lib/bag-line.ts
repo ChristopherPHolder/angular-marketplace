@@ -1,3 +1,4 @@
+import { PriceTerms, priceFor } from '@marketplace/core/configuration/util';
 import {
   Listing,
   asVariant,
@@ -32,11 +33,18 @@ export function lineId({
   return variant ? `${listingId}#${variant}` : listingId;
 }
 
-/** Lines whose listing or version is gone are left out. */
+/**
+ * Lines whose listing or version is gone are left out.
+ *
+ * @param terms what somebody pays less, which the server takes off an order
+ */
 export function bagItems(
   lines: readonly BagLine[],
   listings: readonly Listing[],
+  terms?: PriceTerms,
 ): BagItem[] {
+  const forThem = (listing: Listing): Listing =>
+    terms ? { ...listing, price: priceFor(listing.price, terms) } : listing;
   return lines.flatMap((line) => {
     const listing = listings.find(({ id }) => id === line.listingId);
     if (!listing) return [];
@@ -46,14 +54,23 @@ export function bagItems(
       listing: atQuantity(listing, line.quantity),
     };
     const variants = listingVariants(listing);
-    if (!variants.length) return [item];
+    if (!variants.length) {
+      return [{ ...item, listing: forThem(item.listing) }];
+    }
     // Whoever added it without one saw the first that is left.
     const variant = line.variant
       ? variants.find(({ id }) => id === line.variant)
       : chosenVariant(listing);
     const version = variant && Object.values(variant.options).join(', ');
     return variant
-      ? [{ ...item, version, listing: asVariant(item.listing, variant) }]
+      ? [
+          {
+            ...item,
+            variant: variant.id,
+            version,
+            listing: forThem(asVariant(item.listing, variant)),
+          },
+        ]
       : [];
   });
 }

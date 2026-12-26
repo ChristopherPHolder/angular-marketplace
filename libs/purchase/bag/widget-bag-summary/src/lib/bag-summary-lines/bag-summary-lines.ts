@@ -6,7 +6,7 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Image } from '@marketplace/design-system/image';
 import { Link } from '@marketplace/design-system/link';
 import { NumberInput } from '@marketplace/design-system/number-input';
-import { BagItem } from '@marketplace/purchase/bag/data-access';
+import { BagItem } from '@marketplace/purchase/bag/util';
 
 /** Everything in the bag, with how many of each. */
 @Component({

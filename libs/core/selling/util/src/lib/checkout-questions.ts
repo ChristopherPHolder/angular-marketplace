@@ -1,4 +1,5 @@
 import { FieldSchema } from '@marketplace/core/forms/util';
+import { COUNTRIES } from '@marketplace/core/localization/util';
 import { CheckoutStep } from '@marketplace/core/configuration/util';
 
 /** Something a checkout can ask. */
@@ -70,6 +71,14 @@ export const CHECKOUT_QUESTIONS: readonly CheckoutField[] = [
     required: true,
     autocomplete: 'address-level2',
   },
+  {
+    name: 'country',
+    label: 'Country',
+    type: 'choice',
+    required: true,
+    options: COUNTRIES,
+    autocomplete: 'country',
+  },
   { name: 'phone', label: 'Phone', type: 'phone', autocomplete: 'tel' },
   {
     name: 'shouldCome',
@@ -111,7 +120,15 @@ const step = (name: string, ...questions: readonly string[]): CheckoutStep => ({
 /** What people go through in a market that doesn't say anything else. */
 export const USUAL_STEPS: readonly CheckoutStep[] = [
   step('You', 'eMail'),
-  step('Address', 'fullName', 'streetNumber', 'postalCode', 'city', 'phone'),
+  step(
+    'Address',
+    'fullName',
+    'streetNumber',
+    'postalCode',
+    'city',
+    'country',
+    'phone',
+  ),
   step('Delivery', 'shouldCome', 'noteDriver'),
   step('Payment', 'wantPay', 'iAgreeTerms'),
 ];
@@ -119,6 +136,6 @@ export const USUAL_STEPS: readonly CheckoutStep[] = [
 /** Shorter: who doesn't want an account wants to be done. */
 export const USUAL_GUEST_STEPS: readonly CheckoutStep[] = [
   step('You', 'eMail', 'fullName', 'phone'),
-  step('Address', 'streetNumber', 'postalCode', 'city'),
+  step('Address', 'streetNumber', 'postalCode', 'city', 'country'),
   step('Payment', 'wantPay', 'iAgreeTerms'),
 ];

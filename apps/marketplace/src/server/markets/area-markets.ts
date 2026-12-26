@@ -23,6 +23,7 @@ export const makeAreaMarket = Effect.gen(function* () {
   const hub = yield* LiveHub;
   const sessions = yield* Sessions;
   const write = yield* makeEntityWriter;
+  const checks = yield* ChangeChecks;
 
   return (market: OpenMarket): AreaMarket => {
     const { name, configuration, audit, data } = market;
@@ -66,6 +67,8 @@ export const makeAreaMarket = Effect.gen(function* () {
         service: (kind) => data.service(kind),
         create: (kind, draft, visitor) =>
           write.create({ market, kind, visitor }, draft),
+        ask: (kind, changes, visitor) =>
+          checks.ask({ market, kind, changes, visitor }),
         change: (kind, id, changes, visitor) =>
           Effect.flatMap(data.findOne(kind, id), (before) =>
             write.change({ market, kind, visitor }, before, changes),
@@ -92,11 +95,11 @@ export const areaServices = Layer.unwrap(
         }),
       }),
       Layer.succeed(MarketChanges, {
-        listen: (hear, { oneByOne = false } = {}) =>
+        listen: (hear, { atOnce = false } = {}) =>
           changes.listen(
             ({ market, visitor, ...change }) =>
               hear({ ...change, by: visitor }, areaMarketOf(market)),
-            { when: oneByOne ? 'one-by-one' : 'later' },
+            { when: atOnce ? 'at-once' : 'later' },
           ),
       }),
       Layer.succeed(WishChecks, {
