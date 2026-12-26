@@ -8,14 +8,7 @@ import {
   Offer,
   OfferStatus,
 } from '@marketplace/entities/offer/model';
-
-/** What happens now, in words. */
-const NEXT: Readonly<Partial<Record<OfferStatus, string>>> = {
-  open: 'The seller has two days to answer.',
-  countered: 'The seller would take a little more. It is your turn.',
-  accepted: 'They said yes. Pay within two days to keep it.',
-  declined: 'They said no. You can try once more with a higher one.',
-};
+import { offerNews } from '@marketplace/purchase/offers/util';
 
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
@@ -59,7 +52,7 @@ export class OfferStatusView {
     'accepted',
     'paid',
   ];
-  protected readonly next = computed(() => NEXT[this.one().status]);
+  protected readonly next = computed(() => offerNews(this.one()));
   protected readonly moments = computed((): readonly Moment[] => [
     { label: 'Offered', at: this.one().madeAt },
     { label: 'Valid until', at: this.one().expiresAt },

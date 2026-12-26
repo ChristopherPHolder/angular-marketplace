@@ -4,6 +4,7 @@ import {
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
 } from '@angular/core';
+import { provideActionsFake } from '@marketplace/core/actions/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
@@ -39,6 +40,7 @@ export function provideOffersFakes(
   return makeEnvironmentProviders([
     provideMarket({ market: 'wheels', name: 'Wheels' }),
     provideSignedInUser({ id: 'demo:1', name: 'Ada Buyer', permissions: [] }),
+    provideActionsFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
     provideNoLayouts(),

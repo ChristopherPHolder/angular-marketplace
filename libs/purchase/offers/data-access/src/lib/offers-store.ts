@@ -1,11 +1,19 @@
-import { Service, inject } from '@angular/core';
-import { KindStore, moreOf, oneOf } from '@marketplace/core/kinds/data-access';
+import {
+  DestroyRef,
+  ResourceRef,
+  Service,
+  inject,
+  untracked,
+} from '@angular/core';
+import { reloadOn } from '@marketplace/core/api/util';
+import { KindStore, oneOf } from '@marketplace/core/kinds/data-access';
 import { Offer, OfferDraft } from '@marketplace/entities/offer/model';
 import {
   OfferLoader,
   OfferRepository,
 } from '@marketplace/entities/offer/data-access';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
+import { Listing } from '@marketplace/entities/listing/model';
 
 /** Agreeing on a price. */
 @Service()
@@ -20,7 +28,11 @@ export class OffersStore extends KindStore<Offer, OfferDraft> {
     'withdrawn',
   ] as const;
   protected override readonly always = { side: 'buying' } as const;
-  protected override readonly hears = ['offer.accepted'];
+  protected override readonly hears = [
+    'offer.accepted',
+    'offer.countered',
+    'offer.declined',
+  ];
   protected override readonly tells = [
     {
       on: 'create',
@@ -29,6 +41,28 @@ export class OffersStore extends KindStore<Offer, OfferDraft> {
       value: 'listingName',
     },
   ] as const;
-  readonly listings = moreOf(ListingLoader);
+  private readonly listingLoader = inject(ListingLoader);
   readonly listing = oneOf(ListingLoader);
+
+  /**
+   * Loads again when the other side answers. Whoever looks at it sees that, so
+   * nothing else has to tell them.
+   */
+  override one(id: () => string | undefined): ResourceRef<Offer | undefined> {
+    const stop = this.notifier.keepQuiet(
+      ({ topic, about }) =>
+        !!about && this.hears.includes(topic) && about === untracked(id),
+    );
+    inject(DestroyRef).onDestroy(stop);
+    return reloadOn(super.one(id), () => {
+      for (const topic of this.hears) this.notifier.about(topic)();
+    });
+  }
+
+  /** Those somebody made an offer for. */
+  listings(
+    ids: () => readonly string[] | undefined,
+  ): ResourceRef<readonly Listing[] | undefined> {
+    return this.listingLoader.some(ids);
+  }
 }

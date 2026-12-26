@@ -45,7 +45,7 @@
   "purchase/bag/bag": "overview",
   "purchase/offers/make-an-offer": "form",
   "purchase/offers/offer": "detail: offers",
-  "purchase/offers/my-offers": "list",
+  "purchase/offers/my-offers": "overview",
   "purchase/auctions/auction": "detail: bids",
   "purchase/auctions/my-bids": "overview",
   "purchase/checkout/checkout": "form",

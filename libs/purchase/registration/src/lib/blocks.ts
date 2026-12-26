@@ -103,7 +103,7 @@ export const blocks: AreaBlocks = {
       label: 'My offers',
       module: 'purchase/offers',
       path: 'purchase/offers/my-offers',
-      kind: 'results',
+      kind: 'landing',
     },
     {
       name: 'purchase/auctions/auction',

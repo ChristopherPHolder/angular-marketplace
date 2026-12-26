@@ -1,6 +1,6 @@
 :host {
   display: block;
-  container: lots / inline-size;
+  container: things / inline-size;
 }
 
 ul {
@@ -9,52 +9,6 @@ ul {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 5.5rem 1fr auto;
-  align-items: center;
-  gap: calc(var(--space) * 2) calc(var(--space) * 4);
-  padding: calc(var(--space) * 3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  transition: border-color var(--motion) var(--ease-out);
-}
-
-li:hover {
-  border-color: var(--color-primary);
-}
-
-/* What can be lost by waiting is the first thing to see. */
-li[data-status='won'] {
-  border-color: var(--color-success);
-  box-shadow: inset 3px 0 0 var(--color-success);
-}
-
-li[data-status='outbid'] {
-  box-shadow: inset 3px 0 0 var(--color-warning);
-}
-
-li[data-status='lost'] ds-image {
-  filter: grayscale(1);
-  opacity: 0.75;
-}
-
-.words {
-  display: grid;
-  justify-items: start;
-  gap: var(--space);
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-}
-
-.words > a {
-  color: inherit;
-  font: 600 1.125rem / 1.3 var(--font-heading);
-  text-decoration: none;
 }
 
 p {
@@ -69,35 +23,7 @@ strong {
   color: var(--color-text);
 }
 
-.end {
-  display: grid;
-  justify-items: end;
-  gap: calc(var(--space) * 2);
-}
-
-/* The link of the whole row lies above everything else. */
-.end > a {
-  z-index: 2;
-}
-
 .ended {
   color: var(--color-text-muted);
   font-size: 0.875rem;
-}
-
-@container lots (max-width: 34rem) {
-  li {
-    grid-template-columns: 4rem 1fr;
-    align-items: start;
-    column-gap: calc(var(--space) * 3);
-  }
-
-  .end {
-    grid-column: 2;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.875rem;
-  }
 }

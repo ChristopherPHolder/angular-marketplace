@@ -41,10 +41,16 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `gift-cards/feature-shell`: Commit and pay (gift cards). The routes.
 - `gift-cards/widget-gift-card-balance`: Commit and pay (gift cards). The "gift card balance" widget.
 - `offers/data-access`: Commit and pay (offers). Loads, keeps and changes it.
+- `offers/feature-make-an-offer`: Commit and pay (offers). The "make an offer" page.
+- `offers/feature-my-offers`: Commit and pay (offers). The "my offers" page.
+- `offers/feature-offer`: Commit and pay (offers). The "offer" page.
 - `offers/feature-shell`: Commit and pay (offers). The routes.
 - `offers/testing`: Commit and pay (offers). Fakes and sample data for tests.
+- `offers/ui`: Commit and pay (offers). How it looks.
+- `offers/util`: Commit and pay (offers). Types and plain functions.
 - `offers/widget-offer-button`: Commit and pay (offers). The "offer button" widget.
 - `offers/widget-offer-status`: Commit and pay (offers). The "offer status" widget.
+- `parts/ui`: Commit and pay (parts). How it looks.
 - `payments/data-access`: Commit and pay (payments). Loads, keeps and changes it.
 - `payments/feature-shell`: Commit and pay (payments). The routes.
 - `payments/testing`: Commit and pay (payments). Fakes and sample data for tests.
