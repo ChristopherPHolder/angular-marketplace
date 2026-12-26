@@ -13,7 +13,7 @@ export interface PageContext {
  * container or behind a proxy. `server.ts` says where it listens.
  */
 export const askOwnServer: HttpInterceptorFn = (request, next) => {
-  const context: Partial<PageContext> | null = inject(REQUEST_CONTEXT);
+  const context = inject(REQUEST_CONTEXT) as PageContext | null;
   const origin = context?.ownAddress;
   const visited = inject(REQUEST, { optional: true })?.url;
   if (!origin || !visited) return next(request);

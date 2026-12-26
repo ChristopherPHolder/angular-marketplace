@@ -20,7 +20,8 @@ import {
   References,
   Runtime,
 } from 'effect';
-import { HttpRouter } from 'effect/http';
+import { FetchHttpClient, HttpRouter } from 'effect/http';
+import { Otlp, OtlpSerialization } from 'effect/observability';
 import { markets } from '@marketplace/server/markets';
 import { KeptData } from '@marketplace/server/storage';
 import {
@@ -83,10 +84,19 @@ const app = ({ isDemo, admin, ownAddress, ...settings }: Environment) =>
     ),
   );
 
-const logs = ({ logLevel }: Environment) =>
-  Layer.mergeAll(
-    Logger.layer([Logger.consoleJson]),
-    Layer.succeed(References.MinimumLogLevel, logLevel),
+/**
+ * What the server says about its work: a line of JSON for whatever goes wrong,
+ * and traces, metrics and logs for an OpenTelemetry collector if there is one.
+ */
+const telemetry = ({ logLevel }: Environment) =>
+  Otlp.layerFromConfig({ resource: { serviceName: 'marketplace' } }).pipe(
+    Layer.provide([OtlpSerialization.layerJson, FetchHttpClient.layer]),
+    Layer.provideMerge(
+      Layer.mergeAll(
+        Logger.layer([Logger.consoleJson]),
+        Layer.succeed(References.MinimumLogLevel, logLevel),
+      ),
+    ),
   );
 
 /** Answers on its port until somebody stops it. */
@@ -100,7 +110,7 @@ const server = Layer.unwrap(
       Console.log(`Server listening on http://localhost:${port}`),
     ).pipe(
       Layer.provide(listen(app({ ...settings, ownAddress }), settings)),
-      Layer.provide(logs(settings)),
+      Layer.provide(telemetry(settings)),
     );
   }),
 );
@@ -131,7 +141,7 @@ class Answers extends Context.Service<
         Effect.flatMap((answer) =>
           NodeHttpServer.makeHandler(answer, { scope }),
         ),
-        Effect.provide(logs(settings)),
+        Effect.provide(telemetry(settings)),
       );
     }),
   ).pipe(Layer.provide(NodeHttpServer.layerHttpServices));

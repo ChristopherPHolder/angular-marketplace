@@ -18,6 +18,7 @@ Everything that runs only on the server is an [Effect](https://effect.website) p
 - **Who is asking and about which market** are middleware that provide `CurrentVisitor` and `CurrentMarket`. Who may do something is an annotation of the endpoint, checked before the body is read.
 - **Whatever goes on by itself lives in a scope**: clocks, listeners, connections. It ends when its layer does, so nobody has to remember a hook.
 - **A write goes on to its end.** Effect stops a request when the browser goes away, which is right for reading. `makeEntityWriter` stores something, writes the history and tells people without an interruption in between.
+- **Things wanted at the same time are asked for together.** `makeLookup` is a `RequestResolver`: a list of forty listings asks once for its sellers.
 - **Settings come from `Config`**, and a wrong one stops the server at the start.
 - **Angular draws whatever has no route.** It answers with a web `Response`, so our headers and errors are the same for pages and data.
 
@@ -26,6 +27,7 @@ What stays plain: functions that only compute, such as prices and access rules, 
 ## Consequences
 
 - Effect has a way of its own to write things, and it takes time to learn. `AGENTS.md` sends agents to its guide in `node_modules` before they write any of it.
+- `npm run effect` checks its own rules, such as an effect that never runs or `new Date()` instead of the clock. CI runs it, and editors show the same with `@effect/language-service`.
 - Version 4 is young, and its HTTP parts are marked as unstable. A minor version can change them, so read the changes before an update.
 - A JSON body isn't bent into shape any more: `"5"` where a number belongs is refused.
 - An address that can't exist, such as `/versions/abc`, is a 404 now, not a 400.
