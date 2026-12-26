@@ -1,32 +1,22 @@
 import { pagesOf } from '@marketplace/core/kinds/feature';
-import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
-import { REVIEW_VIEWS } from '@marketplace/entities/review/ui';
 
 /** What buyers say afterwards. */
-export const routes = pagesOf(
+export const routes = pagesOf({ domain: 'listing/reviews' }, [
   {
-    domain: 'listing/reviews',
-    store: ReviewsStore,
-    views: REVIEW_VIEWS,
-    isOnShow: true,
+    page: 'own',
+    name: 'all-reviews',
+    title: 'All reviews',
+    load: async () =>
+      (await import('@marketplace/listing/reviews/feature-all-reviews'))
+        .AllReviewsPage,
   },
-  [
-    {
-      page: 'list',
-      name: 'all-reviews',
-      title: 'All reviews',
-      intro: 'From people who really bought it.',
-      always: { status: 'published' },
-    },
-    {
-      page: 'create',
-      name: 'write-a-review',
-      title: 'Write a review',
-      intro: 'Tell others what you would have liked to know.',
-      submit: 'Post the review',
-      done: 'Thank you. It appears as soon as we have read it.',
-      signedIn: true,
-      about: 'listing',
-    },
-  ],
-);
+  {
+    page: 'own',
+    name: 'write-a-review',
+    title: 'Write a review',
+    signedIn: true,
+    load: async () =>
+      (await import('@marketplace/listing/reviews/feature-write-a-review'))
+        .WriteAReviewPage,
+  },
+]);

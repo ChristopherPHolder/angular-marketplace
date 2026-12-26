@@ -15,16 +15,22 @@
       }
       @default {
         <core-arrangement even [label]="options.title | text">
-          <core-kind-card
-            [views]="reviewViews"
+          <listing-review-card
             *coreEach="let review of reviews.value()!.items"
-            [one]="review"
+            [review]="review"
+            [helpful]="helpful.countOf(review)"
+            [isOwn]="review.authorId === session.user()?.id"
+            [withListing]="!listingId"
           />
         </core-arrangement>
       }
     }
-    <a dsLink look="standalone" coreMarketLink="listing/reviews">{{
-      'Read all reviews' | text
-    }}</a>
+    <a
+      dsLink
+      look="standalone"
+      coreMarketLink="listing/reviews"
+      [marketLinkParams]="{ listingId }"
+      >{{ 'Read all reviews' | text }}</a
+    >
   </ng-template>
 </core-widget-frame>

@@ -58,6 +58,58 @@ const STRENGTHS: readonly Said[] = [
   ['Repairs', 'Reparaturen', 'Reparaciones'],
   ['Home delivery', 'Lieferung nach Hause', 'Entrega a domicilio'],
 ];
+/** What buyers say about the seller, whatever it is they bought. */
+const ABOUT_SELLERS: TalkWords['reviews'] = [
+  [
+    5,
+    ['Quick answers', 'Schnelle Antworten', 'Respuestas rápidas'],
+    [
+      'I had three questions, and each was answered within the hour.',
+      'Ich hatte drei Fragen, und jede war innerhalb einer Stunde beantwortet.',
+      'Tenía tres preguntas y me respondieron todas en menos de una hora.',
+    ],
+  ],
+  [
+    5,
+    [
+      'Easy from start to finish',
+      'Von Anfang an einfach',
+      'Fácil de principio a fin',
+    ],
+    [
+      'Everything went the way we had agreed. I have told two friends already.',
+      'Alles lief so wie besprochen. Ich habe es schon zwei Freunden erzählt.',
+      'Todo fue como habíamos quedado. Ya se lo he contado a dos amigos.',
+    ],
+  ],
+  [
+    4,
+    ['No surprises', 'Keine Überraschungen', 'Sin sorpresas'],
+    [
+      'What was promised is what I got. One more picture would have helped.',
+      'Ich habe bekommen, was versprochen war. Ein Bild mehr hätte geholfen.',
+      'Recibí lo prometido. Una foto más habría ayudado.',
+    ],
+  ],
+  [
+    4,
+    ['Worth its price', 'Seinen Preis wert', 'Vale lo que cuesta'],
+    [
+      'Not cheap, but I looked for a long time and found nothing better.',
+      'Nicht billig, aber ich habe lange gesucht und nichts Besseres gefunden.',
+      'No es barato, pero busqué mucho y no encontré nada mejor.',
+    ],
+  ],
+  [
+    3,
+    ['Fine in the end', 'Am Ende in Ordnung', 'Al final, bien'],
+    [
+      'It took two messages until somebody answered. After that it went quickly.',
+      'Erst auf die zweite Nachricht kam eine Antwort. Danach ging es schnell.',
+      'Hicieron falta dos mensajes hasta que respondieron. Después fue rápido.',
+    ],
+  ],
+];
 const THANKS: Said = [
   'Thank you! That makes us happy.',
   'Vielen Dank! Das freut uns.',
@@ -100,18 +152,20 @@ export function questionAbout(
   return { question: say(question, language), answer: say(answer, language) };
 }
 
-export function reviewAbout(
+/** What different people say about the same thing, so nobody says it twice. */
+export function reviewsAbout(
   about: TalkedAbout,
   language: Language,
   chance: Chance,
-): MadeUpReview {
-  const [stars, title, text] = chance.pick(wordsFor(about).reviews);
-  return {
+): readonly MadeUpReview[] {
+  const all = [...wordsFor(about).reviews, ...ABOUT_SELLERS];
+  const count = Math.round(chance.mostlyLow(0, all.length));
+  return chance.some(all, count).map(([stars, title, text]) => ({
     stars,
     title: say(title, language),
     text: say(text, language),
     answer: say(stars > 3 ? THANKS : SORRY, language),
-  };
+  }));
 }
 
 const wordsFor = ({ goods }: TalkedAbout): TalkWords =>

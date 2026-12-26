@@ -11,12 +11,12 @@ describe(RatingSummaryWidget, () => {
     mountRatingSummary({ design: 'breakdown' });
 
     const rows = await screen.findAllByRole('listitem');
-    expect(rows.map((row) => row.lastElementChild?.textContent)).toEqual([
-      '1',
-      '1',
-      '0',
-      '1',
-      '0',
+    expect(rows.map((row) => row.textContent?.trim())).toEqual([
+      '5 1',
+      '4 1',
+      '3 0',
+      '2 1',
+      '1 0',
     ]);
   });
 

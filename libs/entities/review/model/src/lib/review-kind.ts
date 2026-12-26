@@ -14,6 +14,10 @@ export const REVIEW_KIND = describeKind<Review>({
   sort: '-writtenAt',
   search: ['title', 'text', 'authorName', 'listingName'],
   statuses: REVIEW_STATUSES,
+  filterValues: ({ rating, pictures }) => ({
+    stars: Math.round(rating),
+    withPictures: pictures.length > 0,
+  }),
   look: {
     subtitle: 'authorName',
     facts: ['rating', 'listingName', 'helpful'],

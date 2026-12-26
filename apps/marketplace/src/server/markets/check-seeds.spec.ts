@@ -104,9 +104,9 @@ layer(NodeServices.layer)('checkSeeds', (it) => {
     Effect.gen(function* () {
       expect(
         yield* whyNot(
-          check({ kinds: { listing: 'empty', review: 'made-up' } }),
+          check({ kinds: { listing: 'empty', question: 'made-up' } }),
         ),
-      ).toContain('review: ');
+      ).toContain('question: ');
     }),
   );
 });

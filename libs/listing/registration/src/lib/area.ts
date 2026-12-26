@@ -55,6 +55,19 @@ export const listingArea: AreaRegistration = {
           (m) => m.reviewWrite,
         ),
     },
+    {
+      name: 'review.helped',
+      module: 'listing/reviews',
+      signedIn: true,
+      load: () =>
+        import('@marketplace/listing/reviews/data-access').then(
+          (m) => m.reviewHelped,
+        ),
+      loadState: () =>
+        import('@marketplace/listing/reviews/data-access').then(
+          (m) => m.reviewHelpedState,
+        ),
+    },
   ],
   loadBlocks: () => import('./blocks').then((m) => m.blocks),
 };

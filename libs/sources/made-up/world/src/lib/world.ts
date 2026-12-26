@@ -1,3 +1,4 @@
+import { WorldReview, makeReviews } from './reviews';
 import { AUCTION_SALES, LEDGER_ACCOUNTS } from './finance-names';
 import type { AttributeDefinition } from '@marketplace/core/catalog/util';
 import type {
@@ -168,6 +169,8 @@ export interface World {
   readonly categories: readonly WorldCategory[];
   readonly listings: readonly WorldListing[];
   readonly orders: readonly WorldOrder[];
+  /** What buyers wrote. The stars on a listing are theirs. */
+  readonly reviews: readonly WorldReview[];
   readonly clients: readonly NamedThing[];
   readonly markets: readonly NamedThing[];
   /** What can be read there, by its title. */
@@ -307,6 +310,11 @@ export function makeWorld(
       now,
       { people, sellers, listings, somebody },
       chanceFor('orders'),
+    ),
+    reviews: makeReviews(
+      { listings, people, sellers, language },
+      now,
+      chanceFor('reviews'),
     ),
     clients: count(60, (number) => ({
       id: idOf(number),

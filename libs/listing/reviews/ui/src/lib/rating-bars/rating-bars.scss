@@ -1,0 +1,90 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  container-type: inline-size;
+}
+
+p {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: var(--space);
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+strong {
+  color: var(--color-text);
+  font: 700 3rem / 1 var(--font-heading);
+}
+
+ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr minmax(1.5rem, auto);
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  // The whole line can be pressed, with room for a finger.
+  min-block-size: 2rem;
+  border-radius: var(--radius);
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: opacity var(--motion);
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}
+
+.stars ds-icon {
+  inline-size: 0.875em;
+  block-size: 0.875em;
+}
+
+.track {
+  overflow: hidden;
+  block-size: 0.5rem;
+  border-radius: 1rem;
+  background: var(--color-border);
+}
+
+.part {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: inline-size calc(var(--motion) * 3) var(--ease-out);
+}
+
+.count {
+  color: var(--color-text-muted);
+  text-align: end;
+}
+
+.none {
+  color: var(--color-text-muted);
+}
+
+.narrowed a:not(.chosen, :hover, :focus-visible) {
+  opacity: 0.5;
+}
+
+.chosen {
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  a:hover .track {
+    box-shadow: 0 0 0 2px
+      color-mix(in srgb, var(--color-primary) 35%, transparent);
+  }
+}

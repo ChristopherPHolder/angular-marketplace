@@ -329,6 +329,8 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     seller: 'sellerId',
     staffFields: ['status'],
     sellerFields: ['answer'],
+    fixedFields: ['listingId'],
+    systemFields: ['verified', 'helpful', 'writtenAt'],
   },
   comment: {
     plural: 'comments',

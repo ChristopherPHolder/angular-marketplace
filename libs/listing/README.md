@@ -52,8 +52,12 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `questions/widget-questions-and-answers`: Decide whether this is the one (questions). The "questions and answers" widget.
 - `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
 - `reviews/data-access`: Decide whether this is the one (reviews). Loads, keeps and changes it.
+- `reviews/feature-all-reviews`: Decide whether this is the one (reviews). The "all reviews" page.
 - `reviews/feature-shell`: Decide whether this is the one (reviews). The routes.
+- `reviews/feature-write-a-review`: Decide whether this is the one (reviews). The "write a review" page.
 - `reviews/testing`: Decide whether this is the one (reviews). Fakes and sample data for tests.
+- `reviews/ui`: Decide whether this is the one (reviews). How it looks.
+- `reviews/util`: Decide whether this is the one (reviews). Types and plain functions.
 - `reviews/widget-rating-summary`: Decide whether this is the one (reviews). The "rating summary" widget.
 - `reviews/widget-review-list`: Decide whether this is the one (reviews). The "review list" widget.
 - `reviews/widget-review-photos`: Decide whether this is the one (reviews). The "review photos" widget.

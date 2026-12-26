@@ -1,0 +1,79 @@
+<core-page-layout
+  page="listing/reviews/write-a-review"
+  [context]="{ listingId: listingId() ?? '' }"
+>
+  @if (!listingId()) {
+    <ng-template coreSlot="main">
+      <core-page-heading
+        heading="How do you like what you bought?"
+        intro="A few words help whoever thinks about buying the same."
+      />
+      <listing-reviews-to-write />
+    </ng-template>
+  } @else if (listing.hasValue()) {
+    @let shown = listing.value();
+    <ng-template coreSlot="main">
+      @if (sent(); as review) {
+        <core-form-success
+          [heading]="
+            review.status === 'published'
+              ? 'Thank you. Everybody can read it now.'
+              : 'Thank you. It appears as soon as we have read it.'
+          "
+          [canRepeat]="false"
+        >
+          <a
+            dsButton
+            coreMarketLink="listing/reviews"
+            [marketLinkParams]="{ listingId: shown.id }"
+            >{{ 'Read all reviews' | text }}</a
+          >
+          <a
+            dsButton
+            variant="ghost"
+            coreMarketLink="listing/reviews/write-a-review"
+            >{{ 'Review something else' | text }}</a
+          >
+        </core-form-success>
+      } @else {
+        <core-page-heading
+          [heading]="before() ? 'Change your review' : 'Write a review'"
+          intro="Tell others what you would have liked to know."
+        />
+        @if (sending.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        @if (isKnown()) {
+          <listing-review-form
+            [before]="before()"
+            [busy]="sending.isBusy()"
+            (sent)="send(shown, $event)"
+          >
+            <p class="next">
+              {{
+                'When you bought it here, everybody can read it at once. Otherwise we read it first.'
+                  | text
+              }}
+            </p>
+          </listing-review-form>
+        } @else {
+          <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+        }
+      }
+    </ng-template>
+    <ng-template coreSlot="side">
+      <entity-listing-horizontal-card
+        [listing]="shown"
+        [link]="'listing/details/' + shown.id"
+      />
+    </ng-template>
+  } @else if (listing.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="listing.error()" (retry)="listing.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="main">
+      <ds-loading-state like="heading" [label]="'Loading' | text" />
+    </ng-template>
+  }
+</core-page-layout>

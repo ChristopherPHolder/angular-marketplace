@@ -1,6 +1,7 @@
 import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance } from '@marketplace/sources/made-up/world';
 import type { Listing } from '@marketplace/entities/listing/model';
+import { averageRating } from '@marketplace/entities/review/model';
 import type { Coordinates } from '@marketplace/toolkit/geometry';
 
 /** Without what is worked out each time: names that follow from the rest. */
@@ -27,6 +28,9 @@ export function makeListings(
   demo: DemoStart,
   chance: Chance,
 ): readonly ListingRecord[] {
+  const reviews = demo.world.reviews.filter(
+    ({ status }) => status === 'published',
+  );
   return demo.world.listings.map((listing, index) => {
     const {
       id,
@@ -47,6 +51,9 @@ export function makeListings(
     } = listing;
     const isAuction = saleMode === 'auction';
     const isReduced = !isAuction && chance.happens(0.2);
+    const said = reviews
+      .filter((review) => review.listing.id === id)
+      .map(({ stars }) => ({ rating: stars }));
     return {
       id,
       status,
@@ -75,8 +82,8 @@ export function makeListings(
           : price.amount < 200 && per === 'once' && !isAuction
             ? chance.between(1, 12) * (attributes['price-steps'] ? 40 : 1)
             : 1,
-      rating: chance.happens(0.5) ? chance.between(32, 50) / 10 : undefined,
-      reviews: Math.round(chance.mostlyLow(0, 60)),
+      rating: averageRating(said),
+      reviews: said.length,
       views: Math.round(chance.mostlyLow(8, 6_000)),
       favorites: Math.round(chance.mostlyLow(0, 260)),
       bids: isAuction ? demo.bidsOn(id) : 0,

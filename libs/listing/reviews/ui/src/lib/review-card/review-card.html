@@ -1,0 +1,81 @@
+<header>
+  <ds-rating
+    [value]="review().rating"
+    [label]="'{rating} out of 5 stars' | text: { rating: review().rating }"
+  />
+  <time [attr.datetime]="review().writtenAt">{{
+    review().writtenAt | date
+  }}</time>
+</header>
+<h3>{{ review().title }}</h3>
+<p class="text">{{ review().text }}</p>
+@if (review().pictures.length) {
+  <div class="pictures">
+    @for (picture of review().pictures; track $index) {
+      <button
+        type="button"
+        [attr.aria-label]="
+          'Show picture {number} in full screen' | text: { number: $index + 1 }
+        "
+        (click)="open($index)"
+      >
+        <core-media-image
+          ratio="1"
+          [picture]="picture"
+          [sizes]="{ phone: '5.5rem', desktop: '5.5rem' }"
+        />
+      </button>
+    }
+  </div>
+  <ds-lightbox
+    [pictures]="review().pictures"
+    [(open)]="isOpen"
+    [(index)]="index"
+    [label]="review().title"
+    [closeLabel]="'Close' | text"
+    [previousLabel]="'Previous picture' | text"
+    [nextLabel]="'Next picture' | text"
+  />
+}
+<p class="who">
+  <span>{{ review().authorName }}</span>
+  @if (review().verified) {
+    <span class="bought"
+      ><ds-icon name="check" [size]="16" /> {{ 'Bought here' | text }}</span
+    >
+  }
+  @if (withListing()) {
+    <a
+      dsLink
+      look="quiet"
+      [coreMarketLink]="'listing/details/' + review().listingId"
+      >{{ review().listingName }}</a
+    >
+  }
+</p>
+@if (review().answer; as answer) {
+  <blockquote>
+    <strong>{{
+      '{seller} answers' | text: { seller: review().sellerName }
+    }}</strong>
+    {{ answer }}
+  </blockquote>
+}
+<footer>
+  @if (canHelp()) {
+    <button
+      type="button"
+      class="helped"
+      [class.pressed]="wasPressed()"
+      [attr.aria-pressed]="hasHelped()"
+      (click)="sayHelped()"
+    >
+      <ds-icon name="thumbs-up" [size]="16" [filled]="hasHelped()" />
+      {{ 'This helped me' | text }}
+      @if (count(); as count) {
+        <span class="count">{{ count }}</span>
+      }
+    </button>
+  }
+  <ng-content />
+</footer>

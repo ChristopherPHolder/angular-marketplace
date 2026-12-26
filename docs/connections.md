@@ -110,7 +110,7 @@ An entity is a thing that several areas talk about. It holds the type, the contr
 | `booking`            | facilities, field-service, learning, listing, product, purchase, records, rentals, services, stores                                                                                                                                                                                                                                                                                              |
 | `offer`              | communication, purchase, records, saleroom, selling                                                                                                                                                                                                                                                                                                                                              |
 | `bid`                | orders, purchase, records, saleroom, sourcing                                                                                                                                                                                                                                                                                                                                                    |
-| `order`              | account, analytics, business, customers, field-service, fulfilment, insights, integrations, operations, orders, procurement, purchase, quoting, records, returns-center, rewards, rules-engine, seller-success, selling, stores, studio, sustainability, warehouse, wholesale                                                                                                                    |
+| `order`              | account, analytics, business, customers, field-service, fulfilment, insights, integrations, listing, operations, orders, procurement, purchase, quoting, records, returns-center, rewards, rules-engine, seller-success, selling, stores, studio, sustainability, warehouse, wholesale                                                                                                           |
 | `shipment`           | cross-border, fleet, fulfilment, operations, orders, procurement, quality, records, recurring, returns-center, selling, shipping-desk, sustainability, warehouse                                                                                                                                                                                                                                 |
 | `payment`            | commissions, cross-border, earnings, field-service, insurance, operations, orders, procurement, purchase, records, recurring, rentals, returns-center, stores, sustainability, treasury, wholesale                                                                                                                                                                                               |
 | `payout`             | commissions, contract-pricing, earnings, operations, quoting, records                                                                                                                                                                                                                                                                                                                            |
@@ -213,12 +213,12 @@ How many parts depend on these, directly or through others. The app depends on a
 | Part                          | Depended on by |
 | ----------------------------- | -------------: |
 | `core/api/data-access`        |              0 |
-| `core/kinds/ui`               |          1,023 |
+| `core/kinds/ui`               |          1,024 |
 | `core/reporting/ui`           |            892 |
-| `entities/listing/ui`         |            185 |
-| `entities/order/data-access`  |            273 |
+| `entities/listing/ui`         |            188 |
+| `entities/order/data-access`  |            282 |
 | `purchase/bag/data-access`    |              9 |
-| `listing/reviews/data-access` |              5 |
+| `listing/reviews/data-access` |              7 |
 
 <!-- /reach -->
 
@@ -314,6 +314,7 @@ These are examples to build against, not a limit. Layouts can place any widget a
 | sign-in.start      | `discovery/saved`         | `account/access`              |
 | boost.start        | `selling/inventory`       | `advertising/boosts`          |
 | review.write       | `orders/history`          | `listing/reviews`             |
+| review.helped      | `listing/reviews`         | `listing/reviews`             |
 | insurance.quote    | `orders/handover`         | `services/insurance`          |
 | transport.quote    | `purchase/checkout`       | `services/transport`          |
 | valuation.start    | `selling/editor`          | `services/valuation`          |

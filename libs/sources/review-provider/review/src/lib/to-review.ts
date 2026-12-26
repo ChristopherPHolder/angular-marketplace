@@ -2,6 +2,7 @@ import { ourWord } from '@marketplace/core/sources/util';
 import {
   ProviderReview,
   ProviderReviewInput,
+  REVIEW_STATUS_WORDS,
   fromOwnId,
   fromTen,
   toTen,
@@ -10,19 +11,11 @@ import {
 } from '@marketplace/sources/review-provider/connection';
 import type { Review, ReviewDraft } from '@marketplace/entities/review/model';
 
-/** What they call it. */
-const STATUS_WORDS: Readonly<Record<Review['status'], string>> = {
-  pending: 'in_moderation',
-  published: 'public',
-  hidden: 'unlisted',
-  rejected: 'refused',
-};
-
 /** What a buyer thought of it. As a review of ours. */
 export function toReview(providerReview: ProviderReview): Review {
   return {
     id: fromOwnId(providerReview.id),
-    status: ourWord(STATUS_WORDS, providerReview.status, 'pending'),
+    status: ourWord(REVIEW_STATUS_WORDS, providerReview.status, 'pending'),
     rating: fromTen(providerReview.score),
     title: providerReview.headline,
     text: providerReview.body,
@@ -42,7 +35,7 @@ export function toReview(providerReview: ProviderReview): Review {
 
 export function fromReview(review: ReviewDraft): ProviderReviewInput {
   return {
-    status: STATUS_WORDS[review.status ?? 'pending'],
+    status: REVIEW_STATUS_WORDS[review.status ?? 'pending'],
     score: toTen(review.rating),
     headline: review.title,
     body: review.text,
@@ -51,5 +44,9 @@ export function fromReview(review: ReviewDraft): ProviderReviewInput {
     merchant_ref: review.sellerId,
     photos: review.pictures.map(toAddress),
     merchant_reply: review.answer ?? null,
+    ...(review.verified !== undefined && {
+      verified_purchase: review.verified,
+    }),
+    ...(review.helpful !== undefined && { helpful_votes: review.helpful }),
   };
 }

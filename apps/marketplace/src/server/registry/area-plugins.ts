@@ -1,5 +1,6 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { AreaPlugin } from '@marketplace/server/plugins';
+import { listingServer } from '@marketplace/server/areas/listing';
 import { purchaseServer } from '@marketplace/server/areas/purchase';
 import { ordersServer } from '@marketplace/server/areas/orders';
 import { sellingServer } from '@marketplace/server/areas/selling';
@@ -13,6 +14,7 @@ import { operationsServer } from '@marketplace/server/areas/operations';
 
 /** The areas with something of their own on the server. */
 export const areaPlugins: readonly AreaPlugin[] = [
+  listingServer,
   purchaseServer,
   ordersServer,
   sellingServer,

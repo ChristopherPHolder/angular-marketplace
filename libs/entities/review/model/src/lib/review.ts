@@ -36,4 +36,7 @@ export type ReviewDraft = Omit<
 > & {
   /** Without it, a new one starts as `pending`. */
   readonly status?: ReviewStatus;
+  /** Only our server says these two. */
+  readonly verified?: boolean;
+  readonly helpful?: number;
 };

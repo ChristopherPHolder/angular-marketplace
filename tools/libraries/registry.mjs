@@ -201,12 +201,14 @@ export const blocks: AreaBlocks = {
         in: library = 'data-access',
         permission = 'manage',
         toggles = false,
+        signedIn = false,
       } = link;
       const found = domains.find(({ path }) => path === to);
       if (found.area !== area) return [];
       if (!has(`${to}/${library}`, camel(action))) return [];
       const needs = {
-        anyone: '',
+        // Everybody reads reviews, and only somebody we know says one helped.
+        anyone: signedIn ? 'signedIn: true,' : '',
         'signed-in': 'signedIn: true,',
         permission: `permission: '${permissionFor(area.name, found.domain.name, permission)}',`,
       }[accessTo(area, found.domain)];

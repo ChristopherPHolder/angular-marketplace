@@ -1,7 +1,7 @@
 <core-widget-frame
-  [of]="reviews"
+  [of]="summary"
   [heading]="label ? '' : options.title"
-  [isEmpty]="reviews.hasValue() && !reviews.value().items.length"
+  [isEmpty]="summary.hasValue() && !summary.value().total"
   empty="Nobody has reviewed this yet"
   [whenEmpty]="options.whenEmpty"
   failure="We couldn’t load the reviews"
@@ -10,10 +10,16 @@
   <ng-template>
     @switch (design) {
       @case ('breakdown') {
-        <listing-rating-summary-breakdown [summary]="summary()" />
+        <listing-rating-bars
+          [summary]="summary.value()!"
+          [params]="{ listingId }"
+        />
       }
       @default {
-        <listing-rating-summary-stars [summary]="summary()" />
+        <listing-rating-summary-stars
+          [summary]="summary.value()!"
+          [listingId]="listingId"
+        />
       }
     }
   </ng-template>

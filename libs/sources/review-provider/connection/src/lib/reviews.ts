@@ -1,7 +1,5 @@
 import type { Book } from '@marketplace/sources/made-up/stand-in';
-import { reviewAbout } from '@marketplace/sources/made-up/world';
 
-import { optional } from '@marketplace/sources/made-up/stand-in';
 import { toTen, toAddress } from './formats';
 
 /** What a buyer thought of it. */
@@ -34,48 +32,40 @@ export type ProviderReviewInput = Omit<
   | 'verified_purchase'
   | 'helpful_votes'
   | 'submitted_at'
->;
+> &
+  Partial<Pick<ProviderReview, 'verified_purchase' | 'helpful_votes'>>;
+
+/** What they call the status of ours. */
+export const REVIEW_STATUS_WORDS = {
+  pending: 'in_moderation',
+  published: 'public',
+  hidden: 'unlisted',
+  rejected: 'refused',
+} as const;
 
 /** What is there on the first day. */
-export function firstReviews({
-  world,
-  chance,
-  at,
-}: Book): readonly ProviderReview[] {
-  return Array.from({ length: 140 }, (_, index) => index).map((_, index) => {
-    const listing = chance.pick(world.listings);
-    const said = reviewAbout(listing, world.language, chance);
-    const authorId = world.somebody(chance).id;
-    const listingId = listing.id;
-    const sellerId = listing.sellerId;
+export const firstReviews = ({ world }: Book): readonly ProviderReview[] =>
+  world.reviews.map((review, index) => {
+    const { listing, authorId } = review;
     return {
       id: `rev${index + 1}`,
-      status: chance.weighted({
-        public: 12,
-        in_moderation: 2,
-        unlisted: 1,
-        refused: 1,
-      }),
-      score: toTen(said.stars),
-      headline: said.title,
-      body: said.text,
+      status: REVIEW_STATUS_WORDS[review.status],
+      score: toTen(review.stars),
+      headline: review.title,
+      body: review.text,
       reviewer_ref: authorId,
       reviewer_name: world.nameOf('user', authorId) ?? '',
-      product_ref: listingId,
-      product_name: world.nameOf('listing', listingId) ?? '',
-      merchant_ref: sellerId,
-      merchant_name: world.nameOf('seller', sellerId) ?? '',
-      photos: [].map(toAddress),
-      verified_purchase: chance.happens(0.6),
-      helpful_votes: chance.between(0, 60),
-      merchant_reply: optional(
-        chance.happens(0.3) ? said.answer : undefined,
-        (it) => it,
-      ),
-      submitted_at: at(-chance.mostlyLow(0, 500)),
+      product_ref: listing.id,
+      product_name: listing.title,
+      merchant_ref: listing.sellerId,
+      merchant_name: listing.sellerName,
+      photos: review.pictures.map(toAddress),
+      verified_purchase: review.verified,
+      helpful_votes: review.helpful,
+      merchant_reply: review.answer ?? null,
+      submitted_at: review.writtenAt,
     };
   });
-}
 
 /** Fills in what they add themselves when somebody makes one. */
 export function newProviderReview(
