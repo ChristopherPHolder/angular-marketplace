@@ -63,13 +63,21 @@
     }
   </div>
 }
-@if (!plain()) {
+@if (!plain() || endsAt()) {
   <span class="notes">
-    @if (listing().sponsored) {
-      <ds-badge size="small">{{ 'Sponsored' | text }}</ds-badge>
+    @if (endsAt(); as end) {
+      <ds-badge [tone]="isSoon() ? 'danger' : 'neutral'" size="small">
+        <ds-icon name="gavel" [size]="14" />
+        {{ 'Ends {when}' | text: { when: end | ago } }}
+      </ds-badge>
     }
-    @if (listing().status !== 'live') {
-      <core-kind-label [kind]="listingKind" [one]="listing()" />
+    @if (!plain()) {
+      @if (listing().sponsored) {
+        <ds-badge size="small">{{ 'Sponsored' | text }}</ds-badge>
+      }
+      @if (listing().status !== 'live') {
+        <core-kind-label [kind]="listingKind" [one]="listing()" />
+      }
     }
   </span>
 }

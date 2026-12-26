@@ -1,4 +1,5 @@
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
+import type { Bid } from '@marketplace/entities/bid/model';
 import type { Listing } from '@marketplace/entities/listing/model';
 import { Offer, amountOnTheTable } from '@marketplace/entities/offer/model';
 import {
@@ -34,6 +35,15 @@ export const lineOfItem = (
   const picture = pictures[0]?.src;
   return { id, name, version, picture, quantity, price, sum, problem };
 };
+
+export const lineOfBid = (bid: Bid, listing?: Listing): CheckoutLine => ({
+  id: bid.id,
+  name: bid.listingName,
+  picture: listing?.pictures[0]?.src,
+  quantity: 1,
+  price: bid.amount,
+  sum: bid.amount,
+});
 
 export const lineOfOffer = (offer: Offer, listing?: Listing): CheckoutLine => {
   const { id, listingName: name, askingPrice } = offer;

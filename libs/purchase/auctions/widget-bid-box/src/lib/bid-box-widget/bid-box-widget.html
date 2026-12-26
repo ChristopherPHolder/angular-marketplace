@@ -61,10 +61,38 @@
         }
       }
     } @else {
-      <ds-alert>{{
-        'This auction is over. It ended at {amount}'
-          | text: { amount: current() | money }
-      }}</ds-alert>
+      @switch (ownStatus()) {
+        @case ('won') {
+          <ds-alert class="won" tone="success">
+            <strong>{{
+              'You won this for {amount}'
+                | text: { amount: ownBid()!.amount | money }
+            }}</strong>
+            <p>
+              {{ 'It is kept for you. Pay for it, and it is yours.' | text }}
+            </p>
+            @if (canPay()) {
+              <button type="button" dsButton (click)="pay()">
+                {{ 'Pay now' | text }}
+              </button>
+            }
+          </ds-alert>
+        }
+        @case ('paid') {
+          <ds-alert tone="success">{{
+            'You won this for {amount}, and it is paid'
+              | text: { amount: ownBid()!.amount | money }
+          }}</ds-alert>
+        }
+        @default {
+          <ds-alert>{{
+            (count()
+              ? 'This auction is over. It ended at {amount}'
+              : 'This auction is over. Nobody bid on it'
+            ) | text: { amount: current() | money }
+          }}</ds-alert>
+        }
+      }
     }
   </ng-template>
 </core-widget-frame>

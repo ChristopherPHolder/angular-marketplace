@@ -72,14 +72,14 @@ export function makeListings(
       quantity:
         status === 'sold'
           ? 0
-          : price.amount < 200 && per === 'once'
+          : price.amount < 200 && per === 'once' && !isAuction
             ? chance.between(1, 12) * (attributes['price-steps'] ? 40 : 1)
             : 1,
       rating: chance.happens(0.5) ? chance.between(32, 50) / 10 : undefined,
       reviews: Math.round(chance.mostlyLow(0, 60)),
       views: Math.round(chance.mostlyLow(8, 6_000)),
       favorites: Math.round(chance.mostlyLow(0, 260)),
-      bids: isAuction ? chance.between(0, 24) : 0,
+      bids: isAuction ? demo.bidsOn(id) : 0,
       endsAt: isAuction ? demo.auctionEnd(id) : undefined,
       sponsored: index % 11 === 4,
       videoAddress:

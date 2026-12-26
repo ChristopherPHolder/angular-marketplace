@@ -27,7 +27,13 @@ export interface DomainPages {
   /** Everybody looks at these here. Whoever owns them works on them elsewhere. */
   readonly isOnShow?: boolean;
   /** What can be done with one, besides the steps of its status. */
-  readonly actions?: readonly MenuAction[];
+  readonly actions?: readonly PageAction[];
+}
+
+/** Something to do with one, maybe only while it is in one of these statuses. */
+export interface PageAction extends MenuAction {
+  /** Such as paying for an offer once it is `accepted`. */
+  readonly onlyWhen?: readonly string[];
 }
 
 interface AnyPage {

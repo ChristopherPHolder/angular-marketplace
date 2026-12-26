@@ -23,6 +23,7 @@ export class AuctionsStore extends KindStore<Bid, BidDraft> {
   protected readonly loader = inject(BidLoader);
   protected readonly repository = inject(BidRepository);
   protected override readonly moves = ['withdrawn'] as const;
+  protected override readonly hears = ['auction.won', 'auction.lost'];
   protected override readonly tells = [
     {
       on: 'create',
@@ -57,6 +58,13 @@ export class AuctionsStore extends KindStore<Bid, BidDraft> {
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Listing> | undefined> {
     return this.listingsLoader.list(request);
+  }
+
+  /** Those somebody bid on. */
+  lots(
+    ids: () => readonly string[] | undefined,
+  ): ResourceRef<readonly Listing[] | undefined> {
+    return this.listingsLoader.some(ids);
   }
 
   listing(id: () => string | undefined): ResourceRef<Listing | undefined> {

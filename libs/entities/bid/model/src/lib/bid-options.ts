@@ -13,10 +13,18 @@ export const BID_STATUSES = [
     value: 'outbid',
     label: 'Outbid',
     tone: 'warning',
-    next: ['lost', 'withdrawn'],
+    // Whoever led can take their bid back, and then the one before counts.
+    next: ['won', 'lost', 'withdrawn'],
     isOpen: true,
   },
-  { value: 'won', label: 'Won', tone: 'success', next: [] },
+  { value: 'won', label: 'Won', tone: 'success', next: ['paid'] },
+  {
+    value: 'paid',
+    label: 'Paid',
+    tone: 'success',
+    next: [],
+    step: 'Mark as paid',
+  },
   { value: 'lost', label: 'Lost', tone: 'neutral', next: [] },
   {
     value: 'withdrawn',

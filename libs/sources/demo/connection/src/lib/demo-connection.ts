@@ -97,7 +97,21 @@ export class DemoStart {
   auctionEnd(listingId: string, from?: string): string {
     const { market } = this.configuration;
     const chance = new Chance(`${market}/auction of ${listingId}`);
-    return this.at(0.1 + chance.mostlyLow(0, 12), from);
+    const days = 0.1 + chance.mostlyLow(0, 12);
+    return this.at(this.isWon(listingId) ? -days : days, from);
+  }
+
+  /** How many bid on it: the same for the lot and for the list of them. */
+  bidsOn(listingId: string): number {
+    const { market } = this.configuration;
+    const chance = new Chance(`${market}/bids on ${listingId}`);
+    return chance.between(this.isWon(listingId) ? 2 : 0, 14);
+  }
+
+  /** Whoever has it, or is about to, won it some time ago. */
+  private isWon(listingId: string): boolean {
+    const lot = this.world.listings.find(({ id }) => id === listingId);
+    return lot?.status === 'reserved' || lot?.status === 'sold';
   }
 
   nameOf(kind: WorldKind, id: string): string {

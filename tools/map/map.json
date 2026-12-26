@@ -10287,6 +10287,24 @@
     },
     {
       "via": "topic",
+      "name": "auction.won",
+      "from": "purchase/auctions",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "auction.lost",
+      "from": "purchase/auctions",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
+      "name": "auction.ended",
+      "from": "purchase/auctions",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
       "name": "order.placed",
       "from": "purchase/checkout",
       "to": "orders/history"

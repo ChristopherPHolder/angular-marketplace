@@ -1,0 +1,83 @@
+<ul>
+  @for (lot of lots(); track lot.listingId) {
+    @let status = statusOf(lot);
+    <li [attr.data-status]="lot.bid.status">
+      <ds-image
+        ratio="1"
+        alt=""
+        [src]="lot.picture?.src"
+        [fit]="lot.picture?.isCutOut ? 'contain' : 'cover'"
+        [interactionSharedPicture]="'listing/' + lot.listingId"
+      />
+      <div class="words">
+        <a dsCardLink [coreMarketLink]="'listing/details/' + lot.listingId">{{
+          lot.name
+        }}</a>
+        @if (status) {
+          <ds-badge dot [tone]="status.tone">{{
+            status.label | text
+          }}</ds-badge>
+        }
+        <p>
+          {{ 'You bid {amount}' | text: { amount: lot.bid.amount | money } }}
+          @if (lot.current.amount > lot.bid.amount.amount) {
+            <strong>{{
+              (lot.bid.status === 'lost'
+                ? 'It went for {amount}'
+                : 'It stands at {amount}'
+              ) | text: { amount: lot.current | money }
+            }}</strong>
+          }
+        </p>
+      </div>
+      <div class="end">
+        @switch (lot.bid.status) {
+          @case ('won') {
+            <a
+              dsButton
+              coreMarketLink="purchase/checkout"
+              [marketLinkParams]="{ bidId: lot.bid.id }"
+              >{{
+                'Pay {amount}' | text: { amount: lot.bid.amount | money }
+              }}</a
+            >
+          }
+          @case ('leading') {
+            <ng-container [ngTemplateOutlet]="left" />
+          }
+          @case ('outbid') {
+            <ng-container [ngTemplateOutlet]="left" />
+            <a
+              dsButton
+              size="small"
+              variant="secondary"
+              [coreMarketLink]="'listing/details/' + lot.listingId"
+              >{{ 'Bid more' | text }}</a
+            >
+          }
+          @default {
+            <span class="ended">{{
+              'Ended on {day}' | text: { day: lot.bid.endsAt | date }
+            }}</span>
+          }
+        }
+        <ng-template #left>
+          <ds-countdown
+            [until]="lot.bid.endsAt"
+            [urgentMinutes]="hurry"
+            [hideSeconds]="!isSoon(lot)"
+            [label]="'Auction ends in' | text"
+            [labels]="{
+              days: 'days' | text,
+              hours: 'hours' | text,
+              minutes: 'minutes' | text,
+              seconds: 'seconds' | text,
+            }"
+          >
+            {{ 'The auction is over' | text }}
+          </ds-countdown>
+        </ng-template>
+      </div>
+    </li>
+  }
+</ul>

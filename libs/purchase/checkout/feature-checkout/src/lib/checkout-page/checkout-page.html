@@ -3,6 +3,15 @@
     <ng-template coreSlot="main" use="alone">
       <purchase-checkout-placed [orders]="orders()" />
     </ng-template>
+  } @else if (isPaidAlready()) {
+    <ng-template coreSlot="main" use="alone">
+      <ds-empty-state icon="check" [heading]="'This is paid already' | text">
+        <p>{{ 'You find it with everything you bought.' | text }}</p>
+        <a dsButton coreMarketLink="orders/history">{{
+          'All your orders' | text
+        }}</a>
+      </ds-empty-state>
+    </ng-template>
   } @else if (isEmpty()) {
     <ng-template coreSlot="main" use="alone">
       <ds-empty-state icon="bag" [heading]="'Your bag is empty' | text">
@@ -24,6 +33,11 @@
           | text: { seller: offer.value().sellerName }
       }}</ds-alert>
     }
+    @if (bid.hasValue()) {
+      <ds-alert tone="success">{{
+        'You won this auction. Pay, and it is yours.' | text
+      }}</ds-alert>
+    }
     @if (hasProblem()) {
       <ds-alert tone="warning">
         {{
@@ -40,7 +54,7 @@
     <core-form-flow [flow]="flow" submitLabel="Pay now" (sent)="pay()" />
   </ng-template>
   <ng-template coreSlot="summary">
-    @if (offer.error() ?? bag.listings.error(); as error) {
+    @if (offer.error() ?? bid.error() ?? bag.listings.error(); as error) {
       <core-load-failure [error]="error" (retry)="reload()" />
     } @else if (lines().length) {
       <purchase-checkout-lines

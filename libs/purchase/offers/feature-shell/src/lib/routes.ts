@@ -17,6 +17,7 @@ export const routes = pagesOf(
         label: 'Go to checkout',
         icon: 'credit-card',
         isMain: true,
+        onlyWhen: ['accepted'],
       },
     ],
   },

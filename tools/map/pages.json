@@ -47,7 +47,7 @@
   "purchase/offers/offer": "detail: offers",
   "purchase/offers/my-offers": "list",
   "purchase/auctions/auction": "detail: bids",
-  "purchase/auctions/my-bids": "list",
+  "purchase/auctions/my-bids": "overview",
   "purchase/checkout/checkout": "form",
   "purchase/checkout/guest-checkout": "form",
   "purchase/checkout/confirmation": "detail: orders",

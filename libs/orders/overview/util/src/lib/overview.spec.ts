@@ -1,3 +1,4 @@
+import { bidMother } from '@marketplace/entities/bid/testing';
 import { Claim } from '@marketplace/entities/claim/model';
 import { Order } from '@marketplace/entities/order/model';
 import { Shipment } from '@marketplace/entities/shipment/model';
@@ -49,30 +50,37 @@ const now = new Date('2026-12-22T10:00:00Z');
 describe(waitingForYou, () => {
   it('has what is most pressing on top, and leaves out what others do', () => {
     const tasks = waitingForYou(
-      [
-        orderWith({ id: 'ready', status: 'ready' }),
-        orderWith({ id: 'new', status: 'placed' }),
-        orderWith({ id: 'packed', status: 'preparing' }),
-        orderWith({
-          id: 'late',
-          status: 'shipped',
-          expectedAt: '2026-12-19T10:00:00Z',
-        }),
-        orderWith({
-          id: 'fine',
-          status: 'shipped',
-          expectedAt: '2026-12-24T10:00:00Z',
-        }),
-      ],
-      [
-        claimWith({ id: 'mine', status: 'waiting-for-buyer' }),
-        claimWith({ id: 'theirs', status: 'waiting-for-seller' }),
-      ],
+      {
+        orders: [
+          orderWith({ id: 'ready', status: 'ready' }),
+          orderWith({ id: 'new', status: 'placed' }),
+          orderWith({ id: 'packed', status: 'preparing' }),
+          orderWith({
+            id: 'late',
+            status: 'shipped',
+            expectedAt: '2026-12-19T10:00:00Z',
+          }),
+          orderWith({
+            id: 'fine',
+            status: 'shipped',
+            expectedAt: '2026-12-24T10:00:00Z',
+          }),
+        ],
+        claims: [
+          claimWith({ id: 'mine', status: 'waiting-for-buyer' }),
+          claimWith({ id: 'theirs', status: 'waiting-for-seller' }),
+        ],
+        bids: [
+          bidMother.build({ id: 'clock', status: 'won' }),
+          bidMother.build({ id: 'vase', status: 'lost' }),
+        ],
+      },
       now,
     );
 
     expect(tasks.map(({ id, kind }) => [id, kind])).toEqual([
       ['claim-mine', 'answer-claim'],
+      ['bid-clock', 'pay-lot'],
       ['order-late', 'report-late'],
       ['order-new', 'pay'],
       ['order-ready', 'pick-up'],
@@ -89,8 +97,10 @@ describe(waitingForYou, () => {
       });
 
     const tasks = waitingForYou(
-      [orderWith({ status: 'preparing' })],
-      [claim('later', '2026-12-28'), claim('sooner', '2026-12-23')],
+      {
+        orders: [orderWith({ status: 'preparing' })],
+        claims: [claim('later', '2026-12-28'), claim('sooner', '2026-12-23')],
+      },
       now,
     );
 
@@ -108,11 +118,17 @@ describe(waitingForYou, () => {
         expectedAt: `${day}T10:00:00Z`,
       });
 
-    expect(waitingForYou([bought('2026-11-25')], [], now)).toMatchObject([
+    expect(
+      waitingForYou({ orders: [bought('2026-11-25')], claims: [] }, now),
+    ).toMatchObject([
       { kind: 'last-days-to-return', until: '2026-12-25T10:00:00.000Z' },
     ]);
-    expect(waitingForYou([bought('2026-12-10')], [], now)).toEqual([]);
-    expect(waitingForYou([bought('2026-10-10')], [], now)).toEqual([]);
+    expect(
+      waitingForYou({ orders: [bought('2026-12-10')], claims: [] }, now),
+    ).toEqual([]);
+    expect(
+      waitingForYou({ orders: [bought('2026-10-10')], claims: [] }, now),
+    ).toEqual([]);
   });
 });
 

@@ -6,6 +6,7 @@ import { Session } from '@marketplace/core/session/util';
 import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Alert } from '@marketplace/design-system/alert';
+import { Button } from '@marketplace/design-system/button';
 import { highestBid, lowestNextBid } from '@marketplace/entities/bid/model';
 import { isAuctionRunning } from '@marketplace/entities/listing/model';
 import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
@@ -23,6 +24,7 @@ import { BidBoxSimple } from '../bid-box-simple/bid-box-simple';
     BidBoxLive,
     BidBoxSealed,
     BidBoxSimple,
+    Button,
     MoneyPipe,
     TextPipe,
     WidgetFrame,
@@ -34,6 +36,9 @@ import { BidBoxSimple } from '../bid-box-simple/bid-box-simple';
     }
     ds-alert {
       margin-block-start: calc(var(--space) * 3);
+    }
+    .won p {
+      margin: var(--space) 0 calc(var(--space) * 3);
     }
     .outbid {
       animation: nudges calc(var(--motion) * 2.5) var(--ease-out);
@@ -88,19 +93,29 @@ export class BidBoxWidget {
   protected readonly bidding = new Attempt();
   protected readonly mine = signal<Money | undefined>(undefined);
   protected readonly ownId = computed(() => this.session.user()?.id);
+  private readonly isSecret = computed(
+    () => this.design === 'sealed' && this.isRunning(),
+  );
   /** Also what somebody bid yesterday, or on their phone. */
   private readonly ownBids = this.store.list(() => {
     const [listingId, bidderId] = [this.listingId, this.ownId()];
     // Bids that stay secret say nothing about each other.
-    return listingId && bidderId && this.design !== 'sealed'
-      ? { filters: { listingId, bidderId }, sort: '-amount', pageSize: 1 }
+    return listingId && bidderId && !this.isSecret()
+      ? { filters: { listingId, bidderId }, sort: '-placedAt', pageSize: 1 }
       : undefined;
   });
+  protected readonly ownBid = computed(() =>
+    this.ownBids.hasValue()
+      ? highestBid(this.ownBids.value()?.items ?? [])
+      : undefined,
+  );
+  protected readonly ownStatus = computed(() => this.ownBid()?.status);
+  protected readonly canPay = computed(() =>
+    this.actions.isAvailable('checkout.start'),
+  );
   protected readonly own = computed((): Money | undefined => {
     const mine = this.mine();
-    const known = this.ownBids.hasValue()
-      ? highestBid(this.ownBids.value()?.items ?? [])?.amount
-      : undefined;
+    const known = this.ownBid()?.amount;
     return (mine?.amount ?? 0) >= (known?.amount ?? 0) ? mine : known;
   });
   protected readonly isBeaten = computed(() => {
@@ -112,6 +127,11 @@ export class BidBoxWidget {
         highest.bidderId !== this.ownId())
     );
   });
+
+  protected pay(): void {
+    const params = { bidId: this.ownBid()?.id ?? '' };
+    void this.actions.run({ name: 'checkout.start', params });
+  }
 
   protected async place(amount: number): Promise<void> {
     const user = this.session.user();

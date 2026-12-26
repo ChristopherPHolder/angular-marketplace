@@ -11,7 +11,8 @@ Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pr
 - Only Farwharf and Lot & Linden have messages. Elsewhere every "Write a message" button is hidden, so whoever wants a home can only ask for a viewing where the seller offers one.
 - Buying needs an account. The guest checkout only sends its form, and no order comes of it.
 - Nobody really takes the money: a card is paid at once, and a bank transfer waits until the seller says it is there.
-- What was won in an auction isn't paid at the checkout yet.
+- Whoever wins an auction and never pays isn't reminded. The lot stays reserved until the seller puts it back.
+- The demo's auctions all end within two weeks of its start. After that, only new lots can be bid on.
 - Shipping profiles can be saved, but the listing editor doesn't offer them and buyers don't see where a seller ships to.
 - Buying a ticket online doesn't confirm the places somebody held. Only the box office does.
 - Halls have no time zone. "Today" and "on sale" follow UTC.

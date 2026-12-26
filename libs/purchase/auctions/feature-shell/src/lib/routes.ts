@@ -16,6 +16,7 @@ export const routes = pagesOf(
         label: 'Go to checkout',
         icon: 'credit-card',
         isMain: true,
+        onlyWhen: ['won'],
       },
     ],
   },
@@ -27,11 +28,13 @@ export const routes = pagesOf(
       related: { views: LISTING_VIEWS, all: 'listings' },
     },
     {
-      page: 'list',
+      page: 'own',
       name: 'my-bids',
       title: 'My bids',
-      intro: 'Where you lead, and where somebody was quicker.',
       signedIn: true,
+      load: async () =>
+        (await import('@marketplace/purchase/auctions/feature-my-bids'))
+          .MyBidsPage,
     },
   ],
 );

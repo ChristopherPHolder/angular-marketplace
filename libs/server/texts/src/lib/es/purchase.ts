@@ -24,6 +24,7 @@ export const purchase: Words = {
   'Back into the bag': 'De vuelta a la cesta',
   Bag: 'Cesta',
   'Bank account': 'Cuenta bancaria',
+  'Bid more': 'Pujar más',
   'Bids so far': 'Pujas hasta ahora',
   'Buy a gift card': 'Comprar una tarjeta regalo',
   'Buy it now': 'Comprar ahora',
@@ -64,11 +65,15 @@ export const purchase: Words = {
   'It is held for you. We told the seller.':
     'Está reservado para ti. Se lo hemos dicho al vendedor.',
   'It is in your bag': 'Está en tu cesta',
+  'It is kept for you. Pay for it, and it is yours.':
+    'Está reservado para ti. Págalo y será tuyo.',
   'It is on its way to you once your money is here.':
     'Sale hacia ti en cuanto llegue tu dinero.',
   'It is on its way, wrapped as you like it.':
     'Va de camino, envuelta como te gusta.',
   'It is yours for seven days': 'Es tuyo durante siete días',
+  'It stands at {amount}': 'Va por {amount}',
+  'It went for {amount}': 'Se vendió por {amount}',
   'It works. The checkout shows what you save':
     'Funciona. En la caja verás cuánto ahorras',
   'Keep for later': 'Guardar para más tarde',
@@ -83,6 +88,7 @@ export const purchase: Words = {
   'My offers': 'Mis ofertas',
   'My reservations': 'Mis reservas',
   'Name on it': 'Nombre que figura',
+  'Next under the hammer': 'Lo próximo en subasta',
   'No account needed. We only use your e-mail address for this order.':
     'Sin cuenta. Solo usamos tu correo para este pedido.',
   'No bookings yet': 'Aún no hay reservas',
@@ -94,6 +100,8 @@ export const purchase: Words = {
     'Nadie ha pujado todavía. La primera puja va en cabeza',
   'Not the seller. They see that the money is there, and send it.':
     'No al vendedor. Ve que el dinero está ahí y lo envía.',
+  'Once you do, you see here whether you still lead.':
+    'Cuando lo hagas, verás aquí si sigues en cabeza.',
   'One code for each order. It counts for everything that isn’t reduced already.':
     'Un código por pedido. Vale para todo lo que no esté ya rebajado.',
   'One less': 'Uno menos',
@@ -106,6 +114,7 @@ export const purchase: Words = {
   'Pay like this': 'Pagar así',
   'Pay now': 'Pagar ahora',
   'Pay the rest any time': 'Paga el resto cuando quieras',
+  'Pay {amount}': 'Pagar {amount}',
   'Payment methods': 'Formas de pago',
   'People: highest first': 'Más personas primero',
   'Place your bid': 'Haz tu puja',
@@ -188,11 +197,15 @@ export const purchase: Words = {
     'Ha dicho que no. Puedes probar otra vez con una oferta más alta.',
   'They said yes. Pay within two days to keep it.':
     'Ha dicho que sí. Paga en dos días para quedártelo.',
+  'This auction is over': 'Esta subasta ha terminado',
   'This auction is over. It ended at {amount}':
     'Esta subasta ha terminado. Se cerró en {amount}',
+  'This auction is over. Nobody bid on it':
+    'Esta subasta ha terminado. Nadie ha pujado',
   'This can’t be bought directly': 'Esto no se puede comprar directamente',
   'This can’t be bought for that price any more':
     'Ya no se puede comprar por ese precio',
+  'This is paid already': 'Esto ya está pagado',
   'This is sold out': 'Esto está agotado',
   'This market has no such payment': 'Aquí no se puede pagar así',
   'This one has no end': 'Esta no tiene final',
@@ -243,16 +256,26 @@ export const purchase: Words = {
   Withdraw: 'Retirar',
   'Write to the seller': 'Escribir al vendedor',
   You: 'Tú',
+  'You bid {amount}': 'Tu puja: {amount}',
+  'You can’t bid on your own lot': 'No puedes pujar por tu propio lote',
   'You can’t buy from yourself': 'No puedes comprarte a ti mismo',
+  'You find it with everything you bought.':
+    'Lo encuentras con todo lo que has comprado.',
   'You have a look': 'Le echas un vistazo',
   'You have kept nothing for later': 'No has guardado nada para luego',
   'You have no contracts yet': 'Aún no tienes contratos',
   'You have three days once it is with you. Tell us when something is wrong.':
     'Tienes tres días desde que te llega. Dinos si algo va mal.',
+  'You haven’t bid on anything yet': 'Todavía no has pujado por nada',
   'You haven’t offered anything yet': 'Aún no has hecho ninguna oferta',
   'You pay in the next step. We keep the money until it is with you.':
     'Pagas en el siguiente paso. Guardamos el dinero hasta que lo tengas.',
   'You pay us': 'Nos pagas a nosotros',
+  'You won this auction. Pay, and it is yours.':
+    'Has ganado esta subasta. Paga y será tuyo.',
+  'You won this for {amount}': 'Lo has ganado por {amount}',
+  'You won this for {amount}, and it is paid':
+    'Lo has ganado por {amount} y ya está pagado',
   'Your bag': 'Tu cesta',
   'Your bag is empty': 'Tu cesta está vacía',
   'Your bid': 'Tu puja',
@@ -388,10 +411,8 @@ export const purchase: Words = {
   'What both sides put in writing.': 'Lo que ambas partes ponen por escrito.',
   'What comes again by itself.': 'Lo que vuelve solo.',
   'What somebody is about to buy.': 'Lo que alguien está a punto de comprar.',
-  'Somebody bid more than you': 'Alguien ha pujado más que tú',
   'Somebody bid more than your {amount}': 'Alguien ha superado tus {amount}',
   'You lead with {amount}': 'Vas ganando con {amount}',
-  'Under the hammer right now': 'Ahora mismo en subasta',
   'Somebody just bought one': 'Alguien acaba de comprar uno',
   'What you agreed on': 'Lo que habéis acordado',
   'You and {seller} agreed on this price':

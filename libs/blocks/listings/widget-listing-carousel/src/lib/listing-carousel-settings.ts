@@ -11,7 +11,7 @@ export const listingCarouselSettings = widgetSettings(
       name: 'show',
       label: 'What to show',
       type: 'choice',
-      options: toOptions(['newest', 'most-wanted', 'cheapest']),
+      options: toOptions(['newest', 'most-wanted', 'cheapest', 'ending-soon']),
     },
     {
       name: 'category',

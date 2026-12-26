@@ -8,6 +8,8 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
+import { Bid } from '@marketplace/entities/bid/model';
+import { bidMother } from '@marketplace/entities/bid/testing';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
@@ -92,6 +94,38 @@ describe(CheckoutPage, () => {
     await screen.findByRole('link', { name: /Order A-/ });
     expect(api.writes).toMatchObject([{ body: { offerId: 'demo:7' } }]);
     expect(bag.count()).toBe(2);
+  });
+
+  it('pays what somebody won in an auction', async () => {
+    const { api, bag } = openPage({
+      bid: {
+        id: 'demo:7',
+        status: 'won',
+        listingName: 'Wall clock',
+        amount: euros(210),
+      },
+    });
+    api.onPost(PAY, {
+      orders: [orderMother.build({ number: 'A-8' })],
+    });
+    await screen.findByText('Wall clock');
+    expect(screen.getAllByText('€210').length).toBeGreaterThan(0);
+
+    await fillInEverything();
+    await payNow();
+
+    await screen.findByRole('link', { name: /Order A-/ });
+    expect(api.writes).toMatchObject([{ body: { bidId: 'demo:7' } }]);
+    expect(bag.count()).toBe(2);
+  });
+
+  it('asks nobody to pay twice', async () => {
+    openPage({ bid: { id: 'demo:7', status: 'paid' } });
+
+    expect(
+      await screen.findByRole('heading', { name: 'This is paid already' }),
+    ).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull();
   });
 
   it('says what is sold out before somebody pays, and takes it out', async () => {
@@ -179,9 +213,11 @@ describe(CheckoutPage, () => {
 
   function openPage({
     offer,
+    bid,
     listing,
   }: {
     readonly offer?: Partial<Offer>;
+    readonly bid?: Partial<Bid>;
     readonly listing?: Partial<Listing>;
   } = {}) {
     TestBed.configureTestingModule({
@@ -189,6 +225,7 @@ describe(CheckoutPage, () => {
         provideCheckoutFakes({
           listings: [lamp(listing)],
           ...(offer && { offers: [offerMother.build(offer)] }),
+          ...(bid && { bids: [bidMother.build(bid)] }),
         }),
         provideApiClientFake(),
         provideRouter([]),
@@ -197,7 +234,10 @@ describe(CheckoutPage, () => {
     const bag = TestBed.inject(BagStore);
     bag.add('demo:lamp', 2);
     TestBed.createComponent(CheckoutPage, {
-      bindings: offer ? [inputBinding('offerId', () => offer.id)] : [],
+      bindings: [
+        inputBinding('offerId', () => offer?.id),
+        inputBinding('bidId', () => bid?.id),
+      ],
     });
     return {
       bag,
