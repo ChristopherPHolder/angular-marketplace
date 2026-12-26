@@ -1,0 +1,58 @@
+:host:empty {
+  display: none;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  min-block-size: 2.25rem;
+  padding-inline: calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: 2rem;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    border-color var(--motion),
+    color var(--motion),
+    background-color var(--motion),
+    scale var(--motion) var(--ease-out);
+}
+
+button:active {
+  scale: 0.94;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+button:hover {
+  border-color: currentcolor;
+  color: var(--color-text);
+}
+
+button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  color: var(--color-text);
+}
+
+span {
+  font-variant-numeric: tabular-nums;
+}
+
+button.pressed[aria-pressed='true'] ds-icon {
+  animation: thumb calc(var(--motion) * 2.5) var(--ease-spring);
+}
+
+@keyframes thumb {
+  40% {
+    rotate: -20deg;
+    scale: 1.35;
+  }
+}

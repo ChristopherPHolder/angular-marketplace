@@ -1,0 +1,38 @@
+<h3>{{ question().text }}</h3>
+<p class="who">
+  <span>{{ question().askedByName }}</span>
+  <time [attr.datetime]="question().askedAt">{{
+    question().askedAt | date
+  }}</time>
+  @if (withListing()) {
+    <a
+      dsLink
+      look="quiet"
+      [coreMarketLink]="'listing/details/' + question().listingId"
+      >{{ question().listingName }}</a
+    >
+  }
+</p>
+@if (question().answer; as answer) {
+  <blockquote animate.enter="arrives">
+    <strong>{{
+      '{seller} answers'
+        | text: { seller: question().answeredByName ?? ('The seller' | text) }
+    }}</strong>
+    {{ answer }}
+  </blockquote>
+} @else if (!isToAnswer()) {
+  <p class="open">
+    <ds-icon name="clock" [size]="16" /> {{ 'Waiting for an answer' | text }}
+  </p>
+}
+<footer>
+  @if (!isOwn() && question().status === 'answered') {
+    <listing-helped-button
+      kind="question"
+      [of]="question().id"
+      [count]="helpful() ?? question().helpful"
+    />
+  }
+  <ng-content />
+</footer>

@@ -5,7 +5,7 @@ import {
   StandIn,
 } from '@marketplace/sources/made-up/stand-in';
 import { firstReviews, newProviderReview } from './reviews';
-import { firstQuestions, newProductQuestion } from './questions';
+import { answererNamed, firstQuestions, newProductQuestion } from './questions';
 
 const PAGE = 50;
 
@@ -26,6 +26,7 @@ export class ReviewProviderInMemory extends StandIn {
       prefix: 'que',
       first: firstQuestions,
       fresh: newProductQuestion,
+      named: answererNamed,
     },
   };
 

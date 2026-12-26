@@ -197,7 +197,7 @@ const KNOWN: readonly { readonly words: RegExp; readonly goods: Goods }[] = [
     1_200_000,
   ),
   place(
-    /house(?!hold)|\bhomes?\b(?!.*(decor|goods|service))|villa|property|real estate/,
+    /house(?!hold)|\bhomes?\b(?<!(decor|goods|service).*)(?!.*(decor|goods|service))|villa|property|real estate/,
     ['House', 'Haus', 'Casa'],
     'house',
     145_000,

@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { FormValues } from '@marketplace/core/forms/util';
-import { Session } from '@marketplace/core/session/util';
 import { WidgetForm } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { QuestionsStore } from '@marketplace/listing/questions/data-access';
@@ -28,15 +27,10 @@ export class AskAQuestionWidget {
   private readonly widget = injectWidget<AskAQuestionOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(QuestionsStore);
-  private readonly session = inject(Session);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly options = readAskAQuestionOptions(this.widget.options);
 
   protected readonly send = (answers: FormValues) =>
-    this.store.add({
-      text: String(answers['text']),
-      listingId: this.listingId ?? '',
-      askedById: this.session.user()?.id ?? '',
-    });
+    this.store.ask(this.listingId ?? '', String(answers['text']).trim());
   protected readonly questions = ASK_AQUESTION_QUESTIONS;
 }

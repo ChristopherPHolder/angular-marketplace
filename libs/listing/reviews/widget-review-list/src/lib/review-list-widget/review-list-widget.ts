@@ -6,10 +6,8 @@ import { Session } from '@marketplace/core/session/util';
 import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Link } from '@marketplace/design-system/link';
-import {
-  HelpfulReviews,
-  ReviewsStore,
-} from '@marketplace/listing/reviews/data-access';
+import { HelpedStore } from '@marketplace/listing/parts/data-access';
+import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
 import { ReviewCard } from '@marketplace/listing/reviews/ui';
 import {
   ReviewListOptions,
@@ -42,7 +40,7 @@ import { ReviewListWithPhotos } from '../review-list-with-photos/review-list-wit
   `,
 })
 export class ReviewListWidget {
-  protected readonly helpful = inject(HelpfulReviews);
+  protected readonly helped = inject(HelpedStore);
   protected readonly session = inject(Session);
   private readonly widget = injectWidget<ReviewListOptions>();
   protected readonly label = this.widget.label;

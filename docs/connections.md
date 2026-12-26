@@ -215,7 +215,7 @@ How many parts depend on these, directly or through others. The app depends on a
 | `core/api/data-access`        |              0 |
 | `core/kinds/ui`               |          1,024 |
 | `core/reporting/ui`           |            892 |
-| `entities/listing/ui`         |            188 |
+| `entities/listing/ui`         |            190 |
 | `entities/order/data-access`  |            282 |
 | `purchase/bag/data-access`    |              9 |
 | `listing/reviews/data-access` |              7 |
@@ -315,6 +315,8 @@ These are examples to build against, not a limit. Layouts can place any widget a
 | boost.start        | `selling/inventory`       | `advertising/boosts`          |
 | review.write       | `orders/history`          | `listing/reviews`             |
 | review.helped      | `listing/reviews`         | `listing/reviews`             |
+| question.helped    | `listing/questions`       | `listing/questions`           |
+| question.ask       | `listing/questions`       | `listing/questions`           |
 | insurance.quote    | `orders/handover`         | `services/insurance`          |
 | transport.quote    | `purchase/checkout`       | `services/transport`          |
 | valuation.start    | `selling/editor`          | `services/valuation`          |

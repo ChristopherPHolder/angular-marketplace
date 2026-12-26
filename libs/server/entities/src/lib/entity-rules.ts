@@ -351,8 +351,11 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     publicStatuses: ['open', 'answered'],
     people: ['askedById'],
     throughListing: true,
-    sellerFields: ['answer', 'answeredById'],
+    sellerFields: ['answer'],
     sellerStatuses: ['answered'],
+    fixedFields: ['listingId'],
+    // Whoever answers does so in their own name.
+    systemFields: ['helpful', 'answeredById', 'askedAt', 'answeredAt'],
   },
   booking: {
     plural: 'bookings',

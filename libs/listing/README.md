@@ -41,13 +41,20 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `media/testing`: Decide whether this is the one (media). Fakes and sample data for tests.
 - `media/widget-360-view`: Decide whether this is the one (media). The "360 view" widget.
 - `media/widget-video-player`: Decide whether this is the one (media). The "video player" widget.
+- `parts/data-access`: Decide whether this is the one (parts). Loads, keeps and changes it.
+- `parts/ui`: Decide whether this is the one (parts). How it looks.
+- `parts/util`: Decide whether this is the one (parts). Types and plain functions.
 - `pricing/data-access`: Decide whether this is the one (pricing). Loads, keeps and changes it.
 - `pricing/feature-shell`: Decide whether this is the one (pricing). The routes.
 - `pricing/widget-price-alert`: Decide whether this is the one (pricing). The "price alert" widget.
 - `pricing/widget-price-history`: Decide whether this is the one (pricing). The "price history" widget.
 - `pricing/widget-price-rating`: Decide whether this is the one (pricing). The "price rating" widget.
 - `questions/data-access`: Decide whether this is the one (questions). Loads, keeps and changes it.
+- `questions/feature-all-questions`: Decide whether this is the one (questions). The "all questions" page.
 - `questions/feature-shell`: Decide whether this is the one (questions). The routes.
+- `questions/testing`: Decide whether this is the one (questions). Fakes and sample data for tests.
+- `questions/ui`: Decide whether this is the one (questions). How it looks.
+- `questions/util`: Decide whether this is the one (questions). Types and plain functions.
 - `questions/widget-ask-a-question`: Decide whether this is the one (questions). The "ask a question" widget.
 - `questions/widget-questions-and-answers`: Decide whether this is the one (questions). The "questions and answers" widget.
 - `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.

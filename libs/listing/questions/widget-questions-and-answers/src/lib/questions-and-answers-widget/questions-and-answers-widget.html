@@ -1,33 +1,36 @@
 <core-widget-frame
   [of]="questions"
   [heading]="label ? '' : options.title"
-  [isEmpty]="questions.hasValue() && !questions.value().items.length"
-  empty="Nobody has asked anything yet"
+  [isMissing]="isEmpty() && options.whenEmpty === 'hide'"
   [whenEmpty]="options.whenEmpty"
   failure="We couldn’t load the questions"
   like="tile"
   [count]="4"
 >
   <ng-template>
-    @switch (design) {
-      @case ('carousel') {
-        <core-arrangement like="carousel" [label]="options.title | text">
-          <core-kind-card
-            [views]="questionViews"
-            *coreEach="let question of questions.value()!.items"
-            [one]="question"
-          />
-        </core-arrangement>
-      }
-      @default {
-        <core-arrangement like="rows" [label]="options.title | text">
-          <core-kind-row
-            [kind]="questionKind"
-            *coreEach="let question of questions.value()!.items"
-            [one]="question"
-          />
-        </core-arrangement>
-      }
+    @if (isEmpty()) {
+      <p>{{ 'Nobody has asked anything yet' | text }}</p>
+    } @else {
+      <core-arrangement
+        [like]="design === 'carousel' ? 'carousel' : 'grid'"
+        even
+        [label]="options.title | text"
+      >
+        <listing-question-card
+          *coreEach="let question of questions.value()!.items"
+          [question]="question"
+          [helpful]="helped.countOf('question', question)"
+          [isOwn]="isOwn(question)"
+          [withListing]="!listingId"
+        />
+      </core-arrangement>
     }
+    <a
+      dsButton
+      variant="secondary"
+      coreMarketLink="listing/questions"
+      [marketLinkParams]="{ listingId }"
+      >{{ (listingId ? 'Ask something' : 'Read all questions') | text }}</a
+    >
   </ng-template>
 </core-widget-frame>

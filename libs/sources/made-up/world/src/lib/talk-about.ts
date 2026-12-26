@@ -110,6 +110,29 @@ const ABOUT_SELLERS: TalkWords['reviews'] = [
     ],
   ],
 ];
+/** What people want to know, whatever it is. */
+const ABOUT_ANYTHING: TalkWords['questions'] = [
+  [
+    ['Do I get an invoice?', 'Bekomme ich eine Rechnung?', '¿Me das factura?'],
+    [
+      'Yes, by e-mail on the same day.',
+      'Ja, noch am selben Tag per E-Mail.',
+      'Sí, por correo el mismo día.',
+    ],
+  ],
+  [
+    [
+      'Can I write to you if I have a question later?',
+      'Kann ich mich melden, wenn später noch eine Frage kommt?',
+      '¿Puedo escribirte si después me surge una duda?',
+    ],
+    [
+      'Of course. I usually answer within the day.',
+      'Natürlich. Ich antworte meistens noch am selben Tag.',
+      'Claro. Suelo responder en el mismo día.',
+    ],
+  ],
+];
 const THANKS: Said = [
   'Thank you! That makes us happy.',
   'Vielen Dank! Das freut uns.',
@@ -143,13 +166,18 @@ export function talkAbout(
   };
 }
 
-export function questionAbout(
+/** What different people want to know about the same thing, so nobody asks it twice. */
+export function questionsAbout(
   about: TalkedAbout,
   language: Language,
   chance: Chance,
-): MadeUpQuestion {
-  const [question, answer] = chance.pick(wordsFor(about).questions);
-  return { question: say(question, language), answer: say(answer, language) };
+): readonly MadeUpQuestion[] {
+  const all = [...wordsFor(about).questions, ...ABOUT_ANYTHING];
+  const count = Math.round(chance.mostlyLow(0, all.length));
+  return chance.some(all, count).map(([question, answer]) => ({
+    question: say(question, language),
+    answer: say(answer, language),
+  }));
 }
 
 /** What different people say about the same thing, so nobody says it twice. */

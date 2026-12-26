@@ -14,16 +14,6 @@ export interface ReviewSummary {
   readonly withPictures: number;
 }
 
-/** Which reviews helped whoever is signed in. */
-export interface HelpedAnswer {
-  readonly ids: readonly string[];
-}
-
-/** The same after they said so for one of them, with how many it helped by now. */
-export interface HelpedCount extends HelpedAnswer {
-  readonly helpful: number;
-}
-
 export const summaryOf = (
   reviews: readonly Pick<Review, 'rating' | 'pictures'>[],
 ): ReviewSummary => ({

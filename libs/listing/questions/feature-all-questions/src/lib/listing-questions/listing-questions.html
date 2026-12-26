@@ -1,0 +1,83 @@
+<div class="page">
+  @if (listing.hasValue()) {
+    <aside>
+      <entity-listing-horizontal-card
+        [listing]="listing.value()"
+        [link]="'listing/details/' + listing.value().id"
+      />
+    </aside>
+  }
+  <div class="asked">
+    @if (!isSeller()) {
+      <form (submit)="ask($event)">
+        <ds-form-field
+          [label]="'What do you want to know?' | text"
+          [help]="
+            'Questions and answers are public, so they help the next person too. Don’t write down phone numbers or addresses.'
+              | text
+          "
+        >
+          <textarea
+            dsTextarea
+            rows="2"
+            maxlength="500"
+            [value]="written()"
+            (valueChange)="write($event)"
+          ></textarea>
+        </ds-form-field>
+        <button
+          dsButton
+          type="submit"
+          [disabled]="!written().trim()"
+          [loading]="asking.isBusy()"
+        >
+          {{ 'Ask the seller' | text }}
+        </button>
+      </form>
+      @if (asking.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      } @else if (wasSent()) {
+        <ds-alert tone="success">{{
+          'Your question is on its way' | text
+        }}</ds-alert>
+      }
+    }
+    @if (questions.hasValue()) {
+      <p class="found" role="status">
+        @if (alike(); as alike) {
+          @if (alike.length) {
+            {{ 'Asked before: {count}' | text: { count: alike.length } }}
+          } @else {
+            {{ 'Nobody has asked this yet, so go ahead.' | text }}
+          }
+        } @else if (shown().length) {
+          {{ '{count} questions' | text: { count: shown().length } }}
+        }
+      </p>
+      <ul [coreMovingList]="shown()">
+        @for (question of shown(); track question.id) {
+          <li>
+            <listing-question-item
+              [question]="question"
+              [canAnswer]="isSeller()"
+            />
+          </li>
+        }
+      </ul>
+      @if (!shown().length && !alike()) {
+        <core-list-empty
+          icon="help"
+          heading="Nobody has asked anything yet"
+          hint="Everybody who comes later reads the answer too."
+        />
+      }
+    } @else if (questions.error()) {
+      <core-error-message
+        message="We couldn’t load the questions"
+        (retry)="questions.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
+    }
+  </div>
+</div>

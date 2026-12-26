@@ -20,7 +20,9 @@ export const listing: Words = {
   'Answers within hours': 'Responde en unas horas',
   'Ask for these days': 'Pedir estos días',
   'Ask for this time': 'Pedir esta hora',
+  'Ask something': 'Preguntar algo',
   'Ask the seller': 'Pregunta a quien vende',
+  'Asked before: {count}': 'Ya se preguntó: {count}',
   'Asked by buyers, answered by the seller.':
     'Preguntan los compradores y responde el vendedor.',
   Availability: 'Disponibilidad',
@@ -47,6 +49,8 @@ export const listing: Words = {
   'Enough for everybody': 'Hay para todos',
   'Every picture and video, as large as your screen.':
     'Todas las fotos y vídeos, tan grandes como tu pantalla.',
+  'Everybody who comes later reads the answer too.':
+    'Quien venga después también leerá la respuesta.',
   'Everyone who sells here, with the best rated first.':
     'Todos los que venden aquí, los mejor valorados primero.',
   'Fair price': 'Precio justo',
@@ -95,6 +99,8 @@ export const listing: Words = {
   'Nobody answered yet': 'Aún no hay respuesta',
   'Nobody has added photos yet': 'Todavía nadie ha añadido fotos',
   'Nobody has asked anything yet': 'Todavía nadie ha preguntado nada',
+  'Nobody has asked this yet, so go ahead.':
+    'Nadie lo ha preguntado todavía, así que adelante.',
   'Nobody has inspected this one yet': 'Nadie lo ha revisado todavía',
   'Nobody has reviewed this yet': 'Todavía no hay opiniones',
   Northford: 'Northford',
@@ -108,6 +114,8 @@ export const listing: Words = {
     'Cuando te llegue algo que has comprado, aquí puedes contar cómo es.',
   'Open a listing to see who sells it':
     'Abre un anuncio para ver quién lo vende',
+  'Open something you like, and ask its seller.':
+    'Abre algo que te guste y pregunta a quien lo vende.',
   Owner: 'Propietario',
   'Papers checked by us': 'Documentación comprobada por nosotros',
   'Photos from buyers': 'Fotos de compradores',
@@ -121,12 +129,14 @@ export const listing: Words = {
   'Price guide': 'Guía de precios',
   'Price on request': 'Precio a consultar',
   'Price so far': 'Precio hasta ahora',
+  'Questions about {what}': 'Preguntas sobre {what}',
   'Questions and answers': 'Preguntas y respuestas',
   'Questions and answers are public, so they help the next person too. Don’t write down phone numbers or addresses.':
     'Las preguntas y respuestas son públicas y ayudan a los siguientes. No escribas teléfonos ni direcciones.',
   'Rated 4.5 or better': 'Valoración de 4,5 o más',
   'Rating: highest first': 'Mejor valorados primero',
   'Rating: lowest first': 'Peor valorados primero',
+  'Read all questions': 'Leer todas las preguntas',
   'Read all reviews': 'Leer todas las opiniones',
   'Read it again': 'Volver a leerla',
   'Ready to be sent': 'Listo para enviar',
@@ -138,6 +148,7 @@ export const listing: Words = {
     'Cuenta en una o dos frases cómo es',
   'Say it in a few words first': 'Dilo primero en pocas palabras',
   'Say what it is about': 'Di de qué se trata',
+  'Search questions and answers': 'Buscar en preguntas y respuestas',
   'Seller directory': 'Todos los vendedores',
   'Seller profile': 'Perfil del vendedor',
   'Sellers often get more. Save it, and we tell you':
@@ -218,13 +229,16 @@ export const listing: Words = {
   'Well below what others ask for something like it':
     'Muy por debajo de lo que piden otros por algo parecido',
   'What buyers say': 'Lo que dicen quienes compraron',
+  'What do you want to know?': '¿Qué quieres saber?',
   'What moves a price': 'Qué mueve un precio',
+  'What others asked': 'Lo que preguntaron otros',
   'What people say about {what}': 'Lo que dice la gente sobre {what}',
   'What should others know?': '¿Qué deberían saber los demás?',
   'What surprised you, what it is good for, and what you would have liked to know before.':
     'Qué te sorprendió, para qué va bien y qué te habría gustado saber antes.',
   'What things like this cost right now.':
     'Lo que cuestan ahora cosas parecidas.',
+  'What you asked': 'Lo que has preguntado',
   'What you wrote': 'Lo que has escrito',
   'When it is free': 'Cuándo está libre',
   'When you bought it here, everybody can read it at once. Otherwise we read it first.':

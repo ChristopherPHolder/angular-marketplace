@@ -28,6 +28,8 @@ const at =
   ({ id }: Item) =>
     `${page}/${id}`;
 const atListing = ({ listingId }: Item) => `listing/details/${listingId}`;
+const atQuestions = ({ listingId }: Item) =>
+  `listing/questions?listingId=${listingId}`;
 
 /** The seller hears about these when somebody makes one. */
 const NEW: Readonly<Record<string, Told>> = {
@@ -50,7 +52,7 @@ const NEW: Readonly<Record<string, Told>> = {
   question: {
     topic: 'question.asked',
     text: 'Somebody has a question',
-    where: atListing,
+    where: atQuestions,
   },
   booking: {
     topic: 'booking.requested',
@@ -148,7 +150,7 @@ const MAKERS: Readonly<
   order: { who: 'buyerId', where: at('orders/history/order') },
   payment: { who: 'payerId', where: () => 'orders/refunds' },
   claim: { who: 'openedById', where: at('orders/claims/claim') },
-  question: { who: 'askedById', where: atListing },
+  question: { who: 'askedById', where: atQuestions },
   booking: { who: 'guestId', where: at('product/bookings/booking') },
 };
 

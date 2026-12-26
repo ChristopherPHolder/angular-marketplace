@@ -72,6 +72,7 @@ export const magazine: Preset = {
             }),
             section('stack', ['listing/details/specifications']),
             section('stack', ['listing/reviews/review-list']),
+            section('stack', ['listing/questions/questions-and-answers']),
           ],
           side: [
             section('stack', [

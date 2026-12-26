@@ -164,6 +164,7 @@ export const learnwright: MarketDefinition = {
             section('stack', [
               'listing/details/specifications',
               'listing/reviews/review-list',
+              'listing/questions/questions-and-answers',
             ]),
           ],
         },

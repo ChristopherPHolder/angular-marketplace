@@ -68,6 +68,28 @@ export const listingArea: AreaRegistration = {
           (m) => m.reviewHelpedState,
         ),
     },
+    {
+      name: 'question.helped',
+      module: 'listing/questions',
+      signedIn: true,
+      load: () =>
+        import('@marketplace/listing/questions/data-access').then(
+          (m) => m.questionHelped,
+        ),
+      loadState: () =>
+        import('@marketplace/listing/questions/data-access').then(
+          (m) => m.questionHelpedState,
+        ),
+    },
+    {
+      name: 'question.ask',
+      module: 'listing/questions',
+      signedIn: true,
+      load: () =>
+        import('@marketplace/listing/questions/data-access').then(
+          (m) => m.questionAsk,
+        ),
+    },
   ],
   loadBlocks: () => import('./blocks').then((m) => m.blocks),
 };

@@ -16,6 +16,19 @@ describe(reloadOn, () => {
     await expect.poll(() => list.value()).toEqual(['Lantern', 'Compass']);
   });
 
+  it('loads again after an answer that was on its way when something changed', async () => {
+    const { list, version, answer } = openList();
+    TestBed.tick();
+    expect(list.status()).toBe('loading');
+
+    version.set(1);
+    TestBed.tick();
+    await answer(['Lantern']);
+    await answer(['Lantern', 'Compass']);
+
+    await expect.poll(() => list.value()).toEqual(['Lantern', 'Compass']);
+  });
+
   it('loads only once at the start', async () => {
     const { list, answer, countAsked } = openList();
     answer(['Lantern']);

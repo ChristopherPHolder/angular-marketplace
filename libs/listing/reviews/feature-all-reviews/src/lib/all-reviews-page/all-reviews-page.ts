@@ -24,10 +24,8 @@ import { Select } from '@marketplace/design-system/select';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ListingHorizontalCard } from '@marketplace/entities/listing/ui';
 import { Review, ReviewStatus } from '@marketplace/entities/review/model';
-import {
-  HelpfulReviews,
-  ReviewsStore,
-} from '@marketplace/listing/reviews/data-access';
+import { HelpedStore } from '@marketplace/listing/parts/data-access';
+import { ReviewsStore } from '@marketplace/listing/reviews/data-access';
 import { RatingBars, ReviewCard } from '@marketplace/listing/reviews/ui';
 
 /** Everything people say about one listing, or about whatever was bought here. */
@@ -59,7 +57,7 @@ import { RatingBars, ReviewCard } from '@marketplace/listing/reviews/ui';
 })
 export class AllReviewsPage {
   protected readonly store = inject(ReviewsStore);
-  protected readonly helpful = inject(HelpfulReviews);
+  protected readonly helped = inject(HelpedStore);
   private readonly session = inject(Session);
   private readonly permissions = inject(Permissions);
   private readonly market = inject(MarketStore);
