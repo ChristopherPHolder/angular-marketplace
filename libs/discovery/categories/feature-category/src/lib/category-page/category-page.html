@@ -16,6 +16,7 @@
         [heading]="category()?.name"
         [text]="category()?.description"
         [picture]="category()?.picture"
+        [shared]="'category/' + id()"
       >
         @if (!category()) {
           <ds-loading-state like="heading" [label]="'Loading' | text" />

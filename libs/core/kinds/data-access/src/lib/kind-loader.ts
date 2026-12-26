@@ -1,13 +1,27 @@
-import { ResourceRef, Type, inject, resource, untracked } from '@angular/core';
+import {
+  ResourceRef,
+  Type,
+  effect,
+  inject,
+  resource,
+  untracked,
+} from '@angular/core';
 import {
   ListRequest,
   Page,
+  Remembered,
   SharedLoad,
   SharedLoads,
+  startWith,
   toQueryParams,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Kind, Thing } from '@marketplace/core/kinds/util';
+import { Session } from '@marketplace/core/session/util';
+
+/** How much of what somebody saw lately stays here. Never a burden. */
+const THINGS = 200;
+const PAGES = 20;
 
 /** What a loader asks. */
 export interface KindSource<T extends Thing> {
@@ -21,11 +35,17 @@ export interface KindSource<T extends Thing> {
  * Loads things of one kind for a page and follows what is asked for. Call it
  * where `inject()` works. What the server loaded is sent along, under an id that
  * says what it holds, so the functions have to know their answer at construction.
+ *
+ * Who comes from a list sees at once what the list knew about one, and who goes
+ * back sees the list as it was. The newest loads behind it.
  */
 export abstract class KindLoader<T extends Thing> {
   protected abstract readonly repository: KindSource<T>;
   private readonly market = inject(MarketStore);
   private readonly shared = inject(SharedLoads);
+  private readonly session = inject(Session);
+  private readonly seen = new Remembered<T>(THINGS);
+  private readonly pages = new Remembered<Page<T>>(PAGES);
 
   /** One, loaded once for everybody who shows it. Nothing while there is no id. */
   one(id: () => string | undefined): ResourceRef<T | undefined> {
@@ -37,16 +57,30 @@ export abstract class KindLoader<T extends Thing> {
 
   /** How one of them is loaded, for loaders that know more about it. */
   protected loadingOf(id: string): SharedLoad<T> {
-    return { id: this.idFor(id), loader: () => this.repository.get(id) };
+    return {
+      id: this.idFor(id),
+      known: () => this.seen.get(this.seenAs(id)),
+      loader: async () => {
+        const one = await this.repository.get(id);
+        this.remember([one]);
+        return one;
+      },
+    };
   }
 
   /** These ones, in this order. */
   many(ids: () => readonly string[]): ResourceRef<readonly T[] | undefined> {
-    return resource({
+    const found = resource({
       id: this.idFor(`ids:${untracked(ids).join()}`),
       params: ids,
       loader: ({ params }) => this.repository.find(params),
     });
+    const known = untracked(ids).map((id) => this.seen.get(this.seenAs(id)));
+    // All of them or none: a row that fills up in two steps jumps.
+    if (known.length && known.every((one) => one !== undefined)) {
+      startWith(found, known);
+    }
+    return found;
   }
 
   /** The same for ids that are only known once something else is here. */
@@ -68,20 +102,39 @@ export abstract class KindLoader<T extends Thing> {
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<T> | undefined> {
-    const first = untracked(request);
-    return resource({
-      id: this.idFor(
-        first ? `list:${JSON.stringify(toQueryParams(first))}` : 'no list',
-      ),
+    const nameNow = () => nameOf(untracked(request));
+    const found = resource({
+      id: this.idFor(nameNow()),
       params: request,
       loader: ({ params }) => this.repository.list(params),
     });
+    startWith(found, this.pages.get(this.seenAs(nameNow())));
+    effect(() => {
+      const page = found.hasValue() ? found.value() : undefined;
+      if (!page || found.isLoading()) return;
+      this.pages.add(this.seenAs(nameNow()), page);
+      this.remember(page.items);
+    });
+    return found;
+  }
+
+  /** For whoever knows some without this loader, such as a search or a form. */
+  remember(all: readonly T[]): void {
+    for (const one of all) this.seen.add(this.seenAs(one.id), one);
+  }
+
+  /** Whoever signs in next never sees what was here for somebody else. */
+  private seenAs(what: string): string {
+    return `${untracked(this.session.user)?.id}:${this.idFor(what)}`;
   }
 
   protected idFor(what: string): string {
     return `${this.repository.kind.name}:${untracked(this.market.configuration).market}:${what}`;
   }
 }
+
+const nameOf = (request: ListRequest | undefined) =>
+  request ? `list:${JSON.stringify(toQueryParams(request))}` : 'no list';
 
 /** What a store shows besides its own. */
 export interface More<T> {

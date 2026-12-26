@@ -6,6 +6,7 @@ import {
   input,
 } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { MovingList } from '@marketplace/core/motion/ui';
 import { Swiper, SwiperSlide } from '@marketplace/design-system/swiper';
 import { Each } from '../each/each';
 
@@ -41,7 +42,7 @@ export type ArrangementName =
  */
 @Component({
   selector: 'core-arrangement',
-  imports: [NgTemplateOutlet, Swiper, SwiperSlide, TextPipe],
+  imports: [MovingList, NgTemplateOutlet, Swiper, SwiperSlide, TextPipe],
   templateUrl: './arrangement.html',
   styleUrl: './arrangement.scss',
 })

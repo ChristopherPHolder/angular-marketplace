@@ -53,7 +53,6 @@ export const solestead: MarketDefinition = {
     },
     frameOptions: { width: 'full', header: 'clear', footer: 'dark' },
     interactions: {
-      'changing-page': 'picture-grows-into-the-next-page',
       'adding-to-the-bag': 'fly-to-the-bag',
       'appearing-on-screen': 'one-after-another',
       'picking-a-variant': 'slide-to-the-image',

@@ -3,6 +3,10 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Image } from '@marketplace/design-system/image';
+import {
+  SharedPicture,
+  SharedTitle,
+} from '@marketplace/interactions/changing-page';
 
 interface Picture {
   readonly src: string;
@@ -22,7 +26,7 @@ interface Picture {
  */
 @Component({
   selector: 'core-record-heading',
-  imports: [Icon, Image, MarketLink, TextPipe],
+  imports: [Icon, Image, MarketLink, SharedPicture, SharedTitle, TextPipe],
   templateUrl: './record-heading.html',
   styleUrl: './record-heading.scss',
 })
@@ -37,4 +41,6 @@ export class RecordHeading {
   readonly cover = input<Picture>();
   /** Small, next to the name: a face or a logo. */
   readonly mark = input<Picture>();
+  /** Such as `seller/demo:4`: its card on another page grows into this. */
+  readonly shared = input<string>();
 }

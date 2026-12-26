@@ -3,18 +3,28 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Image } from '@marketplace/design-system/image';
 import { Link } from '@marketplace/design-system/link';
 import { Category } from '@marketplace/entities/category/model';
+import {
+  SharedPicture,
+  SharedTitle,
+} from '@marketplace/interactions/changing-page';
 
 /** Round pictures with the name below. */
 @Component({
   selector: 'discovery-category-grid-circles',
-  imports: [Image, Link, MarketLink],
+  imports: [Image, Link, MarketLink, SharedPicture, SharedTitle],
   template: `<ul>
     @for (item of categories(); track item.id) {
       <li>
-        <ds-image ratio="1" [src]="item.picture?.src" alt="" />
+        <ds-image
+          ratio="1"
+          [interactionSharedPicture]="'category/' + item.id"
+          [src]="item.picture?.src"
+          alt=""
+        />
         <a
           dsLink
           look="quiet"
+          [interactionSharedTitle]="'category/' + item.id"
           [coreMarketLink]="'discovery/categories/category/' + item.id"
           >{{ item.name }}</a
         >

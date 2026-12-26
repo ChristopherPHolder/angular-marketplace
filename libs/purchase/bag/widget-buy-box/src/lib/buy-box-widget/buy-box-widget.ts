@@ -19,7 +19,7 @@ import {
   chosenVariant,
   isListingAvailable,
 } from '@marketplace/entities/listing/model';
-import { SharedPictures } from '@marketplace/interactions/changing-page';
+import { SharedParts } from '@marketplace/interactions/changing-page';
 import { BagStore } from '@marketplace/purchase/bag/data-access';
 import { BuyBoxOptions, readBuyBoxOptions } from '../buy-box-options';
 import { BuyBoxStacked } from '../buy-box-stacked/buy-box-stacked';
@@ -54,7 +54,7 @@ export class BuyBoxWidget {
   private readonly widget = injectWidget<BuyBoxOptions>();
   private readonly store = inject(BagStore);
   private readonly actions = inject(Actions);
-  private readonly pictures = inject(SharedPictures);
+  private readonly sharedParts = inject(SharedParts);
   private readonly chosen = readFromPage(CHOSEN_VARIANT);
   protected readonly howMany = shareWithPage(CHOSEN_QUANTITY);
   private readonly terms = personalSetting(
@@ -68,7 +68,7 @@ export class BuyBoxWidget {
   protected readonly listing = this.store.listing(() => this.listingId);
   /** The large one in the gallery, if there is one. */
   protected readonly picture = computed(() =>
-    this.listingId ? this.pictures.find(this.listingId) : undefined,
+    this.sharedParts.findPicture(`listing/${this.listingId}`),
   );
   protected readonly variant = computed(() =>
     chosenVariant(

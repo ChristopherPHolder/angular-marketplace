@@ -1,5 +1,9 @@
 import { Component, computed, input } from '@angular/core';
 import { Picture, backdropOf } from '@marketplace/core/media/util';
+import {
+  SharedPicture,
+  SharedTitle,
+} from '@marketplace/interactions/changing-page';
 import { MediaImage } from '../media-image/media-image';
 
 /**
@@ -7,17 +11,21 @@ import { MediaImage } from '../media-image/media-image';
  * as this from the start, so nothing below it moves.
  *
  * ```html
- * <core-picture-banner [heading]="category.name" [picture]="category.picture" />
+ * <core-picture-banner
+ *   [heading]="category.name"
+ *   [picture]="category.picture"
+ *   [shared]="'category/' + category.id"
+ * />
  * ```
  */
 @Component({
   selector: 'core-picture-banner',
-  imports: [MediaImage],
+  imports: [MediaImage, SharedPicture, SharedTitle],
   template: `
     <header [style.background]="backdrop()">
       <div class="words">
         @if (heading()) {
-          <h1>{{ heading() }}</h1>
+          <h1 [interactionSharedTitle]="shared()">{{ heading() }}</h1>
         }
         @if (text()) {
           <p>{{ text() }}</p>
@@ -30,6 +38,8 @@ import { MediaImage } from '../media-image/media-image';
           quick
           priority
           ratio="auto"
+          [interactionSharedPicture]="shared()"
+          [sharedCutOut]="picture.isCutOut"
           [picture]="picture"
           [sizes]="{ phone: '45vw', desktop: '30rem' }"
         />
@@ -43,6 +53,8 @@ export class PictureBanner {
   readonly heading = input<string>();
   readonly text = input<string>();
   readonly picture = input<Picture>();
+  /** Such as `category/demo:4`: its card on another page grows into this. */
+  readonly shared = input<string>();
 
   protected readonly backdrop = computed(() => {
     const picture = this.picture();

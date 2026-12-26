@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Hiring } from '@marketplace/company-site/applications/data-access';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { KindLabel } from '@marketplace/core/kinds/ui';
@@ -74,7 +75,7 @@ export class VacanciesPage {
     sort: '-publishedAt',
     filters: ['status', 'team'],
   });
-  protected readonly jobs = this.hiring.jobs(this.address.request);
+  protected readonly jobs = keepShowing(this.hiring.jobs(this.address.request));
   protected readonly moving = new Attempt();
   protected readonly canChange = inject(Permissions).can(
     'company-site.applications.manage',

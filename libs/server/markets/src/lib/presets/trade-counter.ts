@@ -94,7 +94,7 @@ export const tradeCounter: Preset = {
       'adding-to-the-bag': 'count-on-the-button',
       'moving-a-carousel': 'arrows',
       'appearing-on-screen': 'nothing',
-      'changing-page': 'nothing',
+      'changing-page': 'fade',
       searching: 'on-enter',
       scrolling: 'normal',
       waiting: 'spinner',

@@ -72,17 +72,19 @@ button {
   background: var(--color-background);
   color: var(--color-text);
   box-shadow: var(--shadow);
+  transform-origin: 0 0;
   transition:
     opacity var(--motion),
-    translate var(--motion);
+    scale var(--motion) var(--ease-out, ease-out);
 
   @starting-style {
     opacity: 0;
-    translate: 0 calc(var(--space) * -1);
+    scale: 0.9;
   }
 
   &.end {
     position-area: block-end span-inline-start;
+    transform-origin: 100% 0;
   }
 }
 

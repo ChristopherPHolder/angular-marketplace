@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { KindCollection, KindWays } from '@marketplace/core/kinds/ui';
@@ -84,10 +85,9 @@ export class KindListPage {
     always: this.open.page.always,
     ...(this.asCards && { pageSize: 24 }),
   });
-  protected readonly list = listsOf(
-    this.store,
-    this.open.page.all,
-  )(this.address.request);
+  protected readonly list = keepShowing(
+    listsOf(this.store, this.open.page.all)(this.address.request),
+  );
   /** In the language of the market, for texts with their name in it. */
   protected readonly things = computed(() => ({
     things: this.texts.inSentence(this.kind.labelMany),

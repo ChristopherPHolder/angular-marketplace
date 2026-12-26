@@ -30,7 +30,7 @@ import {
       tabindex="0"
       role="group"
       interactionViewing
-      [interactionSharedPicture]="listingId()"
+      [interactionSharedPicture]="listingId() && 'listing/' + listingId()"
       [attr.aria-label]="picture().alt"
       (opened)="opened.emit()"
     >

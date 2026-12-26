@@ -9,6 +9,10 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Card, CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
+import {
+  SharedPicture,
+  SharedTitle,
+} from '@marketplace/interactions/changing-page';
 import { KindHighlight } from '../kind-highlight/kind-highlight';
 import { KindLabel } from '../kind-label/kind-label';
 import { KindMark } from '../kind-mark/kind-mark';
@@ -26,6 +30,8 @@ import { KindValuePipe } from '../kind-value-pipe';
     KindMark,
     KindValuePipe,
     MarketLink,
+    SharedPicture,
+    SharedTitle,
     TextPipe,
   ],
   templateUrl: './kind-card.html',
@@ -39,6 +45,10 @@ export class KindCard<T extends Thing> {
   readonly link = input<string>();
 
   protected readonly kind = computed(() => this.views().kind);
+  /** Its picture and name grow into the page about it, where the market wants that. */
+  protected readonly shared = computed(
+    () => this.link() && `${this.kind().name}/${this.one().id}`,
+  );
   protected readonly picture = computed(() =>
     firstPicture(this.one(), fieldNamed(this.kind(), this.kind().look.image)),
   );

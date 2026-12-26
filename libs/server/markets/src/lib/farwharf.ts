@@ -66,7 +66,6 @@ export const farwharf: MarketDefinition = {
     frameOptions: { width: 'wide', footer: 'dark' },
     interactions: {
       'opening-a-listing': 'go-to-the-page',
-      'changing-page': 'picture-grows-into-the-next-page',
       'adding-to-the-bag': 'fly-to-the-bag',
     },
     texts: {

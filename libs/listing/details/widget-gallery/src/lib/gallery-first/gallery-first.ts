@@ -13,7 +13,7 @@ import { SharedPicture } from '@marketplace/interactions/changing-page';
   template: `<core-media-image
     priority
     quick
-    [interactionSharedPicture]="listingId()"
+    [interactionSharedPicture]="'listing/' + listingId()"
     [picture]="picture()"
     [ratio]="ratio()"
     [sizes]="{ phone: '100vw', desktop: '50vw' }"
@@ -25,6 +25,13 @@ import { SharedPicture } from '@marketplace/interactions/changing-page';
     }
     core-media-image {
       border-radius: var(--radius-card, var(--radius));
+    }
+    /* As high as the small pictures, which come below it. */
+    @container (width < 36rem) {
+      :host::after {
+        block-size: calc(4.5rem + 4px);
+        content: '';
+      }
     }
     @container (width >= 36rem) {
       :host {

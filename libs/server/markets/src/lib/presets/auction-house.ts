@@ -90,7 +90,7 @@ export const auctionHouse: Preset = {
       'applying-filters': 'at-once',
       'moving-a-carousel': 'thumbnails',
       'appearing-on-screen': 'fade',
-      'changing-page': 'fade',
+      'changing-page': 'picture-grows-into-the-next-page',
       'viewing-images': 'lightbox',
       searching: 'on-enter',
       scrolling: 'normal',

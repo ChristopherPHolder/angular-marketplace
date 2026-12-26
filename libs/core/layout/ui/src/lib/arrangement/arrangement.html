@@ -18,6 +18,7 @@
   </ds-swiper>
 } @else {
   <ul
+    [coreMovingList]="one.coreEachOf()"
     [attr.aria-label]="label()"
     [class]="like()"
     [class.small]="small()"

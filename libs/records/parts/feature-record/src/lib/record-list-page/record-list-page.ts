@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import {
@@ -68,8 +69,8 @@ export class RecordListPage {
     sort: this.kind.sort,
     filters: this.kind.statuses ? ['status'] : [],
   });
-  protected readonly list = inject(this.route.kind.loader).list(
-    this.address.request,
+  protected readonly list = keepShowing(
+    inject(this.route.kind.loader).list(this.address.request),
   );
   protected readonly orders = [{ value: this.kind.sort, label: 'Usual order' }];
   protected readonly fields = this.kind.statuses && [

@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -71,7 +72,7 @@ export class HallsPage {
     filters: ['status', 'capacity'],
     pageSize: 12,
   });
-  protected readonly list = this.store.list(this.address.request);
+  protected readonly list = keepShowing(this.store.list(this.address.request));
   private readonly events = this.store.upcoming();
   /** What is on next in each hall. The first one found is the next one. */
   protected readonly next = computed(() => {

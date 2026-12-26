@@ -111,7 +111,7 @@ export const denseMarketplace: Preset = {
       'applying-filters': 'at-once',
       'moving-a-carousel': 'arrows',
       'appearing-on-screen': 'nothing',
-      'changing-page': 'nothing',
+      'changing-page': 'picture-grows-into-the-next-page',
       searching: 'as-you-type',
       scrolling: 'normal',
       waiting: 'skeleton',

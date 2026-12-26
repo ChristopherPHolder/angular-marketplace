@@ -27,6 +27,7 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { Image } from '@marketplace/design-system/image';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import { SharedPicture } from '@marketplace/interactions/changing-page';
 import { KindFacts } from '../kind-facts/kind-facts';
 import { KindStory } from '../kind-story/kind-story';
 import { findsOf, injectOpenPage, listsOf, viewsOf } from '../open-page';
@@ -53,6 +54,7 @@ import { DetailPage } from '../pages';
     NgComponentOutlet,
     PageLayout,
     RecordHeading,
+    SharedPicture,
     Slot,
     TextPipe,
     ThingsPipe,

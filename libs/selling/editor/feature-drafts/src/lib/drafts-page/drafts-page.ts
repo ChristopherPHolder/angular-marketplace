@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
@@ -48,7 +49,9 @@ export class DraftsPage {
   private readonly market = inject(MarketStore);
 
   protected readonly address = injectListAddress({ sort: '-publishedAt' });
-  protected readonly list = this.store.drafts(() => this.address.request());
+  protected readonly list = keepShowing(
+    this.store.drafts(() => this.address.request()),
+  );
   protected readonly drafts = computed(() => {
     const { catalog } = this.market.configuration();
     return (this.list.hasValue() ? this.list.value().items : []).map(

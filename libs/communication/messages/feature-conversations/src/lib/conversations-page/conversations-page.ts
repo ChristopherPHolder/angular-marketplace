@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MessagesStore } from '@marketplace/communication/messages/data-access';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { KindWays } from '@marketplace/core/kinds/ui';
@@ -75,7 +76,7 @@ export class ConversationsPage {
     sort: '-lastMessageAt',
     filters: ['status', 'kind'],
   });
-  protected readonly list = this.store.list(this.address.request);
+  protected readonly list = keepShowing(this.store.list(this.address.request));
   protected readonly orders = ORDERS;
   protected readonly fields = FILTERS;
 

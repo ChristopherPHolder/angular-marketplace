@@ -114,6 +114,15 @@ button {
   box-shadow: var(--shadow);
   color: inherit;
   overscroll-behavior: contain;
+  transform-origin: 50% 0;
+  transition:
+    opacity var(--motion),
+    scale var(--motion) var(--ease-out, ease-out);
+
+  @starting-style {
+    opacity: 0;
+    scale: 1 0.9;
+  }
 
   &:popover-open {
     position: fixed;

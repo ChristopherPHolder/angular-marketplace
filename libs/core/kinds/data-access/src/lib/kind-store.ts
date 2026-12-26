@@ -93,6 +93,7 @@ export abstract class KindStore<
     const moved = await this.repository.change(one.id, {
       status,
     } as unknown as Partial<Draft>);
+    this.loader.remember([moved]);
     this.tell(status, moved);
     this.refresh();
     return moved;
@@ -100,6 +101,7 @@ export abstract class KindStore<
 
   async add(draft: Draft): Promise<T> {
     const created = await this.repository.create(draft);
+    this.loader.remember([created]);
     this.tell('create', created);
     this.refresh();
     return created;
@@ -107,6 +109,7 @@ export abstract class KindStore<
 
   async change(id: string, changes: Partial<Draft>): Promise<T> {
     const changed = await this.repository.change(id, changes);
+    this.loader.remember([changed]);
     this.refresh();
     return changed;
   }

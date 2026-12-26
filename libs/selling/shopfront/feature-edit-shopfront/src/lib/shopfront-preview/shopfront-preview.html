@@ -20,7 +20,7 @@
         <p class="muted">{{ shown().city }}</p>
       </div>
     </div>
-    <entity-seller-highlight [seller]="shown()" />
+    <core-kind-highlight [views]="sellerViews" [one]="shown()" />
     @if (shown().about; as about) {
       <p>{{ about }}</p>
     }

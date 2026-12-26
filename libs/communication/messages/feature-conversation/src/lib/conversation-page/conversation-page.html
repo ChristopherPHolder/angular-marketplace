@@ -8,6 +8,7 @@
     <ng-template coreSlot="summary">
       <core-record-heading
         [heading]="shown.subject"
+        [shared]="'conversation/' + shown.id"
         back="communication/messages"
         backLabel="Conversations"
       >

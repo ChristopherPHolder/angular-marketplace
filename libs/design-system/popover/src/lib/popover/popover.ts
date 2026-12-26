@@ -132,6 +132,9 @@ export class Popover {
         isRightToLeft: window.getComputedStyle(trigger).direction === 'rtl',
       },
     );
+    const { left: from, top: over, width } = trigger.getBoundingClientRect();
+    const corner = `${from + width / 2 - left}px ${over > top ? '100%' : '0'}`;
+    panel.style.setProperty('--opens-from', corner);
     panel.style.left = `${left}px`;
     panel.style.top = `${top}px`;
     panel.style.maxBlockSize = `${maxHeight}px`;

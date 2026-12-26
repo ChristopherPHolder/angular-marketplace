@@ -238,7 +238,10 @@ describe(BuyBoxWidget, () => {
 @Component({
   selector: 'purchase-page',
   imports: [BagTarget, BuyBoxWidget, SharedPicture],
-  template: `<img interactionSharedPicture="demo:1" alt="Side of the bike" />
+  template: `<img
+      interactionSharedPicture="listing/demo:1"
+      alt="Side of the bike"
+    />
     <span interactionBagTarget>Bag</span>
     <purchase-buy-box-widget />`,
 })

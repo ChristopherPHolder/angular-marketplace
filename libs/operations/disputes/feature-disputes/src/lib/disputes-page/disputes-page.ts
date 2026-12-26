@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { KindLabel } from '@marketplace/core/kinds/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import {
@@ -90,7 +91,9 @@ export class DisputesPage {
     sort: 'answerBy',
     filters: ['status', 'reason', 'answerBy'],
   });
-  protected readonly claims = this.store.list(() => this.address.request());
+  protected readonly claims = keepShowing(
+    this.store.list(() => this.address.request()),
+  );
   protected readonly rows = computed(() =>
     this.claims.hasValue() ? this.claims.value().items : [],
   );

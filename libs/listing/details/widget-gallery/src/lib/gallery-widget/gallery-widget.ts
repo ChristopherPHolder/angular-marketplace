@@ -10,7 +10,7 @@ import {
   asVariant,
   chosenVariant,
 } from '@marketplace/entities/listing/model';
-import { SharedPictures } from '@marketplace/interactions/changing-page';
+import { SharedParts } from '@marketplace/interactions/changing-page';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { GalleryFirst } from '../gallery-first/gallery-first';
 import { GalleryFullBleed } from '../gallery-full-bleed/gallery-full-bleed';
@@ -49,7 +49,7 @@ export class GalleryWidget {
   protected readonly options = readGalleryOptions(this.widget.options);
   protected readonly listing = this.store.one(() => this.listingId);
   /** The rest of the gallery comes once the picture from the card has landed. */
-  protected readonly pictureMoves = inject(SharedPictures).isMoving;
+  protected readonly pictureMoves = inject(SharedParts).isMoving;
   protected readonly isOpen = signal(false);
   protected readonly index = signal(0);
   /** What somebody chose comes first. */
