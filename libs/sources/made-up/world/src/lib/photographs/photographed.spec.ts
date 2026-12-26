@@ -7,6 +7,7 @@ import { draw } from '../artwork';
 import { makeWorld } from '../world';
 import { photographedOf } from './photographed';
 import { placePictures } from './places';
+import { sizeOf } from './sizes';
 
 const PUBLIC = join(process.cwd(), 'apps/marketplace/public');
 const TYPES = [
@@ -119,6 +120,12 @@ describe(photographedOf, () => {
       expect(['Seating', 'Tables', 'Desks']).toContain(thing?.kind);
       expect(price?.amount).toBeDefined();
     }
+  });
+
+  it('knows how large each piece of furniture is', () => {
+    const unknown = photographedOf('furniture').filter((one) => !sizeOf(one));
+
+    expect(unknown.map(({ name }) => name.en)).toEqual([]);
   });
 
   it('looks for a workshop that fits what is done there', () => {

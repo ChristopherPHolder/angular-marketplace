@@ -40,7 +40,7 @@ const everyday = (
 });
 
 const WARRANTY = attribute('warranty', 'Warranty', 'duration', {
-  unit: 'years',
+  unit: 'year',
 });
 const WORKS = attribute('works', 'Works', 'yes-or-no', { filter: 'yes-no' });
 const HEIGHT = attribute('height', 'Height', 'measurement', { unit: 'cm' });

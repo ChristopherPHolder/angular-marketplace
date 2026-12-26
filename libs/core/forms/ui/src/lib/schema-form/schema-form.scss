@@ -37,8 +37,17 @@ form {
   }
 }
 
-.submit {
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-self: var(--form-submit, start);
+  gap: calc(var(--space, 4px) * 2);
+}
+
+.submit {
+  // Only grows where the row is wider than it.
+  flex: auto;
   min-block-size: 44px;
   padding-inline: calc(var(--space, 4px) * 6);
   border: 0;

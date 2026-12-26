@@ -24,9 +24,14 @@
             @for (column of table().columns; track column.name) {
               @let text = line[$index] | cell: column;
               @if ($first) {
-                <th scope="row">{{ text }}</th>
+                <th scope="row" [class.short]="column.type !== 'text'">
+                  {{ text }}
+                </th>
               } @else {
-                <td [attr.data-numeric]="column.type === 'number' ? '' : null">
+                <td
+                  [class.short]="column.type !== 'text'"
+                  [attr.data-numeric]="column.type === 'number' ? '' : null"
+                >
                   {{ text }}
                 </td>
               }
