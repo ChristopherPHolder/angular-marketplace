@@ -4,7 +4,7 @@ What the app doesn't do, or not well. Whole features that wait are in [Later](la
 
 ## Kept only in memory
 
-Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pricing rules, shipping profiles, fraud decisions and closed accounts. See [adopting](adopting.md#storage).
+Even with `DATA_FILE`, the server forgets what the stand-ins of outside systems keep, and how often pages were looked at. See [adopting](adopting.md#storage).
 
 ## Between areas
 

@@ -4,7 +4,7 @@ import { SourceError } from '@marketplace/core/sources/util';
 import { Unavailable } from '@marketplace/server/http';
 import {
   AreaMarket,
-  forEachMarket,
+  keptForEachMarket,
   lookAfterMarkets,
 } from '@marketplace/server/plugins';
 import { Visitor, can } from '@marketplace/server/session';
@@ -23,7 +23,7 @@ interface RulesOfShop {
   readonly personId: string;
 }
 
-/** In memory. A client keeps them where its sellers are. */
+/** What each shop set up, and it stays so after a restart. */
 export class PricingRules extends Context.Service<
   PricingRules,
   {
@@ -49,8 +49,8 @@ export class PricingRules extends Context.Service<
   static readonly layer = Layer.effect(
     PricingRules,
     Effect.gen(function* () {
-      const shopsIn = yield* forEachMarket(() =>
-        Effect.sync(() => new Map<string, RulesOfShop>()),
+      const shopsIn = yield* keptForEachMarket<RulesOfShop>(
+        'selling/pricing-rules',
       );
       return PricingRules.of({
         of: (market, sellerId) =>
@@ -65,9 +65,8 @@ export class PricingRules extends Context.Service<
           ),
         applyAll: Effect.fn('PricingRules.applyAll')(function* (market) {
           let changed = 0;
-          for (const [sellerId, { rules, personId }] of yield* shopsIn(
-            market,
-          )) {
+          const shops = yield* shopsIn(market);
+          for (const [sellerId, { rules, personId }] of shops.entries()) {
             if (!rules.some(({ active }) => active)) continue;
             const person = yield* market.people.find(personId);
             // They left, or somebody else decides about prices by now.

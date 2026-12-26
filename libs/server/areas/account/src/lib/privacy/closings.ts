@@ -9,16 +9,13 @@ import { SourceError } from '@marketplace/core/sources/util';
 import { Unavailable } from '@marketplace/server/http';
 import {
   AreaMarket,
-  forEachMarket,
+  keptForEachMarket,
   lookAfterMarkets,
 } from '@marketplace/server/plugins';
 
 type Asked = Closing & ClosingRequest;
 
-/**
- * Accounts that are going to close, by market and person. In memory, like
- * everything the demo keeps.
- */
+/** Accounts that are going to close, by market and person. */
 export class Closings extends Context.Service<
   Closings,
   {
@@ -45,9 +42,7 @@ export class Closings extends Context.Service<
   static readonly layer = Layer.effect(
     Closings,
     Effect.gen(function* () {
-      const askedIn = yield* forEachMarket(() =>
-        Effect.sync(() => new Map<string, Asked>()),
-      );
+      const askedIn = yield* keptForEachMarket<Asked>('account/closings');
       return Closings.of({
         of: (market, personId) =>
           Effect.map(askedIn(market), (all) => datesOf(all.get(personId))),
@@ -59,11 +54,11 @@ export class Closings extends Context.Service<
           return closing;
         }),
         takeBack: (market, personId) =>
-          Effect.map(askedIn(market), (all) => void all.delete(personId)),
+          Effect.map(askedIn(market), (all) => all.delete(personId)),
         closeDue: Effect.fn('Closings.closeDue')(function* (market) {
           const all = yield* askedIn(market);
           const now = yield* DateTime.nowAsDate;
-          for (const [personId, closing] of all) {
+          for (const [personId, closing] of all.entries()) {
             if (!isDue(closing, now)) continue;
             // It is what they asked for, so the history has it from them.
             const user = yield* market.people.find(personId);

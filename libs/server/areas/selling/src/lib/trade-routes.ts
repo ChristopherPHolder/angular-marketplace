@@ -19,7 +19,7 @@ import {
   CurrentAreaMarket,
   InAreaMarket,
   areaPath,
-  forEachMarket,
+  keptForEachMarket,
   inMarket,
 } from '@marketplace/server/plugins';
 import {
@@ -138,9 +138,8 @@ const handlers = HttpApiBuilder.group(
   'trade',
   Effect.fnUntraced(function* (all) {
     const rules = yield* PricingRules;
-    // In memory. A client keeps them where its sellers are.
-    const profilesIn = yield* forEachMarket(() =>
-      Effect.sync(() => new Map<string, readonly ShippingProfile[]>()),
+    const profilesIn = yield* keptForEachMarket<readonly ShippingProfile[]>(
+      'selling/shipping-profiles',
     );
     // Whoever presses twice must not send the money twice.
     const oneAtATime = yield* Semaphore.make(1);
