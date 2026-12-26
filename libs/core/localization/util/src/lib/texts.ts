@@ -21,12 +21,21 @@ export class Texts {
 
   /** @param english the text in the code, which is also the key a market replaces it by */
   text(english: string, values?: TextValues): string {
+    const said = this.forOne(english, values) ?? this.find(english) ?? english;
+    return fillIn(said, values);
+  }
+
+  /** `{count} days` is looked up as `1 days` when there is one, as only some texts differ then. */
+  private forOne(english: string, values: TextValues = {}): string | undefined {
+    const ones = Object.entries(values).filter(([, value]) => value === 1);
+    const written = fillIn(english, Object.fromEntries(ones));
+    return written === english ? undefined : this.find(written);
+  }
+
+  private find(english: string): string | undefined {
     this.sent.use(english);
     const { texts, language } = this.market.configuration();
-    return fillIn(
-      texts[english] ?? this.latecomers()?.[language]?.[english] ?? english,
-      values,
-    );
+    return texts[english] ?? this.latecomers()?.[language]?.[english];
   }
 
   /** Adds what the server left out of a page. What a market says already stays. */
@@ -113,6 +122,8 @@ export class Texts {
     if (unit === '%') {
       return this.number(value, { style: 'unit', unit: 'percent' });
     }
+    const one = value === 1 && unit ? this.find(`1 ${unit}`) : undefined;
+    if (one) return one;
     const written = this.number(value);
     return unit ? `${written} ${this.text(unit)}` : written;
   }

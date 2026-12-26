@@ -21,6 +21,20 @@ describe(Texts, () => {
     expect(createTexts({}).text('{count} left', { count: 3 })).toBe('3 left');
   });
 
+  it('says it differently when there is only one', () => {
+    const left = '{days} days and {hours} hours left';
+    const texts = createTexts({
+      texts: { '1 days': '1 day', '1 days and {hours} hours left': 'Hurry' },
+    });
+
+    expect(texts.text('{count} days', { count: 1 })).toBe('1 day');
+    expect(texts.text('{count} days', { count: 2 })).toBe('2 days');
+    expect(texts.text('{count} left', { count: 1 })).toBe('1 left');
+    expect(texts.text(left, { days: 1, hours: 5 })).toBe('Hurry');
+    expect(texts.text(left, { days: 5, hours: 1 })).toMatch(/^5 days/);
+    expect(texts.amount(1, 'days')).toBe('1 day');
+  });
+
   it('writes prices the way the market does', () => {
     const texts = createTexts({ language: 'de' });
 
