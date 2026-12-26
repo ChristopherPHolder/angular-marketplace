@@ -1,4 +1,3 @@
-import { USER_VIEWS } from '@marketplace/entities/user/ui';
 import { pagesOf } from '@marketplace/core/kinds/feature';
 import { CustomersStore } from '@marketplace/insights/customers/data-access';
 
@@ -7,22 +6,12 @@ export const routes = pagesOf(
   { domain: 'insights/customers', access: 'permission', store: CustomersStore },
   [
     {
-      page: 'list',
+      page: 'own',
       name: 'customers',
       title: 'Customers',
-      intro: 'Who bought from you.',
-      views: USER_VIEWS,
-      all: 'users',
-      always: { role: 'member' },
-    },
-    {
-      page: 'list',
-      name: 'repeat-buyers',
-      title: 'Repeat buyers',
-      intro: 'They came back. Say thank you.',
-      views: USER_VIEWS,
-      all: 'users',
-      always: { role: 'member' },
+      load: async () =>
+        (await import('@marketplace/insights/customers/feature-customers'))
+          .CustomersPage,
     },
   ],
 );

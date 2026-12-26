@@ -16,6 +16,7 @@ export const insights: Words = {
   'Average place in results': 'Puesto medio en los resultados',
   'Be seen more often': 'Que te vean más',
   Bought: 'Comprado',
+  'Bought last first': 'Primero la última compra',
   Buyers: 'Compradores',
   'By category': 'Por categoría',
   'By country': 'Por país',
@@ -25,6 +26,7 @@ export const insights: Words = {
   'By place': 'Por lugar',
   'By source': 'Por origen',
   'Came back': 'Volvieron',
+  'Came most often first': 'Primero quien más compró',
   'Choose “Without results” to see them. If you have something like it, put these words into its title.':
     'Elige «Sin resultados» para verlas. Si tienes algo parecido, pon estas palabras en su título.',
   'Clicks from search': 'Clics desde la búsqueda',
@@ -72,9 +74,12 @@ export const insights: Words = {
   'Listing visibility': 'Visibilidad de los anuncios',
   'Listings with six pictures or more are opened twice as often.':
     'Los anuncios con seis fotos o más se abren el doble de veces.',
+  'Money from those who came back': 'Ingresos de quienes volvieron',
   'No numbers yet': 'Todavía no hay cifras',
+  'Nobody fits': 'Nadie encaja',
   'Nobody has bought anything on these days':
     'Nadie ha comprado nada en estos días',
+  'Nobody has bought from you yet': 'Nadie te ha comprado todavía',
   'Nobody has found you by searching yet':
     'Nadie te ha encontrado todavía buscando',
   'Nothing changed much': 'Apenas ha cambiado nada',
@@ -85,6 +90,7 @@ export const insights: Words = {
   Numbers: 'Cifras',
   'On my phone': 'En mi móvil',
   'Orders from ads': 'Pedidos por anuncios',
+  'Orders of {name}': 'Pedidos de {name}',
   'Orders per 100 views': 'Pedidos por cada 100 visitas',
   'Paid back': 'Devuelto',
   'People read the first five words of a title. Colours and praise can wait.':
@@ -92,9 +98,9 @@ export const insights: Words = {
   'Price against others': 'Precio frente a otros',
   'Price position': 'Tus precios frente a otros',
   'Put in a bag': 'Puesto en la cesta',
+  'Quiet lately': 'Hace tiempo que no compran',
   'Quite sure for two weeks, a good guess for six. Weather and holidays are in it.':
     'Bastante seguros para dos semanas, una buena estimación para seis. Cuenta con el tiempo y los festivos.',
-  'Repeat buyers': 'Clientes que repiten',
   Revenue: 'Ingresos',
   'Revenue by listing': 'Ingresos por anuncio',
   Rows: 'Filas',
@@ -103,6 +109,7 @@ export const insights: Words = {
   'Say what sending costs in the listing itself. Every second buyer who leaves here had just seen it for the first time.':
     'Di en el anuncio cuánto cuesta el envío. La mitad de quienes se van aquí acababa de verlo por primera vez.',
   'Scheduled exports': 'Exportaciones programadas',
+  'Search by name': 'Buscar por nombre',
   'Search term': 'Término',
   'Search terms': 'Términos de búsqueda',
   Searches: 'Búsquedas',
@@ -115,14 +122,15 @@ export const insights: Words = {
   Shared: 'Compartido',
   'Show it from every side': 'Enséñalo por todos los lados',
   'Something changed': 'Algo ha cambiado',
+  'Spent most first': 'Primero quien más gastó',
   'Spent on ads': 'Gastado en anuncios',
+  'Spent on average': 'Gasto medio',
   Step: 'Paso',
   'Step by step': 'Paso a paso',
   'Tell me': 'Avísame',
   'Tell us which number matters, and when to speak up.':
     'Dinos qué cifra importa y cuándo avisarte.',
   'There is room to grow': 'Hay margen para crecer',
-  'They came back. Say thank you.': 'Han vuelto. Dales las gracias.',
   'Times shown': 'Veces mostrado',
   'To be seen more': 'Para que te vean más',
   'Traffic sources': 'De dónde vienen las visitas',
@@ -135,6 +143,7 @@ export const insights: Words = {
   'We couldn’t count this': 'No pudimos contarlo',
   'We couldn’t load the numbers': 'No pudimos cargar las cifras',
   'We couldn’t load the people': 'No pudimos cargar las personas',
+  'We couldn’t load your customers': 'No hemos podido cargar tus clientes',
   'We watch your numbers, so you don’t have to.':
     'Vigilamos tus cifras para que no tengas que hacerlo tú.',
   'What changed most': 'Lo que más ha cambiado',
@@ -148,6 +157,7 @@ export const insights: Words = {
     'Lo que se buscará en las próximas semanas.',
   'What sells best': 'Lo que más se vende',
   'What sold best': 'Lo más vendido',
+  'What they bought': 'Lo que compró',
   'What you sold, and what went back.':
     'Lo que has vendido y lo que se ha devuelto.',
   'What your ads bring in': 'Lo que aportan tus anuncios de pago',
@@ -163,9 +173,12 @@ export const insights: Words = {
   'Which number': 'Qué cifra',
   'Who bought from you.': 'Quién te ha comprado.',
   'Who saves, asks and comes back.': 'Quién guarda, pregunta y vuelve.',
+  'Whoever buys something shows up here, with everything they bought.':
+    'Quien compre algo aparecerá aquí, con todo lo que compró.',
   'Whoever filters by size only finds you when you say the size.':
     'Quien filtra por tamaño solo te encuentra si indicas el tamaño.',
   'Words nobody found anything for': 'Palabras con las que nadie encontró nada',
+  'Write to {name}': 'Escribir a {name}',
   'You are doing very well': 'Lo estás haciendo muy bien',
   'You are on a good way': 'Vas por buen camino',
   'You earned {amount}, as much as in the same time before.':

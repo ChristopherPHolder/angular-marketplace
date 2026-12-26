@@ -14,7 +14,9 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `conversion/feature-shell`: Understand how visible you are and what sells (conversion). The routes.
 - `conversion/widget-conversion-chart`: Understand how visible you are and what sells (conversion). The "conversion chart" widget.
 - `customers/data-access`: Understand how visible you are and what sells (customers). Loads, keeps and changes it.
+- `customers/feature-customers`: Understand how visible you are and what sells (customers). The "customers" page.
 - `customers/feature-shell`: Understand how visible you are and what sells (customers). The routes.
+- `customers/util`: Understand how visible you are and what sells (customers). Types and plain functions.
 - `customers/widget-buyer-map`: Understand how visible you are and what sells (customers). The "buyer map" widget.
 - `engagement/data-access`: Understand how visible you are and what sells (engagement). Loads, keeps and changes it.
 - `engagement/feature-shell`: Understand how visible you are and what sells (engagement). The routes.

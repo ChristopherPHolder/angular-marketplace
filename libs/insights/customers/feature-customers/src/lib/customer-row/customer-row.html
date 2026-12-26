@@ -1,0 +1,57 @@
+@let one = customer();
+<ds-avatar aria-hidden="true" [name]="one.name" />
+<div class="who">
+  <h2>
+    {{ one.name }}
+    @if (one.orders > 1) {
+      <ds-badge tone="success">{{ 'Came back' | text }}</ds-badge>
+    }
+  </h2>
+  <p>
+    {{
+      (one.orders === 1 ? '1 order' : '{count} orders')
+        | text: { count: one.orders }
+    }},
+    <time [attr.datetime]="one.lastAt" [title]="one.lastAt | date">{{
+      one.lastAt | ago
+    }}</time>
+  </p>
+</div>
+<ul class="bought" role="list" [attr.aria-label]="'What they bought' | text">
+  @for (thing of one.bought; track $index) {
+    <li>
+      <ds-image ratio="1" [alt]="thing.name" [src]="thing.picture?.src" />
+    </li>
+  }
+</ul>
+<p class="spent">
+  <strong>{{ one.spent | amount: 'money' }}</strong>
+  <span class="bar" [style.--share]="share()"></span>
+</p>
+<div class="next">
+  @if (hasSales()) {
+    <a
+      dsButton
+      iconOnly
+      variant="ghost"
+      coreMarketLink="selling/sales"
+      [marketLinkParams]="{ q: one.name }"
+      [attr.aria-label]="'Orders of {name}' | text: { name: one.name }"
+      [title]="'Orders of {name}' | text: { name: one.name }"
+      ><ds-icon name="package"
+    /></a>
+  }
+  @if (canWrite()) {
+    <button
+      dsButton
+      iconOnly
+      variant="ghost"
+      type="button"
+      [attr.aria-label]="'Write to {name}' | text: { name: one.name }"
+      [title]="'Write to {name}' | text: { name: one.name }"
+      (click)="write()"
+    >
+      <ds-icon name="message" />
+    </button>
+  }
+</div>

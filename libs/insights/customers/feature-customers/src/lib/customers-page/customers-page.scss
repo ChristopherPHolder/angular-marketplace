@@ -1,0 +1,64 @@
+.room,
+.people {
+  container-type: inline-size;
+}
+
+.sums {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--space) * 3);
+  margin: 0 0 calc(var(--space) * 8);
+
+  div {
+    padding: calc(var(--space) * 4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+}
+
+dt {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+dd {
+  margin: 0;
+  font: 700 1.5rem / 1.4 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+small {
+  color: var(--color-text-muted);
+  font: 400 1rem var(--font-body);
+}
+
+/* The part of all the money. */
+.share {
+  display: block;
+  block-size: 8px;
+  margin-block-start: var(--space);
+  border-radius: 8px;
+  background: linear-gradient(var(--color-primary) 0 0) left /
+    calc(var(--share) * 100%) 100% no-repeat var(--color-border);
+}
+
+@container (width >= 48rem) {
+  .sums {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2fr);
+  }
+}
+
+ds-segmented-control {
+  margin-block-end: calc(var(--space) * 4);
+}
+
+.people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li + li {
+  border-block-start: 1px solid var(--color-border);
+}

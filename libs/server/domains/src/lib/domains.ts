@@ -721,7 +721,7 @@ export const domains: readonly Domain[] = [
     manage: 'insights.customers.manage',
     isAlwaysOn: false,
     uses: [],
-    pages: ['customers', 'repeat-buyers'],
+    pages: ['customers'],
   },
   {
     module: 'insights/benchmarks',
