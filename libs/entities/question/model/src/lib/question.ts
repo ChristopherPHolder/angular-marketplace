@@ -32,4 +32,7 @@ export type QuestionDraft = Omit<
 > & {
   /** Without it, a new one starts as `open`. */
   readonly status?: QuestionStatus;
+  /** The market counts and dates, nobody fills it in. */
+  readonly helpful?: number;
+  readonly answeredAt?: string;
 };

@@ -132,6 +132,7 @@ export const handrail: MarketDefinition = {
               'listing/details/description',
               'listing/details/specifications',
               'listing/reviews/review-list',
+              'listing/questions/questions-and-answers',
             ]),
           ],
         },

@@ -103,10 +103,8 @@ layer(NodeServices.layer)('checkSeeds', (it) => {
   it.effect('says what can’t be made up without something else', () =>
     Effect.gen(function* () {
       expect(
-        yield* whyNot(
-          check({ kinds: { listing: 'empty', question: 'made-up' } }),
-        ),
-      ).toContain('question: ');
+        yield* whyNot(check({ kinds: { listing: 'empty', offer: 'made-up' } })),
+      ).toContain('offer: ');
     }),
   );
 });

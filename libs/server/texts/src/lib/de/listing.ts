@@ -20,7 +20,9 @@ export const listing: Words = {
   'Answers within hours': 'Antwortet innerhalb von Stunden',
   'Ask for these days': 'Diese Tage anfragen',
   'Ask for this time': 'Diese Zeit anfragen',
+  'Ask something': 'Etwas fragen',
   'Ask the seller': 'Fragen Sie den Anbieter',
+  'Asked before: {count}': 'Schon gefragt: {count}',
   'Asked by buyers, answered by the seller.':
     'Von Käufern gefragt, vom Anbieter beantwortet.',
   Availability: 'Verfügbarkeit',
@@ -47,6 +49,8 @@ export const listing: Words = {
   'Enough for everybody': 'Genug für alle da',
   'Every picture and video, as large as your screen.':
     'Alle Bilder und Videos, so groß wie Ihr Bildschirm.',
+  'Everybody who comes later reads the answer too.':
+    'Alle, die später kommen, lesen die Antwort mit.',
   'Everyone who sells here, with the best rated first.':
     'Alle, die hier anbieten, die besten zuerst.',
   'Fair price': 'Fairer Preis',
@@ -97,6 +101,8 @@ export const listing: Words = {
   'Nobody answered yet': 'Noch keine Antwort',
   'Nobody has added photos yet': 'Es gibt noch keine Fotos',
   'Nobody has asked anything yet': 'Es hat noch niemand etwas gefragt',
+  'Nobody has asked this yet, so go ahead.':
+    'Das hat noch niemand gefragt, also nur zu.',
   'Nobody has inspected this one yet': 'Das wurde noch nicht geprüft',
   'Nobody has reviewed this yet': 'Noch keine Bewertungen',
   Northford: 'Northford',
@@ -110,6 +116,8 @@ export const listing: Words = {
     'Sobald etwas angekommen ist, können Sie hier sagen, wie es ist.',
   'Open a listing to see who sells it':
     'Öffnen Sie ein Angebot, um den Anbieter zu sehen',
+  'Open something you like, and ask its seller.':
+    'Öffnen Sie etwas, das Ihnen gefällt, und fragen Sie dort nach.',
   Owner: 'Besitzer',
   'Papers checked by us': 'Unterlagen von uns geprüft',
   'Photos from buyers': 'Fotos von Käufern',
@@ -122,12 +130,14 @@ export const listing: Words = {
   'Price guide': 'Preisspiegel',
   'Price on request': 'Preis auf Anfrage',
   'Price so far': 'Preis bisher',
+  'Questions about {what}': 'Fragen zu {what}',
   'Questions and answers': 'Fragen und Antworten',
   'Questions and answers are public, so they help the next person too. Don’t write down phone numbers or addresses.':
     'Fragen und Antworten sind öffentlich und helfen auch den Nächsten. Bitte keine Telefonnummern oder Adressen.',
   'Rated 4.5 or better': 'Mit 4,5 oder besser bewertet',
   'Rating: highest first': 'Beste Bewertung zuerst',
   'Rating: lowest first': 'Schlechteste Bewertung zuerst',
+  'Read all questions': 'Alle Fragen lesen',
   'Read all reviews': 'Alle Bewertungen lesen',
   'Read it again': 'Noch einmal lesen',
   'Ready to be sent': 'Versandbereit',
@@ -139,6 +149,7 @@ export const listing: Words = {
     'Sagen Sie in ein, zwei Sätzen, wie es ist',
   'Say it in a few words first': 'Sagen Sie es zuerst in wenigen Worten',
   'Say what it is about': 'Sagen Sie, worum es geht',
+  'Search questions and answers': 'Fragen und Antworten durchsuchen',
   'Seller directory': 'Alle Anbieter',
   'Seller profile': 'Anbieterprofil',
   'Sellers often get more. Save it, and we tell you':
@@ -218,12 +229,15 @@ export const listing: Words = {
   'Well below what others ask for something like it':
     'Deutlich unter dem, was andere für Ähnliches verlangen',
   'What buyers say': 'Was Käufer sagen',
+  'What do you want to know?': 'Was möchten Sie wissen?',
   'What moves a price': 'Was den Preis bewegt',
+  'What others asked': 'Was andere gefragt haben',
   'What people say about {what}': 'Was Menschen über {what} sagen',
   'What should others know?': 'Was sollten andere wissen?',
   'What surprised you, what it is good for, and what you would have liked to know before.':
     'Was Sie überrascht hat, wofür es gut ist und was Sie gern vorher gewusst hätten.',
   'What things like this cost right now.': 'Was Ähnliches gerade kostet.',
+  'What you asked': 'Was Sie gefragt haben',
   'What you wrote': 'Was Sie geschrieben haben',
   'When it is free': 'Wann es frei ist',
   'When you bought it here, everybody can read it at once. Otherwise we read it first.':

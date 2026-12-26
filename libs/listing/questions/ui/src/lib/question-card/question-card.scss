@@ -1,0 +1,73 @@
+:host {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--space) * 2);
+}
+
+h3,
+p,
+blockquote {
+  margin: 0;
+}
+
+h3 {
+  font: 600 1.125rem / 1.3 var(--font-heading);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.who,
+.open {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space) calc(var(--space) * 3);
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+blockquote {
+  display: grid;
+  gap: var(--space);
+  max-inline-size: 65ch;
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+blockquote strong {
+  font-size: 0.875rem;
+}
+
+.arrives {
+  animation: arrive calc(var(--motion) * 2) var(--ease-out);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}
+
+footer:not(:has(*)) {
+  display: none;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--space) * -2);
+  }
+}

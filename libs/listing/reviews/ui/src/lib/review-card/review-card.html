@@ -62,20 +62,12 @@
   </blockquote>
 }
 <footer>
-  @if (canHelp()) {
-    <button
-      type="button"
-      class="helped"
-      [class.pressed]="wasPressed()"
-      [attr.aria-pressed]="hasHelped()"
-      (click)="sayHelped()"
-    >
-      <ds-icon name="thumbs-up" [size]="16" [filled]="hasHelped()" />
-      {{ 'This helped me' | text }}
-      @if (count(); as count) {
-        <span class="count">{{ count }}</span>
-      }
-    </button>
+  @if (!isOwn() && review().status === 'published') {
+    <listing-helped-button
+      kind="review"
+      [of]="review().id"
+      [count]="helpful() ?? review().helpful"
+    />
   }
   <ng-content />
 </footer>

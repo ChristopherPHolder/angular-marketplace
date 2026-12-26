@@ -227,6 +227,12 @@ export const solestead: MarketDefinition = {
             section('stack', ['listing/reviews/review-list']),
             section('stack', [
               {
+                widget: 'listing/questions/questions-and-answers',
+                options: { count: 3 },
+              },
+            ]),
+            section('stack', [
+              {
                 widget: 'discovery/recommendations/similar-listings',
                 options: { card: 'simple' },
               },

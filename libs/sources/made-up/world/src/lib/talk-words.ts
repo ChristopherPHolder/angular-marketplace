@@ -160,6 +160,42 @@ export const TALK_WORDS: Readonly<Record<Topic, TalkWords>> = {
           'Sí, y va incluida.',
         ],
       ],
+      [
+        [
+          'How quickly can you send it?',
+          'Wie schnell können Sie es verschicken?',
+          '¿Cuánto tardas en enviarlo?',
+        ],
+        [
+          'On the next working day, if you order before noon.',
+          'Am nächsten Werktag, wenn Sie vor Mittag bestellen.',
+          'Al siguiente día laborable, si lo pides antes del mediodía.',
+        ],
+      ],
+      [
+        [
+          'What if I don’t like it once it is here?',
+          'Was ist, wenn es mir doch nicht gefällt?',
+          '¿Y si al recibirlo no me gusta?',
+        ],
+        [
+          'Send it back within fourteen days, the way it came.',
+          'Schicken Sie es innerhalb von vierzehn Tagen so zurück, wie es kam.',
+          'Devuélvelo en catorce días, tal como llegó.',
+        ],
+      ],
+      [
+        [
+          'How will it be packed?',
+          'Wie wird es verpackt?',
+          '¿Cómo lo vas a embalar?',
+        ],
+        [
+          'In a box inside a box, with paper all around it.',
+          'In einem Karton im Karton, mit Papier rundherum.',
+          'En una caja dentro de otra, con papel alrededor.',
+        ],
+      ],
     ],
     reviews: [
       [

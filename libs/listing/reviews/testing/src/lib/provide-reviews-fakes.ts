@@ -68,10 +68,10 @@ export function provideReviewsFakes({
       inject(ReviewRepositoryFake).set(reviews);
       inject(ListingRepositoryFake).set(listings);
       inject(OrderRepositoryFake).set(orders);
-      const area = 'markets/wheels/areas/listing/reviews';
+      const area = 'markets/wheels/areas/listing';
       inject(ApiClientFake)
         .onGet(`${area}/helped`, { ids: [] })
-        .onGet(`${area}/summary`, ({ params: { listingId } }) =>
+        .onGet(`${area}/reviews/summary`, ({ params: { listingId } }) =>
           summaryOf(
             reviews.filter(
               (one) =>

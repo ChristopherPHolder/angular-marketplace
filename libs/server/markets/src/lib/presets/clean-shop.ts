@@ -72,6 +72,7 @@ export const cleanShop: Preset = {
               labelled('Description', 'listing/details/description'),
               labelled('Details', 'listing/details/specifications'),
               labelled('Reviews', 'listing/reviews/review-list'),
+              labelled('Questions', 'listing/questions/questions-and-answers'),
             ]),
           ],
           side: [section('stack', ['listing/sellers/seller-card'])],

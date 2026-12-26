@@ -1,7 +1,4 @@
 import type { Book } from '@marketplace/sources/made-up/stand-in';
-import { questionAbout } from '@marketplace/sources/made-up/world';
-
-import { optional } from '@marketplace/sources/made-up/stand-in';
 
 /** What somebody wants to know before they buy. */
 export interface ProductQuestion {
@@ -30,45 +27,38 @@ export type ProductQuestionInput = Omit<
   | 'helpful_votes'
   | 'asked_at'
   | 'answered_at'
->;
+> &
+  Partial<Pick<ProductQuestion, 'helpful_votes' | 'answered_at'>>;
+
+/** What they call the status of ours. */
+export const QUESTION_STATUS_WORDS = {
+  open: 'unanswered',
+  answered: 'answered',
+  hidden: 'unlisted',
+} as const;
 
 /** What is there on the first day. */
-export function firstQuestions({
-  world,
-  chance,
-  at,
-}: Book): readonly ProductQuestion[] {
-  return Array.from({ length: 70 }, (_, index) => index).map((_, index) => {
-    const isAnswered = chance.happens(0.7);
-    const listing = chance.pick(world.listings);
-    const { question, answer } = questionAbout(listing, world.language, chance);
-    const seller = world.sellers.find(({ id }) => id === listing.sellerId);
-    const askedById = world.somebody(chance).id;
-    const listingId = listing.id;
-    const days = chance.between(6, 120);
-    const answeredById = isAnswered ? seller?.userId : undefined;
+export const firstQuestions = ({ world }: Book): readonly ProductQuestion[] =>
+  world.questions.map(({ listing, ...question }, index) => {
+    const { askedById, answeredById } = question;
     return {
       id: `que${index + 1}`,
-      status: isAnswered ? 'answered' : 'unanswered',
-      body: question,
+      status: QUESTION_STATUS_WORDS[question.status],
+      body: question.text,
       asker_ref: askedById,
       asker_name: world.nameOf('user', askedById) ?? '',
-      product_ref: listingId,
-      product_name: world.nameOf('listing', listingId) ?? '',
-      answer: optional(isAnswered ? answer : undefined, (it) => it),
-      answerer_ref: answeredById ? answeredById : null,
+      product_ref: listing.id,
+      product_name: listing.title,
+      answer: question.answer ?? null,
+      answerer_ref: answeredById ?? null,
       answerer_name: answeredById
         ? (world.nameOf('user', answeredById) ?? '')
         : null,
-      helpful_votes: chance.between(0, 30),
-      asked_at: at(-days),
-      answered_at: optional(
-        isAnswered ? at(chance.mostlyLow(0.1, 3) - days) : undefined,
-        (it) => it,
-      ),
+      helpful_votes: question.helpful,
+      asked_at: question.askedAt,
+      answered_at: question.answeredAt ?? null,
     };
   });
-}
 
 /** Fills in what they add themselves when somebody makes one. */
 export function newProductQuestion(
@@ -85,8 +75,20 @@ export function newProductQuestion(
       : null,
     helpful_votes: 0,
     asked_at: at(0),
-    answered_at: null,
+    // Somebody answered it just now.
+    answered_at: input.answer ? at(0) : null,
     ...input,
     id,
   };
 }
+
+/** Nobody had answered when it was asked. */
+export const answererNamed = (
+  question: ProductQuestion,
+  { world }: Book,
+): ProductQuestion => ({
+  ...question,
+  answerer_name: question.answerer_ref
+    ? (world.nameOf('user', question.answerer_ref) ?? question.answerer_ref)
+    : null,
+});

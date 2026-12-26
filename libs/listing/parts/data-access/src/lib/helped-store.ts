@@ -2,11 +2,16 @@ import { Service, computed, inject, resource, signal } from '@angular/core';
 import { ApiClient } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Session } from '@marketplace/core/session/util';
-import { HelpedAnswer, HelpedCount } from '@marketplace/listing/reviews/util';
+import {
+  HelpedAnswer,
+  HelpedCount,
+  HelpedKind,
+  helpedKey,
+} from '@marketplace/listing/parts/util';
 
-/** Which reviews helped whoever is signed in, and how many others. */
+/** Which reviews and answers helped whoever is signed in, and how many others. */
 @Service()
-export class HelpfulReviews {
+export class HelpedStore {
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
   private readonly session = inject(Session);
@@ -23,34 +28,38 @@ export class HelpfulReviews {
   );
   /**
    * Counted again since the list was loaded. The list itself stays as it is, or
-   * a review would jump away from the finger that pressed it.
+   * something would jump away from the finger that pressed it.
    */
   private readonly counted = signal<Readonly<Record<string, number>>>({});
 
-  has(reviewId: string): boolean {
-    return this.ids().has(reviewId);
+  has(kind: HelpedKind, id: string): boolean {
+    return this.ids().has(helpedKey(kind, id));
   }
 
-  countOf({ id, helpful }: { readonly id: string; readonly helpful: number }) {
-    return this.counted()[id] ?? helpful;
+  countOf(
+    kind: HelpedKind,
+    { id, helpful }: { readonly id: string; readonly helpful: number },
+  ): number {
+    return this.counted()[helpedKey(kind, id)] ?? helpful;
   }
 
   /** @param onlySays it stays when they had said so before */
-  async toggle(reviewId: string, onlySays = false): Promise<void> {
+  async toggle(kind: HelpedKind, id: string, onlySays = false): Promise<void> {
     // Whoever just signed in may have said so long ago.
     const { ids } = this.mine.hasValue()
       ? this.mine.value()
       : await this.api.get<HelpedAnswer>(this.path());
+    const key = helpedKey(kind, id);
     const answer = await this.api.put<HelpedCount>(
-      `${this.path()}/${encodeURIComponent(reviewId)}`,
-      { helped: onlySays || !ids.includes(reviewId) },
+      `${this.path()}/${kind}/${encodeURIComponent(id)}`,
+      { helped: onlySays || !ids.includes(key) },
     );
     this.mine.set(answer);
-    this.counted.update((all) => ({ ...all, [reviewId]: answer.helpful }));
+    this.counted.update((all) => ({ ...all, [key]: answer.helpful }));
   }
 
   private path(): string {
     const { market } = this.market.configuration();
-    return `markets/${market}/areas/listing/reviews/helped`;
+    return `markets/${market}/areas/listing/helped`;
   }
 }

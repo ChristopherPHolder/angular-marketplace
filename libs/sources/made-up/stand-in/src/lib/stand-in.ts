@@ -16,6 +16,8 @@ export interface RowKind {
   readonly first: (book: Book) => readonly Row[];
   /** Fills in what they add themselves. Without it, this can only be read. */
   fresh?(input: unknown, id: string, book: Book): Row;
+  /** Adds the names of who came to it with a change. */
+  named?(row: Row, book: Book): Row;
 }
 
 /** What one market has there. */
@@ -141,7 +143,9 @@ export abstract class StandIn implements ProviderStandIn {
     }
     const input = this.unwrap(await request.json());
     if (row) {
-      const changed = { ...row, ...(input as object) };
+      const next = { ...row, ...(input as object) };
+      const changed =
+        kind.named?.(next, shelf.books(resource, this.now())) ?? next;
       rows.set(row.id, changed);
       return Response.json(this.wrap(changed));
     }

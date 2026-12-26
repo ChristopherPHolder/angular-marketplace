@@ -113,7 +113,7 @@
               <li>
                 <listing-review-card
                   [review]="review"
-                  [helpful]="helpful.countOf(review)"
+                  [helpful]="helped.countOf('review', review)"
                   [isOwn]="isOwn(review)"
                   [withListing]="!listingId()"
                 >
