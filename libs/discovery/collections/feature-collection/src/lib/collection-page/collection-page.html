@@ -1,0 +1,77 @@
+<core-page-layout page="discovery/collections/collection" [context]="context()">
+  @if (one.error()) {
+    <ng-template coreSlot="main" use="alone">
+      <core-load-failure [error]="one.error()" (retry)="one.reload()" />
+    </ng-template>
+  } @else {
+    <ng-template coreSlot="summary">
+      <ds-breadcrumb
+        [label]="'You are here' | text"
+        [moreLabel]="'Show the steps in between' | text"
+        [items]="wayHere()"
+      />
+      <core-picture-banner
+        [heading]="collection()?.name"
+        [text]="collection()?.description"
+        [picture]="collection()?.cover"
+      >
+        @if (collection(); as collection) {
+          <dl>
+            <div>
+              <dt>{{ 'Picked by' | text }}</dt>
+              <dd>{{ collection.curator }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'Followers' | text }}</dt>
+              <dd>{{ collection.followers | number }}</dd>
+            </div>
+          </dl>
+        } @else {
+          <ds-loading-state like="heading" [label]="'Loading' | text" />
+        }
+      </core-picture-banner>
+    </ng-template>
+    <ng-template coreSlot="main" use="default">
+      @if (listings.hasValue()) {
+        @let all = listings.value();
+        <div class="bar">
+          <h2>{{ '{count} listings' | text: { count: all.length } }}</h2>
+          <core-actions-menu [params]="context()" />
+        </div>
+        @if (all.length) {
+          <entity-listing-collection
+            [label]="'Listings' | text"
+            link="listing/details"
+            [all]="all"
+          />
+        } @else {
+          <core-list-empty
+            icon="bookmark"
+            heading="Everything in it is gone"
+            hint="Look at what others picked instead."
+          />
+        }
+      } @else if (listings.error()) {
+        <core-error-message
+          message="We couldn’t load the listings"
+          (retry)="listings.reload()"
+        />
+      } @else {
+        <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
+      }
+    </ng-template>
+    <ng-template coreSlot="related" use="default">
+      @if (others().length) {
+        <h2>{{ 'More collections' | text }}</h2>
+        <core-arrangement even small [label]="'More collections' | text">
+          <core-kind-tile
+            [kind]="kind"
+            *coreEach="let other of others()"
+            [one]="other"
+            [link]="'discovery/collections/collection/' + other.id"
+          />
+        </core-arrangement>
+      }
+    </ng-template>
+  }
+</core-page-layout>

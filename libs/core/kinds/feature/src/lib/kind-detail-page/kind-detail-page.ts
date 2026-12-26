@@ -1,5 +1,5 @@
 import { NgComponentOutlet } from '@angular/common';
-import { Component, computed } from '@angular/core';
+import { Component, Signal, computed } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
@@ -115,14 +115,14 @@ export class KindDetailPage {
   protected readonly relatedViews = viewsOf(this.related, this.open.about);
   protected readonly relatedLink = this.open.linkFor(this.relatedViews);
   protected readonly isMoreOfIt = this.relatedViews.kind === this.kind;
-  private readonly around = listsOf(
-    this.store,
-    this.related.all,
-  )(() => ({ pageSize: this.isMoreOfIt ? 5 : 4 }));
-  protected readonly others = computed(() => {
-    const all = this.around.hasValue() ? this.around.value().items : [];
-    return this.isMoreOfIt ? all.filter(({ id }) => id !== this.id()) : all;
-  });
+  /** The field that says which ones belong to it. Without it, some others will do. */
+  protected readonly naming = this.kind.fields.find(
+    ({ to }) => to !== undefined && to === this.relatedViews.kind.name,
+  );
+  private readonly around = this.loadAround();
+  protected readonly others = computed(() =>
+    this.around().filter(({ id }) => !this.isMoreOfIt || id !== this.id()),
+  );
 
   protected readonly steps = computed(() => {
     const one = this.shown();
@@ -165,6 +165,21 @@ export class KindDetailPage {
   ): Promise<void> {
     const one = this.shown();
     if (one) await this.work.run(async () => this.one.set(await does(one)));
+  }
+
+  /** What it names itself, or the first few. */
+  private loadAround(): Signal<readonly Thing[]> {
+    const lists = listsOf(this.store, this.related.all);
+    const { naming } = this;
+    if (naming && lists.some) {
+      const named = lists.some(() => {
+        const one = this.shown();
+        return one && [valueOf(one, naming.name) ?? []].flat().map(String);
+      });
+      return computed(() => (named.hasValue() ? named.value() : []));
+    }
+    const page = lists(() => ({ pageSize: this.isMoreOfIt ? 5 : 4 }));
+    return computed(() => (page.hasValue() ? page.value().items : []));
   }
 
   private pictureIn(field: ReturnType<typeof pictureField>) {

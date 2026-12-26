@@ -84,11 +84,11 @@
         @let more =
           isMoreOfIt
             ? ('More {things}' | text: { things: (kind | things) })
-            : (relatedViews.kind.labelMany | text);
+            : (naming?.label ?? relatedViews.kind.labelMany | text);
         <h2>{{ more }}</h2>
         <core-kind-collection
-          view="tile"
-          even
+          [view]="naming ? 'card' : 'tile'"
+          [even]="!naming"
           [views]="relatedViews"
           [all]="others()"
           [label]="more"

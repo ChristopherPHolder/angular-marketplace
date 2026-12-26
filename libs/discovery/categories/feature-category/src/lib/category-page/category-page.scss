@@ -7,41 +7,6 @@
   min-block-size: calc(var(--space) * 8);
 }
 
-header {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 40%);
-  align-items: center;
-  overflow: clip;
-  block-size: clamp(9rem, 7rem + 9vw, 15rem);
-  border-radius: var(--radius-card, var(--radius));
-  background: var(--color-surface);
-}
-
-.words {
-  padding-inline: clamp(1rem, 4vw, 3rem) calc(var(--space) * 2);
-}
-
-h1 {
-  margin: 0;
-  font: 700 clamp(1.75rem, 1.2rem + 3vw, 3.5rem) / 1.05 var(--font-heading);
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-
-p {
-  max-inline-size: 45ch;
-  margin: calc(var(--space) * 2) 0 0;
-  color: var(--color-text-muted);
-  text-wrap: pretty;
-}
-
-header core-media-image {
-  block-size: 100%;
-  /* Only as tall as the banner, whatever the picture is. */
-  min-block-size: 0;
-}
-
 nav {
   display: flex;
   gap: calc(var(--space) * 2);

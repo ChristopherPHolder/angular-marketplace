@@ -2,8 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
-import { MediaImage } from '@marketplace/core/media/ui';
-import { backdropOf } from '@marketplace/core/media/util';
+import { MediaImage, PictureBanner } from '@marketplace/core/media/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
@@ -37,6 +36,7 @@ import { ListingResults } from '@marketplace/entities/listing/ui';
     MediaImage,
     NumberPipe,
     PageLayout,
+    PictureBanner,
     SearchFilters,
     Slot,
     TextPipe,
@@ -61,10 +61,6 @@ export class CategoryPage {
     this.one.hasValue() ? this.one.value() : undefined,
   );
   protected readonly wayHere = injectWayTo(this.category);
-  protected readonly backdrop = computed(() => {
-    const picture = this.category()?.picture;
-    return picture && backdropOf(picture);
-  });
 
   protected readonly all = this.store.list(() => ({
     sort: 'position',

@@ -27,10 +27,12 @@ export function makeCollections(
   demo: DemoStart,
   chance: Chance,
 ): readonly Collection[] {
+  // Nobody recommends what can't be bought.
+  const live = demo.world.listings.filter(({ status }) => status === 'live');
   return count(60, (number) => {
     const [name, kind] = THEMES[(number - 1) % THEMES.length];
     const place = CITIES[number % CITIES.length].name;
-    const listings = chance.some(demo.world.listings, chance.between(4, 10));
+    const listings = chance.some(live, chance.between(4, 10));
     const { goods, title } = listings[0];
     return {
       id: `demo:${number}`,

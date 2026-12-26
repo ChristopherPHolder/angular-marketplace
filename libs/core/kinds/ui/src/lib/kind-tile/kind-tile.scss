@@ -34,11 +34,11 @@
   color: var(--color-text-muted);
   font-weight: 400;
 }
-/* It stands above its name, so nothing has to fade. */
+/* It stands above its name, also when that takes two lines, so nothing has to fade. */
 :host(.cut-out) {
   core-media-image {
     box-sizing: border-box;
-    padding-block-end: 22%;
+    padding-block-end: max(22%, 5rem);
   }
   .caption {
     padding-block-start: 0;

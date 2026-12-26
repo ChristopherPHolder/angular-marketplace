@@ -11,6 +11,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `categories/widget-category-grid`: Find something worth looking at (categories). The "category grid" widget.
 - `categories/widget-category-menu`: Find something worth looking at (categories). The "category menu" widget.
 - `collections/data-access`: Find something worth looking at (collections). Loads, keeps and changes it.
+- `collections/feature-collection`: Find something worth looking at (collections). The "collection" page.
 - `collections/feature-collection-index`: Find something worth looking at (collections). The "collection index" page.
 - `collections/feature-shell`: Find something worth looking at (collections). The routes.
 - `collections/testing`: Find something worth looking at (collections). Fakes and sample data for tests.

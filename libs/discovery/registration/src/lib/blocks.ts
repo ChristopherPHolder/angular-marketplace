@@ -102,7 +102,7 @@ export const blocks: AreaBlocks = {
       module: 'discovery/collections',
       path: 'discovery/collections/collection',
       about: 'collections',
-      kind: 'details',
+      kind: 'results',
     },
     {
       name: 'discovery/recommendations/picked-for-you',

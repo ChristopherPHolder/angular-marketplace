@@ -1,4 +1,3 @@
-import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 import { pagesOf } from '@marketplace/core/kinds/feature';
 import { CollectionsStore } from '@marketplace/discovery/collections/data-access';
 import { COLLECTION_VIEWS } from '@marketplace/entities/collection/ui';
@@ -24,10 +23,13 @@ export const routes = pagesOf(
         ).CollectionIndexPage,
     },
     {
-      page: 'detail',
+      page: 'own',
       name: 'collection',
       title: 'Collection',
-      related: { views: LISTING_VIEWS, all: 'listings' },
+      needsId: true,
+      load: async () =>
+        (await import('@marketplace/discovery/collections/feature-collection'))
+          .CollectionPage,
     },
   ],
 );

@@ -7,7 +7,11 @@ import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { ErrorReporter } from '@marketplace/core/errors/util';
 import { fillInForm } from '@marketplace/core/forms/testing';
-import { KindLoader, KindStore } from '@marketplace/core/kinds/data-access';
+import {
+  KindLoader,
+  KindStore,
+  moreOf,
+} from '@marketplace/core/kinds/data-access';
 import {
   PLANT_VIEWS,
   Plant,
@@ -33,7 +37,25 @@ class PlantsStore extends KindStore<Plant> {
   protected readonly loader = inject(PlantLoader);
   protected readonly repository = inject(PlantRepositoryFake);
   protected override readonly moves = ['ready', 'sold'] as const;
+  readonly plants = moreOf(PlantLoader);
 }
+
+/** It names a plant that does it good. */
+const BED_VIEWS: typeof PLANT_VIEWS = {
+  ...PLANT_VIEWS,
+  kind: {
+    ...PLANT_VIEWS.kind,
+    fields: [
+      ...PLANT_VIEWS.kind.fields,
+      {
+        name: 'note',
+        label: 'Grows well with',
+        kind: 'reference',
+        to: 'plant',
+      },
+    ],
+  },
+};
 
 const routes = pagesOf(
   {
@@ -51,6 +73,13 @@ const routes = pagesOf(
       intro: 'What grows here.',
     },
     { page: 'detail', name: 'plant', title: 'Plant' },
+    {
+      page: 'detail',
+      name: 'neighbours',
+      title: 'Neighbours',
+      views: BED_VIEWS,
+      related: { views: PLANT_VIEWS, all: 'plants' },
+    },
     {
       page: 'list',
       name: 'all-plants',
@@ -75,6 +104,7 @@ describe(pagesOf, () => {
     expect(routes[0].children?.map(({ path }) => path)).toEqual([
       '',
       'plant/:id',
+      'neighbours/:id',
       'all-plants',
       'add-a-plant',
     ]);
@@ -190,6 +220,21 @@ describe('the shared pages', () => {
     );
 
     await expect.poll(() => plants.all()[0].status).toBe('ready');
+  });
+
+  it('show what one names, instead of any others', async () => {
+    await open('/neighbours/demo:1', [
+      plantMother.build({ id: 'demo:1', name: 'Tomato', note: 'demo:3' }),
+      plantMother.build({ id: 'demo:2', name: 'Fennel' }),
+      plantMother.build({ id: 'demo:3', name: 'Basil' }),
+    ]);
+
+    await screen.findByRole('heading', { name: 'Grows well with' });
+
+    expect(screen.getByRole('link', { name: 'Basil' })).toBeInstanceOf(
+      HTMLElement,
+    );
+    expect(screen.queryByRole('link', { name: 'Fennel' })).toBeNull();
   });
 
   it('show no buttons to people who may only look', async () => {
