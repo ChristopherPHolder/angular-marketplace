@@ -6,7 +6,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { EditorValues } from '@marketplace/selling/editor/util';
 
 /** They have a part of the editor of their own. */
-const ELSEWHERE = ['variants', 'ships-to'];
+const ELSEWHERE = ['variants', 'ships-to', 'ships-free-from'];
 
 /**
  * What this market asks about this kind of thing: grapes and vintage of a wine,

@@ -42,6 +42,7 @@
           />
         }
       }
+      <entity-listing-delivery [listing]="listing.value()!" />
       @if (bidding.problem(); as problem) {
         <ds-alert tone="danger">{{ problem | text }}</ds-alert>
       } @else if (own(); as bid) {

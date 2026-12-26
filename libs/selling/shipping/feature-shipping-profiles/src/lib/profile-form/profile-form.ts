@@ -14,7 +14,7 @@ import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Input } from '@marketplace/design-system/input';
-import { RegionTerms } from '@marketplace/selling/editor/ui';
+import { RegionTerms } from '@marketplace/selling/parts/ui';
 import {
   ShippingProfile,
   profileProblem,

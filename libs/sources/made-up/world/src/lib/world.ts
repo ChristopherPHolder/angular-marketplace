@@ -44,6 +44,7 @@ import {
   streetName,
 } from './made-up-names';
 import { SAID_ANYWHERE } from './said-anywhere';
+import { sendingOf } from './sending';
 import { Photographed, photographedOf } from './photographs/photographed';
 import { placeOf, placePictures } from './photographs/places';
 import { talkAbout } from './talk-about';
@@ -611,6 +612,7 @@ export function makeListings(
       const value = shownValue(attribute, about, apart);
       if (value !== undefined) attributes[attribute.name] ??= value;
     }
+    Object.assign(attributes, sendingOf(goods, sellers.indexOf(seller)));
     // Only where people can see the condition do the rest have to agree with it.
     const saysCondition = definition.attributes.some(
       ({ name }) => name === 'condition',

@@ -49,6 +49,7 @@ import {
   toListingDraft,
 } from '@marketplace/selling/editor/util';
 import { DevicePreview } from '@marketplace/selling/parts/ui';
+import { ShippingStore } from '@marketplace/selling/shipping/data-access';
 import { SaveBar } from '../save-bar/save-bar';
 
 /** These come letter by letter, and one step back takes a whole word. */
@@ -114,6 +115,10 @@ export class EditAListingPage {
   protected readonly uploads = inject(Uploads);
   protected readonly town = signal('');
   protected readonly towns = inject(Maps).places(this.town);
+  private readonly allProfiles = inject(ShippingStore).profiles();
+  protected readonly profiles = computed(() =>
+    this.allProfiles.hasValue() ? (this.allProfiles.value() ?? []) : [],
+  );
   private readonly allCategories = this.store.categories();
   protected readonly categories = computed(() =>
     this.allCategories.hasValue() ? this.allCategories.value() : [],

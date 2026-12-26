@@ -50,7 +50,8 @@ export type ShopOrderInput = Omit<
   | 'shipping_address'
   | 'created_at'
   | 'estimated_delivery_at'
->;
+> &
+  Partial<Pick<ShopOrder, 'shipping'>>;
 
 const STATUS = {
   placed: 'OPEN',
@@ -119,6 +120,7 @@ export function newShopOrder(
       all + (unit_price.amount_cents * quantity) / 100,
     0,
   );
+  const shipping = (input.shipping?.amount_cents ?? 0) / 100;
   return {
     name: `#${999 + Number(numberIn(id))}`,
     customer_name:
@@ -126,9 +128,9 @@ export function newShopOrder(
       input.customer_id,
     vendor_name: world.nameOf('seller', input.vendor_id) ?? input.vendor_id,
     subtotal: toCents(money(sum)),
-    shipping: toCents(money(0)),
-    tax_included: toCents(money(sum / 6)),
-    total: toCents(money(sum)),
+    shipping: toCents(money(shipping)),
+    tax_included: toCents(money((sum + shipping) / 6)),
+    total: toCents(money(sum + shipping)),
     shipping_address:
       world.nameOf('address', input.shipping_address_ref) ??
       input.shipping_address_ref,

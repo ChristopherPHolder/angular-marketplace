@@ -10,7 +10,7 @@ import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { Card } from '@marketplace/design-system/card';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { REGIONS } from '@marketplace/selling/editor/util';
+import { REGIONS } from '@marketplace/entities/listing/model';
 import { ShippingStore } from '@marketplace/selling/shipping/data-access';
 import {
   MOST_PROFILES,

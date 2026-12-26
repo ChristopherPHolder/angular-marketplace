@@ -140,7 +140,7 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | [`treasury`](#treasury)                                     | Running the company  |      12 |        60 |        36 |         1 |        25 |          0 |
 | [`field-service`](#field-service)                           | For everyone         |      12 |        60 |        36 |         1 |        25 |          0 |
 | [`records`](#records)                                       | Running a market     |      12 |       214 |         5 |         1 |        22 |          8 |
-| [Entities](connections.md#entities)                         |                      |         |           |           |       109 |       376 |        137 |
+| [Entities](connections.md#entities)                         |                      |         |           |           |       109 |       376 |        138 |
 | [Sources](white-label.md#sources-where-the-data-comes-from) |                      |         |           |           |        17 |       171 |          0 |
 | [Core](core.md)                                             |                      |         |           |           |        41 |       130 |        210 |
 | [Fields](components.md#fields)                              |                      |         |           |           |         1 |        37 |        216 |
@@ -150,7 +150,7 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | Toolkit                                                     |                      |         |           |           |         1 |        14 |          0 |
 | Shell                                                       |                      |         |           |           |         1 |        11 |         13 |
 | Server                                                      |                      |         |           |           |         1 |        36 |          0 |
-| **Total**                                                   |                      | **854** | **3,073** | **1,771** |   **310** | **3,542** |  **2,009** |
+| **Total**                                                   |                      | **854** | **3,073** | **1,771** |   **310** | **3,542** |  **2,010** |
 
 | Type           | Parts | Holds                                                          |
 | -------------- | ----: | -------------------------------------------------------------- |

@@ -25,6 +25,7 @@ describe(BagPage, () => {
 
     expect(await screen.findByText('2 things')).toBeInstanceOf(HTMLElement);
     expect(screen.getByText('€40')).toBeInstanceOf(HTMLElement);
+    expect(screen.getByText('€45.90')).toBeInstanceOf(HTMLElement);
   });
 
   it('counts again when somebody wants one more', async () => {

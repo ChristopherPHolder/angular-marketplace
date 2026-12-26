@@ -9,6 +9,7 @@ import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { highestBid, lowestNextBid } from '@marketplace/entities/bid/model';
 import { isAuctionRunning } from '@marketplace/entities/listing/model';
+import { ListingDelivery } from '@marketplace/entities/listing/ui';
 import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
 import { Money } from '@marketplace/toolkit/money';
 import { BidBoxLive } from '../bid-box-live/bid-box-live';
@@ -25,6 +26,7 @@ import { BidBoxSimple } from '../bid-box-simple/bid-box-simple';
     BidBoxSealed,
     BidBoxSimple,
     Button,
+    ListingDelivery,
     MoneyPipe,
     TextPipe,
     WidgetFrame,
@@ -33,6 +35,9 @@ import { BidBoxSimple } from '../bid-box-simple/bid-box-simple';
   styles: `
     :host {
       display: block;
+    }
+    entity-listing-delivery {
+      margin-block-start: calc(var(--space) * 4);
     }
     ds-alert {
       margin-block-start: calc(var(--space) * 3);

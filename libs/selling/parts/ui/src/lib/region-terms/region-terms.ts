@@ -6,7 +6,7 @@ import {
   REGIONS,
   RegionTerms as Terms,
   toggleRegion,
-} from '@marketplace/selling/editor/util';
+} from '@marketplace/entities/listing/model';
 
 type NumberOfTerms = 'shipping' | 'fromDays' | 'toDays' | 'amount';
 

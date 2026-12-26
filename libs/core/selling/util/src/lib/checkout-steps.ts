@@ -54,6 +54,16 @@ export function checkoutFor(
     .filter(({ schema }) => schema.fields.length);
 }
 
+/** Whether a checkout asks this. */
+export const asksFor = (steps: readonly FormStep[], question: string) =>
+  steps.some(({ schema }) =>
+    schema.fields.some(({ name }) => name === question),
+  );
+
+/** A market of courses never asks where somebody lives, because nothing is sent. */
+export const sendsThings = (rules?: CheckoutRules): boolean =>
+  asksFor(checkoutFor(rules, { isGuest: false }), 'streetNumber');
+
 function toField(
   { isNeeded = false, onlyGuests: _, ...field }: CheckoutField,
   required: boolean,

@@ -51,14 +51,9 @@ export function createDemoOrderSource(
       return {
         status: 'placed',
         number: `A-${10_400 + number}`,
-        delivery: demo.money(
-          draft.deliveryMode === 'parcel' &&
-            orderSubtotal(draft.lines, currency).amount <= 500
-            ? 5.9
-            : 0,
-        ),
         placedAt: now,
         ...draft,
+        delivery: draft.delivery ?? demo.money(0),
         id,
       };
     },

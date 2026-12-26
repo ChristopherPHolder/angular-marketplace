@@ -9,18 +9,28 @@ import {
 import { AttributeValues } from '@marketplace/core/catalog/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Button } from '@marketplace/design-system/button';
+import { FormField } from '@marketplace/design-system/form-field';
+import { Input } from '@marketplace/design-system/input';
+import {
+  RegionTerms as Terms,
+  freeFromIn,
+  regionsIn,
+  withRegions,
+} from '@marketplace/entities/listing/model';
 import {
   EditorValues,
-  RegionTerms as Terms,
   Versions,
   leftInAll,
-  regionsIn,
   versionsIn,
-  withRegions,
   withVersions,
 } from '@marketplace/selling/editor/util';
+import {
+  ShippingProfile,
+  withTermsOf,
+} from '@marketplace/selling/shipping/util';
 import { PriceForm } from '../price-form/price-form';
-import { RegionTerms } from '../region-terms/region-terms';
+import { RegionTerms } from '@marketplace/selling/parts/ui';
 import { VersionMatrix } from '../version-matrix/version-matrix';
 
 const written = (attributes: AttributeValues) =>
@@ -29,7 +39,15 @@ const written = (attributes: AttributeValues) =>
 /** How it is sold, in which versions, and where it is sent. */
 @Component({
   selector: 'selling-sale-form',
-  imports: [PriceForm, RegionTerms, TextPipe, VersionMatrix],
+  imports: [
+    Button,
+    FormField,
+    Input,
+    PriceForm,
+    RegionTerms,
+    TextPipe,
+    VersionMatrix,
+  ],
   template: `<selling-price-form
       [values]="values()"
       [hasVersions]="hasVersions()"
@@ -48,11 +66,44 @@ const written = (attributes: AttributeValues) =>
     @if (asks().shipping !== false && values().saleMode !== 'contact') {
       <section>
         <h3>{{ 'Where you send it' | text }}</h3>
+        @if (profiles().length) {
+          <p>
+            {{ 'The same as in one of your shipping profiles?' | text }}
+            @for (profile of profiles(); track profile.id) {
+              <button
+                type="button"
+                dsButton
+                variant="secondary"
+                size="small"
+                (click)="takeFrom(profile)"
+              >
+                {{ profile.name }}
+              </button>
+            }
+          </p>
+        }
         <selling-region-terms
           [terms]="regions()"
           [amount]="values().amount"
           (changed)="setRegions($event)"
         />
+        @if (regions().length) {
+          <ds-form-field
+            [label]="'Free from an order of' | text"
+            [note]="values().currency || currency()"
+            [help]="'Leave it empty when shipping is never free' | text"
+          >
+            <input
+              dsInput
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="any"
+              [value]="'' + (freeFrom() ?? '')"
+              (change)="setFreeFrom($event)"
+            />
+          </ds-form-field>
+        }
       </section>
     }`,
   styles: `
@@ -66,6 +117,16 @@ const written = (attributes: AttributeValues) =>
       grid-template-columns: minmax(0, 1fr);
       gap: calc(var(--space) * 3);
     }
+    p {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: calc(var(--space) * 2);
+      margin: 0;
+    }
+    ds-form-field {
+      max-inline-size: 16rem;
+    }
     h3 {
       margin: 0;
       font: 600 1.125rem/1.3 var(--font-heading);
@@ -76,6 +137,8 @@ export class SaleForm {
   private readonly market = inject(MarketStore);
 
   readonly values = input.required<EditorValues>();
+  /** What the seller wrote down once, for all they sell. */
+  readonly profiles = input<readonly ShippingProfile[]>([]);
   readonly changed = output<Partial<EditorValues>>();
 
   protected readonly asks = computed(
@@ -95,6 +158,12 @@ export class SaleForm {
   protected readonly regions = computed(() =>
     regionsIn(this.values().attributes),
   );
+  protected readonly freeFrom = computed(() =>
+    freeFromIn(this.values().attributes),
+  );
+  protected readonly currency = computed(
+    () => this.market.configuration().currency,
+  );
 
   /** How many there are in all follows from the versions. */
   protected setVersions(versions: Versions): void {
@@ -108,6 +177,20 @@ export class SaleForm {
   protected setRegions(regions: readonly Terms[]): void {
     this.changed.emit({
       attributes: withRegions(this.values().attributes, regions),
+    });
+  }
+
+  protected setFreeFrom(event: Event): void {
+    const { 'ships-free-from': _, ...others } = this.values().attributes;
+    const amount = Number((event.target as HTMLInputElement).value);
+    this.changed.emit({
+      attributes: withRegions(others, this.regions(), amount || undefined),
+    });
+  }
+
+  protected takeFrom(profile: ShippingProfile): void {
+    this.changed.emit({
+      attributes: withTermsOf(this.values().attributes, profile),
     });
   }
 }

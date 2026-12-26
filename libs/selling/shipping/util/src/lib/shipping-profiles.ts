@@ -1,4 +1,8 @@
-import type { RegionTerms } from '@marketplace/selling/editor/util';
+import type { AttributeValues } from '@marketplace/core/catalog/util';
+import {
+  type RegionTerms,
+  withRegions,
+} from '@marketplace/entities/listing/model';
 
 /** How a seller sends one kind of thing: small parcels, furniture, letters. */
 export interface ShippingProfile {
@@ -53,6 +57,23 @@ export function shippingFor(
     fromDays: readyInDays + terms.fromDays,
     toDays: readyInDays + terms.toDays,
   };
+}
+
+/** A listing keeps what it says now: changing the profile later leaves it alone. */
+export function withTermsOf(
+  attributes: AttributeValues,
+  { regions, freeFrom, readyInDays }: ShippingProfile,
+): AttributeValues {
+  const { 'ships-free-from': _, ...others } = attributes;
+  return withRegions(
+    others,
+    regions.map((terms) => ({
+      ...terms,
+      fromDays: readyInDays + terms.fromDays,
+      toDays: readyInDays + terms.toDays,
+    })),
+    freeFrom,
+  );
 }
 
 /** A copy is how most of them start. */

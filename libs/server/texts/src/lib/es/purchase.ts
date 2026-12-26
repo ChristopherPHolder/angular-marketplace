@@ -33,8 +33,7 @@ export const purchase: Words = {
   Checkout: 'Pago',
   Confirmation: 'Confirmación',
   'Costs nothing extra': 'Sin coste añadido',
-  'Delivery is worked out in the next step.':
-    'El envío se calcula en el siguiente paso.',
+  'Delivery from {seller}': 'Envío de {seller}',
   'Dispute it': 'Reclamar',
   'Do you have a code?': '¿Tienes un código?',
   'Do you have a gift card?': '¿Tienes una tarjeta regalo?',
@@ -51,6 +50,8 @@ export const purchase: Words = {
   'Every two weeks': 'Cada dos semanas',
   Expires: 'Caduca',
   'Five percent less': 'Un cinco por ciento menos',
+  'For a parcel in the country of the seller. The next step asks where you live.':
+    'Para un paquete en el país del vendedor. En el siguiente paso dices dónde vives.',
   'For what lasts a while': 'Para lo que dura un tiempo',
   'For what runs out quickly': 'Para lo que se acaba pronto',
   'For whom': 'Para quién',
@@ -100,6 +101,8 @@ export const purchase: Words = {
   'No promotions yet': 'Aún no hay promociones',
   'Nobody has bid yet. The first one leads':
     'Nadie ha pujado todavía. La primera puja va en cabeza',
+  'Not everything is sent to this country. Choose another one, or pick it up if you can.':
+    'No todo se envía a este país. Elige otro, o recógelo si puedes.',
   'Not the seller. They see that the money is there, and send it.':
     'No al vendedor. Ve que el dinero está ahí y lo envía.',
   'Once you do, you see here whether you still lead.':
@@ -156,6 +159,8 @@ export const purchase: Words = {
     'Alguien ha pujado más que tú por {what}',
   'Somebody was quicker, this one is gone':
     'Alguien fue más rápido, este ya no está',
+  'Something in it isn’t sent to this country':
+    'Algo de esto no se envía a este país',
   'Something in your bag is sold out, or there are fewer left than you want.':
     'Algo de tu cesta está agotado, o quedan menos de los que quieres.',
   Subscribe: 'Suscribirme',
@@ -164,8 +169,7 @@ export const purchase: Words = {
   'Take {title} out': 'Quitar {title}',
   'Tax at the border': 'Impuestos en la frontera',
   'Tax in it': 'Impuestos incluidos',
-  'Tax is in the price. The seller adds what delivery costs.':
-    'El impuesto está incluido. El envío se suma aparte.',
+  'Tax is in the price.': 'El impuesto está incluido en el precio.',
   'Tax where you live': 'Impuesto donde vives',
   'Ten percent less': 'Un diez por ciento menos',
   'Ten percent now, and nobody else can buy it for seven days. You get it back if it isn’t as described.':
@@ -194,6 +198,8 @@ export const purchase: Words = {
     'Las ofertas que hiciste y la respuesta.',
   'The seller answers within two days. You only pay when they say yes.':
     'El vendedor responde en dos días. Solo pagas si acepta.',
+  'The seller doesn’t send this to your country':
+    'El vendedor no lo envía a tu país',
   'The seller gets paid': 'El vendedor cobra',
   'The seller has two days to answer.':
     'El vendedor tiene dos días para responder.',

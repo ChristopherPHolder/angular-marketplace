@@ -8,7 +8,7 @@ import { FormFlowView } from '@marketplace/core/forms/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
-import { checkoutFor } from '@marketplace/core/selling/util';
+import { asksFor, checkoutFor } from '@marketplace/core/selling/util';
 import { describePage } from '@marketplace/core/seo/data-access';
 import { Session } from '@marketplace/core/session/util';
 import { Alert } from '@marketplace/design-system/alert';
@@ -16,11 +16,19 @@ import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import { isSentTo } from '@marketplace/entities/listing/model';
 import { Order } from '@marketplace/entities/order/model';
 import { BagStore } from '@marketplace/purchase/bag/data-access';
+import { deliveriesOf } from '@marketplace/purchase/bag/util';
 import { CheckoutStore } from '@marketplace/purchase/checkout/data-access';
-import { readAnswers, readGuest } from '@marketplace/purchase/checkout/util';
 import {
+  NOT_SENT_THERE,
+  deliveryWish,
+  readAnswers,
+  readGuest,
+} from '@marketplace/purchase/checkout/util';
+import {
+  CheckoutLine,
   lineOfBid,
   lineOfItem,
   lineOfOffer,
@@ -81,8 +89,10 @@ export class CheckoutPage {
     },
   );
 
-  protected readonly isSent = this.flow.steps.some(({ schema }) =>
-    schema.fields.some(({ name }) => name === 'shouldCome'),
+  private readonly isSent = asksFor(this.flow.steps, 'streetNumber');
+  /** Changes with every answer, so nobody is surprised once they paid. */
+  private readonly delivery = computed(() =>
+    deliveryWish(this.flow.answers(), this.isSent),
   );
   protected readonly bag = this.store.contents();
   protected readonly offer = this.checkout.offer(
@@ -95,7 +105,7 @@ export class CheckoutPage {
       (this.offer.hasValue() ? this.offer.value() : undefined) ??
       (this.bid.hasValue() ? this.bid.value() : undefined),
   );
-  private readonly isAgreed = computed(() =>
+  protected readonly isAgreed = computed(() =>
     Boolean(this.offerId() || this.bidId()),
   );
   /** Somebody comes back to a message from last week. */
@@ -105,7 +115,7 @@ export class CheckoutPage {
   private readonly listing = this.checkout.listing(
     () => this.agreed()?.listingId,
   );
-  protected readonly lines = computed(() => {
+  private readonly found = computed((): readonly CheckoutLine[] => {
     if (!this.isAgreed()) {
       return this.bag
         .items()
@@ -117,7 +127,28 @@ export class CheckoutPage {
     return this.bid.hasValue() ? [lineOfBid(this.bid.value(), listing)] : [];
   });
   protected readonly hasProblem = computed(() =>
-    this.lines().some(({ problem }) => problem),
+    this.found().some(({ problem }) => problem),
+  );
+  protected readonly lines = computed(() =>
+    this.found().map((line): CheckoutLine => {
+      const isThere = !line.listing || isSentTo(line.listing, this.delivery());
+      return isThere
+        ? line
+        : { ...line, problem: line.problem ?? { text: NOT_SENT_THERE } };
+    }),
+  );
+  protected readonly staysAway = computed(() =>
+    this.lines().some(({ problem }) => problem?.text === NOT_SENT_THERE),
+  );
+  protected readonly deliveries = computed(() =>
+    this.isSent
+      ? deliveriesOf(
+          this.found().flatMap(({ listing, price, quantity }) =>
+            listing ? [{ listing: { ...listing, price }, quantity }] : [],
+          ),
+          this.delivery(),
+        )
+      : undefined,
   );
   protected readonly isEmpty = computed(
     () =>

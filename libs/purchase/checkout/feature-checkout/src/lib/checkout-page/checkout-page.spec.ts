@@ -78,6 +78,32 @@ describe(CheckoutPage, () => {
     ]);
   });
 
+  it('says what delivery costs, and changes it with the country and the way', async () => {
+    openPage({
+      listing: {
+        attributes: { 'ships-to': ['home | 4 | 1 | 3'] },
+        location: { ...lamp().location, country: 'AT' },
+      },
+    });
+    expect(await screen.findByText('€44')).toBeInstanceOf(HTMLElement);
+
+    await fillInForm({
+      'Full name': 'Ada Field',
+      ...ADDRESS,
+      Country: 'Spain',
+    });
+
+    const problem = 'The seller doesn’t send this to your country';
+    expect(await screen.findByText(problem)).toBeInstanceOf(HTMLElement);
+
+    await goOn();
+    await screen.findByRole('heading', { name: 'Delivery' });
+    await fillInForm({ 'How should it come?': 'Pickup' });
+
+    expect(await screen.findByText('Free')).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByText(problem)).toBeNull();
+  });
+
   it('sells to a guest, and shows them the way back to their order', async () => {
     const { api, bag } = openPage({ isGuest: true });
     api.onPost('markets/wheels/areas/purchase/guest-checkout', {

@@ -4,6 +4,7 @@ export * from './lib/listing-card-picture/listing-card-picture';
 export * from './lib/listing-chip-card/listing-chip-card';
 export * from './lib/listing-collection/listing-collection';
 export * from './lib/listing-comparison-card/listing-comparison-card';
+export * from './lib/listing-delivery/listing-delivery';
 export * from './lib/listing-detailed-card/listing-detailed-card';
 export * from './lib/listing-facts/listing-facts';
 export * from './lib/listing-highlight/listing-highlight';

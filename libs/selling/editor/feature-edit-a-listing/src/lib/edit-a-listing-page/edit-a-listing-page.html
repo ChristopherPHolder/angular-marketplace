@@ -107,7 +107,11 @@
             </section>
             <section id="part-price" tabindex="-1">
               <h2>{{ 'Price and shipping' | text }}</h2>
-              <selling-sale-form [values]="values" (changed)="change($event)" />
+              <selling-sale-form
+                [values]="values"
+                [profiles]="profiles()"
+                (changed)="change($event)"
+              />
             </section>
             <section id="part-place" tabindex="-1">
               <h2>{{ 'Where it is' | text }}</h2>
