@@ -98,19 +98,22 @@ h1 {
 .about {
   grid-area: about;
   z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
+  display: grid;
+  justify-items: start;
   gap: calc(var(--space) * 4);
 }
+/* One line, whatever has its turn, so nothing around it moves. */
 .name {
   display: grid;
+  max-inline-size: 100%;
   color: inherit;
   text-decoration: none;
 }
 .name strong {
+  overflow: hidden;
   font: 700 1.125rem / 1.25 var(--font-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .name:hover strong {
   text-decoration: underline;
@@ -199,9 +202,8 @@ h1 {
     inset-block-start: 48%;
   }
   .about {
-    flex-direction: column;
-    align-items: end;
-    justify-content: end;
+    align-content: end;
+    justify-items: end;
     text-align: end;
   }
 }
