@@ -1,4 +1,10 @@
-import { ResourceRef, Service, inject } from '@angular/core';
+import {
+  ResourceRef,
+  Service,
+  inject,
+  resource,
+  untracked,
+} from '@angular/core';
 import { ListRequest, Page } from '@marketplace/core/api/util';
 import { KindStore } from '@marketplace/core/kinds/data-access';
 import { AddressLoader } from '@marketplace/entities/address/data-access';
@@ -17,6 +23,8 @@ import { Order, OrderDraft } from '@marketplace/entities/order/model';
 import {
   CheckoutAnswer,
   CheckoutWish,
+  GuestAnswer,
+  GuestWish,
 } from '@marketplace/purchase/checkout/util';
 import { PaymentsStore } from '@marketplace/purchase/payments/data-access';
 
@@ -60,6 +68,30 @@ export class CheckoutStore extends KindStore<Order, OrderDraft> {
     );
     this.refresh();
     return orders;
+  }
+
+  /** Without an account. What comes back with the orders is the way back to them. */
+  async payAsGuest(wish: GuestWish): Promise<GuestAnswer> {
+    return this.api.post<GuestAnswer>(
+      `${this.inMarket()}/areas/purchase/guest-checkout`,
+      wish,
+    );
+  }
+
+  /** What belongs to such a key. */
+  guestOrders(
+    key: () => string | undefined,
+  ): ResourceRef<readonly Order[] | undefined> {
+    return resource({
+      id: `${untracked(() => this.inMarket())}:guest-orders:${untracked(key)}`,
+      params: key,
+      loader: async ({ params }) => {
+        const { orders } = await this.api.get<CheckoutAnswer>(
+          `${this.inMarket()}/areas/purchase/guest-orders/${encodeURIComponent(params)}`,
+        );
+        return orders;
+      },
+    });
   }
 
   addresses(

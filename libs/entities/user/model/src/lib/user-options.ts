@@ -23,6 +23,13 @@ export const USER_STATUSES = [
     step: 'Invite again',
   },
   {
+    value: 'guest',
+    label: 'Guest',
+    tone: 'neutral',
+    next: ['closed'],
+    step: 'Make a guest',
+  },
+  {
     value: 'blocked',
     label: 'Blocked',
     tone: 'danger',

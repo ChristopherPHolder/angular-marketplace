@@ -49,7 +49,7 @@
   "purchase/auctions/auction": "detail: bids",
   "purchase/auctions/my-bids": "overview",
   "purchase/checkout/checkout": "form",
-  "purchase/checkout/guest-checkout": "form",
+  "purchase/checkout/guest-order": "overview",
   "purchase/checkout/confirmation": "detail: orders",
   "purchase/payments/payment-methods": "list",
   "purchase/payments/add-a-payment-method": "form",

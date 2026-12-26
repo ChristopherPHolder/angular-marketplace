@@ -17,11 +17,24 @@ import { Order } from '@marketplace/entities/order/model';
       @if (isWaiting()) {
         {{ 'It is on its way to you once your money is here.' | text }}
       }
+      @if (guestKey()) {
+        {{
+          'We sent you an e-mail with a link to your order. Keep it: without an account, there is no other way back.'
+            | text
+        }}
+      }
     </core-form-success>
     <ul>
       @for (order of orders(); track order.id) {
         <li>
-          <a [coreMarketLink]="'orders/history/order/' + order.id">
+          <a
+            [coreMarketLink]="
+              guestKey()
+                ? 'purchase/checkout/guest-order'
+                : 'orders/history/order/' + order.id
+            "
+            [marketLinkParams]="{ key: guestKey() }"
+          >
             <ds-image ratio="1" alt="" [src]="order.lines[0]?.picture?.src" />
             <span>
               <strong>{{
@@ -81,6 +94,8 @@ import { Order } from '@marketplace/entities/order/model';
 })
 export class CheckoutPlaced {
   readonly orders = input.required<readonly Order[]>();
+  /** For whoever bought without an account. */
+  readonly guestKey = input<string>();
 
   /** A bank takes a few days. */
   protected readonly isWaiting = computed(() =>

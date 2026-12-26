@@ -1,4 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { ApiError } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { LoadFailure } from '@marketplace/core/errors/ui';
@@ -9,6 +10,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { checkoutFor } from '@marketplace/core/selling/util';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { Session } from '@marketplace/core/session/util';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
@@ -17,7 +19,7 @@ import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Order } from '@marketplace/entities/order/model';
 import { BagStore } from '@marketplace/purchase/bag/data-access';
 import { CheckoutStore } from '@marketplace/purchase/checkout/data-access';
-import { readAnswers } from '@marketplace/purchase/checkout/util';
+import { readAnswers, readGuest } from '@marketplace/purchase/checkout/util';
 import {
   lineOfBid,
   lineOfItem,
@@ -60,9 +62,17 @@ export class CheckoutPage {
   /** Or what somebody won in an auction: `?bidId=demo:7`. */
   readonly bidId = input<string>();
 
+  /** Whoever signs in on the way comes back to a new page. */
+  protected readonly isGuest = !inject(Session).isSignedIn();
+  protected readonly address = inject(Router).url;
+
   protected readonly flow = injectFormFlow(
-    'purchase/checkout/checkout',
-    checkoutFor(this.configuration().selling?.checkout, { isGuest: false }),
+    this.isGuest
+      ? 'purchase/checkout/guest-checkout'
+      : 'purchase/checkout/checkout',
+    checkoutFor(this.configuration().selling?.checkout, {
+      isGuest: this.isGuest,
+    }),
     {
       problem: (error) =>
         error instanceof ApiError && REASONS.includes(error.status)
@@ -118,6 +128,8 @@ export class CheckoutPage {
   );
   /** Once it is paid: one for each seller. */
   protected readonly orders = signal<readonly Order[]>([]);
+  /** The way back to them for somebody without an account. */
+  protected readonly guestKey = signal<string | undefined>(undefined);
 
   constructor() {
     describePage(() => ({
@@ -129,8 +141,19 @@ export class CheckoutPage {
   protected async pay(): Promise<void> {
     const [offerId, bidId] = [this.offerId(), this.bidId()];
     const isPaid = await this.flow.send(async () => {
+      const answers = this.flow.answers();
+      if (this.isGuest) {
+        const { orders, key } = await this.checkout.payAsGuest({
+          ...readAnswers(answers),
+          guest: readGuest(answers),
+          lines: this.store.lines(),
+        });
+        this.guestKey.set(key);
+        this.orders.set(orders);
+        return;
+      }
       const orders = await this.checkout.pay({
-        ...readAnswers(this.flow.answers()),
+        ...readAnswers(answers),
         ...(offerId
           ? { offerId }
           : bidId

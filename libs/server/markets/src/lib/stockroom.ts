@@ -65,6 +65,8 @@ export const stockroom: MarketDefinition = {
       'purchase/subscriptions',
       'account/loyalty',
     ],
+    // One bill for each business, so it has to be known.
+    selling: { checkout: { guests: false } },
     catalog: {
       grocery,
     },

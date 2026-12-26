@@ -1,7 +1,7 @@
 import type { Picture } from '@marketplace/core/media/util';
 import type { UserRole, UserStatus } from './user-options';
 
-/** Somebody with an account, whichever source it comes from. */
+/** Somebody with an account, or a guest who bought without one, whichever source it comes from. */
 export interface User {
   /** With its source: `demo:12`. */
   readonly id: string;

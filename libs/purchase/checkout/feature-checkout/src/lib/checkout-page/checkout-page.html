@@ -1,7 +1,7 @@
 <core-page-layout page="purchase/checkout/checkout">
   @if (orders().length) {
     <ng-template coreSlot="main" use="alone">
-      <purchase-checkout-placed [orders]="orders()" />
+      <purchase-checkout-placed [orders]="orders()" [guestKey]="guestKey()" />
     </ng-template>
   } @else if (isPaidAlready()) {
     <ng-template coreSlot="main" use="alone">
@@ -27,6 +27,17 @@
       heading="Checkout"
       intro="A few short steps, and it is yours."
     />
+    @if (isGuest) {
+      <p>
+        {{ 'You don’t need an account to buy this. Do you have one?' | text }}
+        <a
+          dsLink
+          coreMarketLink="sign-in"
+          [marketLinkParams]="{ returnTo: address }"
+          >{{ 'Sign in' | text }}</a
+        >
+      </p>
+    }
     @if (offer.hasValue()) {
       <ds-alert tone="success">{{
         'You and {seller} agreed on this price'

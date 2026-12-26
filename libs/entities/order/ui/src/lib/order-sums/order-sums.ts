@@ -5,7 +5,7 @@ import { Money } from '@marketplace/toolkit/money';
 
 /** What an order cost, from the things in it down to the total. */
 @Component({
-  selector: 'orders-order-sums',
+  selector: 'entity-order-sums',
   imports: [MoneyPipe, TextPipe],
   template: `<dl>
     <div>
