@@ -15,6 +15,7 @@ import { readPlan } from '../testing/plan';
 import { expandModules } from '@marketplace/server/domains';
 import {
   MarketDefinition,
+  PERSONAL_PAGES,
   WORK_PAGES,
   markets,
 } from '@marketplace/server/markets';
@@ -48,7 +49,9 @@ describe('demo markets', () => {
     const on = expandModules(modules);
 
     // Those are the same everywhere, and leave out what a market doesn't do.
-    const own = Object.entries(pages).filter(([page]) => !(page in WORK_PAGES));
+    const own = Object.entries(pages).filter(
+      ([page]) => !(page in WORK_PAGES || page in PERSONAL_PAGES),
+    );
     const shown = [...own.map(([, page]) => page), ...Object.values(catalog)]
       .flatMap(({ slots = {} }) => sectionsIn(slots))
       .flatMap(({ widgets }) => widgets.map(({ widget }) => widget));

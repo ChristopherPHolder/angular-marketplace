@@ -53,6 +53,7 @@ export class PageLoader {
   }
 
   private async load(kind: LayoutKind, name: string): Promise<void> {
+    if (!name) return;
     try {
       await this.layouts.load(kind, name);
     } catch (error) {

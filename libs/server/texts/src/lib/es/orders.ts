@@ -19,6 +19,7 @@ export const orders: Words = {
     'Comprado {count} veces, la última el {day}',
   'Bought on {day}': 'Comprado el {day}',
   'You usually buy it every {count} days': 'Sueles comprarlo cada {count} días',
+  'Your parcel': 'Tu paquete',
   '{amount} more than last time': '{amount} más que la última vez',
   '{amount} less than last time': '{amount} menos que la última vez',
   'Nobody sells it at the moment': 'Nadie lo vende en este momento',

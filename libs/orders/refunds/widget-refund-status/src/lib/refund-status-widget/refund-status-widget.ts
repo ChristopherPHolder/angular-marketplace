@@ -8,7 +8,7 @@ import {
 } from '../refund-status-options';
 import { RefundStatusView } from '../refund-status-view/refund-status-view';
 
-/** Where the money is that comes back to somebody. */
+/** Where the money is that comes back to somebody, for the order on the page or the newest one. */
 @Component({
   selector: 'orders-refund-status-widget',
   imports: [RefundStatusView, WidgetFrame],
@@ -38,9 +38,13 @@ export class RefundStatusWidget {
   protected readonly label = this.widget.label;
   private readonly store = inject(RefundsStore);
   protected readonly options = readRefundStatusOptions(this.widget.options);
+  private readonly orderId = this.widget.context['orderId'];
   protected readonly payments = this.store.list(() => ({
     sort: '-createdAt',
-    filters: { status: 'refunded' },
+    filters: {
+      status: 'refunded,partly-refunded',
+      ...(this.orderId && { orderId: this.orderId }),
+    },
     pageSize: 1,
   }));
 }
