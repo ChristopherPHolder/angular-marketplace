@@ -124,7 +124,6 @@
   "insights/revenue/revenue": "report",
   "insights/revenue/revenue-by-listing": "report",
   "insights/customers/customers": "list",
-  "insights/customers/repeat-buyers": "list",
   "insights/benchmarks/compare-with-similar-sellers": "report",
   "insights/benchmarks/price-position": "report",
   "insights/ad-impact/ad-impact": "report",

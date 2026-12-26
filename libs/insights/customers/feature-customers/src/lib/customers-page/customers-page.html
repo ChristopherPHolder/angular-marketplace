@@ -1,0 +1,105 @@
+<core-page-layout page="insights/customers/customers">
+  <ng-template coreSlot="main">
+    <core-page-heading heading="Customers" intro="Who bought from you.">
+      @if (sums().customers) {
+        <button dsButton variant="secondary" type="button" (click)="save()">
+          {{ 'Save as a table' | text }}
+        </button>
+      }
+    </core-page-heading>
+    @if (customers.hasValue()) {
+      @let numbers = sums();
+      @if (numbers.customers) {
+        <div class="room">
+          <dl class="sums">
+            <div>
+              <dt>{{ 'Customers' | text }}</dt>
+              <dd>{{ numbers.customers | number }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'Spent on average' | text }}</dt>
+              <dd>{{ numbers.spent / numbers.customers | number: money }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'Came back' | text }}</dt>
+              <dd>
+                {{ numbers.cameBack | number }}
+                <small>{{
+                  numbers.cameBack / numbers.customers | number: percent
+                }}</small>
+              </dd>
+            </div>
+            <div class="wide">
+              @let share =
+                numbers.spent ? numbers.spentByThem / numbers.spent : 0;
+              <dt>{{ 'Money from those who came back' | text }}</dt>
+              <dd>
+                {{ numbers.spentByThem | number: money }}
+                <small>{{ share | number: percent }}</small>
+                <span class="share" [style.--share]="share"></span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <ds-segmented-control
+          [label]="'Which ones' | text"
+          [value]="group()"
+          (valueChange)="address.change({ show: $event })"
+        >
+          @for (one of groups; track one.value) {
+            <ds-segmented-option [value]="one.value">{{
+              one.label | text
+            }}</ds-segmented-option>
+          }
+        </ds-segmented-control>
+        <core-list-toolbar
+          live
+          searchLabel="Search by name"
+          [orders]="orders"
+          [text]="address.values().q"
+          [sort]="sort()"
+          [total]="found().length"
+          (textChange)="address.change({ q: $event })"
+          (sortChange)="address.change({ sort: $event })"
+        />
+        @if (found().length) {
+          <ul class="people" role="list" [coreMovingList]="shown()">
+            @for (one of shown(); track one.id) {
+              <li>
+                <insights-customer-row
+                  [customer]="one"
+                  [most]="most()"
+                  [hasSales]="hasSales"
+                />
+              </li>
+            }
+          </ul>
+          @if (found().length > shown().length) {
+            <button dsButton variant="secondary" type="button" (click)="more()">
+              {{ 'Show more' | text }}
+            </button>
+          }
+        } @else {
+          <core-list-empty
+            heading="Nobody fits"
+            isNarrowed
+            (cleared)="address.change({ q: '', show: 'all' })"
+          />
+        }
+      } @else {
+        <core-list-empty
+          icon="user"
+          heading="Nobody has bought from you yet"
+          hint="Whoever buys something shows up here, with everything they bought."
+        />
+      }
+    } @else if (customers.error()) {
+      <core-error-message
+        message="We couldn’t load your customers"
+        (retry)="customers.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="8" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

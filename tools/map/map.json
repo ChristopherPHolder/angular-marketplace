@@ -757,7 +757,7 @@
         {
           "name": "customers",
           "purpose": "Who buys.",
-          "pages": ["customers", "repeat buyers"],
+          "pages": ["customers"],
           "widgets": ["buyer map"],
           "uses": []
         },

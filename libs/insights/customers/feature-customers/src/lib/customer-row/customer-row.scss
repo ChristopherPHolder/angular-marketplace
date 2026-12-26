@@ -1,0 +1,103 @@
+:host {
+  display: grid;
+  grid-template:
+    'face who spent next' auto / auto minmax(0, 1fr) minmax(6rem, 9rem)
+    auto;
+  align-items: center;
+  gap: calc(var(--space) * 2) calc(var(--space) * 4);
+  padding-block: calc(var(--space) * 3);
+}
+
+ds-avatar {
+  grid-area: face;
+}
+
+.who {
+  grid-area: who;
+}
+
+h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space) calc(var(--space) * 2);
+  margin: 0;
+  font: 600 1rem / 1.3 var(--font-body);
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.bought {
+  display: none;
+  grid-area: bought;
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    inline-size: 44px;
+    overflow: hidden;
+    border-radius: calc(var(--radius) / 2);
+  }
+}
+
+.spent {
+  grid-area: spent;
+  text-align: end;
+
+  strong {
+    color: var(--color-text);
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* How it compares with whoever spent most. */
+.bar {
+  display: block;
+  block-size: 4px;
+  margin-block-start: var(--space);
+  border-radius: 4px;
+  background: linear-gradient(var(--color-primary) 0 0) right /
+    calc(var(--share) * 100%) 100% no-repeat var(--color-border);
+}
+
+.next {
+  display: flex;
+  grid-area: next;
+}
+
+@container (width >= 44rem) {
+  :host {
+    grid-template:
+      'face who bought spent next' auto / auto minmax(0, 1fr)
+      208px 9rem auto;
+  }
+
+  .bought {
+    display: flex;
+  }
+}
+
+/* On a phone, what to do goes below. */
+@container (width < 30rem) {
+  :host {
+    grid-template:
+      'face who spent' auto
+      'face next next' auto / auto minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+
+  .next {
+    margin-inline-start: calc(var(--space) * -3);
+  }
+
+  .bar {
+    display: none;
+  }
+}

@@ -176,13 +176,6 @@ export const blocks: AreaBlocks = {
       kind: 'workspace',
     },
     {
-      name: 'insights/customers/repeat-buyers',
-      label: 'Repeat buyers',
-      module: 'insights/customers',
-      path: 'insights/customers/repeat-buyers',
-      kind: 'workspace',
-    },
-    {
       name: 'insights/benchmarks/compare-with-similar-sellers',
       label: 'Compare with similar sellers',
       module: 'insights/benchmarks',
