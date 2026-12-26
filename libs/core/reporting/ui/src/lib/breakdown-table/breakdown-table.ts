@@ -25,10 +25,10 @@ const PERCENT: Intl.NumberFormatOptions = {
           <th scope="col">{{ partLabel() | text }}</th>
           <th scope="col" class="end">{{ valueLabel() | text }}</th>
           @if (!hideShares()) {
-            <th scope="col" class="end share">{{ 'Share' | text }}</th>
+            <th scope="col" class="end share">{{ 'Share of total' | text }}</th>
           }
           @if (hasBefore()) {
-            <th scope="col" class="end">{{ 'Change' | text }}</th>
+            <th scope="col" class="end">{{ 'Difference' | text }}</th>
           }
         </tr>
       </thead>

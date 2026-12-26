@@ -89,7 +89,7 @@ describe(BreakdownTable, () => {
           ),
       )
       .toEqual([
-        ['Country', 'Views', 'Share'],
+        ['Country', 'Views', 'Share of total'],
         ['Italy', '30', '75%'],
         ['Spain', '10', '25%'],
       ]);

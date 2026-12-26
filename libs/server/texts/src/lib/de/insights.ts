@@ -75,6 +75,7 @@ export const insights: Words = {
     'An diesen Tagen hat niemand etwas gekauft',
   'Nobody has found you by searching yet':
     'Über die Suche hat Sie noch niemand gefunden',
+  'Nothing changed much': 'Es hat sich kaum etwas verändert',
   'Nothing unusual. We tell you when something is':
     'Nichts Ungewöhnliches. Wir sagen Bescheid, wenn sich das ändert',
   'Nothing was sold on these days': 'An diesen Tagen wurde nichts verkauft',
@@ -134,6 +135,7 @@ export const insights: Words = {
   'We couldn’t load the people': 'Die Personen ließen sich nicht laden',
   'We watch your numbers, so you don’t have to.':
     'Wir behalten Ihre Zahlen im Blick, damit Sie es nicht müssen.',
+  'What changed most': 'Was sich am meisten verändert hat',
   'What people didn’t find': 'Was nicht gefunden wurde',
   'What people do with your listings': 'Was Leute mit Ihren Angeboten machen',
   'What people searched to find you': 'Womit man Sie gefunden hat',
@@ -143,6 +145,7 @@ export const insights: Words = {
   'What people will look for in the coming weeks.':
     'Was in den nächsten Wochen gesucht wird.',
   'What sells best': 'Was sich am besten verkauft',
+  'What sold best': 'Was sich am besten verkauft hat',
   'What you earned, after what went back.':
     'Was Sie verdient haben, ohne Zurückgegebenes.',
   'What your ads bring in': 'Was Ihre Anzeigen einbringen',
@@ -164,6 +167,13 @@ export const insights: Words = {
   'You and thirty shops like yours.': 'Sie und dreißig Geschäfte wie Ihres.',
   'You are doing very well': 'Sie machen das sehr gut',
   'You are on a good way': 'Sie sind auf einem guten Weg',
+  'You earned {amount}, as much as in the same time before.':
+    'Sie haben {amount} eingenommen, so viel wie im gleichen Zeitraum davor.',
+  'You earned {amount}, {share} less than in the same time before.':
+    'Sie haben {amount} eingenommen, {share} weniger als im gleichen Zeitraum davor.',
+  'You earned {amount}, {share} more than in the same time before.':
+    'Sie haben {amount} eingenommen, {share} mehr als im gleichen Zeitraum davor.',
+  'You earned {amount}.': 'Sie haben {amount} eingenommen.',
   'Your prices, when 100 is usual': 'Ihre Preise, wenn 100 üblich ist',
   'Your score': 'Ihr Ergebnis',
   numbers: 'Zahlen',
@@ -203,4 +213,5 @@ export const insights: Words = {
   'What people will want next.': 'Was Menschen als Nächstes wollen werden.',
   'Who buys.': 'Wer kauft.',
   'Who comes by.': 'Wer vorbeischaut.',
+  '{now} instead of {before}': '{now} statt {before}',
 };

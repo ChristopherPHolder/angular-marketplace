@@ -8,7 +8,7 @@ import {
   MarketStore,
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
-import { mountArea, mountAt } from '@marketplace/shell/areas';
+import { SELLER_AREAS, mountArea, mountAt } from '@marketplace/shell/areas';
 import { MarketFrame, frameLayoutWithTools } from '@marketplace/shell/market';
 import { NotFoundPage } from '@marketplace/shell/not-found';
 import { leaveStaffLook } from '@marketplace/shell/staff-look';
@@ -55,7 +55,17 @@ export const appRoutes: Routes = [
         children: [
           ...landing,
           { path: 'sign-in', redirectTo: 'account/access' },
+          {
+            path: '',
+            canMatch: [(_route, [area]) => SELLER_AREAS.includes(area?.path)],
+            loadComponent: () =>
+              import('@marketplace/shell/seller').then((m) => m.SellerFrame),
+            children: areas
+              .filter(({ path }) => SELLER_AREAS.includes(path))
+              .map(mountArea),
+          },
           ...areas
+            .filter(({ path }) => !SELLER_AREAS.includes(path))
             .filter(({ path, domains }) =>
               domains.some((domain) => !isForStaff(path, domain)),
             )

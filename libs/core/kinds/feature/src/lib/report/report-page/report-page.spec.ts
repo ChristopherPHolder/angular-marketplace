@@ -178,7 +178,7 @@ describe(ReportPage, () => {
     expect(heads.map((head) => head.textContent.trim())).toEqual([
       'Step',
       'How many',
-      'Change',
+      'Difference',
     ]);
   });
 

@@ -207,11 +207,19 @@ header:has([data-header]) {
   view-transition-name: market-header;
 }
 
-[data-stays] {
+[data-stays=''] {
   view-transition-name: market-menu;
 }
 
+/* On a phone it scrolls away with its page. */
+@media (width >= 48rem) {
+  [data-stays='shop'] {
+    view-transition-name: shop-menu;
+  }
+}
+
 ::view-transition-group(market-header),
+::view-transition-group(shop-menu),
 ::view-transition-group(market-menu) {
   z-index: 2;
 }

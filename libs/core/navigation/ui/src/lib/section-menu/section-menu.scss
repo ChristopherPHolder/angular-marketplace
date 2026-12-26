@@ -12,6 +12,38 @@ h2 {
   &:first-child {
     margin-block-start: 0;
   }
+
+  /* As big as a place, because it is one more thing to press. */
+  &:has(button) {
+    margin-block: var(--space) 0;
+    padding: 0;
+    color: inherit;
+  }
+
+  span {
+    flex: 1;
+  }
+
+  ds-icon {
+    transition: rotate var(--motion, 200ms);
+  }
+
+  [aria-expanded='true'] ds-icon {
+    rotate: 180deg;
+  }
+}
+
+.places {
+  overflow: clip;
+  interpolate-size: allow-keywords;
+  transition-duration: var(--motion, 200ms);
+  transition-property: block-size, opacity, visibility;
+
+  &.folded {
+    block-size: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 ul {
@@ -70,9 +102,12 @@ button {
 }
 
 button {
-  min-block-size: 44px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.opener {
+  min-block-size: 44px;
 
   span {
     flex: 1;
@@ -94,13 +129,14 @@ button {
   }
 
   a,
+  h2 button,
   .pages a {
     min-block-size: 44px;
   }
 }
 
 @media (width >= 48rem) {
-  button {
+  .opener {
     display: none;
   }
 }

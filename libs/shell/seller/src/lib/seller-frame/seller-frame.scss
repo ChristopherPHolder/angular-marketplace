@@ -1,0 +1,27 @@
+:host {
+  display: block;
+}
+
+div {
+  min-inline-size: 0;
+}
+
+@media (width >= 48rem) {
+  :host(.with-menu) {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    column-gap: calc(var(--space) * 4);
+    align-items: start;
+  }
+
+  nav {
+    position: sticky;
+    inset-block-start: var(--frame-top, 0px);
+    box-sizing: border-box;
+    max-block-size: var(--frame-height, 100dvh);
+    padding-block: calc(var(--space) * 6);
+    padding-inline-start: calc(var(--space) * 3);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

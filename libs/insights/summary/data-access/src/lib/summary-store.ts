@@ -1,5 +1,9 @@
 import { Service, inject } from '@angular/core';
-import { ReportStore } from '@marketplace/core/kinds/data-access';
+import {
+  NumberInParts,
+  ReportStore,
+} from '@marketplace/core/kinds/data-access';
+import { DateRange } from '@marketplace/core/reporting/util';
 import { Metric, MetricDraft } from '@marketplace/entities/metric/model';
 import {
   MetricLoader,
@@ -28,4 +32,9 @@ export class SummaryStore extends ReportStore<Metric, MetricDraft> {
     inject(TrafficStore),
     inject(RevenueStore),
   ];
+
+  /** A number in parts, such as `revenue` by `listing`. */
+  parts(metric: string, by: string, range: () => DateRange): NumberInParts {
+    return this.reports.breakdown(metric, by, range);
+  }
 }

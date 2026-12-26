@@ -75,6 +75,7 @@ export const insights: Words = {
     'Nadie ha comprado nada en estos días',
   'Nobody has found you by searching yet':
     'Nadie te ha encontrado todavía buscando',
+  'Nothing changed much': 'Apenas ha cambiado nada',
   'Nothing unusual. We tell you when something is':
     'Nada fuera de lo normal. Te avisamos si algo cambia',
   'Nothing was sold on these days': 'No se ha vendido nada en estos días',
@@ -134,6 +135,7 @@ export const insights: Words = {
   'We couldn’t load the people': 'No pudimos cargar las personas',
   'We watch your numbers, so you don’t have to.':
     'Vigilamos tus cifras para que no tengas que hacerlo tú.',
+  'What changed most': 'Lo que más ha cambiado',
   'What people didn’t find': 'Lo que la gente no encontró',
   'What people do with your listings': 'Lo que la gente hace con tus anuncios',
   'What people searched to find you': 'Qué buscaban quienes te encontraron',
@@ -143,6 +145,7 @@ export const insights: Words = {
   'What people will look for in the coming weeks.':
     'Lo que se buscará en las próximas semanas.',
   'What sells best': 'Lo que más se vende',
+  'What sold best': 'Lo más vendido',
   'What you earned, after what went back.':
     'Lo que ganaste, descontadas las devoluciones.',
   'What your ads bring in': 'Lo que aportan tus anuncios de pago',
@@ -163,6 +166,13 @@ export const insights: Words = {
   'You and thirty shops like yours.': 'Tú y treinta tiendas como la tuya.',
   'You are doing very well': 'Lo estás haciendo muy bien',
   'You are on a good way': 'Vas por buen camino',
+  'You earned {amount}, as much as in the same time before.':
+    'Has ingresado {amount}, lo mismo que en el periodo anterior.',
+  'You earned {amount}, {share} less than in the same time before.':
+    'Has ingresado {amount}, un {share} menos que en el mismo periodo anterior.',
+  'You earned {amount}, {share} more than in the same time before.':
+    'Has ingresado {amount}, un {share} más que en el mismo periodo anterior.',
+  'You earned {amount}.': 'Has ingresado {amount}.',
   'Your prices, when 100 is usual': 'Tus precios, si 100 es lo habitual',
   'Your score': 'Tu puntuación',
   numbers: 'cifras',
@@ -202,4 +212,5 @@ export const insights: Words = {
   'What people will want next.': 'Qué querrá la gente a continuación.',
   'Who buys.': 'Quién compra.',
   'Who comes by.': 'Quién pasa por aquí.',
+  '{now} instead of {before}': '{now} en lugar de {before}',
 };

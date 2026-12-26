@@ -4,6 +4,7 @@ import { Words } from '../words';
 export const shared: Words = {
   'Available: highest first': 'Más disponibles primero',
   'Hours a week: highest first': 'Más horas semanales primero',
+  Difference: 'Diferencia',
   'How many people: highest first': 'Más personas primero',
   'Markets: highest first': 'Más mercados primero',
   'Of its limits used: highest first': 'Mayor uso de sus límites primero',
@@ -12,6 +13,7 @@ export const shared: Words = {
   'per night': 'por noche',
   'per week': 'a la semana',
   'Reviews: highest first': 'Con más opiniones primero',
+  'Share of total': 'Parte del total',
   'Workflows before it: highest first': 'Más flujos previos primero',
   '{count} {things} without a picture': '{count} {things} sin imagen',
   '## Before you decide': '## Antes de decidirte',
