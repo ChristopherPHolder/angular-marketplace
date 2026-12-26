@@ -64,6 +64,8 @@ export const encoreRow: MarketDefinition = {
       'purchase/reservations',
       'venues/*',
     ],
+    // Every ticket is in somebody's name.
+    selling: { checkout: { guests: false } },
     catalog: {
       ticket,
     },

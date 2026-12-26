@@ -8,6 +8,7 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
+import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { Bid } from '@marketplace/entities/bid/model';
 import { bidMother } from '@marketplace/entities/bid/testing';
 import { Listing } from '@marketplace/entities/listing/model';
@@ -23,6 +24,12 @@ import { provideCheckoutFakes } from '@marketplace/purchase/checkout/testing';
 import { CheckoutPage } from '../checkout-page/checkout-page';
 
 const PAY = 'markets/wheels/areas/purchase/checkout';
+const ADDRESS = {
+  'Street and number': '3 Ferry Quay',
+  'Postal code': '30150',
+  City: 'Port Alder',
+  Country: 'Austria',
+};
 const euros = (amount: number) => ({ amount, currency: 'EUR' });
 
 describe(CheckoutPage, () => {
@@ -66,6 +73,43 @@ describe(CheckoutPage, () => {
           },
           deliveryMode: 'parcel',
           method: 'bank-transfer',
+        },
+      },
+    ]);
+  });
+
+  it('sells to a guest, and shows them the way back to their order', async () => {
+    const { api, bag } = openPage({ isGuest: true });
+    api.onPost('markets/wheels/areas/purchase/guest-checkout', {
+      orders: [orderMother.build({ number: 'A-8' })],
+      key: 'long-and-secret',
+    });
+    expect(await screen.findByRole('link', { name: 'Sign in' })).toBeInstanceOf(
+      HTMLElement,
+    );
+
+    await fillInForm({
+      'E-mail': 'cleo@example.com',
+      'Full name': 'Cleo Park',
+    });
+    await goOn();
+    await screen.findByRole('heading', { name: 'Address' });
+    await fillInForm({ ...ADDRESS, 'How should it come?': 'Parcel' });
+    await goOn();
+    await fillInPayment();
+    await payNow();
+
+    const order = await screen.findByRole('link', { name: /Order A-8/ });
+    expect(order.getAttribute('href')).toBe(
+      '/wheels/purchase/checkout/guest-order?key=long-and-secret',
+    );
+    expect(bag.count()).toBe(0);
+    expect(api.writes).toMatchObject([
+      {
+        body: {
+          guest: { name: 'Cleo Park', email: 'cleo@example.com' },
+          lines: [{ listingId: 'demo:lamp', quantity: 2 }],
+          deliveryMode: 'parcel',
         },
       },
     ]);
@@ -177,15 +221,16 @@ describe(CheckoutPage, () => {
     await screen.findByRole('heading', { name: 'Address' });
     await fillInForm({
       'Full name': 'Ada Field',
-      'Street and number': '3 Ferry Quay',
-      'Postal code': '30150',
-      City: 'Port Alder',
-      Country: 'Austria',
+      ...ADDRESS,
     });
     await goOn();
     await screen.findByRole('heading', { name: 'Delivery' });
     await fillInForm({ 'How should it come?': 'Parcel' });
     await goOn();
+    await fillInPayment();
+  }
+
+  async function fillInPayment() {
     await screen.findByRole('heading', { name: 'Payment' });
     await fillInForm({
       'How do you want to pay?': 'Bank transfer',
@@ -215,10 +260,12 @@ describe(CheckoutPage, () => {
     offer,
     bid,
     listing,
+    isGuest = false,
   }: {
     readonly offer?: Partial<Offer>;
     readonly bid?: Partial<Bid>;
     readonly listing?: Partial<Listing>;
+    readonly isGuest?: boolean;
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
@@ -228,6 +275,7 @@ describe(CheckoutPage, () => {
           ...(bid && { bids: [bidMother.build(bid)] }),
         }),
         provideApiClientFake(),
+        isGuest ? [] : provideSignedInUser(),
         provideRouter([]),
       ],
     });

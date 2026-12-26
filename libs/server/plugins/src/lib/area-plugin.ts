@@ -1,6 +1,7 @@
 import type { FileSystem, Layer, Path } from 'effect';
 import type { Etag, HttpPlatform, HttpRouter } from 'effect/http';
 import type { FromVisitor } from '@marketplace/server/session';
+import type { KeptData } from '@marketplace/server/storage';
 import type { AreaMarkets, InAreaMarket } from './area-markets';
 import type { MarketChanges, WishChecks } from './market-changes';
 
@@ -11,6 +12,8 @@ export type AreaServices =
   | WishChecks
   | FromVisitor
   | InAreaMarket
+  // What has to outlive a restart. Begin a name with the market and the area.
+  | KeptData
   | HttpRouter.HttpRouter
   // What answers over HTTP need themselves.
   | Etag.Generator

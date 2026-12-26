@@ -215,7 +215,7 @@ How many parts depend on these, directly or through others. The app depends on a
 | `core/kinds/ui`               |          1,017 |
 | `core/reporting/ui`           |            891 |
 | `entities/listing/ui`         |            183 |
-| `entities/order/data-access`  |            264 |
+| `entities/order/data-access`  |            265 |
 | `purchase/bag/data-access`    |              9 |
 | `listing/reviews/data-access` |              5 |
 
@@ -323,6 +323,7 @@ These are examples to build against, not a limit. Layouts can place any widget a
 | checkout.start     | `purchase/bag`            | `purchase/checkout`           |
 | checkout.start     | `purchase/auctions`       | `purchase/checkout`           |
 | checkout.start     | `purchase/reservations`   | `purchase/checkout`           |
+| guest-order.open   | `communication/inbox`     | `purchase/checkout`           |
 | bag.add            | `blocks/ads`              | `purchase/bag`                |
 | bag.add            | `business/order-lists`    | `purchase/bag`                |
 | bag.add            | `business/quick-order`    | `purchase/bag`                |

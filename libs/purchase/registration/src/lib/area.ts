@@ -60,6 +60,14 @@ export const purchaseArea: AreaRegistration = {
           (m) => m.checkoutStart,
         ),
     },
+    {
+      name: 'guest-order.open',
+      module: 'purchase/checkout',
+      load: () =>
+        import('@marketplace/purchase/checkout/data-access').then(
+          (m) => m.guestOrderOpen,
+        ),
+    },
   ],
   loadBlocks: () => import('./blocks').then((m) => m.blocks),
 };

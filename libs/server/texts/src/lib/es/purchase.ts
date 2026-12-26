@@ -80,6 +80,7 @@ export const purchase: Words = {
   'Kept for later': 'Para más tarde',
   'Latest bids': 'Últimas pujas',
   'Let it come by itself': 'Deja que llegue solo',
+  'Make a guest': 'Marcar como persona sin cuenta',
   'Mark as paid': 'Marcar como pagado',
   'Money we hold until both sides are happy.':
     'Dinero que guardamos hasta que ambas partes estén contentas.',
@@ -106,6 +107,9 @@ export const purchase: Words = {
     'Un código por pedido. Vale para todo lo que no esté ya rebajado.',
   'One less': 'Uno menos',
   'One more': 'Uno más',
+  'Only somebody with the address of this page can see it. Keep it, and look here whenever you want to know how far things are.':
+    'Solo quien tiene la dirección de esta página puede verla. Guárdala y entra aquí cuando quieras saber cómo va todo.',
+  'Open an account': 'Abrir una cuenta',
   'Open an order to see this': 'Abre un pedido para ver esto',
   'Pay a deposit': 'Pagar una señal',
   'Pay as a guest': 'Pagar como invitado',
@@ -163,6 +167,8 @@ export const purchase: Words = {
   'Ten percent now, and nobody else can buy it for seven days. You get it back if it isn’t as described.':
     'Un diez por ciento ahora, y nadie más puede comprarlo en siete días. Te lo devolvemos si no es como se describe.',
   'Ten percent off your first order': 'Un diez por ciento en tu primer pedido',
+  'Thank you. Here you see how far your order is.':
+    'Gracias. Aquí ves cómo va tu pedido.',
   'Thank you. We sent the confirmation to your e-mail address.':
     'Gracias. Hemos enviado la confirmación a tu correo.',
   'Thank you. Your order is in, and the seller knows.':
@@ -176,6 +182,8 @@ export const purchase: Words = {
   'The codes you can use right now.': 'Los códigos que puedes usar ahora.',
   'The first part in 30 days': 'El primer plazo en 30 días',
   'The first part today': 'El primer plazo hoy',
+  'The link in our e-mail about your order leads to it. If you have an account, sign in to see what you bought.':
+    'El enlace de nuestro correo sobre tu pedido lleva a él. Si tienes una cuenta, inicia sesión para ver lo que compraste.',
   'The offers you made, and what came back.':
     'Las ofertas que hiciste y la respuesta.',
   'The seller answers within two days. You only pay when they say yes.':
@@ -232,6 +240,8 @@ export const purchase: Words = {
     'Guardamos tu dinero hasta que todo esté bien',
   'We never see the full number. Our payment partner keeps it.':
     'Nunca vemos el número completo. Lo guarda nuestro socio de pagos.',
+  'We sent you an e-mail with a link to your order. Keep it: without an account, there is no other way back.':
+    'Te hemos enviado un correo con un enlace a tu pedido. Guárdalo: sin cuenta no hay otra forma de volver.',
   'What comes by itself, and when the next one is due.':
     'Lo que llega solo y cuándo toca el siguiente.',
   'What do you call it?': '¿Cómo la llamas?',
@@ -251,6 +261,9 @@ export const purchase: Words = {
     'Cuando dices que todo está bien, o cuando pasan los tres días.',
   'Where you lead, and where somebody was quicker.':
     'Dónde vas ganando y dónde alguien fue más rápido.',
+  'Which order is it?': '¿Qué pedido es?',
+  'With an account, you see what you buy next in one place.':
+    'Con una cuenta ves tus próximas compras en un solo lugar.',
   'With the card or wallet you used last. You check everything before you pay.':
     'Con la última tarjeta o cartera que usaste. Lo revisas todo antes de pagar.',
   Withdraw: 'Retirar',
@@ -268,6 +281,8 @@ export const purchase: Words = {
     'Tienes tres días desde que te llega. Dinos si algo va mal.',
   'You haven’t bid on anything yet': 'Todavía no has pujado por nada',
   'You haven’t offered anything yet': 'Aún no has hecho ninguna oferta',
+  'You don’t need an account to buy this. Do you have one?':
+    'No necesitas una cuenta para comprar esto. ¿Tienes una?',
   'You pay in the next step. We keep the money until it is with you.':
     'Pagas en el siguiente paso. Guardamos el dinero hasta que lo tengas.',
   'You pay us': 'Nos pagas a nosotros',
@@ -293,6 +308,7 @@ export const purchase: Words = {
   'each time': 'cada vez',
   orders: 'pedidos',
   promotions: 'promociones',
+  'Your orders': 'Tus pedidos',
   '{answer} is one of our gift cards':
     '{answer} es una de nuestras tarjetas regalo',
   '{answer} isn’t one of ours. They start with GC and have ten signs':

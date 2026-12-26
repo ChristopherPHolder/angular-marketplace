@@ -40,8 +40,11 @@ interface AnyPage {
   /** In the address, and in the configuration of a market: `add-a-vehicle`. */
   readonly name: string;
   readonly title: string;
-  /** Visitors sign in first, also where the others are for everybody. */
-  readonly signedIn?: boolean;
+  /**
+   * Visitors sign in first, also where the others are for everybody. Or only
+   * when this says so, which can `inject()` what it needs to know.
+   */
+  readonly signedIn?: boolean | (() => boolean);
 }
 
 interface PageWithIntro extends AnyPage {

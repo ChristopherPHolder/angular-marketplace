@@ -6,11 +6,8 @@ import { Alert } from '@marketplace/design-system/alert';
 import { Link } from '@marketplace/design-system/link';
 import { Order } from '@marketplace/entities/order/model';
 import { HistoryStore } from '@marketplace/orders/history/data-access';
-import {
-  Advice,
-  HistoryProgress,
-  OrderPictures,
-} from '@marketplace/orders/history/ui';
+import { OrderProgress } from '@marketplace/entities/order/ui';
+import { Advice, OrderPictures } from '@marketplace/orders/history/ui';
 
 /** What is in it, how far it is, and what to do next. */
 @Component({
@@ -18,7 +15,7 @@ import {
   imports: [
     Advice,
     Alert,
-    HistoryProgress,
+    OrderProgress,
     Link,
     MarketLink,
     OrderPictures,
@@ -31,7 +28,7 @@ import {
       }}</a>
     </div>
     <orders-order-pictures [lines]="one().lines" />
-    <orders-history-progress [order]="one()" />
+    <entity-order-progress [order]="one()" />
     <orders-advice
       [order]="one()"
       [busy]="confirming.isBusy()"

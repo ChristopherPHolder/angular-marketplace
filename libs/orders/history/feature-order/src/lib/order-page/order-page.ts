@@ -8,11 +8,8 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { Order, ORDER_KIND } from '@marketplace/entities/order/model';
 import { HistoryStore } from '@marketplace/orders/history/data-access';
-import {
-  Advice,
-  HistoryProgress,
-  OrderSums,
-} from '@marketplace/orders/history/ui';
+import { OrderProgress, OrderSums } from '@marketplace/entities/order/ui';
+import { Advice } from '@marketplace/orders/history/ui';
 import { OrderPageAddress } from '../order-page-address/order-page-address';
 import { OrderPageHeading } from '../order-page-heading/order-page-heading';
 import { OrderPageHelp } from '../order-page-help/order-page-help';
@@ -28,7 +25,7 @@ import { OrderPageSkeleton } from '../order-page-skeleton/order-page-skeleton';
   imports: [
     Advice,
     Alert,
-    HistoryProgress,
+    OrderProgress,
     LoadFailure,
     OrderPageAddress,
     OrderPageHeading,

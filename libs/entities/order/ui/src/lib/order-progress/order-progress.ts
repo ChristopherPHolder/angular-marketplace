@@ -17,7 +17,7 @@ const WAYS: Readonly<Record<OrderDeliveryMode, readonly OrderStatus[]>> = {
 
 /** How far an order is, on the way that fits how it gets to somebody. */
 @Component({
-  selector: 'orders-history-progress',
+  selector: 'entity-order-progress',
   imports: [StatusWay],
   template: `<core-status-way
     [status]="order().status"
@@ -25,7 +25,7 @@ const WAYS: Readonly<Record<OrderDeliveryMode, readonly OrderStatus[]>> = {
     [way]="way()"
   />`,
 })
-export class HistoryProgress {
+export class OrderProgress {
   readonly order = input.required<Pick<Order, 'status' | 'deliveryMode'>>();
 
   protected readonly statuses = ORDER_STATUSES;

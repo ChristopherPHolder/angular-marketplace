@@ -225,6 +225,50 @@ describe('the checkout', () => {
     expect(await all('order')).toMatchObject([{ note: 'Friends pay less' }]);
   });
 
+  it('sells to a guest, who alone can look at the order afterwards', async () => {
+    const { payAsGuest, visitor, all, told } = await openShop();
+
+    const answer = await payAsGuest();
+    const { orders, key } = answer.json();
+
+    expect(answer.statusCode).toBe(200);
+    expect(await all('user')).toMatchObject([
+      { name: 'Ida Moss', email: 'ida@example.com', status: 'guest' },
+    ]);
+    const [guest] = await all('user');
+    expect(await all('order')).toMatchObject([
+      { buyerId: guest.id, sellerId: 'demo:north', status: 'paid' },
+    ]);
+    expect(await all('payment')).toMatchObject([{ payerId: guest.id }]);
+    expect(await all('address')).toMatchObject([{ userId: guest.id }]);
+    expect(told).toContainEqual({ to: guest.id, topic: 'order.placed' });
+    const look = (key: string) => visitor.get(`/guest-orders/${key}`);
+    expect((await look(key)).json()).toEqual({ orders });
+    expect((await look('demo:new-1')).statusCode).toBe(404);
+  });
+
+  it('makes nobody a guest while there is nothing to sell', async () => {
+    const { payAsGuest, all } = await openShop([
+      listing('demo:lamp', { quantity: 0 }),
+    ]);
+
+    expect((await payAsGuest()).statusCode).toBe(409);
+    expect((await payAsGuest({ method: 'installments' })).statusCode).toBe(422);
+    expect(await all('user')).toEqual([]);
+  });
+
+  it('sends guests to sign in where the market wants an account', async () => {
+    const { payAsGuest, all } = await openShop(
+      undefined,
+      'ada',
+      {},
+      { selling: { checkout: { guests: false } } },
+    );
+
+    expect((await payAsGuest()).statusCode).toBe(401);
+    expect(await all('order')).toEqual([]);
+  });
+
   async function openShop(
     listings: readonly Listing[] = [listing('demo:lamp')],
     who: 'ada' | 'ben' = 'ada',
@@ -250,12 +294,24 @@ describe('the checkout', () => {
       },
     );
     const client = server.signedIn(who);
+    const visitor = server.visitor();
+    visitor.cookies['XSRF-TOKEN'] = 'token';
+    const lines = [{ listingId: 'demo:lamp', quantity: 1 }];
     return {
+      visitor,
+      told: server.told,
       all: (kind: string) => server.run(server.data.all(kind)),
       pay: (wish: object = {}) =>
         client.post('/checkout', {
           ...WISH,
-          lines: [{ listingId: 'demo:lamp', quantity: 1 }],
+          lines,
+          ...wish,
+        }),
+      payAsGuest: (wish: object = {}) =>
+        visitor.post('/guest-checkout', {
+          ...WISH,
+          lines,
+          guest: { name: 'Ida Moss', email: 'ida@example.com' },
           ...wish,
         }),
     };

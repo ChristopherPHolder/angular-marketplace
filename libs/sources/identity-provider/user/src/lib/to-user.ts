@@ -14,6 +14,7 @@ const STATUS_WORDS: Readonly<Record<User['status'], string>> = {
   invited: 'STAGED',
   blocked: 'SUSPENDED',
   closed: 'DEPROVISIONED',
+  guest: 'GUEST',
 };
 const ROLE_WORDS: Readonly<Record<User['role'], string>> = {
   member: 'CUSTOMER',

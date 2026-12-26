@@ -5,7 +5,7 @@
     <ng-template coreSlot="summary">
       <orders-order-page-heading [order]="shown" />
       <section class="now">
-        <orders-history-progress [order]="shown" />
+        <entity-order-progress [order]="shown" />
         <orders-advice
           [order]="shown"
           [busy]="confirming.isBusy()"
@@ -33,7 +33,7 @@
       <orders-order-page-help [order]="shown" />
     </ng-template>
     <ng-template coreSlot="side">
-      <orders-order-sums [order]="shown" />
+      <entity-order-sums [order]="shown" />
       <orders-order-page-address [order]="shown" />
     </ng-template>
   } @else if (order.error()) {

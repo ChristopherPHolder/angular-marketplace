@@ -136,6 +136,13 @@ export const USUAL_STEPS: readonly CheckoutStep[] = [
 /** Shorter: who doesn't want an account wants to be done. */
 export const USUAL_GUEST_STEPS: readonly CheckoutStep[] = [
   step('You', 'eMail', 'fullName', 'phone'),
-  step('Address', 'streetNumber', 'postalCode', 'city', 'country'),
+  step(
+    'Address',
+    'streetNumber',
+    'postalCode',
+    'city',
+    'country',
+    'shouldCome',
+  ),
   step('Payment', 'wantPay', 'iAgreeTerms'),
 ];

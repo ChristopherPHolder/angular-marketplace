@@ -20,12 +20,15 @@ import {
 } from '@marketplace/purchase/bag/util';
 import {
   CheckoutAddress,
+  CheckoutAnswers,
   CheckoutWish,
+  GuestWish,
   isPaidAtOnce,
+  sellsToGuests,
 } from '@marketplace/purchase/checkout/util';
-import { Conflict, Invalid } from '@marketplace/server/http';
+import { Conflict, Invalid, NotSignedIn } from '@marketplace/server/http';
 import { AreaMarket, MarketItem } from '@marketplace/server/plugins';
-import type { SignedIn } from '@marketplace/server/session';
+import type { SignedIn, Visitor } from '@marketplace/server/session';
 import { groupBy } from '@marketplace/toolkit/collections';
 
 /** What goes to one seller. */
@@ -35,6 +38,9 @@ interface Purchase {
   /** Nobody else has a say about this price any more. */
   readonly isAgreed: boolean;
 }
+
+/** With an account or as a guest, but always somebody the market knows. */
+export type Buyer = Visitor & Required<Pick<Visitor, 'user'>>;
 
 /**
  * Makes an order for each seller, and pays it. What it costs is worked out here,
@@ -46,9 +52,7 @@ export const placeOrders = Effect.fn('placeOrders')(function* (
   buyer: SignedIn,
   wish: CheckoutWish,
 ) {
-  const { data } = market;
-  const configuration = yield* market.configuration;
-  yield* checkWay(wish, configuration);
+  yield* checkWay(wish, yield* market.configuration, { isGuest: false });
   const agreed = agreedIn(wish);
   const purchases = agreed
     ? [yield* findAgreed(market, buyer, agreed)]
@@ -56,6 +60,58 @@ export const placeOrders = Effect.fn('placeOrders')(function* (
   if (purchases.some(({ sellerId }) => sellerId === buyer.sellerId)) {
     return yield* new Conflict({ message: 'You can’t buy from yourself' });
   }
+  const orders = yield* orderAll(market, buyer, purchases, wish);
+  // What they agreed on is done, and can't be bought a second time.
+  if (agreed) {
+    yield* market.data.change(
+      agreed.kind,
+      agreed.id,
+      { status: 'paid' },
+      buyer,
+    );
+  }
+  return orders;
+});
+
+/**
+ * The same for somebody without an account. They become a person the market
+ * knows only once there is something to sell to them.
+ */
+export const placeGuestOrders = Effect.fn('placeGuestOrders')(function* (
+  market: AreaMarket,
+  { guest, lines, ...wish }: GuestWish,
+) {
+  const configuration = yield* market.configuration;
+  if (!sellsToGuests(configuration.selling?.checkout)) {
+    return yield* new NotSignedIn({ message: 'Sign in first' });
+  }
+  yield* checkWay(wish, configuration, { isGuest: true });
+  const purchases = yield* findBag(market, lines);
+  const person = yield* market.data.create(
+    'user',
+    {
+      ...guest,
+      status: 'guest',
+      role: 'member',
+      language: configuration.language,
+    },
+    {},
+  );
+  const user = { id: person.id, name: guest.name, permissions: [] };
+  return {
+    guestId: person.id,
+    orders: yield* orderAll(market, { user }, purchases, wish),
+  };
+});
+
+/** One for each seller, once all of it can be sold. */
+const orderAll = Effect.fnUntraced(function* (
+  market: AreaMarket,
+  buyer: Buyer,
+  purchases: readonly Purchase[],
+  wish: CheckoutAnswers,
+) {
+  const { data } = market;
   const { id: buyerId } = buyer.user;
   const drafts = yield* Effect.forEach(
     purchases,
@@ -71,22 +127,18 @@ export const placeOrders = Effect.fn('placeOrders')(function* (
     },
   );
   const addressId = yield* findAddress(market, buyer, wish.address);
-  const orders = yield* Effect.forEach(drafts, (draft) =>
+  return yield* Effect.forEach(drafts, (draft) =>
     order(market, buyer, { ...draft, addressId } as OrderDraft, wish),
   );
-  // What they agreed on is done, and can't be bought a second time.
-  if (agreed) {
-    yield* data.change(agreed.kind, agreed.id, { status: 'paid' }, buyer);
-  }
-  return orders;
 });
 
 /** What the page of this market wouldn't have offered. */
 const checkWay = Effect.fnUntraced(function* (
-  { method, deliveryMode, address }: CheckoutWish,
+  { method, deliveryMode, address }: CheckoutAnswers,
   { selling }: MarketConfiguration,
+  buyer: { readonly isGuest: boolean },
 ) {
-  const ways = paymentsFor(selling?.checkout ?? {}, { isGuest: false });
+  const ways = paymentsFor(selling?.checkout ?? {}, buyer);
   if (!ways.some(({ value }) => value === nameOf(method))) {
     return yield* new Invalid({ message: 'This market has no such payment' });
   }
@@ -183,7 +235,7 @@ const findAgreed = Effect.fnUntraced(function* (
 /** One they had before, or it is with the others from now on. */
 const findAddress = Effect.fnUntraced(function* (
   { data }: AreaMarket,
-  buyer: SignedIn,
+  buyer: Buyer,
   address: CheckoutAddress | undefined,
 ) {
   if (!address) return '';
@@ -216,9 +268,9 @@ const findAddress = Effect.fnUntraced(function* (
 /** Whoever really takes the money is asked here. */
 const order = Effect.fnUntraced(function* (
   { data }: AreaMarket,
-  buyer: SignedIn,
+  buyer: Buyer,
   draft: OrderDraft,
-  { method }: CheckoutWish,
+  { method }: CheckoutAnswers,
 ) {
   const placed = (yield* data.create(
     'order',

@@ -5,9 +5,9 @@ import {
   OrderDeliveryMode,
   OrderStatus,
 } from '@marketplace/entities/order/model';
-import { HistoryProgress } from './history-progress';
+import { OrderProgress } from './order-progress';
 
-describe(HistoryProgress, () => {
+describe(OrderProgress, () => {
   it('shows the whole way with where it is now', async () => {
     mountProgress('paid', 'parcel');
 
@@ -40,7 +40,7 @@ describe(HistoryProgress, () => {
   });
 
   function mountProgress(status: OrderStatus, deliveryMode: OrderDeliveryMode) {
-    TestBed.createComponent(HistoryProgress, {
+    TestBed.createComponent(OrderProgress, {
       bindings: [inputBinding('order', () => ({ status, deliveryMode }))],
     });
   }

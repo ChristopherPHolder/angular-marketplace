@@ -1,3 +1,4 @@
+import type { CheckoutRules } from '@marketplace/core/configuration/util';
 import type { FormValues } from '@marketplace/core/forms/util';
 import {
   ORDER_DELIVERY_MODE_OPTIONS,
@@ -48,6 +49,28 @@ export interface CheckoutAnswer {
   readonly orders: readonly Order[];
 }
 
+/** Whoever buys without an account. The address is only for this order. */
+export interface Guest {
+  readonly name: string;
+  readonly email: string;
+  readonly phone?: string;
+}
+
+/** An offer or a bid belongs to somebody with an account, so a guest has only a bag. */
+export interface GuestWish extends CheckoutAnswers {
+  readonly guest: Guest;
+  readonly lines: readonly BagLine[];
+}
+
+export interface GuestAnswer extends CheckoutAnswer {
+  /** Whoever has it can look at these orders. Nobody can guess it. */
+  readonly key: string;
+}
+
+/** A market that doesn't say anything sells to guests. */
+export const sellsToGuests = ({ guests = true }: CheckoutRules = {}): boolean =>
+  guests;
+
 /** The money is there at once. A bank takes a few days. */
 export const isPaidAtOnce = (method: PaymentMethod): boolean =>
   method !== 'bank-transfer';
@@ -61,6 +84,14 @@ const FOR_THE_SELLER: Readonly<Record<string, string>> = {
   taxNumber: 'Tax number',
   giftMessage: 'A message with the gift',
 };
+
+/** Who it is, from the same form. */
+export function readGuest(answers: FormValues): Guest {
+  const [name, email, phone] = ['fullName', 'eMail', 'phone'].map((one) =>
+    String(answers[one] ?? '').trim(),
+  );
+  return { name, email, ...(phone && { phone }) };
+}
 
 /** What the form of a market asked, by the names of its questions. */
 export function readAnswers(answers: FormValues): CheckoutAnswers {

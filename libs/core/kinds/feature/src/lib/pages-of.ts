@@ -62,7 +62,16 @@ function routeOf(
     path,
     ...(!path && { pathMatch: 'full' }),
     title: titleOf(page),
-    ...(page.signedIn && !access && { canMatch: [signedInGuard] }),
+    ...(page.signedIn &&
+      !access && {
+        canMatch: [
+          () => {
+            const { signedIn } = page;
+            const isNeeded = typeof signedIn !== 'function' || signedIn();
+            return !isNeeded || signedInGuard();
+          },
+        ],
+      }),
     resolve: {
       page: pageLayout(`${domain}/${page.name}`, undefined, loadComponent),
     },

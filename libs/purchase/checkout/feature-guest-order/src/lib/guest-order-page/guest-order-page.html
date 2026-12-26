@@ -1,0 +1,72 @@
+<core-page-layout page="purchase/checkout/guest-order">
+  <ng-template coreSlot="main">
+    @if (orders.hasValue()) {
+      <core-page-heading [heading]="heading()" />
+      <p class="hint">
+        {{
+          'Only somebody with the address of this page can see it. Keep it, and look here whenever you want to know how far things are.'
+            | text
+        }}
+      </p>
+      @for (order of orders.value(); track order.id) {
+        <article>
+          <header>
+            <h2>{{ 'Order {number}' | text: { number: order.number } }}</h2>
+            <p>
+              {{
+                'Ordered on {day}'
+                  | text: { day: order.placedAt | date: 'long' }
+              }}
+              ·
+              <a
+                dsLink
+                [coreMarketLink]="'listing/sellers/' + order.sellerId"
+                >{{ order.sellerName }}</a
+              >
+            </p>
+          </header>
+          <entity-order-progress [order]="order" />
+          <entity-order-inside [order]="order" />
+          <div class="ends">
+            <section>
+              <h3>{{ 'Delivery' | text }}</h3>
+              <p>
+                {{ order.deliveryMode | choice: modes }}
+                @if (
+                  order.deliveryMode === 'parcel' ||
+                  order.deliveryMode === 'freight'
+                ) {
+                  <br />{{ order.addressName }}
+                }
+              </p>
+              @if (order.expectedAt; as day) {
+                <p>
+                  {{ 'Promised for {day}' | text: { day: day | date: 'long' } }}
+                </p>
+              }
+            </section>
+            <entity-order-sums [order]="order" />
+          </div>
+        </article>
+      }
+      <p class="hint">
+        {{ 'With an account, you see what you buy next in one place.' | text }}
+        <a dsLink coreMarketLink="register">{{ 'Open an account' | text }}</a>
+      </p>
+    } @else if (orders.error()) {
+      <core-load-failure [error]="orders.error()" (retry)="orders.reload()" />
+    } @else if (!key()) {
+      <ds-empty-state [heading]="'Which order is it?' | text" [level]="1">
+        <p>
+          {{
+            'The link in our e-mail about your order leads to it. If you have an account, sign in to see what you bought.'
+              | text
+          }}
+        </p>
+        <a dsLink coreMarketLink="sign-in">{{ 'Sign in' | text }}</a>
+      </ds-empty-state>
+    } @else {
+      <ds-loading-state like="picture" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

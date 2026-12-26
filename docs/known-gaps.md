@@ -8,7 +8,7 @@ Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pr
 
 ## Between areas
 
-- Buying needs an account. The guest checkout only sends its form, and no order comes of it.
+- What somebody bought as a guest stays with the link in their e-mail. It doesn’t move to an account they open later, and later e-mails about it carry no link.
 - Nobody really takes the money: a card is paid at once, and a bank transfer waits until the seller says it is there.
 - Whoever wins an auction and never pays isn't reminded. The lot stays reserved until the seller puts it back.
 - The demo's auctions all end within two weeks of its start. After that, only new lots can be bid on.
