@@ -1,4 +1,5 @@
 import { pagesOf } from '@marketplace/core/kinds/feature';
+import { searchAhead } from '@marketplace/core/search/data-access';
 
 /** The way a market sorts what it has. */
 export const routes = pagesOf({ domain: 'discovery/categories' }, [
@@ -15,6 +16,7 @@ export const routes = pagesOf({ domain: 'discovery/categories' }, [
     name: 'category',
     title: 'Category',
     needsId: true,
+    ahead: ({ id, params }) => searchAhead(params, { categoryId: [id] }),
     load: async () =>
       (await import('@marketplace/discovery/categories/feature-category'))
         .CategoryPage,

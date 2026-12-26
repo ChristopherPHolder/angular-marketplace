@@ -26,8 +26,8 @@ interface Connection {
 
 /**
  * Prepares the pages people will probably open next: the one behind a link they
- * point at, touch or reach with the keyboard, and once nothing else is going
- * on, those that the links they see lead to most.
+ * point at, touch or reach with the keyboard, with what it is about, and once
+ * nothing else is going on, those that the links they see lead to most.
  */
 export function provideNextPages(areas: readonly Area[]): EnvironmentProviders {
   return makeEnvironmentProviders([
@@ -50,7 +50,7 @@ function watchLinks(): void {
   let resting: ReturnType<typeof setTimeout> | undefined;
   const prepare = ({ target }: Event) => {
     const address = addressOf(target);
-    if (address) void pages.prepare(address);
+    if (address) void pages.expect(address);
   };
   const prepareSoon = (event: Event) => {
     clearTimeout(resting);
@@ -112,7 +112,7 @@ function addressOf(target: EventTarget | null): string | undefined {
   const link = target.closest<HTMLAnchorElement>('a[href]');
   const isHere =
     link && link.origin === link.ownerDocument.defaultView?.location.origin;
-  return isHere ? link.pathname : undefined;
+  return isHere ? link.pathname + link.search : undefined;
 }
 
 /** Safari has no idle callback, and only waits a moment. */

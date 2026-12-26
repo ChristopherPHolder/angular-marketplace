@@ -87,6 +87,10 @@ export class ApiClientFake extends ApiClient {
     return this.answer<T>({ method: 'GET', path, params, body: undefined });
   }
 
+  ahead(path: string, params: QueryParams = {}): void {
+    this.get(path, params).catch(() => undefined);
+  }
+
   post<T>(path: string, body?: unknown): Promise<T> {
     return this.answer<T>({ method: 'POST', path, params: {}, body });
   }

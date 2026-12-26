@@ -88,6 +88,32 @@ export function injectSearch<T>(): SearchStore<T> {
   return inject<SearchStore<T>>(SearchStore);
 }
 
+/**
+ * For the page of a search that somebody is about to open, see `ahead` in its
+ * description: asks for what it finds first. Call it where `inject()` works.
+ */
+export function searchAhead(
+  params: Readonly<Record<string, string>>,
+  always?: FilterValues,
+): void {
+  const query = fromSearchParams(params);
+  inject(ApiClient).ahead(
+    marketSearch(),
+    askedParams(query, alwaysAsked(always)),
+  );
+}
+
+const marketSearch = () =>
+  `markets/${inject(MarketStore).configuration().market}/search`;
+
+const alwaysAsked = (filters: FilterValues = EMPTY_QUERY.filters) =>
+  new URLSearchParams(toSearchParams({ ...EMPTY_QUERY, filters })).toString();
+
+const askedParams = (query: SearchQuery, always: string) => ({
+  ...toSearchParams(query),
+  ...Object.fromEntries(new URLSearchParams(always)),
+});
+
 /** The last searches, for who goes back to one. */
 @Service()
 class LastSearches extends Remembered<Found<unknown>> {
@@ -105,9 +131,7 @@ export class SearchStore<T = unknown> implements SearchView<T> {
   private readonly router = inject(Router);
   private readonly api = inject(ApiClient);
   private readonly options = inject(SEARCH_OPTIONS);
-  private readonly path =
-    this.options.path ??
-    `markets/${inject(MarketStore).configuration().market}/search`;
+  private readonly path = this.options.path ?? marketSearch();
   private readonly params = toSignal(inject(ActivatedRoute).queryParams, {
     requireSync: true,
   });
@@ -123,13 +147,8 @@ export class SearchStore<T = unknown> implements SearchView<T> {
   );
 
   private readonly always = computed(() => {
-    const { always = EMPTY_QUERY.filters } = this.options;
-    return new URLSearchParams(
-      toSearchParams({
-        ...EMPTY_QUERY,
-        filters: typeof always === 'function' ? always() : always,
-      }),
-    ).toString();
+    const { always } = this.options;
+    return alwaysAsked(typeof always === 'function' ? always() : always);
   });
   /** Everything that is asked for. Searches that differ in what is always asked are different ones. */
   private readonly name = computed(
@@ -141,10 +160,10 @@ export class SearchStore<T = unknown> implements SearchView<T> {
     params: () => ({ query: this.query(), always: this.always() }),
     loader: async ({ params: { query, always } }): Promise<Found<T>> => ({
       query,
-      result: await this.api.get<SearchResult<T>>(this.path, {
-        ...toSearchParams(query),
-        ...Object.fromEntries(new URLSearchParams(always)),
-      }),
+      result: await this.api.get<SearchResult<T>>(
+        this.path,
+        askedParams(query, always),
+      ),
     }),
   });
 
