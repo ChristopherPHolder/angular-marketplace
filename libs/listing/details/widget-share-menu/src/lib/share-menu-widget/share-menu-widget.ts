@@ -16,6 +16,7 @@ const NAMES = {
   whatsapp: 'WhatsApp',
   telegram: 'Telegram',
   facebook: 'Facebook',
+  x: 'X',
 } as const;
 
 /** Tells somebody else about this listing. */

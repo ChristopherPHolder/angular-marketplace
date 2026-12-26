@@ -28,8 +28,10 @@ import {
   DEMO_PASSWORD,
   DEMO_PEOPLE,
 } from '@marketplace/sources/demo/authentication';
+import { bringsRecords } from '@marketplace/sources/demo/connection';
 import { listen, marketplace, routerConfig } from './server/create-server';
 import { Environment, environment } from './server/environment';
+import { checkSeeds } from './server/markets/check-seeds';
 import { chooseMarkets, withOwnAccounts } from './server/markets/own-markets';
 import { plannedSources } from './server/markets/planned-sources';
 import type { PageContext } from './server/own-address';
@@ -46,10 +48,16 @@ const app = ({ isDemo, admin, ownAddress, ...settings }: Environment) =>
         serve: settings.markets,
         folder: settings.marketsFolder,
       });
+      yield* checkSeeds(chosen);
+      const chosenBy = new Map(
+        chosen.map((one) => [one.configuration.market, one]),
+      );
+      const seedsOf = (market: string) => chosenBy.get(market)?.seeds;
       return marketplace({
         markets: isDemo ? chosen : withOwnAccounts(chosen),
         sourcesFor: plannedSources({
           storage,
+          seedsOf,
           signIn: {
             isOpen: isDemo,
             admin: admin && {
@@ -61,6 +69,8 @@ const app = ({ isDemo, admin, ownAddress, ...settings }: Environment) =>
               Console.log(`Code for ${email}: ${code}`),
           },
         }),
+        personalOf: (market) => chosenBy.get(market)?.personal,
+        marketsFolder: settings.marketsFolder,
         sessions: settings.sessions,
         demoPeople: isDemo
           ? DEMO_PEOPLE.map((person) => ({
@@ -69,6 +79,10 @@ const app = ({ isDemo, admin, ownAddress, ...settings }: Environment) =>
             }))
           : [],
         isLively: settings.isLively,
+        hasRealPeople: (market) => {
+          const seeds = seedsOf(market);
+          return seeds !== undefined && bringsRecords(seeds);
+        },
         pages: {
           files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),
           draw: (request) =>

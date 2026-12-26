@@ -52,6 +52,7 @@ const Configuration = Schema.Struct({
   selling: maybe(all<'selling'>()),
   legal: maybe(all<'legal'>()),
   addresses: maybe(all<'addresses'>()),
+  identity: maybe(all<'identity'>()),
   tests: all<'tests'>(),
 });
 

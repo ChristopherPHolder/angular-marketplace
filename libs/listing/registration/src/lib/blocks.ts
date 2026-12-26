@@ -179,14 +179,20 @@ export const blocks: AreaBlocks = {
       name: 'listing/details/gallery',
       label: 'Gallery',
       module: 'listing/details',
-      designs: ['thumbnails-beside', 'grid', 'full-bleed', 'scroller'],
+      designs: [
+        'thumbnails-beside',
+        'grid',
+        'full-bleed',
+        'scroller',
+        'one-by-one',
+      ],
       onPage: { reads: ['CHOSEN_VARIANT'] },
     },
     {
       name: 'listing/details/key-facts',
       label: 'Key facts',
       module: 'listing/details',
-      designs: ['icons', 'table'],
+      designs: ['icons', 'table', 'chips'],
     },
     {
       name: 'listing/details/description',
@@ -197,7 +203,7 @@ export const blocks: AreaBlocks = {
       name: 'listing/details/specifications',
       label: 'Specifications',
       module: 'listing/details',
-      designs: ['table', 'accordion'],
+      designs: ['table', 'accordion', 'checklist'],
     },
     {
       name: 'listing/details/documents',
@@ -208,6 +214,27 @@ export const blocks: AreaBlocks = {
     {
       name: 'listing/details/share-menu',
       label: 'Share menu',
+      module: 'listing/details',
+    },
+    {
+      name: 'listing/details/listing-heading',
+      label: 'Listing heading',
+      module: 'listing/details',
+      designs: ['plain', 'in-a-band'],
+    },
+    {
+      name: 'listing/details/price-box',
+      label: 'Price box',
+      module: 'listing/details',
+    },
+    {
+      name: 'listing/details/way-back',
+      label: 'Way back',
+      module: 'listing/details',
+    },
+    {
+      name: 'listing/details/quick-actions',
+      label: 'Quick actions',
       module: 'listing/details',
     },
     {
@@ -255,13 +282,13 @@ export const blocks: AreaBlocks = {
       name: 'listing/sellers/seller-card',
       label: 'Seller card',
       module: 'listing/sellers',
-      designs: ['detailed', 'banner'],
+      designs: ['detailed', 'banner', 'contact-box', 'centred', 'form'],
     },
     {
       name: 'listing/sellers/more-from-this-seller',
       label: 'More from this seller',
       module: 'listing/sellers',
-      designs: ['rows', 'carousel'],
+      designs: ['rows', 'carousel', 'grid'],
     },
     {
       name: 'listing/sellers/seller-badges',

@@ -75,7 +75,7 @@ const handlers = HttpApiBuilder.group(
           'actFor',
           Effect.fnUntraced(function* ({ payload }) {
             const { session } = yield* signedIn;
-            const { person, signedInAt, confirmedUntil } = session;
+            const { person, signedInAt, confirmedUntil, stay } = session;
             const { companies } = yield* authentication.sourceOf(signedInAt);
             const next = companies
               ? yield* companies.actFor(person.id, payload.id ?? undefined)
@@ -88,7 +88,7 @@ const handlers = HttpApiBuilder.group(
             return yield* door.open(
               { ...next, secret: next.secret ?? person.secret },
               signedInAt,
-              { confirmedUntil },
+              { confirmedUntil, stay },
             );
           }),
         )

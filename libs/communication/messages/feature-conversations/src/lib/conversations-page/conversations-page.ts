@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { MessagesStore } from '@marketplace/communication/messages/data-access';
 import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
@@ -22,6 +22,7 @@ import {
   NOTHING_SELECTED,
   Selection,
 } from '@marketplace/core/tables/util';
+import { WidgetHost } from '@marketplace/core/widgets/ui';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
@@ -65,11 +66,17 @@ const FILTERS: readonly ListFilter[] = [
     PageLayout,
     Slot,
     TextPipe,
+    WidgetHost,
   ],
   templateUrl: './conversations-page.html',
 })
 export class ConversationsPage {
   protected readonly conversationKind = CONVERSATION_KIND;
+  /** From the address: somebody pressed “Write a message” on this one. */
+  readonly listingId = input<string>();
+  protected readonly form = {
+    widget: 'communication/messages/contact-seller',
+  };
   private readonly store = inject(MessagesStore);
 
   protected readonly address = injectListAddress({

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { brotliDecompressSync } from 'node:zlib';
 import { Question, ask } from '@marketplace/server/http/testing';
+import { MarketDefinition, markets } from '@marketplace/server/markets';
 import { startServer } from './testing/start-server';
 
 const LONG_FILE = 'asset'.repeat(500);
@@ -77,6 +78,26 @@ describe('servePages', () => {
     const written = await get('/sneakers', { method: 'POST' });
 
     expect([missing.statusCode, written.statusCode]).toEqual([404, 404]);
+    expect(missing.headers['cache-control']).toContain('no-store');
+  });
+
+  it('leads from an old address to the new one', async () => {
+    const get = await setup([
+      {
+        ...sneakers,
+        configuration: {
+          ...sneakers.configuration,
+          addresses: {
+            redirects: [{ from: 'old-page', to: 'search/results?q=ñ' }],
+          },
+        },
+      },
+    ]);
+
+    const { statusCode, headers } = await get('/old-page/');
+
+    expect(statusCode).toBe(301);
+    expect(headers['location']).toBe('/solestead/search/results?q=%C3%B1');
   });
 
   it('sends pages and files packed to browsers that can unpack them', async () => {
@@ -105,7 +126,9 @@ describe('servePages', () => {
   });
 });
 
-async function setup() {
+const [sneakers] = markets;
+
+async function setup(open: readonly MarketDefinition[] = []) {
   const files = await mkdtemp(join(tmpdir(), 'pages-'));
   await writeFile(join(files, 'chunk-ABCD1234.js'), 'chunk');
   await mkdir(join(files, 'assets'));
@@ -118,7 +141,7 @@ async function setup() {
   await mkdir(join(files, 'media'));
   onTestFinished(() => rm(files, { recursive: true }));
   const server = await startServer({
-    markets: [],
+    markets: open,
     sourcesFor: () => [],
     pages: {
       files,

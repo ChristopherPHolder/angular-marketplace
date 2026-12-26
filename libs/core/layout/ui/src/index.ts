@@ -8,6 +8,7 @@ export * from './lib/items-skeleton/items-skeleton';
 export * from './lib/page-heading/page-heading';
 export * from './lib/page-section/page-section';
 export * from './lib/page-sections/page-sections';
+export * from './lib/section-frame/section-frame';
 export * from './lib/with-summary/with-summary';
 export * from './lib/arrangement/arrangement';
 export * from './lib/arranged/arranged';

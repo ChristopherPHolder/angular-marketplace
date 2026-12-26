@@ -58,11 +58,11 @@ svg {
 
 .arrow {
   position: absolute;
-  inset-block-start: 50%;
+  inset-block-start: var(--swiper-arrows-top, 50%);
   width: 44px;
   height: 44px;
   border: 1px solid var(--color-border);
-  border-radius: 50%;
+  border-radius: var(--swiper-arrows-radius, 50%);
   background: var(--color-background);
   box-shadow: var(--shadow);
   translate: 0 -50%;
@@ -80,11 +80,12 @@ svg {
 }
 
 .previous {
-  inset-inline-start: calc(var(--space) * 2);
+  inset-inline: var(--swiper-previous-start, calc(var(--space) * 2))
+    var(--swiper-previous-end, auto);
 }
 
 .next {
-  inset-inline-end: calc(var(--space) * 2);
+  inset-inline-end: var(--swiper-next-end, calc(var(--space) * 2));
 }
 
 .arrow:dir(rtl) svg {
@@ -92,7 +93,7 @@ svg {
 }
 
 .controls {
-  display: flex;
+  display: var(--swiper-controls, flex);
   align-items: center;
   justify-content: center;
   min-height: 32px;

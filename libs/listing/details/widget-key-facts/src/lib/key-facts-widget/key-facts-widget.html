@@ -8,6 +8,14 @@
   like="bar"
 >
   <ng-template>
-    <listing-key-facts-list [facts]="facts()" [look]="look" />
+    @if (look === 'chips') {
+      <h2>{{ options.title | text }}</h2>
+      <listing-key-facts-chips
+        [facts]="facts()"
+        [labelled]="options.labelled"
+      />
+    } @else {
+      <listing-key-facts-list [facts]="facts()" [look]="look" />
+    }
   </ng-template>
 </core-widget-frame>

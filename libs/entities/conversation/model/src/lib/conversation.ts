@@ -13,18 +13,27 @@ export interface ConversationMessage {
   readonly offerId?: string;
 }
 
+/** Somebody without an account. Answers reach them by e-mail. */
+export interface ConversationGuest {
+  readonly name: string;
+  readonly email: string;
+  readonly phone?: string;
+}
+
 /** One conversation, whichever source it comes from. */
 export interface Conversation {
   /** With its source: `demo:12`. */
   readonly id: string;
   readonly status: ConversationStatus;
   readonly subject: string;
+  /** Empty for a guest. */
   readonly startedById: string;
   readonly startedByName: string;
   readonly withId: string;
   readonly withName: string;
   readonly listingId?: string;
   readonly listingName?: string;
+  readonly guest?: ConversationGuest;
   readonly kind: ConversationKind;
   readonly messages: readonly ConversationMessage[];
   /** For whoever didn't write the last message, see `unreadFor`. */

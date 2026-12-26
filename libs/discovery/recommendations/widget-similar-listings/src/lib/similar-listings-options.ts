@@ -2,8 +2,11 @@
 export interface SimilarListingsOptions {
   readonly title: string;
   readonly count: number;
-  /** `simple` is the picture, the name and the price. */
-  readonly card: 'full' | 'simple';
+  /**
+   * `simple` is the picture, the name and the price. `with-chips` has a chip
+   * for every fact, and buttons.
+   */
+  readonly card: 'full' | 'simple' | 'with-chips';
   readonly whenEmpty: 'hide' | 'say';
 }
 

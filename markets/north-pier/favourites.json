@@ -1,0 +1,7 @@
+[
+  {
+    "id": "demo:1",
+    "listings": ["demo:5", "demo:1"],
+    "sellers": ["demo:2"]
+  }
+]

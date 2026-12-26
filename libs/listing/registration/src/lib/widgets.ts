@@ -26,6 +26,22 @@ export const loads: WidgetLoads = {
     import('@marketplace/listing/details/widget-share-menu').then(
       (m) => m.ShareMenuWidget,
     ),
+  'details/listing-heading': () =>
+    import('@marketplace/listing/details/widget-listing-heading').then(
+      (m) => m.ListingHeadingWidget,
+    ),
+  'details/price-box': () =>
+    import('@marketplace/listing/details/widget-price-box').then(
+      (m) => m.PriceBoxWidget,
+    ),
+  'details/way-back': () =>
+    import('@marketplace/listing/details/widget-way-back').then(
+      (m) => m.WayBackWidget,
+    ),
+  'details/quick-actions': () =>
+    import('@marketplace/listing/details/widget-quick-actions').then(
+      (m) => m.QuickActionsWidget,
+    ),
   'history/ownership-timeline': () =>
     import('@marketplace/listing/history/widget-ownership-timeline').then(
       (m) => m.OwnershipTimelineWidget,

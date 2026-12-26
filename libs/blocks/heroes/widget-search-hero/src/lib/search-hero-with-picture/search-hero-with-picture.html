@@ -1,0 +1,35 @@
+<div class="hero">
+  @if (picture(); as picture) {
+    <img alt="" fetchpriority="high" [src]="picture" />
+  }
+  <div class="words">
+    <blocks-block-heading
+      [class.unseen]="options().tab"
+      [heading]="options().title"
+      [text]="options().text"
+      [level]="1"
+    />
+    <div>
+      @if (options().tab; as tab) {
+        <p class="tab">{{ tab | text }}</p>
+      }
+      <blocks-block-search
+        [placeholder]="options().placeholder"
+        [asks]="options().asks"
+        withIcon
+      />
+    </div>
+    @if (options().links.length) {
+      <ul>
+        @if (options().linksTitle; as title) {
+          <li class="title">{{ title | text }}</li>
+        }
+        @for (one of options().links; track one.label) {
+          <li>
+            <a [coreMarketLink]="one.link">{{ one.label | text }}</a>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>

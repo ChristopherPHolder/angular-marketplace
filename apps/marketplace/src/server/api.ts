@@ -21,6 +21,7 @@ import {
   onEntityChanges,
 } from '@marketplace/server/open-market';
 import {
+  FirstOf,
   PersonalBook,
   groupPrices,
   personalRoutes,
@@ -47,6 +48,10 @@ export interface ApiOptions {
   readonly demoPeople?: readonly DemoPerson[];
   /** Others bid, buy and answer while somebody looks. Never where people do that themselves. */
   readonly isLively?: boolean;
+  /** Markets with real people in them. Nobody made up does anything there. */
+  readonly hasRealPeople?: (market: string) => boolean;
+  /** What people of a market have saved from the start. */
+  readonly personalOf?: FirstOf;
 }
 
 /** The same for every market. */
@@ -61,19 +66,20 @@ const sharedRoutes = Layer.mergeAll(
 );
 
 /** Everything under `/markets/:market`. */
-const marketRoutes = Layer.mergeAll(
-  configurationRoutes,
-  versionRoutes,
-  settingsRoutes,
-  historyRoutes,
-  entityRoutes,
-  Layer.provide(requestRoutes, RequestStore.layer),
-  Layer.provide(searchRoutes, SearchIndexes.layer),
-  Layer.provide(
-    Layer.mergeAll(personalRoutes, groupPrices),
-    PersonalBook.layer,
-  ),
-);
+const marketRoutes = (personalOf?: FirstOf) =>
+  Layer.mergeAll(
+    configurationRoutes,
+    versionRoutes,
+    settingsRoutes,
+    historyRoutes,
+    entityRoutes,
+    Layer.provide(requestRoutes, RequestStore.layer),
+    Layer.provide(searchRoutes, SearchIndexes.layer),
+    Layer.provide(
+      Layer.mergeAll(personalRoutes, groupPrices),
+      PersonalBook.layerOf(personalOf),
+    ),
+  );
 
 const areaRoutes = areaPlugins
   .reduce<
@@ -93,17 +99,25 @@ const remindersOfLateSales = Layer.unwrap(
 );
 
 /** The backend for this one frontend: everything under `/api`. */
-export const api = ({ demoPeople = [], isLively = false }: ApiOptions) =>
+export const api = ({
+  demoPeople = [],
+  isLively = false,
+  hasRealPeople,
+  personalOf,
+}: ApiOptions) =>
   Layer.mergeAll(
     sharedRoutes,
     demoPeopleRoute(demoPeople),
-    marketRoutes,
+    marketRoutes(personalOf),
     areaRoutes,
     unknownAddresses,
     onEntityChanges(followUpAndTell),
     remindersOfLateSales,
     isLively
-      ? madeUpPeople({ played: demoPeople.map(({ id }) => id) })
+      ? madeUpPeople({
+          played: demoPeople.map(({ id }) => id),
+          staysOutOf: hasRealPeople,
+        })
       : Layer.empty,
   ).pipe(
     Layer.provideMerge(LiveHub.layer),

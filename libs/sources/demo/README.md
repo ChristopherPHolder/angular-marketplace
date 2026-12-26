@@ -28,6 +28,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `claim`: Provides claim from demo. Runs on the server only.
 - `client`: Provides client from demo. Runs on the server only.
 - `collection`: Provides collection from demo. Runs on the server only.
+- `comment`: Provides comment from demo. Runs on the server only.
 - `company`: Provides company from demo. Runs on the server only.
 - `connection`: Talks to: Made-up data, so everything runs without an account anywhere.
 - `consignment`: Provides consignment from demo. Runs on the server only.

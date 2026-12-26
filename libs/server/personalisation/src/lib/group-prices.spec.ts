@@ -1,10 +1,12 @@
 // @vitest-environment node
-import { Effect } from 'effect';
+import { Effect, Layer } from 'effect';
 import { it } from '@effect/vitest';
 import type { ChangeWish } from '@marketplace/server/open-market';
+import { KeptData } from '@marketplace/server/storage';
 import { groupPriceCheck } from './group-prices';
 import { PersonalBook } from './personal-book';
 
+const book = PersonalBook.layer.pipe(Layer.provide(KeptData.layerMemory));
 const line = { listingId: 'demo:1', quantity: 2, price: euros(100) };
 
 describe('groupPriceCheck', () => {
@@ -13,7 +15,7 @@ describe('groupPriceCheck', () => {
       const answer = yield* ask('demo:2', { buyerId: 'demo:2', lines: [line] });
 
       expect(answer).toMatchObject({ lines: [{ price: euros(95) }] });
-    }).pipe(Effect.provide(PersonalBook.layer)),
+    }).pipe(Effect.provide(book)),
   );
 
   it.effect('leaves alone what isn’t for them', () =>
@@ -27,7 +29,7 @@ describe('groupPriceCheck', () => {
         yield* ask('demo:2', { ...draft, buyerId: 'demo:9' }),
       ).toBeUndefined();
       expect(yield* ask(undefined, draft)).toBeUndefined();
-    }).pipe(Effect.provide(PersonalBook.layer)),
+    }).pipe(Effect.provide(book)),
   );
 
   function ask(userId: string | undefined, changes: Record<string, unknown>) {

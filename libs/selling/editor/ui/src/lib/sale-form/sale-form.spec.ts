@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { provideMarket } from '@marketplace/core/configuration/testing';
+import { SellerQuestions } from '@marketplace/core/configuration/util';
 import { EMPTY_EDITOR, EditorValues } from '@marketplace/selling/editor/util';
 import { SaleForm } from './sale-form';
 
@@ -26,6 +27,17 @@ describe(SaleForm, () => {
       HTMLElement,
     );
     expect(screen.queryByText('Sizes, colours and versions')).toBeNull();
+  });
+
+  it('asks for the currency only where there are several', async () => {
+    const values = mountForm({ currencies: ['EUR', 'USD'] });
+
+    await userEvent.selectOptions(
+      await screen.findByRole('combobox', { name: 'Currency' }),
+      'USD',
+    );
+
+    expect(values().currency).toBe('USD');
   });
 
   it('says where it is sent, and what that costs there', async () => {
@@ -56,10 +68,23 @@ describe(SaleForm, () => {
     });
   });
 
+  it('asks only what makes sense in this market', async () => {
+    mountForm({ asks: { quantity: false, versions: false, shipping: false } });
+
+    expect(await screen.findByLabelText('Price')).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByLabelText('How many do you have?')).toBeNull();
+    expect(screen.queryByText('Sizes, colours and versions')).toBeNull();
+    expect(screen.queryByText('Where you send it')).toBeNull();
+  });
+
   function mountForm({
     modules = [],
+    currencies = [],
+    asks,
     start = {},
   }: {
+    currencies?: readonly string[];
+    asks?: SellerQuestions;
     modules?: readonly string[];
     start?: Partial<EditorValues>;
   } = {}) {
@@ -68,6 +93,7 @@ describe(SaleForm, () => {
         provideMarket({
           market: 'wheels',
           currency: 'EUR',
+          selling: { currencies, asks },
           modules: ['selling/editor', ...modules],
         }),
       ],

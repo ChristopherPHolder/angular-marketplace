@@ -56,8 +56,11 @@ export function resolveSubject(
   return { values, from };
 }
 
+/** The subject for what somebody saved, by kind: ids with the newest first. */
+export const SAVED = 'saved';
+
 /** What people set for themselves. Prices or what they may do are not theirs. */
-const OWN_KINDS = ['display', 'layout', 'table', 'widget'];
+const OWN_KINDS = ['display', 'layout', 'saved', 'table', 'widget'];
 
 export function isOwnSubject(subject: string): boolean {
   return OWN_KINDS.includes(subject.split(':')[0]);
@@ -65,4 +68,4 @@ export function isOwnSubject(subject: string): boolean {
 
 /** The shape of every subject, also of those only the people running a market set. */
 export const SUBJECT_NAME =
-  '^(display|prices|features|content:[a-z0-9-]+|layout:[a-z0-9/-]+|table:[a-z0-9/-]+|widget:[a-z0-9/-]+)$';
+  '^(display|prices|features|saved|content:[a-z0-9-]+|layout:[a-z0-9/-]+|table:[a-z0-9/-]+|widget:[a-z0-9/-]+)$';

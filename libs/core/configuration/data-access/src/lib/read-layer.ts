@@ -107,6 +107,7 @@ const CHECKS: Record<keyof MarketConfiguration, (value: unknown) => boolean> = {
   audiences: isList,
   tests: isList,
   loyalty: isLoyalty,
+  identity: isObject,
 };
 
 /**

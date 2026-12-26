@@ -22,6 +22,7 @@ import { GalleryStage } from '../gallery-stage/gallery-stage';
         <listing-gallery-stage
           [picture]="picture"
           [ratio]="options().ratio"
+          [priority]="$first"
           [listingId]="$first ? listing().id : ''"
           (opened)="opened.emit($index)"
         />

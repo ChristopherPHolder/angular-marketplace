@@ -68,7 +68,10 @@ export class Languages {
    */
   async restore(): Promise<void> {
     const chosen = this.remembered();
+    const { identity } = this.market.configuration();
     if (!chosen || chosen === this.current()) return;
+    // They chose it in another market of the same app.
+    if (identity?.languages && !identity.languages.includes(chosen)) return;
     // The market's own language is a fine second choice.
     await this.show(chosen).catch(() => undefined);
   }

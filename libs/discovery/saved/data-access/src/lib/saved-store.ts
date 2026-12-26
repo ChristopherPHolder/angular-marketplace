@@ -1,42 +1,20 @@
-import {
-  ResourceRef,
-  Service,
-  afterNextRender,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import { MarketStore } from '@marketplace/core/configuration/util';
-import { BrowserStorage } from '@marketplace/core/storage/util';
+import { ResourceRef, Service, computed, inject } from '@angular/core';
+import { PersonalStore, SAVED } from '@marketplace/core/configuration/util';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
 import { SellerLoader } from '@marketplace/entities/seller/data-access';
 import { Seller } from '@marketplace/entities/seller/model';
 
-interface Kept {
-  readonly listings: readonly string[];
-  readonly sellers: readonly string[];
-}
-
-/** What somebody wants to find again, with the newest first. */
+/** What somebody wants to find again, with the newest first, on every device. */
 @Service()
 export class SavedStore {
   private readonly listings = inject(ListingLoader);
   private readonly sellers = inject(SellerLoader);
-  private readonly storage = inject(BrowserStorage);
-  private readonly key = `saved:${inject(MarketStore).configuration().market}`;
-  private readonly kept = signal<Kept>({ listings: [], sellers: [] });
+  private readonly personal = inject(PersonalStore);
+  private readonly kept = computed(() => this.personal.layers().person[SAVED]);
 
-  readonly listingIds = computed(() => this.kept().listings);
-  readonly sellerIds = computed(() => this.kept().sellers);
-
-  constructor() {
-    // The server can't know this. Both start empty, so nothing jumps while hydrating.
-    afterNextRender(() => {
-      const kept = this.storage.get<Kept>(this.key);
-      if (kept) this.kept.set(kept);
-    });
-  }
+  readonly listingIds = computed(() => idsIn(this.kept()?.['listings']), SAME);
+  readonly sellerIds = computed(() => idsIn(this.kept()?.['sellers']), SAME);
 
   list(): ResourceRef<readonly Listing[] | undefined> {
     return this.listings.many(this.listingIds);
@@ -52,21 +30,27 @@ export class SavedStore {
 
   /** Saves it, or lets it go. */
   toggle(listingId: string): void {
-    this.keep({
-      ...this.kept(),
-      listings: toggled(this.listingIds(), listingId),
-    });
+    this.keep({ listings: toggled(this.listingIds(), listingId) });
   }
 
   toggleSeller(sellerId: string): void {
-    this.keep({ ...this.kept(), sellers: toggled(this.sellerIds(), sellerId) });
+    this.keep({ sellers: toggled(this.sellerIds(), sellerId) });
   }
 
-  private keep(kept: Kept): void {
-    this.kept.set(kept);
-    this.storage.set(this.key, kept);
+  private keep(changed: Readonly<Record<string, readonly string[]>>): void {
+    this.personal.choose(SAVED, { ...this.kept(), ...changed });
   }
 }
+
+/** Another setting changed, not what is saved. Nothing is loaded again for that. */
+const SAME = {
+  equal: (one: readonly string[], other: readonly string[]) =>
+    one.join() === other.join(),
+};
+
+/** It was stored somewhere, maybe by an older version. */
+const idsIn = (value: unknown): readonly string[] =>
+  Array.isArray(value) ? value.filter((id) => typeof id === 'string') : [];
 
 const toggled = (ids: readonly string[], id: string) =>
   ids.includes(id) ? ids.filter((one) => one !== id) : [id, ...ids];

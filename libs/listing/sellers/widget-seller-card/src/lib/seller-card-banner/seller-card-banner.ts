@@ -7,11 +7,22 @@ import { Image } from '@marketplace/design-system/image';
 import { Link } from '@marketplace/design-system/link';
 import { Rating } from '@marketplace/design-system/rating';
 import { Seller } from '@marketplace/entities/seller/model';
+import { SellerCardOptions } from '../seller-card-options';
+import { SellerCardPhone } from '../seller-card-phone/seller-card-phone';
 
 /** Their own picture across the whole width, with the name on top. */
 @Component({
   selector: 'listing-seller-card-banner',
-  imports: [Avatar, Button, Image, Link, MarketLink, Rating, TextPipe],
+  imports: [
+    Avatar,
+    Button,
+    Image,
+    Link,
+    MarketLink,
+    Rating,
+    SellerCardPhone,
+    TextPipe,
+  ],
   template: `<article>
     @if (seller().cover; as cover) {
       <ds-image [src]="cover.src" alt="" />
@@ -40,6 +51,14 @@ import { Seller } from '@marketplace/entities/seller/model';
         <button type="button" dsButton (click)="asked.emit()">
           {{ 'Write a message' | text }}
         </button>
+      }
+      @if (options().contact !== 'message' && seller().contactPhone; as phone) {
+        <listing-seller-card-phone
+          [phone]="phone"
+          [options]="options()"
+          [takesChats]="seller().contactByChat !== false"
+          [title]="about()"
+        />
       }
     </div>
   </article>`,
@@ -83,5 +102,8 @@ import { Seller } from '@marketplace/entities/seller/model';
 export class SellerCardBanner {
   readonly seller = input.required<Seller>();
   readonly canWrite = input.required<boolean>();
+  readonly options = input.required<SellerCardOptions>();
+  /** What they sell on this page. */
+  readonly about = input<string>();
   readonly asked = output<void>();
 }

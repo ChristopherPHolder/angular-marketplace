@@ -3,6 +3,8 @@
   [label]="label()"
   [small]="isSmall()"
   [even]="even()"
+  [columns]="columns()"
+  [single]="single()"
 >
   <ng-container *coreEach="let listing of all()">
     @let path = link() && link() + '/' + listing.id;
@@ -12,6 +14,8 @@
           [interactionSwiping]="swiping()"
           [listing]="listing"
           [link]="path"
+          [openHere]="opensHere()"
+          (opened)="viewing.set(listing)"
         />
       }
       @case ('overlay') {
@@ -19,16 +23,25 @@
           [interactionSwiping]="swiping()"
           [listing]="listing"
           [link]="path"
+          [openHere]="opensHere()"
+          (opened)="viewing.set(listing)"
         />
       }
       @case ('row') {
-        <entity-listing-row [listing]="listing" [link]="path" />
+        <entity-listing-row
+          [listing]="listing"
+          [link]="path"
+          [openHere]="opensHere()"
+          (opened)="viewing.set(listing)"
+        />
       }
       @case ('horizontal') {
         <entity-listing-horizontal-card
           [interactionSwiping]="swiping()"
           [listing]="listing"
           [link]="path"
+          [openHere]="opensHere()"
+          (opened)="viewing.set(listing)"
         />
       }
       @case ('detailed') {
@@ -36,15 +49,38 @@
           [interactionSwiping]="swiping()"
           [listing]="listing"
           [link]="path"
+          [openHere]="opensHere()"
+          (opened)="viewing.set(listing)"
         />
+      }
+      @case ('chips') {
+        <entity-listing-chip-card
+          [listing]="listing"
+          [link]="path"
+          [seller]="seller()"
+          [openHere]="opensHere()"
+          (opened)="viewing.set(listing)"
+        >
+          @if (buttons()) {
+            <entity-listing-buttons
+              slot="actions"
+              [listing]="listing"
+              [canView]="quickView()"
+              (viewed)="viewing.set(listing)"
+            />
+          }
+        </entity-listing-chip-card>
       }
       @default {
         <entity-listing-card
           [interactionSwiping]="swiping()"
           [listing]="listing"
           [link]="path"
+          [openHere]="opensHere()"
+          (opened)="viewing.set(listing)"
         />
       }
     }
   </ng-container>
 </core-arrangement>
+<entity-listing-quick-view [(listing)]="viewing" />

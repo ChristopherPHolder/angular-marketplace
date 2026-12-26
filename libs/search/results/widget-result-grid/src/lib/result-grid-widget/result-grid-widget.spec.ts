@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { provideActionsFake } from '@marketplace/core/actions/testing';
 import {
   ApiClientFake,
   provideApiClientFake,
@@ -96,6 +97,20 @@ describe(ResultGridWidget, () => {
     );
   });
 
+  it('says more on each card where the market wants that', async () => {
+    mountResultGrid({ options: { card: 'with-facts' } });
+
+    expect(await screen.findByText('Studio Orrin')).toBeInstanceOf(HTMLElement);
+  });
+
+  it('says which of all results these are', async () => {
+    mountResultGrid({ options: { count: 'below' } });
+
+    expect(
+      await screen.findByText(`1 to 2 of ${listings.length} results`),
+    ).toBeInstanceOf(HTMLElement);
+  });
+
   it.each(['small-tiles', 'large-tiles', 'masonry'])(
     'says what matters as “%s”',
     async (design) => {
@@ -118,6 +133,7 @@ describe(ResultGridWidget, () => {
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
         provideApiClientFake(),
+        provideActionsFake(),
       ],
     });
     const api = TestBed.inject(ApiClientFake);

@@ -25,7 +25,7 @@ export const blocks: AreaBlocks = {
       name: 'blocks/heroes/search-hero',
       label: 'Search hero',
       module: 'blocks/heroes',
-      designs: ['centred', 'split', 'with-map'],
+      designs: ['centred', 'split', 'with-map', 'with-picture'],
     },
     {
       name: 'blocks/heroes/video-hero',
@@ -64,7 +64,7 @@ export const blocks: AreaBlocks = {
       name: 'blocks/listings/listing-grid',
       label: 'Listing grid',
       module: 'blocks/listings',
-      designs: ['even', 'masonry', 'featured-first'],
+      designs: ['even', 'masonry', 'featured-first', 'small-rows'],
     },
     {
       name: 'blocks/showcases/brand-wall',
@@ -82,6 +82,7 @@ export const blocks: AreaBlocks = {
       name: 'blocks/showcases/seller-grid',
       label: 'Seller grid',
       module: 'blocks/showcases',
+      designs: ['cards', 'logos'],
     },
     {
       name: 'blocks/showcases/video-reel',
@@ -186,6 +187,7 @@ export const blocks: AreaBlocks = {
       name: 'blocks/calls-to-action/button-row',
       label: 'Button row',
       module: 'blocks/calls-to-action',
+      designs: ['in-a-box', 'centred'],
     },
     {
       name: 'blocks/calls-to-action/contact-card',

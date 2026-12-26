@@ -9,31 +9,58 @@
     ></select>
   </ds-form-field>
 }
-<fieldset>
-  <legend>{{ 'Price' | text }}</legend>
-  <input
-    dsInput
-    type="number"
-    inputmode="decimal"
-    [attr.aria-label]="'Lowest price' | text"
-    [placeholder]="'From' | text"
-    [value]="'' + (price().min ?? '')"
-    (valueChange)="changed.emit(withPrice({ min: $event }))"
-  />
-  <input
-    dsInput
-    type="number"
-    inputmode="decimal"
-    [attr.aria-label]="'Highest price' | text"
-    [placeholder]="'To' | text"
-    [value]="'' + (price().max ?? '')"
-    (valueChange)="changed.emit(withPrice({ max: $event }))"
-  />
-</fieldset>
-@if (catalog()[type()]; as chosen) {
-  <core-attribute-filters
-    [type]="chosen"
-    [values]="draft()"
-    (valuesChange)="changed.emit(withCleared($event))"
-  />
+@let chosen = catalog()[type()];
+@for (part of parts(); track part.name) {
+  @switch (part.name) {
+    @case ('price') {
+      <fieldset>
+        <legend>{{ 'Price' | text }}</legend>
+        <input
+          dsInput
+          type="number"
+          inputmode="decimal"
+          [attr.aria-label]="'Lowest price' | text"
+          [placeholder]="'From' | text"
+          [value]="'' + (price().min ?? '')"
+          (valueChange)="changed.emit(withPrice({ min: $event }))"
+        />
+        <input
+          dsInput
+          type="number"
+          inputmode="decimal"
+          [attr.aria-label]="'Highest price' | text"
+          [placeholder]="'To' | text"
+          [value]="'' + (price().max ?? '')"
+          (valueChange)="changed.emit(withPrice({ max: $event }))"
+        />
+      </fieldset>
+    }
+    @case ('currency') {
+      @if (currencies().length > 1) {
+        <ds-form-field [label]="'Currency' | text">
+          <select
+            dsSelect
+            [value]="currency()"
+            (valueChange)="changed.emit(withCurrency($event))"
+          >
+            <option value="">{{ 'All' | text }}</option>
+            @for (one of currencies(); track one) {
+              <option [value]="one">{{ one }}</option>
+            }
+          </select>
+        </ds-form-field>
+      }
+    }
+    @default {
+      @if (chosen) {
+        <core-attribute-filters
+          [type]="chosen"
+          [names]="part.attributes"
+          [counts]="counts()"
+          [values]="draft()"
+          (valuesChange)="changed.emit(withCleared($event))"
+        />
+      }
+    }
+  }
 }

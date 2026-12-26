@@ -254,4 +254,8 @@ export const search: Words = {
   'What somebody asks for.': 'Was jemand verlangt.',
   'What was found.': 'Was gefunden wurde.',
   'Your photo': 'Ihr Foto',
+  'Show as': 'Zeigen als',
+  '{count} results': '{count} Ergebnisse',
+  '{from} to {to} of {total} results':
+    '{from} bis {to} von {total} Ergebnissen',
 };

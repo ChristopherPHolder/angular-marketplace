@@ -5,6 +5,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { ListingGridEven } from '../listing-grid-even/listing-grid-even';
 import { ListingGridFeaturedFirst } from '../listing-grid-featured-first/listing-grid-featured-first';
 import { ListingGridMasonry } from '../listing-grid-masonry/listing-grid-masonry';
+import { ListingGridSmallRows } from '../listing-grid-small-rows/listing-grid-small-rows';
 import {
   ListingGridOptions,
   readListingGridOptions,
@@ -27,6 +28,7 @@ const SORT = {
     ListingGridEven,
     ListingGridFeaturedFirst,
     ListingGridMasonry,
+    ListingGridSmallRows,
     WidgetFrame,
   ],
   templateUrl: './listing-grid-widget.html',

@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { NodeServices } from '@effect/platform-node';
+import { Effect } from 'effect';
 import {
   mergeConfiguration,
   sectionsIn,
@@ -19,13 +21,20 @@ import {
   WORK_PAGES,
   markets,
 } from '@marketplace/server/markets';
+import { chooseMarkets } from './own-markets';
 
-const named = markets.map((market) => ({
+/** The demo markets, and those of `markets/`, the folder of files. */
+const all = await Effect.runPromise(
+  chooseMarkets({ builtIn: markets, folder: 'markets' }).pipe(
+    Effect.provide(NodeServices.layer),
+  ),
+);
+const named = all.map((market) => ({
   name: market.configuration.name,
   market,
 }));
 
-describe('demo markets', () => {
+describe('the markets in this repository', () => {
   it.each(named)('$name names only what the plan has', ({ market }) => {
     expect(problemsOf(merge(market))).toEqual([]);
   });

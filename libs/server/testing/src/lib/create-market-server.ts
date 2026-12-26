@@ -1,4 +1,5 @@
 import { Layer } from 'effect';
+import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { SourceRoutes } from '@marketplace/core/sources/util';
 import { MarketDefinition } from '@marketplace/server/markets';
 import {
@@ -33,6 +34,8 @@ export interface MarketServerOptions {
   readonly sources?: SourceRoutes;
   /** What comes with a module, where a test is about that. */
   readonly expandModules?: OpenMarketOptions['expandModules'];
+  /** How both markets do things, by domain. */
+  readonly rules?: MarketConfiguration['rules'];
 }
 
 /** What the real server shares between its parts. */
@@ -67,7 +70,7 @@ export async function createMarketServer<Own = never>(
         Layer.mergeAll(
           Sessions.layer(),
           Markets.layer({
-            definitions: madeUpMarkets(options.sources),
+            definitions: madeUpMarkets(options.sources, [], options.rules),
             sourcesFor,
             expandModules,
           }),
@@ -112,6 +115,7 @@ export async function createMarketServer<Own = never>(
 export const madeUpMarkets = (
   sources?: SourceRoutes,
   modules: readonly string[] = [],
+  rules?: MarketConfiguration['rules'],
 ): MarketDefinition[] =>
   ['sneakers', 'homes'].map((market) => ({
     description: `Made up ${market}`,
@@ -121,6 +125,7 @@ export const madeUpMarkets = (
       name: market,
       modules: ['purchase/bag', ...modules],
       texts: { Bag: 'Basket' },
+      ...(rules && { rules }),
     },
     sources,
   }));

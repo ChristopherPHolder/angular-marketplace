@@ -30,6 +30,7 @@ export const searchArea: AreaRegistration = {
         'result-comparison',
         'grouped-results',
         'no-results',
+        'search-trail',
       ],
       query: [
         'search-bar',

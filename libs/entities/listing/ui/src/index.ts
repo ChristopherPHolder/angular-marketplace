@@ -1,5 +1,7 @@
+export * from './lib/listing-buttons/listing-buttons';
 export * from './lib/listing-card/listing-card';
 export * from './lib/listing-card-picture/listing-card-picture';
+export * from './lib/listing-chip-card/listing-chip-card';
 export * from './lib/listing-collection/listing-collection';
 export * from './lib/listing-comparison-card/listing-comparison-card';
 export * from './lib/listing-detailed-card/listing-detailed-card';
@@ -10,7 +12,9 @@ export * from './lib/listing-minimal-card/listing-minimal-card';
 export * from './lib/listing-overlay-card/listing-overlay-card';
 export * from './lib/listing-picture/listing-picture';
 export * from './lib/listing-pictures/listing-pictures';
+export * from './lib/listing-price-pipe';
 export * from './lib/listing-price-tag/listing-price-tag';
+export * from './lib/listing-quick-view/listing-quick-view';
 export * from './lib/listing-results/listing-results';
 export * from './lib/listing-row/listing-row';
 export * from './lib/listing-sponsored-card/listing-sponsored-card';

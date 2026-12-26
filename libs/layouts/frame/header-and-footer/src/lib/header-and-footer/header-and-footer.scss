@@ -31,6 +31,30 @@ header {
   background: var(--color-surface);
 }
 
+/* What stands in it takes its colors from the market, so those swap in here. */
+:host([data-header-look='coloured']) {
+  --header-color: var(--color-primary);
+  --header-text: var(--color-on-primary);
+
+  header {
+    border-block-end-color: transparent;
+    background: var(--header-color);
+    color: var(--header-text);
+  }
+
+  header > * {
+    --color-background: var(--header-color);
+    --color-surface: var(--header-color);
+    --color-text: var(--header-text);
+    --color-text-muted: var(--header-text);
+    --color-primary: var(--header-text);
+    --color-on-primary: var(--header-color);
+    --color-border: color-mix(in srgb, var(--header-text) 45%, transparent);
+    --color-focus: var(--header-text);
+    --color-heading: currentcolor;
+  }
+}
+
 .sticky {
   position: sticky;
   inset-block-start: 0;
@@ -79,7 +103,35 @@ footer {
   color: var(--color-text-muted);
 }
 
+/* A dark one. What stands in it draws with the same variables, so they change places. */
+:host([data-footer='strong']) footer {
+  --ground: var(--color-strong, var(--color-text));
+  --ink: var(--color-on-strong, var(--color-background));
+
+  margin-block-start: 0;
+  border-block-start: 0;
+  background: var(--ground);
+  color: var(--ink);
+
+  > div {
+    max-inline-size: 1140px;
+    margin-inline: auto;
+    --color-background: var(--ground);
+    --color-surface: color-mix(in srgb, var(--ink) 10%, var(--ground));
+    --color-text: var(--ink);
+    --color-text-muted: color-mix(in srgb, var(--ink) 80%, var(--ground));
+    --color-primary: var(--ink);
+    --color-on-primary: var(--ground);
+    --color-border: color-mix(in srgb, var(--ink) 25%, var(--ground));
+    --color-focus: var(--ink);
+    --color-heading: currentcolor;
+  }
+}
+
 @media (width < 48rem) {
+  :host([data-navigation='between']) .brand {
+    --header-name-margin: auto;
+  }
   .body {
     flex-direction: column;
   }
@@ -92,6 +144,9 @@ footer {
 }
 
 @media (width >= 48rem) {
+  :host([data-width='full']) {
+    --edge: calc(var(--space) * 7);
+  }
   .opener {
     display: none;
   }
@@ -106,6 +161,18 @@ footer {
   }
   .sticky ~ .body {
     --frame-top: 73px;
+  }
+  /* The name and the tools stand in the header themselves, with the menu in between. */
+  :host([data-navigation='between']) {
+    .brand {
+      display: contents;
+      --header-display: contents;
+      --header-tools-order: 2;
+    }
+    nav {
+      flex: 1;
+      order: 1;
+    }
   }
   :host([data-navigation='below']) nav {
     flex: 1 0 100%;

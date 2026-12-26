@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   computed,
@@ -20,6 +21,7 @@ import { PageContext } from '@marketplace/core/widgets/util';
 import { Appearing } from '@marketplace/interactions/appearing-on-screen';
 import { LayoutOutlet } from '../layout-outlet/layout-outlet';
 import { LayoutPart } from '../layout-outlet/layout-part';
+import { SectionFrame } from '../section-frame/section-frame';
 
 type Part = Omit<LayoutItem, 'content'>;
 
@@ -29,7 +31,14 @@ type Part = Omit<LayoutItem, 'content'>;
  */
 @Component({
   selector: 'core-section',
-  imports: [LayoutOutlet, LayoutPart, Only, WidgetHost],
+  imports: [
+    LayoutOutlet,
+    LayoutPart,
+    NgTemplateOutlet,
+    Only,
+    SectionFrame,
+    WidgetHost,
+  ],
   hostDirectives: [{ directive: Appearing, inputs: ['interactionAppearing'] }],
   template: `
     @for (widget of section().widgets; track widget.placement) {
@@ -56,12 +65,21 @@ type Part = Omit<LayoutItem, 'content'>;
         />
       </ng-template>
     }
-    <core-layout-outlet
-      [name]="'arrangement/' + section().arrangement"
-      [layout]="arrangement()"
-      [inputs]="inputs"
-      [contents]="contents()"
-    />
+    <ng-template #all>
+      <core-layout-outlet
+        [name]="'arrangement/' + section().arrangement"
+        [layout]="arrangement()"
+        [inputs]="inputs"
+        [contents]="contents()"
+      />
+    </ng-template>
+    @if (section().look; as look) {
+      <core-section-frame [look]="look">
+        <ng-container [ngTemplateOutlet]="all" />
+      </core-section-frame>
+    } @else {
+      <ng-container [ngTemplateOutlet]="all" />
+    }
   `,
   styles: ':host { display: block; min-width: 0; }',
 })

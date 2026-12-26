@@ -7,7 +7,6 @@ import {
 import {
   AccountSecurity,
   Authentication,
-  Companies,
 } from '@marketplace/core/authentication/data-access';
 import {
   AuthenticationError,
@@ -20,7 +19,7 @@ import {
 } from '@marketplace/core/authentication/util';
 
 import { AccountSecurityFake } from './account-security-fake';
-import { CompaniesFake } from './companies-fake';
+import { provideCompaniesFake } from './companies-fake';
 
 /**
  * Knows one account: `AuthenticationFake.ACCOUNT`. Everything else is wrong.
@@ -43,6 +42,7 @@ export class AuthenticationFake
   );
   private needsCode = false;
   private readonly registered: NewAccount[] = [];
+  private tried?: Credentials;
   private isConfirmed = false;
   private problem: AuthenticationProblem | undefined;
 
@@ -58,11 +58,18 @@ export class AuthenticationFake
     this.needsCode = true;
   }
 
+  /** What somebody last tried to get in with. */
+  getLastCredentials(): Credentials | undefined {
+    return this.tried;
+  }
+
   getRegistered(): readonly NewAccount[] {
     return this.registered;
   }
 
-  async signIn({ email, password }: Credentials): Promise<SignInStep> {
+  async signIn(credentials: Credentials): Promise<SignInStep> {
+    const { email, password } = credentials;
+    this.tried = credentials;
     this.check(password, email);
     return this.admit();
   }
@@ -144,7 +151,6 @@ export function provideAuthenticationFake(): EnvironmentProviders {
     { provide: Authentication, useExisting: AuthenticationFake },
     AccountSecurityFake,
     { provide: AccountSecurity, useExisting: AccountSecurityFake },
-    CompaniesFake,
-    { provide: Companies, useExisting: CompaniesFake },
+    provideCompaniesFake(),
   ]);
 }

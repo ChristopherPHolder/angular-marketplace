@@ -16,6 +16,7 @@ import {
   Person,
   SESSION_COOKIE,
   Sessions,
+  Stay,
   visitorOf,
 } from '@marketplace/server/session';
 import { SecondSteps } from './second-steps';
@@ -33,13 +34,15 @@ const COOKIE = { httpOnly: true, sameSite: 'lax' } as const;
 interface Waiting {
   readonly person: Person;
   readonly market: string | undefined;
-  readonly confirmedUntil: number;
+  readonly admission: Admission;
   readonly until: number;
 }
 
 interface Admission {
   /** Until then sensitive changes don't ask for the password. */
   readonly confirmedUntil?: number;
+  /** What somebody asked for. Without it, the usual time. */
+  readonly stay?: Stay;
 }
 
 export type Admitted = SessionUser | { readonly needs: 'code' };
@@ -118,7 +121,7 @@ export class FrontDoor extends Context.Service<
       const open = Effect.fn('FrontDoor.open')(function* (
         person: Person,
         market: string | undefined,
-        { confirmedUntil = 0 }: Admission = {},
+        { confirmedUntil = 0, stay }: Admission = {},
       ) {
         const { session: before } = yield* CurrentVisitor;
         if (before) yield* sessions.close(before.id);
@@ -127,11 +130,13 @@ export class FrontDoor extends Context.Service<
           person,
           market,
           headers['user-agent'],
+          stay,
         );
         yield* sessions.confirm(session, confirmedUntil);
         yield* setCookie(SESSION_COOKIE, token, {
           ...COOKIE,
-          maxAge: sessions.length,
+          // Without an age, a cookie is gone when the browser closes.
+          ...(stay !== 'while-open' && { maxAge: stay ?? sessions.length }),
         });
         return visitorOf(session).user;
       });
@@ -144,19 +149,19 @@ export class FrontDoor extends Context.Service<
         admit: Effect.fn('FrontDoor.admit')(function* (
           person,
           market,
-          { confirmedUntil = 0 } = {},
+          admission = {},
         ) {
           const { isOn } = yield* secondSteps.stateOf(
             accountOf(person, market),
           );
           if (person.isShared || !isOn) {
-            return yield* open(person, market, { confirmedUntil });
+            return yield* open(person, market, admission);
           }
           yield* forgetOld;
           const now = yield* Clock.currentTimeMillis;
           const id = randomBytes(32).toString('base64url');
           const until = now + Duration.toMillis(TIME_FOR_THE_CODE);
-          waiting.set(id, { person, market, confirmedUntil, until });
+          waiting.set(id, { person, market, admission, until });
           yield* setCookie(WAITING_COOKIE, id, {
             ...COOKIE,
             maxAge: TIME_FOR_THE_CODE,
@@ -173,12 +178,12 @@ export class FrontDoor extends Context.Service<
               message: 'Start again with your password',
             });
           }
-          const { person, market, confirmedUntil } = half;
+          const { person, market, admission } = half;
           const account = accountOf(person, market);
           yield* guard(`code:${account}`, secondSteps.accepts(account, code));
           waiting.delete(id);
           yield* clearCookie(WAITING_COOKIE, COOKIE);
-          return yield* open(person, market, { confirmedUntil });
+          return yield* open(person, market, admission);
         }),
         leave: Effect.fn('FrontDoor.leave')(function* (session) {
           yield* sessions.close(session.id);

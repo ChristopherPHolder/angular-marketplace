@@ -12,6 +12,8 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
 import { Rating } from '@marketplace/design-system/rating';
 import { Seller } from '@marketplace/entities/seller/model';
+import { SellerCardOptions } from '../seller-card-options';
+import { SellerCardPhone } from '../seller-card-phone/seller-card-phone';
 
 /** Everything that makes somebody trustworthy, in a box. */
 @Component({
@@ -26,6 +28,7 @@ import { Seller } from '@marketplace/entities/seller/model';
     MarketLink,
     NumberPipe,
     Rating,
+    SellerCardPhone,
     TextPipe,
   ],
   templateUrl: './seller-card-detailed.html',
@@ -84,5 +87,8 @@ import { Seller } from '@marketplace/entities/seller/model';
 export class SellerCardDetailed {
   readonly seller = input.required<Seller>();
   readonly canWrite = input.required<boolean>();
+  readonly options = input.required<SellerCardOptions>();
+  /** What they sell on this page. */
+  readonly about = input<string>();
   readonly asked = output<void>();
 }

@@ -12,9 +12,11 @@ import {
   search,
   selling,
 } from './schemas/business';
+import { identity } from './schemas/identity';
 import { catalog, menuItem, page, things } from './schemas/layout';
 import {
   byName,
+  currency,
   interactions,
   label,
   language,
@@ -58,6 +60,7 @@ const OWNERS: Readonly<Record<SectionName, string>> = {
   audiences: 'audience-rules',
   tests: 'experiments',
   loyalty: 'markets',
+  identity: 'markets',
 };
 
 export const SECTIONS = Object.keys(OWNERS) as readonly SectionName[];
@@ -69,7 +72,7 @@ export const permissionToChange = (section: SectionName) =>
 const SCHEMAS = {
   name: label(60),
   language,
-  currency: Schema.String.check(Schema.isPattern(/^[A-Z]{3}$/)),
+  currency,
   theme,
   texts: texts(3000),
   translations: byName(texts(3000), 20),
@@ -78,7 +81,7 @@ const SCHEMAS = {
   rules: byName(options, 500),
   catalog,
   things,
-  navigation: list(menuItem, 30),
+  navigation: list(menuItem(2), 30),
   frame: path,
   frameOptions: options,
   pages: byName(page, 400),
@@ -99,6 +102,7 @@ const SCHEMAS = {
   audiences: list(audience, 60),
   tests: list(test, 40),
   loyalty,
+  identity,
 } satisfies {
   readonly [Name in SectionName]: Schema.Codec<
     Exclude<MarketConfiguration[Name], undefined>,

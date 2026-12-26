@@ -2,6 +2,7 @@ import { Words } from '../words';
 
 /** What only `account` says, in Spanish. */
 export const account: Words = {
+  'I agree to the [terms]': 'Acepto las [condiciones]',
   '5 off your next order': '5 menos en tu próximo pedido',
   'A break': 'Una pausa',
   'A button': 'Un botón',
@@ -108,6 +109,8 @@ export const account: Words = {
   'I keep them somewhere safe': 'Los guardo en un lugar seguro',
   'I know what goes, and that it can’t be brought back':
     'Sé qué desaparece y que no se puede recuperar',
+  'I would like news and offers by e-mail':
+    'Estoy de acuerdo en recibir información promocional y relevante al sitio a mi correo electrónico.',
   'If something here isn’t yours, sign it out and choose a new password.':
     'Si algo de aquí no es tuyo, cierra su sesión y elige una contraseña nueva.',
   Included: 'Incluido',
@@ -136,6 +139,7 @@ export const account: Words = {
   'Keep it on': 'Mantenerlo activado',
   'Keep my account': 'Conservar mi cuenta',
   'Keep these recovery codes': 'Guarda estos códigos de recuperación',
+  'Kind of account': 'Tipo de cuenta',
   'Let me choose': 'Quiero elegir',
   'May we learn from your visit?': '¿Podemos aprender de tu visita?',
   'Maybe one of these is enough:': 'Quizá baste con una de estas cosas:',
@@ -193,6 +197,7 @@ export const account: Words = {
     'Otros te esperan, o tú a ellos. Termina esto primero y luego vuelve.',
   'Paid, on its way, arrived, or something is wrong':
     'Pagado, en camino, entregado o algo va mal',
+  'People can reach me on WhatsApp': 'Habilitar contacto vía WhatsApp',
   'People like to know who they are dealing with.':
     'A la gente le gusta saber con quién trata.',
   'Picture of you': 'Foto tuya',
@@ -210,6 +215,7 @@ export const account: Words = {
   'Reading and display': 'Lectura y aspecto',
   'Recovery codes left: {count}': 'Códigos de recuperación restantes: {count}',
   Regular: 'Habitual',
+  'Remember me': 'Recuérdame',
   'Remove your picture': 'Quitar tu foto',
   'Requests to our support': 'Consultas a nuestra ayuda',
   'Reset your password': 'Restablecer la contraseña',
@@ -315,6 +321,7 @@ export const account: Words = {
   'Until you sign out, twelve hours at most':
     'Hasta que cierres sesión, doce horas como máximo',
   'Use this part': 'Usar esta parte',
+  'User name': 'Nombre de usuario',
   'Very large': 'Muy grande',
   'Way to the next level': 'Camino al siguiente nivel',
   'We couldn’t check your account': 'No hemos podido revisar tu cuenta',

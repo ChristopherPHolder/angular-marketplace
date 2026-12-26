@@ -64,9 +64,68 @@ MARKETS_DIR=markets MARKETS=boats node dist/apps/marketplace/server/server.js
 
 This writes `markets/boats.json`. A market looks like its **preset** (`--preset`, such as `"clean shop"`) and does business like a market that exists (`--like`): the same modules, catalog, menu, colors and sources. To differ, add a `configuration` to the file. Each section in it replaces the whole section, see [white label](white-label.md) for what there is.
 
-Staff can also open a market in the studio. With `DATA_FILE` it is still there after a restart, as is what they publish. A published version then wins over what the code or the file says.
+The tests check every file in `markets/` like the demo markets.
 
-A new market is filled with made-up listings and people, like every other. See [data](#data-and-outside-systems).
+A site that runs on WordPress with the Listivo theme can be copied into a folder next to the file, and the market starts with that instead of made-up data. Write a plan like [`example.json`](../tools/import-listivo/example.json) first:
+
+```sh
+npm run import-listivo -- markets/boats/import.json markets/boats
+```
+
+Sellers get a number that nobody has. With `"withPhoneNumbers": true` in the plan they keep the one behind their WhatsApp button, if the site shows it to everybody. Ask them first: whoever tries the market can call them.
+
+It also writes `addresses.json`: where the site had each listing, seller and article. Whoever follows an old link ends up at the new page. For anything else, name it in `addresses.redirects` of the market file. An address without a market in it belongs to the market with that domain in `addresses.domains`, or to the only one the server has.
+
+### What it starts with
+
+A new market is filled with made-up listings, people, reviews and orders. `seeds` in the market file says otherwise, for each kind on its own:
+
+```json
+{
+  "market": "boats",
+  "seeds": {
+    "listings": "./boats/listings.json",
+    "sellers": "./boats/sellers.json",
+    "categories": "./boats/categories.json",
+    "reviews": "made-up",
+    "orders": "empty"
+  }
+}
+```
+
+| Choice                    | What there is on the first day                                      |
+| ------------------------- | ------------------------------------------------------------------- |
+| `"./boats/listings.json"` | The list in that file. The path starts at the market file           |
+| `"made-up"`               | Invented ones, about the listings and sellers the market really has |
+| `"empty"`                 | None                                                                |
+
+**What you don't name** is made up, as without `seeds`. As soon as one kind comes from a file, it is empty instead: nobody should find invented reviews next to real things. Nor does anybody invented bid, buy or answer there, whatever `LIVELY` says. Seeds always come from the `demo` source, also where the market this one is like asks another system.
+
+- The names are those of the API: `listings`, `conversations`, `media-assets`. Any kind can come from a file.
+- Every record has an `id` like `demo:12` and all that its model in `libs/entities/<kind>/model` asks for. Names of other things, such as `sellerName`, follow from the ids and can be left out.
+- `categories` only need an `id`, a `name` and the `type` of listing they hold, with a `parentId` below another one.
+- `users` are numbered from `demo:101`. The people to sign in as are always there, with the numbers up to 100. So is whoever a seller belongs to.
+- `favourites` say what people saved: `[{ "id": "demo:1", "listings": ["demo:5"], "sellers": [] }]`, with the id of the person.
+- `towns` say where something can be, each with an `id`, a `label` such as `La Paz, Baja California Sur, MX` and `coordinates`. Without them, it is where the listings are.
+- Pictures go into `boats/files`. A listing names them as `/market-files/boats/sloop.jpg`.
+
+**A mistake stops the server at the start**, and it says which record it is and what to look at: a file that isn't there, half a record, a listing of a seller who doesn't exist.
+
+[`markets/north-pier.json`](../markets/north-pier.json) is a small market with seeds, to try and to copy from:
+
+```sh
+MARKETS_DIR=markets MARKETS=north-pier node dist/apps/marketplace/server/server.js
+```
+
+Seeds are the first day. With `DATA_FILE`, what people changed since wins over them.
+
+Without `seeds`, a market that has a folder with a `listings.json` starts with what a copied site left there.
+
+**Real data stays out of git.** Folders in `markets/` are ignored, apart from the example, because what was copied belongs to real people. Keep the market file out of it as well if it names a real business.
+
+Where a widget asks for the id of a category, such as `demo:2`, that is an id of the made-up data. With data of your own it is another one.
+
+Staff can also open a market in the studio. With `DATA_FILE` it is still there after a restart, as is what they publish. A published version then wins over what the code or the file says.
 
 ## What works
 
@@ -118,7 +177,7 @@ Nothing is sent. Notifications show in the app. Write a `notifications` source f
 
 ### Data and outside systems
 
-Every market is filled with a made-up world. **There is no empty start**: your market shows invented listings, sellers and reviews next to what people add. Records nobody touched are made again at each start, with dates relative to that start.
+Every market is filled with a made-up world. With [`seeds`](#what-it-starts-with) it starts with things of its own, or with nothing. Records nobody touched are made again at each start, with dates relative to that start.
 
 For real data, write sources that fulfil the contracts in `libs/entities/<entity>/contract` and name them in the market's `sources`, see [white label](white-label.md#sources-where-the-data-comes-from). Whatever a market doesn't name still comes from `demo`, so name all you use. Search, maps, media hosting, shipping, reviews, support and reporting are stand-ins in the same way, and every adapter here was written against an invented API.
 

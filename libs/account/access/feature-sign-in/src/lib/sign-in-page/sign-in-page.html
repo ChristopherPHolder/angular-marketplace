@@ -24,6 +24,8 @@
     } @else {
       <account-access-card
         heading="Sign in"
+        tab="sign-in"
+        [tabParams]="params()"
         intro="Good to see you again."
         [problem]="entrance.problem()"
       >
@@ -49,7 +51,7 @@
           >{{ 'I forgot my password' | text }}</a
         >
         <a
-          slot="others"
+          slot="other-tab"
           dsLink
           coreMarketLink="account/access/register"
           [marketLinkParams]="params()"

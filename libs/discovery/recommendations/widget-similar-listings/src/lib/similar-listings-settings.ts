@@ -18,7 +18,7 @@ export const similarListingsSettings = widgetSettings(
       name: 'card',
       label: 'How much each one says',
       type: 'choice',
-      options: toOptions(['full', 'simple']),
+      options: toOptions(['full', 'simple', 'with-chips']),
     },
     {
       name: 'whenEmpty',

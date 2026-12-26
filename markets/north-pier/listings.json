@@ -1,0 +1,358 @@
+[
+  {
+    "id": "demo:1",
+    "status": "live",
+    "type": "boat",
+    "title": "Calder 28, ready to sail",
+    "description": "A quiet, dry boat for a small family. New sails two seasons ago, engine serviced every winter.",
+    "price": {
+      "amount": 18500,
+      "currency": "GBP"
+    },
+    "per": "once",
+    "saleMode": "contact",
+    "sellerId": "demo:1",
+    "categoryId": "demo:1",
+    "attributes": {
+      "kind": "Sailing boat",
+      "condition": "Used",
+      "length": 8.6,
+      "year": 2004,
+      "berths": 4
+    },
+    "pictures": [
+      {
+        "src": "/market-files/north-pier/boat-1.svg",
+        "alt": "Calder 28, ready to sail",
+        "width": 960,
+        "height": 720
+      }
+    ],
+    "location": {
+      "city": "Eastmere",
+      "country": "GB",
+      "coordinates": {
+        "latitude": 54.12,
+        "longitude": -3.21
+      }
+    },
+    "quantity": 1,
+    "reviews": 2,
+    "views": 57,
+    "favorites": 1,
+    "bids": 0,
+    "sponsored": true,
+    "publishedAt": "2026-02-11T09:00:00.000Z"
+  },
+  {
+    "id": "demo:2",
+    "status": "live",
+    "type": "boat",
+    "title": "Day sailer with trailer",
+    "description": "Rigged in twenty minutes by two people. The trailer has new tyres.",
+    "price": {
+      "amount": 6200,
+      "currency": "GBP"
+    },
+    "per": "once",
+    "saleMode": "contact",
+    "sellerId": "demo:1",
+    "categoryId": "demo:1",
+    "attributes": {
+      "kind": "Sailing boat",
+      "condition": "Used",
+      "length": 5.5,
+      "year": 2011,
+      "berths": 0
+    },
+    "pictures": [
+      {
+        "src": "/market-files/north-pier/boat-2.svg",
+        "alt": "Day sailer with trailer",
+        "width": 960,
+        "height": 720
+      }
+    ],
+    "location": {
+      "city": "Eastmere",
+      "country": "GB",
+      "coordinates": {
+        "latitude": 54.12,
+        "longitude": -3.21
+      }
+    },
+    "quantity": 1,
+    "reviews": 1,
+    "views": 74,
+    "favorites": 2,
+    "bids": 0,
+    "sponsored": false,
+    "publishedAt": "2026-03-12T09:00:00.000Z"
+  },
+  {
+    "id": "demo:3",
+    "status": "live",
+    "type": "boat",
+    "title": "Skerry 24 cabin cruiser",
+    "description": "Heated cabin, a small galley and room to stand up. 420 engine hours.",
+    "price": {
+      "amount": 27900,
+      "currency": "GBP"
+    },
+    "per": "once",
+    "saleMode": "contact",
+    "sellerId": "demo:1",
+    "categoryId": "demo:2",
+    "attributes": {
+      "kind": "Motor boat",
+      "condition": "Used",
+      "length": 7.3,
+      "year": 2016,
+      "berths": 2
+    },
+    "pictures": [
+      {
+        "src": "/market-files/north-pier/boat-3.svg",
+        "alt": "Skerry 24 cabin cruiser",
+        "width": 960,
+        "height": 720
+      }
+    ],
+    "location": {
+      "city": "Eastmere",
+      "country": "GB",
+      "coordinates": {
+        "latitude": 54.12,
+        "longitude": -3.21
+      }
+    },
+    "quantity": 1,
+    "reviews": 0,
+    "views": 91,
+    "favorites": 3,
+    "bids": 0,
+    "sponsored": false,
+    "publishedAt": "2026-04-13T09:00:00.000Z"
+  },
+  {
+    "id": "demo:4",
+    "status": "live",
+    "type": "boat",
+    "title": "Harbour launch, fully restored",
+    "description": "Stripped to the hull and rebuilt over two winters. All invoices are there.",
+    "price": {
+      "amount": 14800,
+      "currency": "GBP"
+    },
+    "per": "once",
+    "saleMode": "contact",
+    "sellerId": "demo:2",
+    "categoryId": "demo:2",
+    "attributes": {
+      "kind": "Motor boat",
+      "condition": "Used",
+      "length": 6.1,
+      "year": 1978,
+      "berths": 0
+    },
+    "pictures": [
+      {
+        "src": "/market-files/north-pier/boat-4.svg",
+        "alt": "Harbour launch, fully restored",
+        "width": 960,
+        "height": 720
+      }
+    ],
+    "location": {
+      "city": "Hollin Bay",
+      "country": "GB",
+      "coordinates": {
+        "latitude": 54.31,
+        "longitude": -3.02
+      }
+    },
+    "quantity": 1,
+    "reviews": 0,
+    "views": 108,
+    "favorites": 0,
+    "bids": 0,
+    "sponsored": true,
+    "publishedAt": "2026-05-14T09:00:00.000Z"
+  },
+  {
+    "id": "demo:5",
+    "status": "live",
+    "type": "boat",
+    "title": "Clinker rowing boat",
+    "description": "Larch on oak, two pairs of oars. Needs a coat of varnish before summer.",
+    "price": {
+      "amount": 1450,
+      "currency": "GBP"
+    },
+    "per": "once",
+    "saleMode": "offers",
+    "sellerId": "demo:3",
+    "categoryId": "demo:3",
+    "attributes": {
+      "kind": "Rowing boat",
+      "condition": "Used",
+      "length": 3.9,
+      "year": 1996,
+      "berths": 0
+    },
+    "pictures": [
+      {
+        "src": "/market-files/north-pier/boat-5.svg",
+        "alt": "Clinker rowing boat",
+        "width": 960,
+        "height": 720
+      }
+    ],
+    "location": {
+      "city": "Saltby",
+      "country": "GB",
+      "coordinates": {
+        "latitude": 53.98,
+        "longitude": -3.44
+      }
+    },
+    "quantity": 1,
+    "reviews": 1,
+    "views": 125,
+    "favorites": 1,
+    "bids": 0,
+    "sponsored": false,
+    "publishedAt": "2026-01-15T09:00:00.000Z"
+  },
+  {
+    "id": "demo:6",
+    "status": "live",
+    "type": "boat",
+    "title": "Tender, never in the water",
+    "description": "Light enough for one person to carry down to the slip.",
+    "price": {
+      "amount": 890,
+      "currency": "GBP"
+    },
+    "per": "once",
+    "saleMode": "offers",
+    "sellerId": "demo:2",
+    "categoryId": "demo:3",
+    "attributes": {
+      "kind": "Rowing boat",
+      "condition": "New",
+      "length": 2.4,
+      "year": 2026,
+      "berths": 0
+    },
+    "pictures": [
+      {
+        "src": "/market-files/north-pier/boat-6.svg",
+        "alt": "Tender, never in the water",
+        "width": 960,
+        "height": 720
+      }
+    ],
+    "location": {
+      "city": "Hollin Bay",
+      "country": "GB",
+      "coordinates": {
+        "latitude": 54.31,
+        "longitude": -3.02
+      }
+    },
+    "quantity": 1,
+    "reviews": 0,
+    "views": 142,
+    "favorites": 2,
+    "bids": 0,
+    "sponsored": false,
+    "publishedAt": "2026-02-16T09:00:00.000Z"
+  },
+  {
+    "id": "demo:7",
+    "status": "live",
+    "type": "engine",
+    "title": "Outboard engine, 20 hp",
+    "description": "Serviced in our workshop, with a year of guarantee.",
+    "price": {
+      "amount": 2100,
+      "currency": "GBP"
+    },
+    "per": "once",
+    "saleMode": "offers",
+    "sellerId": "demo:2",
+    "categoryId": "demo:4",
+    "attributes": {
+      "condition": "Used",
+      "power": 20,
+      "fuel": "Petrol"
+    },
+    "pictures": [
+      {
+        "src": "/market-files/north-pier/boat-7.svg",
+        "alt": "Outboard engine, 20 hp",
+        "width": 960,
+        "height": 720
+      }
+    ],
+    "location": {
+      "city": "Hollin Bay",
+      "country": "GB",
+      "coordinates": {
+        "latitude": 54.31,
+        "longitude": -3.02
+      }
+    },
+    "quantity": 1,
+    "reviews": 0,
+    "views": 159,
+    "favorites": 3,
+    "bids": 0,
+    "sponsored": false,
+    "publishedAt": "2026-03-17T09:00:00.000Z"
+  },
+  {
+    "id": "demo:8",
+    "status": "live",
+    "type": "engine",
+    "title": "Electric outboard, 5 hp",
+    "description": "Quiet, and light enough to take home. Charger and one battery included.",
+    "price": {
+      "amount": 1750,
+      "currency": "GBP"
+    },
+    "per": "once",
+    "saleMode": "offers",
+    "sellerId": "demo:2",
+    "categoryId": "demo:4",
+    "attributes": {
+      "condition": "New",
+      "power": 5,
+      "fuel": "Electric"
+    },
+    "pictures": [
+      {
+        "src": "/market-files/north-pier/boat-8.svg",
+        "alt": "Electric outboard, 5 hp",
+        "width": 960,
+        "height": 720
+      }
+    ],
+    "location": {
+      "city": "Hollin Bay",
+      "country": "GB",
+      "coordinates": {
+        "latitude": 54.31,
+        "longitude": -3.02
+      }
+    },
+    "quantity": 1,
+    "reviews": 0,
+    "views": 176,
+    "favorites": 0,
+    "bids": 0,
+    "sponsored": false,
+    "publishedAt": "2026-04-18T09:00:00.000Z"
+  }
+]

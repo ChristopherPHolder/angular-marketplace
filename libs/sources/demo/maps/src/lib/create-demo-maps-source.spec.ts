@@ -1,7 +1,12 @@
 import { it } from '@effect/vitest';
 import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
-import { createDemoConnection } from '@marketplace/sources/demo/connection';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { sellerMother } from '@marketplace/entities/seller/testing';
+import {
+  Seeds,
+  createDemoConnection,
+} from '@marketplace/sources/demo/connection';
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoMapsSource } from './create-demo-maps-source';
 
@@ -110,9 +115,59 @@ describe(createDemoMapsSource, () => {
   );
 });
 
-function setup(market = { market: 'harbour', language: 'en' }) {
+describe('with things of its own', () => {
+  const paz = { latitude: 24.14, longitude: -110.31 };
+  const own = {
+    listing: listingMother.list(1, {
+      sellerId: 'demo:1',
+      categoryId: 'demo:1',
+      location: { city: 'Loreto', country: 'MX', coordinates: paz },
+    }),
+    seller: sellerMother.list(1),
+    category: [{ id: 'demo:1', name: 'Boats', type: 'boat' }],
+  };
+  const towns = [
+    { id: 'town:paz', label: 'La Paz, MX', coordinates: paz },
+    {
+      id: 'town:cancun',
+      label: 'Cancún, MX',
+      coordinates: { latitude: 21.16, longitude: -86.85 },
+    },
+  ];
+
+  it.effect('knows the towns the market brought, and no made-up ones', () =>
+    Effect.gen(function* () {
+      const source = setup(undefined, { kinds: own, towns });
+
+      expect(
+        yield* source.findPlaces({ ...request, text: 'cancun' }),
+      ).toMatchObject([{ label: 'Cancún, MX' }]);
+      expect(yield* source.findPlaces({ ...request, text: 'eastm' })).toEqual(
+        [],
+      );
+      expect(
+        yield* source.nameOf({ ...request, coordinates: paz }),
+      ).toMatchObject({ label: 'La Paz, MX' });
+    }),
+  );
+
+  it.effect('knows where the listings are when it brought no towns', () =>
+    Effect.gen(function* () {
+      const source = setup(undefined, { kinds: own });
+
+      expect(
+        yield* source.findPlaces({ ...request, text: 'loreto' }),
+      ).toMatchObject([{ label: 'Loreto, MX' }]);
+    }),
+  );
+});
+
+function setup(market = { market: 'harbour', language: 'en' }, seeds?: Seeds) {
   return createDemoMapsSource(
     mergeConfiguration(market),
-    createDemoConnection({ firstDay: fixedClock().now() }),
+    createDemoConnection({
+      firstDay: fixedClock().now(),
+      seedsOf: () => seeds,
+    }),
   );
 }

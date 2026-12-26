@@ -67,6 +67,36 @@ describe(SortMenuWidget, () => {
       .toBe('Most expensive first');
   });
 
+  it('starts with the oldest only where a market wants that', async () => {
+    mountSortMenu({ options: { oldest: true } });
+
+    await userEvent.selectOptions(
+      await screen.findByRole('combobox', { name: 'Order' }),
+      'Oldest first',
+    );
+
+    await expect
+      .poll(() => TestBed.inject(Router).url)
+      .toBe('/?sort=publishedAt');
+  });
+
+  it('lets people switch to a list, and says how many there are', async () => {
+    mountSortMenu({ options: { looks: true, count: 'heading' } });
+
+    await userEvent.click(await screen.findByRole('button', { name: 'List' }));
+
+    await expect
+      .poll(() =>
+        screen
+          .getByRole('button', { name: 'List' })
+          .getAttribute('aria-pressed'),
+      )
+      .toBe('true');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /\d+ results/ }),
+    ).toBeInstanceOf(HTMLElement);
+  });
+
   function mountSortMenu(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [

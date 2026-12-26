@@ -1,7 +1,12 @@
 /** What comes first in a search, and what words mean here. */
 export interface SearchTuning {
-  /** How much a reason counts, by its name: 0 for not at all, 1 for as usual. */
+  /**
+   * How much a reason counts, by its name: 0 for not at all, 1 for as usual.
+   * `sponsored` puts what a seller pays for first, `newListings` what is new.
+   */
   readonly ranking?: Readonly<Record<string, number>>;
+  /** Whether people also find what is sold, marked as such. */
+  readonly findsSold?: boolean;
   readonly synonyms?: readonly Synonyms[];
   readonly pinned?: readonly PinnedResults[];
 }

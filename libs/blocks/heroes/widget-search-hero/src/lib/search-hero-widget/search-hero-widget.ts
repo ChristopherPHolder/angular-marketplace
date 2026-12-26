@@ -6,13 +6,19 @@ import {
   SearchHeroOptions,
   readSearchHeroOptions,
 } from '../search-hero-options';
+import { SearchHeroWithPicture } from '../search-hero-with-picture/search-hero-with-picture';
 import { SearchHeroSplit } from '../search-hero-split/search-hero-split';
 import { SearchHeroWithMap } from '../search-hero-with-map/search-hero-with-map';
 
 /** A question, and a field to answer it. */
 @Component({
   selector: 'blocks-search-hero-widget',
-  imports: [SearchHeroCentred, SearchHeroSplit, SearchHeroWithMap],
+  imports: [
+    SearchHeroCentred,
+    SearchHeroSplit,
+    SearchHeroWithMap,
+    SearchHeroWithPicture,
+  ],
   template: `@switch (design) {
     @case ('split') {
       <blocks-search-hero-split [options]="options" [listings]="listings()" />
@@ -22,6 +28,9 @@ import { SearchHeroWithMap } from '../search-hero-with-map/search-hero-with-map'
         [options]="options"
         [listings]="listings()"
       />
+    }
+    @case ('with-picture') {
+      <blocks-search-hero-with-picture [options]="options" />
     }
     @default {
       <blocks-search-hero-centred [options]="options" [listings]="listings()" />

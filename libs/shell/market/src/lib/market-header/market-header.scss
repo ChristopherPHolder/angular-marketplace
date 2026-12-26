@@ -1,5 +1,6 @@
 :host {
-  display: flex;
+  /* A frame can take the name and the tools apart, to put its menu in between. */
+  display: var(--header-display, flex);
   /* The name of the market is never shortened: it gets a row of its own first. */
   flex-wrap: wrap;
   align-items: center;
@@ -15,12 +16,21 @@
 
 .brand {
   flex: 0 1 auto;
+  /* A frame can put the name in the middle. */
+  margin-inline: var(--header-name-margin, 0);
   color: inherit;
   font: 700 1.25rem/1.2 var(--font-heading);
   letter-spacing: -0.01em;
   text-decoration: none;
   overflow-wrap: anywhere;
   transition: font-size var(--motion);
+}
+
+.brand img {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: 52px;
 }
 
 .search {
@@ -70,6 +80,7 @@
 
 .tools {
   display: flex;
+  order: var(--header-tools-order, 0);
   align-items: center;
   gap: var(--space);
   margin-inline-start: auto;
@@ -137,4 +148,12 @@
 /* Once people scroll, where the market wants that. */
 :host([data-header='small']) .brand {
   font-size: 1rem;
+}
+
+/* A phone needs the room. The footer has them too. */
+@media (width < 48rem) {
+  mkt-social-links,
+  .action {
+    display: none;
+  }
 }

@@ -68,6 +68,7 @@ const GONE_ALONE = { arrange: 'tabs', widgets: [GONE] };
 type Slots = PageConfiguration['slots'];
 
 interface BlocksOptions {
+  readonly replaces?: readonly string[];
   readonly slots: Slots;
   readonly isGone?: boolean;
   readonly hasForm?: boolean;
@@ -109,6 +110,14 @@ describe(PageLayout, () => {
     await expect
       .poll(() => read('main'))
       .toBe('Comet [What it costs: demo:1 price]');
+    expect(read('detail')).toBe('Facts');
+  });
+
+  it('shows only what the market chose where it says so', async () => {
+    const chosen = [{ arrange: 'tabs', widgets: [PRICE] }];
+    mountBlocks({ slots: { main: chosen }, replaces: ['main', 'detail'] });
+
+    await expect.poll(() => read('main')).toBe('[What it costs: demo:1 price]');
     expect(read('detail')).toBe('Facts');
   });
 
@@ -395,9 +404,10 @@ describe(PageLayout, () => {
     isGone = false,
     hasForm = false,
     listingType,
+    replaces,
   }: BlocksOptions) {
     TestBed.configureTestingModule({
-      providers: providePage(slots, 'workspace/two-columns'),
+      providers: providePage(slots, 'workspace/two-columns', [], replaces),
     });
     TestBed.createComponent(BlocksPage, {
       bindings: [
@@ -412,6 +422,7 @@ describe(PageLayout, () => {
     slots: Slots,
     template: string,
     reported: string[] = [],
+    replaces?: readonly string[],
   ) {
     const report = (_: unknown, where: string) => reported.push(where);
     return [
@@ -421,7 +432,7 @@ describe(PageLayout, () => {
       { provide: ErrorReporter, useValue: { report } },
       provideEnvironmentInitializer(() => {
         inject(WidgetRegistryFake).setWidgets(WIDGETS);
-        const pages = { 'listing-details': { template, slots } };
+        const pages = { 'listing-details': { template, slots, replaces } };
         inject(MarketStore).use(
           mergeConfiguration({ pages, catalog: { ticket: TICKET } }),
         );

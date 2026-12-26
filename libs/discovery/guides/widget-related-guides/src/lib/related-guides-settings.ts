@@ -12,4 +12,16 @@ export const relatedGuidesSettings = widgetSettings(readRelatedGuidesOptions, [
     type: 'choice',
     options: toOptions(['hide', 'say']),
   },
+  {
+    name: 'order',
+    label: 'Order',
+    type: 'choice',
+    options: toOptions(['most read first', 'newest first']),
+  },
+  {
+    name: 'found',
+    label: 'What somebody looks for with the finder',
+    type: 'yes-no',
+  },
+  { name: 'all', label: 'With a link to all guides', type: 'yes-no' },
 ]);

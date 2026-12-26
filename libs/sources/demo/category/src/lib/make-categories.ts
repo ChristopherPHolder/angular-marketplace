@@ -1,4 +1,7 @@
-import type { DemoStart } from '@marketplace/sources/demo/connection';
+import {
+  type DemoStart,
+  recordsOf,
+} from '@marketplace/sources/demo/connection';
 import { type Chance, draw } from '@marketplace/sources/made-up/world';
 import type { Category } from '@marketplace/entities/category/model';
 
@@ -10,25 +13,33 @@ export function makeCategories(
   demo: DemoStart,
   chance: Chance,
 ): readonly CategoryRecord[] {
+  const own = recordsOf(demo.seeds, 'category');
   return demo.world.categories.map(
     ({ id, name, path, parentId, type, goods }, index) => ({
       id,
       name,
       path,
       parentId,
-      status: index % 14 === 13 ? ('hidden' as const) : ('visible' as const),
+      status:
+        !own && index % 14 === 13 ? ('hidden' as const) : ('visible' as const),
       marketId: 'demo:1',
-      description: chance.pick([
-        'Checked, cleaned and ready to go.',
-        'Hard to find anywhere else.',
-        'From people nearby and shops we know.',
-      ]),
-      picture: draw({
-        ...goods,
-        hue: (index * 53) % 360,
-        view: index % 3,
-        alt: name,
-      }),
+      description: own
+        ? undefined
+        : chance.pick([
+            'Checked, cleaned and ready to go.',
+            'Hard to find anywhere else.',
+            'From people nearby and shops we know.',
+          ]),
+      picture:
+        (own &&
+          demo.world.listings.find(({ categoryId }) => categoryId === id)
+            ?.pictures[0]) ??
+        draw({
+          ...goods,
+          hue: (index * 53) % 360,
+          view: index % 3,
+          alt: name,
+        }),
       types: [type],
       position: index + 1,
       featured: index % 10 === 0 || index === 1,

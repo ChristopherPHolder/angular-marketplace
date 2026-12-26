@@ -1,40 +1,50 @@
-<a class="brand" coreMarketLink="">{{ market().name }}</a>
-<form
-  class="search"
-  role="search"
-  [class.open]="isSearching()"
-  (submit)="$event.preventDefault(); search(field.value().trim())"
-  (keydown.escape)="closeSearch()"
->
-  <ds-search-field
-    #field
-    [label]="'Search' | text"
-    [clearLabel]="'Clear' | text"
-    [placeholder]="'What are you looking for?' | text"
-  />
-  <button
-    type="button"
-    dsButton
-    iconOnly
-    class="close"
-    variant="ghost"
-    [attr.aria-label]="'Close the search' | text"
-    (click)="closeSearch()"
+<a class="brand" coreMarketLink="">
+  @if (identity().logo; as logo) {
+    <img [src]="logo" [alt]="market().name" />
+  } @else {
+    {{ market().name }}
+  }
+</a>
+@if (choices().search !== false) {
+  <form
+    class="search"
+    role="search"
+    [class.open]="isSearching()"
+    (submit)="$event.preventDefault(); search(field.value().trim())"
+    (keydown.escape)="closeSearch()"
   >
-    <ds-icon name="close" [size]="22" />
-  </button>
-</form>
+    <ds-search-field
+      #field
+      [label]="'Search' | text"
+      [clearLabel]="'Clear' | text"
+      [placeholder]="'What are you looking for?' | text"
+    />
+    <button
+      type="button"
+      dsButton
+      iconOnly
+      class="close"
+      variant="ghost"
+      [attr.aria-label]="'Close the search' | text"
+      (click)="closeSearch()"
+    >
+      <ds-icon name="close" [size]="22" />
+    </button>
+  </form>
+}
 <div class="tools">
-  <button
-    #opener
-    type="button"
-    class="search-opener"
-    [attr.aria-label]="'Search' | text"
-    [attr.aria-expanded]="isSearching()"
-    (click)="openSearch()"
-  >
-    <ds-icon name="search" [size]="22" />
-  </button>
+  @if (choices().search !== false) {
+    <button
+      #opener
+      type="button"
+      class="search-opener"
+      [attr.aria-label]="'Search' | text"
+      [attr.aria-expanded]="isSearching()"
+      (click)="openSearch()"
+    >
+      <ds-icon name="search" [size]="22" />
+    </button>
+  }
   @for (tool of tools(); track tool.widget) {
     @if (tool.widget === bag) {
       <core-widget-host interactionBagTarget [placement]="tool" />
@@ -42,5 +52,16 @@
       <core-widget-host [placement]="tool" />
     }
   }
-  <mkt-account-menu (signOut)="signOut.run()" />
+  <mkt-account-menu
+    [signUp]="choices().signUp === true"
+    (signOut)="signOut.run()"
+  />
+  @if (choices().action; as action) {
+    <a dsButton class="action" [coreMarketLink]="action.path"
+      >{{ action.label | text }} <ds-icon name="plus" [size]="18"
+    /></a>
+  }
+  @if (choices().profiles) {
+    <mkt-social-links />
+  }
 </div>

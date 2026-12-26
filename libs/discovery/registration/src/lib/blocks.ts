@@ -276,6 +276,27 @@ export const blocks: AreaBlocks = {
       name: 'discovery/guides/related-guides',
       label: 'Related guides',
       module: 'discovery/guides',
+      designs: ['rows', 'carousel', 'magazine', 'panel'],
+    },
+    {
+      name: 'discovery/guides/guide-finder',
+      label: 'Guide finder',
+      module: 'discovery/guides',
+    },
+    {
+      name: 'discovery/guides/guide-article',
+      label: 'Guide article',
+      module: 'discovery/guides',
+    },
+    {
+      name: 'discovery/guides/guide-comments',
+      label: 'Guide comments',
+      module: 'discovery/guides',
+    },
+    {
+      name: 'discovery/guides/guide-tags',
+      label: 'Guide tags',
+      module: 'discovery/guides',
       designs: ['rows', 'carousel'],
     },
     {

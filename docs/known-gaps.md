@@ -12,6 +12,8 @@ Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pr
 - Nobody really takes the money: a card is paid at once, and a bank transfer waits until the seller says it is there.
 - Whoever wins an auction and never pays isn't reminded. The lot stays reserved until the seller puts it back.
 - The demo's auctions all end within two weeks of its start. After that, only new lots can be bid on.
+- A guest who writes to a seller gets no e-mail with the answer. The seller sees the address and the phone number in the conversation, and answers there.
+- Prices in several currencies (`selling.currencies`) aren't converted: a search by price and its order compare the numbers.
 - Shipping profiles can be saved, but the listing editor doesn't offer them and buyers don't see where a seller ships to.
 - Buying a ticket online doesn't confirm the places somebody held. Only the box office does.
 - Halls have no time zone. "Today" and "on sale" follow UTC.

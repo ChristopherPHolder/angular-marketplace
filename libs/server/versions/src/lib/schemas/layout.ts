@@ -1,5 +1,6 @@
 import { Schema } from 'effect';
 import type {
+  NavigationItem,
   Section,
   WidgetPlacement,
 } from '@marketplace/core/configuration/util';
@@ -11,7 +12,9 @@ import {
   list,
   listed,
   options,
+  ownPicture,
   path,
+  place,
 } from './parts';
 
 const { Struct, optionalKey } = Schema;
@@ -39,16 +42,38 @@ const placed = {
   when: optionalKey(when),
 };
 /** @param depth how many may stand in for each other */
-const widget = (depth: number): Schema.Codec<WidgetPlacement> =>
+export const widget = (depth: number): Schema.Codec<WidgetPlacement> =>
   depth > 1
     ? Struct({ ...placed, fallback: optionalKey(widget(depth - 1)) })
     : Struct(placed);
+
+const look = Struct({
+  ground: optionalKey(oneOf(['soft', 'tinted', 'strong', 'picture'])),
+  picture: optionalKey(ownPicture),
+  badge: optionalKey(textUpTo(80)),
+  title: optionalKey(textUpTo(120)),
+  mark: optionalKey(textUpTo(80)),
+  text: optionalKey(textUpTo(400)),
+  space: optionalKey(oneOf(['none', 'little', 'much'])),
+  heading: optionalKey(
+    oneOf(['above', 'beside', 'centred', 'beside-tabs', 'beside-arrows']),
+  ),
+  link: optionalKey(
+    Struct({
+      label: label(60),
+      path: place,
+      as: optionalKey(oneOf(['link', 'button'])),
+      at: optionalKey(oneOf(['title', 'end'])),
+    }),
+  ),
+});
 
 const arranged = {
   arrange: path,
   options: optionalKey(options),
   widgets: list(widget(4), 30),
   label: optionalKey(textUpTo(80)),
+  look: optionalKey(look),
   when: optionalKey(when),
   onPhone: optionalKey(oneOf(['first', 'last'])),
 };
@@ -67,17 +92,25 @@ export const page = Struct({
   template: textUpTo(80).check(Schema.isPattern(/^[a-z0-9/-]*$/)),
   options: optionalKey(options),
   slots,
+  replaces: optionalKey(list(textUpTo(40), 10)),
   interactions: optionalKey(interactions),
 });
 
-export const menuItem = Struct({
+const choice = {
   label: label(60),
-  // Empty for the first page of the market. Never another website.
-  path: textUpTo(200).check(Schema.isPattern(/^([a-z0-9][A-Za-z0-9/_:-]*)?$/)),
+  path: place,
   icon: optionalKey(textUpTo(40)),
   module: optionalKey(path),
   permission: optionalKey(textUpTo(100)),
-});
+};
+/** @param depth how many may be below each other */
+export const menuItem = (depth: number): Schema.Codec<NavigationItem> =>
+  depth > 1
+    ? Struct({
+        ...choice,
+        children: optionalKey(list(menuItem(depth - 1), 30)),
+      })
+    : Struct(choice);
 
 const attribute = Struct({
   name: path,
@@ -86,8 +119,10 @@ const attribute = Struct({
   unit: optionalKey(textUpTo(20)),
   options: optionalKey(list(textUpTo(80), 100)),
   group: optionalKey(textUpTo(60)),
-  filter: optionalKey(oneOf(['range', 'list', 'yes-no'])),
+  filter: optionalKey(oneOf(['range', 'list', 'menu', 'yes-no'])),
+  icon: optionalKey(textUpTo(30)),
   onCard: optionalKey(Schema.Boolean),
+  onPicture: optionalKey(Schema.Boolean),
   required: optionalKey(Schema.Boolean),
   settings: optionalKey(options),
 });

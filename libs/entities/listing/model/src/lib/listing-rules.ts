@@ -15,6 +15,8 @@ export function listingPrice(listing: Listing): Price {
     note: isAuction ? 'Highest bid' : 'Price',
     taxIncluded: true,
     negotiable: saleMode === 'offers',
+    // The editor asks for no price then, and sends 0. A rent still has one.
+    onRequest: saleMode === 'contact' && !price.amount,
     validUntil: isAuction ? endsAt : undefined,
   };
 }

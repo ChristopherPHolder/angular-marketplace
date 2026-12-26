@@ -125,3 +125,15 @@ li {
     }
   }
 }
+
+@container (width >= 60rem) {
+  .grid.wanted {
+    grid-template-columns: repeat(var(--wanted), minmax(0, 1fr));
+  }
+}
+
+@container (width >= 68rem) {
+  .grid.even:not(.small):has(> :last-child:nth-child(5n)) {
+    --columns: 5;
+  }
+}

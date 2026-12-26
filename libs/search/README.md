@@ -49,6 +49,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `results/widget-result-grid`: Look for something specific, in whichever way suits (results). The "result grid" widget.
 - `results/widget-result-list`: Look for something specific, in whichever way suits (results). The "result list" widget.
 - `results/widget-result-map`: Look for something specific, in whichever way suits (results). The "result map" widget.
+- `results/widget-search-trail`: Look for something specific, in whichever way suits (results). The "search trail" widget.
 - `results/widget-sort-menu`: Look for something specific, in whichever way suits (results). The "sort menu" widget.
 - `saved-searches/data-access`: Look for something specific, in whichever way suits (saved searches). Loads, keeps and changes it.
 - `saved-searches/feature-shell`: Look for something specific, in whichever way suits (saved searches). The routes.

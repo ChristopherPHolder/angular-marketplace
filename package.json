@@ -9,7 +9,8 @@
     "effect": "node tools/effect/check.mjs",
     "duplicates": "node tools/duplicates/index.mjs",
     "audit": "node tools/audit/index.mjs",
-    "new-market": "node tools/new-market/index.mjs"
+    "new-market": "node tools/new-market/index.mjs",
+    "import-listivo": "node tools/import-listivo/index.mjs"
   },
   "private": true,
   "dependencies": {

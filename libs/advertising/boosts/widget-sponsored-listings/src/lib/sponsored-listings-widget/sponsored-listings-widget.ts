@@ -1,13 +1,18 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { BoostsStore } from '@marketplace/advertising/boosts/data-access';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { injectVisitSeed } from '@marketplace/core/page-state/util';
 import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { ListingCollection } from '@marketplace/entities/listing/ui';
+import { shuffle } from '@marketplace/toolkit/collections';
 import {
   SponsoredListingsOptions,
   readSponsoredListingsOptions,
 } from '../sponsored-listings-options';
+
+/** Enough for everybody to have a turn, and still one request. */
+const DRAWN_FROM = 100;
 
 /** Listings somebody pays to have seen, marked as ads by their heading. */
 @Component({
@@ -28,9 +33,13 @@ import {
         <entity-listing-collection
           [like]="like"
           even
-          [label]="options.title | text"
+          [single]="design === 'one-by-one'"
+          [card]="options.card === 'with-chips' ? 'chips' : undefined"
+          [buttons]="options.card === 'with-chips'"
+          [seller]="options.card === 'with-chips'"
+          [label]="options.title || 'Featured' | text"
           link="listing/details"
-          [all]="listings.value()!.items"
+          [all]="shown()"
         />
       </ng-template>
     </core-widget-frame>
@@ -49,10 +58,18 @@ export class SponsoredListingsWidget {
   protected readonly options = readSponsoredListingsOptions(
     this.widget.options,
   );
+  private readonly isByChance = this.options.order === 'by-chance';
+  private readonly seed = injectVisitSeed('sponsored-listings');
   protected readonly listings = this.store.listings(() => ({
     sort: '-publishedAt',
-    filters: { status: 'live' },
-    pageSize: this.options.count,
+    filters: { status: 'live', sponsored: 'true' },
+    pageSize: this.isByChance ? DRAWN_FROM : this.options.count,
   }));
-  protected readonly like = this.design === 'carousel' ? 'carousel' : 'grid';
+  protected readonly shown = computed(() => {
+    const found = this.listings.hasValue() ? this.listings.value().items : [];
+    return this.isByChance
+      ? shuffle(found, this.seed).slice(0, this.options.count)
+      : found;
+  });
+  protected readonly like = this.design === 'in-a-grid' ? 'grid' : 'carousel';
 }

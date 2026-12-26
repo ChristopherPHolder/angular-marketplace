@@ -1,9 +1,21 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Entrance, WayBack } from '@marketplace/account/access/data-access';
+import {
+  Entrance,
+  OwnShop,
+  WayBack,
+} from '@marketplace/account/access/data-access';
 import { AccessCard, CodeStep } from '@marketplace/account/access/ui';
-import { Credentials } from '@marketplace/core/authentication/util';
+import {
+  Credentials,
+  accessRules,
+} from '@marketplace/core/authentication/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import { SchemaForm } from '@marketplace/core/forms/ui';
-import { FormSchema, FormValues } from '@marketplace/core/forms/util';
+import {
+  FieldSchema,
+  FormSchema,
+  FormValues,
+} from '@marketplace/core/forms/util';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -31,6 +43,12 @@ const SCHEMA: FormSchema = {
   ],
 };
 
+const REMEMBER: FieldSchema = {
+  name: 'remember',
+  label: 'Remember me',
+  type: 'yes-no',
+};
+
 /** Getting in with a password, and with a code from an app for who wants that. */
 @Component({
   selector: 'account-sign-in-page',
@@ -51,6 +69,7 @@ const SCHEMA: FormSchema = {
 })
 export class SignInPage {
   private readonly wayBack = inject(WayBack);
+  private readonly shop = inject(OwnShop);
   protected readonly entrance = inject(Entrance);
 
   /** Where somebody was, from the address. */
@@ -61,14 +80,22 @@ export class SignInPage {
     return returnTo ? { returnTo } : {};
   });
 
-  protected readonly schema = SCHEMA;
+  private readonly remembers =
+    accessRules(inject(MarketStore).configuration()).rememberDays > 0;
+  protected readonly schema: FormSchema = this.remembers
+    ? { fields: [...SCHEMA.fields, REMEMBER] }
+    : SCHEMA;
 
   constructor() {
     describePage(() => ({ title: 'Sign in', isPrivate: true }));
   }
 
-  protected send({ email, password }: FormValues): Promise<void> {
-    return this.signIn({ email, password } as Credentials);
+  protected send({ email, password, remember }: FormValues): Promise<void> {
+    return this.signIn({
+      email,
+      password,
+      ...(this.remembers && { remember: remember === true }),
+    } as Credentials);
   }
 
   protected async signIn(credentials: Credentials): Promise<void> {
@@ -79,7 +106,8 @@ export class SignInPage {
     if (await this.entrance.enter(code)) await this.goOn();
   }
 
-  private goOn(): Promise<void> {
-    return this.wayBack.follow(this.returnTo());
+  private async goOn(): Promise<void> {
+    await this.shop.enter().catch(() => undefined);
+    await this.wayBack.follow(this.returnTo());
   }
 }

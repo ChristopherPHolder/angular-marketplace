@@ -129,9 +129,10 @@ export const tellPeople = Effect.fn('tellPeople')(function* ({
   visitor,
 }: EntityChange) {
   const { data } = market;
-  // Nobody needs to hear what they did themselves.
+  // Nobody needs to hear what they did themselves. A guest has no id: they hear
+  // by email, from whoever answers.
   const tell = (personId: unknown, told: Told) =>
-    typeof personId === 'string' && personId !== visitor.user?.id
+    typeof personId === 'string' && personId && personId !== visitor.user?.id
       ? tellPerson(personId, messageAbout(item, told), market)
       : Effect.void;
 

@@ -190,12 +190,14 @@ export const blocks: AreaBlocks = {
       name: 'search/results/sort-menu',
       label: 'Sort menu',
       module: 'search/results',
+      onPage: { shares: ['RESULT_LOOK'] },
     },
     {
       name: 'search/results/result-grid',
       label: 'Result grid',
       module: 'search/results',
       designs: ['small-tiles', 'large-tiles', 'masonry'],
+      onPage: { reads: ['RESULT_LOOK'] },
     },
     {
       name: 'search/results/result-calendar',
@@ -216,6 +218,11 @@ export const blocks: AreaBlocks = {
     {
       name: 'search/results/no-results',
       label: 'No results',
+      module: 'search/results',
+    },
+    {
+      name: 'search/results/search-trail',
+      label: 'Search trail',
       module: 'search/results',
     },
     {

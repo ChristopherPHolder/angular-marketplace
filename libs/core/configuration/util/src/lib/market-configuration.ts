@@ -1,6 +1,7 @@
 import type { Audience } from './rules/audience';
 import type { LegalRules } from './rules/legal-rules';
 import type { LoyaltyRules } from './rules/loyalty-rules';
+import type { MarketIdentity } from './rules/market-identity';
 import type { MarketTest } from './rules/market-test';
 import type { SearchTuning } from './rules/search-tuning';
 import type { SellingRules } from './rules/selling-rules';
@@ -59,6 +60,8 @@ export interface MarketConfiguration {
   readonly tests?: readonly MarketTest[];
   /** Points for what people buy. What is missing is the usual, see `account/loyalty`. */
   readonly loyalty?: LoyaltyRules;
+  /** Its logo, how to reach it, and what stands around every page. */
+  readonly identity?: MarketIdentity;
 }
 
 /**
@@ -90,6 +93,12 @@ export interface PageConfiguration {
   readonly template: string;
   readonly options?: Options;
   readonly slots: Slots;
+  /**
+   * The slots where the market's own sections stand instead of what the page
+   * itself brings, and not next to it. Something in them has to say what the
+   * page is about, and be its heading.
+   */
+  readonly replaces?: readonly string[];
   /** Wins from the market's own choices on this page. */
   readonly interactions?: Readonly<Record<string, string>>;
 }
@@ -102,6 +111,8 @@ export interface Section {
   readonly sections?: readonly Section[];
   /** What a section around it calls it, such as on a tab. */
   readonly label?: string;
+  /** Words around it and something behind it. */
+  readonly look?: SectionLook;
   /** Without it, everybody sees it all the time. */
   readonly when?: Condition;
   /**
@@ -109,6 +120,40 @@ export interface Section {
    * people see changes, so use it where the order says nothing.
    */
   readonly onPhone?: 'first' | 'last';
+}
+
+/** What makes a part of a page stand out: a heading, and a ground across the whole window. */
+export interface SectionLook {
+  /** The colors come from the theme: `--color-surface`, `--color-tint`, `--color-strong`. */
+  readonly ground?: 'soft' | 'tinted' | 'strong' | 'picture';
+  /** For `picture`: its address on the market's own server. */
+  readonly picture?: string;
+  /** A few words in a pill above the title. */
+  readonly badge?: string;
+  readonly title?: string;
+  /** Words of the title that have the color of the buttons. */
+  readonly mark?: string;
+  readonly text?: string;
+  /** The room above and below. */
+  readonly space?: 'none' | 'little' | 'much';
+  /**
+   * Where all of that stands. Above, without it. `beside-tabs` is on one line
+   * with the tabs of the section, `beside-arrows` with those of a carousel.
+   */
+  readonly heading?:
+    | 'above'
+    | 'beside'
+    | 'centred'
+    | 'beside-tabs'
+    | 'beside-arrows';
+  /** Where there is more of it. */
+  readonly link?: {
+    readonly label: string;
+    readonly path: string;
+    readonly as?: 'link' | 'button';
+    /** Next to the title, or after everything else. */
+    readonly at?: 'title' | 'end';
+  };
 }
 
 /**
@@ -164,6 +209,8 @@ export interface NavigationItem {
   readonly icon?: string;
   readonly module?: string;
   readonly permission?: string;
+  /** More of the same, which open below it. */
+  readonly children?: readonly NavigationItem[];
 }
 
 export interface NotificationRule {
@@ -197,8 +244,13 @@ export interface AttributeDefinition {
   readonly unit?: string;
   readonly options?: readonly string[];
   readonly group?: string;
-  readonly filter?: 'range' | 'list' | 'yes-no';
+  /** How people narrow results down by it. `menu` takes one answer from a list that opens. */
+  readonly filter?: 'range' | 'list' | 'menu' | 'yes-no';
+  /** The name of an icon that stands for it where there is no room for its label. */
+  readonly icon?: string;
   readonly onCard?: boolean;
+  /** Its answer stands on the picture of a card, such as `For sale`. */
+  readonly onPicture?: boolean;
   readonly required?: boolean;
   /** What only this type of field knows, such as the columns of a table. It reads them itself. */
   readonly settings?: Options;

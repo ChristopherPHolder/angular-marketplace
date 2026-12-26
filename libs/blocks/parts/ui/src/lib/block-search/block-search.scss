@@ -42,6 +42,26 @@ input::placeholder {
   color: var(--color-text-muted);
   opacity: 1;
 }
+/* Questions stand in a box of their own each, and below each other on a phone. */
+.asking {
+  flex-wrap: wrap;
+  border-radius: min(var(--search-radius, 99px), calc(var(--radius) * 2));
+  padding: calc(var(--space) * 3);
+  border-start-start-radius: var(
+    --search-top-start,
+    min(var(--search-radius, 99px), calc(var(--radius) * 2))
+  );
+  --search-radius: var(--radius);
+}
+.asking select {
+  flex: 1 1 11rem;
+  min-inline-size: 0;
+}
+@container (width < 36rem) {
+  .asking > * {
+    flex: 1 0 100%;
+  }
+}
 button {
   flex: none;
   display: grid;
@@ -51,8 +71,8 @@ button {
   padding: 0 calc(var(--space) * 6);
   border: 0;
   border-radius: calc(var(--search-radius, 99px) - var(--space));
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-button, var(--color-primary));
+  color: var(--color-on-button, var(--color-on-primary));
   font: 600 1rem var(--font-body);
   cursor: pointer;
 }
@@ -63,10 +83,7 @@ button:focus-visible {
 button ds-icon {
   display: none;
 }
-@container (width < 24rem) {
-  form {
-    padding-inline-start: calc(var(--space) * 4);
-  }
+@mixin icon-only {
   button {
     padding: 0;
   }
@@ -80,4 +97,29 @@ button ds-icon {
   button ds-icon {
     display: block;
   }
+}
+.with-icon {
+  @include icon-only;
+
+  button {
+    min-inline-size: 4.5rem;
+  }
+}
+/* Round where the button is. */
+@container (width >= 48rem) {
+  .asking.with-icon {
+    border-start-end-radius: 99px;
+    border-end-end-radius: 99px;
+
+    button {
+      border-start-end-radius: 99px;
+      border-end-end-radius: 99px;
+    }
+  }
+}
+@container (width < 24rem) {
+  form {
+    padding-inline-start: calc(var(--space) * 4);
+  }
+  @include icon-only;
 }

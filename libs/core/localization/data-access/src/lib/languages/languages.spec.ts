@@ -65,7 +65,7 @@ describe(Languages, () => {
 
   it('loads the texts that the server left out of the page', async () => {
     const sentAlong = new TransferState();
-    sentAlong.set(makeStateKey('sent-some-texts'), true);
+    sentAlong.set(makeStateKey<boolean>('sent-some-texts'), true);
     TestBed.configureTestingModule({
       providers: [{ provide: TransferState, useValue: sentAlong }],
     });

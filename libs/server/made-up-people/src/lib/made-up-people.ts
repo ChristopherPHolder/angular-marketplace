@@ -13,7 +13,10 @@ import { type StageOptions, logged, makeStage } from './stage';
 /** How often they look whether somebody is there. */
 const EVERY = '10 seconds';
 
-export type MadeUpPeopleOptions = StageOptions;
+export interface MadeUpPeopleOptions extends StageOptions {
+  /** Markets with real people in them: nobody may speak or act for those. */
+  readonly staysOutOf?: (market: string) => boolean;
+}
 
 /**
  * The rest of the market, for a demo where one person tries everything: others
@@ -21,7 +24,10 @@ export type MadeUpPeopleOptions = StageOptions;
  * way a visitor would, so everything behind it is real. Without somebody who
  * looks, nothing happens, and once the server stops they go home.
  */
-export const madeUpPeople = (options: MadeUpPeopleOptions) =>
+export const madeUpPeople = ({
+  staysOutOf = () => false,
+  ...options
+}: MadeUpPeopleOptions) =>
   Layer.unwrap(
     Effect.gen(function* () {
       const markets = yield* Markets;
@@ -34,7 +40,9 @@ export const madeUpPeople = (options: MadeUpPeopleOptions) =>
 
       const lookAround = Effect.gen(function* () {
         for (const market of yield* markets.all) {
-          if (!(yield* stage.hub.isAnybodyIn(market.name))) continue;
+          const { name } = market;
+          if (staysOutOf(name) || !(yield* stage.hub.isAnybodyIn(name)))
+            continue;
           yield* logged('visiting a seller', customers.visit(market));
           const { modules } = yield* market.configuration;
           if (modules.includes('purchase/auctions')) {
@@ -52,6 +60,7 @@ export const madeUpPeople = (options: MadeUpPeopleOptions) =>
         name: string,
         listingId: string,
       ) {
+        if (staysOutOf(name)) return;
         const market = yield* markets.find(name);
         if (market) yield* others.seen(market, listingId);
       });
@@ -69,6 +78,7 @@ export const madeUpPeople = (options: MadeUpPeopleOptions) =>
           // What they did themselves is no news to them.
           if (stage.didIt(change)) return Effect.void;
           const { kind, market, item, before } = change;
+          if (staysOutOf(market.name)) return Effect.void;
           if (kind === 'conversation') return atHome.hearMessage(change);
           if (kind === 'offer') return atHome.hearOffer(change);
           return kind === 'bid' && !before

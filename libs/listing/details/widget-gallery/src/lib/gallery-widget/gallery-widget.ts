@@ -15,6 +15,7 @@ import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { GalleryFirst } from '../gallery-first/gallery-first';
 import { GalleryFullBleed } from '../gallery-full-bleed/gallery-full-bleed';
 import { GalleryGrid } from '../gallery-grid/gallery-grid';
+import { GalleryOneByOne } from '../gallery-one-by-one/gallery-one-by-one';
 import { GalleryOptions, readGalleryOptions } from '../gallery-options';
 import { GalleryScroller } from '../gallery-scroller/gallery-scroller';
 import { GalleryThumbnailsBeside } from '../gallery-thumbnails-beside/gallery-thumbnails-beside';
@@ -26,6 +27,7 @@ import { GalleryThumbnailsBeside } from '../gallery-thumbnails-beside/gallery-th
     GalleryFirst,
     GalleryFullBleed,
     GalleryGrid,
+    GalleryOneByOne,
     GalleryScroller,
     GalleryThumbnailsBeside,
     Lightbox,

@@ -45,3 +45,4 @@ export {
 } from './lib/talk-about';
 export * from './lib/world';
 export * from './lib/finance-names';
+export { goodsOf } from './lib/goods';

@@ -344,6 +344,26 @@ export const sources: readonly PlannedSource[] = [${sources.join(',\n')}];
 export const connections: Readonly<Record<string, () => unknown>> = {${connections.join(',\n')}};
 `;
 
+  // A market can start with a file for any of these, and a file can be wrong.
+  const kept = map.sources
+    .find(({ name }) => name === 'demo')
+    .provides.filter((path) => path.startsWith('entities/'))
+    .map((path) => ({
+      path: `${path}/model`,
+      kind: path.split('/')[1],
+      name: `${pascal(path.split('/')[1])
+        .replace(/(?<=.)[A-Z]/g, '_$&')
+        .toUpperCase()}_KIND`,
+    }))
+    .filter(({ path, name }) => has(path, name));
+  files[`${SERVER}/kinds.ts`] =
+    `${HEADER}import { Kind, Thing } from '@marketplace/core/kinds/util';
+${kept.map(({ path, name }) => `import { ${name} } from '${importPathOf(path)}';`).join('\n')}
+
+/** Everything a market keeps records of, by name. */
+export const kinds: Readonly<Record<string, Pick<Kind<Thing>, 'read'>>> = {${kept.map(({ kind, name }) => `'${kind}': ${name}`).join(',\n')}};
+`;
+
   files[`${APP}/shared-blocks.ts`] =
     `${HEADER}import { SharedBlocks } from '@marketplace/studio/markets/data-access';
 

@@ -64,6 +64,12 @@ import { ConversationPageFacts } from '../conversation-page-facts/conversation-p
       margin: 0 0 calc(var(--space) * 4);
       font: 600 1.25rem / 1.3 var(--font-heading);
     }
+    .guest {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(var(--space) * 4);
+      margin: 0;
+    }
     .talk {
       display: grid;
       grid-template-rows: minmax(0, 1fr) auto auto;

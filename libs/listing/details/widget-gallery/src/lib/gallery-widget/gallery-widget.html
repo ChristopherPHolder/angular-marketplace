@@ -29,6 +29,18 @@
           <ds-loading-state like="picture" [label]="'Loading' | text" />
         }
       }
+      @case ('one-by-one') {
+        @defer (on immediate; hydrate on viewport) {
+          <listing-gallery-one-by-one
+            [options]="options"
+            [listing]="listing.value()!"
+            [pictures]="pictures()"
+            (opened)="open($event)"
+          />
+        } @placeholder {
+          <ds-loading-state like="picture" [label]="'Loading' | text" />
+        }
+      }
       @case ('scroller') {
         @defer (on immediate; hydrate on viewport) {
           <listing-gallery-scroller

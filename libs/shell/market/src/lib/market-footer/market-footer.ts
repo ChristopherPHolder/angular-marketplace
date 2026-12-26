@@ -1,11 +1,14 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Modules } from '@marketplace/core/modules/util';
 import { Navigation } from '@marketplace/core/navigation/data-access';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { WidgetHost } from '@marketplace/core/widgets/ui';
+import { Icon } from '@marketplace/design-system/icon';
 import { LanguageSwitch } from '../language-switch/language-switch';
+import { SocialLinks } from '../social-links/social-links';
 
 const SERVICE = [
   {
@@ -38,7 +41,15 @@ const SERVICE = [
 
 @Component({
   selector: 'mkt-market-footer',
-  imports: [LanguageSwitch, MarketLink, RouterLink, TextPipe],
+  imports: [
+    Icon,
+    LanguageSwitch,
+    MarketLink,
+    RouterLink,
+    SocialLinks,
+    TextPipe,
+    WidgetHost,
+  ],
   templateUrl: './market-footer.html',
   styleUrl: './market-footer.scss',
 })
@@ -46,6 +57,12 @@ export class MarketFooter {
   private readonly modules = inject(Modules);
   protected readonly navigation = inject(Navigation);
   protected readonly market = inject(MarketStore).configuration;
+  protected readonly identity = computed(() => this.market().identity ?? {});
+  /** What the market itself says here. Without it, the app says it is a demo. */
+  protected readonly choices = computed(() => this.identity().footer);
+  protected readonly dialled = computed(() =>
+    this.identity().phone?.replace(/[^\d+]/g, ''),
+  );
 
   protected service() {
     return SERVICE.filter(({ module }) => this.modules.isOn(module));

@@ -8,6 +8,7 @@ import { provideMessagesFakes } from '@marketplace/communication/messages/testin
 import { provideActionsFake } from '@marketplace/core/actions/testing';
 import {
   CONVERSATION_KIND,
+  ConversationGuest,
   ConversationStatus,
 } from '@marketplace/entities/conversation/model';
 import {
@@ -68,20 +69,31 @@ describe(ConversationPage, () => {
     await expect.poll(() => fake.all()).toMatchObject([{ status: 'archived' }]);
   });
 
+  it('says how to answer somebody without an account', async () => {
+    openPage({ guest: { name: 'Rune', email: 'rune@mail.invalid' } });
+
+    const address = await screen.findByRole('link', {
+      name: 'rune@mail.invalid',
+    });
+    expect(address.getAttribute('href')).toBe('mailto:rune@mail.invalid');
+  });
+
   const ONE = conversationMother.build({ id: 'demo:4' });
 
   function openPage({
     id = ONE.id,
     refusal,
     status = ONE.status,
+    guest,
   }: {
     readonly id?: string;
     readonly refusal?: number;
     readonly status?: ConversationStatus;
+    readonly guest?: ConversationGuest;
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
-        provideMessagesFakes({ conversations: [{ ...ONE, status }] }),
+        provideMessagesFakes({ conversations: [{ ...ONE, status, guest }] }),
         provideActionsFake(),
         provideRouter([]),
         {

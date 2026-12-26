@@ -89,6 +89,17 @@ describe(problemsWithListing, () => {
     ).toEqual(['saleMode', 'price', 'pictures']);
   });
 
+  it('takes prices only in the currencies of the market', () => {
+    const inMoney = (currency: string) =>
+      problemsWithListing(
+        { ...rules, currencies: ['MXN', 'USD'] },
+        { saleMode: 'fixed-price', price: { amount: 50, currency } },
+      );
+
+    expect(inMoney('USD')).toEqual([]);
+    expect(inMoney('EUR').map(({ field }) => field)).toEqual(['price']);
+  });
+
   it('asks nobody for a price who wants to be asked for it', () => {
     expect(
       problemsWithListing(rules, { saleMode: 'contact', price: { amount: 0 } }),

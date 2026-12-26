@@ -1,0 +1,94 @@
+:host {
+  display: block;
+}
+
+ds-card {
+  block-size: 100%;
+}
+
+.media {
+  position: relative;
+}
+
+.labels {
+  position: absolute;
+  inset-block-start: calc(var(--space) * 3);
+  inset-inline: calc(var(--space) * 3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+
+.label {
+  padding: calc(var(--space) * 1) calc(var(--space) * 2.5);
+  border-radius: calc(var(--radius) / 2);
+  background: var(--color-strong, var(--color-text));
+  color: var(--color-on-strong, var(--color-background));
+  font: 500 0.75rem / 1.4 var(--font-heading);
+
+  &.featured {
+    background: var(--color-button, var(--color-primary));
+    color: var(--color-on-button, var(--color-on-primary));
+  }
+}
+
+.name {
+  color: var(--color-heading, inherit);
+  font-size: clamp(1.0625rem, 7cqi, 1.5rem);
+  font-weight: 700;
+  letter-spacing: var(--heading-tracking, normal);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  margin: 0 0 calc(var(--space) * 3);
+  color: var(--color-text-muted);
+  font: 700 clamp(1rem, 6cqi, 1.25rem) / 1.3 var(--font-heading);
+  letter-spacing: var(--heading-tracking, normal);
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: calc(var(--space) * 0.5) calc(var(--space) * 2);
+  border-radius: calc(var(--radius) / 2);
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  font-size: 0.8125rem;
+}
+
+.foot {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  padding-block-start: calc(var(--space) * 3);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.actions {
+  --ds-button-radius: 50%;
+  --color-border: color-mix(in srgb, var(--color-primary) 70%, transparent);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.seller {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  min-inline-size: 0;
+  font: 600 0.8125rem / 1.2 var(--font-heading);
+  overflow-wrap: anywhere;
+}

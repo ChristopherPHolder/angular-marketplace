@@ -36,6 +36,10 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `guides/feature-guide-index`: Find something worth looking at (guides). The "guide index" page.
 - `guides/feature-shell`: Find something worth looking at (guides). The routes.
 - `guides/testing`: Find something worth looking at (guides). Fakes and sample data for tests.
+- `guides/widget-guide-article`: Find something worth looking at (guides). The "guide article" widget.
+- `guides/widget-guide-comments`: Find something worth looking at (guides). The "guide comments" widget.
+- `guides/widget-guide-finder`: Find something worth looking at (guides). The "guide finder" widget.
+- `guides/widget-guide-tags`: Find something worth looking at (guides). The "guide tags" widget.
 - `guides/widget-guide-teaser`: Find something worth looking at (guides). The "guide teaser" widget.
 - `guides/widget-related-guides`: Find something worth looking at (guides). The "related guides" widget.
 - `landing/data-access`: Find something worth looking at (landing). Loads, keeps and changes it.

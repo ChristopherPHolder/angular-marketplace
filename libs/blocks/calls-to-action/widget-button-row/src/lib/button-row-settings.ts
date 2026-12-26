@@ -12,6 +12,7 @@ export const buttonRowSettings = widgetSettings(readButtonRowOptions, [
     columns: [
       { name: 'label', label: 'Label', type: 'text', required: true },
       { name: 'link', label: 'Link', type: 'text', required: true },
+      { name: 'icon', label: 'Icon', type: 'text' },
     ],
   },
 ]);

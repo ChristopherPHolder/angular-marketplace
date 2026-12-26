@@ -4,12 +4,17 @@ import { KeptData } from '@marketplace/server/storage';
 import { Device, readDevice } from './device';
 import { Person } from './person';
 
+/** How long somebody asked to stay: until the browser closes, or so many milliseconds. */
+export type Stay = 'while-open' | number;
+
 export interface OpenSession {
   readonly id: string;
   readonly person: Person;
   /** The market whose accounts said who this is. */
   readonly signedInAt: string | undefined;
   readonly until: number;
+  /** Missing when nobody was asked. */
+  readonly stay?: Stay;
   /** What it runs on. Its own id stays a secret, so this one has another. */
   readonly device: Device & { readonly id: string; readonly openedAt: number };
   readonly lastSeenAt: number;
@@ -45,6 +50,7 @@ export class Sessions extends Context.Service<
       person: Person,
       signedInAt: string | undefined,
       userAgent?: string,
+      stay?: Stay,
     ) => Effect.Effect<{
       readonly session: OpenSession;
       /** What the browser holds. */
@@ -125,6 +131,7 @@ export class Sessions extends Context.Service<
           person: Person,
           signedInAt: string | undefined,
           userAgent?: string,
+          stay?: Stay,
         ) {
           const now = yield* Clock.currentTimeMillis;
           forgetOld(now);
@@ -134,7 +141,10 @@ export class Sessions extends Context.Service<
               id: hashOf(token),
               person,
               signedInAt,
-              until: now + Duration.toMillis(length),
+              until:
+                now +
+                (typeof stay === 'number' ? stay : Duration.toMillis(length)),
+              ...(stay && { stay }),
               device: {
                 ...readDevice(userAgent),
                 id: randomBytes(9).toString('base64url'),

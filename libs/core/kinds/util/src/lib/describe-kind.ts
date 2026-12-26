@@ -4,6 +4,8 @@ import { Kind, KindDescription, KindField, StatusOf, Thing } from './kind';
 import { fieldNamed, valueOf } from './kind-fields';
 import { readerFor } from './read-kind';
 
+type Values = Readonly<Record<string, unknown>>;
+
 /**
  * Describes a kind of thing, and only takes fields it really has. Everything
  * that is the same for all kinds follows from it:
@@ -17,9 +19,13 @@ import { readerFor } from './read-kind';
  * VEHICLE_KIND.select(vehicles, { text: 'van' }); // a page of them
  * ```
  */
-export function describeKind<T extends Thing>(
-  about: KindDescription<keyof T & string, StatusOf<T>>,
-): Kind<T> {
+export function describeKind<T extends Thing>({
+  filterValues,
+  ...about
+}: KindDescription<keyof T & string, StatusOf<T>> & {
+  /** What a list can be narrowed down by, where a field alone doesn't say it. */
+  readonly filterValues?: (one: T) => Values;
+}): Kind<T> {
   const { fields, look, search, sort, statuses, title } = about;
   const names = [...title.matchAll(/\{(\w+)\}/g)].map(([, name]) => name);
   let read: ((value: unknown) => T | undefined) | undefined;
@@ -43,7 +49,8 @@ export function describeKind<T extends Thing>(
       (statusOf(one)?.next.some((status) => status === next) ?? false),
     isOpen: (one) => statusOf(one)?.isOpen ?? false,
     read: (value) => (read ??= readerFor<T>(fields, statuses))(value),
-    select: (all, request) => select(kind, all, { sort, ...given(request) }),
+    select: (all, request) =>
+      select(kind, all, { sort, ...given(request) }, filterValues),
   };
   return kind;
 }
@@ -60,11 +67,16 @@ function select<T extends Thing>(
   kind: Kind<T>,
   all: readonly T[],
   { text = '', sort = '', page = 1, pageSize = 24, filters }: ListRequest,
+  filterValues?: (one: T) => Values,
 ): Page<T> {
   const { items, total } = searchWithin(
     all,
     { text, sort, page, filters: askedFilters(filters) },
-    { text: kind.wordsOf, values: (one) => valuesOf(kind, one), pageSize },
+    {
+      text: kind.wordsOf,
+      values: (one) => ({ ...valuesOf(kind, one), ...filterValues?.(one) }),
+      pageSize,
+    },
   );
   return { items, total, page, pageSize };
 }

@@ -23,6 +23,7 @@ import { MADE_UP_FORMS, formAbout } from './form-about';
 import { examplesOf } from './examples/examples-of';
 import { WORLD_APPS, WORLD_KEYS, WORLD_WEBHOOKS } from './developers';
 import { Goods, Per, goodsOf, roundPrice } from './goods';
+import { guideAbout } from './guide-about';
 import { InEveryLanguage, Language, languageOf } from './languages';
 import {
   MarketingKind,
@@ -167,6 +168,8 @@ export interface World {
   readonly orders: readonly WorldOrder[];
   readonly clients: readonly NamedThing[];
   readonly markets: readonly NamedThing[];
+  /** What can be read there, by its title. */
+  readonly guides: readonly NamedThing[];
   readonly promotions: readonly NamedThing[];
   readonly conversations: readonly WorldConversation[];
   /** Halls and events. Made when somebody first asks: most markets have none. */
@@ -191,6 +194,7 @@ export type WorldKind =
   | 'listing'
   | 'order'
   | 'client'
+  | 'guide'
   | 'market'
   | 'promotion'
   | 'conversation'
@@ -246,26 +250,49 @@ const slug = (text: string) =>
     .replace(/[^\p{L}\d]+/gu, '-')
     .replace(/^-|-$/g, '');
 
+/** What a market brings itself. Nothing of the kind is made up then. */
+export type OwnThings = Partial<Pick<World, 'sellers' | 'categories'>> & {
+  readonly listings?: readonly Omit<
+    WorldListing,
+    'sellerName' | 'categoryName'
+  >[];
+  readonly guides?: readonly NamedThing[];
+  /** Whoever the sellers are. */
+  readonly people: readonly WorldPerson[];
+};
+
 /** Everything that exists on the first day of the demo. The same market always gets the same. */
-export function makeWorld(market: MarketConfiguration, now: Date): World {
+export function makeWorld(
+  market: MarketConfiguration,
+  now: Date,
+  own?: OwnThings,
+): World {
   const chanceFor = (what: string) =>
     new Chance(`${market.market}/world/${what}`);
   const language = languageOf(market.language);
-  const people = makePeople();
-  const sellers = makeSellers(people);
-  const categories = makeCategories(market);
-  const listings = makeListings(
-    market,
-    now,
-    { sellers, categories },
-    chanceFor('listings'),
-    180,
-  );
+  const madeUp = makePeople();
+  // Somebody has to be there to sign in as, so they come first in any market.
+  const people = [...madeUp, ...(own?.people ?? [])];
+  const sellers = own?.sellers ?? makeSellers(people);
+  const categories = own?.categories ?? makeCategories(market);
+  const listings =
+    own?.listings?.map((one) => ({
+      ...one,
+      sellerName: nameIn(sellers, one.sellerId, one.id),
+      categoryName: nameIn(categories, one.categoryId, one.id),
+    })) ??
+    makeListings(
+      market,
+      now,
+      { sellers, categories },
+      chanceFor('listings'),
+      180,
+    );
   const somebody = (chance: Chance) =>
     // The first is who most people sign in as, the next two sell and moderate.
     chance.happens(0.2)
       ? people[0]
-      : people[chance.between(3, people.length - 1)];
+      : people[chance.between(3, madeUp.length - 1)];
   const world = {
     language,
     people,
@@ -290,6 +317,7 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
           ? market.name || 'This market'
           : `${COMPANIES[number % COMPANIES.length].split(' ')[0]} ${CITIES[number % CITIES.length].name}${number > 24 ? ` ${Math.ceil(number / 24)}` : ''}`,
     })),
+    guides: own?.guides ?? makeGuides(categories, language),
     promotions: count(60, (number) => ({
       id: idOf(number),
       name: numbered(OFFERS, number),
@@ -325,6 +353,7 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
     listing: new Map(listings.map(({ id, title }) => [id, title])),
     order: new Map(world.orders.map(({ id, number }) => [id, number])),
     client: named(world.clients),
+    guide: named(world.guides),
     market: named(world.markets),
     promotion: named(world.promotions),
     conversation: named(world.conversations),
@@ -369,6 +398,28 @@ export function makeWorld(market: MarketConfiguration, now: Date): World {
         : halls().nameOf(kind as VenueKind, whole);
     },
   };
+}
+
+/** Only what they are called. The demo writes the rest around it. */
+function makeGuides(
+  categories: readonly WorldCategory[],
+  language: Language,
+): readonly NamedThing[] {
+  const types = categories.filter(({ parentId }) => !parentId);
+  return count(types.length && 60, (number) => {
+    const { name: label, goods } = types[(number - 1) % types.length];
+    const round = Math.floor((number - 1) / types.length);
+    return {
+      id: idOf(number),
+      name: guideAbout({ goods, label, language }, round).title,
+    };
+  });
+}
+
+function nameIn(things: readonly NamedThing[], id: string, of: string): string {
+  const found = things.find((one) => one.id === id);
+  if (!found) throw new Error(`${of} names ${id}, which doesn’t exist`);
+  return found.name;
 }
 
 const named = (things: readonly NamedThing[]) =>
@@ -481,6 +532,11 @@ export function makeListings(
 ): readonly WorldListing[] {
   const types = typesOf(market.catalog);
   const language = languageOf(market.language);
+  const bare = types.find(([type]) => !categories.some((c) => c.type === type));
+  if (!sellers.length || bare) {
+    const missing = bare ? `a category for ${bare[0]}` : 'sellers';
+    throw new Error(`Listings can’t be made up without ${missing}`);
+  }
   const things = new Map(
     types.map(([type, { attributes }]) => [
       type,
@@ -503,7 +559,12 @@ export function makeListings(
       amount: roundPrice(
         chance.mostlyLow((thing ?? goods).from, (thing ?? goods).to),
       ),
-      currency: market.currency,
+      // Drawn apart, so the other markets stay as they were.
+      currency: market.selling?.currencies?.length
+        ? new Chance(`${market.market}/currency/${number}`).pick(
+            market.selling.currencies,
+          )
+        : market.currency,
     };
     const about = {
       price,
@@ -620,7 +681,7 @@ const makeConversations = (
   language: Language,
   chance: Chance,
 ): readonly WorldConversation[] =>
-  count(80, (number) => {
+  count(listings.length && 80, (number) => {
     // The seller people sign in as talks a lot.
     const listing =
       number % 4 === 1
@@ -779,7 +840,7 @@ function makeOrders(
     amount: Math.round(amount * 100) / 100,
     currency,
   });
-  return count(120, (number) => {
+  return count(listings.length && 120, (number) => {
     const first = chance.pick(listings);
     const more = listings.filter(
       ({ sellerId, id }) => sellerId === first.sellerId && id !== first.id,

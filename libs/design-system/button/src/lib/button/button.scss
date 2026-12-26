@@ -1,6 +1,6 @@
 :host {
-  --background: var(--color-primary);
-  --foreground: var(--color-on-primary);
+  --background: var(--color-button, var(--color-primary));
+  --foreground: var(--color-on-button, var(--color-on-primary));
   --edge: transparent;
   --height: 40px;
 
@@ -23,6 +23,10 @@
   touch-action: manipulation;
   transition-duration: var(--motion);
   transition-property: background-color, border-color, scale;
+}
+
+:host([hidden]) {
+  display: none;
 }
 
 :host([data-variant='secondary']) {

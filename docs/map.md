@@ -21,7 +21,7 @@ flowchart TB
     platform["<b>Running the platform</b><br/>developers<br/>platform<br/>integrations<br/>identity"]
     buying ~~~ selling ~~~ everyone ~~~ market ~~~ company ~~~ platform
   end
-  entities["<b>Entities</b><br/>listing, order, user, seller and 104 more"]
+  entities["<b>Entities</b><br/>listing, order, user, seller and 105 more"]
   core["<b>Core</b><br/>configuration, widgets, notifications and 38 more"]
   base["<b>Design system</b> and <b>toolkit</b><br/>buttons, dialogs, money, dates"]
   sources["<b>Sources</b>, on the server<br/>16 outside systems"]
@@ -66,9 +66,9 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 
 | Piece                                                       | Part of              | Domains |     Pages |   Widgets | Libraries |     Parts | Components |
 | ----------------------------------------------------------- | -------------------- | ------: | --------: | --------: | --------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying               |      10 |        16 |        23 |         1 |        64 |         43 |
-| [`search`](#search)                                         | Buying               |      11 |        13 |        28 |         1 |        58 |         52 |
-| [`listing`](#listing)                                       | Buying               |      12 |        14 |        30 |         1 |        66 |         73 |
+| [`discovery`](#discovery)                                   | Buying               |      10 |        16 |        27 |         1 |        68 |         50 |
+| [`search`](#search)                                         | Buying               |      11 |        13 |        29 |         1 |        59 |         53 |
+| [`listing`](#listing)                                       | Buying               |      12 |        14 |        34 |         1 |        70 |         86 |
 | [`purchase`](#purchase)                                     | Buying               |      12 |        20 |        22 |         1 |        62 |         44 |
 | [`orders`](#orders)                                         | Buying               |      11 |        20 |        12 |         1 |        78 |         94 |
 | [`selling`](#selling)                                       | Selling              |      14 |        29 |        17 |        16 |       104 |        108 |
@@ -79,7 +79,7 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | [`account`](#account)                                       | For everyone         |      10 |        24 |        10 |         1 |        59 |         51 |
 | [`communication`](#communication)                           | For everyone         |       8 |        15 |        12 |         1 |        31 |         23 |
 | [`community`](#community)                                   | For everyone         |       5 |        12 |         5 |         1 |        12 |          2 |
-| [`blocks`](#blocks)                                         | For everyone         |      15 |         0 |        59 |         1 |        82 |         98 |
+| [`blocks`](#blocks)                                         | For everyone         |      15 |         0 |        59 |         1 |        82 |        100 |
 | [`product`](#product)                                       | For everyone         |      25 |        31 |        92 |        27 |       155 |        115 |
 | [`warehouse`](#warehouse)                                   | Running the company  |      10 |        22 |         9 |         1 |        22 |          1 |
 | [`fleet`](#fleet)                                           | Running the company  |      10 |        22 |         8 |         1 |        22 |          1 |
@@ -140,29 +140,29 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | [`treasury`](#treasury)                                     | Running the company  |      12 |        60 |        36 |         1 |        25 |          0 |
 | [`field-service`](#field-service)                           | For everyone         |      12 |        60 |        36 |         1 |        25 |          0 |
 | [`records`](#records)                                       | Running a market     |      12 |       214 |         5 |         1 |        22 |          8 |
-| [Entities](connections.md#entities)                         |                      |         |           |           |       108 |       373 |        132 |
-| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |         |           |           |        17 |       170 |          0 |
-| [Core](core.md)                                             |                      |         |           |           |        41 |       130 |        208 |
+| [Entities](connections.md#entities)                         |                      |         |           |           |       109 |       376 |        135 |
+| [Sources](white-label.md#sources-where-the-data-comes-from) |                      |         |           |           |        17 |       171 |          0 |
+| [Core](core.md)                                             |                      |         |           |           |        41 |       130 |        210 |
 | [Fields](components.md#fields)                              |                      |         |           |           |         1 |        37 |        216 |
 | [Layouts](layouts.md)                                       |                      |         |           |           |         1 |        62 |        118 |
 | [Interactions](layouts.md#interactions)                     |                      |         |           |           |         1 |        18 |          0 |
 | Design system                                               |                      |         |           |           |         1 |        94 |        132 |
 | Toolkit                                                     |                      |         |           |           |         1 |        14 |          0 |
-| Shell                                                       |                      |         |           |           |         1 |        11 |         12 |
+| Shell                                                       |                      |         |           |           |         1 |        11 |         13 |
 | Server                                                      |                      |         |           |           |         1 |        36 |          0 |
-| **Total**                                                   |                      | **854** | **3,072** | **1,762** |   **309** | **3,527** |  **1,978** |
+| **Total**                                                   |                      | **854** | **3,072** | **1,771** |   **310** | **3,540** |  **2,007** |
 
 | Type           | Parts | Holds                                                          |
 | -------------- | ----: | -------------------------------------------------------------- |
 | `feature`      |   203 | A page opened by a route, or a few that always change together |
-| `widget`       |   421 | A self-contained piece that a layout can place on any page     |
+| `widget`       |   430 | A self-contained piece that a layout can place on any page     |
 | `ui`           |   389 | Presentational components                                      |
-| `data-access`  |   977 | State and API calls                                            |
-| `testing`      |   192 | Fakes and sample data for the tests of other parts             |
+| `data-access`  |   978 | State and API calls                                            |
+| `testing`      |   193 | Fakes and sample data for the tests of other parts             |
 | `shell`        |   830 | A domain's routes, and how the app gives them an address       |
 | `registration` |    76 | The names of what an area has, and where to load it            |
-| `util`         |   228 | Types and plain functions                                      |
-| `server`       |   204 | Runs on the server only                                        |
+| `util`         |   229 | Types and plain functions                                      |
+| `server`       |   205 | Runs on the server only                                        |
 | `contract`     |     7 | What the app needs from a source, as an interface              |
 
 <!-- /size -->
@@ -181,7 +181,7 @@ Find something worth looking at. The landing page is `/`. There is no separate "
 | `categories`      | The way a market sorts what it has.                 | category index, category        | category menu, category grid, breadcrumbs                                                                     |
 | `collections`     | Listings somebody put together with care.           | collection index, collection    | collection carousel, collection grid                                                                          |
 | `recommendations` | What might suit somebody, from what they looked at. | picked for you                  | similar listings, recently viewed, because you looked, picked for you, bought together, picked for your group |
-| `guides`          | Advice that helps people choose.                    | guide index, guide, guide topic | guide teaser, related guides                                                                                  |
+| `guides`          | Advice that helps people choose.                    | guide index, guide, guide topic | guide teaser, related guides, guide finder, guide article, guide comments, guide tags                         |
 | `saved`           | What somebody wants to find again.                  | favourites, saved sellers       | favourites strip                                                                                              |
 | `compare`         | A few listings side by side.                        | compare                         | compare tray                                                                                                  |
 | `deals`           | What costs less than it did.                        | deals                           | deal of the day, deal countdown                                                                               |
@@ -192,38 +192,38 @@ Find something worth looking at. The landing page is `/`. There is no separate "
 
 Look for something specific, in whichever way suits. Every way of searching ends in the same results. `wanted` turns search around: buyers post what they want and sellers answer.
 
-| Domain           | What it is for                             | Pages                                   | Widgets                                                                                                                          |
-| ---------------- | ------------------------------------------ | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `results`        | What was found.                            | results                                 | result list, result map, result gallery, sort menu, result grid, result calendar, result comparison, grouped results, no results |
-| `query`          | What somebody asks for.                    | advanced search                         | search bar, suggestions, recent searches, spelling correction                                                                    |
-| `filters`        | How a search gets narrower.                | all filters                             | filter panel, active filters, quick filters, price histogram                                                                     |
-| `map-search`     | Searching by place.                        | search on a map                         | draw an area, nearby listings, location picker                                                                                   |
-| `photo-search`   | Searching with a picture.                  | search by photo                         | photo search button                                                                                                              |
-| `voice-search`   | Searching by talking.                      |                                         | voice search button                                                                                                              |
-| `chat-search`    | Searching in a conversation.               | describe what you want                  | search chat                                                                                                                      |
-| `guided-search`  | A few questions instead of a search field. | help me choose                          | finder teaser                                                                                                                    |
-| `number-search`  | Finding one thing by its number.           | look up by number                       | number field                                                                                                                     |
-| `saved-searches` | Searches that go on by themselves.         | saved searches, search alert            | save this search, new matches                                                                                                    |
-| `wanted`         | What people are looking for themselves.    | wanted ads, wanted ad, post a wanted ad | wanted card                                                                                                                      |
+| Domain           | What it is for                             | Pages                                   | Widgets                                                                                                                                        |
+| ---------------- | ------------------------------------------ | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `results`        | What was found.                            | results                                 | result list, result map, result gallery, sort menu, result grid, result calendar, result comparison, grouped results, no results, search trail |
+| `query`          | What somebody asks for.                    | advanced search                         | search bar, suggestions, recent searches, spelling correction                                                                                  |
+| `filters`        | How a search gets narrower.                | all filters                             | filter panel, active filters, quick filters, price histogram                                                                                   |
+| `map-search`     | Searching by place.                        | search on a map                         | draw an area, nearby listings, location picker                                                                                                 |
+| `photo-search`   | Searching with a picture.                  | search by photo                         | photo search button                                                                                                                            |
+| `voice-search`   | Searching by talking.                      |                                         | voice search button                                                                                                                            |
+| `chat-search`    | Searching in a conversation.               | describe what you want                  | search chat                                                                                                                                    |
+| `guided-search`  | A few questions instead of a search field. | help me choose                          | finder teaser                                                                                                                                  |
+| `number-search`  | Finding one thing by its number.           | look up by number                       | number field                                                                                                                                   |
+| `saved-searches` | Searches that go on by themselves.         | saved searches, search alert            | save this search, new matches                                                                                                                  |
+| `wanted`         | What people are looking for themselves.    | wanted ads, wanted ad, post a wanted ad | wanted card                                                                                                                                    |
 
 ### Listing
 
 Decide whether this is the one. The frame around whatever is sold. What only some products need, such as a floor plan or a size table, comes from `product`.
 
-| Domain         | What it is for                                     | Pages                            | Widgets                                                                |
-| -------------- | -------------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------- |
-| `details`      | One listing, with everything that helps to decide. | listing details, listing preview | gallery, key facts, description, specifications, documents, share menu |
-| `history`      | What happened to a listing before today.           | listing history                  | ownership timeline, service records                                    |
-| `questions`    | What buyers ask before they buy.                   | all questions                    | questions and answers, ask a question                                  |
-| `reviews`      | What buyers say afterwards.                        | all reviews, write a review      | rating summary, review list, review photos                             |
-| `sellers`      | Who is behind a listing.                           | seller profile, seller directory | seller card, more from this seller, seller badges                      |
-| `pricing`      | Whether a price is a good one.                     | price guide                      | price rating, price history, price alert                               |
-| `viewings`     | Seeing it before buying it.                        | book a viewing, viewing          | viewing slots, viewing reminder                                        |
-| `media`        | Pictures, videos and all-round views.              | full-screen gallery              | video player, 360 view                                                 |
-| `condition`    | What shape it is in.                               | condition report                 | condition summary, inspection badge                                    |
-| `availability` | How many are left, and when it is free.            |                                  | stock level, availability calendar                                     |
-| `variants`     | The sizes, colours and versions of one thing.      |                                  | variant picker                                                         |
-| `location`     | Where it is.                                       | listing map                      | map, distance                                                          |
+| Domain         | What it is for                                     | Pages                            | Widgets                                                                                                                     |
+| -------------- | -------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `details`      | One listing, with everything that helps to decide. | listing details, listing preview | gallery, key facts, description, specifications, documents, share menu, listing heading, price box, way back, quick actions |
+| `history`      | What happened to a listing before today.           | listing history                  | ownership timeline, service records                                                                                         |
+| `questions`    | What buyers ask before they buy.                   | all questions                    | questions and answers, ask a question                                                                                       |
+| `reviews`      | What buyers say afterwards.                        | all reviews, write a review      | rating summary, review list, review photos                                                                                  |
+| `sellers`      | Who is behind a listing.                           | seller profile, seller directory | seller card, more from this seller, seller badges                                                                           |
+| `pricing`      | Whether a price is a good one.                     | price guide                      | price rating, price history, price alert                                                                                    |
+| `viewings`     | Seeing it before buying it.                        | book a viewing, viewing          | viewing slots, viewing reminder                                                                                             |
+| `media`        | Pictures, videos and all-round views.              | full-screen gallery              | video player, 360 view                                                                                                      |
+| `condition`    | What shape it is in.                               | condition report                 | condition summary, inspection badge                                                                                         |
+| `availability` | How many are left, and when it is free.            |                                  | stock level, availability calendar                                                                                          |
+| `variants`     | The sizes, colours and versions of one thing.      |                                  | variant picker                                                                                                              |
+| `location`     | Where it is.                                       | listing map                      | map, distance                                                                                                               |
 
 ### Purchase
 

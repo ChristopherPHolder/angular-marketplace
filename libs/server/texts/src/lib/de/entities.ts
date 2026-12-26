@@ -2,6 +2,13 @@ import { Words } from '../words';
 
 /** What the area `entities` says, in German. */
 export const entities: Words = {
+  comments: 'Kommentare',
+  Featured: 'Empfohlen',
+  'It is too long for a comment': 'Für einen Kommentar ist das zu lang',
+  'It says nothing yet': 'Da steht noch nichts',
+  'No comments here': 'Hier sind keine Kommentare',
+  'No comments with a date': 'Keine Kommentare mit Datum',
+  'Quick view': 'Schnellansicht',
   Absence: 'Abwesenheit',
   Absences: 'Abwesenheiten',
   Activity: 'Aktivität',
@@ -651,4 +658,8 @@ export const entities: Words = {
   'Run number': 'Durchlaufnummer',
   'Workflows before it': 'Vorangehende Workflows',
   runs: 'Durchläufe',
+  'Answers in a chat app': 'Antwortet in einer Chat-App',
+  Guest: 'Gast',
+  'Logo of the seller': 'Logo des Verkäufers',
+  'Other topics': 'Weitere Themen',
 };

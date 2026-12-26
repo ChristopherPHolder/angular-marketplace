@@ -25,6 +25,13 @@ export const PRICE_KIND = describeKind<Price>({
     { name: 'before', label: 'Before', kind: 'money', optional: true },
     { name: 'per', label: 'Per', kind: 'choice', options: PRICE_PER_OPTIONS },
     { name: 'note', label: 'Note', kind: 'text' },
+    {
+      name: 'onRequest',
+      label: 'Price on request',
+      kind: 'flag',
+      optional: true,
+      isInternal: true,
+    },
     { name: 'taxRate', label: 'Tax', kind: 'percentage', optional: true },
     { name: 'taxIncluded', label: 'Tax included', kind: 'flag' },
     { name: 'negotiable', label: 'Open to offers', kind: 'flag' },

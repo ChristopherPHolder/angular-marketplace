@@ -2,7 +2,6 @@ import { Component, booleanAttribute, input, output } from '@angular/core';
 import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   DatePipe,
-  MoneyPipe,
   NumberPipe,
   TextPipe,
 } from '@marketplace/core/localization/ui';
@@ -14,6 +13,7 @@ import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
+import { ListingPricePipe } from '../listing-price-pipe';
 
 /** One line in a list. Facts leave from the right when there is less room. */
 @Component({
@@ -23,8 +23,8 @@ import {
     DatePipe,
     Image,
     KindLabel,
+    ListingPricePipe,
     MarketLink,
-    MoneyPipe,
     NumberPipe,
     Opening,
     TextPipe,

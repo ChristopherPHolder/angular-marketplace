@@ -14,6 +14,8 @@ export interface Price {
   readonly taxRate?: number;
   readonly taxIncluded: boolean;
   readonly negotiable: boolean;
+  /** Nobody said a price. People have to ask, so the amount means nothing. */
+  readonly onRequest?: boolean;
   readonly validUntil?: string;
 }
 

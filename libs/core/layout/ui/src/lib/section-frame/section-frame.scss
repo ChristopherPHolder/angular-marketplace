@@ -1,0 +1,237 @@
+:host {
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 6);
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+/* Painted over both sides of the window, which moves nothing and can't scroll. */
+:host([data-ground='soft']) {
+  --ground: color-mix(in srgb, var(--color-text) 5%, var(--color-background));
+}
+
+:host([data-ground='tinted']) {
+  --ground: var(--color-tint, var(--color-surface));
+}
+
+:host([data-ground='strong']) {
+  --ground: var(--color-strong, var(--color-text));
+}
+
+:host([data-ground]) {
+  border-image: conic-gradient(var(--ground) 0 0) fill 0 / 0 / 0 100vw;
+}
+
+/* What stands on a dark ground draws with the same variables, so they change places. */
+:host([data-ground='strong']),
+:host([data-ground='picture']) {
+  --ground: var(--color-strong, var(--color-text));
+  --ink: var(--color-on-strong, var(--color-background));
+  --color-heading: currentcolor;
+  color: var(--ink);
+
+  h2,
+  .text,
+  .link {
+    color: inherit;
+  }
+}
+
+:host([data-ground='picture']) {
+  isolation: isolate;
+}
+
+:host([data-ground='strong']) .content {
+  --color-background: var(--ground);
+  --color-surface: color-mix(in srgb, var(--ink) 10%, var(--ground));
+  --color-text: var(--ink);
+  --color-text-muted: color-mix(in srgb, var(--ink) 80%, var(--ground));
+  --color-primary: var(--ink);
+  --color-on-primary: var(--ground);
+  --color-border: color-mix(in srgb, var(--ink) 25%, var(--ground));
+  --color-focus: var(--ink);
+}
+
+img {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: calc(50% - 50vw);
+  inline-size: 100vw;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The words have to be read on every picture. */
+.shade {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: calc(50% - 50vw);
+  inline-size: 100vw;
+  background: linear-gradient(
+    color-mix(in srgb, var(--ground) 82%, transparent),
+    color-mix(in srgb, var(--ground) 62%, transparent)
+  );
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: calc(var(--space) * 3) calc(var(--space) * 6);
+}
+
+.words {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 3);
+}
+
+p,
+h2 {
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.125rem + 1.25vw, 2.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.badge {
+  padding: var(--space) calc(var(--space) * 3);
+  border-radius: var(--radius-button, var(--radius));
+  background: var(--color-strong, var(--color-primary));
+  color: var(--color-button, var(--color-on-primary));
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+:host([data-ground='picture']) .badge {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+mark {
+  background: none;
+  color: var(--color-button, inherit);
+}
+
+.text {
+  max-inline-size: 60ch;
+  color: var(--color-text-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  min-block-size: 44px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.end {
+  text-align: center;
+}
+
+:host([data-heading='centred']) {
+  header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .words {
+    justify-items: center;
+  }
+}
+
+:host([data-ground='picture'][data-space='much']) h2 {
+  font-size: clamp(2rem, 1rem + 4vw, 4.25rem);
+  line-height: 1;
+}
+
+:host([data-space='none']) {
+  padding-block: 0;
+}
+
+:host([data-space='little']) {
+  padding-block: calc(var(--space) * 4);
+}
+
+:host([data-space='much']) {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+@media (width >= 48rem) {
+  :host([data-heading='beside']) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    align-items: center;
+    column-gap: calc(var(--space) * 12);
+
+    header {
+      flex-direction: column;
+      align-items: start;
+    }
+
+    .end {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* The arrows of a carousel move up to the end of this line. */
+  :host([data-heading='beside-arrows']) {
+    header {
+      min-block-size: 44px;
+      margin-inline-end: 7rem;
+    }
+
+    .content {
+      --swiper-arrows-top: calc(var(--space) * -6 - 22px);
+      --swiper-previous-start: auto;
+      --swiper-previous-end: 3.25rem;
+      --swiper-next-end: 0;
+      --swiper-arrows-radius: var(--radius);
+      --swiper-controls: none;
+    }
+  }
+
+  /* On one line with the tabs below it, which move to the other side. */
+  :host([data-heading='beside-tabs']) {
+    header,
+    .content {
+      grid-area: 1 / 1;
+    }
+
+    header {
+      z-index: 1;
+      align-self: start;
+      align-items: end;
+      block-size: 6rem;
+      pointer-events: none;
+
+      a {
+        pointer-events: auto;
+      }
+    }
+
+    .content {
+      --tabs-justify: end;
+      --tabs-height: 6rem;
+      --tabs-line: transparent;
+      --tabs-ground: color-mix(in srgb, var(--color-text) 5%, transparent);
+    }
+  }
+
+  :host([data-heading='beside-tabs']:has(.more)) .content {
+    --tabs-end: 11rem;
+  }
+}

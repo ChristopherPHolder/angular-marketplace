@@ -2,6 +2,7 @@ import { Words } from '../words';
 
 /** What only `account` says, in German. */
 export const account: Words = {
+  'I agree to the [terms]': 'Ich stimme den [Bedingungen] zu',
   '5 off your next order': '5 weniger bei Ihrer nächsten Bestellung',
   'A break': 'Eine Pause',
   'A button': 'Eine Taste',
@@ -109,6 +110,8 @@ export const account: Words = {
   'I keep them somewhere safe': 'Ich bewahre sie sicher auf',
   'I know what goes, and that it can’t be brought back':
     'Ich weiß, was verschwindet und dass es nicht zurückgeholt werden kann',
+  'I would like news and offers by e-mail':
+    'Ich möchte Neuigkeiten und Angebote per E-Mail',
   'If something here isn’t yours, sign it out and choose a new password.':
     'Gehört Ihnen eines davon nicht, melden Sie es ab und wählen Sie ein neues Passwort.',
   Included: 'Inbegriffen',
@@ -138,6 +141,7 @@ export const account: Words = {
   'Keep it on': 'Eingeschaltet lassen',
   'Keep my account': 'Mein Konto behalten',
   'Keep these recovery codes': 'Bewahren Sie diese Notfallcodes auf',
+  'Kind of account': 'Art des Kontos',
   'Let me choose': 'Selbst auswählen',
   'May we learn from your visit?': 'Dürfen wir aus Ihrem Besuch lernen?',
   'Maybe one of these is enough:': 'Vielleicht reicht auch eines davon:',
@@ -194,6 +198,7 @@ export const account: Words = {
     'Andere warten auf Sie, oder Sie auf andere. Schließen Sie das zuerst ab und kommen Sie dann wieder.',
   'Paid, on its way, arrived, or something is wrong':
     'Bezahlt, unterwegs, angekommen, oder etwas stimmt nicht',
+  'People can reach me on WhatsApp': 'Man erreicht mich über WhatsApp',
   'People like to know who they are dealing with.':
     'Man weiß gern, mit wem man es zu tun hat.',
   'Picture of you': 'Bild von Ihnen',
@@ -211,6 +216,7 @@ export const account: Words = {
   'Reading and display': 'Lesen und Darstellung',
   'Recovery codes left: {count}': 'Übrige Notfallcodes: {count}',
   Regular: 'Stammgast',
+  'Remember me': 'Angemeldet bleiben',
   'Remove your picture': 'Bild entfernen',
   'Requests to our support': 'Anfragen an unsere Hilfe',
   'Reset your password': 'Passwort zurücksetzen',
@@ -320,6 +326,7 @@ export const account: Words = {
   'Until you sign out, twelve hours at most':
     'Bis Sie sich abmelden, höchstens zwölf Stunden',
   'Use this part': 'Diesen Ausschnitt nehmen',
+  'User name': 'Benutzername',
   'Very large': 'Sehr groß',
   'Way to the next level': 'Weg zur nächsten Stufe',
   'We couldn’t check your account': 'Ihr Konto konnte nicht geprüft werden',

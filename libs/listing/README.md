@@ -19,8 +19,12 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `details/widget-documents`: Decide whether this is the one (details). The "documents" widget.
 - `details/widget-gallery`: Decide whether this is the one (details). The "gallery" widget.
 - `details/widget-key-facts`: Decide whether this is the one (details). The "key facts" widget.
+- `details/widget-listing-heading`: Decide whether this is the one (details). The "listing heading" widget.
+- `details/widget-price-box`: Decide whether this is the one (details). The "price box" widget.
+- `details/widget-quick-actions`: Decide whether this is the one (details). The "quick actions" widget.
 - `details/widget-share-menu`: Decide whether this is the one (details). The "share menu" widget.
 - `details/widget-specifications`: Decide whether this is the one (details). The "specifications" widget.
+- `details/widget-way-back`: Decide whether this is the one (details). The "way back" widget.
 - `history/data-access`: Decide whether this is the one (history). Loads, keeps and changes it.
 - `history/feature-shell`: Decide whether this is the one (history). The routes.
 - `history/testing`: Decide whether this is the one (history). Fakes and sample data for tests.

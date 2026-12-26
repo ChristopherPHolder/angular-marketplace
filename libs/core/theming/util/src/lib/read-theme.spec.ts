@@ -11,10 +11,18 @@ describe(readTheme, () => {
       motion: '150ms',
       'text-size': '106%',
       'radius-button': '999px',
+      'color-heading': '#333333',
+      'heading-tracking': '-0.05em',
       'night-color-text': '#f1f2f6',
     };
 
     expect(readTheme(values)).toEqual({ theme: values, rejected: [] });
+  });
+
+  it('keeps letters from running into each other', () => {
+    expect(readTheme({ 'heading-tracking': '-0.5em' }).rejected).toEqual([
+      'heading-tracking',
+    ]);
   });
 
   it('leaves out names the app does not know', () => {

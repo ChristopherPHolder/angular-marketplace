@@ -36,6 +36,23 @@
   }
 }
 
+/* A card taller than its content gives the rest to the words, not to the picture. */
+@mixin words-grow {
+  &:has(> .media:not(:empty)) {
+    grid-template-rows: auto 1fr;
+  }
+}
+
+:host([data-layout='vertical']) .card {
+  @include words-grow;
+}
+
+@container (width <= 32rem) {
+  :host([data-layout='auto']) .card {
+    @include words-grow;
+  }
+}
+
 .media:empty,
 .header:empty,
 .content:empty,

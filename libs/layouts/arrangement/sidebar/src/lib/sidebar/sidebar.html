@@ -3,8 +3,8 @@
   [style.--gap]="distances[options().gap]"
 >
   <div class="main">
-    @if (items()[0]; as main) {
-      <ng-container [ngTemplateOutlet]="main.content" />
+    @for (item of main(); track item.id) {
+      <ng-container [ngTemplateOutlet]="item.content" />
     }
   </div>
   @if (beside().length) {

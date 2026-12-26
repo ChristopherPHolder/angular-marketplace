@@ -6,9 +6,10 @@ export const STORY_OPTIONS = defineOptions({
     'Where the first part begins',
   ),
   rhythm: oneOf(
-    { calm: 'A lot of room', close: 'Closer together' },
+    { calm: 'A lot of room', close: 'Closer together', none: 'None' },
     'Room between the parts',
   ),
+  width: oneOf(['usual', 'wide'], 'Width of the parts'),
   extra: oneOf(
     { dark: 'Dark', tinted: 'Tinted', plain: 'Plain' },
     'Color behind the last part',

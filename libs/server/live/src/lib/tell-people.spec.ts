@@ -86,6 +86,19 @@ describe('tellPeople', () => {
     ).toEqual([]);
   });
 
+  it('leaves out a guest, who has no account to tell', async () => {
+    const letter = { id: 'demo:1', startedById: '', withId: BEN };
+    const said = { id: '1', authorName: 'Eve', text: 'Is it still there?' };
+
+    expect(
+      await tellAbout({
+        kind: 'conversation',
+        by: 'nobody',
+        item: { ...letter, messages: [said] },
+      }),
+    ).toEqual([[BEN, 'message.received']]);
+  });
+
   it('tells the seller behind an order what comes back', async () => {
     const told = await tellAbout({
       kind: 'claim',

@@ -8,6 +8,7 @@ import {
 import { ListRequest, Page } from '@marketplace/core/api/util';
 import { KindStore } from '@marketplace/core/kinds/data-access';
 import { LiveChanges } from '@marketplace/core/realtime/util';
+import { Session } from '@marketplace/core/session/util';
 import {
   ConversationLoader,
   ConversationRepository,
@@ -17,9 +18,15 @@ import {
   ConversationDraft,
   ConversationMessage,
 } from '@marketplace/entities/conversation/model';
-import { ListingLoader } from '@marketplace/entities/listing/data-access';
+import {
+  ListingLoader,
+  ListingRepository,
+} from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
-import { SellerLoader } from '@marketplace/entities/seller/data-access';
+import {
+  SellerLoader,
+  SellerRepository,
+} from '@marketplace/entities/seller/data-access';
 import { Seller } from '@marketplace/entities/seller/model';
 
 /** Buyers and sellers talking. */
@@ -31,6 +38,9 @@ export class MessagesStore extends KindStore<Conversation, ConversationDraft> {
   protected override readonly moves = ['archived', 'open', 'blocked'] as const;
   private readonly listingsLoader = inject(ListingLoader);
   private readonly sellersLoader = inject(SellerLoader);
+  private readonly listings = inject(ListingRepository);
+  private readonly sellers = inject(SellerRepository);
+  private readonly session = inject(Session);
   private readonly changes = inject(LiveChanges);
 
   /** Loads again when somebody wrote, too. */
@@ -49,6 +59,30 @@ export class MessagesStore extends KindStore<Conversation, ConversationDraft> {
     const found = super.one(id);
     this.whenSomebodyWrites(() => found.reload(), id);
     return found;
+  }
+
+  /** Writes to whoever sells it. Only for people who are signed in. */
+  async askSeller(listingId: string, text: string): Promise<Conversation> {
+    const user = this.session.user();
+    if (!user) throw new Error('Nobody is signed in');
+    const { sellerId } = await this.listings.get(listingId);
+    const { userId } = await this.sellers.get(sellerId);
+    return this.add({
+      subject: 'Question about a listing',
+      kind: 'private',
+      listingId,
+      startedById: user.id,
+      withId: userId,
+      messages: [
+        {
+          id: '1',
+          authorId: user.id,
+          authorName: user.name,
+          text,
+          sentAt: new Date().toISOString(),
+        },
+      ],
+    });
   }
 
   /** Adds one more message. The backend signs it, and keeps what was said before. */

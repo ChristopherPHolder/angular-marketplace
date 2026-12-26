@@ -1,20 +1,32 @@
 <core-widget-frame
   [of]="guides"
   [heading]="label ? '' : options.title"
-  [isEmpty]="guides.hasValue() && !guides.value().items.length"
-  empty="There is nothing else to read yet"
-  [whenEmpty]="options.whenEmpty"
+  [isEmpty]="!others().length"
+  [empty]="isSearch() ? 'Nothing found' : 'There is nothing else to read yet'"
+  [whenEmpty]="isSearch() ? 'say' : options.whenEmpty"
   failure="We couldn’t load the guides"
   like="tile"
   [count]="4"
 >
   <ng-template>
     @switch (design) {
+      @case ('magazine') {
+        <discovery-related-guides-magazine
+          [guides]="others()"
+          [label]="options.title | text"
+        />
+      }
+      @case ('panel') {
+        <discovery-related-guides-panel
+          [guides]="others()"
+          [label]="options.title | text"
+        />
+      }
       @case ('carousel') {
         <core-arrangement like="carousel" [label]="options.title | text">
           <core-kind-card
             [views]="guideViews"
-            *coreEach="let guide of guides.value()!.items"
+            *coreEach="let guide of others()"
             [one]="guide"
             [link]="'discovery/guides/guide/' + guide.id"
           />
@@ -24,15 +36,20 @@
         <core-arrangement like="rows" [label]="options.title | text">
           <core-kind-row
             [kind]="guideKind"
-            *coreEach="let guide of guides.value()!.items"
+            *coreEach="let guide of others()"
             [one]="guide"
             [link]="'discovery/guides/guide/' + guide.id"
           />
         </core-arrangement>
       }
     }
-    <a dsLink look="standalone" coreMarketLink="discovery/guides/guide-index">{{
-      'All guides' | text
-    }}</a>
+    @if (options.all) {
+      <a
+        dsLink
+        look="standalone"
+        coreMarketLink="discovery/guides/guide-index"
+        >{{ 'All guides' | text }}</a
+      >
+    }
   </ng-template>
 </core-widget-frame>

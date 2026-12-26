@@ -8,13 +8,16 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
 import { SellerCardBanner } from '../seller-card-banner/seller-card-banner';
+import { SellerCardCentred } from '../seller-card-centred/seller-card-centred';
+import { SellerCardContactBox } from '../seller-card-contact-box/seller-card-contact-box';
 import { SellerCardDetailed } from '../seller-card-detailed/seller-card-detailed';
+import { SellerCardForm } from '../seller-card-form/seller-card-form';
 import {
   SellerCardOptions,
   readSellerCardOptions,
 } from '../seller-card-options';
 
-/** Who sells it, what others think of them, and a way to write to them. */
+/** Who sells it, what others think of them, and the ways to reach them. */
 @Component({
   selector: 'listing-seller-card-widget',
   imports: [
@@ -22,7 +25,10 @@ import {
     ErrorMessage,
     LoadingState,
     SellerCardBanner,
+    SellerCardCentred,
+    SellerCardContactBox,
     SellerCardDetailed,
+    SellerCardForm,
     TextPipe,
   ],
   template: `@if (!subject) {
@@ -36,13 +42,41 @@ import {
           <listing-seller-card-banner
             [seller]="seller.value()"
             [canWrite]="canWrite()"
+            [options]="options"
+            [about]="title()"
             (asked)="write()"
+          />
+        }
+        @case ('contact-box') {
+          <listing-seller-card-contact-box
+            [seller]="seller.value()"
+            [canWrite]="canWrite()"
+            [options]="options"
+            [about]="title()"
+            [listingId]="listingId"
+            (asked)="write()"
+          />
+        }
+        @case ('centred') {
+          <listing-seller-card-centred
+            [seller]="seller.value()"
+            [isTheirPage]="isTheirPage"
+            [overlap]="options.overlap"
+          />
+        }
+        @case ('form') {
+          <listing-seller-card-form
+            [seller]="seller.value()"
+            [listingId]="listingId"
+            [privacyAt]="options.privacyAt"
           />
         }
         @default {
           <listing-seller-card-detailed
             [seller]="seller.value()"
             [canWrite]="canWrite()"
+            [options]="options"
+            [about]="title()"
             (asked)="write()"
           />
         }
@@ -80,9 +114,14 @@ export class SellerCardWidget {
   private readonly session = inject(Session);
   protected readonly subject =
     this.widget.context['sellerId'] ?? this.widget.context['listingId'];
+  protected readonly isTheirPage = Boolean(this.widget.context['sellerId']);
+  protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'detailed';
   protected readonly options = readSellerCardOptions(this.widget.options);
   protected readonly seller = this.store.one(() => this.sellerId());
+  protected readonly title = computed(() =>
+    this.offered.hasValue() ? this.offered.value()?.title : undefined,
+  );
   protected readonly canWrite = computed(
     () =>
       this.actions.isAvailable('message.start') &&

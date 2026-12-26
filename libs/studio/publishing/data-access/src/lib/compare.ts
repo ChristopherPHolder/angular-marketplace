@@ -93,6 +93,7 @@ export function compare(
     case 'addresses':
     case 'audiences':
     case 'tests':
+    case 'identity':
       return namedValues(
         [everyValue(before[section]), everyValue(after[section])],
         (name) => name,

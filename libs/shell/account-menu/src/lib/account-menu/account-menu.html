@@ -28,4 +28,14 @@
     [marketLinkParams]="{ returnTo: returnTo() }"
     ><ds-icon name="user" [size]="20" /><span>{{ 'Sign in' | text }}</span></a
   >
+  @if (signUp() && offersAccounts()) {
+    <a
+      dsButton
+      variant="ghost"
+      size="small"
+      class="sign-up"
+      coreMarketLink="account/access/register"
+      >{{ 'Create an account' | text }}</a
+    >
+  }
 }

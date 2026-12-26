@@ -52,3 +52,8 @@ __screenshots__/
 /data/
 *.db
 *.db-*
+
+# What was copied for a market of your own
+/markets/*/
+!/markets/north-pier/
+!/markets/mexico-marino/

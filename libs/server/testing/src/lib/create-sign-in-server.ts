@@ -1,4 +1,5 @@
 import { Layer } from 'effect';
+import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { MarketServices, createMarketServer } from './create-market-server';
 import { Name, createAccounts } from './people';
 import { HttpServices } from '@marketplace/server/http/testing';
@@ -6,9 +7,12 @@ import { HttpServices } from '@marketplace/server/http/testing';
 /** The routes below `/session`, where people come in through the front door. */
 export async function createSignInServer(
   routes: Layer.Layer<never, never, MarketServices | HttpServices>,
+  /** How the market does things, by domain. */
+  rules?: MarketConfiguration['rules'],
 ) {
   const server = await createMarketServer(routes, {
     services: { authentication: createAccounts() },
+    rules,
   });
   /** Without the token of a page: signing in gets one. */
   const visitor = () => {

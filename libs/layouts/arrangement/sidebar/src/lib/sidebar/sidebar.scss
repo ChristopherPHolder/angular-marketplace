@@ -20,7 +20,11 @@
 }
 
 .main {
+  display: grid;
   flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: calc(var(--space) * var(--gap) * 1.5);
   min-inline-size: 0;
 }
 

@@ -5,6 +5,13 @@ export interface ListingGridOptions {
   readonly category: string;
   readonly count: number;
   readonly link: string;
+  /**
+   * `with-facts` also says who sells it.
+   * `with-chips` has a chip for every fact, and shows more of it right here.
+   */
+  readonly card: 'small' | 'with-facts' | 'with-chips';
+  /** Of cards with chips, where there is room. As many as fit with 0. */
+  readonly columns: number;
   readonly whenEmpty: 'hide' | 'say';
 }
 
@@ -14,6 +21,8 @@ export const LISTING_GRID_DEFAULTS: ListingGridOptions = {
   category: '',
   count: 8,
   link: 'search/results',
+  card: 'small',
+  columns: 0,
   whenEmpty: 'hide',
 };
 
@@ -25,5 +34,6 @@ export function readListingGridOptions(
   return {
     ...chosen,
     count: Math.min(24, Math.max(3, chosen.count)),
+    columns: Math.min(6, Math.max(0, chosen.columns)),
   };
 }

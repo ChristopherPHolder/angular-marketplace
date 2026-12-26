@@ -10,7 +10,6 @@ import {
   Slot,
 } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { injectListAddress } from '@marketplace/core/navigation/data-access';
 import { describePage } from '@marketplace/core/seo/data-access';
 import {
   ListEmpty,
@@ -21,7 +20,10 @@ import {
 } from '@marketplace/core/tables/ui';
 import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { GuidesStore } from '@marketplace/discovery/guides/data-access';
+import {
+  GuidesStore,
+  injectGuideAddress,
+} from '@marketplace/discovery/guides/data-access';
 import { GUIDE_KIND_OPTIONS } from '@marketplace/entities/guide/model';
 import { GUIDE_VIEWS } from '@marketplace/entities/guide/ui';
 
@@ -59,12 +61,7 @@ export class GuideIndexPage {
   protected readonly guideViews = GUIDE_VIEWS;
   private readonly store = inject(GuidesStore);
 
-  protected readonly address = injectListAddress({
-    sort: '-publishedAt',
-    filters: ['kind'],
-    always: { status: 'published' },
-    pageSize: 24,
-  });
+  protected readonly address = injectGuideAddress();
   protected readonly list = keepShowing(this.store.list(this.address.request));
   protected readonly orders = ORDERS;
   protected readonly fields = FILTERS;

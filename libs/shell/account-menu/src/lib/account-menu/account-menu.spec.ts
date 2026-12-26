@@ -19,6 +19,22 @@ describe(AccountMenu, () => {
     expect(link.getAttribute('href')).toBe('/shoes/sign-in?returnTo=%2F');
   });
 
+  it('offers an account next to it, where the market wants that', () => {
+    const fixture = mount();
+    expect(
+      screen.queryByRole('link', { name: 'Create an account' }),
+    ).toBeNull();
+
+    fixture.componentRef.setInput('signUp', true);
+    fixture.detectChanges();
+
+    expect(
+      screen
+        .getByRole('link', { name: 'Create an account' })
+        .getAttribute('href'),
+    ).toBe('/shoes/account/access/register');
+  });
+
   it('shows the places this market has', async () => {
     mount(userMother.buyer());
 
@@ -47,7 +63,12 @@ describe(AccountMenu, () => {
         user ? provideSignedInUser(user) : [],
         provideMarket({
           market: 'shoes',
-          modules: ['orders/overview', 'account/profile', 'selling/overview'],
+          modules: [
+            'account/access',
+            'account/profile',
+            'orders/overview',
+            'selling/overview',
+          ],
         }),
         provideRouter([]),
       ],

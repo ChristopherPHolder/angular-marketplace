@@ -50,6 +50,6 @@
     [disabled]="!isReady()"
     [loading]="work.isBusy()"
   >
-    {{ 'Ask for a shop' | text }}
+    {{ (isReviewed() ? 'Ask for a shop' : 'Open my shop') | text }}
   </button>
 </form>

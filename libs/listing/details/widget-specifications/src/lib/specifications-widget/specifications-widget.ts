@@ -1,20 +1,34 @@
 import { Component, computed, inject } from '@angular/core';
-import { groupAttributes } from '@marketplace/core/catalog/util';
+import {
+  AttributeValues,
+  groupAttributes,
+} from '@marketplace/core/catalog/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { SpecificationsAccordion } from '../specifications-accordion/specifications-accordion';
+import { SpecificationsChecklist } from '../specifications-checklist/specifications-checklist';
 import {
   SpecificationsOptions,
   readSpecificationsOptions,
 } from '../specifications-options';
 import { SpecificationsTable } from '../specifications-table/specifications-table';
 
+const pick = (values: AttributeValues, names: readonly string[]) =>
+  Object.fromEntries(
+    Object.entries(values).filter(([name]) => names.includes(name)),
+  );
+
 /** Everything the seller filled in, in the groups of the market’s catalog. */
 @Component({
   selector: 'listing-specifications-widget',
-  imports: [SpecificationsAccordion, SpecificationsTable, WidgetFrame],
+  imports: [
+    SpecificationsAccordion,
+    SpecificationsChecklist,
+    SpecificationsTable,
+    WidgetFrame,
+  ],
   templateUrl: './specifications-widget.html',
   styles: `
     :host {
@@ -38,6 +52,11 @@ export class SpecificationsWidget {
   protected readonly groups = computed(() => {
     const listing = this.listing.hasValue() ? this.listing.value() : undefined;
     const type = listing && this.market.configuration().catalog[listing.type];
-    return type ? groupAttributes(type, listing.attributes) : [];
+    if (!type) return [];
+    const { attributes } = this.options;
+    const values = attributes.length
+      ? pick(listing.attributes, attributes)
+      : listing.attributes;
+    return groupAttributes(type, values);
   });
 }

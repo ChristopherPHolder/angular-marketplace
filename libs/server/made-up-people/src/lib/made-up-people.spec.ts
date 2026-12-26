@@ -158,6 +158,22 @@ describe('madeUpPeople', () => {
     expect(await all('offer')).toHaveLength(2);
   });
 
+  it('leaves a market with real people in it alone', async () => {
+    const { open, say, offer, all, pass } = await setup(
+      { saleMode: 'offers', status: 'live' },
+      { isSellerHere: true, hasRealPeople: true },
+    );
+
+    await open('demo:1');
+    await say('Is it still available?');
+    await offer(100);
+    await pass(1200);
+
+    expect(await all('conversation')).toHaveLength(1);
+    expect((await talk(all)).messages).toHaveLength(1);
+    expect(await all('offer')).toMatchObject([{ status: 'open' }]);
+  });
+
   const talk = async (all: (kind: string) => Promise<readonly Item[]>) =>
     (await all('conversation'))[0] as unknown as Conversation;
 
@@ -165,6 +181,7 @@ describe('madeUpPeople', () => {
     listing: Partial<Listing> = {},
     {
       isSellerHere = false,
+      hasRealPeople = false,
       sellerAddress = undefined as string | undefined,
     } = {},
   ) {
@@ -173,7 +190,10 @@ describe('madeUpPeople', () => {
     const server = await createMarketServer(
       Layer.mergeAll(
         entityRoutes,
-        madeUpPeople({ played: [VISITOR, SELLER] }),
+        madeUpPeople({
+          played: [VISITOR, SELLER],
+          staysOutOf: () => hasRealPeople,
+        }),
       ).pipe(
         Layer.provideMerge(LiveHub.layer),
         Layer.provideMerge(TestClock.layer()),

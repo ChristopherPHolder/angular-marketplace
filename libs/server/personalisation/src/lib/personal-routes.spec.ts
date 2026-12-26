@@ -1,6 +1,9 @@
 // @vitest-environment node
-import { Layer } from 'effect';
+import { Effect, Layer } from 'effect';
+import { KeptData } from '@marketplace/server/storage';
+import type { SettingDocument } from '@marketplace/core/configuration/util';
 import { createMarketServer } from '@marketplace/server/testing';
+import { memoryStorage } from '@marketplace/toolkit/storage';
 import { PersonalBook } from './personal-book';
 import { personalRoutes } from './personal-routes';
 
@@ -28,6 +31,38 @@ describe('personalRoutes', () => {
     });
     const ben = await server.signedIn('ben');
     expect((await ben.get(BASE)).json().person).toEqual({});
+  });
+
+  it('knows it again after a restart, and what somebody let go stays gone', async () => {
+    const storage = memoryStorage();
+    const first = new Map([['demo:ada', { saved: { listings: ['demo:1'] } }]]);
+    const afterRestart = <A>(
+      ask: (book: PersonalBook['Service']) => Effect.Effect<A>,
+    ) =>
+      PersonalBook.use(ask).pipe(
+        Effect.provide(PersonalBook.layerOf(() => first)),
+        Effect.provideService(KeptData, storage),
+        Effect.runPromise,
+      );
+    const ofAda = () =>
+      afterRestart((book) =>
+        Effect.map(
+          book.layersFor('sneakers', 'demo:ada'),
+          ({ person }) => person,
+        ),
+      );
+    const set = (subject: string, values?: SettingDocument) =>
+      afterRestart((book) =>
+        book.set('sneakers', 'person:demo:ada', subject, values),
+      );
+    expect(await ofAda()).toEqual({ saved: { listings: ['demo:1'] } });
+
+    await set('display', { calm: true });
+    expect(await ofAda()).toMatchObject({ display: { calm: true } });
+
+    await set('display');
+    await set('saved');
+    expect(await ofAda()).toEqual({});
   });
 
   it('doesn’t let people set their own price', async () => {

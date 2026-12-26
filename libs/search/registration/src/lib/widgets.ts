@@ -41,6 +41,10 @@ export const loads: WidgetLoads = {
     import('@marketplace/search/results/widget-no-results').then(
       (m) => m.NoResultsWidget,
     ),
+  'results/search-trail': () =>
+    import('@marketplace/search/results/widget-search-trail').then(
+      (m) => m.SearchTrailWidget,
+    ),
   'query/search-bar': () =>
     import('@marketplace/search/query/widget-search-bar').then(
       (m) => m.SearchBarWidget,

@@ -993,4 +993,12 @@ export const selling: Words = {
     'Die erste Tageszahl muss die kleinere sein',
   'Too heavy for one parcel. Make two of it.':
     'Zu schwer für ein Paket. Machen Sie zwei daraus.',
+  'Open my shop': 'Meinen Shop öffnen',
+  'Somebody else keeps the companies here':
+    'Die Firmen werden woanders verwaltet',
+  'Somebody looks at every new shop here': 'Hier wird jeder neue Shop geprüft',
+  'This shop isn’t open': 'Dieser Shop ist nicht offen',
+  'Three answers are enough, and your shop is open.':
+    'Drei Antworten reichen, dann ist dein Shop offen.',
+  'You have a shop already': 'Du hast schon einen Shop',
 };

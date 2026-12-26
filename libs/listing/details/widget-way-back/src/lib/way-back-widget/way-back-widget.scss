@@ -1,0 +1,16 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+}
+
+ds-breadcrumb {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.share {
+  display: flex;
+  gap: calc(var(--space) * 2);
+}

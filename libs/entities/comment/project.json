@@ -1,0 +1,11 @@
+{
+  "name": "entities-comment",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/entities/comment",
+  "prefix": "entity",
+  "projectType": "library",
+  "tags": ["layer:entities", "type:domain"],
+  "targets": {
+    "test": {}
+  }
+}

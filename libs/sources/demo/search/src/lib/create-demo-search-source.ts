@@ -25,13 +25,14 @@ export function createDemoSearchSource(
   connection: DemoConnection,
 ): DemoSearchSource {
   const demo = connection.market(market);
+  const findable = market.search?.findsSold ? [...FINDABLE, 'sold'] : FINDABLE;
   let fed: readonly ListingFacts[] | undefined;
 
   const listings = (): readonly ListingFacts[] => {
     const own: readonly ListingFacts[] =
       demo.opened<ListingFacts>('listing')?.all() ?? demo.world.listings;
     return (fed ?? own).filter(({ status = 'live' }) =>
-      FINDABLE.includes(status),
+      findable.includes(status),
     );
   };
   /** Also finds "Bicycle" and "Heat pump", which a title rarely says. */
@@ -52,16 +53,31 @@ export function createDemoSearchSource(
         .filter((value) => typeof value === 'string'),
     ].join(' ');
 
+  /** The best match first, as far as the market says what makes one. */
+  const ranked = (sort: string): readonly ListingFacts[] => {
+    const { newListings = 0, sponsored = 0 } = market.search?.ranking ?? {};
+    if (sort || (!newListings && !sponsored)) return listings();
+    const newest = (one: ListingFacts) =>
+      Date.parse(one.publishedAt ?? '') || 0;
+    return listings().toSorted(
+      (one, other) =>
+        (sponsored
+          ? Number(other.sponsored ?? 0) - Number(one.sponsored ?? 0)
+          : 0) || (newListings ? newest(other) - newest(one) : 0),
+    );
+  };
+
   return {
     feed(all) {
       fed = all;
     },
     search: ({ pageSize, facets, ...query }) =>
       Effect.sync(() => {
-        const found = searchWithin(listings(), query, {
+        const found = searchWithin(ranked(query.sort), query, {
           text: words,
           values: ({ attributes, ...listing }) => ({
             ...attributes,
+            currency: listing.price?.currency,
             ...listing,
           }),
           pageSize,

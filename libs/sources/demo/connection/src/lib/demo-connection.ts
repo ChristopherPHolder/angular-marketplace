@@ -11,6 +11,7 @@ import {
 } from '@marketplace/sources/made-up/world';
 import { Storage, memoryStorage } from '@marketplace/toolkit/storage';
 import { DemoTable } from './demo-table';
+import { SeedRecord, Seeds, recordsOf, seedOf, thingsIn } from './seeds';
 
 export interface DemoOptions {
   /**
@@ -21,6 +22,8 @@ export interface DemoOptions {
   /** Where changes are kept. In memory unless somebody says otherwise. */
   readonly storage?: Storage;
   readonly signIn?: DemoSignIn;
+  /** What a market starts with, by its address. Without it, all is made up. */
+  readonly seedsOf?: (market: string) => Seeds | undefined;
 }
 
 export interface DemoSignIn {
@@ -39,6 +42,8 @@ export interface DemoSignIn {
 }
 
 const DAY = 86_400_000;
+/** These say more than what is in the seeds, and see to it themselves. */
+const MADE_FROM_SEEDS: ReadonlySet<string> = new Set(['category', 'user']);
 
 /** What time it is, the way it is written down. */
 export const rightNow: Effect.Effect<string> = Effect.map(
@@ -57,6 +62,9 @@ export interface ListingFacts {
   readonly categoryName: string;
   readonly attributes: Readonly<Record<string, unknown>>;
   readonly status?: string;
+  readonly publishedAt?: string;
+  /** Its seller pays for a better place. */
+  readonly sponsored?: boolean;
 }
 
 type Named = { readonly id: string };
@@ -71,6 +79,8 @@ export class DemoStart {
     readonly configuration: MarketConfiguration,
     readonly world: World,
     readonly firstDay: Date,
+    /** What this market says it starts with. */
+    readonly seeds?: Seeds,
   ) {}
 
   /** In what this market is paid in, without halves of a cent. */
@@ -129,9 +139,12 @@ export class DemoMarket extends DemoStart {
     configuration: MarketConfiguration,
     firstDay: Date,
     private readonly storage: Storage = memoryStorage(),
+    seeds?: Seeds,
   ) {
-    super(configuration, makeWorld(configuration, firstDay), firstDay);
-    this.start = new DemoStart(configuration, this.world, firstDay);
+    const things = seeds && thingsIn(seeds, configuration);
+    const world = makeWorld(configuration, firstDay, things);
+    super(configuration, world, firstDay, seeds);
+    this.start = new DemoStart(configuration, world, firstDay, seeds);
   }
 
   /**
@@ -153,15 +166,28 @@ export class DemoMarket extends DemoStart {
     return drawer.table as unknown as DemoTable<T>;
   }
 
-  /** The table for a kind of thing. `settle` adds the names of what it belongs to. */
+  /**
+   * The table for a kind of thing, filled with what the market brought or with
+   * what `first` makes up. `settle` adds the names of what it belongs to.
+   */
   tableOf<T extends Thing, Raw>(
     { name, titleOf }: Pick<Kind<T>, 'name' | 'titleOf'>,
     first: (start: DemoStart, chance: Chance) => readonly Raw[],
     settle: (item: Raw, now: string) => T,
   ): DemoTable<T> {
     return this.table<T>(name, titleOf, (start, chance) =>
-      first(start, chance).map((item) => settle(item, start.at(0))),
+      (this.brought<Raw>(name) ?? first(start, chance)).map((item) =>
+        settle(item, start.at(0)),
+      ),
     );
+  }
+
+  /** Nothing where the market leaves it to us. */
+  private brought<Raw>(kind: string): readonly Raw[] | undefined {
+    if (MADE_FROM_SEEDS.has(kind)) return undefined;
+    if (seedOf(this.seeds, kind) === 'empty') return [];
+    const own = recordsOf<SeedRecord>(this.seeds, kind);
+    return own as unknown as readonly Raw[] | undefined;
   }
 
   /** What is kept so far, or nothing when nobody asked for this kind yet. */
@@ -202,6 +228,8 @@ export class DemoConnection {
     private readonly firstDay?: Date,
     readonly storage: Storage = memoryStorage(),
     readonly signIn: DemoSignIn = { isOpen: true },
+    private readonly seedsOf: NonNullable<DemoOptions['seedsOf']> = () =>
+      undefined,
   ) {}
 
   /** Two sources that name the same market share what is in it. */
@@ -210,7 +238,12 @@ export class DemoConnection {
     const known = this.markets.get(market);
     if (known) return known;
     const firstDay = this.firstDay ?? new Date();
-    const made = new DemoMarket(configuration, firstDay, this.storage);
+    const made = new DemoMarket(
+      configuration,
+      firstDay,
+      this.storage,
+      this.seedsOf(market),
+    );
     this.markets.set(market, made);
     return made;
   }
@@ -221,6 +254,7 @@ export function createDemoConnection({
   firstDay,
   storage,
   signIn,
+  seedsOf,
 }: DemoOptions = {}): DemoConnection {
-  return new DemoConnection(firstDay, storage, signIn);
+  return new DemoConnection(firstDay, storage, signIn, seedsOf);
 }

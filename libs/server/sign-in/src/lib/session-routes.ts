@@ -1,4 +1,4 @@
-import { DateTime, Effect, Layer, Schema } from 'effect';
+import { DateTime, Duration, Effect, Layer, Schema } from 'effect';
 import {
   HttpApi,
   HttpApiBuilder,
@@ -6,6 +6,7 @@ import {
   HttpApiGroup,
   HttpApiSchema,
 } from 'effect/http-api';
+import { accessRules } from '@marketplace/core/authentication/util';
 import {
   BodyLimit,
   NotSignedIn,
@@ -19,6 +20,7 @@ import {
   CurrentVisitor,
   FromVisitor,
   Sessions,
+  Stay,
   signedIn,
   whenSignedIn,
 } from '@marketplace/server/session';
@@ -31,6 +33,15 @@ import { secondStepRoutes } from './second-step-routes';
 import { SecondSteps } from './second-steps';
 import { SMALL, admitted, password, user } from './session-schemas';
 
+/** Only as long as the market allows, whatever a browser asks for. */
+function stayFor(
+  remember: boolean | undefined,
+  mostDays: number,
+): Stay | undefined {
+  if (!mostDays || remember === undefined) return undefined;
+  return remember ? Duration.toMillis(Duration.days(mostDays)) : 'while-open';
+}
+
 const SessionApi = HttpApi.make('session').add(
   HttpApiGroup.make('session')
     .add(
@@ -39,7 +50,11 @@ const SessionApi = HttpApi.make('session').add(
         error: refusals,
       }),
       HttpApiEndpoint.post('signIn', '/', {
-        payload: Schema.Struct({ email: textUpTo(200, 1), password }),
+        payload: Schema.Struct({
+          email: textUpTo(200, 1),
+          password,
+          remember: Schema.optionalKey(Schema.Boolean),
+        }),
         success: admitted,
         error: refusals,
       }).annotate(BodyLimit, SMALL),
@@ -82,7 +97,8 @@ const handlers = HttpApiBuilder.group(
             const address = yield* clientAddress;
             yield* door.guesses.check(email);
             yield* door.perAddress.check(address);
-            const market = (yield* authentication.market)?.name;
+            const at = yield* authentication.market;
+            const market = at?.name;
             const { signIn } = yield* authentication.sourceOf(market);
             const person = yield* signIn({ email, password: payload.password });
             if (!person) {
@@ -91,7 +107,12 @@ const handlers = HttpApiBuilder.group(
               return yield* new NotSignedIn({ message: "That doesn't match" });
             }
             yield* door.guesses.clear(email);
-            return yield* door.admit(person, market);
+            const { rememberDays } = accessRules(
+              at ? yield* at.configuration : {},
+            );
+            return yield* door.admit(person, market, {
+              stay: stayFor(payload.remember, rememberDays),
+            });
           }),
         )
         .handle(

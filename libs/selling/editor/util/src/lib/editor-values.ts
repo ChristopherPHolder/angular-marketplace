@@ -18,6 +18,8 @@ export interface EditorValues {
   readonly pictures: readonly Picture[];
   readonly videoAddress: string;
   readonly amount: number | null;
+  /** Empty until somebody picks one: then it is the currency of the market. */
+  readonly currency: string;
   readonly per: ListingPer;
   readonly saleMode: ListingSaleMode;
   readonly quantity: number | null;
@@ -34,6 +36,7 @@ export const EMPTY_EDITOR: EditorValues = {
   pictures: [],
   videoAddress: '',
   amount: null,
+  currency: '',
   per: 'once',
   saleMode: 'fixed-price',
   quantity: 1,
@@ -50,6 +53,7 @@ export function editorValuesOf(listing: Listing): EditorValues {
     pictures: listing.pictures,
     videoAddress: listing.videoAddress ?? '',
     amount: listing.price.amount,
+    currency: listing.price.currency,
     per: listing.per,
     saleMode: listing.saleMode,
     quantity: listing.quantity,
@@ -97,7 +101,10 @@ export function toListingDraft(
     attributes: values.attributes,
     pictures: values.pictures,
     videoAddress: values.videoAddress.trim() || undefined,
-    price: { amount: values.amount ?? 0, currency },
+    price: {
+      amount: values.amount ?? 0,
+      currency: values.currency || currency,
+    },
     per: values.per,
     saleMode: values.saleMode,
     quantity: values.quantity ?? 1,
@@ -126,7 +133,7 @@ export function changedPart(
 ): Partial<ListingDraft> {
   const draft = toListingDraft(after, owner);
   const fields = changesBetween(before, after).map((name) =>
-    name === 'amount' ? 'price' : name,
+    name === 'amount' || name === 'currency' ? 'price' : name,
   );
   return Object.fromEntries(
     fields.map((name) => [name, draft[name] ?? null]),

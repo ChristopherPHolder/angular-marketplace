@@ -52,6 +52,22 @@ describe('the rules of a listing', () => {
     expect(isListingNew(one, new Date('2026-03-13T12:00:00Z'))).toBe(false);
   });
 
+  it('has no price when people have to ask for it', () => {
+    const price = { amount: 0, currency: 'EUR' };
+    const rent = { amount: 900, currency: 'EUR' };
+
+    expect(listingPrice(create({ saleMode: 'contact', price })).onRequest).toBe(
+      true,
+    );
+    expect(
+      listingPrice(create({ saleMode: 'contact', price: rent })).onRequest,
+    ).toBe(false);
+    // Somebody gives it away.
+    expect(
+      listingPrice(create({ saleMode: 'fixed-price', price })).onRequest,
+    ).toBe(false);
+  });
+
   it('has a price tag that says how it is sold', () => {
     const auction = create({
       saleMode: 'auction',

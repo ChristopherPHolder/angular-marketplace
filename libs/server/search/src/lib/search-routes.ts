@@ -133,7 +133,9 @@ function familiesOf(
 /** Whatever the market lets people pick from a list. */
 function facetsOf({ catalog }: MarketConfiguration): readonly string[] {
   const attributes = Object.values(catalog).flatMap((type) => type.attributes);
-  const lists = attributes.filter(({ filter }) => filter === 'list');
+  const lists = attributes.filter(
+    ({ filter }) => filter === 'list' || filter === 'menu',
+  );
   return [...new Set(lists.map(({ name }) => name))];
 }
 

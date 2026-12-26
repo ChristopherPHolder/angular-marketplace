@@ -1,12 +1,19 @@
 @for (filter of filters(); track filter.name) {
   <fieldset>
     <legend>{{ filter.label | text }}</legend>
-    <core-field
-      surface="filter"
-      [attribute]="filter.attribute"
-      [value]="filter.value"
-      (valueChange)="change(filter, $event)"
-    >
+    @if (filter.isOwn) {
+      <ng-container [ngTemplateOutlet]="own" />
+    } @else {
+      <core-field
+        surface="filter"
+        [attribute]="filter.attribute"
+        [value]="filter.value"
+        (valueChange)="change(filter, $event)"
+      >
+        <ng-container [ngTemplateOutlet]="own" />
+      </core-field>
+    }
+    <ng-template #own>
       @switch (filter.kind) {
         @case ('range') {
           <div class="range">
@@ -31,8 +38,35 @@
             {{ filter.unit }}
           </div>
         }
+        @case ('menu') {
+          <select
+            [attr.aria-label]="filter.label | text"
+            (change)="choose(filter, $event)"
+          >
+            <option value="" [selected]="!filter.chosen.length">
+              {{ 'Everything' | text }}
+            </option>
+            @for (option of filter.shown; track option) {
+              <option [value]="option" [selected]="filter.chosen[0] === option">
+                {{ option | text }}
+              </option>
+            }
+          </select>
+        }
         @case ('list') {
-          @for (option of filter.options; track option) {
+          @if (filter.isLong) {
+            <input
+              class="look"
+              type="search"
+              [attr.aria-label]="
+                'Search in {filter}' | text: { filter: (filter.label | text) }
+              "
+              [placeholder]="'Search' | text"
+              [value]="filter.words"
+              (input)="lookFor(filter, $event)"
+            />
+          }
+          @for (option of filter.shown; track option) {
             <label class="option">
               <input
                 type="checkbox"
@@ -40,7 +74,17 @@
                 (change)="toggle(filter, option)"
               />
               {{ option | text }}
+              @if (filter.counts?.get(option); as count) {
+                <small>{{ count | number }}</small>
+              }
             </label>
+          } @empty {
+            <p>{{ 'Nothing fits' | text }}</p>
+          }
+          @if (filter.more) {
+            <button type="button" class="more" (click)="open(filter)">
+              {{ 'Show {count} more' | text: { count: filter.more } }}
+            </button>
           }
         }
         @case ('yes-no') {
@@ -54,10 +98,11 @@
           </label>
         }
       }
-    </core-field>
+    </ng-template>
     @if (filter.isSet) {
       <button
         type="button"
+        class="clear"
         [attr.aria-label]="'Clear {filter}' | text: { filter: filter.label }"
         (click)="change(filter, undefined)"
       >

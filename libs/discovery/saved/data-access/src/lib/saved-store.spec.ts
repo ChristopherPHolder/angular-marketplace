@@ -1,9 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import {
-  BrowserStorageFake,
-  provideBrowserStorageFake,
-} from '@marketplace/core/storage/testing';
+import { PersonalStore } from '@marketplace/core/configuration/util';
 import {
   ListingRepositoryFake,
   listingMother,
@@ -37,15 +34,28 @@ describe(SavedStore, () => {
       .toEqual(['demo:4']);
   });
 
-  it('remembers it for the next visit', () => {
+  it('leaves it to the personal settings to remember', () => {
     const store = createStore();
+    const personal = TestBed.inject(PersonalStore);
+    const kept: unknown[] = [];
+    personal.keepWith((...choice) => kept.push(choice));
 
     store.toggle('demo:5');
 
-    expect(TestBed.inject(BrowserStorageFake).get('saved:wheels')).toEqual({
-      listings: ['demo:5'],
-      sellers: [],
+    expect(kept).toEqual([['saved', { listings: ['demo:5'] }]]);
+  });
+
+  it('knows what the account had saved, and leaves out nonsense', () => {
+    const store = createStore();
+
+    TestBed.inject(PersonalStore).use({
+      market: {},
+      groups: [],
+      person: { saved: { listings: ['demo:9', 4], sellers: 'none' } },
     });
+
+    expect(store.listingIds()).toEqual(['demo:9']);
+    expect(store.sellerIds()).toEqual([]);
   });
 
   it('keeps sellers apart from listings', async () => {
@@ -63,7 +73,6 @@ describe(SavedStore, () => {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
-        provideBrowserStorageFake(),
         provideListingRepositoryFake(),
         provideSellerRepositoryFake(),
       ],

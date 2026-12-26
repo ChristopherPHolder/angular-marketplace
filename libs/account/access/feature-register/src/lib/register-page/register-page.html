@@ -18,18 +18,20 @@
     } @else {
       <account-access-card
         heading="Create an account"
+        tab="register"
+        [tabParams]="params()"
         intro="One account for buying and selling."
         [problem]="entrance.problem()"
       >
         <core-schema-form
-          [schema]="schema"
+          [schema]="schema()"
           submitLabel="Create my account"
           busyLabel="Sending…"
           [busy]="entrance.isBusy()"
           (submitted)="send($event)"
         />
         <a
-          slot="others"
+          slot="other-tab"
           dsLink
           coreMarketLink="account/access"
           [marketLinkParams]="params()"

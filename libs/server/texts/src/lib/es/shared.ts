@@ -72,6 +72,8 @@ export const shared: Words = {
   Advertising: 'Publicidad',
   Afternoon: 'Tarde',
   All: 'Todo',
+  'Follow us': 'Síguenos',
+  'More of {what}': 'Más de {what}',
   'All demo markets': 'Todos los mercados de prueba',
   'All the details': 'Todos los detalles',
   'All the digits under the stripes': 'Todas las cifras bajo las barras',
@@ -1321,4 +1323,5 @@ export const shared: Words = {
   'Back to the usual': 'Volver a lo habitual',
   'Columns and searches': 'Columnas y búsquedas',
   'Save this search as': 'Guardar esta búsqueda como',
+  'Search in {filter}': 'Buscar en {filter}',
 };

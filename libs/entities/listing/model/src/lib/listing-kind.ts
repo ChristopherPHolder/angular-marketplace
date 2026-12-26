@@ -18,6 +18,7 @@ export const LISTING_KIND = describeKind<Listing>({
   sort: '-publishedAt',
   search: ['title', 'description', 'sellerName', 'categoryName'],
   statuses: LISTING_STATUSES,
+  filterValues: ({ price }) => ({ currency: price.currency }),
   way: ['draft', 'review', 'live', 'reserved'],
   look: {
     image: 'pictures',
@@ -76,6 +77,14 @@ export const LISTING_KIND = describeKind<Listing>({
       to: 'seller',
       nameField: 'sellerName',
       home: 'listing/sellers',
+    },
+    {
+      name: 'sellerLogo',
+      label: 'Logo of the seller',
+      kind: 'picture',
+      optional: true,
+      system: true,
+      isInternal: true,
     },
     {
       name: 'categoryId',

@@ -75,6 +75,18 @@ export const CONVERSATION_KIND = describeKind<Conversation>({
       ],
     },
     {
+      name: 'guest',
+      label: 'Guest',
+      kind: 'object',
+      optional: true,
+      asks: 'never',
+      fields: [
+        { name: 'name', label: 'Name', kind: 'text' },
+        { name: 'email', label: 'Email', kind: 'text' },
+        { name: 'phone', label: 'Phone', kind: 'text', optional: true },
+      ],
+    },
+    {
       name: 'unread',
       label: 'Unread',
       kind: 'number',

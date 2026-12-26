@@ -5,7 +5,17 @@ import {
   textUpTo,
   wholeBetween,
 } from '@marketplace/server/http';
-import { byName, date, label, language, list, listed, path } from './parts';
+import {
+  byName,
+  currency,
+  date,
+  label,
+  language,
+  list,
+  listed,
+  path,
+  place,
+} from './parts';
 
 const { Struct, optionalKey } = Schema;
 
@@ -59,6 +69,7 @@ export const selling = Struct({
     ),
   ),
   fees: optionalKey(list(fee, 40)),
+  currencies: optionalKey(list(currency, 40)),
   limits: optionalKey(
     Struct({
       lowestPrice: optionalKey(money),
@@ -67,6 +78,19 @@ export const selling = Struct({
       mostListings: optionalKey(wholeBetween(0, 1_000_000)),
       daysToSend: optionalKey(days),
       daysToReturn: optionalKey(days),
+    }),
+  ),
+  asks: optionalKey(
+    Struct({
+      quantity: optionalKey(Schema.Boolean),
+      versions: optionalKey(Schema.Boolean),
+      shipping: optionalKey(Schema.Boolean),
+    }),
+  ),
+  shops: optionalKey(
+    Struct({
+      review: optionalKey(Schema.Boolean),
+      withAccount: optionalKey(Schema.Boolean),
     }),
   ),
   deadlines: optionalKey(
@@ -83,6 +107,7 @@ export const selling = Struct({
 
 export const search = Struct({
   ranking: optionalKey(byName(numberBetween(0, 5), 20)),
+  findsSold: optionalKey(Schema.Boolean),
   synonyms: optionalKey(
     list(
       Struct({
@@ -124,10 +149,6 @@ export const legal = Struct({
   notices: optionalKey(list(legalNotice, 60)),
 });
 
-/** Within the market. */
-const place = textUpTo(300).check(
-  Schema.isPattern(/^([a-z0-9][A-Za-z0-9/_:?=&.-]*)?$/),
-);
 export const addresses = Struct({
   domains: optionalKey(
     list(

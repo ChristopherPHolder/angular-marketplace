@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { RouterLinkActive } from '@angular/router';
 import { NavigationItem } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -23,8 +23,24 @@ export class MenuList {
   readonly arrange = input<'row' | 'column' | 'tabs'>('row');
 
   protected readonly links = computed(() =>
-    this.items().map((item) => ({ ...item, icon: knownIcon(item.icon) })),
+    this.items().map((item) => ({
+      ...item,
+      icon: knownIcon(item.icon),
+      children: item.children ?? [],
+    })),
   );
+  /** The item whose own list is open. A mouse opens it without a click. */
+  protected readonly opened = signal<string | undefined>(undefined);
+
+  protected toggle(label: string): void {
+    this.opened.update((opened) => (opened === label ? undefined : label));
+  }
+
+  /** The list closes, also for somebody whose mouse is still on it. */
+  protected leave(event: Event): void {
+    this.opened.set(undefined);
+    if (event.currentTarget instanceof HTMLElement) event.currentTarget.blur();
+  }
 }
 
 /** The name comes from the configuration. */

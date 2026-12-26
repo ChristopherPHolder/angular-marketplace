@@ -20,14 +20,17 @@ export function createDemoConversationSource(
 
   const settle = (item: ConversationRecord, now: string): Conversation => ({
     ...item,
-    startedByName: demo.nameOf('user', item.startedById),
+    startedByName: item.guest?.name ?? demo.nameOf('user', item.startedById),
     withName: demo.nameOf('user', item.withId),
     listingName: item.listingId
       ? demo.nameOf('listing', item.listingId)
       : undefined,
     messages: item.messages.map((one) => ({
       ...one,
-      authorName: demo.nameOf('user', one.authorId),
+      authorName:
+        item.guest && !one.authorId
+          ? item.guest.name
+          : demo.nameOf('user', one.authorId),
     })),
     lastMessageAt: item.messages.at(-1)?.sentAt ?? now,
   });

@@ -1,11 +1,21 @@
 import { Effect, FileSystem, Path, Schema } from 'effect';
 import {
   ConfigurationLayer,
+  Subjects,
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
+import { KIND_BY_PLURAL } from '@marketplace/server/entities';
 import { answerOf } from '@marketplace/server/http';
 import { MarketDefinition, presets } from '@marketplace/server/markets';
 import { NewMarket, defineMarket } from '@marketplace/server/publishing';
+import { Seeds, bringsRecords } from '@marketplace/sources/demo/connection';
+import {
+  SeedChoices,
+  copiedSeeds,
+  readFavourites,
+  readSeeds,
+} from './read-seeds';
+import { WrongMarket } from './wrong-market';
 
 /**
  * A market of your own, as a file: what the studio asks for, and any section of
@@ -14,14 +24,17 @@ import { NewMarket, defineMarket } from '@marketplace/server/publishing';
 const MarketFile = Schema.Struct({
   ...NewMarket.fields,
   configuration: Schema.optionalKey(answerOf<ConfigurationLayer>()),
+  // What it starts with. It isn't in the configuration, which every browser gets.
+  seeds: Schema.optionalKey(SeedChoices),
 });
 const readFile = Schema.decodeUnknownEffect(Schema.fromJsonString(MarketFile));
 
-/** The server doesn't start, and says why. */
-export class WrongMarket extends Schema.TaggedError<WrongMarket>()(
-  'WrongMarket',
-  { message: Schema.String },
-) {}
+/** A market this server runs, with what it starts with. */
+export interface ChosenMarket extends MarketDefinition {
+  readonly seeds?: Seeds;
+  /** What its people saved, which no source keeps. */
+  readonly personal?: ReadonlyMap<string, Subjects>;
+}
 
 export interface MarketChoice {
   /** The demo markets. */
@@ -31,7 +44,7 @@ export interface MarketChoice {
   readonly folder?: string;
 }
 
-type Known = ReadonlyMap<string, MarketDefinition>;
+type Known = ReadonlyMap<string, ChosenMarket>;
 
 /** What this server runs. A file may be like a demo market that isn't served. */
 export const chooseMarkets = Effect.fn('chooseMarkets')(function* ({
@@ -39,7 +52,7 @@ export const chooseMarkets = Effect.fn('chooseMarkets')(function* ({
   serve,
   folder,
 }: MarketChoice) {
-  const all = new Map(
+  const all = new Map<string, ChosenMarket>(
     builtIn.map((one) => [one.configuration.market, one] as const),
   );
   if (folder) {
@@ -49,7 +62,7 @@ export const chooseMarkets = Effect.fn('chooseMarkets')(function* ({
     // One after the other: a market may be like the one in the file before.
     for (const name of names.filter((one) => one.endsWith('.json')).sort()) {
       const text = yield* files.readFileString(path.join(folder, name));
-      const market = yield* fromFile(text, all).pipe(
+      const market = yield* fromFile(text, all, folder).pipe(
         Effect.mapError(
           ({ message }) => new WrongMarket({ message: `${name}: ${message}` }),
         ),
@@ -68,7 +81,11 @@ export const chooseMarkets = Effect.fn('chooseMarkets')(function* ({
     .map(([, market]) => market);
 });
 
-const fromFile = Effect.fnUntraced(function* (text: string, known: Known) {
+const fromFile = Effect.fnUntraced(function* (
+  text: string,
+  known: Known,
+  folder: string,
+) {
   const file = yield* readFile(text);
   if (known.has(file.market)) {
     return yield* new WrongMarket({
@@ -93,16 +110,41 @@ const fromFile = Effect.fnUntraced(function* (text: string, known: Known) {
       like.configuration,
     ),
   });
-  return {
+  const market: ChosenMarket = {
     ...defined,
     configuration: { ...defined.configuration, ...file.configuration },
-  } satisfies MarketDefinition;
+  };
+  const choices = file.seeds ?? (yield* copiedSeeds(folder, file.market));
+  if (!choices) return market;
+  const seeds = yield* readSeeds(folder, choices);
+  return {
+    ...market,
+    seeds,
+    personal: yield* readFavourites(folder, choices),
+    sources: withoutSeeded(market.sources, seeds),
+  };
 });
+
+/**
+ * Seeds are in the demo source, so nobody else may answer for them. Neither may
+ * a stand-in with made-up reviews be asked about things a market really has.
+ */
+function withoutSeeded(
+  sources: MarketDefinition['sources'] = {},
+  seeds: Seeds,
+): MarketDefinition['sources'] {
+  const seeded = new Set(
+    bringsRecords(seeds) ? KIND_BY_PLURAL.values() : Object.keys(seeds.kinds),
+  );
+  return Object.fromEntries(
+    Object.entries(sources).filter(([kind]) => !seeded.has(kind)),
+  );
+}
 
 /** Signing in with our own accounts, also where a market names a stand-in. */
 export function withOwnAccounts(
-  markets: readonly MarketDefinition[],
-): readonly MarketDefinition[] {
+  markets: readonly ChosenMarket[],
+): readonly ChosenMarket[] {
   return markets.map(({ sources, ...market }) => {
     if (!sources?.['authentication']) return { ...market, sources };
     const { authentication: _, ...others } = sources;

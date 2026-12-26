@@ -1,6 +1,5 @@
 import {
-  COLOR_NAMES,
-  ColorName,
+  BasicColorName,
   STANDARD_COLORS,
   Theme,
   nightNameOf,
@@ -14,7 +13,7 @@ import {
 } from '@marketplace/toolkit/colors';
 
 export type Mood = 'light' | 'dark';
-export type Palette = Readonly<Record<ColorName, string>>;
+export type Palette = Readonly<Record<BasicColorName, string>>;
 
 /** Where the colors around the main one start, before they take something of it. */
 const GROUND: Readonly<Record<Mood, { back: string; ink: string }>> = {
@@ -65,5 +64,8 @@ export function paletteFrom(
 /** The same colors under their names for the night. */
 export const forTheNight = (palette: Palette): Theme =>
   Object.fromEntries(
-    COLOR_NAMES.map((name) => [nightNameOf(name), palette[name]]),
+    Object.entries(palette).map(([name, color]) => [
+      nightNameOf(name as BasicColorName),
+      color,
+    ]),
   );

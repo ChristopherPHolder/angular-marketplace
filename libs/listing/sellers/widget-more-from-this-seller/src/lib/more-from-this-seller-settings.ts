@@ -20,5 +20,16 @@ export const moreFromThisSellerSettings = widgetSettings(
       type: 'choice',
       options: toOptions(['hide', 'say']),
     },
+    {
+      name: 'counted',
+      label: 'How many there are, in the heading',
+      type: 'yes-no',
+    },
+    {
+      name: 'card',
+      label: 'What a card says',
+      type: 'choice',
+      options: toOptions(['small', 'with-chips']),
+    },
   ],
 );

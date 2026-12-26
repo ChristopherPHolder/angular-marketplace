@@ -1,0 +1,32 @@
+[
+  {
+    "id": "demo:1",
+    "status": "published",
+    "kind": "article",
+    "topic": "Buying",
+    "moreTopics": ["Safety"],
+    "tags": ["engine", "first boat", "hull"],
+    "title": "What to look at before you buy a used boat",
+    "summary": "Half an hour on the slip tells you more than a long list.",
+    "sections": [
+      {
+        "heading": "Out of the water",
+        "text": "Ask to see the hull dry. Look for soft spots, old repairs and anything painted more recently than the rest."
+      },
+      {
+        "heading": "With the engine cold",
+        "text": "A cold start says more than a warm one. Listen, and look at the colour of the smoke."
+      }
+    ],
+    "cover": {
+      "src": "/market-files/north-pier/boat-1.svg",
+      "alt": "A sailing boat at the pier",
+      "width": 960,
+      "height": 720
+    },
+    "authorName": "Pier Seven Boats",
+    "minutes": 3,
+    "views": 120,
+    "publishedAt": "2026-04-02T08:00:00.000Z"
+  }
+]

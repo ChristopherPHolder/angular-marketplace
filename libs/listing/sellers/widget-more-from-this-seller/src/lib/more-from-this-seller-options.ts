@@ -3,12 +3,18 @@ export interface MoreFromThisSellerOptions {
   readonly title: string;
   readonly count: number;
   readonly whenEmpty: 'hide' | 'say';
+  /** Whether the heading says how many there are. */
+  readonly counted: boolean;
+  /** `with-chips` has a chip for every fact, and buttons. */
+  readonly card: 'small' | 'with-chips';
 }
 
 export const MORE_FROM_THIS_SELLER_DEFAULTS: MoreFromThisSellerOptions = {
   title: 'More from this seller',
   count: 6,
   whenEmpty: 'hide',
+  counted: false,
+  card: 'small',
 };
 
 /** Fills the gaps, and keeps numbers within what makes sense. */

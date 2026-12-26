@@ -2,6 +2,9 @@
 export interface ImageBlockPicture {
   readonly address: string;
   readonly shows: string;
+  /** Its size in pixels, so that it keeps its shape. */
+  readonly width?: number;
+  readonly height?: number;
 }
 
 /** What a market can choose about this widget. */

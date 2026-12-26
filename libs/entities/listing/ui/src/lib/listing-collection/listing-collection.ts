@@ -1,20 +1,34 @@
-import { Component, booleanAttribute, computed, input } from '@angular/core';
+import {
+  Component,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  numberAttribute,
+  signal,
+} from '@angular/core';
+import { Interactions } from '@marketplace/core/interactions/util';
 import {
   Arrangement,
   ArrangementName,
   Each,
 } from '@marketplace/core/layout/ui';
 import { Listing } from '@marketplace/entities/listing/model';
+import { openingAListing } from '@marketplace/interactions/opening-a-listing';
+import { ListingButtons } from '../listing-buttons/listing-buttons';
 import { ListingCard } from '../listing-card/listing-card';
+import { ListingChipCard } from '../listing-chip-card/listing-chip-card';
 import { ListingDetailedCard } from '../listing-detailed-card/listing-detailed-card';
 import { ListingHorizontalCard } from '../listing-horizontal-card/listing-horizontal-card';
 import { ListingMinimalCard } from '../listing-minimal-card/listing-minimal-card';
 import { ListingOverlayCard } from '../listing-overlay-card/listing-overlay-card';
+import { ListingQuickView } from '../listing-quick-view/listing-quick-view';
 import { ListingRow } from '../listing-row/listing-row';
 
 /** How one of the listings looks. */
 export type ListingCardName =
   | 'card'
+  | 'chips'
   | 'minimal'
   | 'overlay'
   | 'row'
@@ -50,11 +64,14 @@ const SMALL_CARDS: readonly ListingCardName[] = ['minimal', 'overlay'];
   imports: [
     Arrangement,
     Each,
+    ListingButtons,
     ListingCard,
+    ListingChipCard,
     ListingDetailedCard,
     ListingHorizontalCard,
     ListingMinimalCard,
     ListingOverlayCard,
+    ListingQuickView,
     ListingRow,
   ],
   templateUrl: './listing-collection.html',
@@ -73,12 +90,28 @@ export class ListingCollection {
   readonly card = input<ListingCardName>();
   /** The page of a listing without its id. Nothing leads anywhere without it. */
   readonly link = input<string>();
+  /** Whether a card with chips has buttons to save and compare it. Others have a heart. */
+  readonly buttons = input(false, { transform: booleanAttribute });
+  /** Whether a card with chips says who sells it. */
+  readonly seller = input(false, { transform: booleanAttribute });
+  /** Whether one of the buttons shows more of it right here. */
+  readonly quickView = input(false, { transform: booleanAttribute });
+  /** For a carousel in a narrow place: one at a time. */
+  readonly single = input(false, { transform: booleanAttribute });
+  /** Where there is room, see `<core-arrangement columns>`. As many as fit with 0. */
+  readonly columns = input(0, { transform: numberAttribute });
   /** For a fixed number of listings, see `<core-arrangement even>`. */
   readonly even = input(false, { transform: booleanAttribute });
 
   protected readonly shownCard = computed(
     () => this.card() ?? USUAL_CARDS[this.like()],
   );
+  private readonly interactions = inject(Interactions);
+  /** Where the market chose that, a click on a card shows it right here. */
+  protected readonly opensHere = computed(
+    () => this.interactions.choice(openingAListing) === 'quick-view',
+  );
+  protected readonly viewing = signal<Listing | undefined>(undefined);
   /** In a carousel a finger moves the carousel. */
   protected readonly swiping = computed(() =>
     this.like() === 'carousel' ? 'nothing' : '',

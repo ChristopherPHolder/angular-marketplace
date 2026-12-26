@@ -16,6 +16,7 @@ import { STICKY_SUMMARY_OPTIONS } from '../sticky-summary-options';
   host: {
     '[attr.data-side]': 'options().side',
     '[attr.data-card]': 'options().card',
+    '[attr.data-aside]': 'options().aside',
   },
 })
 export class StickySummary {

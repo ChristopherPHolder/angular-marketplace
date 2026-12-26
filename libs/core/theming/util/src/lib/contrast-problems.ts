@@ -1,6 +1,6 @@
 import { READABLE_CONTRAST, contrastRatio } from '@marketplace/toolkit/colors';
 import { atNight, byDay, hasNight } from './night';
-import { ColorName, Theme } from './read-theme';
+import { BasicColorName, ColorName, Theme } from './read-theme';
 
 /** One color on another one, as people see them together. */
 export interface Contrast {
@@ -29,7 +29,21 @@ export const STANDARD_COLORS = {
   'color-warning': '#8a5300',
   'color-danger': '#b3261e',
   'color-focus': '#1f5eff',
-} as const satisfies Record<ColorName, string>;
+} as const satisfies Record<BasicColorName, string>;
+
+/** Every color as people see it. Those a market doesn't have are like one it has. */
+export function colorsOf(theme: Theme): Readonly<Record<ColorName, string>> {
+  const colors = { ...STANDARD_COLORS, ...theme };
+  return {
+    'color-button': colors['color-primary'],
+    'color-on-button': colors['color-on-primary'],
+    'color-strong': colors['color-text'],
+    'color-on-strong': colors['color-background'],
+    'color-tint': colors['color-surface'],
+    'color-heading': colors['color-text'],
+    ...colors,
+  };
+}
 
 const { text, largeText: shape } = READABLE_CONTRAST;
 
@@ -46,10 +60,18 @@ const PAIRS: readonly (readonly [ColorName, ColorName, number])[] = [
   ['color-focus', 'color-background', shape],
 ];
 
+/** Only where a market chose the second one: otherwise it is a pair from above. */
+const FURTHER_PAIRS: typeof PAIRS = [
+  ['color-on-button', 'color-button', text],
+  ['color-on-strong', 'color-strong', text],
+  ['color-text', 'color-tint', text],
+];
+
 /** Every color that has to be read or seen on another one, by day. */
 export function contrastsOf(theme: Theme): readonly Contrast[] {
-  const colors = { ...STANDARD_COLORS, ...theme };
-  return PAIRS.map(([color, on, needed]) => ({
+  const colors = colorsOf(theme);
+  const further = FURTHER_PAIRS.filter(([, on]) => theme[on]);
+  return [...PAIRS, ...further].map(([color, on, needed]) => ({
     color,
     on,
     contrast: contrastRatio(colors[color], colors[on]),

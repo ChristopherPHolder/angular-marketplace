@@ -1,0 +1,26 @@
+[
+  {
+    "id": "town:eastmere",
+    "label": "Eastmere, GB",
+    "coordinates": {
+      "latitude": 54.12,
+      "longitude": -3.21
+    }
+  },
+  {
+    "id": "town:hollin-bay",
+    "label": "Hollin Bay, GB",
+    "coordinates": {
+      "latitude": 54.31,
+      "longitude": -3.02
+    }
+  },
+  {
+    "id": "town:saltby",
+    "label": "Saltby, GB",
+    "coordinates": {
+      "latitude": 53.98,
+      "longitude": -3.44
+    }
+  }
+]

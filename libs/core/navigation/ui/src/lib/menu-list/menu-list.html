@@ -1,17 +1,45 @@
 <ul>
-  @for (item of links(); track item.path) {
-    <li>
+  @for (item of links(); track item.label) {
+    <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -- what is inside can have the focus -->
+    <li
+      [class.group]="item.children.length"
+      (keydown.escape)="opened.set(undefined)"
+    >
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- a link has both -->
       <a
         [coreMarketLink]="item.path"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: !item.path }"
         ariaCurrentWhenActive="page"
+        (click)="opened.set(undefined)"
       >
         @if (item.icon; as icon) {
           <ds-icon [name]="icon" />
         }
         <span>{{ item.label | text }}</span>
       </a>
+      @if (item.children.length) {
+        <button
+          type="button"
+          [attr.aria-label]="
+            'More of {what}' | text: { what: item.label | text }
+          "
+          [attr.aria-expanded]="opened() === item.label"
+          (click)="toggle(item.label)"
+        >
+          <ds-icon name="chevron-down" [size]="18" />
+        </button>
+        <ul class="inside" [class.open]="opened() === item.label">
+          @for (inside of item.children; track inside.label) {
+            <li>
+              <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- a link has both -->
+              <a [coreMarketLink]="inside.path" (click)="leave($event)">{{
+                inside.label | text
+              }}</a>
+            </li>
+          }
+        </ul>
+      }
     </li>
   }
 </ul>

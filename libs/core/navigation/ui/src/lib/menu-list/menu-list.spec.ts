@@ -2,6 +2,7 @@ import { Component, inputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
+import userEvent from '@testing-library/user-event';
 import {
   marketMother,
   provideMarket,
@@ -36,6 +37,31 @@ describe(MenuList, () => {
     TestBed.createComponent(MenuList, { bindings });
 
     await expect.poll(getCurrentLinks).toEqual(['Offers']);
+  });
+
+  it('opens what belongs to an item, and closes it again', async () => {
+    setUpMenu();
+    TestBed.createComponent(MenuList, {
+      bindings: [
+        inputBinding('items', () => [
+          {
+            label: 'Boats',
+            path: 'search',
+            children: [{ label: 'Yachts', path: 'search?f.kind=Yacht' }],
+          },
+        ]),
+      ],
+    });
+    const opener = await screen.findByRole('button', { name: 'More of Boats' });
+    const isOpen = () => opener.getAttribute('aria-expanded');
+
+    await userEvent.click(opener);
+    await expect.poll(isOpen).toBe('true');
+    const link = screen.getByRole('link', { name: 'Yachts' });
+    expect(link.getAttribute('href')).toBe('/cars/search?f.kind=Yacht');
+
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(isOpen).toBe('false');
   });
 
   it('leaves the landmark to the frame around it', async () => {

@@ -4,6 +4,7 @@ import {
   groupBy,
   indexBy,
   moveItem,
+  shuffle,
   toggleItem,
   uniqueBy,
 } from './collections';
@@ -69,5 +70,16 @@ describe(compareBy, () => {
       'Size 9',
       'Size 10',
     ]);
+  });
+
+  it('mixes everything up, and the same way for the same seed', () => {
+    const items = Array.from({ length: 20 }, (_, index) => index);
+
+    const mixed = shuffle(items, 7);
+
+    expect(mixed).not.toEqual(items);
+    expect(mixed.toSorted((one, other) => one - other)).toEqual(items);
+    expect(shuffle(items, 7)).toEqual(mixed);
+    expect(shuffle(items, 8)).not.toEqual(mixed);
   });
 });

@@ -42,5 +42,7 @@
   }
 </div>
 @if (slots()['footer']; as footer) {
-  <footer><ng-container [ngTemplateOutlet]="footer.content" /></footer>
+  <footer>
+    <div><ng-container [ngTemplateOutlet]="footer.content" /></div>
+  </footer>
 }

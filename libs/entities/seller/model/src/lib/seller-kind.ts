@@ -79,6 +79,13 @@ export const SELLER_KIND = describeKind<Seller>({
       optional: true,
     },
     {
+      name: 'contactByChat',
+      label: 'Answers in a chat app',
+      kind: 'flag',
+      optional: true,
+      isInternal: true,
+    },
+    {
       name: 'addressId',
       label: 'Address',
       kind: 'reference',

@@ -4,7 +4,7 @@ import { DISTANCES, LayoutItem } from '@marketplace/core/layout/util';
 import { SIDEBAR_OPTIONS } from '../sidebar-options';
 
 /**
- * The first widget is the main part, and the others share a narrow column beside it.
+ * The first widget is the main part, or as many as the market says, and the others share a narrow column beside it.
  * Without room for that they are folded parts below, each with its name.
  */
 @Component({
@@ -20,5 +20,10 @@ export class Sidebar {
   });
 
   protected readonly distances = DISTANCES;
-  protected readonly beside = computed(() => this.items().slice(1));
+  protected readonly main = computed(() =>
+    this.items().slice(0, this.options().main),
+  );
+  protected readonly beside = computed(() =>
+    this.items().slice(this.options().main),
+  );
 }

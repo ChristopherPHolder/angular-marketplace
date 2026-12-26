@@ -17,7 +17,15 @@
         [attr.aria-invalid]="problem() ? true : null"
         [attr.aria-describedby]="describedBy()"
       />
-      {{ field().label | text }}
+      @if (field().readMore; as page) {
+        <core-linked-text
+          [newTab]="true"
+          [text]="page.label | text"
+          [link]="page.path"
+        />
+      } @else {
+        {{ field().label | text }}
+      }
     </label>
   } @else {
     <label class="name" [id]="id + '-label'" [attr.for]="isGroup() ? null : id">

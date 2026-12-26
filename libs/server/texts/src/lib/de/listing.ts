@@ -32,6 +32,7 @@ export const listing: Words = {
   'Choose yours': 'Ihre Auswahl',
   'Come and see it': 'Kommen Sie vorbei',
   'Condition report': 'Zustandsbericht',
+  'Contact on WhatsApp': 'Per WhatsApp schreiben',
   Documents: 'Unterlagen',
   'Does it come to you?': 'Kommt es zu Ihnen?',
   'Doesn’t work, or not all of it': 'Funktioniert nicht oder nur teilweise',
@@ -56,9 +57,13 @@ export const listing: Words = {
   'Hardly used. You have to look for marks':
     'Kaum benutzt. Spuren muss man suchen',
   'Have a look at this:': 'Schau dir das mal an:',
+  'Hello, I saw your listing and would like to know more:':
+    'Hallo, ich habe Ihre Anzeige gesehen und möchte mehr wissen:',
   'High price': 'Hoher Preis',
   'How good is this price?': 'Wie gut ist dieser Preis?',
   'How we compare': 'Wie wir vergleichen',
+  'I accept the [privacy policy]': 'Ich akzeptiere die [Datenschutzerklärung]',
+  'I accept the privacy policy': 'Ich akzeptiere die Datenschutzerklärung',
   Inspected: 'Geprüft',
   'Key facts': 'Das Wichtigste',
   'Link copied': 'Link kopiert',
@@ -100,6 +105,7 @@ export const listing: Words = {
   'Press the first day, then the last':
     'Erst den ersten Tag antippen, dann den letzten',
   'Price guide': 'Preisspiegel',
+  'Price on request': 'Preis auf Anfrage',
   'Price so far': 'Preis bisher',
   'Questions and answers': 'Fragen und Antworten',
   'Questions and answers are public, so they help the next person too. Don’t write down phone numbers or addresses.':
@@ -121,6 +127,7 @@ export const listing: Words = {
   'Show all {count} pictures': 'Alle {count} Bilder zeigen',
   'Show in full screen': 'Im Vollbild zeigen',
   'Show picture {number} in full screen': 'Bild {number} im Vollbild zeigen',
+  'Show the phone number': 'Telefonnummer anzeigen',
   'Side {number} of {count}': 'Seite {number} von {count}',
   Since: 'Seit',
   'Sold out': 'Ausverkauft',
@@ -249,4 +256,10 @@ export const listing: Words = {
   'Where it is.': 'Wo es ist.',
   'Whether a price is a good one.': 'Ob ein Preis gut ist.',
   'Who is behind a listing.': 'Wer hinter einem Angebot steht.',
+  'Account: {kind}': 'Konto: {kind}',
+  'Currency: {currency}': 'Währung: {currency}',
+  'Member for {time}': 'Dabei seit {time}',
+  'Seen {count} times': '{count} Mal angesehen',
+  'Share on {name}': 'Auf {name} teilen',
+  'Where exactly: {place}': 'Genauer Ort: {place}',
 };

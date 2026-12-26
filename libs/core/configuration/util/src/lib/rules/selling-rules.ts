@@ -5,12 +5,44 @@ export interface SellingRules {
    * chosen. Without any of them, every way is open.
    */
   readonly ways?: Readonly<Record<string, WayToSell>>;
+  /**
+   * What sellers can ask a price in, with the currency of the market among
+   * them. Missing means only that one. Nothing is converted: a search by price
+   * compares the numbers.
+   */
+  readonly currencies?: readonly string[];
   /** The first that fits a sale counts, so the special ones stand before the usual one. */
   readonly fees?: readonly FeeRule[];
   readonly limits?: SellingLimits;
+  readonly asks?: SellerQuestions;
+  readonly shops?: ShopRules;
   /** What happens to a sale that stands still, by its state: `placed`. */
   readonly deadlines?: Readonly<Record<string, Deadline>>;
   readonly checkout?: CheckoutRules;
+}
+
+/**
+ * What a seller is asked besides the price. Everything, unless one of these says
+ * `false`: nobody sends a yacht, or has it in three sizes.
+ */
+export interface SellerQuestions {
+  /** How many there are. */
+  readonly quantity?: boolean;
+  /** Sizes, colours and the like. */
+  readonly versions?: boolean;
+  /** Where they send it, and what that costs. */
+  readonly shipping?: boolean;
+}
+
+/** How somebody becomes a seller. */
+export interface ShopRules {
+  /** Whether the market looks at a new shop first. It does, unless this says `false`. */
+  readonly review?: boolean;
+  /**
+   * Whether a new account comes with a shop, and asks for what buyers need to
+   * reach it. Only where nobody has to look at it first.
+   */
+  readonly withAccount?: boolean;
 }
 
 export interface WayToSell {

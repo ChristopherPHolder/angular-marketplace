@@ -12,8 +12,11 @@ export const GUIDE_KIND = describeKind<Guide>({
   icon: 'file',
   title: 'title',
   sort: '-publishedAt',
-  search: ['title', 'summary', 'topic', 'authorName'],
+  search: ['title', 'summary', 'topic', 'tags', 'authorName'],
   statuses: GUIDE_STATUSES,
+  filterValues: ({ topic, moreTopics = [] }) => ({
+    topic: [topic, ...moreTopics],
+  }),
   look: {
     image: 'cover',
     subtitle: 'topic',
@@ -53,6 +56,20 @@ export const GUIDE_KIND = describeKind<Guide>({
       kind: 'text',
       asks: 'never',
       start: 'other',
+    },
+    {
+      name: 'moreTopics',
+      label: 'Other topics',
+      kind: 'list',
+      optional: true,
+      asks: 'never',
+    },
+    {
+      name: 'tags',
+      label: 'Tags',
+      kind: 'list',
+      optional: true,
+      asks: 'never',
     },
     {
       name: 'kind',

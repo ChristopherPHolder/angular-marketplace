@@ -26,6 +26,7 @@ export const discovery: Words = {
   Collections: 'Sammlungen',
   'Collections people follow': 'Beliebte Sammlungen',
   'Coming up': 'Demnächst',
+  Comments: 'Kommentare',
   'Deal of the day': 'Angebot des Tages',
   Deals: 'Schnäppchen',
   'Event calendar': 'Veranstaltungen',
@@ -40,6 +41,15 @@ export const discovery: Words = {
   'Good to know before you buy': 'Gut zu wissen vor dem Kauf',
   Guide: 'Ratgeber',
   'Guide topic': 'Thema',
+  'Guide article': 'Ratgeber-Artikel',
+  'Open a guide to see this': 'Öffne einen Ratgeber, um das zu sehen',
+  'Publish comment': 'Kommentar veröffentlichen',
+  'Really delete it': 'Wirklich löschen',
+  'Sorry, you have to be [signed in] to write a comment.':
+    'Um zu kommentieren, musst du [angemeldet] sein.',
+  'We couldn’t load the comments':
+    'Die Kommentare konnten nicht geladen werden',
+  'We couldn’t load this guide': 'Wir konnten diesen Ratgeber nicht laden',
   'Guides and advice': 'Ratgeber',
   'Have a look in your inbox to confirm it':
     'Bitte bestätigen Sie es in der E-Mail, die Sie gleich bekommen',
@@ -128,6 +138,7 @@ export const discovery: Words = {
     'Dieser Markt hat noch keine Kategorien',
   'This market right now': 'Dieser Markt gerade jetzt',
   'To compare': 'Zum Vergleichen',
+  Topics: 'Themen',
   'Usual price': 'Üblicher Preis',
   'Views: highest first': 'Meistgesehen zuerst',
   'We compare the last things you opened with everything else here: the kind, the price and the details. This happens in your browser, and the list stays there.':
@@ -149,8 +160,10 @@ export const discovery: Words = {
     'Was Sie gemerkt haben, mit dem neuesten Preis.',
   'Why these': 'Warum gerade diese',
   'Worth reading': 'Lesenswert',
+  'Write a comment': 'Einen Kommentar schreiben',
   'You are here': 'Sie sind hier',
   'You looked at these': 'Das haben Sie angesehen',
+  'Your comment is published': 'Dein Kommentar ist veröffentlicht',
   'Your favourites': 'Ihre Merkliste',
   'Your money is safe': 'Ihr Geld ist sicher',
   collections: 'Sammlungen',

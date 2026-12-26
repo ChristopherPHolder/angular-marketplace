@@ -19,6 +19,19 @@ export const listingGridSettings = widgetSettings(readListingGridOptions, [
   { name: 'count', label: 'How many', type: 'number', min: 3, max: 24 },
   { name: 'link', label: 'Where all of them are', type: 'text' },
   {
+    name: 'card',
+    label: 'What a card says',
+    type: 'choice',
+    options: toOptions(['small', 'with-facts', 'with-chips']),
+  },
+  {
+    name: 'columns',
+    label: 'Columns of cards with chips, or 0 for as many as fit',
+    type: 'number',
+    min: 0,
+    max: 6,
+  },
+  {
     name: 'whenEmpty',
     label: 'When there is nothing to show',
     type: 'choice',

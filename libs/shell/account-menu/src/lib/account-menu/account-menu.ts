@@ -1,4 +1,11 @@
-import { Component, computed, inject, output } from '@angular/core';
+import {
+  Component,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -73,6 +80,8 @@ export class AccountMenu {
   private readonly permissions = inject(Permissions);
   private readonly router = inject(Router);
   protected readonly user = inject(Session).user;
+  /** Offers an account too, to those without one. */
+  readonly signUp = input(false, { transform: booleanAttribute });
   readonly signOut = output<void>();
   /** Where to come back to after signing in. */
   protected readonly returnTo = toSignal(
@@ -81,6 +90,10 @@ export class AccountMenu {
       map(({ urlAfterRedirects }) => urlAfterRedirects),
     ),
     { initialValue: this.router.url },
+  );
+
+  protected readonly offersAccounts = computed(() =>
+    this.modules.isOn('account/access'),
   );
 
   protected readonly places = computed(() =>

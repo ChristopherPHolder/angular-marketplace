@@ -3,7 +3,11 @@ import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { describePage } from '@marketplace/core/seo/data-access';
-import { COLOR_NAMES, STANDARD_COLORS } from '@marketplace/core/theming/util';
+import {
+  COLOR_NAMES,
+  STANDARD_COLORS,
+  colorsOf,
+} from '@marketplace/core/theming/util';
 import { Alert } from '@marketplace/design-system/alert';
 import { Badge } from '@marketplace/design-system/badge';
 import { Button } from '@marketplace/design-system/button';
@@ -53,12 +57,16 @@ export class StyleGuidePage {
   protected readonly store = inject(ThemesStore);
   protected readonly theme = computed(
     () =>
-      ({ ...STANDARD_COLORS, ...this.store.shown() }) as Readonly<
-        Record<string, string>
-      >,
+      ({
+        ...this.store.shown(),
+        ...colorsOf(this.store.shown()),
+      }) as Readonly<Record<string, string>>,
   );
   protected readonly colors = computed(() =>
-    COLOR_NAMES.map((name) => {
+    COLOR_NAMES.filter(
+      // The others are the same as one of these until a market chooses them.
+      (name) => name in STANDARD_COLORS || this.store.shown()[name],
+    ).map((name) => {
       const color = this.theme()[name];
       return {
         name,

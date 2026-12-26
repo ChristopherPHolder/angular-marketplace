@@ -1,0 +1,37 @@
+:host {
+  display: block;
+  padding: calc(var(--space) * 5) calc(var(--space) * 7);
+  background: color-mix(in srgb, var(--color-text) 5%, var(--color-surface));
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+p {
+  margin: 0 0 calc(var(--space) * 4);
+  font: 700 clamp(1.5rem, 1.25rem + 1vi, 1.875rem) / 1.2 var(--font-heading);
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: calc(var(--space) * 1) calc(var(--space) * 2.5);
+  border: 1px solid var(--color-strong, var(--color-text));
+  border-radius: calc(var(--radius) / 2);
+  background: var(--color-strong, var(--color-text));
+  color: var(--color-on-strong, var(--color-background));
+  font: 500 0.9375rem / 1.5 var(--font-heading);
+
+  &.plain {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+}

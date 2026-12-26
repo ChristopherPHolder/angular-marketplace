@@ -1,16 +1,13 @@
 import type { Effect } from 'effect';
-import type { SourceError } from '@marketplace/core/sources/util';
+import { Credentials, NewAccount } from '@marketplace/core/authentication/util';
 import {
   Company,
-  Credentials,
-  NewAccount,
-} from '@marketplace/core/authentication/util';
-import {
   CompanyInvitation,
   CompanyMember,
   CompanyRole,
   CompanyTeam,
 } from '@marketplace/core/session/util';
+import type { SourceError } from '@marketplace/core/sources/util';
 
 /** Somebody the identity provider vouches for. Stays on our server. */
 export interface AuthenticatedPerson {

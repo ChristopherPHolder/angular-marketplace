@@ -8,20 +8,37 @@
   [count]="4"
 >
   <ng-template>
-    <div class="top">
-      <blocks-block-heading [heading]="options.title" />
-      @if (options.link) {
-        <a dsLink [coreMarketLink]="options.link">{{ 'See all' | text }}</a>
-      }
-    </div>
-    <ul class="items">
+    @if (options.title || options.link) {
+      <div class="top">
+        <blocks-block-heading [heading]="options.title" />
+        @if (options.link) {
+          <a dsLink [coreMarketLink]="options.link">{{ 'See all' | text }}</a>
+        }
+      </div>
+    }
+    <ul
+      class="items"
+      [class.logos]="design === 'logos'"
+      [style.--wanted]="options.columns"
+    >
       @for (one of sellers.value()!.items; track one.id) {
         <li>
-          <core-kind-card
-            [views]="sellerViews"
-            [one]="one"
-            [link]="'listing/sellers/' + one.id"
-          />
+          @if (design === 'logos') {
+            <a class="logo" [coreMarketLink]="'listing/sellers/' + one.id">
+              @if (one.logo; as logo) {
+                <img alt="" loading="lazy" [src]="logo.src" />
+              } @else {
+                <ds-avatar aria-hidden="true" size="large" [name]="one.name" />
+              }
+              <span>{{ one.name }}</span>
+            </a>
+          } @else {
+            <core-kind-card
+              [views]="sellerViews"
+              [one]="one"
+              [link]="'listing/sellers/' + one.id"
+            />
+          }
         </li>
       }
     </ul>

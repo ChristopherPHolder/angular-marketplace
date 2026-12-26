@@ -10,10 +10,12 @@ import { Guide } from '@marketplace/entities/guide/model';
 @Component({
   selector: 'entity-guide-story',
   imports: [ContentBlocks, TextPipe],
-  template: `<section>
-      <h2>{{ 'In short' | text }}</h2>
-      <p>{{ guide().summary }}</p>
-    </section>
+  template: `@if (short()) {
+      <section>
+        <h2>{{ 'In short' | text }}</h2>
+        <p>{{ guide().summary }}</p>
+      </section>
+    }
     @if (guide().body; as body) {
       <core-content-blocks [blocks]="body" />
     } @else {
@@ -44,4 +46,6 @@ import { Guide } from '@marketplace/entities/guide/model';
 })
 export class GuideStory {
   readonly guide = input.required<Guide>();
+  /** Whether it starts with what the guide says in short. */
+  readonly short = input(true);
 }

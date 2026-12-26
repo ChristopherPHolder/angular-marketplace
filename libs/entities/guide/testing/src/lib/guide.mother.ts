@@ -5,6 +5,7 @@ import {
   motherOf,
   numbered,
   pick,
+  someOf,
 } from '@marketplace/core/kinds/testing';
 
 import type { Guide } from '@marketplace/entities/guide/model';
@@ -51,6 +52,11 @@ export const guideMother = motherOf<Guide>((n) => ({
         ],
   cover: n % 4 === 3 ? undefined : drawing(n),
   topic: pick(['Buying', 'Selling', 'Safety', 'Events'], n),
+  moreTopics: n % 4 === 3 ? undefined : someOf(['Safety', 'Events'], n),
+  tags:
+    n % 4 === 3
+      ? undefined
+      : someOf(['papers', 'winter', 'first time', 'delivery'], n),
   kind: pick(['article', 'checklist', 'video', 'event'] as const, n),
   authorName: pick(['Noor Vale', 'The editors'], n),
   minutes: between(2, 14, n),

@@ -2,7 +2,11 @@ import { Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { MapSource } from '@marketplace/core/maps/contract';
 import type { FoundPlace, MapShape } from '@marketplace/core/maps/util';
-import type { DemoConnection } from '@marketplace/sources/demo/connection';
+import {
+  type DemoConnection,
+  type DemoMarket,
+  recordsOf,
+} from '@marketplace/sources/demo/connection';
 import {
   CITIES,
   City,
@@ -15,6 +19,7 @@ import {
   Coordinates,
   distanceBetween,
 } from '@marketplace/toolkit/geometry';
+import { withoutAccents } from '@marketplace/toolkit/text';
 
 const MOST_ANSWERS = 8;
 /** In meters. Further out there is only water. */
@@ -27,17 +32,15 @@ export function createDemoMapsSource(
   market: MarketConfiguration,
   connection: DemoConnection,
 ): MapSource {
+  const demo = connection.market(market);
+  const towns = townsIn(demo);
+  if (towns) return onlyTowns(towns);
   // Streets are called what people there call them, whatever language somebody asks in.
-  const { addresses, language } = connection.market(market).world;
+  const { addresses, language } = demo.world;
 
   return {
     findPlaces: ({ text, near }) =>
       Effect.sync(() => {
-        const words = text
-          .toLowerCase()
-          .split(/[\s,]+/)
-          .filter(Boolean);
-        if (!words.length) return [];
         const known = [
           ...CITIES.map(cityPlace),
           ...CITIES.flatMap((city) => streetPlaces(city, language)),
@@ -47,22 +50,7 @@ export function createDemoMapsSource(
             coordinates: onStreet(street, city, language),
           })),
         ];
-        const found = known.filter(({ label }) => {
-          const own = label.toLowerCase().split(/[\s,]+/);
-          return words.every((word) => own.some((one) => one.startsWith(word)));
-        });
-        const unique = [
-          ...new Map(found.map((place) => [place.label, place])).values(),
-        ];
-        return (
-          near
-            ? unique.sort(
-                (one, other) =>
-                  distanceBetween(near, one.coordinates) -
-                  distanceBetween(near, other.coordinates),
-              )
-            : unique
-        ).slice(0, MOST_ANSWERS);
+        return bestOf(known, text, near);
       }),
 
     nameOf: ({ coordinates }) =>
@@ -92,6 +80,68 @@ export function createDemoMapsSource(
       }),
   };
 }
+
+/** Those a market brought, or where its listings are. Otherwise there are made-up cities. */
+function townsIn({
+  seeds,
+  world,
+}: DemoMarket): readonly FoundPlace[] | undefined {
+  const towns = seeds?.towns;
+  if (towns === 'empty') return [];
+  if (towns) return towns === 'made-up' ? undefined : towns;
+  if (!recordsOf(seeds, 'listing')) return undefined;
+  return world.listings.flatMap(({ city: { name, country, coordinates } }) =>
+    coordinates
+      ? { id: `town:${name}`, label: `${name}, ${country}`, coordinates }
+      : [],
+  );
+}
+
+/** Nobody has streets to draw for them. */
+const onlyTowns = (known: readonly FoundPlace[]): MapSource => ({
+  findPlaces: ({ text, near }) => Effect.sync(() => bestOf(known, text, near)),
+  nameOf: ({ coordinates }) =>
+    Effect.sync(() => {
+      if (!known.length) return undefined;
+      const town = closest(known, (one) => one.coordinates, coordinates);
+      return distanceBetween(town.coordinates, coordinates) > NEARBY
+        ? undefined
+        : { ...town, coordinates };
+    }),
+  shapesIn: () => Effect.succeed([]),
+});
+
+/** Where every word somebody typed is the start of one, with or without accents. */
+function bestOf(
+  known: readonly FoundPlace[],
+  text: string,
+  near?: Coordinates,
+): readonly FoundPlace[] {
+  const words = wordsOf(text);
+  if (!words.length) return [];
+  const found = known.filter(({ label }) => {
+    const own = wordsOf(label);
+    return words.every((word) => own.some((one) => one.startsWith(word)));
+  });
+  const unique = [
+    ...new Map(found.map((place) => [place.label, place])).values(),
+  ];
+  return (
+    near
+      ? unique.sort(
+          (one, other) =>
+            distanceBetween(near, one.coordinates) -
+            distanceBetween(near, other.coordinates),
+        )
+      : unique
+  ).slice(0, MOST_ANSWERS);
+}
+
+const wordsOf = (text: string): readonly string[] =>
+  withoutAccents(text)
+    .toLowerCase()
+    .split(/[\s,]+/)
+    .filter(Boolean);
 
 const cityPlace = (city: City): FoundPlace => ({
   id: `city:${city.name}`,

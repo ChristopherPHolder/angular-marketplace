@@ -16,6 +16,7 @@ import { STORY_OPTIONS } from '../story-options';
   host: {
     '[attr.data-start]': 'options().start',
     '[attr.data-rhythm]': 'options().rhythm',
+    '[attr.data-width]': 'options().width',
     '[attr.data-extra]': 'options().extra',
   },
 })

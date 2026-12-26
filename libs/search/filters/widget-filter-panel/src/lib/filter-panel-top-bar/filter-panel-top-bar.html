@@ -23,6 +23,8 @@
 >
   <core-filter-fields
     [draft]="draft.draft()"
+    [asks]="options().asks"
+    [counts]="counts()"
     (changed)="draft.change($event)"
   />
   <div class="buttons">

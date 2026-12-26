@@ -6,11 +6,15 @@ import { writeOnce } from './write-once';
 @Pipe({ name: 'money', pure: false })
 export class MoneyPipe implements PipeTransform {
   private readonly write = writeOnce(
-    (texts, amount: number, currency: string) =>
-      texts.money({ amount, currency }),
+    (texts, amount: number, currency: string, symbol?: 'usual' | 'narrow') =>
+      texts.money({ amount, currency }, symbol),
   );
 
-  transform(money: Money | null | undefined): string {
-    return money ? this.write(money.amount, money.currency) : '';
+  /** @param symbol `narrow` writes `$` for every kind of dollar */
+  transform(
+    money: Money | null | undefined,
+    symbol?: 'usual' | 'narrow',
+  ): string {
+    return money ? this.write(money.amount, money.currency, symbol) : '';
   }
 }

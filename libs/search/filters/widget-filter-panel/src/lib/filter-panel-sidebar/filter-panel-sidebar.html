@@ -8,7 +8,7 @@
   [attr.aria-expanded]="isOpen()"
   (click)="isOpen.set(!isOpen())"
 >
-  <ds-icon name="filter" /> {{ options().title | text }}
+  <ds-icon name="filter" /> {{ options().title || 'Filters' | text }}
   @if (count()) {
     <ds-badge tone="primary" variant="solid">{{ count() }}</ds-badge>
   }
@@ -21,9 +21,13 @@
   #draft="interactionApplyingFilters"
   (applied)="applied.emit($event)"
 >
-  <h3>{{ options().title | text }}</h3>
+  @if (options().title; as title) {
+    <h3>{{ title | text }}</h3>
+  }
   <core-filter-fields
     [draft]="draft.draft()"
+    [asks]="options().asks"
+    [counts]="counts()"
     (changed)="draft.change($event)"
   />
   <div class="buttons">

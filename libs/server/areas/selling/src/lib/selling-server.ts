@@ -1,7 +1,9 @@
 import { Effect, Layer } from 'effect';
 import { AreaPlugin, onChanges } from '@marketplace/server/plugins';
 import { makeKeepStock } from './keep-stock';
+import { letterRoutes } from './letter-routes';
 import { PricingRules, applyPricingRules } from './pricing-rules';
+import { shopRoutes } from './shop-routes';
 import { checkBusinessAgain, openShop } from './shops';
 import { teamRoutes } from './team-routes';
 import { tellPriceDropped } from './tell-price-dropped';
@@ -12,6 +14,8 @@ export const sellingServer: AreaPlugin = {
   area: 'selling',
   layer: Layer.mergeAll(
     teamRoutes,
+    shopRoutes,
+    letterRoutes,
     onChanges(openShop),
     onChanges(checkBusinessAgain),
     // Whoever comes next must not find what somebody just bought.

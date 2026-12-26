@@ -1,15 +1,59 @@
-<div class="about">
-  <strong>{{ market().name }}</strong>
-  <p>{{ 'A demo market. Everything in it is made up.' | text }}</p>
-</div>
-<ul [attr.aria-label]="'Help and legal' | text">
-  @for (link of service(); track link.path) {
-    <li>
-      <a [coreMarketLink]="link.path">{{ link.label | text }}</a>
-    </li>
+@if (choices(); as footer) {
+  <div class="about">
+    @if (identity().logo; as logo) {
+      <img [src]="logo" [alt]="market().name" />
+    } @else {
+      <strong>{{ market().name }}</strong>
+    }
+    @if (identity().phone; as phone) {
+      <a [href]="'tel:' + dialled()"
+        ><ds-icon name="phone" [size]="18" /> {{ phone }}</a
+      >
+    }
+    @if (identity().place; as place) {
+      <span class="place"
+        ><ds-icon name="map-pin" [size]="18" /> {{ place }}</span
+      >
+    }
+    @if (identity().email; as email) {
+      <a [href]="'mailto:' + email"
+        ><ds-icon name="mail" [size]="18" /> {{ email }}</a
+      >
+    }
+    @if (footer.text; as text) {
+      <p>{{ text | text }}</p>
+    }
+    <mkt-social-links />
+  </div>
+  @for (column of footer.columns; track column.title) {
+    <nav [attr.aria-label]="column.title | text">
+      <strong>{{ column.title | text }}</strong>
+      <ul class="column">
+        @for (link of column.links; track link.label) {
+          <li>
+            <a [coreMarketLink]="link.path">{{ link.label | text }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
   }
-  <li>
-    <a routerLink="/">{{ 'All demo markets' | text }}</a>
-  </li>
-</ul>
+  @for (widget of footer.widgets; track $index) {
+    <core-widget-host class="widget" [placement]="widget" />
+  }
+} @else {
+  <div class="about">
+    <strong>{{ market().name }}</strong>
+    <p>{{ 'A demo market. Everything in it is made up.' | text }}</p>
+  </div>
+  <ul [attr.aria-label]="'Help and legal' | text">
+    @for (link of service(); track link.path) {
+      <li>
+        <a [coreMarketLink]="link.path">{{ link.label | text }}</a>
+      </li>
+    }
+    <li>
+      <a routerLink="/">{{ 'All demo markets' | text }}</a>
+    </li>
+  </ul>
+}
 <mkt-language-switch />

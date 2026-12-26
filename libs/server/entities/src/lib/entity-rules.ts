@@ -321,6 +321,16 @@ export const ENTITY_RULES: Readonly<Record<string, EntityRules>> = {
     staffFields: ['status'],
     sellerFields: ['answer'],
   },
+  comment: {
+    plural: 'comments',
+    read: 'anyone',
+    create: 'signed-in',
+    staff: ['operations.moderation.manage'],
+    publicStatuses: ['published'],
+    people: ['authorId'],
+    staffFields: ['status'],
+    fixedFields: ['guideId'],
+  },
   question: {
     plural: 'questions',
     read: 'anyone',

@@ -4,8 +4,10 @@ import {
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
 } from '@angular/core';
+import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { provideNoLayouts } from '@marketplace/core/layout/testing';
+import { SessionLoader } from '@marketplace/core/session/data-access';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
@@ -35,6 +37,8 @@ export function provideOnboardingFakes({
   permissions = [],
 }: OnboardingSeed = {}): EnvironmentProviders {
   return makeEnvironmentProviders([
+    provideApiClientFake(),
+    SessionLoader,
     provideMarket({ market: 'wheels', name: 'Wheels' }),
     provideSignedInUser({ id: 'demo:1', name: 'Ada Buyer', permissions }),
     provideTrackerFake(),

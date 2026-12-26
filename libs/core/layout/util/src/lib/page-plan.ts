@@ -4,6 +4,7 @@ import {
   Options,
   PageConfiguration,
   Section,
+  SectionLook,
   Slots,
   WidgetPlacement,
   toWords,
@@ -25,6 +26,7 @@ export interface SectionPlan {
   /** Those inside of it. */
   readonly sections: readonly SectionPlan[];
   readonly label?: string;
+  readonly look?: SectionLook;
   readonly onPhone?: 'first' | 'last';
   /** Different from every other one on the page, and the same whatever comes before it. */
   readonly name: string;
@@ -107,6 +109,7 @@ function planSection(
     widgets,
     sections = [],
     label,
+    look,
     onPhone,
     when,
   }: Section,
@@ -119,6 +122,7 @@ function planSection(
     arrangement: arrange,
     options,
     label,
+    look,
     onPhone,
     // Counted before anything is left out, so the names stay the same.
     widgets: widgets

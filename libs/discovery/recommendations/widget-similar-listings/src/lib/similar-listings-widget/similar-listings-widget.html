@@ -11,14 +11,16 @@
         [level]="3"
       />
     } @else {
-      @if (!label) {
+      @if (!label && options.title) {
         <h2>{{ options.title | text }}</h2>
       }
       <entity-listing-collection
         [like]="like"
-        [card]="options.card === 'simple' ? 'minimal' : undefined"
+        [card]="card"
+        [buttons]="options.card === 'with-chips'"
+        [quickView]="options.card === 'with-chips'"
         even
-        [label]="options.title | text"
+        [label]="options.title || 'Listings' | text"
         link="listing/details"
         [all]="others()"
       />

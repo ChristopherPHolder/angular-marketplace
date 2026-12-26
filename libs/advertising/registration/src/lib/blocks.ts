@@ -99,7 +99,7 @@ export const blocks: AreaBlocks = {
       name: 'advertising/boosts/sponsored-listings',
       label: 'Sponsored listings',
       module: 'advertising/boosts',
-      designs: ['in-a-grid', 'carousel'],
+      designs: ['in-a-grid', 'carousel', 'one-by-one'],
     },
     {
       name: 'advertising/boosts/sponsored-sellers',

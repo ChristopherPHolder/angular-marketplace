@@ -34,7 +34,7 @@
   </dl>
 }
 <div class="end">
-  <strong>{{ listing().price | money }}</strong>
+  <strong>{{ listing() | listingPrice }}</strong>
   @if (listing().status !== 'live') {
     <core-kind-label [kind]="listingKind" [one]="listing()" />
   }

@@ -5,6 +5,7 @@ export * from './lib/rules/search-tuning';
 export * from './lib/rules/legal-rules';
 export * from './lib/rules/loyalty-rules';
 export * from './lib/rules/web-addresses';
+export * from './lib/rules/market-identity';
 export * from './lib/rules/audience';
 export * from './lib/rules/market-test';
 export * from './lib/merge-configuration';

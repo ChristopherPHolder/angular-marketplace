@@ -104,6 +104,7 @@ An entity is a thing that several areas talk about. It holds the type, the contr
 | `collection`         | blocks, business, discovery, merchandising, records                                                                                                                                                                                                                                                                                                                                                    |
 | `guide`              | blocks, communication, community, discovery, records                                                                                                                                                                                                                                                                                                                                                   |
 | `review`             | blocks, field-service, listing, records, selling, trust-safety                                                                                                                                                                                                                                                                                                                                         |
+| `comment`            | discovery                                                                                                                                                                                                                                                                                                                                                                                              |
 | `question`           | community, listing, live, records                                                                                                                                                                                                                                                                                                                                                                      |
 | `booking`            | facilities, field-service, learning, listing, product, purchase, records, rentals, services, stores                                                                                                                                                                                                                                                                                                    |
 | `offer`              | communication, purchase, records, saleroom, selling                                                                                                                                                                                                                                                                                                                                                    |
@@ -211,9 +212,9 @@ How many parts depend on these, directly or through others. The app depends on a
 | Part                          | Depended on by |
 | ----------------------------- | -------------: |
 | `core/api/data-access`        |              0 |
-| `core/kinds/ui`               |          1,014 |
+| `core/kinds/ui`               |          1,017 |
 | `core/reporting/ui`           |            891 |
-| `entities/listing/ui`         |            182 |
+| `entities/listing/ui`         |            183 |
 | `entities/order/data-access`  |            264 |
 | `purchase/bag/data-access`    |              9 |
 | `listing/reviews/data-access` |              5 |

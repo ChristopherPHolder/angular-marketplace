@@ -1,0 +1,27 @@
+@if (!listingId) {
+  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
+} @else {
+  <ds-breadcrumb
+    [label]="'Where you are' | text"
+    [moreLabel]="'Show the steps in between' | text"
+    [limit]="steps().length"
+    [items]="steps()"
+  />
+  @if (options.share.length) {
+    <div class="share">
+      @for (target of targets(); track target.name) {
+        <a
+          dsButton
+          iconOnly
+          variant="secondary"
+          target="_blank"
+          rel="noopener"
+          [href]="target.url"
+          [attr.aria-label]="'Share on {name}' | text: { name: target.label }"
+        >
+          <ds-icon [name]="target.name" [size]="18" />
+        </a>
+      }
+    </div>
+  }
+}

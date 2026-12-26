@@ -34,7 +34,7 @@ ol {
   padding-inline: var(--space);
   border: 1px solid transparent;
   border-radius: var(--radius);
-  background: none;
+  background: var(--color-tint, none);
   color: inherit;
   font: inherit;
   text-decoration: none;
@@ -51,13 +51,12 @@ ol {
   }
 
   &[aria-current] {
-    background: var(--color-primary);
-    color: var(--color-on-primary);
+    background: var(--color-button, var(--color-primary));
+    color: var(--color-on-button, var(--color-on-primary));
     font-weight: 600;
   }
 
   &[aria-disabled] {
-    background: none;
     cursor: default;
     opacity: 0.35;
   }

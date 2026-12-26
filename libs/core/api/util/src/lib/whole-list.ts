@@ -15,12 +15,22 @@ export async function wholeList<T>(
   list: (request: ListRequest) => Promise<Page<T>>,
   most: number,
 ): Promise<readonly T[]> {
-  const { items, total } = await list({ page: 1, pageSize: AT_ONCE });
-  const pages = Math.ceil(Math.min(total, most) / AT_ONCE);
+  return (await firstOf(list, most)).items;
+}
+
+/** So many of them as one page, also when it takes the server several. */
+export async function firstOf<T>(
+  list: (request: ListRequest) => Promise<Page<T>>,
+  count: number,
+): Promise<Page<T>> {
+  const pageSize = Math.min(count, AT_ONCE);
+  const first = await list({ page: 1, pageSize });
+  const pages = Math.ceil(Math.min(first.total, count) / pageSize);
   const others = await Promise.all(
     Array.from({ length: Math.max(0, pages - 1) }, (_, index) =>
-      list({ page: index + 2, pageSize: AT_ONCE }),
+      list({ page: index + 2, pageSize }),
     ),
   );
-  return [...items, ...others.flatMap((page) => page.items)].slice(0, most);
+  const items = [first, ...others].flatMap((page) => page.items);
+  return { ...first, items: items.slice(0, count) };
 }

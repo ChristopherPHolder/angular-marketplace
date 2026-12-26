@@ -1,0 +1,27 @@
+<core-widget-frame
+  [of]="listing"
+  [isMissing]="!listingId"
+  failure="We couldn’t load this listing"
+  like="heading"
+>
+  <ng-template>
+    @let shown = listing.value()!;
+    <h1>{{ shown.title }}</h1>
+    @if (options.account || options.views || shown.status !== 'live') {
+      <ul>
+        @if (shown.status !== 'live') {
+          <li><core-kind-label [kind]="listingKind" [one]="shown" /></li>
+        }
+        @if (account(); as account) {
+          <li><ds-icon name="user" [size]="18" /> {{ account | text }}</li>
+        }
+        @if (options.views) {
+          <li class="views">
+            <ds-icon name="eye" [size]="18" />
+            {{ 'Seen {count} times' | text: { count: (shown.views | number) } }}
+          </li>
+        }
+      </ul>
+    }
+  </ng-template>
+</core-widget-frame>

@@ -13,6 +13,7 @@ import { MarketDefinition } from '@marketplace/server/markets';
 import { Markets, SourcesFor } from '@marketplace/server/open-market';
 import { SessionLimits, Sessions } from '@marketplace/server/session';
 import { ApiOptions, api } from './api';
+import { findMovedIn, marketFiles } from './markets/market-folder';
 import { PagesOptions, servePages } from './pages';
 
 export interface MarketplaceOptions extends ApiOptions {
@@ -20,6 +21,8 @@ export interface MarketplaceOptions extends ApiOptions {
   readonly sourcesFor: SourcesFor;
   readonly sessions?: SessionLimits;
   readonly pages?: PagesOptions;
+  /** Where the markets of your own are, with their pictures. */
+  readonly marketsFolder?: string;
 }
 
 /** Pages, answers and files alike: a page is a tenth of its size after it. */
@@ -40,11 +43,19 @@ export const marketplace = ({
   sourcesFor,
   sessions,
   pages,
+  marketsFolder,
   ...options
 }: MarketplaceOptions) =>
   Layer.mergeAll(
     api(options),
-    pages ? servePages(pages) : Layer.empty,
+    marketFiles(marketsFolder),
+    pages
+      ? Layer.unwrap(
+          Effect.map(findMovedIn(marketsFolder), (findMoved) =>
+            servePages(pages, findMoved),
+          ),
+        )
+      : Layer.empty,
     securityHeaders,
     compressed,
   ).pipe(

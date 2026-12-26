@@ -25,6 +25,19 @@ describe(ImageBlockWidget, () => {
     );
   });
 
+  it('keeps the shape of a picture whose size is known', async () => {
+    mountImageBlock({
+      options: {
+        pictures: [
+          { address: 'data:,', shows: 'A banner', width: 420, height: 100 },
+        ],
+      },
+    });
+
+    const picture = await screen.findByAltText<HTMLImageElement>('A banner');
+    expect([picture.width, picture.height]).toEqual([420, 100]);
+  });
+
   function mountImageBlock(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [

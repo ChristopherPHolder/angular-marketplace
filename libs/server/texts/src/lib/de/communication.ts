@@ -3,6 +3,7 @@ import { Words } from '../words';
 /** What only `communication` says, in German. */
 export const communication: Words = {
   Dismiss: 'Verwerfen',
+  'Sign in to write a message': 'Zum Schreiben anmelden',
   'Report a listing': 'Angebot melden',
   'Do you bring the material?': 'Bringen Sie das Material mit?',
   'How soon could you begin?': 'Wann könnten Sie anfangen?',
@@ -23,6 +24,8 @@ export const communication: Words = {
   'It knows your orders and our rules. A person takes over whenever you say so.':
     'Er kennt Ihre Bestellungen und unsere Regeln. Auf Ihren Wunsch übernimmt jederzeit eine Person.',
   'Try this': 'Probieren Sie es so',
+  '{name} has no account here. Answer by e-mail or phone.':
+    '{name} hat hier kein Konto. Antworten Sie per E-Mail oder Telefon.',
   'What would it cost, roughly?': 'Was würde es ungefähr kosten?',
   '“Where is my parcel?” or “I want to send something back.”':
     '„Wo ist mein Paket?“ oder „Ich möchte etwas zurückschicken.“',

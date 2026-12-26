@@ -131,6 +131,10 @@ anything stored, also by an older version or typed by an operator.
 A new kind of subject is added in `core/configuration/util/src/lib/personal-layers.ts`:
 its name in `SUBJECT_NAME`, and in `OWN_KINDS` if people may set it themselves.
 
+**What somebody saved**, listings and sellers, is the subject `saved`. It is theirs alone: no group or market can set it.
+
+With `DATA_FILE`, what people chose themselves is still there after a restart. Groups and what they get are not.
+
 ## Trying it
 
 Every market starts with two groups. The password of the demo accounts is `demo`.

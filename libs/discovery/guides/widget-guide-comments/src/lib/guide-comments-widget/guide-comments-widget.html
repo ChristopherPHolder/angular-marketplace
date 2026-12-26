@@ -1,0 +1,73 @@
+@if (!guideId) {
+  <ds-empty-state [heading]="'Open a guide to see this' | text" [level]="3" />
+} @else {
+  @if (comments.hasValue()) {
+    @let found = comments.value();
+    @if (found.items.length) {
+      <section>
+        <h2>{{ 'Comments' | text }} ({{ found.total | number }})</h2>
+        <ul>
+          @for (comment of found.items; track comment.id) {
+            <li>
+              <discovery-guide-comments-entry
+                [comment]="comment"
+                [own]="comment.authorId === user()?.id"
+                (removed)="remove(comment.id)"
+              />
+            </li>
+          }
+        </ul>
+        @if (found.total > found.items.length) {
+          <button
+            type="button"
+            dsButton
+            variant="secondary"
+            (click)="showMore()"
+          >
+            {{ 'Show more' | text }}
+          </button>
+        }
+      </section>
+    }
+  } @else if (comments.error()) {
+    <core-error-message
+      message="We couldn’t load the comments"
+      (retry)="comments.reload()"
+    />
+  }
+  @if (options.open) {
+    <section>
+      <h2>{{ options.title | text }}</h2>
+      @if (work.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      @if (user()) {
+        @if (isSent()) {
+          <ds-alert tone="success">{{
+            'Your comment is published' | text
+          }}</ds-alert>
+        }
+        <!-- Another form each time, so a new one doesn’t complain about being empty. -->
+        @for (round of [written()]; track round) {
+          <core-schema-form
+            submitLabel="Publish comment"
+            busyLabel="Sending…"
+            [schema]="questions"
+            [busy]="work.isBusy()"
+            (submitted)="send($event)"
+          />
+        }
+      } @else {
+        <p>
+          <core-linked-text
+            link="sign-in"
+            [text]="
+              'Sorry, you have to be [signed in] to write a comment.' | text
+            "
+            [params]="{ returnTo: router.url }"
+          />
+        </p>
+      }
+    </section>
+  }
+}

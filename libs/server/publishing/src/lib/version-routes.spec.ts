@@ -44,6 +44,18 @@ describe('versionRoutes', () => {
     ]);
   });
 
+  it('tells everybody what people recognize a market by', async () => {
+    const { elif, visitor } = await openStudio();
+    const identity = { phone: '+43 1 000', header: { signUp: true } };
+
+    await elif.post(DRAFT, { revision: 1, changes: { identity } });
+    await elif.post(VERSIONS, { revision: 2, note: 'A phone number' });
+
+    expect((await visitor.get(CONFIGURATION)).json().identity).toEqual(
+      identity,
+    );
+  });
+
   it('gives people the words of a market in their language', async () => {
     const { elif, visitor } = await openStudio();
     await elif.post(DRAFT, {

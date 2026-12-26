@@ -18,6 +18,12 @@ export interface PagesOptions {
   ) => Promise<Response | null>;
 }
 
+/** Where an old address leads now. */
+export type FindMoved = (
+  url: string,
+  host: string | undefined,
+) => Effect.Effect<string | undefined>;
+
 /**
  * With a part of their content in their name, so they never change. Vite's have
  * small letters too, but a folder of their own.
@@ -25,7 +31,10 @@ export interface PagesOptions {
 const HASHED = /\/assets\/.+-[\w-]{8}\.\w+$|-[A-Z0-9]{8}\.\w+$/;
 
 /** The files of the app, and a page for every address that nobody else wants. */
-export const servePages = ({ files, draw }: PagesOptions) =>
+export const servePages = (
+  { files, draw }: PagesOptions,
+  findMoved: FindMoved = () => Effect.undefined,
+) =>
   HttpRouter.use((router) =>
     Effect.gen(function* () {
       const file = yield* HttpStaticServer.make({
@@ -35,16 +44,28 @@ export const servePages = ({ files, draw }: PagesOptions) =>
       });
       const answer = Effect.gen(function* () {
         const request = yield* HttpServerRequest.HttpServerRequest;
-        const { method, url, cookies, source } = request;
+        const { method, url, headers, cookies, source } = request;
         if (method !== 'GET' && method !== 'HEAD') return NOTHING_HERE;
-        const page = Effect.map(
-          Effect.tryPromise(() => draw(source as IncomingMessage | Request)),
-          (drawn) =>
-            withDefaults(
-              drawn ? HttpServerResponse.fromWeb(drawn) : NOTHING_HERE,
-              pageHeaders(cookies[SESSION_COOKIE] !== undefined),
-            ),
-        );
+        const page = Effect.gen(function* () {
+          const moved = yield* findMoved(url, headers['host']);
+          if (moved) {
+            return HttpServerResponse.redirect(moved, {
+              status: 301,
+              headers: { 'cache-control': 'public, max-age=3600' },
+            });
+          }
+          const drawn = yield* Effect.tryPromise(() =>
+            draw(source as IncomingMessage | Request),
+          );
+          const answer = drawn
+            ? HttpServerResponse.fromWeb(drawn)
+            : NOTHING_HERE;
+          const isPersonal = cookies[SESSION_COOKIE] !== undefined;
+          return withDefaults(
+            answer,
+            pageHeaders(isPersonal || answer.status >= 400),
+          );
+        });
         const smaller = smallerFileFor(url);
         const picked = smaller
           ? file.pipe(
@@ -111,9 +132,10 @@ const withDefaults = (
 /**
  * A page is the same for every visitor and every device, so a proxy may keep it
  * for a minute. Who is signed in and which language somebody chose are cookies.
+ * What went wrong for one of them may work for the next.
  */
-const pageHeaders = (isPersonal: boolean) => ({
-  'cache-control': isPersonal
+const pageHeaders = (isForOne: boolean) => ({
+  'cache-control': isForOne
     ? 'private, no-store'
     : 'public, max-age=0, s-maxage=60, stale-while-revalidate=600',
   vary: 'Cookie',
