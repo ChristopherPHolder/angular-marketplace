@@ -94,7 +94,7 @@ export class CheckoutPage {
   private readonly delivery = computed(() =>
     deliveryWish(this.flow.answers(), this.isSent),
   );
-  protected readonly bag = this.store.contents();
+  protected readonly bag = this.store.contents(this.delivery);
   protected readonly offer = this.checkout.offer(
     () => this.offerId() || undefined,
   );

@@ -1,4 +1,5 @@
 import { AttributeValues, rowsIn } from '@marketplace/core/catalog/util';
+import { Money, percentageOf } from '@marketplace/toolkit/money';
 
 /** What it costs to get it to one part of the world, and how long that takes. */
 export interface RegionTerms {
@@ -8,7 +9,10 @@ export interface RegionTerms {
   readonly shipping: number;
   readonly fromDays: number;
   readonly toDays: number;
-  /** A price of its own there. The price of the listing when left out. */
+  /**
+   * A price of its own there. The price of the listing when left out, and
+   * always at home.
+   */
   readonly amount?: number;
 }
 
@@ -41,6 +45,22 @@ export function regionOf(from: string, to: string): string {
   if (!from || !to || from === to) return 'home';
   if (NEIGHBOURS[from]?.includes(to)) return 'neighbours';
   return Object.hasOwn(NEIGHBOURS, to) ? 'europe' : 'world';
+}
+
+/**
+ * What somebody in that region pays. The seller only says what one costs there,
+ * so a version or a dozen gets dearer or cheaper by the same share.
+ *
+ * @param usual the price of the listing
+ * @param price of what somebody chose, if that is another one
+ */
+export function priceInRegion(
+  terms: Pick<RegionTerms, 'region' | 'amount'> | undefined,
+  usual: Money,
+  price = usual,
+): Money {
+  if (!terms?.amount || terms.region === 'home' || !usual.amount) return price;
+  return percentageOf(price, (100 * terms.amount) / usual.amount);
 }
 
 const FREE_FROM = 'ships-free-from';

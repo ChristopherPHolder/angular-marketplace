@@ -3,12 +3,15 @@ import { MarketStore } from '@marketplace/core/configuration/util';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { sendsThings } from '@marketplace/core/selling/util';
 import { Icon } from '@marketplace/design-system/icon';
+import { Money } from '@marketplace/toolkit/money';
 import {
   Listing,
   REGIONS,
+  RegionTerms,
   deliveryCosts,
   freeFromIn,
   isSentTo,
+  priceInRegion,
   regionsIn,
 } from '@marketplace/entities/listing/model';
 
@@ -46,17 +49,26 @@ import {
           <summary>{{ 'Where it is sent' | text }}</summary>
           <dl>
             @for (region of regions(); track region.label) {
-              <dt>{{ region.label | text }}</dt>
+              <dt>
+                {{ region.label | text }}
+                @if (region.price; as price) {
+                  <small>{{
+                    'Costs {price} there' | text: { price: price | money }
+                  }}</small>
+                }
+              </dt>
               <dd>
                 @if (region.shipping) {
                   {{ money(region.shipping) | money }}
                 } @else {
                   {{ 'Free' | text }}
                 }
-                <small>{{
+              </dd>
+              <dd class="days">
+                {{
                   'There in {from} to {to} days'
                     | text: { from: region.fromDays, to: region.toDays }
-                }}</small>
+                }}
               </dd>
             }
           </dl>
@@ -104,8 +116,9 @@ import {
     }
     dl {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: var(--space) calc(var(--space) * 4);
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: baseline;
+      gap: calc(var(--space) * 1.5) calc(var(--space) * 3);
       padding-block: var(--space);
     }
     dd {
@@ -113,8 +126,12 @@ import {
       text-align: end;
     }
     small {
-      margin-inline-start: calc(var(--space) * 2);
+      display: block;
+    }
+    small,
+    .days {
       color: var(--color-text-muted);
+      font-size: 0.8125rem;
     }
   `,
 })
@@ -123,6 +140,11 @@ export class ListingDelivery {
 
   readonly listing = input.required<Listing>();
   readonly quantity = input(1);
+  /**
+   * What the seller asks for one, whatever version of it this is. Without it,
+   * nothing is said about a price of its own somewhere else.
+   */
+  readonly usual = input<Money>();
 
   protected readonly isSent = computed(() =>
     sendsThings(this.configuration().selling?.checkout),
@@ -142,9 +164,16 @@ export class ListingDelivery {
     const terms = regionsIn(this.listing().attributes);
     return REGIONS.flatMap(({ region, label }) => {
       const found = terms.find((one) => one.region === region);
-      return found ? [{ ...found, label }] : [];
+      return found ? [{ ...found, label, price: this.priceIn(found) }] : [];
     });
   });
+
+  private priceIn(terms: RegionTerms): Money | undefined {
+    const [{ price }, usual] = [this.listing(), this.usual()];
+    if (!usual) return undefined;
+    const there = priceInRegion(terms, usual, price);
+    return there.amount === price.amount ? undefined : there;
+  }
 
   protected money(amount: number) {
     return { amount, currency: this.listing().price.currency };

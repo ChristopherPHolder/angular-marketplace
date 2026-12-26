@@ -1,6 +1,12 @@
 import type { Money } from '@marketplace/toolkit/money';
 import type { Listing } from './listing';
-import { RegionTerms, freeFromIn, regionOf, regionsIn } from './ships-to';
+import {
+  RegionTerms,
+  freeFromIn,
+  priceInRegion,
+  regionOf,
+  regionsIn,
+} from './ships-to';
 
 /** What somebody pays a seller who didn't say what sending costs. */
 const USUAL: Readonly<Record<string, number>> = { parcel: 5.9, freight: 49 };
@@ -46,6 +52,16 @@ export const isSentTo = (
   !isCarried(wish) ||
   !regionsIn(listing.attributes).length ||
   Boolean(termsFor(listing, wish.country));
+
+/** What one of it costs where it goes. Whoever picks it up pays the usual price. */
+export const priceThere = (
+  listing: SentLine['listing'],
+  wish: DeliveryWish,
+  price = listing.price,
+): Money =>
+  isCarried(wish)
+    ? priceInRegion(termsFor(listing, wish.country), listing.price, price)
+    : price;
 
 /**
  * What it costs to send what somebody buys from one seller. It is one parcel,

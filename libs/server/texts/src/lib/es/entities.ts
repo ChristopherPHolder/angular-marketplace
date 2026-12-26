@@ -4,6 +4,7 @@ import { Words } from '../words';
 export const entities: Words = {
   comments: 'comentarios',
   Featured: 'Destacado',
+  'Costs {price} there': 'Allí cuesta {price}',
   'Delivery {price}': 'Envío {price}',
   'Free from an order of {amount}': 'Gratis en pedidos desde {amount}',
   'It is too long for a comment': 'Es demasiado largo para un comentario',

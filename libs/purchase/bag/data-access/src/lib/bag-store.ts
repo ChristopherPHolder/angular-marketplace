@@ -15,7 +15,7 @@ import {
 import { Notifications } from '@marketplace/core/notifications/util';
 import { BrowserStorage } from '@marketplace/core/storage/util';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
-import { Listing } from '@marketplace/entities/listing/model';
+import { DeliveryWish, Listing } from '@marketplace/entities/listing/model';
 import {
   BagLine,
   bagItems,
@@ -65,14 +65,21 @@ export class BagStore {
     });
   }
 
-  /** What is in it at today's prices, and what it comes to for whoever asks. */
-  contents() {
+  /**
+   * What is in it at today's prices, and what it comes to for whoever asks.
+   *
+   * @param wish where it goes, once somebody knows
+   */
+  contents(wish: () => DeliveryWish | undefined = () => undefined) {
     const listings = this.loader.many(() =>
       this.lines().map(({ listingId }) => listingId),
     );
     const items = computed(() =>
       listings.hasValue()
-        ? bagItems(this.lines(), listings.value() ?? [], this.terms())
+        ? bagItems(this.lines(), listings.value() ?? [], {
+            terms: this.terms(),
+            wish: wish(),
+          })
         : [],
     );
     return { listings, items, total: computed(() => bagTotal(items())) };

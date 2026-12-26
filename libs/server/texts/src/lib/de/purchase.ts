@@ -197,6 +197,7 @@ export const purchase: Words = {
     'Der Link in unserer E-Mail zu Ihrer Bestellung führt zu ihr. Wenn Sie ein Konto haben, melden Sie sich an, um Ihre Einkäufe zu sehen.',
   'The offers you made, and what came back.':
     'Ihre Preisvorschläge und was daraus wurde.',
+  'The price for this country': 'Der Preis für dieses Land',
   'The seller answers within two days. You only pay when they say yes.':
     'Der Verkäufer antwortet innerhalb von zwei Tagen. Sie zahlen nur, wenn er zusagt.',
   'The seller doesn’t send this to your country':
