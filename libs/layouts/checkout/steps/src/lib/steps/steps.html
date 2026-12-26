@@ -25,7 +25,11 @@
       variant="ghost"
       [attr.popovertarget]="orderSheet.id()"
     >
-      {{ 'Show my order' | text }} <ds-icon name="chevron-up" [size]="20" />
+      {{ 'Show my order' | text }}
+      @if (summary.brief; as brief) {
+        <span>{{ brief }}</span>
+      }
+      <ds-icon name="chevron-up" [size]="20" />
     </button>
     <aside
       #orderSheet="dsPhoneSheet"

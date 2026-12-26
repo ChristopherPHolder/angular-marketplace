@@ -148,6 +148,8 @@ export interface ReportPage {
 export interface OwnPage extends AnyPage {
   readonly page: 'own';
   readonly needsId?: boolean;
+  /** Somebody finishes something here, such as paying: nothing around it leads away. */
+  readonly isCalm?: boolean;
   readonly load: () => Promise<Type<unknown>>;
 }
 

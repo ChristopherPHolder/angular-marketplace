@@ -5,7 +5,7 @@
     {{ market().name }}
   }
 </a>
-@if (choices().search !== false) {
+@if (canSearch()) {
   <form
     class="search"
     role="search"
@@ -33,7 +33,7 @@
   </form>
 }
 <div class="tools">
-  @if (choices().search !== false) {
+  @if (canSearch()) {
     <button
       #opener
       type="button"
@@ -55,16 +55,18 @@
       />
     }
   }
-  <mkt-account-menu
-    [signUp]="choices().signUp === true"
-    (signOut)="signOut.run()"
-  />
-  @if (choices().action; as action) {
-    <a dsButton class="action" [coreMarketLink]="action.path"
-      >{{ action.label | text }} <ds-icon name="plus" [size]="18"
-    /></a>
-  }
-  @if (choices().profiles) {
-    <mkt-social-links />
+  @if (!isCalm()) {
+    <mkt-account-menu
+      [signUp]="choices().signUp === true"
+      (signOut)="signOut.run()"
+    />
+    @if (choices().action; as action) {
+      <a dsButton class="action" [coreMarketLink]="action.path"
+        >{{ action.label | text }} <ds-icon name="plus" [size]="18"
+      /></a>
+    }
+    @if (choices().profiles) {
+      <mkt-social-links />
+    }
   }
 </div>

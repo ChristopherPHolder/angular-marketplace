@@ -17,5 +17,7 @@ export type SlotUse = 'always' | 'last' | 'default' | 'alone';
 export class Slot {
   readonly coreSlot = input.required<string>();
   readonly use = input<SlotUse>('always');
+  /** What it comes down to, for where it is folded away: `€40`. */
+  readonly brief = input<string>();
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }

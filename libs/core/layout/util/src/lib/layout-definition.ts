@@ -38,6 +38,11 @@ export interface LayoutSlot {
    * `core-titled` around it, so the title isn't there twice.
    */
   readonly isSingle?: boolean;
+  /**
+   * What it comes down to, such as `€40` for an order. A template that folds it
+   * away says so on the button that opens it.
+   */
+  readonly brief?: string;
 }
 
 /**

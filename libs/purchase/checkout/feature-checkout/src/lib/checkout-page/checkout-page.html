@@ -78,13 +78,14 @@
   <ng-template coreSlot="main" use="last">
     <core-form-flow [flow]="flow" submitLabel="Pay now" (sent)="pay()" />
   </ng-template>
-  <ng-template coreSlot="summary">
+  <ng-template coreSlot="summary" [brief]="total() | money">
     @if (offer.error() ?? bid.error() ?? bag.listings.error(); as error) {
       <core-load-failure [error]="error" (retry)="reload()" />
     } @else if (lines().length) {
       <purchase-checkout-lines
         [lines]="lines()"
         [deliveries]="deliveries()"
+        [total]="total()"
         [isBag]="!isAgreed()"
         (removed)="store.remove($event)"
       />

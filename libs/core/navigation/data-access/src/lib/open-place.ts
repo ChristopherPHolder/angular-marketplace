@@ -28,6 +28,12 @@ export class OpenPlace {
   });
   readonly area = computed(() => this.segments().at(0));
   readonly path = computed(() => this.segments().slice(0, 2).join('/'));
+  /** Somebody finishes something there, so what is around it steps back. */
+  readonly isCalm = computed(() => {
+    let route = this.route().root;
+    while (route.firstChild) route = route.firstChild;
+    return route.data['isCalm'] === true;
+  });
   /** What the domain itself has. Its routes know that, so there is no list to keep. */
   readonly pages = computed((): readonly OpenPage[] => {
     let route: ActivatedRouteSnapshot | null = this.route().root;

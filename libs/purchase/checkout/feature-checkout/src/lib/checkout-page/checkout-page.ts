@@ -6,7 +6,7 @@ import { LoadFailure } from '@marketplace/core/errors/ui';
 import { injectFormFlow } from '@marketplace/core/forms/data-access';
 import { FormFlowView } from '@marketplace/core/forms/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { asksFor, checkoutFor } from '@marketplace/core/selling/util';
 import { describePage } from '@marketplace/core/seo/data-access';
@@ -18,6 +18,7 @@ import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { isSentTo } from '@marketplace/entities/listing/model';
 import { Order } from '@marketplace/entities/order/model';
+import { sumMoney } from '@marketplace/toolkit/money';
 import { BagStore } from '@marketplace/purchase/bag/data-access';
 import { deliveriesOf } from '@marketplace/purchase/bag/util';
 import { CheckoutStore } from '@marketplace/purchase/checkout/data-access';
@@ -53,6 +54,7 @@ const REASONS = [409, 422];
     LoadFailure,
     LoadingState,
     MarketLink,
+    MoneyPipe,
     PageHeading,
     PageLayout,
     Slot,
@@ -150,6 +152,13 @@ export class CheckoutPage {
         )
       : undefined,
   );
+  protected readonly total = computed(() => {
+    const sums = [
+      ...this.lines().map(({ sum }) => sum),
+      ...(this.deliveries() ?? []).map(({ price }) => price),
+    ];
+    return sums.length ? sumMoney(sums, sums[0].currency) : undefined;
+  });
   protected readonly isEmpty = computed(
     () =>
       !this.isAgreed() &&
