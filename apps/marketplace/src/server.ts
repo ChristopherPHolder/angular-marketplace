@@ -20,7 +20,8 @@ import {
   References,
   Runtime,
 } from 'effect';
-import { HttpRouter } from 'effect/http';
+import { FetchHttpClient, HttpRouter } from 'effect/http';
+import { Otlp, OtlpSerialization } from 'effect/observability';
 import { markets } from '@marketplace/server/markets';
 import { KeptData } from '@marketplace/server/storage';
 import {
@@ -31,11 +32,12 @@ import { listen, marketplace, routerConfig } from './server/create-server';
 import { Environment, environment } from './server/environment';
 import { chooseMarkets, withOwnAccounts } from './server/markets/own-markets';
 import { plannedSources } from './server/markets/planned-sources';
+import type { PageContext } from './server/own-address';
 
 const angularApp = new AngularNodeAppEngine();
 
 /** Everything this server answers, the way its environment wants it. */
-const app = ({ isDemo, admin, ...settings }: Environment) =>
+const app = ({ isDemo, admin, ownAddress, ...settings }: Environment) =>
   Layer.unwrap(
     Effect.gen(function* () {
       const storage = yield* KeptData;
@@ -69,7 +71,8 @@ const app = ({ isDemo, admin, ...settings }: Environment) =>
         isLively: settings.isLively,
         pages: {
           files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),
-          draw: (request) => angularApp.handle(request),
+          draw: (request) =>
+            angularApp.handle(request, { ownAddress } satisfies PageContext),
         },
       });
     }),
@@ -81,10 +84,19 @@ const app = ({ isDemo, admin, ...settings }: Environment) =>
     ),
   );
 
-const logs = ({ logLevel }: Environment) =>
-  Layer.mergeAll(
-    Logger.layer([Logger.consoleJson]),
-    Layer.succeed(References.MinimumLogLevel, logLevel),
+/**
+ * What the server says about its work: a line of JSON for whatever goes wrong,
+ * and traces, metrics and logs for an OpenTelemetry collector if there is one.
+ */
+const telemetry = ({ logLevel }: Environment) =>
+  Otlp.layerFromConfig({ resource: { serviceName: 'marketplace' } }).pipe(
+    Layer.provide([OtlpSerialization.layerJson, FetchHttpClient.layer]),
+    Layer.provideMerge(
+      Layer.mergeAll(
+        Logger.layer([Logger.consoleJson]),
+        Layer.succeed(References.MinimumLogLevel, logLevel),
+      ),
+    ),
   );
 
 /** Answers on its port until somebody stops it. */
@@ -92,14 +104,13 @@ const server = Layer.unwrap(
   Effect.gen(function* () {
     const settings = yield* environment;
     const { port, host } = settings;
-    // Where a page asks for its data while the server draws it.
     const self = ['0.0.0.0', '::'].includes(host) ? '127.0.0.1' : host;
-    process.env['INTERNAL_ORIGIN'] ??= `http://${self}:${port}`;
+    const { ownAddress = `http://${self}:${port}` } = settings;
     return Layer.effectDiscard(
       Console.log(`Server listening on http://localhost:${port}`),
     ).pipe(
-      Layer.provide(listen(app(settings), settings)),
-      Layer.provide(logs(settings)),
+      Layer.provide(listen(app({ ...settings, ownAddress }), settings)),
+      Layer.provide(telemetry(settings)),
     );
   }),
 );
@@ -130,7 +141,7 @@ class Answers extends Context.Service<
         Effect.flatMap((answer) =>
           NodeHttpServer.makeHandler(answer, { scope }),
         ),
-        Effect.provide(logs(settings)),
+        Effect.provide(telemetry(settings)),
       );
     }),
   ).pipe(Layer.provide(NodeHttpServer.layerHttpServices));

@@ -1,4 +1,4 @@
-import { Effect } from 'effect';
+import { DateTime, Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   Conflict,
@@ -26,7 +26,6 @@ import {
 import {
   DemoConnection,
   demoSource,
-  rightNow,
 } from '@marketplace/sources/demo/connection';
 import { randomId, readableCode } from '@marketplace/toolkit/ids';
 import type { Money } from '@marketplace/toolkit/money';
@@ -178,8 +177,8 @@ export function createDemoTicketSource(
       buyerId,
       minutes = HOLD_MINUTES,
     }) {
-      const now = yield* rightNow;
-      const time = new Date(now);
+      const time = yield* DateTime.nowAsDate;
+      const now = time.toISOString();
       const opened = hall.open(eventId);
       if (!opened) return yield* hall.missing(eventId);
       const { event, plan } = opened;
@@ -239,8 +238,8 @@ export function createDemoTicketSource(
       holdCode,
       { buyerId, holderNames = [], channel, desk, paidWith } = {},
     ) {
-      const now = yield* rightNow;
-      const time = new Date(now);
+      const time = yield* DateTime.nowAsDate;
+      const now = time.toISOString();
       const held = heldBy(holdCode);
       if (!held.length || held.some((one) => !isPlaceTaken(one, time))) {
         return yield* new Conflict({

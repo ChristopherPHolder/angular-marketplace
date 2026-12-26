@@ -55,6 +55,8 @@ jobs:
           - name: Plan and code agree
             run: npm run libraries
             then: git diff --exit-code
+          - name: Effect's own rules
+            run: npm run effect
     steps:
       # The build had up to 12.7 GB of the 16 GB, so this is room to grow.
       - name: More swap

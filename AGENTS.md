@@ -8,6 +8,8 @@ Before writing any Effect code, first read `node_modules/effect/AGENTS.md`
 If you need to learn more about particular Effect apis and concepts that the
 guide doesn't cover, search through the source code in `node_modules/effect/src`.
 
+Afterwards run `npm run effect`, which checks Effect's own rules.
+
 Only the server uses it: `libs/server`, `libs/sources` and
 `apps/marketplace/src/server`. How we use it is in
 [decision 33](docs/decisions/0033-effect.md). Code for the browser may import

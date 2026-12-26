@@ -45,6 +45,8 @@ export async function serveAll<
   services: Layer.Layer<Services, E, HttpServices | Wanted>,
 ): Promise<TestServer<Services | Own>> {
   const runtime = ManagedRuntime.make(
+    // Its parts are types nobody knows yet, so nothing could tell what is left.
+    // @effect-diagnostics-next-line unsafeEffectTypeAssertion:off
     Layer.mergeAll(routes, unknownAddresses).pipe(
       Layer.provideMerge(services),
       Layer.provideMerge(HttpServer.layerServices),

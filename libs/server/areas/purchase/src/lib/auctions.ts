@@ -1,4 +1,4 @@
-import { Clock, Effect, Layer } from 'effect';
+import { DateTime, Effect, Layer } from 'effect';
 import { Bid, BID_KIND, highestBid } from '@marketplace/entities/bid/model';
 import { Listing, isAuctionRunning } from '@marketplace/entities/listing/model';
 import { Conflict } from '@marketplace/server/http';
@@ -23,7 +23,7 @@ export const endAuctions = Effect.fn('endAuctions')(function* (
 ) {
   const { modules } = yield* market.configuration;
   if (!modules.includes('purchase/auctions')) return;
-  const now = new Date(yield* Clock.currentTimeMillis);
+  const now = yield* DateTime.nowAsDate;
   const lots = (yield* market.data.all('listing', {
     filters: { status: 'live', saleMode: 'auction' },
   })) as unknown as readonly Listing[];
@@ -105,7 +105,7 @@ const checkBid = Effect.fnUntraced(function* (
   const [found] = yield* data.find('listing', [String(changes['listingId'])]);
   const lot = found as unknown as Listing | undefined;
   if (lot?.saleMode !== 'auction') return;
-  if (!isAuctionRunning(lot, new Date(yield* Clock.currentTimeMillis))) {
+  if (!isAuctionRunning(lot, yield* DateTime.nowAsDate)) {
     return yield* new Conflict({ message: 'This auction is over' });
   }
   if (by.sellerId === lot.sellerId) {

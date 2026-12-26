@@ -1,4 +1,4 @@
-import { Clock, Effect, SynchronizedRef } from 'effect';
+import { Clock, DateTime, Effect, SynchronizedRef } from 'effect';
 import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { Conflict, Invalid, NotFound } from '@marketplace/server/http';
 import { Records } from '@marketplace/toolkit/storage';
@@ -239,7 +239,12 @@ export const makeMarketVersions = Effect.fnUntraced(function* (
           if (!(Date.parse(at) > now)) {
             return yield* new Invalid({ message: 'This moment is over' });
           }
-          const plan = { at: new Date(at).toISOString(), note, by, sections };
+          const plan = {
+            at: DateTime.formatIso(DateTime.makeUnsafe(at)),
+            note,
+            by,
+            sections,
+          };
           const planned = { plan, changes: state.changes };
           return [plan, { ...state, planned }] as const;
         }),

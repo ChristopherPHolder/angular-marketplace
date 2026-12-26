@@ -1,4 +1,4 @@
-import { Clock, Context, Effect } from 'effect';
+import { Clock, Context, DateTime, Duration, Effect } from 'effect';
 import {
   BY_WORKFLOW,
   FlowStep,
@@ -163,11 +163,11 @@ export function workflowWalk({
       const asking = yield* items.change(run, { status: 'waiting' });
       return yield* afterAnswer(asking, workflow, step);
     }
-    const now = yield* Clock.currentTimeMillis;
-    const end = now + hoursToWait(step.settings) * HOUR;
+    const wait = Duration.hours(hoursToWait(step.settings));
+    const end = DateTime.addDuration(yield* DateTime.now, wait);
     return yield* items.change(run, {
       status: 'waiting',
-      resumeAt: new Date(end).toISOString(),
+      resumeAt: DateTime.formatIso(end),
     });
   });
 

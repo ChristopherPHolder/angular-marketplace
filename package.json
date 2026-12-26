@@ -6,6 +6,7 @@
   "scripts": {
     "map": "node tools/map/write-docs.mjs",
     "libraries": "node tools/libraries/sync.mjs",
+    "effect": "node tools/effect/check.mjs",
     "duplicates": "node tools/duplicates/index.mjs",
     "audit": "node tools/audit/index.mjs",
     "new-market": "node tools/new-market/index.mjs"
@@ -27,6 +28,7 @@
   "devDependencies": {
     "@angular/compiler-cli": "~22.3.0",
     "@angular/language-service": "~22.3.0",
+    "@effect/language-service": "^0.87.5",
     "@effect/vitest": "^4.2.2",
     "@eslint/js": "^10.0.0",
     "@nx/eslint": "24.1.1",

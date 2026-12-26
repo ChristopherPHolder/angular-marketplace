@@ -77,6 +77,16 @@ describe('entityRoutes', () => {
     expect(await listingsFor(await server.signedIn('ben'))).toBe(2);
   });
 
+  it('asks once for all sellers of a list', async () => {
+    const others = { ...sneaker, id: 'demo:3', sellerId: 'demo:boots' };
+    const server = await setup({ listing: [sneaker, others], seller: [] });
+    const find = vi.spyOn(server.source('demo', 'seller'), 'find');
+
+    await server.visitor().get(`${MARKET}/listings`);
+
+    expect(find.mock.calls).toEqual([[['kicks', 'boots']]]);
+  });
+
   it('refuses what the market doesn’t sell, but not somebody’s draft', async () => {
     const server = await setup({ listing });
     const { versions } = await server.market();
