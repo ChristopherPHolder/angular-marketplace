@@ -426,7 +426,7 @@
         {
           "name": "checkout",
           "purpose": "From a full bag to a paid order.",
-          "pages": ["checkout", "guest order", "confirmation"],
+          "pages": ["checkout", "pay an order", "guest order", "confirmation"],
           "widgets": ["order summary", "express checkout"],
           "uses": ["payments", "taxes"]
         },

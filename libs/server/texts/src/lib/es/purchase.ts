@@ -112,6 +112,7 @@ export const purchase: Words = {
   'Open an account': 'Abrir una cuenta',
   'Open an order to see this': 'Abre un pedido para ver esto',
   'Pay a deposit': 'Pagar una señal',
+  'Pay an order': 'Pagar un pedido',
   'Pay as a guest': 'Pagar como invitado',
   'Pay in parts': 'Pagar a plazos',
   'Pay it back': 'Devolver el dinero',
@@ -169,6 +170,8 @@ export const purchase: Words = {
   'Ten percent off your first order': 'Un diez por ciento en tu primer pedido',
   'Thank you. Here you see how far your order is.':
     'Gracias. Aquí ves cómo va tu pedido.',
+  'Thank you. The seller has your money and starts right away.':
+    'Gracias. Quien vende tiene tu dinero y empieza enseguida.',
   'Thank you. We sent the confirmation to your e-mail address.':
     'Gracias. Hemos enviado la confirmación a tu correo.',
   'Thank you. Your order is in, and the seller knows.':
@@ -216,10 +219,13 @@ export const purchase: Words = {
   'This is paid already': 'Esto ya está pagado',
   'This is sold out': 'Esto está agotado',
   'This market has no such payment': 'Aquí no se puede pagar así',
+  'This market takes bank transfers only. Your order waits until the money is here.':
+    'Este mercado solo acepta transferencias. Tu pedido espera hasta que llegue el dinero.',
   'This one has no end': 'Esta no tiene final',
   'This one is sold in another way': 'Este se vende de otra forma',
   'This one isn’t sold at an auction': 'Este no se vende en subasta',
   'A few short steps, and it is yours.': 'Unos pocos pasos y es suyo.',
+  'This order can’t be paid any more': 'Este pedido ya no se puede pagar',
   'Time to bid': 'Tiempo para pujar',
   'Two percent on top': 'Un dos por ciento más',
   'Type it in at the checkout. What is left stays on the card.':
@@ -303,7 +309,6 @@ export const purchase: Words = {
   'Your offer': 'Tu oferta',
   'Your offer is on its way. The seller has two days to answer.':
     'Tu oferta va de camino. El vendedor tiene dos días para responder.',
-  'Your order is in. Thank you!': 'Tu pedido ha llegado. ¡Gracias!',
   'a month': 'al mes',
   'each time': 'cada vez',
   orders: 'pedidos',

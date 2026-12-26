@@ -5,6 +5,8 @@ import { bidMother } from '@marketplace/entities/bid/testing';
 import { Listing } from '@marketplace/entities/listing/model';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { offerMother } from '@marketplace/entities/offer/testing';
+import { orderMother } from '@marketplace/entities/order/testing';
+import { paymentMother } from '@marketplace/entities/payment/testing';
 import { beforeChanges } from '@marketplace/server/plugins';
 import { createPluginServer } from '@marketplace/server/testing';
 import { Layer } from 'effect';
@@ -77,6 +79,41 @@ describe('the checkout', () => {
     const [order] = await all('order');
     expect(order['status']).toBeUndefined();
     expect(await all('payment')).toMatchObject([{ status: 'pending' }]);
+  });
+
+  it('pays an order that waited, once and only for its buyer', async () => {
+    const orders = [
+      { id: 'demo:8', buyerId: 'demo:ada', status: 'placed' as const },
+      { id: 'demo:9', buyerId: 'demo:ada', status: 'cancelled' as const },
+      { id: 'demo:10', buyerId: 'demo:ben', status: 'placed' as const },
+    ].map((order) => orderMother.build(order));
+    const waiting = paymentMother.build({
+      id: 'demo:p1',
+      orderId: 'demo:8',
+      payerId: 'demo:ada',
+      status: 'pending',
+      method: 'bank-transfer',
+    });
+    const { payOrder, all } = await openShop([], 'ada', {
+      order: orders,
+      payment: [waiting],
+    });
+    const statusOf = async (orderId: string, method = 'card') =>
+      (await payOrder({ orderId, method })).statusCode;
+
+    expect(await statusOf('demo:8', 'bank-transfer')).toBe(422);
+    expect(await statusOf('demo:8')).toBe(200);
+    expect(await statusOf('demo:8')).toBe(409);
+    expect(await statusOf('demo:9')).toBe(409);
+    expect(await statusOf('demo:10')).toBe(409);
+    expect(await all('order')).toMatchObject([
+      { status: 'paid' },
+      { status: 'cancelled' },
+      { status: 'placed' },
+    ]);
+    expect(await all('payment')).toMatchObject([
+      { id: 'demo:p1', status: 'paid', method: 'card', methodText: 'Card' },
+    ]);
   });
 
   it('uses an address again, and keeps a new one', async () => {
@@ -307,6 +344,7 @@ describe('the checkout', () => {
           lines,
           ...wish,
         }),
+      payOrder: (wish: object) => client.post('/order-payments', wish),
       payAsGuest: (wish: object = {}) =>
         visitor.post('/guest-checkout', {
           ...WISH,

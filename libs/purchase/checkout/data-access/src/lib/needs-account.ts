@@ -4,7 +4,7 @@ import { MarketStore } from '@marketplace/core/configuration/util';
 import { sellsToGuests } from '@marketplace/purchase/checkout/util';
 
 /** What the checkout can be about, instead of the bag. Each belongs to somebody. */
-const SOMEBODYS = ['offerId', 'bidId', 'orderId'];
+const SOMEBODYS = ['offerId', 'bidId'];
 
 /** For the page that is being opened: guests pay what is in their bag, where the market lets them. */
 export function needsAccount(): boolean {

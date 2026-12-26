@@ -25,6 +25,7 @@ import {
   CheckoutWish,
   GuestAnswer,
   GuestWish,
+  OrderPaymentWish,
 } from '@marketplace/purchase/checkout/util';
 import { PaymentsStore } from '@marketplace/purchase/payments/data-access';
 
@@ -39,9 +40,9 @@ export class CheckoutStore extends KindStore<Order, OrderDraft> {
   protected override readonly leavesTracesIn = [inject(PaymentsStore)];
   protected override readonly tells = [
     {
-      on: 'send',
+      on: 'paid',
       topic: 'order.placed',
-      text: 'Your order is in. Thank you!',
+      text: 'Thank you. The seller has your money and starts right away.',
       tone: 'success',
     },
   ] as const;
@@ -68,6 +69,18 @@ export class CheckoutStore extends KindStore<Order, OrderDraft> {
     );
     this.refresh();
     return orders;
+  }
+
+  /** One that waited for its money. */
+  async payOrder(wish: OrderPaymentWish): Promise<Order> {
+    const paid = await this.api.post<Order>(
+      `${this.inMarket()}/areas/purchase/order-payments`,
+      wish,
+    );
+    this.loader.remember([paid]);
+    this.tell('paid', paid);
+    this.refresh();
+    return paid;
   }
 
   /** Without an account. What comes back with the orders is the way back to them. */

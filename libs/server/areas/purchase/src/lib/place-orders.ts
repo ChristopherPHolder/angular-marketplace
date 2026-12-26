@@ -10,7 +10,6 @@ import type {
   OrderDraft,
   OrderLine,
 } from '@marketplace/entities/order/model';
-import { PAYMENT_METHOD_OPTIONS } from '@marketplace/entities/payment/model';
 import {
   BagItem,
   BagLine,
@@ -24,6 +23,7 @@ import {
   CheckoutWish,
   GuestWish,
   isPaidAtOnce,
+  labelOf,
   sellsToGuests,
 } from '@marketplace/purchase/checkout/util';
 import { Conflict, Invalid, NotSignedIn } from '@marketplace/server/http';
@@ -139,7 +139,7 @@ const checkWay = Effect.fnUntraced(function* (
   buyer: { readonly isGuest: boolean },
 ) {
   const ways = paymentsFor(selling?.checkout ?? {}, buyer);
-  if (!ways.some(({ value }) => value === nameOf(method))) {
+  if (!ways.some(({ value }) => value === labelOf(method))) {
     return yield* new Invalid({ message: 'This market has no such payment' });
   }
   if (['parcel', 'freight'].includes(deliveryMode) && !address) {
@@ -286,7 +286,7 @@ const order = Effect.fnUntraced(function* (
       purpose: 'order',
       amount: placed.total,
       method,
-      methodText: nameOf(method),
+      methodText: labelOf(method),
       status: isPaid ? 'paid' : 'pending',
     },
     buyer,
@@ -326,6 +326,3 @@ function toLine({
     ...(picture && { picture }),
   };
 }
-
-const nameOf = (method: CheckoutWish['method']) =>
-  PAYMENT_METHOD_OPTIONS.find(({ value }) => value === method)?.label;

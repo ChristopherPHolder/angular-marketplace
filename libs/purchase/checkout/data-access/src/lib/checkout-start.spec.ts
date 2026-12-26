@@ -4,7 +4,10 @@ import { provideMarket } from '@marketplace/core/configuration/testing';
 import { checkoutStart } from './checkout-start';
 
 describe('checkoutStart', () => {
-  it('opens the page about what was pressed', async () => {
+  it.each([
+    [{ listingId: 'demo:4' }, '/wheels/purchase/checkout?listingId=demo:4'],
+    [{ orderId: 'demo:8' }, '/wheels/purchase/checkout/pay-an-order/demo:8'],
+  ])('opens the page about %o', async (params, expected) => {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels' }),
@@ -12,12 +15,8 @@ describe('checkoutStart', () => {
       ],
     });
 
-    await TestBed.runInInjectionContext(() =>
-      checkoutStart({ listingId: 'demo:4' }),
-    );
+    await TestBed.runInInjectionContext(() => checkoutStart(params));
 
-    expect(TestBed.inject(Router).url).toBe(
-      '/wheels/purchase/checkout?listingId=demo:4',
-    );
+    expect(TestBed.inject(Router).url).toBe(expected);
   });
 });
