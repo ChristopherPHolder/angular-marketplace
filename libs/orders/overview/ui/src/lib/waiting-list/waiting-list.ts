@@ -1,7 +1,9 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { DatePipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { Button } from '@marketplace/design-system/button';
 import { Icon, IconName } from '@marketplace/design-system/icon';
+import { Image } from '@marketplace/design-system/image';
 import { WaitingKind, WaitingTask } from '@marketplace/orders/overview/util';
 
 interface Look {
@@ -26,30 +28,71 @@ const LOOKS: Readonly<Record<WaitingKind, Look>> = {
   'pick-up': { icon: 'store', name: 'Pick it up', tone: 'primary' },
 };
 
+/** Nobody does more than this at once, and there is more on the page. */
+const FEW = 4;
+
 /** What stands still until somebody does something, each a way there. */
 @Component({
   selector: 'orders-waiting-list',
-  imports: [DatePipe, Icon, MarketLink, TextPipe],
+  imports: [Button, DatePipe, Icon, Image, MarketLink, TextPipe],
   template: `<ul>
-    @for (task of tasks(); track task.id) {
-      @let look = looks[task.kind];
-      <li>
-        <a [coreMarketLink]="task.path" [marketLinkParams]="task.params">
-          <span class="sign" [attr.data-tone]="look.tone">
-            <ds-icon [name]="look.icon" />
-          </span>
-          <span class="words">
-            <strong>{{ look.name | text }}</strong>
-            <span>{{ task.about }}</span>
-            @if (task.until; as until) {
-              <small>{{ 'Until {day}' | text: { day: (until | date) } }}</small>
+      @for (task of shown(); track task.id) {
+        @let look = looks[task.kind];
+        <li>
+          <a [coreMarketLink]="task.path" [marketLinkParams]="task.params">
+            <span class="sign" [attr.data-tone]="look.tone">
+              <ds-icon [name]="look.icon" />
+            </span>
+            <span class="words">
+              <strong>{{ look.name | text }}</strong>
+              <span>{{ task.about }}</span>
+              @if (task.detail || task.until) {
+                <small>
+                  @if (task.detail) {
+                    <span>{{ task.detail }}</span>
+                  }
+                  @if (task.until; as until) {
+                    @if (isOver(until)) {
+                      <span class="late">{{
+                        'Late since {day}' | text: { day: (until | date) }
+                      }}</span>
+                    } @else {
+                      <span>{{
+                        'Until {day}' | text: { day: (until | date) }
+                      }}</span>
+                    }
+                  }
+                </small>
+              }
+            </span>
+            @if (task.picture; as picture) {
+              <ds-image
+                ratio="1"
+                alt=""
+                [src]="picture.src"
+                [fit]="picture.isCutOut ? 'contain' : 'cover'"
+              />
             }
-          </span>
-          <ds-icon name="chevron-right" />
-        </a>
-      </li>
-    }
-  </ul>`,
+            <ds-icon name="chevron-right" />
+          </a>
+        </li>
+      }
+    </ul>
+    @if (tasks().length > few) {
+      <button
+        type="button"
+        dsButton
+        variant="ghost"
+        size="small"
+        [attr.aria-expanded]="isOpen()"
+        (click)="isOpen.set(!isOpen())"
+      >
+        {{
+          (isOpen() ? 'Show less' : 'Show {count} more')
+            | text: { count: tasks().length - few }
+        }}
+      </button>
+    }`,
   styles: `
     ul {
       margin: 0;
@@ -61,7 +104,7 @@ const LOOKS: Readonly<Record<WaitingKind, Look>> = {
     }
     a {
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: auto 1fr auto auto;
       align-items: center;
       gap: calc(var(--space) * 3);
       min-block-size: 44px;
@@ -97,10 +140,36 @@ const LOOKS: Readonly<Record<WaitingKind, Look>> = {
     small {
       color: var(--color-text-muted);
     }
+    small {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: calc(var(--space) * 3);
+    }
+    .late {
+      color: var(--color-danger);
+    }
+    ds-image {
+      inline-size: 3rem;
+    }
+    a > ds-icon {
+      grid-column: 4;
+    }
+    button {
+      margin-block-start: calc(var(--space) * 2);
+    }
   `,
 })
 export class WaitingList {
   readonly tasks = input.required<readonly WaitingTask[]>();
 
   protected readonly looks = LOOKS;
+  protected readonly few = FEW;
+  protected readonly isOpen = signal(false);
+  protected readonly shown = computed(() =>
+    this.isOpen() ? this.tasks() : this.tasks().slice(0, FEW),
+  );
+
+  protected isOver(until: string): boolean {
+    return Date.parse(until) < Date.now();
+  }
 }

@@ -111,7 +111,7 @@ core-section:has(core-widget-host > [hidden]):not(
     --menu-direction: row;
   }
 
-  .mkt-menu[data-when-wide='rail'] {
+  .mkt-menu:is([data-when-wide='column'], [data-when-wide='rail']) {
     --menu-direction: column;
   }
 }

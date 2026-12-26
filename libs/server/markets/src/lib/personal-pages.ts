@@ -14,7 +14,7 @@ export const PERSONAL_PAGES: Readonly<
   'orders/overview/my-purchases': {
     main: ['orders/overview/spending-summary'],
   },
-  'orders/history/orders': { header: ['orders/overview/waiting-for-you'] },
+  'orders/history/orders': {},
   'orders/claims/claims': {},
   'orders/invoices/invoices': {},
   'orders/refunds/refunds': {},

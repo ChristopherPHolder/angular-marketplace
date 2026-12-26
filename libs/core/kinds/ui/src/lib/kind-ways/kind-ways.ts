@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { Kind, Thing, waysToSeeMany } from '@marketplace/core/kinds/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { FadingEdges } from '@marketplace/design-system/scroll-area';
 import { KindBoard } from '../kind-board/kind-board';
 import { KindBreakdown } from '../kind-breakdown/kind-breakdown';
 import { KindBulk, Moved } from '../kind-bulk/kind-bulk';
@@ -24,6 +25,7 @@ import { KindWall } from '../kind-wall/kind-wall';
 @Component({
   selector: 'core-kind-ways',
   imports: [
+    FadingEdges,
     KindBoard,
     KindBreakdown,
     KindBulk,
