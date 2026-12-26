@@ -24,6 +24,7 @@ import {
   CheckoutAnswer,
   CheckoutWish,
   GuestAnswer,
+  GuestOrdersAnswer,
   GuestWish,
   OrderPaymentWish,
 } from '@marketplace/purchase/checkout/util';
@@ -94,17 +95,28 @@ export class CheckoutStore extends KindStore<Order, OrderDraft> {
   /** What belongs to such a key. */
   guestOrders(
     key: () => string | undefined,
-  ): ResourceRef<readonly Order[] | undefined> {
+  ): ResourceRef<GuestOrdersAnswer | undefined> {
     return resource({
       id: `${untracked(() => this.inMarket())}:guest-orders:${untracked(key)}`,
       params: key,
-      loader: async ({ params }) => {
-        const { orders } = await this.api.get<CheckoutAnswer>(
-          `${this.inMarket()}/areas/purchase/guest-orders/${encodeURIComponent(params)}`,
-        );
-        return orders;
-      },
+      loader: ({ params }) =>
+        this.api.get<GuestOrdersAnswer>(this.guestOrdersAt(params)),
     });
+  }
+
+  /** From now on they are with everything else this person bought. */
+  async claimGuestOrders(key: string): Promise<GuestOrdersAnswer> {
+    const answer = await this.api.post<GuestOrdersAnswer>(
+      `${this.guestOrdersAt(key)}/owner`,
+      {},
+    );
+    this.loader.remember(answer.orders);
+    this.refresh();
+    return answer;
+  }
+
+  private guestOrdersAt(key: string): string {
+    return `${this.inMarket()}/areas/purchase/guest-orders/${encodeURIComponent(key)}`;
   }
 
   addresses(

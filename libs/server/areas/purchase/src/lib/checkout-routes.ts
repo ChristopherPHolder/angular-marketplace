@@ -13,6 +13,7 @@ import { PAYMENT_METHOD_OPTIONS } from '@marketplace/entities/payment/model';
 import type {
   CheckoutAnswer,
   GuestAnswer,
+  GuestOrdersAnswer,
   GuestWish,
 } from '@marketplace/purchase/checkout/util';
 import {
@@ -35,6 +36,7 @@ import {
 } from '@marketplace/server/plugins';
 import {
   Access,
+  CurrentVisitor,
   FromVisitor,
   signedIn,
   whenSignedIn,
@@ -113,9 +115,14 @@ const CheckoutApi = HttpApi.make('checkout').add(
       // Whoever has the key was given it.
       HttpApiEndpoint.get('guestOrders', '/guest-orders/:key', {
         params: { ...inMarket, key: textUpTo(100) },
-        success: answerOf<CheckoutAnswer>(),
+        success: answerOf<GuestOrdersAnswer>(),
         error: refusals,
       }),
+      HttpApiEndpoint.post('claimGuestOrders', '/guest-orders/:key/owner', {
+        params: { ...inMarket, key: textUpTo(100) },
+        success: answerOf<GuestOrdersAnswer>(),
+        error: refusals,
+      }).annotate(Access, whenSignedIn),
     )
     .prefix(areaPath('purchase'))
     .middleware(InAreaMarket)
@@ -175,7 +182,19 @@ const handlers = HttpApiBuilder.group(
         'guestOrders',
         Effect.fnUntraced(function* ({ params }) {
           const guests = yield* guestsOf(yield* CurrentAreaMarket);
-          return { orders: yield* guests.find(params.key) };
+          return yield* guests.find(params.key, yield* CurrentVisitor);
+        }),
+      )
+      .handle(
+        'claimGuestOrders',
+        Effect.fnUntraced(function* ({ params }) {
+          const owner = yield* signedIn;
+          const market = yield* CurrentAreaMarket;
+          const turn = yield* turnIn(market);
+          const guests = yield* guestsOf(market);
+          return yield* turn.withPermit(
+            Effect.uninterruptible(guests.claim(params.key, owner)),
+          );
         }),
       );
   }),

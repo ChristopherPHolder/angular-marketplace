@@ -74,6 +74,12 @@ export interface GuestAnswer extends CheckoutAnswer {
   readonly key: string;
 }
 
+/** What belongs to such a key. */
+export interface GuestOrdersAnswer extends CheckoutAnswer {
+  /** They are in the account of whoever asks. */
+  readonly isYours: boolean;
+}
+
 /** A market that doesn't say anything sells to guests. */
 export const sellsToGuests = ({ guests = true }: CheckoutRules = {}): boolean =>
   guests;

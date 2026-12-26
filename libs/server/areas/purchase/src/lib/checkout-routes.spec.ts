@@ -280,8 +280,29 @@ describe('the checkout', () => {
     expect(await all('address')).toMatchObject([{ userId: guest.id }]);
     expect(told).toContainEqual({ to: guest.id, topic: 'order.placed' });
     const look = (key: string) => visitor.get(`/guest-orders/${key}`);
-    expect((await look(key)).json()).toEqual({ orders });
+    expect((await look(key)).json()).toEqual({ orders, isYours: false });
     expect((await look('demo:new-1')).statusCode).toBe(404);
+  });
+
+  it('puts the order of a guest into an account, once', async () => {
+    const { payAsGuest, visitor, as, all } = await openShop();
+    const { key } = (await payAsGuest()).json();
+    const at = `/guest-orders/${key}`;
+    const take = (who: 'ada' | 'ben') => as(who).post(`${at}/owner`, {});
+
+    expect((await visitor.post(`${at}/owner`, {})).statusCode).toBe(401);
+    expect((await take('ada')).json()).toMatchObject({
+      isYours: true,
+      orders: [{ buyerId: 'demo:ada' }],
+    });
+
+    expect(await all('payment')).toMatchObject([{ payerId: 'demo:ada' }]);
+    expect(await all('address')).toMatchObject([{ userId: 'demo:ada' }]);
+    expect(await all('user')).toMatchObject([{ status: 'closed' }]);
+    expect((await take('ada')).statusCode).toBe(200);
+    expect((await take('ben')).statusCode).toBe(404);
+    expect((await visitor.get(at)).statusCode).toBe(401);
+    expect((await as('ada').get(at)).json()).toMatchObject({ isYours: true });
   });
 
   it('makes nobody a guest while there is nothing to sell', async () => {
@@ -336,6 +357,7 @@ describe('the checkout', () => {
     const lines = [{ listingId: 'demo:lamp', quantity: 1 }];
     return {
       visitor,
+      as: server.signedIn,
       told: server.told,
       all: (kind: string) => server.run(server.data.all(kind)),
       pay: (wish: object = {}) =>

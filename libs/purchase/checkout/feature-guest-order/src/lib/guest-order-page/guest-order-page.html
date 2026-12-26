@@ -1,14 +1,60 @@
 <core-page-layout page="purchase/checkout/guest-order">
   <ng-template coreSlot="main">
-    @if (orders.hasValue()) {
+    @if (answer.hasValue()) {
+      @let shown = answer.value();
+
       <core-page-heading [heading]="heading()" />
-      <p class="hint">
-        {{
-          'Only somebody with the address of this page can see it. Keep it, and look here whenever you want to know how far things are.'
-            | text
-        }}
-      </p>
-      @for (order of orders.value(); track order.id) {
+      @if (shown.isYours) {
+        <ds-alert tone="success">{{
+          'This is in your account now, with everything else you bought.' | text
+        }}</ds-alert>
+      } @else {
+        <p class="hint">
+          {{
+            'Only somebody with the address of this page can see it. Keep it, and look here whenever you want to know how far things are.'
+              | text
+          }}
+        </p>
+        <aside>
+          <div>
+            <h2>{{ 'Keep it in your account' | text }}</h2>
+            <p>
+              {{
+                'Then you can write to the seller, send something back and find the invoice.'
+                  | text
+              }}
+            </p>
+          </div>
+          @if (isSignedIn()) {
+            <button
+              dsButton
+              type="button"
+              [loading]="claiming.isBusy()"
+              (click)="claim()"
+            >
+              {{ 'Put it in my account' | text }}
+            </button>
+          } @else {
+            <a
+              dsButton
+              coreMarketLink="register"
+              [marketLinkParams]="{ returnTo: address }"
+              >{{ 'Open an account' | text }}</a
+            >
+            <a
+              dsButton
+              variant="ghost"
+              coreMarketLink="sign-in"
+              [marketLinkParams]="{ returnTo: address }"
+              >{{ 'Sign in' | text }}</a
+            >
+          }
+        </aside>
+        @if (claiming.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+      }
+      @for (order of shown.orders; track order.id) {
         <article>
           <header>
             <h2>{{ 'Order {number}' | text: { number: order.number } }}</h2>
@@ -47,14 +93,28 @@
             </section>
             <entity-order-sums [order]="order" />
           </div>
+          @if (shown.isYours) {
+            <a
+              dsButton
+              variant="secondary"
+              [coreMarketLink]="'orders/history/order/' + order.id"
+              >{{ 'See the order' | text }}</a
+            >
+          }
         </article>
       }
-      <p class="hint">
-        {{ 'With an account, you see what you buy next in one place.' | text }}
-        <a dsLink coreMarketLink="register">{{ 'Open an account' | text }}</a>
-      </p>
-    } @else if (orders.error()) {
-      <core-load-failure [error]="orders.error()" (retry)="orders.reload()" />
+    } @else if (isInAccount()) {
+      <ds-empty-state [heading]="'This is in your account' | text" [level]="1">
+        <p>{{ 'Sign in to see how far it is.' | text }}</p>
+        <a
+          dsButton
+          coreMarketLink="sign-in"
+          [marketLinkParams]="{ returnTo: address }"
+          >{{ 'Sign in' | text }}</a
+        >
+      </ds-empty-state>
+    } @else if (answer.error()) {
+      <core-load-failure [error]="answer.error()" (retry)="answer.reload()" />
     } @else if (!key()) {
       <ds-empty-state [heading]="'Which order is it?' | text" [level]="1">
         <p>
