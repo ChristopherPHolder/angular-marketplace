@@ -8,25 +8,13 @@ export type ConversationRecord = Omit<
   'startedByName' | 'withName' | 'listingName' | 'lastMessageAt'
 >;
 
-const SAID = [
-  'Hello! Is it still available?',
-  'Yes, it is. Would you like to see it?',
-  'Friday after five would be perfect.',
-  'Great, see you then. It is the green door.',
-  'Thank you, I am looking forward to it.',
-];
-
 /** Conversations on the first day, the same ones every time the server starts. */
 export function makeConversations(
   demo: DemoStart,
   chance: Chance,
 ): readonly ConversationRecord[] {
-  return demo.world.conversations.map(({ id, name: subject }, index) => {
-    // The seller and the buyer people sign in as know each other best.
-    const listing =
-      index % 4
-        ? chance.pick(demo.world.listings)
-        : demo.world.listings[index % 180];
+  return demo.world.conversations.map((conversation) => {
+    const { id, name: subject, listing } = conversation;
     const sellerUser =
       demo.world.sellers.find((seller) => seller.id === listing.sellerId)
         ?.userId ?? 'demo:2';
@@ -40,14 +28,16 @@ export function makeConversations(
     const withId = kind === 'support' ? 'demo:3' : sellerUser;
     const startedById = somebody === withId ? 'demo:1' : somebody;
     const days = chance.mostlyLow(0.05, 20);
-    const length = chance.between(1, SAID.length);
-    const messages = SAID.slice(0, length).map((text, step) => ({
-      id: String(step + 1),
-      authorId: step % 2 ? withId : startedById,
-      authorName: demo.nameOf('user', step % 2 ? withId : startedById),
-      text,
-      sentAt: demo.at(-days - (length - 1 - step) * 0.2),
-    }));
+    const length = chance.between(1, conversation.messages.length);
+    const messages = conversation.messages
+      .slice(0, length)
+      .map((text, step) => ({
+        id: String(step + 1),
+        authorId: step % 2 ? withId : startedById,
+        authorName: demo.nameOf('user', step % 2 ? withId : startedById),
+        text,
+        sentAt: demo.at(-days - (length - 1 - step) * 0.2),
+      }));
     return {
       id,
       subject,

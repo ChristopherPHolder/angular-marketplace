@@ -2,6 +2,7 @@ import { attribute } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
 import { BROWSING, COMPANY, MEMBERS, RUNNING, SELLING } from './module-groups';
 import {
+  ASK_THE_SELLER,
   DETAILS,
   HOW_IT_WORKS,
   LANDING,
@@ -49,6 +50,7 @@ export const handrail: MarketDefinition = {
       'listing/location',
       'purchase/reservations',
       'purchase/contracts',
+      'communication/messages',
     ],
     catalog: {
       service: {
@@ -118,7 +120,13 @@ export const handrail: MarketDefinition = {
       [DETAILS]: {
         template: 'sticky-summary',
         slots: {
-          summary: [section('stack', ['listing/details/key-facts'])],
+          summary: [
+            section('stack', [
+              'listing/details/key-facts',
+              'listing/sellers/seller-card',
+              ASK_THE_SELLER,
+            ]),
+          ],
           main: [
             section('stack', [
               'listing/details/description',
@@ -141,6 +149,5 @@ export const handrail: MarketDefinition = {
     review: [{ use: 'review-provider' }],
     question: [{ use: 'review-provider' }],
     case: [{ use: 'support-tool' }],
-    conversation: [{ use: 'support-tool' }],
   },
 };

@@ -1,4 +1,5 @@
 import type { Book } from '@marketplace/sources/made-up/stand-in';
+import { reviewAbout } from '@marketplace/sources/made-up/world';
 
 import { optional } from '@marketplace/sources/made-up/stand-in';
 import { toTen, toAddress } from './formats';
@@ -35,27 +36,6 @@ export type ProviderReviewInput = Omit<
   | 'submitted_at'
 >;
 
-/** Few stars and kind words would look made up. */
-const SAID: readonly (readonly (readonly [title: string, text: string])[])[] = [
-  [
-    ['Not what I expected', 'The pictures were nicer than the real thing.'],
-    ['Took too long', 'Three weeks, and nobody answered.'],
-  ],
-  [
-    [
-      'Good, with one catch',
-      'A small scratch nobody mentioned, but we found a fair solution.',
-    ],
-    ['Does what it should', 'Nothing special, and nothing wrong with it.'],
-  ],
-  [
-    [
-      'Exactly as described',
-      'Quick answers, careful packing and no surprises.',
-    ],
-    ['Better than expected', 'I would buy here again without thinking twice.'],
-  ],
-];
 /** What is there on the first day. */
 export function firstReviews({
   world,
@@ -63,11 +43,8 @@ export function firstReviews({
   at,
 }: Book): readonly ProviderReview[] {
   return Array.from({ length: 140 }, (_, index) => index).map((_, index) => {
-    const { listing, stars } = {
-      listing: chance.pick(world.listings),
-      stars: 5 - Math.floor(chance.mostlyLow(0, 5)),
-    };
-    const [title, text] = chance.pick(SAID[stars < 3 ? 0 : stars < 5 ? 1 : 2]);
+    const listing = chance.pick(world.listings);
+    const said = reviewAbout(listing, world.language, chance);
     const authorId = world.somebody(chance).id;
     const listingId = listing.id;
     const sellerId = listing.sellerId;
@@ -79,9 +56,9 @@ export function firstReviews({
         unlisted: 1,
         refused: 1,
       }),
-      score: toTen(stars),
-      headline: title,
-      body: text,
+      score: toTen(said.stars),
+      headline: said.title,
+      body: said.text,
       reviewer_ref: authorId,
       reviewer_name: world.nameOf('user', authorId) ?? '',
       product_ref: listingId,
@@ -92,7 +69,7 @@ export function firstReviews({
       verified_purchase: chance.happens(0.6),
       helpful_votes: chance.between(0, 60),
       merchant_reply: optional(
-        chance.happens(0.3) ? 'Thank you for telling us.' : undefined,
+        chance.happens(0.3) ? said.answer : undefined,
         (it) => it,
       ),
       submitted_at: at(-chance.mostlyLow(0, 500)),

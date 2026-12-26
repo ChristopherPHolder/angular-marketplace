@@ -4,6 +4,8 @@ import { Words } from '../words';
 export const communication: Words = {
   Dismiss: 'Verwerfen',
   'Report a listing': 'Angebot melden',
+  'Do you bring the material?': 'Bringen Sie das Material mit?',
+  'How soon could you begin?': 'Wann könnten Sie anfangen?',
   'Report a person': 'Person melden',
   'Report this listing': 'Dieses Angebot melden',
   'Say it': 'Sagen Sie es',
@@ -21,6 +23,7 @@ export const communication: Words = {
   'It knows your orders and our rules. A person takes over whenever you say so.':
     'Er kennt Ihre Bestellungen und unsere Regeln. Auf Ihren Wunsch übernimmt jederzeit eine Person.',
   'Try this': 'Probieren Sie es so',
+  'What would it cost, roughly?': 'Was würde es ungefähr kosten?',
   '“Where is my parcel?” or “I want to send something back.”':
     '„Wo ist mein Paket?“ oder „Ich möchte etwas zurückschicken.“',
   'A person reads it, and answers within a day.':

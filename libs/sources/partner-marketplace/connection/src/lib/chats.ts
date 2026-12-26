@@ -40,7 +40,7 @@ export function firstChats({
   at,
 }: Book): readonly PartnerChat[] {
   return world.conversations.map((conversation, index) => {
-    const listing = chance.pick(world.listings);
+    const { listing } = conversation;
     const owner =
       world.sellers.find(({ id }) => id === listing.sellerId)?.userId ??
       'demo:2';
@@ -60,10 +60,8 @@ export function firstChats({
       adId: listingId ? `a${ownNumber(listingId)}` : null,
       adHeadline: listingId ? (world.nameOf('listing', listingId) ?? '') : null,
       chatType: chance.weighted({ private: 1 }),
-      lines: [
-        'Hello! Is it still available?',
-        'Yes, it is. Would you like to see it?',
-      ]
+      lines: conversation.messages
+        .slice(0, 2)
         .map((text, step) => ({
           id: String(step + 1),
           authorId: step ? owner : asking,

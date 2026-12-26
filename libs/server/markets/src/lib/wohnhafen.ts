@@ -2,6 +2,7 @@ import { attribute } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
 import { BROWSING, COMPANY, MEMBERS, RUNNING, SELLING } from './module-groups';
 import {
+  ASK_THE_SELLER,
   BECAUSE_YOU_LOOKED,
   DETAILS,
   HOW_IT_WORKS,
@@ -53,6 +54,7 @@ export const wohnhafen: MarketDefinition = {
       'search/map-search',
       'listing/location',
       'listing/viewings',
+      'communication/messages',
       'listing/pricing',
     ],
     catalog: {
@@ -241,7 +243,10 @@ export const wohnhafen: MarketDefinition = {
               'columns',
               [
                 section('stack', ['listing/viewings/viewing-slots']),
-                section('stack', ['listing/sellers/seller-card']),
+                section('stack', [
+                  'listing/sellers/seller-card',
+                  ASK_THE_SELLER,
+                ]),
               ],
               { onPhone: 'first' },
             ),
