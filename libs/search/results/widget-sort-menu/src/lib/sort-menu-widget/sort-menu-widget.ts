@@ -57,7 +57,7 @@ const LOOKS: readonly { readonly look: ResultLook; readonly label: string }[] =
           }
         </select>
       </label>
-      <core-save-search smallOnPhones [search]="search.asked()" />
+      <core-save-search smallWhenNarrow [search]="search.asked()" />
       @if (options.looks) {
         <div class="looks" role="group" [attr.aria-label]="'Show as' | text">
           @for (one of looks; track one.look) {
@@ -98,9 +98,11 @@ const LOOKS: readonly { readonly look: ResultLook; readonly label: string }[] =
       display: block;
     }
     label {
-      display: inline-flex;
+      display: flex;
+      flex: 0 1 20rem;
       align-items: center;
       gap: calc(var(--space) * 2);
+      min-inline-size: 0;
     }
     .row,
     .looks {
@@ -122,6 +124,23 @@ const LOOKS: readonly { readonly look: ResultLook; readonly label: string }[] =
     label span {
       flex: none;
       color: var(--color-text-muted);
+    }
+    @container (width < 30rem) {
+      .row {
+        flex-wrap: nowrap;
+        gap: calc(var(--space) * 2);
+      }
+    }
+    /* The order says what it is by itself. The label stays for who listens. */
+    @container (width < 17rem) {
+      label span {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
     }
   `,
 })

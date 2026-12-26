@@ -15,8 +15,9 @@
 
 .top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: calc(var(--space) * 4);
+  gap: calc(var(--space) * 2) calc(var(--space) * 4);
   padding: calc(var(--space) * 2) calc(var(--space) * 4) calc(var(--space) * 3);
 }
 
@@ -24,12 +25,13 @@
   display: contents;
 }
 
+// What is inside can ask how high it may be.
 .map {
-  display: grid;
+  container-type: size;
 }
 
 .summary {
-  flex: 1;
+  flex: 1 1 14rem;
   min-inline-size: 0;
 }
 
@@ -39,6 +41,13 @@ footer {
 }
 
 @media (width < 48rem) {
+  .order {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .summary:has(~ .order) {
+    flex-basis: 100%;
+  }
   :host {
     --pulled: 50%;
     display: flex;
@@ -58,6 +67,7 @@ footer {
     order: -2;
     min-block-size: 0;
     margin-block-end: calc(var(--space) * -6);
+    --map-covered: calc(var(--space) * 6);
   }
   .list {
     z-index: 1;
@@ -100,6 +110,9 @@ footer {
 }
 
 @media (width >= 48rem) {
+  .order {
+    flex: 0 1 12rem;
+  }
   :host {
     display: flex;
     align-items: flex-start;

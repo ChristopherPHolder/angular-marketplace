@@ -30,14 +30,23 @@ footer {
     flex-wrap: wrap;
   }
   .side,
+  .order,
   .group {
     display: block;
-    flex: 1;
+    flex: 1 1 0;
+    min-inline-size: 0;
     position: sticky;
     inset-block-start: var(--frame-top, 0px);
     z-index: 2;
     padding: calc(var(--space) * 2) calc(var(--space) * 4);
     background: var(--color-background);
+  }
+  .side:has(+ .order) {
+    flex: none;
+    padding-inline-end: var(--space);
+  }
+  .side + .order {
+    padding-inline-start: var(--space);
   }
   .results {
     display: contents;
@@ -80,19 +89,37 @@ footer {
     gap: calc(var(--space) * 4) calc(var(--space) * 8);
   }
   .body {
-    display: flex;
-    align-items: flex-start;
+    display: grid;
+    grid-template: auto 1fr / auto minmax(0, 1fr);
+    align-items: start;
   }
   :host([data-side='end']) .body {
-    flex-direction: row-reverse;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .order,
+  .results {
+    grid-column: 2;
+  }
+  :host([data-side='end']) :is(.order, .results) {
+    grid-column: 1;
+  }
+  .order {
+    grid-row: 1;
+    justify-self: end;
+    inline-size: 20rem;
+    margin-block-end: calc(var(--space) * 4);
+  }
+  .results {
+    grid-row: 2;
   }
   .side {
+    grid-area: 1 / 1 / span 2;
     position: sticky;
     inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 4));
-    flex: 0 0 auto;
     margin-inline-end: calc(var(--space) * 8);
   }
   :host([data-side='end']) .side {
+    grid-column: 2;
     margin-inline: calc(var(--space) * 8) 0;
   }
   .filters {
@@ -124,10 +151,6 @@ footer {
   }
   :host(.folded) .filters {
     display: none;
-  }
-  .results {
-    flex: 1;
-    min-inline-size: 0;
   }
   .map .content {
     block-size: 220px;

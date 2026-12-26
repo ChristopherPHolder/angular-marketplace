@@ -5,6 +5,11 @@
         <ng-container [ngTemplateOutlet]="summary.content" />
       </section>
     }
+    @if (slots()['order']; as order) {
+      <div class="order">
+        <ng-container [ngTemplateOutlet]="order.content" />
+      </div>
+    }
     @if (slots()['filters']; as filters) {
       <div [coreOnly]="filters.only">
         <button

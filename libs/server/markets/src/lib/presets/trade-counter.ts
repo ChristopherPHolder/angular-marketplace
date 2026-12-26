@@ -38,12 +38,8 @@ export const tradeCounter: Preset = {
       [RESULTS]: {
         template: 'table',
         slots: {
-          summary: [
-            section('stack', [
-              'search/filters/active-filters',
-              'search/results/sort-menu',
-            ]),
-          ],
+          summary: [section('stack', ['search/filters/active-filters'])],
+          order: [section('stack', ['search/results/sort-menu'])],
           filters: [section('stack', ['search/filters/quick-filters'])],
           main: [
             section('stack', [

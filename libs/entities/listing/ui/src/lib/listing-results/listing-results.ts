@@ -45,6 +45,7 @@ const ORDERS: readonly ListOrder[] = [
   styles: `
     :host {
       display: block;
+      container-type: inline-size;
     }
   `,
 })

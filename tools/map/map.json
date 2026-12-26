@@ -144,7 +144,7 @@
           "designs": {
             "result list": ["rows", "detailed rows", "table"],
             "result grid": ["small tiles", "large tiles", "masonry"],
-            "result map": ["split", "full screen"],
+            "result map": ["split", "full screen", "beside a list"],
             "result gallery": ["swipe deck", "wall"],
             "result calendar": ["month", "agenda"]
           }

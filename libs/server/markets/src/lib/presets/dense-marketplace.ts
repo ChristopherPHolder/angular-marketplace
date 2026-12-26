@@ -46,14 +46,11 @@ export const denseMarketplace: Preset = {
           summary: [
             section(
               'stack',
-              [
-                'search/filters/quick-filters',
-                'search/filters/active-filters',
-                'search/results/sort-menu',
-              ],
+              ['search/filters/quick-filters', 'search/filters/active-filters'],
               { gap: 'small' },
             ),
           ],
+          order: [section('stack', ['search/results/sort-menu'])],
           filters: [
             section('stack', [
               'search/filters/price-histogram',

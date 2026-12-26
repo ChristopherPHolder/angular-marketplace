@@ -28,6 +28,11 @@
     </section>
   </div>
 }
+@if (slots()['order']; as order) {
+  <div class="order">
+    <ng-container [ngTemplateOutlet]="order.content" />
+  </div>
+}
 <div class="body">
   @if (slots()['main']; as main) {
     <section class="table" tabindex="0" [attr.aria-label]="'Results' | text">

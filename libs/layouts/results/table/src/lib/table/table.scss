@@ -29,6 +29,7 @@
 .table {
   min-inline-size: 0;
   overflow: auto;
+  padding: calc(var(--space) * 4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
@@ -49,6 +50,10 @@ footer {
 }
 
 @media (width < 48rem) {
+  .order {
+    flex: 1;
+    min-inline-size: 0;
+  }
   .summary {
     flex: 1 0 100%;
   }
@@ -59,6 +64,10 @@ footer {
     flex: 1 0 100%;
     order: 1;
     max-inline-size: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
   }
   .map .content {
     block-size: 60dvh;

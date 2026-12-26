@@ -9,7 +9,7 @@
   (sortChange)="shown.sortBy($event)"
 >
   @if (canSave()) {
-    <core-save-search smallOnPhones [search]="shown.asked()" />
+    <core-save-search smallWhenNarrow [search]="shown.asked()" />
   }
 </core-list-toolbar>
 @if (shown.error()) {

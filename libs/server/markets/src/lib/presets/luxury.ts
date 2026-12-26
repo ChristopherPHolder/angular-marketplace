@@ -36,7 +36,7 @@ export const luxury: Preset = {
       [RESULTS]: {
         template: 'filters-on-top',
         slots: {
-          summary: [section('stack', ['search/results/sort-menu'])],
+          order: [section('stack', ['search/results/sort-menu'])],
           filters: [section('stack', ['search/filters/quick-filters'])],
           main: [
             section('stack', [
