@@ -1,5 +1,11 @@
 import { HttpInterceptorFn } from '@angular/common/http';
-import { REQUEST, inject } from '@angular/core';
+import { REQUEST, REQUEST_CONTEXT, inject } from '@angular/core';
+
+/** What the server says about itself with every page it wants. */
+export interface PageContext {
+  /** Without one, the address the visitor used has to do. */
+  readonly ownAddress: string | undefined;
+}
 
 /**
  * While it draws a page, the server asks its own API directly, not through the
@@ -7,7 +13,8 @@ import { REQUEST, inject } from '@angular/core';
  * container or behind a proxy. `server.ts` says where it listens.
  */
 export const askOwnServer: HttpInterceptorFn = (request, next) => {
-  const origin = process.env['INTERNAL_ORIGIN'];
+  const context: Partial<PageContext> | null = inject(REQUEST_CONTEXT);
+  const origin = context?.ownAddress;
   const visited = inject(REQUEST, { optional: true })?.url;
   if (!origin || !visited) return next(request);
   const wanted = new URL(request.url, visited);

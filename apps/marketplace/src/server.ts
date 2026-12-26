@@ -31,11 +31,12 @@ import { listen, marketplace, routerConfig } from './server/create-server';
 import { Environment, environment } from './server/environment';
 import { chooseMarkets, withOwnAccounts } from './server/markets/own-markets';
 import { plannedSources } from './server/markets/planned-sources';
+import type { PageContext } from './server/own-address';
 
 const angularApp = new AngularNodeAppEngine();
 
 /** Everything this server answers, the way its environment wants it. */
-const app = ({ isDemo, admin, ...settings }: Environment) =>
+const app = ({ isDemo, admin, ownAddress, ...settings }: Environment) =>
   Layer.unwrap(
     Effect.gen(function* () {
       const storage = yield* KeptData;
@@ -69,7 +70,8 @@ const app = ({ isDemo, admin, ...settings }: Environment) =>
         isLively: settings.isLively,
         pages: {
           files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),
-          draw: (request) => angularApp.handle(request),
+          draw: (request) =>
+            angularApp.handle(request, { ownAddress } satisfies PageContext),
         },
       });
     }),
@@ -92,13 +94,12 @@ const server = Layer.unwrap(
   Effect.gen(function* () {
     const settings = yield* environment;
     const { port, host } = settings;
-    // Where a page asks for its data while the server draws it.
     const self = ['0.0.0.0', '::'].includes(host) ? '127.0.0.1' : host;
-    process.env['INTERNAL_ORIGIN'] ??= `http://${self}:${port}`;
+    const { ownAddress = `http://${self}:${port}` } = settings;
     return Layer.effectDiscard(
       Console.log(`Server listening on http://localhost:${port}`),
     ).pipe(
-      Layer.provide(listen(app(settings), settings)),
+      Layer.provide(listen(app({ ...settings, ownAddress }), settings)),
       Layer.provide(logs(settings)),
     );
   }),

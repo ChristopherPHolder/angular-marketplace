@@ -629,7 +629,29 @@
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "plugins": [
+      {
+        "name": "@effect/language-service",
+        "effectFn": ["untraced"],
+        "diagnosticSeverity": {
+          "cryptoRandomUUIDInEffect": "warning",
+          "effectDoNotation": "warning",
+          "effectFnOpportunity": "warning",
+          "effectSucceedWithVoid": "warning",
+          "globalConsoleInEffect": "warning",
+          "globalDateInEffect": "warning",
+          "globalFetchInEffect": "warning",
+          "globalRandomInEffect": "warning",
+          "globalTimersInEffect": "warning",
+          "instanceOfSchema": "warning",
+          "nestedEffectGenYield": "warning",
+          "processEnvInEffect": "warning",
+          "serviceNotAsClass": "warning",
+          "unsafeEffectTypeAssertion": "warning"
+        }
+      }
+    ]
   },
   "exclude": ["node_modules", "tmp"],
   "angularCompilerOptions": {

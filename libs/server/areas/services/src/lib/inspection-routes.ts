@@ -1,4 +1,4 @@
-import { Clock, Effect, Layer, Schema, Semaphore } from 'effect';
+import { Clock, DateTime, Effect, Layer, Schema, Semaphore } from 'effect';
 import {
   HttpApi,
   HttpApiBuilder,
@@ -123,7 +123,9 @@ const handlers = HttpApiBuilder.group(
               total: { amount: plan.price, currency },
               ...inspectionTimes(
                 plan,
-                new Date(`${wish.day}T${wish.time}:00Z`),
+                DateTime.toDateUtc(
+                  DateTime.makeUnsafe(`${wish.day}T${wish.time}:00Z`),
+                ),
               ),
             },
             visitor,

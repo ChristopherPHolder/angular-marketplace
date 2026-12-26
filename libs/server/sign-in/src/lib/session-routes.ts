@@ -1,4 +1,4 @@
-import { Effect, Layer, Schema } from 'effect';
+import { DateTime, Effect, Layer, Schema } from 'effect';
 import {
   HttpApi,
   HttpApiBuilder,
@@ -122,7 +122,7 @@ const handlers = HttpApiBuilder.group(
             yield* door.guard(id, Effect.succeed(isRight));
             const until = yield* confirmedFromNow;
             yield* sessions.confirm(session, until);
-            return { until: new Date(until).toISOString() };
+            return { until: DateTime.formatIso(DateTime.makeUnsafe(until)) };
           }),
         )
     );

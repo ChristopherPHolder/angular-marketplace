@@ -112,6 +112,8 @@ export const environment = Config.all({
     ),
   }),
   trustProxy: Config.withDefault(trustProxy, false),
+  /** Where a page asks for its data while the server draws it. */
+  ownAddress: Config.withDefault(text('INTERNAL_ORIGIN'), undefined),
   /** The addresses of the markets to serve. All of them without one. */
   markets: Config.withDefault(names('MARKETS'), undefined),
   /** A folder with a JSON file for each market of your own. */

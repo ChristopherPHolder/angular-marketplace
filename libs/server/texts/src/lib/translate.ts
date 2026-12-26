@@ -42,7 +42,7 @@ export const translate = Effect.fn('translate')(function* (
         source.translation({ market, language }),
         () => undefined,
       )
-    : Effect.succeed(undefined);
+    : Effect.void;
   // What a market changes is in its own language. For others it has translations.
   const isOwn = about.language.startsWith(language);
   const translation: Translation = {

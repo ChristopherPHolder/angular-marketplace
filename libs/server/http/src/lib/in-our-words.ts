@@ -1,13 +1,7 @@
-import { Cause, Effect } from 'effect';
+import { Cause, Effect, Predicate } from 'effect';
 import { HttpServerError, HttpServerResponse } from 'effect/http';
 import { HttpApiError } from 'effect/http-api';
-import {
-  NotFound,
-  OUR_FAULT,
-  SourceUnavailable,
-  TooLarge,
-  Unreadable,
-} from './refusals';
+import { NotFound, OUR_FAULT, TooLarge, Unreadable } from './refusals';
 
 type Answer<E, R> = Effect.Effect<HttpServerResponse.HttpServerResponse, E, R>;
 
@@ -32,7 +26,9 @@ export const inOurWords = <E, R>(answer: Answer<E, R>): Answer<Worded<E>, R> =>
   answer.pipe(
     Effect.map(aboutItsKind),
     Effect.tapError((error) =>
-      error instanceof SourceUnavailable ? Effect.logError(error) : Effect.void,
+      Predicate.isTagged(error, 'SourceUnavailable')
+        ? Effect.logError(error)
+        : Effect.void,
     ),
     Effect.catch((error): Answer<Worded<E>, never> => {
       if (!HttpApiError.HttpApiSchemaError.is(error)) {

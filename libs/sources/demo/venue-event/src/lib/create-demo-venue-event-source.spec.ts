@@ -172,8 +172,9 @@ describe(createDemoVenueEventSource, () => {
   );
 });
 
+const firstDay = new Date('2026-03-09T12:00:00Z');
+
 const setup = Effect.fnUntraced(function* () {
-  const firstDay = new Date('2026-03-09T12:00:00Z');
   yield* TestClock.setTime(firstDay.getTime());
   const connection = createDemoConnection({ firstDay });
   return {
