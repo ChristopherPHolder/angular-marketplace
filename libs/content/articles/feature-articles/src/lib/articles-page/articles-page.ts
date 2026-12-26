@@ -11,6 +11,7 @@ import {
   ArticleStore,
 } from '@marketplace/content/articles/data-access';
 import { ArticleMarks } from '@marketplace/content/articles/ui';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
@@ -122,7 +123,9 @@ export class ArticlesPage {
     filters: ['status', 'kind', 'stage', 'topic', 'language'],
     pageSize: ARTICLES_ON_A_PAGE,
   });
-  protected readonly articles = this.store.list(this.address.request);
+  protected readonly articles = keepShowing(
+    this.store.list(this.address.request),
+  );
   private readonly topics = this.store.topics();
   private readonly shown = computed(() =>
     this.articles.hasValue() ? this.articles.value().items : [],

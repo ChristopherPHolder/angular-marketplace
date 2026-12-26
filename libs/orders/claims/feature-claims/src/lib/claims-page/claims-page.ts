@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -48,7 +49,9 @@ export class ClaimsPage {
     always: { status: 'decided,withdrawn' },
     pageSize: 10,
   });
-  protected readonly closed = this.store.list(this.address.request);
+  protected readonly closed = keepShowing(
+    this.store.list(this.address.request),
+  );
   protected readonly open = this.store.list(() => ({
     filters: {
       status: 'open,waiting-for-seller,waiting-for-buyer,escalated',

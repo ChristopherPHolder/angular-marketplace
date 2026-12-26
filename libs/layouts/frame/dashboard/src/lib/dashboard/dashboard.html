@@ -5,7 +5,7 @@
   <header><ng-container [ngTemplateOutlet]="header.content" /></header>
 }
 @if (slots()['navigation']; as navigation) {
-  <nav [attr.aria-label]="'Main menu' | text">
+  <nav data-stays [attr.aria-label]="'Main menu' | text">
     <ng-container [ngTemplateOutlet]="navigation.content" />
   </nav>
 }

@@ -4,6 +4,7 @@ import {
   MediaStore,
 } from '@marketplace/content/media/data-access';
 import { MediaTile } from '@marketplace/content/media/ui';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
@@ -77,7 +78,9 @@ export class MediaPage {
     filters: ['folder', 'kind', 'status', 'alt'],
     pageSize: FILES_ON_A_PAGE,
   });
-  protected readonly files = this.store.files(this.address.request);
+  protected readonly files = keepShowing(
+    this.store.files(this.address.request),
+  );
   private readonly folders = this.store.folders();
   protected readonly folderList = computed(() =>
     this.folders.hasValue() ? this.folders.value() : [],

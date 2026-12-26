@@ -32,7 +32,7 @@
           <core-media-image
             bare
             [interactionSharedPicture]="
-              $index === at() ? listing.id : undefined
+              $index === at() ? 'listing/' + listing.id : undefined
             "
             [picture]="picture"
             [priority]="$first"

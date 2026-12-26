@@ -25,10 +25,11 @@ dialog {
   background: var(--color-background);
   color: var(--color-text);
   box-shadow: var(--shadow);
-  translate: 0 40px;
+  scale: 0.9;
+  transform-origin: var(--opens-from, 50% 100%);
   opacity: 0;
   transition:
-    translate var(--motion),
+    scale var(--motion) var(--ease-out, ease-out),
     opacity var(--motion),
     overlay var(--motion) allow-discrete,
     display var(--motion) allow-discrete;
@@ -38,11 +39,11 @@ dialog {
   }
 
   &[open] {
-    translate: 0;
+    scale: 1;
     opacity: 1;
 
     @starting-style {
-      translate: 0 40px;
+      scale: 0.9;
       opacity: 0;
     }
   }

@@ -3,6 +3,10 @@ import { Kind, Thing, factsOf, fieldNamed } from '@marketplace/core/kinds/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { CardLink } from '@marketplace/design-system/card';
+import {
+  SharedPicture,
+  SharedTitle,
+} from '@marketplace/interactions/changing-page';
 import { KindLabel } from '../kind-label/kind-label';
 import { KindMark } from '../kind-mark/kind-mark';
 import { KindValuePipe } from '../kind-value-pipe';
@@ -18,6 +22,8 @@ import { KindValue } from '../kind-value/kind-value';
     KindValue,
     KindValuePipe,
     MarketLink,
+    SharedPicture,
+    SharedTitle,
     TextPipe,
   ],
   templateUrl: './kind-row.html',
@@ -32,6 +38,10 @@ export class KindRow<T extends Thing> {
   /** Only what it is and how much. */
   readonly brief = input(false, { transform: booleanAttribute });
 
+  /** Its picture and name grow into the page about it, where the market wants that. */
+  protected readonly shared = computed(
+    () => this.link() && `${this.kind().name}/${this.one().id}`,
+  );
   protected readonly subtitle = computed(() => {
     const field = fieldNamed(this.kind(), this.kind().look.subtitle);
     return field?.kind === 'choice' ? undefined : field;

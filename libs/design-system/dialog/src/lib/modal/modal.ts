@@ -72,12 +72,30 @@ export class Modal {
     this.cameFrom = this.element.ownerDocument.activeElement;
     if (typeof this.element.showModal === 'function') {
       this.element.showModal();
+      this.openFrom(this.cameFrom);
     } else {
       this.element.setAttribute('open', '');
       this.element.setAttribute('aria-modal', 'true');
       this.element.tabIndex = -1;
       this.element.focus();
     }
+  }
+
+  /**
+   * Tells the styles where on the dialog the button would be, so it can grow out
+   * of it: `transform-origin: var(--opens-from)`.
+   */
+  private openFrom(opener: Element | null): void {
+    const { body } = this.element.ownerDocument;
+    if (!opener || opener === body) {
+      this.element.style.removeProperty('--opens-from');
+      return;
+    }
+    const { left, top, width, height } = opener.getBoundingClientRect();
+    // Where it will be. What the browser measures now is on its way there.
+    const x = left + width / 2 - this.element.offsetLeft;
+    const y = top + height / 2 - this.element.offsetTop;
+    this.element.style.setProperty('--opens-from', `${x}px ${y}px`);
   }
 
   private hide(): void {

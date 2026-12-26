@@ -10,6 +10,7 @@ import {
   PlantRepositoryFake,
   plantMother,
 } from '@marketplace/core/kinds/testing';
+import { signIn, signOut } from '@marketplace/core/session/testing';
 import { Notifications } from '@marketplace/core/notifications/util';
 import { KindLoader } from './kind-loader';
 import { KindStore } from './kind-store';
@@ -67,6 +68,22 @@ describe(KindStore, () => {
     expect(list.isLoading()).toBe(true);
     expect(list.value()?.total).toBe(1);
     await expect.poll(() => list.value()?.total).toBe(2);
+  });
+
+  it('shows at once what a list knew about one, and only to the same person', async () => {
+    const { store, run } = setup([
+      plantMother.build({ id: 'demo:1', light: 'sun' }),
+    ]);
+    signIn();
+    const list = run(() => store.list());
+    await expect.poll(() => list.value()?.total).toBe(1);
+
+    const known = run(() => [store.one(() => 'demo:1'), store.list()] as const);
+    expect(known[0].value()?.id).toBe('demo:1');
+    expect(known[1].value()?.total).toBe(1);
+
+    signOut();
+    expect(run(() => store.list()).hasValue()).toBe(false);
   });
 
   it('waits for a request, and counts without loading them all', async () => {

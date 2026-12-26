@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import {
   PageHeading,
@@ -76,7 +77,9 @@ export class PromotionsPage {
     filters: ['status', 'kind'],
     pageSize: 12,
   });
-  protected readonly list = this.store.list(() => this.address.request());
+  protected readonly list = keepShowing(
+    this.store.list(() => this.address.request()),
+  );
   protected readonly running = this.store.list(() => ({
     filters: { status: 'active,planned,paused' },
     sort: 'startsAt',

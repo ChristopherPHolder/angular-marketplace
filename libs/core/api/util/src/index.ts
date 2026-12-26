@@ -1,6 +1,7 @@
 export * from './lib/api-client';
 export * from './lib/api-error';
 export * from './lib/data-source';
+export * from './lib/keep-showing';
 export * from './lib/reload-on';
 export * from './lib/remembered';
 export * from './lib/shared-loads';

@@ -8,6 +8,7 @@
         back="discovery/guides"
         backLabel="Guides and advice"
         [cover]="shown.cover"
+        [shared]="'guide/' + shown.id"
       >
         @if (shown.status !== 'published') {
           <core-kind-label [kind]="guideKind" state [one]="shown" />

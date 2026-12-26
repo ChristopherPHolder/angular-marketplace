@@ -2,7 +2,7 @@
   <button [dsSkipLink]="content">{{ 'Skip to content' | text }}</button>
 }
 @if (slots()['header'] || slots()['navigation'] || slots()['footer']) {
-  <div class="column">
+  <div data-stays class="column">
     <div class="top">
       @if (slots()['navigation'] || slots()['footer']) {
         <button

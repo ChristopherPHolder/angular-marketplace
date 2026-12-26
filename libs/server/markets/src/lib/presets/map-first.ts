@@ -83,7 +83,7 @@ export const mapFirst: Preset = {
       'applying-filters': 'with-a-result-count',
       'moving-a-carousel': 'arrows',
       'appearing-on-screen': 'nothing',
-      'changing-page': 'fade',
+      'changing-page': 'picture-grows-into-the-next-page',
       searching: 'as-you-type',
       scrolling: 'normal',
       waiting: 'skeleton',

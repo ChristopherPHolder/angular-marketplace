@@ -14,6 +14,7 @@
         [heading]="collection()?.name"
         [text]="collection()?.description"
         [picture]="collection()?.cover"
+        [shared]="'collection/' + id()"
       >
         @if (collection(); as collection) {
           <dl>

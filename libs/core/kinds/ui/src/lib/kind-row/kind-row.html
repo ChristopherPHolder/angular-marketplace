@@ -1,7 +1,13 @@
-<core-kind-mark [kind]="kind()" [one]="one()" />
+<core-kind-mark
+  [interactionSharedPicture]="shared()"
+  [kind]="kind()"
+  [one]="one()"
+/>
 <div class="names">
   @if (link(); as path) {
-    <a dsCardLink [coreMarketLink]="path">{{ kind().titleOf(one()) }}</a>
+    <a dsCardLink [coreMarketLink]="path" [interactionSharedTitle]="shared()">{{
+      kind().titleOf(one())
+    }}</a>
   } @else {
     <span>{{ kind().titleOf(one()) }}</span>
   }

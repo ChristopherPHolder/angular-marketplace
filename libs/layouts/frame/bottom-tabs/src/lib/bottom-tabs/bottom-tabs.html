@@ -2,7 +2,11 @@
   <button [dsSkipLink]="content">{{ 'Skip to content' | text }}</button>
 }
 @if (slots()['navigation']; as navigation) {
-  <nav [class.tucked]="tucked()" [attr.aria-label]="'Main menu' | text">
+  <nav
+    data-stays
+    [class.tucked]="tucked()"
+    [attr.aria-label]="'Main menu' | text"
+  >
     <ng-container [ngTemplateOutlet]="navigation.content" />
   </nav>
 }

@@ -20,11 +20,12 @@
         back="listing/sellers/seller-directory"
         backLabel="Seller directory"
         [mark]="shown.logo"
+        [shared]="'seller/' + id()"
       >
         @if (shown.status !== 'active') {
           <core-kind-label [kind]="sellerKind" state [one]="shown" />
         }
-        <entity-seller-highlight summary [seller]="shown" />
+        <core-kind-highlight summary [views]="sellerViews" [one]="shown" />
 
         <core-actions-menu
           [actions]="actions"

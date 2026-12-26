@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { KindTile } from '@marketplace/core/kinds/ui';
 import {
@@ -65,7 +66,7 @@ export class CollectionIndexPage {
     always: { status: 'published' },
     pageSize: 24,
   });
-  protected readonly list = this.store.list(this.address.request);
+  protected readonly list = keepShowing(this.store.list(this.address.request));
   protected readonly orders = ORDERS;
   protected readonly fields = FILTERS;
 
