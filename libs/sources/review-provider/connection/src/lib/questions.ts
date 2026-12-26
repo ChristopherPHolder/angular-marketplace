@@ -45,6 +45,7 @@ export function firstQuestions({
     const seller = world.sellers.find(({ id }) => id === listing.sellerId);
     const askedById = world.somebody(chance).id;
     const listingId = listing.id;
+    const days = chance.between(6, 120);
     const answeredById = isAnswered ? seller?.userId : undefined;
     return {
       id: `que${index + 1}`,
@@ -60,9 +61,9 @@ export function firstQuestions({
         ? (world.nameOf('user', answeredById) ?? '')
         : null,
       helpful_votes: chance.between(0, 30),
-      asked_at: at(-chance.between(6, 120)),
+      asked_at: at(-days),
       answered_at: optional(
-        isAnswered ? at(-chance.between(0, 5)) : undefined,
+        isAnswered ? at(chance.mostlyLow(0.1, 3) - days) : undefined,
         (it) => it,
       ),
     };

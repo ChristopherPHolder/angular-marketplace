@@ -25,6 +25,8 @@ export const insights: Words = {
   'By place': 'Nach Ort',
   'By source': 'Nach Herkunft',
   'Came back': 'Wiedergekommen',
+  'Choose “Without results” to see them. If you have something like it, put these words into its title.':
+    'Wählen Sie „Ohne Treffer“, um sie zu sehen. Wenn Sie so etwas haben, nehmen Sie diese Wörter in den Titel auf.',
   'Clicks from search': 'Klicks aus der Suche',
   'Clicks per 100': 'Klicks pro 100',
   'Compare with similar sellers': 'Vergleich mit ähnlichen Anbietern',
@@ -146,8 +148,8 @@ export const insights: Words = {
     'Was in den nächsten Wochen gesucht wird.',
   'What sells best': 'Was sich am besten verkauft',
   'What sold best': 'Was sich am besten verkauft hat',
-  'What you earned, after what went back.':
-    'Was Sie verdient haben, ohne Zurückgegebenes.',
+  'What you sold, and what went back.':
+    'Was Sie verkauft haben und was zurückkam.',
   'What your ads bring in': 'Was Ihre Anzeigen einbringen',
   'What your ads brought, and what would have come anyway.':
     'Was Ihre Werbung gebracht hat, und was ohnehin gekommen wäre.',
@@ -164,7 +166,7 @@ export const insights: Words = {
   'Who saves, asks and comes back.': 'Wer merkt, fragt und wiederkommt.',
   'Whoever filters by size only finds you when you say the size.':
     'Wer nach Größe filtert, findet Sie nur, wenn die Größe dabeisteht.',
-  'You and thirty shops like yours.': 'Sie und dreißig Geschäfte wie Ihres.',
+  'Words nobody found anything for': 'Wörter, zu denen niemand etwas fand',
   'You are doing very well': 'Sie machen das sehr gut',
   'You are on a good way': 'Sie sind auf einem guten Weg',
   'You earned {amount}, as much as in the same time before.':
@@ -174,6 +176,8 @@ export const insights: Words = {
   'You earned {amount}, {share} more than in the same time before.':
     'Sie haben {amount} eingenommen, {share} mehr als im gleichen Zeitraum davor.',
   'You earned {amount}.': 'Sie haben {amount} eingenommen.',
+  'You, and what the other shops here have on average.':
+    'Sie und was die anderen Geschäfte hier im Schnitt haben.',
   'Your prices, when 100 is usual': 'Ihre Preise, wenn 100 üblich ist',
   'Your score': 'Ihr Ergebnis',
   numbers: 'Zahlen',

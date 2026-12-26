@@ -21,6 +21,11 @@ export function orderSubtotal(
   );
 }
 
+/** Whether it counts as sold. What came back was sold as well. */
+export function isSold({ status }: Pick<Order, 'status'>): boolean {
+  return status !== 'placed' && status !== 'cancelled';
+}
+
 export function canCancelOrder(order: Order): boolean {
   return (
     ORDER_KIND.canBecome(order, 'cancelled') && order.status !== 'cancelled'

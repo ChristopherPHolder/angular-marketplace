@@ -31,7 +31,8 @@ svg {
 }
 
 .line,
-.thin-line {
+.thin-line,
+.bridge {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -41,6 +42,12 @@ svg {
 
 .thin-line {
   stroke-width: 1;
+}
+
+.bridge {
+  stroke-width: 1.5;
+  stroke-dasharray: 2 5;
+  stroke-opacity: 0.6;
 }
 
 text {

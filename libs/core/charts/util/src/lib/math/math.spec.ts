@@ -1,5 +1,12 @@
 import { squarify } from './partition';
-import { areaPath, columnPath, linePath, onCircle, ringPath } from './paths';
+import {
+  areaPath,
+  bridgePath,
+  columnPath,
+  linePath,
+  onCircle,
+  ringPath,
+} from './paths';
 import { bandScale, extentOf, linearScale, niceTicks } from './scales';
 import { foldSmall, runningTotal, stack } from './stack';
 import { histogramBins, spreadOf } from './statistics';
@@ -61,6 +68,20 @@ describe(linePath, () => {
     const points = [{ x: 0, y: 1 }, null, { x: 2, y: 3 }, { x: 4, y: 5 }];
 
     expect(linePath(points)).toBe('M0 1M2 3L4 5');
+  });
+});
+
+describe(bridgePath, () => {
+  it('spans gaps, and not what comes before or after everything', () => {
+    const points = [null, { x: 1, y: 1 }, null, null, { x: 4, y: 5 }, null];
+
+    expect(bridgePath(points)).toBe('M1 1L4 5');
+    expect(
+      bridgePath([
+        { x: 0, y: 0 },
+        { x: 1, y: 1 },
+      ]),
+    ).toBe('');
   });
 });
 

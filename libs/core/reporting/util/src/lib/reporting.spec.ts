@@ -144,6 +144,7 @@ describe(compareWith, () => {
       share: undefined,
       direction: 'up',
     });
+    expect(compareWith(0, 0)).toMatchObject({ share: 0, direction: 'same' });
   });
 });
 

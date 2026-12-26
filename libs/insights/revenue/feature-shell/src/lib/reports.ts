@@ -3,7 +3,7 @@ import { ReportDescription } from '@marketplace/core/reporting/util';
 export const REVENUE: ReportDescription = {
   page: 'insights/revenue/revenue',
   title: 'Revenue',
-  intro: 'What you earned, after what went back.',
+  intro: 'What you sold, and what went back.',
   metrics: ['revenue', 'orders', 'refunds'],
   drawnAs: 'area',
   splits: [

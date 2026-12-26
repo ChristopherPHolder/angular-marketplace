@@ -2,8 +2,6 @@ import { Service, inject } from '@angular/core';
 import {
   NumberInParts,
   ReportStore,
-  moreOf,
-  oneOf,
 } from '@marketplace/core/kinds/data-access';
 import { Metric, MetricDraft } from '@marketplace/entities/metric/model';
 import {
@@ -11,7 +9,6 @@ import {
   MetricRepository,
 } from '@marketplace/entities/metric/data-access';
 import { VisibilityStore } from '@marketplace/insights/visibility/data-access';
-import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { DateRange } from '@marketplace/core/reporting/util';
 
 /** The numbers this is about, the most telling one first. */
@@ -27,8 +24,6 @@ export class SearchTermsStore extends ReportStore<Metric, MetricDraft> {
   protected readonly loader = inject(MetricLoader);
   protected readonly repository = inject(MetricRepository);
   protected override readonly leavesTracesIn = [inject(VisibilityStore)];
-  readonly listings = moreOf(ListingLoader, { side: 'selling' });
-  readonly listing = oneOf(ListingLoader);
 
   /** The first number, split by term. */
   parts(range: () => DateRange): NumberInParts {

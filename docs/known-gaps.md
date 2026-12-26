@@ -21,6 +21,7 @@ Even with `DATA_FILE`, the server forgets what the stand-ins of outside systems 
 
 - The address, tags and figures of an online article change without approval. Its text doesn't.
 - Ads don't count who saw or clicked them, and no demo market shows one.
+- Nobody counts who looks. Views, visitors, searches and clicks in reports are made up, in line with how much a shop has for sale. Orders, money, questions, ratings and claims are counted.
 - Uploads take pictures only.
 
 ## Long lists

@@ -1,6 +1,12 @@
 import { Canvas, ChartSeries, Drawing, Mark, Point, Spot } from '../drawing';
 import { chartColor } from '../math/colors';
-import { areaPath, circlePath, linePath, rectPath } from '../math/paths';
+import {
+  areaPath,
+  bridgePath,
+  circlePath,
+  linePath,
+  rectPath,
+} from '../math/paths';
 import { bandScale, extentOf, linearScale } from '../math/scales';
 import { stack } from '../math/stack';
 import {
@@ -53,7 +59,7 @@ export function drawLines(
     const look = isBackground ? 'thin-line' : 'line';
     const line: Mark = { path: linePath(top), color, look };
     if (style === 'line' || isBackground)
-      return [line, ...lonelyPoints(top, color)];
+      return [...bridges(top, color), line, ...lonelyPoints(top, color)];
     const base = lineOf(ranges?.map(([start]) => start) ?? values.map(() => 0));
     return [{ path: areaPath(top, base), color, look: 'wash' }, line];
   });
@@ -81,6 +87,7 @@ export function drawSparkline(
   const color = chartColor(0, 1);
   return {
     marks: [
+      ...bridges(points, color),
       { path: linePath(points), color, look: 'line' },
       ...(last ? [{ path: circlePath(last, 4), color }] : []),
     ],
@@ -153,6 +160,12 @@ function seriesColors(series: readonly ChartSeries[]): readonly string[] {
   return series.map(({ isBackground }) =>
     isBackground ? 'var(--color-text-muted)' : chartColor(next++, count),
   );
+}
+
+/** Shows where it went while nobody measured, such as on days without a review. */
+function bridges(points: readonly (Point | null)[], color: string): Mark[] {
+  const path = bridgePath(points);
+  return path ? [{ path, color, look: 'bridge' }] : [];
 }
 
 /** A value between two gaps has no line to show it. */

@@ -54,9 +54,25 @@ function madeUp(
     about: chance.happens(0.5) ? chance.pick(ABOUT) : undefined,
     verified: index < 3 || chance.happens(0.6),
     purchases: Math.round(chance.mostlyLow(0, 40)),
-    joinedAt: demo.at(-chance.between(40, 1_500)),
+    joinedAt: joinedAt(demo, chance, id, index),
     lastSeenAt: demo.at(-chance.mostlyLow(0, 30)),
   };
+}
+
+/** Some came for the first thing they bought here, the others long before. */
+function joinedAt(
+  demo: DemoStart,
+  chance: Chance,
+  id: string,
+  index: number,
+): string {
+  const longAgo = demo.at(-chance.between(40, 1_500));
+  const placed = demo.world.orders
+    .filter(({ buyerId }) => buyerId === id)
+    .map(({ placedAt }) => placedAt);
+  if (index < 3 || !placed.length || !chance.happens(0.4)) return longAgo;
+  const [first] = placed.sort();
+  return demo.at(-chance.between(8, 20), first);
 }
 
 /** Who can be signed in as, whoever sells there, and whoever the market names. */

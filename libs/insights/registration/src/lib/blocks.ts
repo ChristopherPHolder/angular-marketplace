@@ -120,14 +120,6 @@ export const blocks: AreaBlocks = {
       kind: 'workspace',
     },
     {
-      name: 'insights/search-terms/search-term',
-      label: 'Search term',
-      module: 'insights/search-terms',
-      path: 'insights/search-terms/search-term',
-      about: 'metrics',
-      kind: 'workspace',
-    },
-    {
       name: 'insights/traffic/traffic',
       label: 'Traffic',
       module: 'insights/traffic',

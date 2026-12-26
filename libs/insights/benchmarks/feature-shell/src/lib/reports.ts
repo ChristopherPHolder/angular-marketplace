@@ -3,7 +3,7 @@ import { ReportDescription } from '@marketplace/core/reporting/util';
 export const COMPARE_WITH_SIMILAR_SELLERS: ReportDescription = {
   page: 'insights/benchmarks/compare-with-similar-sellers',
   title: 'Compare with similar sellers',
-  intro: 'You and thirty shops like yours.',
+  intro: 'You, and what the other shops here have on average.',
   metrics: ['answer-time', 'rating', 'conversion', 'orders', 'refunds'],
   comparedWith: 'similar',
 };

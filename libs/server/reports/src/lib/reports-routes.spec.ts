@@ -1,13 +1,32 @@
 // @vitest-environment node
+import { addressMother } from '@marketplace/entities/address/testing';
+import { claimMother } from '@marketplace/entities/claim/testing';
 import { listingMother } from '@marketplace/entities/listing/testing';
+import { orderMother } from '@marketplace/entities/order/testing';
+import { reviewMother } from '@marketplace/entities/review/testing';
+import { euros } from '@marketplace/core/kinds/testing';
 import {
   MarketServerOptions,
   createMarketServer,
 } from '@marketplace/server/testing';
 import { reportRoutes } from './reports-routes';
 
-const createTestServer = (options?: MarketServerOptions) =>
-  createMarketServer(reportRoutes, options);
+/** Two shops with as much for sale, or whatever a test is about. */
+const createTestServer = (items: MarketServerOptions['items'] = {}) =>
+  createMarketServer(reportRoutes, {
+    items: {
+      listing: ['demo:kicks', 'demo:other'].flatMap((sellerId) =>
+        Array.from({ length: 120 }, (_, index) =>
+          listingMother.build({
+            id: `${sellerId}-${index}`,
+            sellerId,
+            status: 'live',
+          }),
+        ),
+      ),
+      ...items,
+    },
+  });
 
 const WEEK = 'from=2026-03-02&to=2026-03-08';
 
@@ -44,10 +63,14 @@ describe('reportRoutes', () => {
     const server = await createTestServer();
     const ben = await server.signedIn('ben');
     const gita = await server.signedIn('gita');
-    const url = `/api/reports/orders?${WEEK}&against=similar`;
+    const query = `${WEEK}&against=similar`;
 
-    const { days, daysBefore } = (await ben.get(url)).json();
-    const market = await gita.get(`${url}&module=analytics/sales`);
+    const { days, daysBefore } = (
+      await ben.get(`/api/reports/views?${query}`)
+    ).json();
+    const market = await gita.get(
+      `/api/reports/orders?${query}&module=analytics/sales`,
+    );
 
     expect(daysBefore).toHaveLength(7);
     expect(daysBefore).not.toEqual(days);
@@ -89,33 +112,45 @@ describe('reportRoutes', () => {
     expect(Math.abs(sum - before)).toBeLessThan(3);
   });
 
+  it('has parts which are as large as they are on their own', async () => {
+    const ben = await (await createTestServer()).signedIn('ben');
+
+    const [first] = (
+      await ben.get(`/api/reports/views/by/channel?${WEEK}`)
+    ).json();
+    const own = await ben.get(`/api/reports/views?${WEEK}&channel=${first.id}`);
+
+    const { value, about } = own.json();
+    expect(about).toBe(first.label);
+    // Each day is rounded.
+    expect(Math.abs(value - first.value)).toBeLessThan(8);
+  });
+
   it('names what this market sells, and what people type to find it', async () => {
     const server = await createTestServer({
-      items: {
-        listing: [
-          listingMother.build({
-            id: 'demo:1',
-            title: 'Runner One, blue',
-            sellerId: 'demo:kicks',
-            status: 'live',
-            views: 90,
-          }),
-          listingMother.build({
-            id: 'demo:2',
-            title: 'Court Classic low',
-            sellerId: 'demo:kicks',
-            status: 'live',
-            views: 40,
-          }),
-          listingMother.build({
-            id: 'demo:3',
-            title: 'Trail Pro',
-            sellerId: 'demo:kicks',
-            status: 'sold',
-            views: 70,
-          }),
-        ],
-      },
+      listing: [
+        listingMother.build({
+          id: 'demo:1',
+          title: 'Runner One, blue',
+          sellerId: 'demo:kicks',
+          status: 'live',
+          views: 90,
+        }),
+        listingMother.build({
+          id: 'demo:2',
+          title: 'Court Classic low',
+          sellerId: 'demo:kicks',
+          status: 'live',
+          views: 40,
+        }),
+        listingMother.build({
+          id: 'demo:3',
+          title: 'Trail Pro',
+          sellerId: 'demo:kicks',
+          status: 'sold',
+          views: 70,
+        }),
+      ],
     });
     const ben = await server.signedIn('ben');
     const labels = async (path: string) => {
@@ -123,7 +158,7 @@ describe('reportRoutes', () => {
       return parts.json().map(({ label }: { label: string }) => label);
     };
 
-    expect(await labels('revenue/by/listing')).toEqual([
+    expect(await labels('views/by/listing')).toEqual([
       'Runner One, blue',
       'Court Classic low',
     ]);
@@ -160,30 +195,28 @@ describe('reportRoutes', () => {
   describe('of a seller', () => {
     const open = () =>
       createTestServer({
-        items: {
-          listing: [
-            listingMother.build({
-              id: 'demo:1',
-              title: 'Runner One',
-              sellerId: 'demo:kicks',
-              status: 'live',
-              views: 90,
-            }),
-            listingMother.build({
-              id: 'demo:2',
-              title: 'Trail Pro',
-              sellerId: 'demo:kicks',
-              status: 'sold',
-            }),
-            listingMother.build({
-              id: 'demo:3',
-              title: 'Desk lamp',
-              sellerId: 'demo:other',
-              status: 'live',
-              views: 400,
-            }),
-          ],
-        },
+        listing: [
+          listingMother.build({
+            id: 'demo:1',
+            title: 'Runner One',
+            sellerId: 'demo:kicks',
+            status: 'live',
+            views: 90,
+          }),
+          listingMother.build({
+            id: 'demo:2',
+            title: 'Trail Pro',
+            sellerId: 'demo:kicks',
+            status: 'sold',
+          }),
+          listingMother.build({
+            id: 'demo:3',
+            title: 'Desk lamp',
+            sellerId: 'demo:other',
+            status: 'live',
+            views: 400,
+          }),
+        ],
       });
 
     it('has nothing of what others sell', async () => {
@@ -245,19 +278,6 @@ describe('reportRoutes', () => {
   });
 
   describe('of the whole market', () => {
-    it('is more than one seller has', async () => {
-      const server = await createTestServer();
-      const ben = await server.signedIn('ben');
-      const gita = await server.signedIn('gita');
-
-      const theirs = await ben.get(`/api/reports/revenue?${WEEK}`);
-      const all = await gita.get(
-        `/api/reports/revenue?${WEEK}&module=analytics/sales`,
-      );
-
-      expect(all.json().value).toBeGreaterThan(10 * theirs.json().value);
-    });
-
     it('is only for the part of the business somebody works with', async () => {
       const gita = await (await createTestServer()).signedIn('gita');
       const ask = async (path: string) =>
@@ -272,22 +292,216 @@ describe('reportRoutes', () => {
         403,
       );
     });
+  });
 
-    it('has parts which are as large as they are on their own', async () => {
-      const gita = await (await createTestServer()).signedIn('gita');
-      const sales = `${WEEK}&module=analytics/sales`;
+  describe('of what there are records of', () => {
+    const order = (changes: Parameters<typeof orderMother.build>[0]) =>
+      orderMother.build({
+        sellerId: 'demo:kicks',
+        status: 'delivered',
+        placedAt: '2026-03-04T10:00:00Z',
+        ...changes,
+      });
+    const line = (listingId: string, amount: number, quantity = 1) => ({
+      listingId,
+      listingName: `Listing ${listingId}`,
+      quantity,
+      price: euros(amount),
+    });
+    const open = () =>
+      createTestServer({
+        listing: ['demo:1', 'demo:2', 'demo:3'].map((id) =>
+          listingMother.build({
+            id,
+            sellerId: id === 'demo:3' ? 'demo:other' : 'demo:kicks',
+            status: 'live',
+            categoryId: id === 'demo:2' ? 'demo:boots' : 'demo:shoes',
+            categoryName: id === 'demo:2' ? 'Boots' : 'Shoes',
+          }),
+        ),
+        address: [
+          addressMother.build({ id: 'demo:lisbon', country: 'Portugal' }),
+          addressMother.build({ id: 'demo:bonn', country: 'Germany' }),
+        ],
+        order: [
+          order({
+            id: 'demo:a',
+            buyerId: 'demo:ada',
+            addressId: 'demo:lisbon',
+            lines: [line('demo:1', 30, 2), line('demo:2', 20)],
+            subtotal: euros(80),
+          }),
+          order({
+            id: 'demo:b',
+            buyerId: 'demo:ada',
+            addressId: 'demo:bonn',
+            status: 'returned',
+            placedAt: '2026-03-06T10:00:00Z',
+            lines: [line('demo:1', 30)],
+            subtotal: euros(30),
+          }),
+          order({
+            id: 'demo:c',
+            status: 'cancelled',
+            lines: [line('demo:1', 500)],
+            subtotal: euros(500),
+          }),
+          order({
+            id: 'demo:d',
+            addressId: 'demo:bonn',
+            placedAt: '2026-02-27T10:00:00Z',
+            lines: [line('demo:2', 20)],
+            subtotal: euros(20),
+          }),
+          order({
+            id: 'demo:e',
+            sellerId: 'demo:other',
+            sellerName: 'Other & Sons',
+            lines: [line('demo:3', 7)],
+            subtotal: euros(7),
+          }),
+        ],
+        review: [
+          reviewMother.build({
+            sellerId: 'demo:kicks',
+            status: 'published',
+            rating: 4,
+            writtenAt: '2026-03-03T10:00:00Z',
+          }),
+        ],
+        claim: [
+          claimMother.build({
+            id: 'demo:first',
+            orderId: 'demo:a',
+            status: 'open',
+            openedAt: '2026-03-05T10:00:00Z',
+          }),
+          claimMother.build({
+            id: 'demo:second',
+            orderId: 'demo:b',
+            status: 'decided',
+            openedAt: '2026-03-06T10:00:00Z',
+            answerBy: '2026-03-08T10:00:00Z',
+          }),
+        ],
+      });
+    const askAs = async (name: 'ben' | 'gita') => {
+      const person = await (await open()).signedIn(name);
+      return async (path: string, more = '') =>
+        (await person.get(`/api/reports/${path}?${WEEK}${more}`)).json();
+    };
+    const values = (parts: { label: string; value: number }[]) =>
+      parts.map(({ label, value }) => [label, value]);
 
-      const [first] = (
-        await gita.get(`/api/reports/revenue/by/channel?${sales}`)
-      ).json();
-      const own = await gita.get(
-        `/api/reports/revenue?${sales}&channel=${first.id}`,
+    it('counts what a shop sold, and leaves out what was never paid', async () => {
+      const ask = await askAs('ben');
+
+      expect(await ask('revenue')).toMatchObject({
+        days: [0, 0, 80, 0, 30, 0, 0],
+        value: 110,
+        before: 20,
+      });
+      expect(await ask('orders')).toMatchObject({ value: 2, before: 1 });
+      expect(await ask('average-order')).toMatchObject({
+        days: [null, null, 80, null, 30, null, null],
+        value: 55,
+      });
+      expect(await ask('checkouts')).toMatchObject({ value: 3 });
+    });
+
+    it('counts everybody once, however often they buy', async () => {
+      const ask = await askAs('ben');
+
+      expect(await ask('buyers')).toMatchObject({ value: 1 });
+      expect(await ask('repeat-buyers')).toMatchObject({
+        days: [0, 0, 0, 0, 1, 0, 0],
+        value: 1,
+      });
+    });
+
+    it('says which listings, categories and countries it was', async () => {
+      const ask = await askAs('ben');
+
+      expect(values(await ask('revenue/by/listing'))).toEqual([
+        ['Listing demo:1', 90],
+        ['Listing demo:2', 20],
+      ]);
+      expect(values(await ask('orders/by/category'))).toEqual([
+        ['Shoes', 2],
+        ['Boots', 1],
+      ]);
+      expect(values(await ask('revenue/by/country'))).toEqual([
+        ['Portugal', 80],
+        ['Germany', 30],
+      ]);
+      expect(await ask('revenue', '&listing=demo:2')).toMatchObject({
+        value: 20,
+        before: 20,
+      });
+    });
+
+    it('has everybody together for those who run the market', async () => {
+      const ask = await askAs('gita');
+      const sales = '&module=analytics/sales';
+
+      expect(await ask('revenue', sales)).toMatchObject({ value: 117 });
+      expect(values(await ask('orders/by/seller', sales))).toEqual([
+        [expect.any(String), 2],
+        ['Other & Sons', 1],
+      ]);
+    });
+
+    it('guesses how somebody came here once, so parts add up', async () => {
+      const ask = await askAs('gita');
+      const sales = '&module=analytics/sales';
+
+      const parts = await ask('revenue/by/channel', sales);
+      const own = await ask('revenue', `${sales}&channel=${parts[0].id}`);
+
+      const sum = parts.reduce(
+        (sum: number, { value }: { value: number }) => sum + value,
+        0,
       );
+      expect(sum).toBe(117);
+      expect(own.value).toBe(parts[0].value);
+    });
 
-      const { value, about } = own.json();
-      expect(about).toBe(first.label);
-      // Each day is rounded.
-      expect(Math.abs(value - first.value)).toBeLessThan(8);
+    it('compares with what another shop has', async () => {
+      const ask = await askAs('ben');
+
+      expect(await ask('revenue', '&against=similar')).toMatchObject({
+        value: 110,
+        before: 7,
+        daysBefore: [0, 0, 7, 0, 0, 0, 0],
+      });
+    });
+
+    it('has no rating on days nobody wrote', async () => {
+      const ask = await askAs('ben');
+
+      expect(await ask('rating')).toMatchObject({
+        days: [null, 4, null, null, null, null, null],
+        value: 4,
+      });
+    });
+
+    it('says how many claims were open, and not how many days they were', async () => {
+      const ask = await askAs('ben');
+
+      expect(await ask('open-claims')).toMatchObject({
+        days: [0, 0, 0, 1, 2, 2, 1],
+        value: 1,
+      });
+    });
+
+    it('says how many who looked have bought', async () => {
+      const ask = await askAs('ben');
+
+      const { value: orders } = await ask('orders');
+      const { value: views } = await ask('views');
+      const { value } = await ask('conversion');
+
+      expect(value).toBeCloseTo((100 * orders) / views, 0);
     });
   });
 });

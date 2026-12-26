@@ -722,7 +722,7 @@
         {
           "name": "search-terms",
           "purpose": "What people typed before they came.",
-          "pages": ["search terms", "search term"],
+          "pages": ["search terms"],
           "widgets": ["top search terms", "missed searches"],
           "uses": ["visibility"]
         },

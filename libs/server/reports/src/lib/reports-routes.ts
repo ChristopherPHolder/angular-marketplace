@@ -20,8 +20,9 @@ import {
   noMarket,
 } from '@marketplace/server/open-market';
 import { Access, FromVisitor, whenSignedIn } from '@marketplace/server/session';
-import { STEPS, Subject, count, countParts } from './count';
+import { STEPS, count, countParts } from './count';
 import { audienceOf } from './report-access';
+import { Subject } from './subject';
 
 const LONGEST_RANGE = 731;
 /** What a number can be about: one listing, or one channel. */
@@ -140,8 +141,9 @@ const handlers = HttpApiBuilder.group(
 );
 
 /**
- * `GET /reports/:metric` and `/reports/:metric/by/:part`. The numbers are made
- * up, and the same every time somebody asks. A seller gets their own.
+ * `GET /reports/:metric` and `/reports/:metric/by/:part`. What the market has
+ * records of is counted, such as orders. What nobody writes down is made up, and
+ * the same every time somebody asks. A seller gets their own.
  */
 export const reportRoutes = HttpApiBuilder.layer(ReportsApi).pipe(
   Layer.provide(handlers),
