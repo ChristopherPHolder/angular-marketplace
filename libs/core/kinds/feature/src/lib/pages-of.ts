@@ -78,7 +78,7 @@ function routeOf(
     loadComponent,
   };
   if (page.page === 'own')
-    return page.isCalm ? { ...route, data: { isCalm: true } } : route;
+    return { ...route, data: { isCalm: page.isCalm, ahead: page.ahead } };
   if (page.page === 'report')
     return { ...route, data: { report: page.report } };
   return { ...route, data: { open: openPage(about, page, pages) } };

@@ -42,6 +42,47 @@ describe(HttpApiClient, () => {
     await expect(Promise.all([before, after])).resolves.toEqual(['old', 'new']);
   });
 
+  it('uses what was asked for ahead once, and only for a while', async () => {
+    const { api, backend } = createApiWithFakeTime();
+
+    api.ahead('search', { q: 'lamp' });
+    backend.expectOne('/api/search?q=lamp').flush('early');
+    await vi.advanceTimersByTimeAsync(1000);
+    await expect(api.get('search', { q: 'lamp' })).resolves.toBe('early');
+
+    const again = api.get('search', { q: 'lamp' });
+    backend.expectOne('/api/search?q=lamp').flush('new');
+    await expect(again).resolves.toBe('new');
+
+    api.ahead('search', { q: 'lamp' });
+    backend.expectOne('/api/search?q=lamp').flush('early');
+    await vi.advanceTimersByTimeAsync(60_000);
+    void api.get('search', { q: 'lamp' });
+    backend.expectOne('/api/search?q=lamp').flush('new');
+  });
+
+  it('asks again when what was asked for ahead failed, or something changed', async () => {
+    const { api, backend } = createApi();
+
+    api.ahead('search');
+    backend
+      .expectOne('/api/search')
+      .flush(null, { status: 404, statusText: 'Not Found' });
+    await new Promise((resolve) => setTimeout(resolve));
+    const search = api.get('search');
+    backend.expectOne('/api/search').flush('found');
+    await expect(search).resolves.toBe('found');
+
+    api.ahead('bag');
+    backend.expectOne('/api/bag').flush('old');
+    const change = api.put('bag/lines/1');
+    backend.expectOne('/api/bag/lines/1').flush(null);
+    await change;
+    const bag = api.get('bag');
+    backend.expectOne('/api/bag').flush('new');
+    await expect(bag).resolves.toBe('new');
+  });
+
   it('passes on why the backend refused', async () => {
     const { api, backend } = createApi();
 

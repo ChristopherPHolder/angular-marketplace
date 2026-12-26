@@ -13,11 +13,15 @@ import { toApiError } from './to-api-error';
 
 const RETRIES = 2;
 const RETRY_DELAY = 300;
+/** Milliseconds somebody who points at a link has to open it. */
+const KEPT_AHEAD = 10_000;
 
 @Service({ autoProvided: false })
 export class HttpApiClient extends ApiClient {
   private readonly http = inject(HttpClient);
   private readonly running = new Map<string, Promise<unknown>>();
+  /** Asked for before anybody needed it. */
+  private readonly early = new Map<string, Promise<unknown>>();
   private readonly options = {
     headers: forwardedHeaders(),
     // What the browser should start with is sent along by whoever loads it.
@@ -25,9 +29,10 @@ export class HttpApiClient extends ApiClient {
   };
 
   get<T>(path: string, params: QueryParams = {}): Promise<T> {
-    const query = new HttpParams({ fromObject: withoutEmpty(params) });
+    const query = queryOf(params);
     const key = `${path}?${query}`;
-    const same = this.running.get(key);
+    const same = this.early.get(key) ?? this.running.get(key);
+    this.early.delete(key);
     if (same) return same as Promise<T>;
 
     const answer = firstValueFrom(
@@ -39,6 +44,19 @@ export class HttpApiClient extends ApiClient {
     });
     this.running.set(key, answer);
     return answer;
+  }
+
+  ahead(path: string, params: QueryParams = {}): void {
+    const key = `${path}?${queryOf(params)}`;
+    if (this.early.has(key)) return;
+    const answer = this.get(path, params);
+    this.early.set(key, answer);
+    const forget = () => {
+      if (this.early.get(key) === answer) this.early.delete(key);
+    };
+    setTimeout(forget, KEPT_AHEAD);
+    // Whoever really needs it asks again.
+    answer.catch(forget);
   }
 
   post<T>(path: string, body?: unknown): Promise<T> {
@@ -58,6 +76,7 @@ export class HttpApiClient extends ApiClient {
     return firstValueFrom(request.pipe(rejectWithApiError())).finally(() => {
       // Answers still on their way can be from before this change: don't share them.
       this.running.clear();
+      this.early.clear();
     });
   }
 }
@@ -69,6 +88,9 @@ function forwardedHeaders(): Record<string, string> {
   const cookie = inject(REQUEST, { optional: true })?.headers.get('cookie');
   return cookie ? { cookie } : {};
 }
+
+const queryOf = (params: QueryParams) =>
+  new HttpParams({ fromObject: withoutEmpty(params) });
 
 function withoutEmpty(params: QueryParams) {
   return Object.fromEntries(

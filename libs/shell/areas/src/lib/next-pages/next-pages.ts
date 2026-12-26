@@ -1,10 +1,17 @@
-import { InjectionToken, Service, inject } from '@angular/core';
+import {
+  EnvironmentInjector,
+  InjectionToken,
+  Service,
+  inject,
+  runInInjectionContext,
+} from '@angular/core';
 import { Route, Routes } from '@angular/router';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import {
   PageLayoutResolver,
   PageLoader,
 } from '@marketplace/core/layout/data-access';
+import { LoadAhead } from '@marketplace/core/kinds/feature';
 import { Area } from '../mount-area';
 
 export const AREAS = new InjectionToken<readonly Area[]>('Areas');
@@ -14,13 +21,14 @@ const LANDING = ['discovery', 'landing'];
 
 /**
  * Downloads the code of a page before somebody opens it, so that opening it only
- * takes as long as drawing it. What it is about still waits for them.
+ * takes as long as drawing it. What it is about waits until somebody means it.
  */
 @Service({ autoProvided: false })
 export class NextPages {
   private readonly areas = inject(AREAS);
   private readonly loader = inject(PageLoader);
   private readonly market = inject(MarketStore);
+  private readonly injector = inject(EnvironmentInjector);
   private readonly ready = new Map<string, Promise<void>>();
 
   /**
@@ -37,20 +45,46 @@ export class NextPages {
   }
 
   /** Asks once for each page. Never rejects: whoever goes there hears about it. */
-  prepare(address: string): Promise<void> {
-    const segments = this.segmentsOf(address);
-    if (!segments) return Promise.resolve();
-    return this.load(segments).catch(() => undefined);
+  async prepare(address: string): Promise<void> {
+    const route = await this.find(address);
+    if (route) await this.load(route).catch(() => undefined);
   }
 
-  private async load([area, domain, ...rest]: string[]): Promise<void> {
-    const domains = await this.areas.find(({ path }) => path === area)?.load();
-    const routes = await domains
-      ?.find(({ path }) => path === domain)
-      ?.loadChildren?.();
-    const route = findPage((routes ?? []) as Routes, rest);
-    const layout = route?.resolve?.['page'] as PageLayoutResolver | undefined;
-    if (!route || !layout) return;
+  /** Somebody is about to open it, so what it shows first is on its way too. */
+  async expect(address: string): Promise<void> {
+    const route = await this.find(address);
+    if (!route) return;
+    const ahead: LoadAhead | undefined = route.data?.['ahead'];
+    const [path, query = ''] = address.replace(/#.*/, '').split('?');
+    if (ahead) {
+      runInInjectionContext(this.injector, () =>
+        ahead({
+          id: decodeURIComponent(path.split('/').at(-1) ?? ''),
+          params: Object.fromEntries(new URLSearchParams(query)),
+        }),
+      );
+    }
+    await this.load(route).catch(() => undefined);
+  }
+
+  private async find(address: string): Promise<Route | undefined> {
+    const [area, domain, ...rest] = this.segmentsOf(address) ?? [];
+    try {
+      const domains = await this.areas
+        .find(({ path }) => path === area)
+        ?.load();
+      const routes = await domains
+        ?.find(({ path }) => path === domain)
+        ?.loadChildren?.();
+      return findPage((routes ?? []) as Routes, rest);
+    } catch {
+      return undefined;
+    }
+  }
+
+  private async load(route: Route): Promise<void> {
+    const layout = route.resolve?.['page'] as PageLayoutResolver | undefined;
+    if (!layout) return;
     const { market } = this.market.configuration();
     const name = `${market}/${layout.page}`;
     const isLoading =

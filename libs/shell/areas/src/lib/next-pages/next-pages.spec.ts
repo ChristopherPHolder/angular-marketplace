@@ -9,6 +9,7 @@ import {
   pageLayout,
   provideLayouts,
 } from '@marketplace/core/layout/data-access';
+import { NextAddress } from '@marketplace/core/kinds/feature';
 import { ErrorReporter } from '@marketplace/core/errors/util';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import { Area } from '../mount-area';
@@ -32,6 +33,21 @@ describe(provideNextPages, () => {
     await userEvent.tab();
     await userEvent.tab();
     await expect.poll(() => downloads).toEqual(['details']);
+  });
+
+  it('asks for what the page is about only once somebody means it', async () => {
+    const { downloads, asked } = showLinks({
+      '/homes/listing/details/demo:7?sort=rent': 'A house',
+    });
+    await TestBed.inject(Router).navigateByUrl('/homes');
+    await expect.poll(() => downloads).toEqual(['details']);
+    expect(asked).toEqual([]);
+
+    await userEvent.hover(screen.getByRole('link', { name: 'A house' }));
+
+    await expect
+      .poll(() => asked)
+      .toEqual([{ id: 'demo:7', params: { sort: 'rent' } }]);
   });
 
   it('leaves out what is no page of this market', async () => {
@@ -76,6 +92,7 @@ describe(provideNextPages, () => {
 
   function showLinks(links: Readonly<Record<string, string>>) {
     const downloads: string[] = [];
+    const asked: NextAddress[] = [];
     const download = (page: string) => async () => {
       downloads.push(page);
       return Page;
@@ -104,6 +121,9 @@ describe(provideNextPages, () => {
                   path: ':id',
                   resolve: { page: pageLayout('listing/details/details') },
                   loadComponent: download('details'),
+                  data: {
+                    ahead: (address: NextAddress) => asked.push(address),
+                  },
                 },
               ],
             },
@@ -131,7 +151,7 @@ describe(provideNextPages, () => {
     }
     document.body.append(list);
     onTestFinished(() => list.remove());
-    return { downloads };
+    return { downloads, asked };
   }
 });
 

@@ -36,6 +36,14 @@ export interface PageAction extends MenuAction {
   readonly onlyWhen?: readonly string[];
 }
 
+/** What the address of a page says, before anybody opened it. */
+export interface NextAddress {
+  readonly id: string;
+  readonly params: Readonly<Record<string, string>>;
+}
+
+export type LoadAhead = (address: NextAddress) => void;
+
 interface AnyPage {
   /** In the address, and in the configuration of a market: `add-a-vehicle`. */
   readonly name: string;
@@ -151,6 +159,11 @@ export interface OwnPage extends AnyPage {
   /** Somebody finishes something here, such as paying: nothing around it leads away. */
   readonly isCalm?: boolean;
   readonly load: () => Promise<Type<unknown>>;
+  /**
+   * Asks for what the page needs first, once somebody points at a link to it.
+   * It can `inject()`.
+   */
+  readonly ahead?: LoadAhead;
 }
 
 /** Pages that differ only in what they say here. */
