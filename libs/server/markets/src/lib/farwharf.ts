@@ -1,3 +1,9 @@
+import type {
+  Condition,
+  Options,
+  Section,
+  WidgetPlacement,
+} from '@marketplace/core/configuration/util';
 import {
   art,
   electronics,
@@ -29,12 +35,47 @@ import {
   HOW_IT_WORKS,
   LANDING,
   SEEN_BEFORE,
-  greeting,
   labelled,
   section,
   widget,
 } from './page-parts';
 import { denseMarketplace } from './presets';
+
+/** What takes turns at the top of the front page. */
+const SLIDES = [
+  {
+    title: 'Everything, from everywhere',
+    text: 'Eleven departments, and sellers from many countries. We bring it to your door.',
+    link: 'search/results',
+    picture: '/demo/goods/vintage-suitcase-stickers-front.avif',
+  },
+  {
+    title: 'It gets dark early',
+    text: 'Lamps, lanterns and candles for long evenings.',
+    link: 'search/results?f.type=home-decor',
+    picture: '/demo/goods/lantern-front.avif',
+  },
+  {
+    title: 'Fix it yourself',
+    text: 'Tools that have done this before.',
+    link: 'search/results?f.type=tool',
+    picture: '/demo/goods/drill-side.avif',
+  },
+  {
+    title: 'A chair to stay in',
+    text: 'Furniture with a few good years ahead.',
+    link: 'search/results?f.type=furniture',
+    picture: '/demo/goods/greenchair-front.avif',
+  },
+];
+
+const card = (name: string, options?: Options, when?: Condition) =>
+  widget(name, options, { design: 'picture-card', ...(when ? { when } : {}) });
+
+const panel = (one: WidgetPlacement): Section => ({
+  ...section('stack', [one]),
+  look: { ground: 'panel' },
+});
 
 /** Everything, from everywhere: many departments, sellers in many countries. */
 export const farwharf: MarketDefinition = {
@@ -137,42 +178,114 @@ export const farwharf: MarketDefinition = {
     pages: {
       [LANDING]: {
         template: 'shop-window',
-        options: { heroHeight: 'medium' },
+        options: { ground: 'none' },
+        // The wall of cards says what is new, and more.
+        replaces: ['main'],
         slots: {
-          hero: greeting({
-            title: 'Everything, from everywhere',
-            text: 'Eleven departments, and sellers from many countries. We bring it to your door.',
-          }).slots.hero,
+          hero: [
+            section('stack', [
+              widget(
+                'blocks/heroes/slider-hero',
+                { slides: SLIDES },
+                {
+                  design: 'banner',
+                },
+              ),
+            ]),
+          ],
           main: [
-            section('stack', [
-              {
-                widget: 'discovery/categories/category-grid',
-                design: 'circles',
-                options: { title: 'Departments', count: 11, level: 'top' },
-              },
-            ]),
-            section('stack', [
-              {
-                widget: 'discovery/recommendations/picked-for-you',
-                design: 'carousel',
-                options: { count: 12 },
-              },
-            ]),
-            section('stack', ['discovery/deals/deal-of-the-day']),
-            section('stack', [BECAUSE_YOU_LOOKED]),
-            section('stack', [SEEN_BEFORE]),
-            section('stack', [
+            // What is about somebody first. For who is new, the later ones move up.
+            section(
+              'card-wall',
+              [
+                card('orders/history/latest-order', {}, { signedIn: true }),
+                card('discovery/recommendations/recently-viewed', {
+                  title: 'Go on where you left off',
+                }),
+                widget(
+                  'orders/history/buy-again',
+                  {},
+                  {
+                    when: { signedIn: true },
+                  },
+                ),
+                card('discovery/recommendations/picked-for-you', {
+                  whenNew: 'hide',
+                }),
+                card('discovery/recommendations/because-you-looked'),
+                card('discovery/saved/favourites-strip', {
+                  title: 'You saved these',
+                }),
+                widget(
+                  'search/saved-searches/new-matches',
+                  {},
+                  {
+                    when: { signedIn: true },
+                  },
+                ),
+                card('discovery/recommendations/because-you-looked', {
+                  about: 2,
+                }),
+                widget(
+                  'account/access/sign-in-prompt',
+                  {
+                    title: 'Sign in, and this page is yours',
+                    text: 'What you bought, what you saved and what fits you stands right here.',
+                  },
+                  { design: 'card', when: { signedIn: false } },
+                ),
+                card('discovery/categories/category-grid', {
+                  title: 'Eleven departments',
+                  level: 'top',
+                }),
+                card('discovery/deals/deal-of-the-day', {
+                  title: 'Cheaper today',
+                }),
+                card('blocks/listings/listing-grid', {
+                  title: 'Somewhere to sit',
+                  type: 'furniture',
+                  link: 'search/results?f.type=furniture',
+                }),
+                card('blocks/listings/listing-grid', {
+                  title: 'For the kitchen',
+                  type: 'kitchen',
+                  link: 'search/results?f.type=kitchen',
+                }),
+                card('blocks/listings/listing-grid', {
+                  title: 'Small things, small prices',
+                  show: 'cheapest',
+                  link: 'search/results?sort=price',
+                }),
+                card('blocks/listings/listing-grid', {
+                  title: 'Sneakers for every day',
+                  type: 'shoe',
+                  link: 'search/results?f.type=shoe',
+                }),
+                card('blocks/listings/listing-grid', {
+                  title: 'Just came in',
+                  show: 'newest',
+                  link: 'search/results?sort=-publishedAt',
+                }),
+              ],
+              { gap: 'medium' },
+            ),
+            panel({
+              widget: 'discovery/recommendations/picked-for-you',
+              design: 'carousel',
+              options: { count: 16, whenNew: 'hide' },
+            }),
+            panel(BECAUSE_YOU_LOOKED),
+            panel(
+              widget('blocks/listings/listing-carousel', {
+                title: 'What people save most',
+              }),
+            ),
+            panel(
               widget('discovery/recommendations/because-you-looked', {
                 about: 2,
               }),
-            ]),
-            section('stack', [
-              widget('blocks/listings/listing-carousel', {
-                title: 'Small things, small prices',
-                show: 'cheapest',
-              }),
-            ]),
-            section('stack', ['blocks/showcases/seller-grid']),
+            ),
+            panel(SEEN_BEFORE),
           ],
           extra: [
             section('stack', [

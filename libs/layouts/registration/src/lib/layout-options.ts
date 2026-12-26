@@ -221,6 +221,10 @@ export const layoutOptions: Readonly<
     import('@marketplace/layouts/arrangement/drawer').then(
       (m) => m.DRAWER_OPTIONS,
     ),
+  'arrangement/card-wall': () =>
+    import('@marketplace/layouts/arrangement/card-wall').then(
+      (m) => m.CARD_WALL_OPTIONS,
+    ),
   'arrangement/pop-up': () =>
     import('@marketplace/layouts/arrangement/pop-up').then(
       (m) => m.POP_UP_OPTIONS,

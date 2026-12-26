@@ -50,7 +50,7 @@ export const domains: readonly Domain[] = [
     manage: 'discovery.recommendations.manage',
     isAlwaysOn: false,
     uses: [],
-    pages: ['picked-for-you'],
+    pages: ['picked-for-you', 'looked-at'],
   },
   {
     module: 'discovery/guides',

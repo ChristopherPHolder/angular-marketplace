@@ -18,6 +18,10 @@ export const loads: WidgetLoads = {
     import('@marketplace/orders/history/widget-latest-order').then(
       (m) => m.LatestOrderWidget,
     ),
+  'history/buy-again': () =>
+    import('@marketplace/orders/history/widget-buy-again').then(
+      (m) => m.BuyAgainWidget,
+    ),
   'delivery/delivery-estimate': () =>
     import('@marketplace/orders/delivery/widget-delivery-estimate').then(
       (m) => m.DeliveryEstimateWidget,

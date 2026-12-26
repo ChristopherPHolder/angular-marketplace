@@ -15,6 +15,7 @@ import { SHOP_WINDOW_OPTIONS } from '../shop-window-options';
   styleUrl: './shop-window.scss',
   host: {
     '[attr.data-hero-height]': 'options().heroHeight',
+    '[attr.data-ground]': 'options().ground',
     '[attr.data-extra]': 'options().extra',
   },
 })

@@ -249,6 +249,7 @@ export const blocks: AreaBlocks = {
       name: 'account/access/sign-in-prompt',
       label: 'Sign in prompt',
       module: 'account/access',
+      designs: ['note', 'card'],
     },
     {
       name: 'account/profile/profile-completeness',

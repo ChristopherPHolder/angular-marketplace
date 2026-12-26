@@ -1,4 +1,14 @@
-@if (suggestions.listings(); as listings) {
+@if (isCard) {
+  <entity-picture-card
+    [heading]="title()"
+    [pictures]="pictures()"
+    [link]="
+      suggestions.isPersonal()
+        ? 'discovery/recommendations/picked-for-you'
+        : 'search/results'
+    "
+  />
+} @else if (suggestions.listings(); as listings) {
   @if (listings.length) {
     <header>
       @if (!label) {

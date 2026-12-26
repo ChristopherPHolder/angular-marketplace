@@ -9,9 +9,11 @@ export const discovery: Words = {
   'All categories, from the broadest to the most particular.':
     'Todas las categorías, de la más amplia a la más concreta.',
   'All collections': 'Todas las colecciones',
+  'All deals': 'Todas las ofertas',
   'All favourites': 'Todos los favoritos',
   'All guides': 'Todas las guías',
   'All trends': 'Todas las tendencias',
+  'All you looked at': 'Todo lo que has visto',
   'Anyone who sells here can announce an event. We look at each before it appears.':
     'Quien vende aquí puede anunciar un evento. Miramos cada uno antes de publicarlo.',
   April: 'abril',
@@ -37,7 +39,9 @@ export const discovery: Words = {
     'Ferias, puertas abiertas y talleres de las próximas semanas.',
   February: 'febrero',
   'Followers: highest first': 'Con más seguidores primero',
+  'Forget all of it': 'Olvidarlo todo',
   'Forget what I looked at': 'Olvidar lo que he visto',
+  'Forget {name}': 'Olvidar {name}',
   'Good to know before you buy': 'Lo que conviene saber antes de comprar',
   Guide: 'Guía',
   'Guide topic': 'Tema de la guía',
@@ -146,10 +150,13 @@ export const discovery: Words = {
   'We couldn’t load what you saved': 'No pudimos cargar lo que guardaste',
   'We keep the payment until you have what you ordered.':
     'Guardamos el pago hasta que tengas lo que pediste.',
+  'We pick things for you from this list. It stays in your browser, and you decide what is on it.':
+    'Con esta lista elegimos cosas para ti. Se queda en tu navegador y tú decides qué hay en ella.',
   'What differs': 'En qué se diferencian',
   'What grows right now': 'Lo que crece ahora',
   'What things cost this year': 'Lo que cuestan las cosas este año',
   'What you compare': 'Lo que comparas',
+  'What you looked at': 'Lo que has visto',
   'What you open shows up here': 'Lo que abras aparecerá aquí',
   'What you saved, with the newest price.':
     'Lo que has guardado, con el precio más reciente.',

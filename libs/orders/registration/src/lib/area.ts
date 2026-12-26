@@ -23,7 +23,7 @@ export const ordersArea: AreaRegistration = {
     {
       overview: ['waiting-for-you', 'spending-summary'],
       protection: ['protection-badge'],
-      history: ['latest-order'],
+      history: ['latest-order', 'buy-again'],
       delivery: ['delivery-estimate', 'pickup-points'],
       returns: ['return-eligibility'],
       refunds: ['refund-status'],

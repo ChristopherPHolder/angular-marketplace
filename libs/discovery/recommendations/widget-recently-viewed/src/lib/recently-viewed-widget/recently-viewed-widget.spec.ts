@@ -44,13 +44,16 @@ describe(RecentlyViewedWidget, () => {
     expect(screen.queryByRole('combobox')).toBeNull();
   });
 
-  it.each(['rows', 'carousel'])('says what matters as “%s”', async (design) => {
-    mountRecentlyViewed({ design });
+  it.each(['rows', 'carousel', 'picture-card'])(
+    'says what matters as “%s”',
+    async (design) => {
+      mountRecentlyViewed({ design });
 
-    expect(
-      (await screen.findAllByText(listingMother.list(1)[0].title)).length,
-    ).toBeGreaterThan(0);
-  });
+      expect(
+        (await screen.findAllByText(listingMother.list(1)[0].title)).length,
+      ).toBeGreaterThan(0);
+    },
+  );
 
   function mountRecentlyViewed(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({

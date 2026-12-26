@@ -36,6 +36,7 @@ export const blocks: AreaBlocks = {
       name: 'blocks/heroes/slider-hero',
       label: 'Slider hero',
       module: 'blocks/heroes',
+      designs: ['full', 'banner'],
     },
     {
       name: 'blocks/heroes/product-hero',
@@ -64,7 +65,13 @@ export const blocks: AreaBlocks = {
       name: 'blocks/listings/listing-grid',
       label: 'Listing grid',
       module: 'blocks/listings',
-      designs: ['even', 'masonry', 'featured-first', 'small-rows'],
+      designs: [
+        'even',
+        'masonry',
+        'featured-first',
+        'small-rows',
+        'picture-card',
+      ],
     },
     {
       name: 'blocks/showcases/brand-wall',

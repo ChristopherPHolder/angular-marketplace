@@ -39,6 +39,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `history/testing`: Everything after paying (history). Fakes and sample data for tests.
 - `history/ui`: Everything after paying (history). How it looks.
 - `history/util`: Everything after paying (history). Types and plain functions.
+- `history/widget-buy-again`: Everything after paying (history). The "buy again" widget.
 - `history/widget-latest-order`: Everything after paying (history). The "latest order" widget.
 - `invoices/data-access`: Everything after paying (invoices). Loads, keeps and changes it.
 - `invoices/feature-invoice`: Everything after paying (invoices). The "invoice" page.

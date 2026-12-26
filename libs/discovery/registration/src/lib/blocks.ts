@@ -112,6 +112,13 @@ export const blocks: AreaBlocks = {
       kind: 'landing',
     },
     {
+      name: 'discovery/recommendations/looked-at',
+      label: 'Looked at',
+      module: 'discovery/recommendations',
+      path: 'discovery/recommendations/looked-at',
+      kind: 'landing',
+    },
+    {
       name: 'discovery/guides/guide-index',
       label: 'Guide index',
       module: 'discovery/guides',
@@ -212,7 +219,7 @@ export const blocks: AreaBlocks = {
       name: 'discovery/categories/category-grid',
       label: 'Category grid',
       module: 'discovery/categories',
-      designs: ['equal', 'circles'],
+      designs: ['equal', 'circles', 'picture-card'],
     },
     {
       name: 'discovery/categories/breadcrumbs',
@@ -241,19 +248,19 @@ export const blocks: AreaBlocks = {
       name: 'discovery/recommendations/recently-viewed',
       label: 'Recently viewed',
       module: 'discovery/recommendations',
-      designs: ['rows', 'carousel'],
+      designs: ['rows', 'carousel', 'picture-card'],
     },
     {
       name: 'discovery/recommendations/because-you-looked',
       label: 'Because you looked',
       module: 'discovery/recommendations',
-      designs: ['carousel', 'grid'],
+      designs: ['carousel', 'grid', 'picture-card'],
     },
     {
       name: 'discovery/recommendations/picked-for-you',
       label: 'Picked for you',
       module: 'discovery/recommendations',
-      designs: ['grid', 'carousel'],
+      designs: ['grid', 'carousel', 'picture-card'],
     },
     {
       name: 'discovery/recommendations/bought-together',
@@ -303,7 +310,7 @@ export const blocks: AreaBlocks = {
       name: 'discovery/saved/favourites-strip',
       label: 'Favourites strip',
       module: 'discovery/saved',
-      designs: ['rows', 'carousel'],
+      designs: ['rows', 'carousel', 'picture-card'],
     },
     {
       name: 'discovery/compare/compare-tray',
@@ -314,7 +321,7 @@ export const blocks: AreaBlocks = {
       name: 'discovery/deals/deal-of-the-day',
       label: 'Deal of the day',
       module: 'discovery/deals',
-      designs: ['hero', 'tile'],
+      designs: ['hero', 'tile', 'picture-card'],
     },
     {
       name: 'discovery/deals/deal-countdown',

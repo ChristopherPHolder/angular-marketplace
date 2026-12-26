@@ -311,7 +311,7 @@ export const blocks: AreaBlocks = {
       name: 'search/saved-searches/new-matches',
       label: 'New matches',
       module: 'search/saved-searches',
-      like: 'records/explorer/record-list',
+      designs: ['rows', 'carousel'],
     },
     {
       name: 'search/wanted/wanted-card',
@@ -423,6 +423,10 @@ export const blocks: AreaBlocks = {
     'search/saved-searches/save-this-search': () =>
       import('@marketplace/search/saved-searches/widget-save-this-search').then(
         (m) => m.saveThisSearchSettings,
+      ),
+    'search/saved-searches/new-matches': () =>
+      import('@marketplace/search/saved-searches/widget-new-matches').then(
+        (m) => m.newMatchesSettings,
       ),
     'search/wanted/wanted-card': () =>
       import('@marketplace/search/wanted/widget-wanted-card').then(

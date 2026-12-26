@@ -6,6 +6,8 @@ import { Interests } from '@marketplace/discovery/recommendations/data-access';
 import {
   ListingCollection,
   ListingPicture,
+  PictureCard,
+  injectCardPictures,
 } from '@marketplace/entities/listing/ui';
 import {
   BecauseYouLookedOptions,
@@ -19,7 +21,13 @@ import {
  */
 @Component({
   selector: 'discovery-because-you-looked-widget',
-  imports: [ListingCollection, ListingPicture, MarketLink, TextPipe],
+  imports: [
+    ListingCollection,
+    ListingPicture,
+    MarketLink,
+    PictureCard,
+    TextPipe,
+  ],
   templateUrl: './because-you-looked-widget.html',
   styles: `
     :host {
@@ -65,6 +73,7 @@ export class BecauseYouLookedWidget {
   private readonly widget = injectWidget<BecauseYouLookedOptions>();
   private readonly interests = inject(Interests);
   protected readonly options = readBecauseYouLookedOptions(this.widget.options);
+  protected readonly isCard = this.widget.design === 'picture-card';
   protected readonly like = this.widget.design === 'grid' ? 'grid' : 'carousel';
 
   private readonly subjects = this.interests.subjects();
@@ -75,4 +84,6 @@ export class BecauseYouLookedWidget {
     this.subject,
     () => this.options.count,
   );
+  private readonly toPictures = injectCardPictures();
+  protected readonly pictures = computed(() => this.toPictures(this.others()));
 }

@@ -22,11 +22,14 @@ import {
   imports: [Icon, MarketLink, MediaImage, MoneyPipe, TextPipe, Turns],
   templateUrl: './slider-hero-widget.html',
   styleUrl: './slider-hero-widget.scss',
+  host: { '[class.banner]': 'isBanner' },
 })
 export class SliderHeroWidget {
   private readonly widget = injectWidget<SliderHeroOptions>();
   private readonly store = inject(HeroesStore);
   protected readonly options = readSliderHeroOptions(this.widget.options);
+  /** Low, with the words beside the thing: a page goes on right below it. */
+  protected readonly isBanner = this.widget.design === 'banner';
   private readonly listingsPage = this.store.listings(() =>
     this.options.slides.length
       ? undefined

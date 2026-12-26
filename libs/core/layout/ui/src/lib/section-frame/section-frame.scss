@@ -23,6 +23,15 @@
   border-image: conic-gradient(var(--ground) 0 0) fill 0 / 0 / 0 100vw;
 }
 
+/* A sheet of its own on the page, with room to the one before. */
+:host([data-ground='panel']) {
+  margin-block-start: calc(var(--space) * 5);
+  padding: calc(var(--space) * 6);
+  border-image: none;
+  border-radius: var(--radius-card, var(--radius));
+  background: var(--color-surface);
+}
+
 /* What stands on a dark ground draws with the same variables, so they change places. */
 :host([data-ground='strong']),
 :host([data-ground='picture']) {

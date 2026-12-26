@@ -12,6 +12,27 @@ export const FARWHARF_WORDS: MarketConfiguration['translations'] = {
     'Everything, from everywhere': 'Alles, von überall',
     'Eleven departments, and sellers from many countries. We bring it to your door.':
       'Elf Abteilungen, und Verkäufer aus vielen Ländern. Wir bringen es bis zu Ihrer Tür.',
+    'A chair to stay in': 'Ein Stuhl zum Bleiben',
+    'Furniture with a few good years ahead.':
+      'Möbel, die noch gute Jahre vor sich haben.',
+    'It gets dark early': 'Es wird früh dunkel',
+    'Lamps, lanterns and candles for long evenings.':
+      'Lampen, Laternen und Kerzen für lange Abende.',
+    'Fix it yourself': 'Selbst reparieren',
+    'Tools that have done this before.':
+      'Werkzeug, das das schon einmal gemacht hat.',
+    'Go on where you left off': 'Weiter, wo Sie aufgehört haben',
+    'You saved these': 'Das haben Sie gemerkt',
+    'Sign in, and this page is yours':
+      'Melden Sie sich an, und diese Seite gehört Ihnen',
+    'What you bought, what you saved and what fits you stands right here.':
+      'Was Sie gekauft und gemerkt haben und was zu Ihnen passt, steht dann genau hier.',
+    'Eleven departments': 'Elf Abteilungen',
+    'Cheaper today': 'Heute günstiger',
+    'Somewhere to sit': 'Ein Platz zum Sitzen',
+    'For the kitchen': 'Für die Küche',
+    'Sneakers for every day': 'Sneaker für jeden Tag',
+    'Just came in': 'Gerade eingetroffen',
     'Small things, small prices': 'Kleine Dinge, kleine Preise',
     'However far it comes': 'Egal, wie weit es kommt',
     'Your money waits': 'Ihr Geld wartet',
@@ -82,6 +103,26 @@ export const FARWHARF_WORDS: MarketConfiguration['translations'] = {
     'Everything, from everywhere': 'De todo, de todas partes',
     'Eleven departments, and sellers from many countries. We bring it to your door.':
       'Once departamentos y vendedores de muchos países. Te lo llevamos a la puerta.',
+    'A chair to stay in': 'Una silla para quedarse',
+    'Furniture with a few good years ahead.':
+      'Muebles con unos cuantos años buenos por delante.',
+    'It gets dark early': 'Anochece temprano',
+    'Lamps, lanterns and candles for long evenings.':
+      'Lámparas, faroles y velas para noches largas.',
+    'Fix it yourself': 'Arréglalo tú',
+    'Tools that have done this before.':
+      'Herramientas que ya lo han hecho antes.',
+    'Go on where you left off': 'Sigue donde lo dejaste',
+    'You saved these': 'Guardaste esto',
+    'Sign in, and this page is yours': 'Inicia sesión y esta página es tuya',
+    'What you bought, what you saved and what fits you stands right here.':
+      'Lo que compraste, lo que guardaste y lo que va contigo estará justo aquí.',
+    'Eleven departments': 'Once departamentos',
+    'Cheaper today': 'Hoy más barato',
+    'Somewhere to sit': 'Un sitio donde sentarse',
+    'For the kitchen': 'Para la cocina',
+    'Sneakers for every day': 'Zapatillas para cada día',
+    'Just came in': 'Recién llegado',
     'Small things, small prices': 'Cosas pequeñas, precios pequeños',
     'However far it comes': 'Venga de donde venga',
     'Your money waits': 'Tu dinero espera',

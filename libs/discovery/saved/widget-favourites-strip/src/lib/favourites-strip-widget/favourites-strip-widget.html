@@ -1,4 +1,11 @@
-@if (listings.hasValue()) {
+@if (design === 'picture-card') {
+  <entity-picture-card
+    link="discovery/saved/favourites"
+    linkLabel="All favourites"
+    [heading]="options.title"
+    [pictures]="pictures()"
+  />
+} @else if (listings.hasValue()) {
   @if (!shown().length) {
     <ds-empty-state
       [heading]="

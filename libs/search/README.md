@@ -58,6 +58,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `saved-searches/feature-shell`: Look for something specific, in whichever way suits (saved searches). The routes.
 - `saved-searches/testing`: Look for something specific, in whichever way suits (saved searches). Fakes and sample data for tests.
 - `saved-searches/util`: Look for something specific, in whichever way suits (saved searches). Types and plain functions.
+- `saved-searches/widget-new-matches`: Look for something specific, in whichever way suits (saved searches). The "new matches" widget.
 - `saved-searches/widget-save-this-search`: Look for something specific, in whichever way suits (saved searches). The "save this search" widget.
 - `voice-search/data-access`: Look for something specific, in whichever way suits (voice search). Loads, keeps and changes it.
 - `voice-search/testing`: Look for something specific, in whichever way suits (voice search). Fakes and sample data for tests.

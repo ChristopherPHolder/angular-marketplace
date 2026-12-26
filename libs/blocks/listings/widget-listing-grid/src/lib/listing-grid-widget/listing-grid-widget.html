@@ -1,38 +1,46 @@
-<core-widget-frame
-  [of]="listings"
-  [isEmpty]="listings.hasValue() && !listings.value().items.length"
-  empty="Nothing for sale right now"
-  [whenEmpty]="options.whenEmpty"
-  failure="We couldn’t load the listings"
-  like="tile"
-  [count]="4"
->
-  <ng-template>
-    @switch (design) {
-      @case ('masonry') {
-        <blocks-listing-grid-masonry
-          [options]="options"
-          [listings]="listings.value()!.items"
-        />
+@if (design === 'picture-card') {
+  <entity-picture-card
+    [heading]="options.title"
+    [pictures]="pictures()"
+    [link]="options.link"
+  />
+} @else {
+  <core-widget-frame
+    [of]="listings"
+    [isEmpty]="listings.hasValue() && !listings.value().items.length"
+    empty="Nothing for sale right now"
+    [whenEmpty]="options.whenEmpty"
+    failure="We couldn’t load the listings"
+    like="tile"
+    [count]="4"
+  >
+    <ng-template>
+      @switch (design) {
+        @case ('masonry') {
+          <blocks-listing-grid-masonry
+            [options]="options"
+            [listings]="listings.value()!.items"
+          />
+        }
+        @case ('featured-first') {
+          <blocks-listing-grid-featured-first
+            [options]="options"
+            [listings]="listings.value()!.items"
+          />
+        }
+        @case ('small-rows') {
+          <blocks-listing-grid-small-rows
+            [options]="options"
+            [listings]="listings.value()!.items"
+          />
+        }
+        @default {
+          <blocks-listing-grid-even
+            [options]="options"
+            [listings]="listings.value()!.items"
+          />
+        }
       }
-      @case ('featured-first') {
-        <blocks-listing-grid-featured-first
-          [options]="options"
-          [listings]="listings.value()!.items"
-        />
-      }
-      @case ('small-rows') {
-        <blocks-listing-grid-small-rows
-          [options]="options"
-          [listings]="listings.value()!.items"
-        />
-      }
-      @default {
-        <blocks-listing-grid-even
-          [options]="options"
-          [listings]="listings.value()!.items"
-        />
-      }
-    }
-  </ng-template>
-</core-widget-frame>
+    </ng-template>
+  </core-widget-frame>
+}
