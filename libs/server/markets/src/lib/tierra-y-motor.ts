@@ -13,6 +13,7 @@ import {
   SELLING,
 } from './module-groups';
 import {
+  ASK_THE_SELLER,
   DETAILS,
   HOW_IT_WORKS,
   LANDING,
@@ -65,6 +66,7 @@ export const tierraYMotor: MarketDefinition = {
       'listing/location',
       'listing/pricing',
       'purchase/offers',
+      'communication/messages',
       'purchase/reservations',
     ],
     catalog: {
@@ -96,6 +98,14 @@ export const tierraYMotor: MarketDefinition = {
       [DETAILS]: {
         template: 'sticky-summary',
         slots: {
+          summary: [
+            section('stack', [
+              'listing/details/key-facts',
+              'purchase/offers/offer-button',
+              'listing/sellers/seller-card',
+              ASK_THE_SELLER,
+            ]),
+          ],
           main: [
             section('tabs', [
               labelled('Descripción', 'listing/details/description'),
