@@ -22,6 +22,11 @@
   .text {
     display: contents;
   }
+  .media {
+    /* From one edge of the window to the other. */
+    --radius-card: 0;
+    --media-edge: calc(var(--space) * 4);
+  }
   .text > section {
     padding: calc(var(--space) * 5) calc(var(--space) * 4) 0;
   }
@@ -39,10 +44,7 @@
     border-block-start: calc(var(--space) * 2) solid var(--color-surface);
   }
   :host([data-actions='bar']) .actions {
-    --bar-row: flex;
-    --bar-only: block;
-    --bar-rest: none;
-
+    container: bar / inline-size;
     position: sticky;
     inset-block-end: var(--frame-bottom, 0px);
     z-index: 2;

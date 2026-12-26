@@ -1,19 +1,8 @@
 @if (slots()['media']; as media) {
-  <section class="media" [coreOnly]="media.only" [class.large]="large()">
+  <section class="media" [coreOnly]="media.only">
     <div class="picture">
       <ng-container [ngTemplateOutlet]="media.content" />
     </div>
-    <button
-      dsButton
-      iconOnly
-      type="button"
-      variant="secondary"
-      [attr.aria-pressed]="large()"
-      [attr.aria-label]="'Larger pictures' | text"
-      (click)="large.set(!large())"
-    >
-      <ds-icon name="expand" [size]="20" />
-    </button>
   </section>
 }
 <div class="half">

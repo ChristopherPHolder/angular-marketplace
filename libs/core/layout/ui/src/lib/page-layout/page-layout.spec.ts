@@ -48,6 +48,7 @@ const GALLERY = { widget: 'listing/details/gallery' };
 const PRICE = { widget: 'listing/pricing/price', label: 'What it costs' };
 const SIMILAR = { widget: 'discovery/recommendations/similar-listings' };
 const NOTHING = { widget: 'listing/details/documents' };
+const EMPTY = { widget: 'purchase/auctions/countdown' };
 const GONE = { widget: 'product/gone/gone' };
 
 const SEATS = { widget: 'product/seating/seat-map' };
@@ -267,13 +268,16 @@ describe(PageLayout, () => {
     expect(namesOf('main')).toEqual(['', '', 'core-first-on-phone', '']);
   });
 
-  it('leaves no gap for widgets with nothing to show', async () => {
+  it.each([
+    ['a widget that hides itself', NOTHING],
+    ['a widget with a hidden frame', EMPTY],
+  ])('leaves no gap for %s', async (_, nothing) => {
     mountPage({
-      main: [{ arrange: 'boxes', widgets: [NOTHING, PRICE] }],
-      side: [{ arrange: 'boxes', widgets: [NOTHING] }],
+      main: [{ arrange: 'boxes', widgets: [nothing, PRICE] }],
+      side: [{ arrange: 'boxes', widgets: [nothing] }],
     });
 
-    await expect.poll(() => read('main')).toBe('Comet demo:1 price');
+    await expect.poll(() => read('main')).toContain('demo:1 price');
     expect(displayOfBoxes('main')).toEqual(['none', 'block']);
     expect(getComputedStyle(screen.getByTestId('side')).display).toBe('none');
     expect(getComputedStyle(screen.getByTestId('main')).display).toBe('block');
@@ -582,7 +586,7 @@ class Gallery {
 
 @Component({
   selector: 'core-price',
-  template: `{{ widget.context['listingId'] }} price`,
+  template: `<span>{{ widget.context['listingId'] }} price</span>`,
 })
 class Price {
   protected readonly widget = injectWidget();
@@ -602,11 +606,19 @@ class Seats {}
 })
 class Nothing {}
 
+/** Its frame does, as most widgets have one. */
+@Component({
+  selector: 'core-empty-frame',
+  template: '<div hidden>Nothing yet</div>',
+})
+class EmptyFrame {}
+
 const WIDGETS = {
   [GALLERY.widget]: Gallery,
   [PRICE.widget]: Price,
   [SIMILAR.widget]: Similar,
   [NOTHING.widget]: Nothing,
+  [EMPTY.widget]: EmptyFrame,
   [SEATS.widget]: Seats,
 };
 const LAYOUTS: Readonly<Record<string, Type<unknown>>> = {

@@ -447,7 +447,6 @@ export const shared: Words = {
   'Known for': 'Conocido por',
   Language: 'Idioma',
   Large: 'Grande',
-  'Larger pictures': 'Fotos más grandes',
   Last: 'Último',
   'Last 30 days': 'Últimos 30 días',
   'Last 7 days': 'Últimos 7 días',

@@ -18,6 +18,7 @@
 }
 
 .media {
+  container: filled / size;
   display: grid;
   block-size: calc(var(--frame-height, 100dvh) * var(--media) / 100);
   margin-block-start: calc(var(--frame-over, 0px) * -1);
@@ -34,7 +35,9 @@
   .media {
     position: sticky;
     inset-block-start: 0;
-    margin-block-end: calc(var(--space) * -8);
+    --media-covered: calc(var(--space) * 8);
+
+    margin-block-end: calc(var(--media-covered) * -1);
   }
   .sheet {
     display: flex;
@@ -57,6 +60,7 @@
     border-block: 1px solid var(--color-border);
   }
   .actions {
+    container: bar / inline-size;
     position: sticky;
     inset-block-end: calc(
       var(--frame-bottom, 0px) + (var(--space) * 3) +
@@ -64,7 +68,8 @@
     );
     z-index: 2;
     order: 1;
-    padding: calc(var(--space) * 2);
+    padding: calc(var(--space) * 2) calc(var(--space) * 2)
+      calc(var(--space) * 2) calc(var(--space) * 5);
     border-radius: calc(var(--radius) * 3);
     background: var(--color-surface);
     box-shadow: var(--shadow);
@@ -73,7 +78,9 @@
 
 @media (width >= 48rem) {
   .media {
-    margin-block-end: calc(var(--space) * -12);
+    --media-covered: calc(var(--space) * 12);
+
+    margin-block-end: calc(var(--media-covered) * -1);
   }
   .bar,
   .body {

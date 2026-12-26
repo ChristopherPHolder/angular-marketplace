@@ -11,7 +11,7 @@ import { DimensionsPipe } from '../dimensions-pipe';
   styles: `
     :host {
       display: block;
-      text-align: end;
+      text-align: var(--figures, end);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }

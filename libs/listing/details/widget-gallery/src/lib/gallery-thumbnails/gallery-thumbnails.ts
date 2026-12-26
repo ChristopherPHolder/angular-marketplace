@@ -27,10 +27,12 @@ import { Picture } from '@marketplace/core/media/util';
   </ul>`,
   styles: `
     ul {
+      --picture-fit: cover;
+
       display: flex;
       gap: calc(var(--space) * 2);
       margin: 0;
-      padding: 2px;
+      padding: 2px var(--media-edge, 2px);
       overflow: auto;
       list-style: none;
       scrollbar-width: thin;
@@ -56,6 +58,19 @@ import { Picture } from '@marketplace/core/media/util';
       ul {
         flex-direction: column;
         max-block-size: 34rem;
+      }
+    }
+    @container filled (width > 0) {
+      ul {
+        flex-direction: row;
+        justify-content: safe center;
+        padding-inline: calc(var(--space) * 4);
+      }
+      li {
+        flex-basis: 3.5rem;
+      }
+      button:not([aria-current]) {
+        border-color: var(--color-background);
       }
     }
   `,

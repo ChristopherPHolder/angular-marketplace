@@ -9,9 +9,8 @@
 }
 
 .media {
-  position: sticky;
-  inset-block-start: var(--frame-top, 0px);
   overflow: hidden;
+  container: filled / size;
   background: var(--color-surface);
 }
 
@@ -53,22 +52,11 @@ section + section {
 }
 
 @media (width < 48rem) {
+  .actions {
+    container: bar / inline-size;
+  }
   .media {
-    z-index: 1;
     block-size: calc(var(--frame-height, 100dvh) * 0.46);
-    transition: block-size var(--motion) ease;
-  }
-  .large {
-    block-size: var(--frame-height, 100dvh);
-  }
-  button {
-    position: absolute;
-    inset: auto calc(var(--space) * 3) calc(var(--space) * 3) auto;
-    box-shadow: var(--shadow);
-    &[aria-pressed='true'] {
-      background: var(--color-primary);
-      color: var(--color-on-primary);
-    }
   }
 }
 
@@ -81,12 +69,14 @@ section + section {
     flex-direction: row-reverse;
   }
   .media {
+    /* Half a window is narrow and high, and nothing on sale may be cut off. */
+    --picture-fit: contain;
+
+    position: sticky;
+    inset-block-start: var(--frame-top, 0px);
     flex: 0 0 calc(var(--share) * 1%);
     min-inline-size: 0;
     block-size: var(--frame-height, 100dvh);
-  }
-  button {
-    display: none;
   }
   .half {
     flex: 1;

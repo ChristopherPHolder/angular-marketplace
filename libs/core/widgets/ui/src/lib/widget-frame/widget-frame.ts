@@ -38,6 +38,9 @@ export interface Loaded {
       display: block;
       container-type: inline-size;
     }
+    :host([hidden]) {
+      display: none;
+    }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
       font: 600 1.375rem / 1.3 var(--font-heading);

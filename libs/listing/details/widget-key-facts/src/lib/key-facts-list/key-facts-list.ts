@@ -33,6 +33,9 @@ import { TextPipe } from '@marketplace/core/localization/ui';
       font-weight: 600;
     }
     :host(.icons) {
+      /* Nothing below them to line up with. */
+      --figures: start;
+
       dl {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));

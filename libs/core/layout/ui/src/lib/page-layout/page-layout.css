@@ -71,20 +71,26 @@ core-page-layout :not(summary, h2) + core-section {
 }
 
 /*
- * A widget with nothing to show hides itself. Whatever is only there for such
- * widgets goes with it, so nobody sees a gap: what an arrangement put around
- * them, and what a template put around such sections.
+ * A widget with nothing to show hides itself, or the frame in it that has all of
+ * its content. Whatever is only there for such widgets goes with it, so nobody
+ * sees a gap: what an arrangement put around them, and what a template put around
+ * such sections.
  */
 core-widget-host > [hidden],
-core-widget-host:has(> [hidden]),
-core-section
-  :has(core-widget-host > [hidden]):not(
-    :has(core-widget-host > :not([hidden]))
+core-widget-host:has(> [hidden], > * > [hidden]):not(
+    :has(> :not([hidden]) > :not([hidden]))
   ),
+core-section
+  :has(core-widget-host > [hidden], core-widget-host > * > [hidden]):not(
+    :has(core-widget-host > :not([hidden]) > :not([hidden]))
+  ):not(core-widget-host *),
 core-page-layout
-  :has(> core-section core-widget-host > [hidden]):not(
-    :has(core-widget-host > :not([hidden]))
-  ):not(:has(> :not(core-section))) {
+  :has(
+    > core-section core-widget-host > [hidden],
+    > core-section core-widget-host > * > [hidden]
+  ):not(:has(core-widget-host > :not([hidden]) > :not([hidden]))):not(
+    :has(> :not(core-section))
+  ) {
   display: none !important;
 }
 
