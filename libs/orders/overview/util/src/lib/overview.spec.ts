@@ -79,6 +79,27 @@ describe(waitingForYou, () => {
     ]);
   });
 
+  it('says what a claim is about, and has the oldest on top', () => {
+    const claim = (id: string, answerBy: string) =>
+      claimWith({
+        id,
+        status: 'waiting-for-buyer',
+        orderId: 'demo:1',
+        answerBy: `${answerBy}T09:00:00Z`,
+      });
+
+    const tasks = waitingForYou(
+      [orderWith({ status: 'preparing' })],
+      [claim('later', '2026-12-28'), claim('sooner', '2026-12-23')],
+      now,
+    );
+
+    expect(tasks).toMatchObject([
+      { id: 'claim-sooner', about: 'Oak table', detail: 'Broken chair' },
+      { id: 'claim-later' },
+    ]);
+  });
+
   it('reminds of the last days to send something back', () => {
     const bought = (day: string) =>
       orderWith({

@@ -9,3 +9,10 @@ form {
 select {
   flex: 0 1 12rem;
 }
+
+/* As many beside each other as there is room for. */
+@media (width < 48rem) {
+  select {
+    flex: 1 1 9rem;
+  }
+}

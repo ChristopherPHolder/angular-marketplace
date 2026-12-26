@@ -1,3 +1,4 @@
+import { Picture } from '@marketplace/core/media/util';
 import { Claim, whoseTurn } from '@marketplace/entities/claim/model';
 import { Order, canReturnOrder } from '@marketplace/entities/order/model';
 
@@ -14,6 +15,9 @@ export interface WaitingTask {
   readonly kind: WaitingKind;
   /** What it is about, such as the name of what was bought. */
   readonly about: string;
+  /** More about it, such as what somebody complained about. */
+  readonly detail?: string;
+  readonly picture?: Picture;
   /** Where it is done. */
   readonly path: string;
   readonly params: Readonly<Record<string, string>>;
@@ -34,6 +38,7 @@ function taskFor(order: Order, now: Date): WaitingTask | undefined {
   const task = {
     id: `order-${order.id}`,
     about: nameOf(order),
+    picture: order.lines[0]?.picture,
     params: { orderId: order.id },
   };
   const page = `orders/history/order/${order.id}`;
@@ -77,21 +82,25 @@ export function waitingForYou(
 ): readonly WaitingTask[] {
   const answers = claims
     .filter((claim) => whoseTurn(claim) === 'buyer')
-    .map(
-      (claim): WaitingTask => ({
+    .map((claim): WaitingTask => {
+      const order = orders.find(({ id }) => id === claim.orderId);
+      return {
         id: `claim-${claim.id}`,
         kind: 'answer-claim',
-        about: claim.subject,
+        about: order ? nameOf(order) : claim.subject,
+        detail: order && claim.subject,
+        picture: order?.lines[0]?.picture,
         path: `orders/claims/claim/${claim.id}`,
         params: {},
         until: claim.answerBy,
-      }),
-    );
+      };
+    });
   return [
     ...answers,
     ...orders.flatMap((order) => taskFor(order, now) ?? []),
   ].toSorted(
     (one, other) =>
-      ORDER_OF_KINDS.indexOf(one.kind) - ORDER_OF_KINDS.indexOf(other.kind),
+      ORDER_OF_KINDS.indexOf(one.kind) - ORDER_OF_KINDS.indexOf(other.kind) ||
+      (one.until ?? '').localeCompare(other.until ?? ''),
   );
 }

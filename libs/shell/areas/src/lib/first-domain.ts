@@ -9,6 +9,9 @@ import { Session } from '@marketplace/core/session/util';
 /** Domains that were made to begin with, whatever comes first in the plan. */
 const BEGINS = ({ path = '' }: Route) => ['overview', 'home'].includes(path);
 
+/** Leads straight back to the market when somebody has done it already. */
+const SIGNING_IN = 'access';
+
 /**
  * The address of an area itself, such as `/market/orders`, leads to the first of
  * its domains that this market has and this person may open. Whoever may open
@@ -37,13 +40,14 @@ export const leadToFirstDomain =
     return false;
   };
 
-/** A visitor may still sign in, so only somebody we know is refused. */
+/** A visitor may still sign in, so only somebody we know is refused something. */
 function allowances(): (domain: Route) => boolean {
   const permissions = inject(Permissions);
   const isSignedIn = inject(Session).isSignedIn();
-  return ({ data }) => {
+  return ({ path, data }) => {
+    if (!isSignedIn) return true;
     const needed: string | undefined = data?.['domainPermission'];
-    return !isSignedIn || !needed || permissions.can(needed);
+    return path !== SIGNING_IN && (!needed || permissions.can(needed));
   };
 }
 

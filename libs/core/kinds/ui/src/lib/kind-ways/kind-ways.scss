@@ -7,6 +7,19 @@
   gap: calc(var(--space) * 2);
   margin-block-end: calc(var(--space) * 4);
 }
+/* One row on a phone, where the list itself is what people came for. */
+@media (width < 48rem) {
+  [role='tablist'] {
+    flex-wrap: nowrap;
+    padding: 3px;
+    margin: -3px -3px calc(var(--space) * 3 - 3px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  button {
+    flex: none;
+  }
+}
 button {
   cursor: pointer;
   border: 1px solid var(--color-border);
