@@ -7,7 +7,11 @@ import { Listing } from '@marketplace/entities/listing/model';
 import { Notifications } from '@marketplace/core/notifications/util';
 import { EMPTY_EDITOR, editorValuesOf } from '@marketplace/selling/editor/util';
 import { provideInventoryFakes } from '@marketplace/selling/inventory/testing';
-import { provideCategoryRepositoryFake } from '@marketplace/entities/category/testing';
+import {
+  CategoryRepositoryFake,
+  categoryMother,
+  provideCategoryRepositoryFake,
+} from '@marketplace/entities/category/testing';
 import { EditorStore } from './editor-store';
 
 const LAMP = {
@@ -71,6 +75,15 @@ describe(EditorStore, () => {
 
     listingFake.refuse();
     await expect(store.addAll([LAMP, LAMP], 'draft')).resolves.toEqual([]);
+  });
+
+  it('offers every category, also more than the server gives at once', async () => {
+    const { store } = createStore();
+    TestBed.inject(CategoryRepositoryFake).set(categoryMother.list(130));
+
+    const categories = TestBed.runInInjectionContext(() => store.categories());
+
+    await expect.poll(() => categories.value()).toHaveLength(130);
   });
 
   function createStore(listings: readonly Listing[] = []) {

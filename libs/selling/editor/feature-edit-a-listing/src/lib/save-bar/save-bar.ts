@@ -50,7 +50,7 @@ import { Button } from '@marketplace/design-system/button';
     :host {
       position: sticky;
       z-index: 1;
-      inset-block-end: 0;
+      inset-block-end: var(--frame-bottom, 0px);
       display: grid;
       gap: calc(var(--space) * 2);
       padding-block: calc(var(--space) * 3);

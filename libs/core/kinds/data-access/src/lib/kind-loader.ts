@@ -14,6 +14,7 @@ import {
   SharedLoads,
   startWith,
   toQueryParams,
+  wholeList,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Kind, Thing } from '@marketplace/core/kinds/util';
@@ -22,6 +23,8 @@ import { Session } from '@marketplace/core/session/util';
 /** How much of what somebody saw lately stays here. Never a burden. */
 const THINGS = 200;
 const PAGES = 20;
+/** More of one kind nobody looks through in a choice. */
+const ALL = 1000;
 
 /** What a loader asks. */
 export interface KindSource<T extends Thing> {
@@ -116,6 +119,14 @@ export abstract class KindLoader<T extends Thing> {
       this.remember(page.items);
     });
     return found;
+  }
+
+  /** Every one of them, for a choice that would be wrong without one. */
+  all(most = ALL): ResourceRef<readonly T[] | undefined> {
+    return this.shared.follow(() => ({
+      id: this.idFor('all'),
+      loader: () => wholeList((asked) => this.repository.list(asked), most),
+    }));
   }
 
   /** For whoever knows some without this loader, such as a search or a form. */

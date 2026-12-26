@@ -17,15 +17,16 @@ export interface CategoryNode {
 @Service()
 export class CategoriesStore {
   private readonly repository = inject(CategoryRepository);
-  private readonly loading = inject(CategoryLoader).list(() => ({
-    pageSize: 100,
-    sort: 'position',
-  }));
+  private readonly loading = inject(CategoryLoader).all();
 
   readonly error = this.loading.error;
   readonly isLoaded = computed(() => this.loading.hasValue());
   readonly categories = computed((): readonly Category[] =>
-    this.loading.hasValue() ? this.loading.value().items : [],
+    this.loading.hasValue()
+      ? this.loading
+          .value()
+          .toSorted((one, other) => one.position - other.position)
+      : [],
   );
   readonly tree = computed(() => this.nodesBelow(undefined, new Set()));
 
@@ -34,12 +35,10 @@ export class CategoriesStore {
     const all = this.categories();
     const isThere = (id: string | undefined) =>
       all.some((one) => one.id === id);
-    return all
-      .filter(({ parentId }) =>
-        // What lost its parent comes to the top, or nobody could reach it.
-        parent ? parentId === parent : !isThere(parentId),
-      )
-      .toSorted((one, other) => one.position - other.position);
+    return all.filter(({ parentId }) =>
+      // What lost its parent comes to the top, or nobody could reach it.
+      parent ? parentId === parent : !isThere(parentId),
+    );
   }
 
   /** Where it can go: anywhere but into itself. */
@@ -56,12 +55,8 @@ export class CategoriesStore {
 
   async save(id: string, changes: Partial<CategoryDraft>): Promise<void> {
     const changed = await this.repository.change(id, changes);
-    this.loading.update(
-      (page) =>
-        page && {
-          ...page,
-          items: page.items.map((one) => (one.id === id ? changed : one)),
-        },
+    this.loading.update((all) =>
+      all?.map((one) => (one.id === id ? changed : one)),
     );
   }
 

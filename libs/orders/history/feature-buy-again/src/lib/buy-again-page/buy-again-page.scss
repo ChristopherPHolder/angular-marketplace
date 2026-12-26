@@ -3,7 +3,7 @@
 }
 .bar {
   position: sticky;
-  inset-block-end: 0;
+  inset-block-end: var(--frame-bottom, 0px);
   z-index: 1;
   display: flex;
   flex-wrap: wrap;
