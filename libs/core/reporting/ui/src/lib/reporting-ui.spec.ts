@@ -149,12 +149,14 @@ describe(DateRangePicker, () => {
     );
 
     expect(range()).toEqual({ from: '2026-02-01', to: '2026-02-28' });
-    await expect.poll(() => readValue('From')).toBe('2026-02-01');
+    expect(screen.queryByLabelText('From')).toBeNull();
   });
 
   it('turns dates that are the wrong way around', async () => {
     const { range } = mountPicker();
+    await userEvent.selectOptions(await screen.findByLabelText('Period'), '');
 
+    expect(readValue('From')).toBe('2026-03-03');
     fireEvent.change(await screen.findByLabelText('To'), {
       target: { value: '2026-02-20' },
     });

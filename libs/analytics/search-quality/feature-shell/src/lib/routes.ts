@@ -1,4 +1,4 @@
-import { SEARCH_QUALITY } from './reports';
+import { SEARCHES_WITHOUT_RESULTS, SEARCH_QUALITY } from './reports';
 import { pagesOf } from '@marketplace/core/kinds/feature';
 import { SearchQualityStore } from '@marketplace/analytics/search-quality/data-access';
 
@@ -13,15 +13,9 @@ export const routes = pagesOf(
   [
     { page: 'report', name: 'search-quality', report: SEARCH_QUALITY },
     {
-      page: 'own-list',
+      page: 'report',
       name: 'searches-without-results',
-      title: 'Searches without results',
-      intro: 'People wanted this, and got nothing.',
-      columns: [
-        { name: 'typed', label: 'Typed', type: 'text' },
-        { name: 'times', label: 'Times', type: 'number' },
-        { name: 'answerTry', label: 'Try', type: 'text' },
-      ],
+      report: SEARCHES_WITHOUT_RESULTS,
     },
   ],
 );

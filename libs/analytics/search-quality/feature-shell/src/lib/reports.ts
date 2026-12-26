@@ -10,3 +10,15 @@ export const SEARCH_QUALITY: ReportDescription = {
     { name: 'device', label: 'Device', heading: 'By device' },
   ],
 };
+
+export const SEARCHES_WITHOUT_RESULTS: ReportDescription = {
+  page: 'analytics/search-quality/searches-without-results',
+  title: 'Searches without results',
+  intro: 'People wanted this, and got nothing.',
+  metrics: ['missed-searches', 'searches'],
+  parent: { path: 'analytics/search-quality', title: 'Search quality' },
+  splits: [
+    { name: 'term', label: 'Words', heading: 'By what people typed' },
+    { name: 'device', label: 'Device', heading: 'By device' },
+  ],
+};

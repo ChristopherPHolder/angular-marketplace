@@ -19,3 +19,13 @@ export const TRAFFIC: ReportDescription = {
     },
   ],
 };
+
+export const TRAFFIC_SOURCES: ReportDescription = {
+  page: 'insights/traffic/traffic-sources',
+  title: 'Traffic sources',
+  intro: 'Where your visitors come from.',
+  metrics: ['visitors', 'orders', 'revenue'],
+  drawnAs: 'bars',
+  parent: { path: 'insights/traffic', title: 'Traffic' },
+  splits: [{ name: 'source', label: 'Source', heading: 'By source' }],
+};

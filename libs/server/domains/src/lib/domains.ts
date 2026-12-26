@@ -676,7 +676,7 @@ export const domains: readonly Domain[] = [
     manage: 'insights.search-terms.manage',
     isAlwaysOn: false,
     uses: ['insights/visibility'],
-    pages: ['search-terms', 'search-term'],
+    pages: ['search-terms'],
   },
   {
     module: 'insights/traffic',

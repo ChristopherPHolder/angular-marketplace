@@ -13,9 +13,13 @@ label {
   font-size: 0.875em;
 }
 
-/* On a phone the two dates stay next to each other. */
-label:first-child {
-  flex-basis: 200px;
+label:first-child:not(:last-child) {
+  flex-basis: 180px;
+
+  /* On a phone the two dates stay next to each other. */
+  @media (width < 32rem) {
+    flex-basis: 100%;
+  }
 }
 
 :is(select, input) {

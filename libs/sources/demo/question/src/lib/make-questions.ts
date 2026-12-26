@@ -36,7 +36,10 @@ export function makeQuestions(
         : undefined,
       helpful: Math.round(chance.mostlyLow(0, 30)),
       askedAt: demo.at(-days),
-      answeredAt: isAnswered ? demo.at(-days * 0.9) : undefined,
+      // Within two days, and never later than now.
+      answeredAt: isAnswered
+        ? demo.at(-Math.max(days * 0.9 - 0.1, days - chance.mostlyLow(0.1, 2)))
+        : undefined,
     };
   });
 }

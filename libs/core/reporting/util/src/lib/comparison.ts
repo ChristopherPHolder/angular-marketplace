@@ -7,9 +7,10 @@ export interface Comparison {
 
 export function compareWith(now: number, before: number): Comparison {
   const difference = now - before;
+  const isKnown = before !== 0 || difference === 0;
   return {
     difference,
-    share: before === 0 ? undefined : difference / Math.abs(before),
+    share: isKnown ? difference / (Math.abs(before) || 1) : undefined,
     direction: difference === 0 ? 'same' : difference > 0 ? 'up' : 'down',
   };
 }

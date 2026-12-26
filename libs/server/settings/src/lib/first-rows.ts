@@ -123,30 +123,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
       perMonth: 149,
     },
   ],
-  'insights/traffic/traffic-sources': [
-    {
-      id: 'row-1',
-      source: 'Search on this market',
-      visits: 4120,
-      share: '52%',
-      bought: 88,
-    },
-    {
-      id: 'row-2',
-      source: 'Collections',
-      visits: 1310,
-      share: '17%',
-      bought: 31,
-    },
-    {
-      id: 'row-3',
-      source: 'Links from elsewhere',
-      visits: 960,
-      share: '12%',
-      bought: 9,
-    },
-    { id: 'row-4', source: 'Ads', visits: 740, share: '9%', bought: 21 },
-  ],
   'insights/exports/exports': [
     {
       id: 'row-1',
@@ -1203,20 +1179,6 @@ export const FIRST_ROWS: Readonly<Record<string, readonly Body[]>> = {
       steps: 4,
       getThrough: '41%',
       changed: '2026-02-12',
-    },
-  ],
-  'analytics/search-quality/searches-without-results': [
-    {
-      id: 'row-1',
-      typed: 'winter tyres 205 55 r16',
-      times: 212,
-      answerTry: 'Add a synonym',
-    },
-    {
-      id: 'row-2',
-      typed: 'second hand cot',
-      times: 144,
-      answerTry: 'Add a category',
     },
   ],
   'analytics/cohorts/cohorts': [

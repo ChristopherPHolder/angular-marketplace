@@ -31,8 +31,8 @@ export interface Canvas {
 export interface Mark {
   readonly path: string;
   readonly color: string;
-  /** `wash` is a light fill under a line, `line` a stroke. */
-  readonly look?: 'fill' | 'line' | 'thin-line' | 'wash';
+  /** `wash` is a light fill under a line, `line` a stroke, `bridge` a guess. */
+  readonly look?: 'fill' | 'line' | 'thin-line' | 'bridge' | 'wash';
 }
 
 export interface ChartLabel extends Point {

@@ -9,12 +9,6 @@ import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
-import { Listing } from '@marketplace/entities/listing/model';
-import {
-  ListingRepositoryFake,
-  listingMother,
-  provideListingRepositoryFake,
-} from '@marketplace/entities/listing/testing';
 import { Metric } from '@marketplace/entities/metric/model';
 import {
   MetricRepositoryFake,
@@ -25,7 +19,6 @@ import {
 /** What there is. A few believable ones of each, unless a test says otherwise. */
 export interface SearchTermsSeed {
   readonly metrics?: readonly Metric[];
-  readonly listings?: readonly Listing[];
 }
 
 /**
@@ -50,10 +43,8 @@ export function provideSearchTermsFakes(
     provideWidgetRegistryFake(),
     provideNoLayouts(),
     provideMetricRepositoryFake(),
-    provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
       inject(MetricRepositoryFake).set(seed.metrics ?? metricMother.list(5));
-      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
     }),
   ]);
 }

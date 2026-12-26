@@ -1,5 +1,5 @@
 import { Effect } from 'effect';
-import type { Order } from '@marketplace/entities/order/model';
+import { type Order, isSold } from '@marketplace/entities/order/model';
 import { Addition, Signature } from '@marketplace/purchase/contracts/util';
 import { AreaMarket, keptForEachMarket } from '@marketplace/server/plugins';
 import type { Records } from '@marketplace/toolkit/storage';
@@ -46,7 +46,7 @@ export const makeContractDrawer = Effect.gen(function* () {
 function signaturesOf(order: Order): readonly Signature[] {
   const signed = { place: order.addressName, signedAt: order.placedAt };
   const seller = { side: 'seller', name: order.sellerName, ...signed } as const;
-  return ['placed', 'cancelled'].includes(order.status)
-    ? [seller]
-    : [seller, { side: 'buyer', name: order.buyerName, ...signed }];
+  return isSold(order)
+    ? [seller, { side: 'buyer', name: order.buyerName, ...signed }]
+    : [seller];
 }

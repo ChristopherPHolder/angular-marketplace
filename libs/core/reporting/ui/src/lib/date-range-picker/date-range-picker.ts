@@ -3,6 +3,7 @@ import {
   booleanAttribute,
   computed,
   input,
+  linkedSignal,
   model,
 } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -33,6 +34,8 @@ const NAMES: Record<RangePreset, string> = {
   imports: [TextPipe],
   templateUrl: './date-range-picker.html',
   styleUrl: './date-range-picker.scss',
+  /** For whoever puts it somewhere: it needs more room then. */
+  host: { '[class.with-dates]': 'hasOwnDates()' },
 })
 export class DateRangePicker {
   readonly range = model.required<DateRange>();
@@ -56,8 +59,16 @@ export class DateRangePicker {
     presetOf(this.range(), this.today()),
   );
 
+  /** The dates only take up room when somebody wants to choose them. */
+  protected readonly hasOwnDates = linkedSignal(() => !this.preset());
+
+  protected isChosen(preset: RangePreset): boolean {
+    return !this.hasOwnDates() && preset === this.preset();
+  }
+
   protected usePreset(event: Event): void {
     const preset = (event.target as HTMLSelectElement).value;
+    this.hasOwnDates.set(!preset);
     if (preset) this.range.set(rangeOf(preset as RangePreset, this.today()));
   }
 

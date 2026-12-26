@@ -1,10 +1,14 @@
 import { Effect } from 'effect';
 import { WidgetPlacement } from '@marketplace/core/configuration/util';
+import { COUNTRIES } from '@marketplace/core/localization/util';
 import { CASE_TOPIC_OPTIONS } from '@marketplace/entities/case/model';
 import { CLAIM_REASON_OPTIONS } from '@marketplace/entities/claim/model';
+import { indexBy } from '@marketplace/toolkit/collections';
 import { slugify } from '@marketplace/toolkit/text';
 import { Unreadable } from '@marketplace/server/http';
 import { Item, OpenMarket } from '@marketplace/server/open-market';
+import type { Happened } from './happened';
+import { madeUpNumber } from './made-up-number';
 import { Audience } from './report-access';
 
 /** What a number can be split into. The most of it comes first. */
@@ -56,6 +60,12 @@ const FIXED: Readonly<Record<string, readonly Part[]>> = {
   topic: CASE_TOPIC_OPTIONS.map(({ value, label }) => ({ id: value, label })),
 };
 
+/** Sources write `DE`, and people read "Germany". */
+export function countryOf(code: string): Part {
+  const label = COUNTRIES.find(({ value }) => value === code)?.label ?? code;
+  return { id: slugify(label), label };
+}
+
 /** The searches that found nothing. */
 const MISSED = 'missed-searches';
 
@@ -93,6 +103,104 @@ const FROM_MARKET: Readonly<
   widget: ({ market }) =>
     Effect.map(market.configuration, ({ pages }) => widgetsOn(pages)),
 };
+
+/**
+ * Of all the things that happened, those that belong to each part. A record
+ * says itself what was sold, by whom and to where. The rest, such as the way
+ * somebody came here, is guessed once for each record and stays the same.
+ */
+export const splitBy = Effect.fnUntraced(function* (
+  by: string,
+  happened: readonly Happened[],
+  asked: Asked,
+) {
+  const partsOf = yield* partsOfEach(by, happened, asked);
+  const split = new Map<string, { part: Part; happened: Happened[] }>();
+  for (const one of happened) {
+    for (const part of partsOf(one)) {
+      const there = split.get(part.id);
+      if (there) there.happened.push(one);
+      else split.set(part.id, { part, happened: [one] });
+    }
+  }
+  return split;
+});
+
+type PartsOf = (one: Happened) => readonly Part[];
+
+const partsOfEach = Effect.fnUntraced(function* (
+  by: string,
+  happened: readonly Happened[],
+  asked: Asked,
+): Effect.fn.Return<PartsOf, Unreadable> {
+  const { data } = asked.market;
+  if (by === 'listing') return ({ listings = [] }) => listings;
+  if (by === 'seller') {
+    // Nobody hears of other sellers.
+    if (asked.audience.sellerId) return () => [];
+    return ({ seller }) => (seller ? [seller] : []);
+  }
+  if (by === 'category') {
+    const found = yield* data.find('listing', idsOf(happened, listingIdsOf));
+    const categories = new Map(
+      found.map((item) => [
+        item.id,
+        { id: String(item['categoryId']), label: String(item['categoryName']) },
+      ]),
+    );
+    return (one) => {
+      const theirs = listingIdsOf(one).flatMap(
+        (id) => categories.get(id) ?? [],
+      );
+      return [...indexBy(theirs, ({ id }) => id).values()];
+    };
+  }
+
+  const addresses = by === 'country' ? idsOf(happened, addressIdsOf) : [];
+  const countries = new Map(
+    (yield* data.find('address', addresses)).map((item) => [
+      item.id,
+      [countryOf(String(item['country']))],
+    ]),
+  );
+  const possible = yield* partsBy(by, asked);
+  return ({ id, addressId, parts = {} }) => {
+    if (parts[by]) return [parts[by]];
+    const country = countries.get(addressId ?? '');
+    return country ?? guess(possible, `${by} ${id}`);
+  };
+});
+
+const listingIdsOf = ({ listings = [] }: Happened) =>
+  listings.map(({ id }) => id);
+
+const addressIdsOf = ({ addressId }: Happened) =>
+  addressId ? [addressId] : [];
+
+const idsOf = (
+  happened: readonly Happened[],
+  toIds: (one: Happened) => readonly string[],
+) => [...new Set(happened.flatMap(toIds))];
+
+/** Whether that is how somebody came here, for whom nobody wrote it down. */
+export const isGuessed = (by: string, part: string, about: string) =>
+  guess(FIXED[by], `${by} ${about}`).some(({ id }) => id === part);
+
+/** One of them, and more often one of the first. */
+function guess(parts: readonly Part[], about: string): readonly Part[] {
+  let left = madeUpNumber(about, 0, 1);
+  const found = parts.findIndex((_, index) => {
+    left -= shareOf(index, parts.length);
+    return left < 0;
+  });
+  return parts.slice(found).slice(0, 1);
+}
+
+/** Each part has a bit less than the one before, and all of them are the whole. */
+export function shareOf(index: number, count: number): number {
+  const factor = 0.72;
+  return (factor ** index * (1 - factor)) / (1 - factor ** count);
+}
 
 /** Everything a number can be split by. The steps to an order are numbers of their own. */
 export const SPLITS: ReadonlySet<string> = new Set([

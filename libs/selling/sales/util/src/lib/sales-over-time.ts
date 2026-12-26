@@ -1,4 +1,4 @@
-import type { Order } from '@marketplace/entities/order/model';
+import { type Order, isSold } from '@marketplace/entities/order/model';
 
 export interface SalesDay {
   /** `2026-05-04` */
@@ -18,7 +18,6 @@ export interface SalesPeriod {
 }
 
 const DAY = 86_400_000;
-const NEVER_PAID = ['placed', 'cancelled'];
 
 const sumOf = (orders: readonly Order[]) => ({
   amount: orders.reduce((sum, { subtotal }) => sum + subtotal.amount, 0),
@@ -33,7 +32,7 @@ export function salesOver(
 ): SalesPeriod {
   const today = Date.parse(now.toISOString().slice(0, 10));
   const start = today - (length - 1) * DAY;
-  const paid = orders.filter(({ status }) => !NEVER_PAID.includes(status));
+  const paid = orders.filter(isSold);
   const within = (from: number, to: number) =>
     paid.filter(({ placedAt }) => {
       const time = Date.parse(placedAt);

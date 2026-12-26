@@ -1,7 +1,6 @@
-import type { Order } from '@marketplace/entities/order/model';
+import { type Order, isSold } from '@marketplace/entities/order/model';
 
 const DAY = 86_400_000;
-const NEVER_PAID: readonly Order['status'][] = ['placed', 'cancelled'];
 
 export interface Today {
   readonly amount: number;
@@ -19,7 +18,7 @@ export interface Today {
  * @param orders of the last weeks
  */
 export function todayOf(orders: readonly Order[], now: Date, weeks = 4): Today {
-  const paid = orders.filter(({ status }) => !NEVER_PAID.includes(status));
+  const paid = orders.filter(isSold);
   const midnight = new Date(now);
   midnight.setHours(0, 0, 0, 0);
   const sumOf = (daysAgo: number) => {

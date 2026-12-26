@@ -25,6 +25,8 @@ export const insights: Words = {
   'By place': 'Por lugar',
   'By source': 'Por origen',
   'Came back': 'Volvieron',
+  'Choose “Without results” to see them. If you have something like it, put these words into its title.':
+    'Elige «Sin resultados» para verlas. Si tienes algo parecido, pon estas palabras en su título.',
   'Clicks from search': 'Clics desde la búsqueda',
   'Clicks per 100': 'Clics por cada 100',
   'Compare with similar sellers': 'Comparación con vendedores parecidos',
@@ -146,8 +148,8 @@ export const insights: Words = {
     'Lo que se buscará en las próximas semanas.',
   'What sells best': 'Lo que más se vende',
   'What sold best': 'Lo más vendido',
-  'What you earned, after what went back.':
-    'Lo que ganaste, descontadas las devoluciones.',
+  'What you sold, and what went back.':
+    'Lo que has vendido y lo que se ha devuelto.',
   'What your ads bring in': 'Lo que aportan tus anuncios de pago',
   'What your ads brought, and what would have come anyway.':
     'Lo que trajeron tus anuncios y lo que habría llegado igual.',
@@ -163,7 +165,7 @@ export const insights: Words = {
   'Who saves, asks and comes back.': 'Quién guarda, pregunta y vuelve.',
   'Whoever filters by size only finds you when you say the size.':
     'Quien filtra por tamaño solo te encuentra si indicas el tamaño.',
-  'You and thirty shops like yours.': 'Tú y treinta tiendas como la tuya.',
+  'Words nobody found anything for': 'Palabras con las que nadie encontró nada',
   'You are doing very well': 'Lo estás haciendo muy bien',
   'You are on a good way': 'Vas por buen camino',
   'You earned {amount}, as much as in the same time before.':
@@ -173,6 +175,8 @@ export const insights: Words = {
   'You earned {amount}, {share} more than in the same time before.':
     'Has ingresado {amount}, un {share} más que en el mismo periodo anterior.',
   'You earned {amount}.': 'Has ingresado {amount}.',
+  'You, and what the other shops here have on average.':
+    'Tú y lo que tienen de media las demás tiendas de aquí.',
   'Your prices, when 100 is usual': 'Tus precios, si 100 es lo habitual',
   'Your score': 'Tu puntuación',
   numbers: 'cifras',

@@ -13,6 +13,21 @@ export function linePath(points: readonly (Point | null)[]): string {
     .join('');
 }
 
+/** From one stretch of a line to the next, where nothing is known in between. */
+export function bridgePath(points: readonly (Point | null)[]): string {
+  const known = points.flatMap((point, index) =>
+    point ? { point, index } : [],
+  );
+  return known
+    .slice(1)
+    .map((next, order) => {
+      const last = known[order];
+      const isGap = next.index - last.index > 1;
+      return isGap ? linePath([last.point, next.point]) : '';
+    })
+    .join('');
+}
+
 /** The surface between two lines, each stretch without gaps on its own. */
 export function areaPath(
   top: readonly (Point | null)[],

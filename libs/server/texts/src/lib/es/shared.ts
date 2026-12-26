@@ -4,6 +4,7 @@ import { Words } from '../words';
 export const shared: Words = {
   'Available: highest first': 'Más disponibles primero',
   'Hours a week: highest first': 'Más horas semanales primero',
+  'By what people typed': 'Por lo que se escribió',
   Difference: 'Diferencia',
   'Ends {when}': 'Termina {when}',
   'How many people: highest first': 'Más personas primero',
