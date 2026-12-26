@@ -2,10 +2,7 @@ import { Effect, FileSystem, Path, Schema } from 'effect';
 import { SAVED, type Subjects } from '@marketplace/core/configuration/util';
 import type { FoundPlace } from '@marketplace/core/maps/util';
 import { KIND_BY_PLURAL } from '@marketplace/server/entities';
-import type {
-  SeedRecord,
-  Seeds,
-} from '@marketplace/sources/demo/connection';
+import type { SeedRecord, Seeds } from '@marketplace/sources/demo/connection';
 import { WrongMarket } from './wrong-market';
 
 /**
