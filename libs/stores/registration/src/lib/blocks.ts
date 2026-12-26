@@ -8,16 +8,12 @@ export const blocks: AreaBlocks = {
       label: 'Today',
       area: 'stores',
       about: 'The day in one store.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'stores/directory',
       label: 'Directory',
       area: 'stores',
       about: 'Your stores.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'stores/counter',
@@ -25,7 +21,6 @@ export const blocks: AreaBlocks = {
       area: 'stores',
       about: 'Selling face to face.',
       uses: ['stores/tills'],
-      isAlwaysOn: false,
     },
     {
       name: 'stores/tills',
@@ -33,15 +28,12 @@ export const blocks: AreaBlocks = {
       area: 'stores',
       about: 'The cash drawers.',
       uses: ['stores/directory'],
-      isAlwaysOn: false,
     },
     {
       name: 'stores/pickup-desk',
       label: 'Pickup desk',
       area: 'stores',
       about: 'Orders waiting to be fetched.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'stores/counter-returns',
@@ -49,7 +41,6 @@ export const blocks: AreaBlocks = {
       area: 'stores',
       about: 'Returns brought to the store.',
       uses: ['stores/tills'],
-      isAlwaysOn: false,
     },
     {
       name: 'stores/store-stock',
@@ -57,23 +48,18 @@ export const blocks: AreaBlocks = {
       area: 'stores',
       about: 'What a store has on hand.',
       uses: ['stores/directory'],
-      isAlwaysOn: false,
     },
     {
       name: 'stores/appointments',
       label: 'Appointments',
       area: 'stores',
       about: 'Visits people arranged.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'stores/price-tags',
       label: 'Price tags',
       area: 'stores',
       about: 'Labels on the shelves.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'stores/comparison',
@@ -81,7 +67,6 @@ export const blocks: AreaBlocks = {
       area: 'stores',
       about: 'Which stores do well.',
       uses: ['stores/directory'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +76,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/today',
       path: 'stores/today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'stores/directory/stores',
@@ -99,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/directory',
       path: 'stores/directory',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'stores/directory/store',
@@ -108,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'stores/directory/store',
       about: 'stores',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'stores/directory/edit-a-store',
@@ -117,7 +99,6 @@ export const blocks: AreaBlocks = {
       path: 'stores/directory/edit-a-store',
       about: 'stores',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'stores/counter/counter',
@@ -125,7 +106,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/counter',
       path: 'stores/counter',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'stores/counter/take-a-payment',
@@ -133,7 +113,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/counter',
       path: 'stores/counter/take-a-payment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'stores/counter/receipt',
@@ -142,7 +121,6 @@ export const blocks: AreaBlocks = {
       path: 'stores/counter/receipt',
       about: 'orders',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'stores/tills/tills',
@@ -150,7 +128,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/tills',
       path: 'stores/tills',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'stores/tills/till',
@@ -159,7 +136,6 @@ export const blocks: AreaBlocks = {
       path: 'stores/tills/till',
       about: 'tills',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'stores/tills/close-the-till',
@@ -167,7 +143,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/tills',
       path: 'stores/tills/close-the-till',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'stores/pickup-desk/orders-to-pick-up',
@@ -175,7 +150,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/pickup-desk',
       path: 'stores/pickup-desk',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'stores/pickup-desk/hand-over-an-order',
@@ -183,7 +157,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/pickup-desk',
       path: 'stores/pickup-desk/hand-over-an-order',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'stores/counter-returns/returns-at-the-counter',
@@ -191,7 +164,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/counter-returns',
       path: 'stores/counter-returns',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'stores/counter-returns/take-back-an-item',
@@ -199,7 +171,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/counter-returns',
       path: 'stores/counter-returns/take-back-an-item',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'stores/store-stock/stock-in-this-store',
@@ -207,7 +178,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/store-stock',
       path: 'stores/store-stock',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'stores/store-stock/ask-another-store',
@@ -215,7 +185,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/store-stock',
       path: 'stores/store-stock/ask-another-store',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'stores/appointments/store-appointments',
@@ -223,7 +192,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/appointments',
       path: 'stores/appointments',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'stores/appointments/store-appointment',
@@ -232,7 +200,6 @@ export const blocks: AreaBlocks = {
       path: 'stores/appointments/store-appointment',
       about: 'bookings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'stores/price-tags/price-tags',
@@ -240,7 +207,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/price-tags',
       path: 'stores/price-tags',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'stores/price-tags/print-price-tags',
@@ -248,7 +214,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/price-tags',
       path: 'stores/price-tags/print-price-tags',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'stores/comparison/stores-compared',
@@ -256,7 +221,6 @@ export const blocks: AreaBlocks = {
       module: 'stores/comparison',
       path: 'stores/comparison',
       kind: 'landing',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -264,61 +228,54 @@ export const blocks: AreaBlocks = {
       name: 'stores/today/store-sales',
       label: 'Store sales',
       module: 'stores/today',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'stores/directory/store-status',
       label: 'Store status',
       module: 'stores/directory',
-      designs: ['cards', 'table'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'stores/counter/last-receipts',
       label: 'Last receipts',
       module: 'stores/counter',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'stores/tills/cash-difference',
       label: 'Cash difference',
       module: 'stores/tills',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'stores/pickup-desk/waiting-pickups',
       label: 'Waiting pickups',
       module: 'stores/pickup-desk',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'stores/store-stock/stock-in-stores',
       label: 'Stock in stores',
       module: 'stores/store-stock',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'stores/appointments/next-appointments',
       label: 'Next appointments',
       module: 'stores/appointments',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'stores/comparison/best-stores',
       label: 'Best stores',
       module: 'stores/comparison',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'stores/appointments/next-appointments': () =>
+      import('@marketplace/stores/appointments/widget-next-appointments').then(
+        (m) => m.nextAppointmentsSettings,
+      ),
+  },
 };

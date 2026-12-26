@@ -1,5 +1,5 @@
 import { createPluginServer } from '@marketplace/server/testing';
-import { tradeRoutes } from './trade-routes';
+import { sellingServer } from './selling-server';
 
 const euros = (amount: number) => ({ amount, currency: 'EUR' });
 
@@ -11,6 +11,7 @@ const lamp = {
   status: 'live',
   quantity: 1,
   price: euros(80),
+  attributes: {},
 };
 const order = {
   id: 'demo:1',
@@ -38,57 +39,94 @@ const seller = { id: 'demo:kicks', userId: 'demo:ben', addressId: 'demo:3' };
 type Item = { readonly id: string; readonly [field: string]: unknown };
 
 const openServer = (items: Readonly<Record<string, readonly Item[]>>) =>
-  createPluginServer(tradeRoutes, { items });
+  createPluginServer(sellingServer, { items });
 
 describe('trade routes', () => {
   describe('what is left', () => {
-    async function openShop(quantity = 1) {
-      const server = await openServer({
-        listing: [{ ...lamp, quantity }],
-        order: [],
-        seller: [seller],
+    async function openShop(quantity = 1, more = {}) {
+      const server = await createPluginServer(sellingServer, {
+        items: {
+          listing: [{ ...lamp, quantity, ...more } as Item],
+          order: [],
+          seller: [seller],
+        },
+        configuration: {
+          catalog: {
+            course: { label: 'Course', endless: true, attributes: [] },
+          },
+        },
       });
-      const { data, told } = server;
+      const { data, told, run } = server;
       const stock = async () => {
-        const { status, quantity } = await data.findOne('listing', 'demo:lamp');
+        const { status, quantity } = await run(
+          data.findOne('listing', 'demo:lamp'),
+        );
         return [status, quantity];
       };
-      return { data, told, stock };
+      return { data, told, run, stock };
     }
 
     it('keeps the last one for its buyer and tells the seller', async () => {
-      const { data, told, stock } = await openShop();
+      const { data, told, run, stock } = await openShop();
 
-      const { id } = await data.create('order', order, {});
+      const { id } = await run(data.create('order', order, {}));
 
       await expect.poll(stock).toEqual(['reserved', 0]);
       await expect
         .poll(() => told)
         .toEqual([{ to: 'demo:ben', topic: 'listing.sold-out' }]);
 
-      await data.change('order', id, { status: 'delivered' }, {});
+      await run(data.change('order', id, { status: 'delivered' }, {}));
       await expect.poll(stock).toEqual(['sold', 0]);
     });
 
     it('puts it online again when the order is cancelled', async () => {
-      const { data, stock } = await openShop();
-      const { id } = await data.create('order', order, {});
+      const { data, run, stock } = await openShop();
+      const { id } = await run(data.create('order', order, {}));
       await expect.poll(stock).toEqual(['reserved', 0]);
 
-      await data.change('order', id, { status: 'cancelled' }, {});
+      await run(data.change('order', id, { status: 'cancelled' }, {}));
 
       await expect.poll(stock).toEqual(['live', 1]);
     });
 
     it('counts two orders at once', async () => {
-      const { data, stock } = await openShop(5);
+      const { data, run, stock } = await openShop(5);
 
       await Promise.all([
-        data.create('order', order, {}),
-        data.create('order', order, {}),
+        run(data.create('order', order, {})),
+        run(data.create('order', order, {})),
       ]);
 
       await expect.poll(stock).toEqual(['live', 3]);
+    });
+
+    it('counts each version for itself', async () => {
+      const { data, run, stock } = await openShop(9, {
+        attributes: { variants: ['Size=M | 1', 'Size=L | 4 | 2 | 35'] },
+      });
+      const line = { listingId: 'demo:lamp', quantity: 3, variant: 'l' };
+
+      const { id } = await run(
+        data.create('order', { ...order, lines: [line] }, {}),
+      );
+
+      expect(await stock()).toEqual(['live', 2]);
+      const { attributes } = await run(data.findOne('listing', 'demo:lamp'));
+      expect(attributes).toEqual({
+        variants: ['Size=M | 1', 'Size=L | 1 | 2 | 35'],
+      });
+
+      await run(data.change('order', id, { status: 'cancelled' }, {}));
+      expect(await stock()).toEqual(['live', 5]);
+    });
+
+    it('never runs out of a course', async () => {
+      const { data, run, stock } = await openShop(1, { type: 'course' });
+
+      await run(data.create('order', order, {}));
+
+      expect(await stock()).toEqual(['live', 1]);
     });
   });
 
@@ -115,11 +153,15 @@ describe('trade routes', () => {
       });
 
       expect(answer.statusCode).toBe(200);
-      expect(await server.data.findOne('payment', 'demo:7')).toMatchObject({
+      expect(
+        await server.run(server.data.findOne('payment', 'demo:7')),
+      ).toMatchObject({
         status: 'partly-refunded',
         refunded: euros(20),
       });
-      expect(await server.data.findOne('claim', 'demo:5')).toMatchObject({
+      expect(
+        await server.run(server.data.findOne('claim', 'demo:5')),
+      ).toMatchObject({
         status: 'decided',
         decision: 'Keep it, and take 20 back.',
       });
@@ -133,7 +175,9 @@ describe('trade routes', () => {
         .post(decide, { kind: 'partial-refund', amount: 90, words: 'Sorry' });
 
       expect(answer.statusCode).toBe(400);
-      expect(await server.data.findOne('claim', 'demo:5')).toMatchObject({
+      expect(
+        await server.run(server.data.findOne('claim', 'demo:5')),
+      ).toMatchObject({
         status: 'open',
       });
     });
@@ -147,10 +191,12 @@ describe('trade routes', () => {
         backInStock: ['demo:lamp'],
       });
 
-      expect(await server.data.all('shipment')).toMatchObject([
+      expect(await server.run(server.data.all('shipment'))).toMatchObject([
         { orderId: 'demo:1', direction: 'outbound', fromAddressId: 'demo:3' },
       ]);
-      expect(await server.data.findOne('listing', 'demo:lamp')).toMatchObject({
+      expect(
+        await server.run(server.data.findOne('listing', 'demo:lamp')),
+      ).toMatchObject({
         quantity: 1,
       });
     });
@@ -325,9 +371,9 @@ describe('trade routes', () => {
     });
 
     it('tells whoever made an offer that it costs less', async () => {
-      const { data, told } = await openMarket();
+      const { data, told, run } = await openMarket();
 
-      await data.change('listing', 'demo:lamp', { price: euros(80) }, {});
+      await run(data.change('listing', 'demo:lamp', { price: euros(80) }, {}));
 
       await expect
         .poll(() => told)

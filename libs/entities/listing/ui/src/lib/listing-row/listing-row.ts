@@ -1,21 +1,19 @@
 import { Component, booleanAttribute, input, output } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   DatePipe,
   NumberPipe,
   TextPipe,
 } from '@marketplace/core/localization/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
-import { Listing } from '@marketplace/entities/listing/model';
-import { MarketLink } from '@marketplace/core/navigation/ui';
+import { Listing, LISTING_KIND } from '@marketplace/entities/listing/model';
 import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
-
-import { ListingLabel } from '../listing-label/listing-label';
 import { ListingPricePipe } from '../listing-price-pipe';
-import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** One line in a list. Facts leave from the right when there is less room. */
 @Component({
@@ -24,9 +22,8 @@ import { ListingTitlePipe } from '../listing-title-pipe';
     CardLink,
     DatePipe,
     Image,
-    ListingLabel,
+    KindLabel,
     ListingPricePipe,
-    ListingTitlePipe,
     MarketLink,
     NumberPipe,
     Opening,
@@ -36,6 +33,7 @@ import { ListingTitlePipe } from '../listing-title-pipe';
   styleUrl: './listing-row.scss',
 })
 export class ListingRow {
+  protected readonly listingKind = LISTING_KIND;
   readonly listing = input.required<Listing>();
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();

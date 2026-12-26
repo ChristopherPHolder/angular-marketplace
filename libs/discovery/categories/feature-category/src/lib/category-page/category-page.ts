@@ -1,91 +1,93 @@
 import { Component, computed, inject } from '@angular/core';
-import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
-import { Attempt } from '@marketplace/core/errors/util';
-import {
-  Arrangement,
-  Each,
-  PageLayout,
-  RecordHeading,
-  Slot,
-} from '@marketplace/core/layout/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { MediaImage, PictureBanner } from '@marketplace/core/media/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
-import { describePage } from '@marketplace/core/seo/data-access';
-import { Alert } from '@marketplace/design-system/alert';
-import { LoadingState } from '@marketplace/design-system/skeleton';
-import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
-import { Category, categoryTitle } from '@marketplace/entities/category/model';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
-  CategoryHighlight,
-  CategoryInspector,
-  CategoryLabel,
-  CategoryTile,
-  CategoryTitlePipe,
-} from '@marketplace/entities/category/ui';
-import { CategoryPageStory } from '../category-page-story/category-page-story';
+  injectSearch,
+  provideSearch,
+} from '@marketplace/core/search/data-access';
+import { SearchFilters } from '@marketplace/core/search/ui';
+import { describePage } from '@marketplace/core/seo/data-access';
+import { Breadcrumb } from '@marketplace/design-system/breadcrumb';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import {
+  CategoriesStore,
+  injectWayTo,
+} from '@marketplace/discovery/categories/data-access';
+import {
+  Category,
+  childCategories,
+} from '@marketplace/entities/category/model';
+import { Listing } from '@marketplace/entities/listing/model';
+import { ListingResults } from '@marketplace/entities/listing/ui';
 
-/** What belongs here, and what is close to it. */
+/** Everything in a category and below it, with narrower ones to go on to. */
 @Component({
   selector: 'discovery-category-page',
   imports: [
-    ActionsMenu,
-    Alert,
-    Arrangement,
-    CategoryHighlight,
-    CategoryInspector,
-    CategoryLabel,
-    CategoryPageStory,
-    CategoryTile,
-    CategoryTitlePipe,
-    Each,
+    Breadcrumb,
+    ListingResults,
     LoadFailure,
     LoadingState,
+    MarketLink,
+    MediaImage,
+    NumberPipe,
     PageLayout,
-    RecordHeading,
+    PictureBanner,
+    SearchFilters,
     Slot,
     TextPipe,
   ],
+  providers: [
+    provideSearch(() => {
+      const id = injectRouteId();
+      return { always: () => ({ categoryId: [id()] }) };
+    }),
+  ],
   templateUrl: './category-page.html',
-  styles: `
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.25rem / 1.3 var(--font-heading);
-    }
-  `,
+  styleUrl: './category-page.scss',
 })
 export class CategoryPage {
   private readonly store = inject(CategoriesStore);
-
-  protected readonly saving = new Attempt();
+  protected readonly search = injectSearch<Listing>();
 
   protected readonly id = injectRouteId();
-  protected readonly category = this.store.one(this.id);
-  private readonly around = this.store.list(() => ({ pageSize: 5 }));
-  protected readonly others = computed(() =>
-    this.around.hasValue()
-      ? this.around.value().items.filter(({ id }) => id !== this.id())
-      : [],
+  protected readonly context = computed(() => ({ categoryId: this.id() }));
+  protected readonly one = this.store.one(this.id);
+  protected readonly category = computed(() =>
+    this.one.hasValue() ? this.one.value() : undefined,
   );
+  protected readonly wayHere = injectWayTo(this.category);
+
+  protected readonly all = this.store.list(() => ({
+    sort: 'position',
+    pageSize: 100,
+  }));
+  /** What is in it. Where there is nothing narrower, those beside it. */
+  protected readonly near = computed(() => {
+    const inside = this.filledBelow(this.id());
+    return inside.length ? inside : this.filledBelow(this.category()?.parentId);
+  });
 
   constructor() {
     describePage(() => {
-      const category = this.category.hasValue()
-        ? this.category.value()
-        : undefined;
+      const category = this.category();
       return {
-        title: category ? categoryTitle(category) : 'Category',
+        title: category?.name ?? 'Category',
         description: category?.description,
         image: category?.picture?.src,
       };
     });
   }
 
-  protected async save(changes: Partial<Category>): Promise<void> {
-    const category = this.category.value();
-    if (!category) return;
-    await this.saving.run(async () =>
-      this.category.set(await this.store.change(category.id, changes)),
+  /** Nobody has to open an empty one to find that out. */
+  private filledBelow(id: string | undefined): readonly Category[] {
+    const all = this.all.hasValue() ? this.all.value().items : [];
+    return childCategories(all, id).filter(
+      (one) => one.listings > 0 || one.id === this.id(),
     );
   }
 }

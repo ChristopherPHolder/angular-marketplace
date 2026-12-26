@@ -1,7 +1,6 @@
 import { Component, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
-import { readCountryCode } from '../country';
-import { CountryPipe } from '../country-pipe';
+import { CountryPipe, readCountryCode } from '@marketplace/fields/shared';
 import { FlagPipe } from '../flag-pipe';
 
 /** Country on a card, where there is room for a few letters. */

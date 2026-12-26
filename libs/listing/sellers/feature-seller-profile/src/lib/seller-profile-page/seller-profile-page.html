@@ -16,15 +16,16 @@
         />
       }
       <core-record-heading
-        [heading]="shown | sellerTitle"
+        [heading]="shown.name"
         back="listing/sellers/seller-directory"
         backLabel="Seller directory"
         [mark]="shown.logo"
+        [shared]="'seller/' + id()"
       >
         @if (shown.status !== 'active') {
-          <entity-seller-label state [seller]="shown" />
+          <core-kind-label [kind]="sellerKind" state [one]="shown" />
         }
-        <entity-seller-highlight summary [seller]="shown" />
+        <core-kind-highlight summary [views]="sellerViews" [one]="shown" />
 
         <core-actions-menu
           [actions]="actions"
@@ -45,7 +46,7 @@
           even
           [label]="'In the window' | text"
           link="listing/details"
-          [listings]="featured()"
+          [all]="featured()"
         />
       }
       @if (others().length) {
@@ -54,7 +55,7 @@
           even
           [label]="'For sale' | text"
           link="listing/details"
-          [listings]="others()"
+          [all]="others()"
         />
       }
     </ng-template>

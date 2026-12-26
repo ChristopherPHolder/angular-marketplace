@@ -14,20 +14,6 @@ ds-image {
   block-size: 100%;
   border-radius: 0;
   background-color: transparent;
-  transition: scale calc(var(--motion) * 2) var(--ease-out);
-}
-.second {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  scale: 1.06;
-  transition:
-    opacity var(--motion),
-    scale calc(var(--motion) * 2) var(--ease-out);
-}
-.second.shown {
-  opacity: 1;
-  scale: 1;
 }
 .notes {
   position: absolute;

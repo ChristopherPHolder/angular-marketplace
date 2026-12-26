@@ -1,0 +1,45 @@
+@let shown = search();
+<core-list-toolbar
+  searchLabel="Search in listings"
+  [orders]="orders"
+  [text]="query().text"
+  [sort]="query().sort"
+  [total]="shown.result()?.total"
+  (textChange)="shown.search($event)"
+  (sortChange)="shown.sortBy($event)"
+/>
+@if (shown.error()) {
+  <core-error-message
+    message="We couldn’t search just now"
+    (retry)="shown.reload()"
+  />
+} @else if (shown.result(); as result) {
+  @if (result.items.length) {
+    <core-search-counts
+      [facets]="result.facets"
+      [filters]="query().filters"
+      (filtersChange)="shown.filter($event)"
+    />
+    <div class="results" [attr.aria-busy]="shown.isLoading()">
+      <entity-listing-collection
+        [label]="'What we found' | text"
+        link="listing/details"
+        [all]="result.items"
+      />
+    </div>
+    <core-list-pages
+      [count]="shown.pages()"
+      [page]="query().page"
+      (pageChange)="shown.goToPage($event)"
+    />
+  } @else {
+    <core-list-empty
+      icon="search"
+      heading="Nothing here yet"
+      [isNarrowed]="isNarrowed()"
+      (cleared)="shown.startOver()"
+    />
+  }
+} @else {
+  <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
+}

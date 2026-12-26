@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readLiveActivityOptions } from './live-activity-options';
 
 /** What the studio asks about “Live activity”. */
-export const liveactivitySettings = widgetSettings(readLiveActivityOptions, [
+export const liveActivitySettings = widgetSettings(readLiveActivityOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'metric',

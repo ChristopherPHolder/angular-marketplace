@@ -1,54 +1,72 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { KeyAccountsStore } from '@marketplace/customers/key-accounts/data-access';
+import { COMPANY_VIEWS } from '@marketplace/entities/company/ui';
 
-/**
- * Your biggest customers.
- * Only for people with `customers.key-accounts.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Your biggest customers. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('customers/key-accounts'),
-      permissionGuard('customers.key-accounts.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Key accounts',
-        resolve: { page: pageLayout('customers/key-accounts/key-accounts') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/customers/key-accounts/feature-key-accounts'
-            )
-          ).KeyAccountsPage,
-      },
-      {
-        path: 'key-account/:id',
-        title: 'Key account',
-        resolve: { page: pageLayout('customers/key-accounts/key-account') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/customers/key-accounts/feature-key-account'
-            )
-          ).KeyAccountPage,
-      },
-      {
-        path: 'account-plan',
-        title: 'Account plan',
-        resolve: { page: pageLayout('customers/key-accounts/account-plan') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/customers/key-accounts/feature-account-plan'
-            )
-          ).AccountPlanPage,
-      },
-    ],
+    domain: 'customers/key-accounts',
+    access: 'permission',
+    store: KeyAccountsStore,
+    views: COMPANY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'key-accounts',
+      title: 'Key accounts',
+      intro: 'Companies that matter most, and who looks after each.',
+    },
+    {
+      page: 'detail',
+      name: 'key-account',
+      title: 'Key account',
+    },
+    {
+      page: 'ask',
+      name: 'account-plan',
+      title: 'Account plan',
+      intro: 'One goal that is written down beats five in your head.',
+      submit: 'Save the plan',
+      done: 'Saved. The team can read it.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Account',
+          schema: {
+            fields: [
+              {
+                name: 'company',
+                label: 'Company',
+                type: 'text',
+                required: true,
+              },
+              { name: 'nextReview', label: 'Next review', type: 'date' },
+            ],
+          },
+        },
+        {
+          name: 'Plan',
+          schema: {
+            fields: [
+              {
+                name: 'goalYear',
+                label: 'Goal for the year',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'biggestRisk', label: 'Biggest risk', type: 'long-text' },
+              {
+                name: 'expectedSales',
+                label: 'Expected sales',
+                type: 'number',
+                min: 0,
+                max: 100000000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

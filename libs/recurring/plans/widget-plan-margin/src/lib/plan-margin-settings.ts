@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPlanMarginOptions } from './plan-margin-options';
 
 /** What the studio asks about “Plan margin”. */
-export const planmarginSettings = widgetSettings(readPlanMarginOptions, [
+export const planMarginSettings = widgetSettings(readPlanMarginOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'price',

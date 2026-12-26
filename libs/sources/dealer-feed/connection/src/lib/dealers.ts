@@ -1,4 +1,8 @@
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
+import {
+  introductionIn,
+  strengthsIn,
+} from '@marketplace/sources/made-up/world';
 
 import { toPiped, toDigits, toYesNo, toDotted } from './formats';
 
@@ -43,24 +47,8 @@ export function firstDealers({
       DEALER_TYPE: 'DEALER',
       LOGO: null,
       COVER: null,
-      TEXT: chance.happens(0.6)
-        ? chance.pick([
-            'A family business since 1987. Everything is checked before it leaves.',
-            'Small, careful and quick to answer.',
-          ])
-        : null,
-      SERVICES: toPiped(
-        chance.some(
-          [
-            'Fast answers',
-            'Careful packing',
-            'Rare pieces',
-            'Repairs',
-            'Home delivery',
-          ],
-          2,
-        ),
-      ),
+      TEXT: chance.happens(0.6) ? introductionIn(world.language, chance) : null,
+      SERVICES: toPiped(strengthsIn(world.language, chance)),
       ADDRESS_NO: addressId ? addressId : null,
       ADDRESS_TEXT: addressId
         ? (world.nameOf('address', addressId) ?? '')

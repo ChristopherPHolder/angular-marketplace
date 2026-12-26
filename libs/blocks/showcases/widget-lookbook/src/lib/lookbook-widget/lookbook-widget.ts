@@ -1,10 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { ShowcasesStore } from '@marketplace/blocks/showcases/data-access';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { LookbookCollage } from '../lookbook-collage/lookbook-collage';
 import { LookbookHotspots } from '../lookbook-hotspots/lookbook-hotspots';
 import { LookbookOptions, readLookbookOptions } from '../lookbook-options';
@@ -12,21 +9,17 @@ import { LookbookOptions, readLookbookOptions } from '../lookbook-options';
 /** Things for sale the way they look together, not one by one. */
 @Component({
   selector: 'blocks-lookbook-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    LookbookCollage,
-    LookbookHotspots,
-    TextPipe,
-  ],
-  template: `@if (listings.hasValue()) {
-      @if (!listings.value().items.length) {
-        <ds-empty-state
-          [heading]="'Nothing for sale right now' | text"
-          [level]="3"
-        />
-      } @else {
+  imports: [LookbookCollage, LookbookHotspots, WidgetFrame],
+  template: `
+    <core-widget-frame
+      [of]="listings"
+      [isEmpty]="listings.hasValue() && !listings.value().items.length"
+      empty="Nothing for sale right now"
+      [whenEmpty]="options.whenEmpty"
+      failure="We couldn’t load the listings"
+      like="picture"
+    >
+      <ng-template>
         @switch (design) {
           @case ('collage') {
             <blocks-lookbook-collage [options]="options" [listings]="shown()" />
@@ -38,24 +31,14 @@ import { LookbookOptions, readLookbookOptions } from '../lookbook-options';
             />
           }
         }
-      }
-    } @else if (listings.error()) {
-      <core-error-message
-        message="We couldn’t load the listings"
-        (retry)="listings.reload()"
-      />
-    } @else {
-      <ds-loading-state like="picture" [label]="'Loading' | text" />
-    }`,
+      </ng-template>
+    </core-widget-frame>
+  `,
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((listings.hasValue() && !listings.value().items.length))`,
-  },
 })
 export class LookbookWidget {
   private readonly widget = injectWidget<LookbookOptions>();

@@ -56,7 +56,7 @@ p {
 /* The decision stays in reach, however long the listing is. */
 footer {
   position: sticky;
-  inset-block-end: 0;
+  inset-block-end: var(--frame-bottom, 0px);
   display: flex;
   flex-wrap: wrap;
   align-items: start;

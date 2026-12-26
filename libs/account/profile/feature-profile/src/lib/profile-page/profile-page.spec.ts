@@ -22,11 +22,11 @@ describe(ProfilePage, () => {
     const users = openPage({ city: 'Port Alder' });
 
     await fillInForm({ City: 'Low Harbour' });
-    expect(users.getUsers()[0].city).toBe('Port Alder');
+    expect(users.all()[0].city).toBe('Port Alder');
     await press('Save your profile');
 
     expect(await screen.findByText('Saved')).toBeInstanceOf(HTMLElement);
-    expect(users.getUsers()[0].city).toBe('Low Harbour');
+    expect(users.all()[0].city).toBe('Low Harbour');
   });
 
   it('takes the picture away', async () => {
@@ -39,7 +39,7 @@ describe(ProfilePage, () => {
     expect(
       await screen.findByRole('button', { name: 'Add a picture of you' }),
     ).toBeInstanceOf(HTMLElement);
-    expect(users.getUsers()[0].picture).toBeFalsy();
+    expect(users.all()[0].picture).toBeFalsy();
   });
 
   it('keeps what was typed when saving fails', async () => {

@@ -1,10 +1,8 @@
-<div class="highlight">
-  <strong class="figure">{{ till().expected | money }}</strong>
-  @if (difference()) {
-    <span class="line"
-      ><ds-badge tone="warning" size="small">{{
-        'The count does not add up' | text
-      }}</ds-badge></span
-    >
-  }
-</div>
+<strong class="figure">{{ till().expected | money }}</strong>
+@if (difference()) {
+  <span class="line"
+    ><ds-badge tone="warning" size="small">{{
+      'The count does not add up' | text
+    }}</ds-badge></span
+  >
+}

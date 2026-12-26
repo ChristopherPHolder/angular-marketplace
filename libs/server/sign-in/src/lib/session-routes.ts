@@ -1,42 +1,37 @@
-import '@marketplace/server/open-market';
-import { FastifyPluginAsync } from 'fastify';
-import { AuthenticationSource } from '@marketplace/core/authentication/contract';
+import { DateTime, Duration, Effect, Layer, Schema } from 'effect';
 import {
-  Credentials,
-  accessRules,
-} from '@marketplace/core/authentication/util';
-import { HttpError, giveToken, nothing } from '@marketplace/server/http';
-import { Storage } from '@marketplace/toolkit/storage';
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import { accessRules } from '@marketplace/core/authentication/util';
+import {
+  BodyLimit,
+  NotSignedIn,
+  clientAddress,
+  giveToken,
+  refusals,
+  textUpTo,
+} from '@marketplace/server/http';
+import {
+  Access,
+  CurrentVisitor,
+  FromVisitor,
+  Sessions,
+  Stay,
+  signedIn,
+  whenSignedIn,
+} from '@marketplace/server/session';
 import { accountRoutes } from './account-routes';
+import { Authentication } from './authentication';
 import { companyRoutes } from './company-routes';
 import { deviceRoutes } from './device-routes';
-import { FrontDoor, confirmedFromNow, tooMany } from './front-door';
+import { FrontDoor, confirmedFromNow } from './front-door';
 import { secondStepRoutes } from './second-step-routes';
 import { SecondSteps } from './second-steps';
-import { SMALL, admitted, bodyOf, password, user } from './session-schemas';
-import {
-  SessionStore,
-  Stay,
-  requireSignedIn,
-  signedInOnly,
-} from '@marketplace/server/session';
-
-export interface SessionOptions {
-  readonly sessions: SessionStore;
-  /** For who has a second step. */
-  readonly storage?: Storage;
-  readonly authentication: (market: string | undefined) => AuthenticationSource;
-  /** Somebody signed out, so whatever is still open for them has to stop. */
-  readonly onEnd: (sessionId: string) => void;
-}
-
-/** What the routes below `/session` share. */
-export interface DoorOptions {
-  readonly door: FrontDoor;
-  readonly authentication: SessionOptions['authentication'];
-}
-
-const DAY = 24 * 60 * 60 * 1000;
+import { SMALL, admitted, password, user } from './session-schemas';
 
 /** Only as long as the market allows, whatever a browser asks for. */
 function stayFor(
@@ -44,114 +39,125 @@ function stayFor(
   mostDays: number,
 ): Stay | undefined {
   if (!mostDays || remember === undefined) return undefined;
-  return remember ? mostDays * DAY : 'while-open';
+  return remember ? Duration.toMillis(Duration.days(mostDays)) : 'while-open';
 }
 
+const SessionApi = HttpApi.make('session').add(
+  HttpApiGroup.make('session')
+    .add(
+      HttpApiEndpoint.get('who', '/', {
+        success: Schema.NullOr(user),
+        error: refusals,
+      }),
+      HttpApiEndpoint.post('signIn', '/', {
+        payload: Schema.Struct({
+          email: textUpTo(200, 1),
+          password,
+          remember: Schema.optionalKey(Schema.Boolean),
+        }),
+        success: admitted,
+        error: refusals,
+      }).annotate(BodyLimit, SMALL),
+      HttpApiEndpoint.delete('signOut', '/', {
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }).annotate(Access, whenSignedIn),
+      HttpApiEndpoint.post('confirm', '/confirmation', {
+        payload: Schema.Struct({ password }),
+        success: Schema.Struct({ until: Schema.String }),
+        error: refusals,
+      })
+        .annotate(BodyLimit, SMALL)
+        .annotate(Access, whenSignedIn),
+    )
+    .prefix('/api/session')
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  SessionApi,
+  'session',
+  Effect.fnUntraced(function* (all) {
+    const sessions = yield* Sessions;
+    const door = yield* FrontDoor;
+    const authentication = yield* Authentication;
+    return (
+      all
+        // Always 200: having no session is a normal answer to this question.
+        .handle('who', () =>
+          Effect.andThen(
+            giveToken,
+            Effect.map(CurrentVisitor, (visitor) => visitor.user ?? null),
+          ),
+        )
+        .handle(
+          'signIn',
+          Effect.fnUntraced(function* ({ payload }) {
+            const email = payload.email.trim().toLowerCase();
+            const address = yield* clientAddress;
+            yield* door.guesses.check(email);
+            yield* door.perAddress.check(address);
+            const at = yield* authentication.market;
+            const market = at?.name;
+            const { signIn } = yield* authentication.sourceOf(market);
+            const person = yield* signIn({ email, password: payload.password });
+            if (!person) {
+              yield* door.guesses.count(email);
+              yield* door.perAddress.count(address);
+              return yield* new NotSignedIn({ message: "That doesn't match" });
+            }
+            yield* door.guesses.clear(email);
+            const { rememberDays } = accessRules(
+              at ? yield* at.configuration : {},
+            );
+            return yield* door.admit(person, market, {
+              stay: stayFor(payload.remember, rememberDays),
+            });
+          }),
+        )
+        .handle(
+          'signOut',
+          Effect.fnUntraced(function* () {
+            const { session } = yield* signedIn;
+            // First ours, so somebody is out even when the provider doesn't answer.
+            yield* door.leave(session);
+            const source = yield* authentication.sourceOf(session.signedInAt);
+            yield* source
+              .signOut(session.person)
+              .pipe(
+                Effect.catchCause((cause) =>
+                  Effect.logError('Signing out', cause),
+                ),
+              );
+          }),
+        )
+        .handle(
+          'confirm',
+          Effect.fnUntraced(function* ({ payload }) {
+            const { session } = yield* signedIn;
+            const { id } = session.person;
+            // Asking the source takes a while, so this can't be one step like for codes.
+            yield* door.guesses.check(id);
+            const source = yield* authentication.sourceOf(session.signedInAt);
+            const isRight = yield* source.confirm(id, payload.password);
+            yield* door.guard(id, Effect.succeed(isRight));
+            const until = yield* confirmedFromNow;
+            yield* sessions.confirm(session, until);
+            return { until: DateTime.formatIso(DateTime.makeUnsafe(until)) };
+          }),
+        )
+    );
+  }),
+);
+
 /** `/session`: who is here, signing in and out, and "is it still you?". */
-export const sessionRoutes: FastifyPluginAsync<SessionOptions> = async (
-  app,
-  { sessions, storage, authentication, onEnd },
-) => {
-  const secondSteps = new SecondSteps(
-    Date.now,
-    storage?.records('second-steps'),
-  );
-  const door = new FrontDoor(sessions, secondSteps, onEnd);
-  const options: DoorOptions = { door, authentication };
-  await app.register(accountRoutes, options);
-  await app.register(secondStepRoutes, { ...options, prefix: '/second-step' });
-  await app.register(deviceRoutes, { ...options, prefix: '/devices' });
-  await app.register(companyRoutes, { ...options, prefix: '/companies' });
-
-  app.get(
-    '/',
-    { schema: { response: { 200: user } } },
-    async (request, reply) => {
-      giveToken(request, reply);
-      // Always 200: having no session is a normal answer to this question.
-      return request.visitor.user ?? null;
-    },
-  );
-
-  app.post<{ Body: Credentials }>(
-    '/',
-    {
-      bodyLimit: SMALL,
-      schema: {
-        body: bodyOf(
-          {
-            email: { type: 'string', minLength: 1, maxLength: 200 },
-            password,
-          },
-          { remember: { type: 'boolean' } },
-        ),
-        response: admitted,
-      },
-    },
-    async (request, reply) => {
-      const email = request.body.email.trim().toLowerCase();
-      const { guesses, perAddress } = door;
-      if (guesses.isBlocked(email) || perAddress.isBlocked(request.ip)) {
-        throw tooMany();
-      }
-      const market = request.currentMarket?.configuration.market;
-      const person = await authentication(market).signIn({
-        email,
-        password: request.body.password,
-      });
-      if (!person) {
-        guesses.count(email);
-        perAddress.count(request.ip);
-        throw new HttpError(401, "That doesn't match");
-      }
-      guesses.clear(email);
-      const { rememberDays } = accessRules(
-        request.currentMarket?.configuration ?? {},
-      );
-      return door.admit(request, reply, person, market, {
-        stay: stayFor(request.body.remember, rememberDays),
-      });
-    },
-  );
-
-  app.delete(
-    '/',
-    { onRequest: signedInOnly, schema: { response: { 204: nothing } } },
-    async (request, reply) => {
-      const { session } = requireSignedIn(request.visitor);
-      // First ours, so somebody is out even when the provider doesn't answer.
-      door.leave(reply, session);
-      await authentication(session.signedInAt)
-        .signOut(session.person)
-        .catch((error: unknown) => request.log.error(error, 'sign out'));
-      reply.code(204);
-    },
-  );
-
-  app.post<{ Body: { password: string } }>(
-    '/confirmation',
-    {
-      onRequest: signedInOnly,
-      bodyLimit: SMALL,
-      schema: {
-        body: bodyOf({ password }),
-        response: {
-          200: { type: 'object', properties: { until: { type: 'string' } } },
-        },
-      },
-    },
-    async (request) => {
-      const { session } = requireSignedIn(request.visitor);
-      const { id } = session.person;
-      // Asking the source takes a while, so this can't be one step like for codes.
-      if (door.guesses.isBlocked(id)) throw tooMany();
-      const isRight = await authentication(session.signedInAt).confirm(
-        id,
-        request.body.password,
-      );
-      door.guard(id, () => isRight);
-      session.confirmedUntil = confirmedFromNow();
-      return { until: new Date(session.confirmedUntil).toISOString() };
-    },
-  );
-};
+export const sessionRoutes = Layer.mergeAll(
+  HttpApiBuilder.layer(SessionApi).pipe(Layer.provide(handlers)),
+  accountRoutes,
+  secondStepRoutes,
+  deviceRoutes,
+  companyRoutes,
+).pipe(
+  Layer.provide(FrontDoor.layer),
+  Layer.provide([SecondSteps.layer, Authentication.layer]),
+);

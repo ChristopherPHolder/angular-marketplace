@@ -1,84 +1,126 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { SUPPLIER_VIEWS } from '@marketplace/entities/supplier/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SupplierPortalStore } from '@marketplace/sourcing/supplier-portal/data-access';
+import { PURCHASE_ORDER_VIEWS } from '@marketplace/entities/purchase-order/ui';
 
-/**
- * What a supplier sees about its buyers.
- * Only for people with `sourcing.supplier-portal.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What a supplier sees about its buyers. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('sourcing/supplier-portal'),
-      permissionGuard('sourcing.supplier-portal.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Orders from buyers',
-        resolve: {
-          page: pageLayout('sourcing/supplier-portal/orders-from-buyers'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/supplier-portal/feature-orders-from-buyers'
-            )
-          ).OrdersFromBuyersPage,
-      },
-      {
-        path: 'buyer-order/:id',
-        title: 'Buyer order',
-        resolve: { page: pageLayout('sourcing/supplier-portal/buyer-order') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/supplier-portal/feature-buyer-order'
-            )
-          ).BuyerOrderPage,
-      },
-      {
-        path: 'confirm-a-buyer-order',
-        title: 'Confirm a buyer order',
-        resolve: {
-          page: pageLayout('sourcing/supplier-portal/confirm-a-buyer-order'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/supplier-portal/feature-confirm-a-buyer-order'
-            )
-          ).ConfirmABuyerOrderPage,
-      },
-      {
-        path: 'supplier-overview',
-        title: 'Supplier overview',
-        resolve: {
-          page: pageLayout('sourcing/supplier-portal/supplier-overview'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/supplier-portal/feature-supplier-overview'
-            )
-          ).SupplierOverviewPage,
-      },
-      {
-        path: 'announce-a-shipment',
-        title: 'Announce a shipment',
-        resolve: {
-          page: pageLayout('sourcing/supplier-portal/announce-a-shipment'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/supplier-portal/feature-announce-a-shipment'
-            )
-          ).AnnounceAShipmentPage,
-      },
-    ],
+    domain: 'sourcing/supplier-portal',
+    access: 'permission',
+    store: SupplierPortalStore,
+    views: PURCHASE_ORDER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'orders-from-buyers',
+      title: 'Orders from buyers',
+      intro: 'Purchase orders sent to you, newest first.',
+    },
+    {
+      page: 'detail',
+      name: 'buyer-order',
+      title: 'Buyer order',
+    },
+    {
+      page: 'ask',
+      name: 'confirm-a-buyer-order',
+      title: 'Confirm a buyer order',
+      intro: 'Accept the order, or say what you can change.',
+      submit: 'Confirm it',
+      done: 'Confirmed. The buyer is told.',
+      steps: [
+        {
+          name: 'Answer',
+          schema: {
+            fields: [
+              {
+                name: 'orderNumber',
+                label: 'Order number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'canDeliverAll',
+                label: 'Can you deliver it all?',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Yes', 'In part', 'No']),
+              },
+              {
+                name: 'deliveryDate',
+                label: 'Delivery date',
+                type: 'date',
+                required: true,
+              },
+              { name: 'comment', label: 'Comment', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'supplier-overview',
+      title: 'Supplier overview',
+      intro: 'Your open orders, payments and requests.',
+      views: SUPPLIER_VIEWS,
+      all: 'suppliers',
+      notes: [
+        {
+          heading: 'Stay on time',
+          text: 'Confirm within two days so the buyer can plan.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'announce-a-shipment',
+      title: 'Announce a shipment',
+      intro: 'Say what you sent and when it arrives.',
+      submit: 'Announce it',
+      done: 'The buyer knows it is on the way.',
+      steps: [
+        {
+          name: 'Shipment',
+          schema: {
+            fields: [
+              {
+                name: 'orderNumber',
+                label: 'Order number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'carrier',
+                label: 'Carrier',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'trackingNumber',
+                label: 'Tracking number',
+                type: 'text',
+              },
+              {
+                name: 'arrives',
+                label: 'Arrives on',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'parcels',
+                label: 'Parcels',
+                type: 'number',
+                min: 1,
+                max: 500,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

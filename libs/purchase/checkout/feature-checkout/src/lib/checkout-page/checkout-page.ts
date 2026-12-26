@@ -1,85 +1,123 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { ApiError } from '@marketplace/core/api/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { injectFormFlow } from '@marketplace/core/forms/data-access';
-import { FormFlowView, FormSuccess } from '@marketplace/core/forms/ui';
+import { FormFlowView } from '@marketplace/core/forms/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
-import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { checkoutFor } from '@marketplace/core/selling/util';
 import { describePage } from '@marketplace/core/seo/data-access';
+import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
-import { Image } from '@marketplace/design-system/image';
-import { amountOnTheTable } from '@marketplace/entities/offer/model';
+import { EmptyState } from '@marketplace/design-system/empty-state';
+import { Link } from '@marketplace/design-system/link';
+import { LoadingState } from '@marketplace/design-system/skeleton';
+import { Order } from '@marketplace/entities/order/model';
+import { BagStore } from '@marketplace/purchase/bag/data-access';
 import { CheckoutStore } from '@marketplace/purchase/checkout/data-access';
-import { STEPS } from '../checkout-steps';
+import { readAnswers } from '@marketplace/purchase/checkout/util';
+import {
+  lineOfBid,
+  lineOfItem,
+  lineOfOffer,
+} from '../checkout-lines/checkout-line';
+import { CheckoutLines } from '../checkout-lines/checkout-lines';
+import { CheckoutPlaced } from '../checkout-placed/checkout-placed';
 
-/** A few short steps, and it is yours. */
+/** The server had a reason, and people can do something about it. */
+const REASONS = [409, 422];
+
+/** A few short steps, and what is in the bag is theirs. */
 @Component({
   selector: 'purchase-checkout-page',
   imports: [
+    Alert,
     Button,
+    CheckoutLines,
+    CheckoutPlaced,
+    EmptyState,
     FormFlowView,
-    FormSuccess,
-    Image,
+    Link,
     LoadFailure,
+    LoadingState,
     MarketLink,
-    MoneyPipe,
     PageHeading,
     PageLayout,
     Slot,
     TextPipe,
   ],
   templateUrl: './checkout-page.html',
-  styles: `
-    .agreed {
-      display: grid;
-      grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-      align-items: center;
-      gap: calc(var(--space) * 4);
-      margin-block: calc(var(--space) * 4);
-      padding: calc(var(--space) * 3);
-      border: 1px solid var(--color-success);
-      border-radius: var(--radius);
-      background: var(--color-surface);
-    }
-    ds-image {
-      overflow: hidden;
-      border-radius: calc(var(--radius) * 0.7);
-    }
-    p {
-      display: grid;
-      margin: 0;
-    }
-    p span,
-    s {
-      color: var(--color-text-muted);
-      font-size: 0.875rem;
-    }
-    .price {
-      text-align: end;
-    }
-    .price strong {
-      font: 700 1.375rem / 1.2 var(--font-heading);
-    }
-  `,
 })
 export class CheckoutPage {
-  private readonly store = inject(CheckoutStore);
+  private readonly checkout = inject(CheckoutStore);
+  private readonly configuration = inject(MarketStore).configuration;
+  protected readonly store = inject(BagStore);
 
-  /** What it is about, from the address: `?orderId=demo:4`. */
-  readonly orderId = input<string>();
-  /** Or what two people agreed on: `?offerId=demo:7`. */
+  /** What two people agreed on, instead of the bag: `?offerId=demo:7`. */
   readonly offerId = input<string>();
+  /** Or what somebody won in an auction: `?bidId=demo:7`. */
+  readonly bidId = input<string>();
 
-  protected readonly flow = injectFormFlow('purchase/checkout/checkout', STEPS);
+  protected readonly flow = injectFormFlow(
+    'purchase/checkout/checkout',
+    checkoutFor(this.configuration().selling?.checkout, { isGuest: false }),
+    {
+      problem: (error) =>
+        error instanceof ApiError && REASONS.includes(error.status)
+          ? error.message
+          : 'That didn’t work. Your answers are still here, so try it again.',
+    },
+  );
 
-  protected readonly offer = this.store.offer(
+  protected readonly isSent = this.flow.steps.some(({ schema }) =>
+    schema.fields.some(({ name }) => name === 'shouldCome'),
+  );
+  protected readonly bag = this.store.contents();
+  protected readonly offer = this.checkout.offer(
     () => this.offerId() || undefined,
   );
-  protected readonly listing = this.store.listing(() =>
-    this.offer.hasValue() ? this.offer.value()?.listingId : undefined,
+  protected readonly bid = this.checkout.bid(() => this.bidId() || undefined);
+  /** Whichever of the two it is about, once it is here. */
+  private readonly agreed = computed(
+    () =>
+      (this.offer.hasValue() ? this.offer.value() : undefined) ??
+      (this.bid.hasValue() ? this.bid.value() : undefined),
   );
-  protected readonly orderedId = signal<string | undefined>(undefined);
-  protected readonly amount = amountOnTheTable;
+  private readonly isAgreed = computed(() =>
+    Boolean(this.offerId() || this.bidId()),
+  );
+  /** Somebody comes back to a message from last week. */
+  protected readonly isPaidAlready = computed(
+    () => this.agreed()?.status === 'paid',
+  );
+  private readonly listing = this.checkout.listing(
+    () => this.agreed()?.listingId,
+  );
+  protected readonly lines = computed(() => {
+    if (!this.isAgreed()) {
+      return this.bag
+        .items()
+        .map((item) => lineOfItem(item, this.configuration()));
+    }
+    const listing = this.listing.hasValue() ? this.listing.value() : undefined;
+    if (this.offer.hasValue())
+      return [lineOfOffer(this.offer.value(), listing)];
+    return this.bid.hasValue() ? [lineOfBid(this.bid.value(), listing)] : [];
+  });
+  protected readonly hasProblem = computed(() =>
+    this.lines().some(({ problem }) => problem),
+  );
+  protected readonly isEmpty = computed(
+    () =>
+      !this.isAgreed() &&
+      this.store.isReady() &&
+      this.bag.listings.hasValue() &&
+      !this.lines().length,
+  );
+  /** Once it is paid: one for each seller. */
+  protected readonly orders = signal<readonly Order[]>([]);
 
   constructor() {
     describePage(() => ({
@@ -88,12 +126,27 @@ export class CheckoutPage {
     }));
   }
 
-  protected send(): Promise<boolean> {
-    return this.flow.send(async () => {
-      const offer = this.offer.hasValue() ? this.offer.value() : undefined;
-      if (offer) this.orderedId.set((await this.store.payOffer(offer)).id);
-      const about = this.orderedId() ?? this.orderId();
-      await this.store.send('checkout', this.flow.answers(), about);
+  protected async pay(): Promise<void> {
+    const [offerId, bidId] = [this.offerId(), this.bidId()];
+    const isPaid = await this.flow.send(async () => {
+      const orders = await this.checkout.pay({
+        ...readAnswers(this.flow.answers()),
+        ...(offerId
+          ? { offerId }
+          : bidId
+            ? { bidId }
+            : { lines: this.store.lines() }),
+      });
+      this.orders.set(orders);
     });
+    if (!isPaid) this.reload();
+    else if (!this.isAgreed()) this.store.empty();
+  }
+
+  /** Somebody else may have been quicker. */
+  protected reload(): void {
+    this.bag.listings.reload();
+    this.offer.reload();
+    this.bid.reload();
   }
 }

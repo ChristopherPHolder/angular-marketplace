@@ -1,6 +1,10 @@
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
 import type { Picture } from '@marketplace/core/media/util';
-import { ownNumber, numberIn, optional } from './book';
+import {
+  ownNumber,
+  numberIn,
+  optional,
+} from '@marketplace/sources/made-up/stand-in';
 import { Cents, Image, toOwnId, toCents, toImage } from './formats';
 export interface ShopOrderLine {
   readonly product_id: string;

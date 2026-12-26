@@ -1,75 +1,119 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { WasteStore } from '@marketplace/sustainability/waste/data-access';
+import { METRIC_VIEWS } from '@marketplace/entities/metric/ui';
 
-/**
- * What is thrown away and where it goes.
- * Only for people with `sustainability.waste.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What is thrown away and where it goes. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('sustainability/waste'),
-      permissionGuard('sustainability.waste.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Waste records',
-        resolve: { page: pageLayout('sustainability/waste/waste-records') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/waste/feature-waste-records'
-            )
-          ).WasteRecordsPage,
-      },
-      {
-        path: 'waste-record/:id',
-        title: 'Waste record',
-        resolve: { page: pageLayout('sustainability/waste/waste-record') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/waste/feature-waste-record'
-            )
-          ).WasteRecordPage,
-      },
-      {
-        path: 'log-waste',
-        title: 'Log waste',
-        resolve: { page: pageLayout('sustainability/waste/log-waste') },
-        loadComponent: async () =>
-          (await import('@marketplace/sustainability/waste/feature-log-waste'))
-            .LogWastePage,
-      },
-      {
-        path: 'diversion-rate',
-        title: 'Diversion rate',
-        resolve: { page: pageLayout('sustainability/waste/diversion-rate') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/waste/feature-diversion-rate'
-            )
-          ).DiversionRatePage,
-      },
-      {
-        path: 'book-a-waste-collection',
-        title: 'Book a waste collection',
-        resolve: {
-          page: pageLayout('sustainability/waste/book-a-waste-collection'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/waste/feature-book-a-waste-collection'
-            )
-          ).BookAWasteCollectionPage,
-      },
-    ],
+    domain: 'sustainability/waste',
+    access: 'permission',
+    store: WasteStore,
+    views: METRIC_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'waste-records',
+      title: 'Waste records',
+      intro: 'Waste figures by site.',
+    },
+    {
+      page: 'detail',
+      name: 'waste-record',
+      title: 'Waste record',
+    },
+    {
+      page: 'ask',
+      name: 'log-waste',
+      title: 'Log waste',
+      intro: 'Weigh it before it leaves.',
+      submit: 'Log it',
+      done: 'The weight is logged.',
+      steps: [
+        {
+          name: 'Load',
+          schema: {
+            fields: [
+              {
+                name: 'siteOrigin',
+                label: 'Site of origin',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'wasteType',
+                label: 'Waste type',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Paper',
+                  'Plastic',
+                  'Food',
+                  'Electronics',
+                  'Mixed',
+                ]),
+              },
+              {
+                name: 'weightKilograms',
+                label: 'Weight in kilograms',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 1000000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'diversion-rate',
+      title: 'Diversion rate',
+      intro: 'The share kept out of landfill.',
+      notes: [
+        {
+          heading: 'Sort at source',
+          text: 'Mixed bins are seldom sorted later.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'book-a-waste-collection',
+      title: 'Book a waste collection',
+      intro: 'Have containers emptied or bulky waste fetched.',
+      submit: 'Book it',
+      done: 'The collector is asked.',
+      steps: [
+        {
+          name: 'Collection',
+          schema: {
+            fields: [
+              {
+                name: 'pickupAddress',
+                label: 'Pickup address',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'pickupDay',
+                label: 'Pickup day',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'containers',
+                label: 'Containers',
+                type: 'number',
+                min: 1,
+                max: 100,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

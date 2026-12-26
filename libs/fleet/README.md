@@ -1,62 +1,26 @@
 # fleet
 
-One library with these parts. Import each by its own path, such as `@marketplace/fleet/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/fleet/costs/data-access`.
 
-- [today/feature-shell](today/feature-shell/README.md): Bring it to the customer with vehicles of your own (today). The routes.
-- [today/feature-deliveries-today](today/feature-deliveries-today/README.md): Bring it to the customer with vehicles of your own (today). The "deliveries today" page.
-- [today/data-access](today/data-access/README.md): Bring it to the customer with vehicles of your own (today). Loads, keeps and changes it.
-- [today/testing](today/testing/README.md): Bring it to the customer with vehicles of your own (today). Fakes and sample data for tests.
-- [routes/feature-shell](routes/feature-shell/README.md): Bring it to the customer with vehicles of your own (routes). The routes.
-- [routes/feature-routes](routes/feature-routes/README.md): Bring it to the customer with vehicles of your own (routes). The "routes" page.
-- [routes/feature-route](routes/feature-route/README.md): Bring it to the customer with vehicles of your own (routes). The "route" page.
-- [routes/feature-plan-a-route](routes/feature-plan-a-route/README.md): Bring it to the customer with vehicles of your own (routes). The "plan a route" page.
-- [routes/widget-late-stops](routes/widget-late-stops/README.md): Bring it to the customer with vehicles of your own (routes). The "late stops" widget.
-- [routes/data-access](routes/data-access/README.md): Bring it to the customer with vehicles of your own (routes). Loads, keeps and changes it.
-- [routes/testing](routes/testing/README.md): Bring it to the customer with vehicles of your own (routes). Fakes and sample data for tests.
-- [my-tour/feature-shell](my-tour/feature-shell/README.md): Bring it to the customer with vehicles of your own (my tour). The routes.
-- [my-tour/feature-my-tour](my-tour/feature-my-tour/README.md): Bring it to the customer with vehicles of your own (my tour). The "my tour" page.
-- [my-tour/feature-stop](my-tour/feature-stop/README.md): Bring it to the customer with vehicles of your own (my tour). The "stop" page.
-- [my-tour/feature-proof-of-delivery](my-tour/feature-proof-of-delivery/README.md): Bring it to the customer with vehicles of your own (my tour). The "proof of delivery" page.
-- [my-tour/widget-next-stop](my-tour/widget-next-stop/README.md): Bring it to the customer with vehicles of your own (my tour). The "next stop" widget.
-- [my-tour/data-access](my-tour/data-access/README.md): Bring it to the customer with vehicles of your own (my tour). Loads, keeps and changes it.
-- [my-tour/testing](my-tour/testing/README.md): Bring it to the customer with vehicles of your own (my tour). Fakes and sample data for tests.
-- [drivers/feature-shell](drivers/feature-shell/README.md): Bring it to the customer with vehicles of your own (drivers). The routes.
-- [drivers/feature-drivers](drivers/feature-drivers/README.md): Bring it to the customer with vehicles of your own (drivers). The "drivers" page.
-- [drivers/feature-driver](drivers/feature-driver/README.md): Bring it to the customer with vehicles of your own (drivers). The "driver" page.
-- [drivers/data-access](drivers/data-access/README.md): Bring it to the customer with vehicles of your own (drivers). Loads, keeps and changes it.
-- [drivers/testing](drivers/testing/README.md): Bring it to the customer with vehicles of your own (drivers). Fakes and sample data for tests.
-- [vehicles/feature-shell](vehicles/feature-shell/README.md): Bring it to the customer with vehicles of your own (vehicles). The routes.
-- [vehicles/feature-vehicles](vehicles/feature-vehicles/README.md): Bring it to the customer with vehicles of your own (vehicles). The "vehicles" page.
-- [vehicles/feature-vehicle](vehicles/feature-vehicle/README.md): Bring it to the customer with vehicles of your own (vehicles). The "vehicle" page.
-- [vehicles/feature-add-a-vehicle](vehicles/feature-add-a-vehicle/README.md): Bring it to the customer with vehicles of your own (vehicles). The "add a vehicle" page.
-- [vehicles/widget-vehicles-off-the-road](vehicles/widget-vehicles-off-the-road/README.md): Bring it to the customer with vehicles of your own (vehicles). The "vehicles off the road" widget.
-- [vehicles/data-access](vehicles/data-access/README.md): Bring it to the customer with vehicles of your own (vehicles). Loads, keeps and changes it.
-- [vehicles/testing](vehicles/testing/README.md): Bring it to the customer with vehicles of your own (vehicles). Fakes and sample data for tests.
-- [maintenance/feature-shell](maintenance/feature-shell/README.md): Bring it to the customer with vehicles of your own (maintenance). The routes.
-- [maintenance/feature-maintenance-plan](maintenance/feature-maintenance-plan/README.md): Bring it to the customer with vehicles of your own (maintenance). The "maintenance plan" page.
-- [maintenance/feature-report-a-defect](maintenance/feature-report-a-defect/README.md): Bring it to the customer with vehicles of your own (maintenance). The "report a defect" page.
-- [maintenance/data-access](maintenance/data-access/README.md): Bring it to the customer with vehicles of your own (maintenance). Loads, keeps and changes it.
-- [maintenance/testing](maintenance/testing/README.md): Bring it to the customer with vehicles of your own (maintenance). Fakes and sample data for tests.
-- [delivery-areas/feature-shell](delivery-areas/feature-shell/README.md): Bring it to the customer with vehicles of your own (delivery areas). The routes.
-- [delivery-areas/feature-delivery-areas](delivery-areas/feature-delivery-areas/README.md): Bring it to the customer with vehicles of your own (delivery areas). The "delivery areas" page.
-- [delivery-areas/feature-delivery-area](delivery-areas/feature-delivery-area/README.md): Bring it to the customer with vehicles of your own (delivery areas). The "delivery area" page.
-- [delivery-areas/feature-draw-a-delivery-area](delivery-areas/feature-draw-a-delivery-area/README.md): Bring it to the customer with vehicles of your own (delivery areas). The "draw a delivery area" page.
-- [delivery-areas/data-access](delivery-areas/data-access/README.md): Bring it to the customer with vehicles of your own (delivery areas). Loads, keeps and changes it.
-- [delivery-areas/testing](delivery-areas/testing/README.md): Bring it to the customer with vehicles of your own (delivery areas). Fakes and sample data for tests.
-- [time-windows/feature-shell](time-windows/feature-shell/README.md): Bring it to the customer with vehicles of your own (time windows). The routes.
-- [time-windows/feature-time-windows](time-windows/feature-time-windows/README.md): Bring it to the customer with vehicles of your own (time windows). The "time windows" page.
-- [time-windows/feature-edit-time-windows](time-windows/feature-edit-time-windows/README.md): Bring it to the customer with vehicles of your own (time windows). The "edit time windows" page.
-- [time-windows/widget-bookable-times](time-windows/widget-bookable-times/README.md): Bring it to the customer with vehicles of your own (time windows). The "bookable times" widget.
-- [time-windows/data-access](time-windows/data-access/README.md): Bring it to the customer with vehicles of your own (time windows). Loads, keeps and changes it.
-- [time-windows/testing](time-windows/testing/README.md): Bring it to the customer with vehicles of your own (time windows). Fakes and sample data for tests.
-- [failed-deliveries/feature-shell](failed-deliveries/feature-shell/README.md): Bring it to the customer with vehicles of your own (failed deliveries). The routes.
-- [failed-deliveries/feature-failed-deliveries](failed-deliveries/feature-failed-deliveries/README.md): Bring it to the customer with vehicles of your own (failed deliveries). The "failed deliveries" page.
-- [failed-deliveries/feature-try-again](failed-deliveries/feature-try-again/README.md): Bring it to the customer with vehicles of your own (failed deliveries). The "try again" page.
-- [failed-deliveries/data-access](failed-deliveries/data-access/README.md): Bring it to the customer with vehicles of your own (failed deliveries). Loads, keeps and changes it.
-- [failed-deliveries/testing](failed-deliveries/testing/README.md): Bring it to the customer with vehicles of your own (failed deliveries). Fakes and sample data for tests.
-- [costs/feature-shell](costs/feature-shell/README.md): Bring it to the customer with vehicles of your own (costs). The routes.
-- [costs/feature-cost-per-delivery](costs/feature-cost-per-delivery/README.md): Bring it to the customer with vehicles of your own (costs). The "cost per delivery" page.
-- [costs/widget-delivery-cost-trend](costs/widget-delivery-cost-trend/README.md): Bring it to the customer with vehicles of your own (costs). The "delivery cost trend" widget.
-- [costs/data-access](costs/data-access/README.md): Bring it to the customer with vehicles of your own (costs). Loads, keeps and changes it.
-- [costs/testing](costs/testing/README.md): Bring it to the customer with vehicles of your own (costs). Fakes and sample data for tests.
-- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `costs/data-access`: Bring it to the customer with vehicles of your own (costs). Loads, keeps and changes it.
+- `costs/feature-shell`: Bring it to the customer with vehicles of your own (costs). The routes.
+- `costs/widget-delivery-cost-trend`: Bring it to the customer with vehicles of your own (costs). The "delivery cost trend" widget.
+- `delivery-areas/data-access`: Bring it to the customer with vehicles of your own (delivery areas). Loads, keeps and changes it.
+- `delivery-areas/feature-shell`: Bring it to the customer with vehicles of your own (delivery areas). The routes.
+- `drivers/data-access`: Bring it to the customer with vehicles of your own (drivers). Loads, keeps and changes it.
+- `drivers/feature-shell`: Bring it to the customer with vehicles of your own (drivers). The routes.
+- `failed-deliveries/data-access`: Bring it to the customer with vehicles of your own (failed deliveries). Loads, keeps and changes it.
+- `failed-deliveries/feature-shell`: Bring it to the customer with vehicles of your own (failed deliveries). The routes.
+- `maintenance/data-access`: Bring it to the customer with vehicles of your own (maintenance). Loads, keeps and changes it.
+- `maintenance/feature-shell`: Bring it to the customer with vehicles of your own (maintenance). The routes.
+- `my-tour/data-access`: Bring it to the customer with vehicles of your own (my tour). Loads, keeps and changes it.
+- `my-tour/feature-shell`: Bring it to the customer with vehicles of your own (my tour). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `routes/data-access`: Bring it to the customer with vehicles of your own (routes). Loads, keeps and changes it.
+- `routes/feature-shell`: Bring it to the customer with vehicles of your own (routes). The routes.
+- `time-windows/data-access`: Bring it to the customer with vehicles of your own (time windows). Loads, keeps and changes it.
+- `time-windows/feature-shell`: Bring it to the customer with vehicles of your own (time windows). The routes.
+- `today/data-access`: Bring it to the customer with vehicles of your own (today). Loads, keeps and changes it.
+- `today/feature-shell`: Bring it to the customer with vehicles of your own (today). The routes.
+- `vehicles/data-access`: Bring it to the customer with vehicles of your own (vehicles). Loads, keeps and changes it.
+- `vehicles/feature-shell`: Bring it to the customer with vehicles of your own (vehicles). The routes.

@@ -1,74 +1,114 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CapacityStore } from '@marketplace/planning/capacity/data-access';
+import { STORE_VIEWS } from '@marketplace/entities/store/ui';
 
-/**
- * Room and hands in warehouses and shops.
- * Only for people with `planning.capacity.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Room and hands in warehouses and shops. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('planning/capacity'),
-      permissionGuard('planning.capacity.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Capacity plans',
-        resolve: { page: pageLayout('planning/capacity/capacity-plans') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/capacity/feature-capacity-plans'
-            )
-          ).CapacityPlansPage,
-      },
-      {
-        path: 'capacity-plan/:id',
-        title: 'Capacity plan',
-        resolve: { page: pageLayout('planning/capacity/capacity-plan') },
-        loadComponent: async () =>
-          (await import('@marketplace/planning/capacity/feature-capacity-plan'))
-            .CapacityPlanPage,
-      },
-      {
-        path: 'plan-warehouse-capacity',
-        title: 'Plan warehouse capacity',
-        resolve: {
-          page: pageLayout('planning/capacity/plan-warehouse-capacity'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/capacity/feature-plan-warehouse-capacity'
-            )
-          ).PlanWarehouseCapacityPage,
-      },
-      {
-        path: 'space-outlook',
-        title: 'Space outlook',
-        resolve: { page: pageLayout('planning/capacity/space-outlook') },
-        loadComponent: async () =>
-          (await import('@marketplace/planning/capacity/feature-space-outlook'))
-            .SpaceOutlookPage,
-      },
-      {
-        path: 'reserve-overflow-space',
-        title: 'Reserve overflow space',
-        resolve: {
-          page: pageLayout('planning/capacity/reserve-overflow-space'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/capacity/feature-reserve-overflow-space'
-            )
-          ).ReserveOverflowSpacePage,
-      },
-    ],
+    domain: 'planning/capacity',
+    access: 'permission',
+    store: CapacityStore,
+    views: STORE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'capacity-plans',
+      title: 'Capacity plans',
+      intro: 'Every site and how full it will be.',
+    },
+    {
+      page: 'detail',
+      name: 'capacity-plan',
+      title: 'Capacity plan',
+    },
+    {
+      page: 'ask',
+      name: 'plan-warehouse-capacity',
+      title: 'Plan warehouse capacity',
+      intro: 'Say what a site can take in the coming months.',
+      submit: 'Save the plan',
+      done: 'The plan is saved.',
+      steps: [
+        {
+          name: 'Site',
+          schema: {
+            fields: [
+              {
+                name: 'warehouseName',
+                label: 'Warehouse name',
+                type: 'text',
+                required: true,
+              },
+              { name: 'month', label: 'Month', type: 'date', required: true },
+              {
+                name: 'palletPlaces',
+                label: 'Pallet places',
+                type: 'number',
+                min: 0,
+                max: 100000,
+              },
+              {
+                name: 'staffHoursWeek',
+                label: 'Staff hours a week',
+                type: 'number',
+                min: 0,
+                max: 10000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'space-outlook',
+      title: 'Space outlook',
+      intro: 'When each site runs out of room.',
+      notes: [
+        {
+          heading: 'Before the season',
+          text: 'Racks fill in autumn. Book overflow while it is still cheap.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'reserve-overflow-space',
+      title: 'Reserve overflow space',
+      intro: 'Rent extra room for a peak.',
+      submit: 'Reserve it',
+      done: 'We ask for the space and confirm.',
+      steps: [
+        {
+          name: 'Overflow',
+          schema: {
+            fields: [
+              {
+                name: 'nearWhichSite',
+                label: 'Near which site?',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'fromDate',
+                label: 'From date',
+                type: 'date',
+                required: true,
+              },
+              { name: 'date', label: 'To date', type: 'date', required: true },
+              {
+                name: 'palletsNeeded',
+                label: 'Pallets needed',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 10000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

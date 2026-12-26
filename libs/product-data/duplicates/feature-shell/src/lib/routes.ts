@@ -1,45 +1,72 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DuplicatesStore } from '@marketplace/product-data/duplicates/data-access';
 
-/**
- * The same thing twice.
- * Only for people with `product-data.duplicates.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The same thing twice. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('product-data/duplicates'),
-      permissionGuard('product-data.duplicates.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Possible duplicates',
-        resolve: {
-          page: pageLayout('product-data/duplicates/possible-duplicates'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/duplicates/feature-possible-duplicates'
-            )
-          ).PossibleDuplicatesPage,
-      },
-      {
-        path: 'merge-items',
-        title: 'Merge items',
-        resolve: { page: pageLayout('product-data/duplicates/merge-items') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/duplicates/feature-merge-items'
-            )
-          ).MergeItemsPage,
-      },
-    ],
+    domain: 'product-data/duplicates',
+    access: 'permission',
+    store: DuplicatesStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'possible-duplicates',
+      title: 'Possible duplicates',
+      intro: 'Pairs that may be one item.',
+      columns: [
+        { name: 'item', label: 'Item', type: 'text' },
+        { name: 'looksLike', label: 'Looks like', type: 'text' },
+        { name: 'sameBarcode', label: 'Same barcode', type: 'yes' },
+        { name: 'match', label: 'Match', type: 'number' },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'merge-items',
+      title: 'Merge items',
+      intro: 'Merging cannot be undone. Look twice.',
+      submit: 'Merge them',
+      done: 'Merged. Old numbers lead to the item you kept.',
+      steps: [
+        {
+          name: 'Items',
+          schema: {
+            fields: [
+              {
+                name: 'keepThisItem',
+                label: 'Keep this item number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'removeThisItem',
+                label: 'Remove this item number',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Check',
+          schema: {
+            fields: [
+              {
+                name: 'whyAreThey',
+                label: 'Why are they the same?',
+                type: 'long-text',
+              },
+              {
+                name: 'iComparedBoth',
+                label: 'I compared both',
+                type: 'yes-no',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

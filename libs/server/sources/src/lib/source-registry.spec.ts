@@ -1,3 +1,6 @@
+import { Effect, Fiber } from 'effect';
+import { it } from '@effect/vitest';
+import { TestClock } from 'effect/testing';
 import { SourceFake, Thing } from '@marketplace/core/sources/testing';
 import { SourceRegistry } from './source-registry';
 
@@ -40,59 +43,72 @@ describe(SourceRegistry, () => {
     );
   });
 
-  it('loads from several sources and keeps the order', async () => {
-    const { load } = createRegistry();
+  it.effect('loads from several sources and keeps the order', () =>
+    Effect.gen(function* () {
+      const { load } = createRegistry();
 
-    expect(await load('demo:2', 'dealer-feed:812', 'demo:1')).toEqual({
-      items: ['Pegasus', 'Van', 'Comet'],
-      outdated: [],
-      missing: [],
-    });
-  });
+      expect(yield* load('demo:2', 'dealer-feed:812', 'demo:1')).toEqual({
+        items: ['Pegasus', 'Van', 'Comet'],
+        outdated: [],
+        missing: [],
+      });
+    }),
+  );
 
-  it('uses the last known copy of a source that is down', async () => {
-    const { load, feed, reported } = createRegistry();
-    feed.break();
+  it.effect('uses the last known copy of a source that is down', () =>
+    Effect.gen(function* () {
+      const { load, feed } = createRegistry();
+      feed.break();
 
-    expect(await load('dealer-feed:812', 'demo:1')).toEqual({
-      items: ['Van, yesterday', 'Comet'],
-      outdated: ['dealer-feed'],
-      missing: [],
-    });
-    expect(reported).toEqual(['listing from dealer-feed']);
-  });
+      expect(yield* load('dealer-feed:812', 'demo:1')).toEqual({
+        items: ['Van, yesterday', 'Comet'],
+        outdated: ['dealer-feed'],
+        missing: [],
+      });
+    }),
+  );
 
-  it('goes on without a source that never answers', async () => {
-    const { load, demo } = createRegistry();
-    demo.goSilent();
+  it.effect('goes on without a source that never answers', () =>
+    Effect.gen(function* () {
+      const { load, demo } = createRegistry();
+      demo.goSilent();
 
-    expect(await load('demo:1', 'dealer-feed:812')).toEqual({
-      items: ['Van'],
-      outdated: [],
-      missing: ['demo'],
-    });
-  });
+      const loading = yield* Effect.forkChild(
+        load('demo:1', 'dealer-feed:812'),
+      );
+      yield* TestClock.adjust('2 seconds');
+
+      expect(yield* Fiber.join(loading)).toEqual({
+        items: ['Van'],
+        outdated: [],
+        missing: ['demo'],
+      });
+    }),
+  );
 
   function createRegistry() {
-    const reported: string[] = [];
     const demo = new SourceFake('demo', { 1: 'Comet', 2: 'Pegasus' });
     const feed = new SourceFake('dealer-feed', { 812: 'Van' });
-    const registry = new SourceRegistry(
-      [demo.as('listing'), feed.as('listing')],
-      { timeout: 20, report: (_, where) => reported.push(where) },
-    );
+    const registry = new SourceRegistry([
+      demo.as('listing'),
+      feed.as('listing'),
+    ]);
     const yesterday = new Map<string, Thing>([
       ['dealer-feed:812', { id: 'dealer-feed:812', name: 'Van, yesterday' }],
     ]);
-    const load = async (...ids: string[]) => {
-      const { items, ...rest } = await registry.loadMany(
-        'listing',
-        ids,
-        (source: SourceFake, own) => source.load(own),
-        (id) => yesterday.get(id),
+    const load = (...ids: string[]) =>
+      Effect.map(
+        registry.loadMany(
+          'listing',
+          ids,
+          (source: SourceFake, own) => source.load(own),
+          (id) => yesterday.get(id),
+        ),
+        ({ items, ...rest }) => ({
+          ...rest,
+          items: items.map(({ name }) => name),
+        }),
       );
-      return { ...rest, items: items.map(({ name }) => name) };
-    };
-    return { registry, demo, feed, load, reported };
+    return { registry, demo, feed, load };
   }
 });

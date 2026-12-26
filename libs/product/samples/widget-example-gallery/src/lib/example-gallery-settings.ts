@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readExampleGalleryOptions } from './example-gallery-options';
 
 /** What the studio asks about “Example gallery”. */
-export const examplegallerySettings = widgetSettings(
+export const exampleGallerySettings = widgetSettings(
   readExampleGalleryOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

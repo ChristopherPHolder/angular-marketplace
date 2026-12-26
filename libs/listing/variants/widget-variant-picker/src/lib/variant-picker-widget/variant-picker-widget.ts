@@ -1,9 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { shareWithPage } from '@marketplace/core/page-state/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   CHOSEN_VARIANT,
@@ -28,34 +27,24 @@ import { VariantPickerSwatches } from '../variant-picker-swatches/variant-picker
 @Component({
   selector: 'listing-variant-picker-widget',
   imports: [
-    EmptyState,
-    ErrorMessage,
     LoadingState,
     TextPipe,
     VariantPickerButtons,
     VariantPickerImages,
     VariantPickerMatrix,
     VariantPickerSwatches,
+    WidgetFrame,
   ],
   templateUrl: './variant-picker-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .left {
       margin: calc(var(--space) * 2) 0 0;
       color: var(--color-text-muted);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !variants().length))`,
-  },
 })
 export class VariantPickerWidget {
   private readonly widget = injectWidget<VariantPickerOptions>();

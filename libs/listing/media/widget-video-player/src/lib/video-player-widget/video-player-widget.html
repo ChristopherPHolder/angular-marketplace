@@ -1,12 +1,14 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!tracks().length) {
-    <ds-empty-state [heading]="'There is no video yet' | text" [level]="3" />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [isEmpty]="!tracks().length"
+  empty="There is no video yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="picture"
+>
+  <ng-template>
     <div class="tracks">
       @for (track of tracks(); track track.address) {
         <figure>
@@ -22,12 +24,5 @@
         </figure>
       }
     </div>
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="picture" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

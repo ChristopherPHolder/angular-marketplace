@@ -8,6 +8,7 @@ export const returnsCenter: Words = {
   'Block new returns': 'Neue Rücksendungen sperren',
   'Blocked from returning': 'Für Rücksendungen gesperrt',
   'Check by hand': 'Von Hand prüfen',
+  Criteria: 'Kriterien',
   'Flagged returners': 'Auffällige Rücksendende',
   'High risk': 'Hohes Risiko',
   'Look before you judge.': 'Erst hinsehen, dann urteilen.',
@@ -15,7 +16,9 @@ export const returnsCenter: Words = {
   'No free label': 'Kein kostenloses Etikett',
   'No high risk today': 'Heute kein hohes Risiko',
   'Nobody is blocked': 'Niemand ist gesperrt',
+  'not sellable': 'nicht verkäuflich',
   Patterns: 'Muster',
+  'Read the policy': 'Richtlinie lesen',
   'Return number': 'Rücksendenummer',
   'Return risk case': 'Rücksende-Risikofall',
   'Returns allowed in ninety days': 'Erlaubte Rücksendungen in neunzig Tagen',
@@ -60,8 +63,6 @@ export const returnsCenter: Words = {
   'The goods move where you decided.':
     'Die Waren gehen dorthin, wo Sie es entschieden haben.',
   'The liquidator gets the list.': 'Der Verwerter erhält die Liste.',
-  'What is in the lot and its expected value.':
-    'Inhalt des Postens und erwarteter Wert.',
   'Write off': 'Abschreiben',
   'Accepts parcels without a box': 'Nimmt Pakete ohne Karton an',
   'Add a drop-off location': 'Abgabestelle hinzufügen',
@@ -81,8 +82,6 @@ export const returnsCenter: Words = {
     'Sie erscheint nach einer Prüfung auf der Karte.',
   'More places make returning painless.':
     'Mehr Stellen machen das Zurücksenden mühelos.',
-  'New addresses show up here by themselves.':
-    'Neue Adressen erscheinen hier von selbst.',
   'Next collection': 'Nächste Abholung',
   'No places to drop off': 'Keine Abgabeorte',
   'Parcels taken in by place and week.':
@@ -202,9 +201,6 @@ export const returnsCenter: Words = {
   'Return labels': 'Rücksendeetiketten',
   'Set label rules': 'Etikettregeln festlegen',
   'The label is sent to the buyer.': 'Das Etikett wird an den Käufer gesendet.',
-  'The route, the carrier, the price and its state.':
-    'Route, Versanddienst, Preis und Status.',
-  'We couldn’t load the carriers': 'Wir konnten die Versanddienste nicht laden',
   'What return postage costs, by carrier and weight.':
     'Was das Rückporto kostet, nach Versanddienst und Gewicht.',
   'Categories without a policy': 'Kategorien ohne Richtlinie',
@@ -288,8 +284,6 @@ export const returnsCenter: Words = {
   'Unmatched parcels': 'Nicht zugeordnete Pakete',
   'What is on the way back, and due when.':
     'Was auf dem Rückweg ist und wann es fällig ist.',
-  'What should be inside, and what was found.':
-    'Was drin sein sollte und was gefunden wurde.',
   'What was inside': 'Was drin war',
   'When the box holds something else.': 'Wenn im Karton etwas anderes ist.',
   'Agreed with the buyer': 'Mit dem Käufer vereinbart',

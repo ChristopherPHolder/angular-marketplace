@@ -7,7 +7,6 @@ import { Image } from '@marketplace/design-system/image';
 import { Link } from '@marketplace/design-system/link';
 import { Rating } from '@marketplace/design-system/rating';
 import { Seller } from '@marketplace/entities/seller/model';
-import { SellerTitlePipe } from '@marketplace/entities/seller/ui';
 import { SellerCardOptions } from '../seller-card-options';
 import { SellerCardPhone } from '../seller-card-phone/seller-card-phone';
 
@@ -22,7 +21,6 @@ import { SellerCardPhone } from '../seller-card-phone/seller-card-phone';
     MarketLink,
     Rating,
     SellerCardPhone,
-    SellerTitlePipe,
     TextPipe,
   ],
   template: `<article>
@@ -32,12 +30,12 @@ import { SellerCardPhone } from '../seller-card-phone/seller-card-phone';
     <div class="words">
       <ds-avatar
         size="large"
-        [name]="seller() | sellerTitle"
+        [name]="seller().name"
         [image]="seller().logo?.src ?? ''"
       />
       <div>
         <a dsLink [coreMarketLink]="'listing/sellers/' + seller().id">{{
-          seller() | sellerTitle
+          seller().name
         }}</a>
         <span class="rating"
           ><ds-rating

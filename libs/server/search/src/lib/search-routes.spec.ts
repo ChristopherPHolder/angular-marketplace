@@ -1,5 +1,7 @@
 // @vitest-environment node
+import { Effect, Layer } from 'effect';
 import { SearchRequest, SearchSource } from '@marketplace/core/search/contract';
+import { categoryMother } from '@marketplace/entities/category/testing';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { sellerMother } from '@marketplace/entities/seller/testing';
 import {
@@ -11,13 +13,12 @@ import { SearchIndexes } from './search-indexes';
 import { searchRoutes } from './search-routes';
 
 const createTestServer = (options: MarketServerOptions) =>
-  createMarketServer(async (app) => {
-    const indexes = new SearchIndexes();
-    await app.register(searchRoutes, { indexes });
-    await app.register(entityRoutes, {
-      onChange: (change) => indexes.hear(change),
-    });
-  }, options);
+  createMarketServer(
+    Layer.mergeAll(searchRoutes, entityRoutes).pipe(
+      Layer.provide(SearchIndexes.layer),
+    ),
+    options,
+  );
 
 const SNEAKERS = '/api/markets/sneakers';
 const items = {
@@ -63,6 +64,23 @@ describe('searchRoutes', () => {
       sort: '-price',
       page: 500,
       pageSize: 24,
+    });
+  });
+
+  it('asks for everything below a category as well', async () => {
+    const { visitor, index } = await setUp([], {
+      category: [
+        categoryMother.build({ id: 'demo:1', parentId: undefined }),
+        categoryMother.build({ id: 'demo:2', parentId: 'demo:1' }),
+        categoryMother.build({ id: 'demo:3', parentId: 'demo:2' }),
+        categoryMother.build({ id: 'demo:4', parentId: undefined }),
+      ],
+    });
+
+    await visitor.get(`${SNEAKERS}/search?f.categoryId=demo:1`);
+
+    expect(index.asked?.filters).toEqual({
+      categoryId: ['demo:1', 'demo:2', 'demo:3'],
     });
   });
 
@@ -161,10 +179,13 @@ describe('searchRoutes', () => {
     expect(index.fed).toEqual([['demo:1']]);
   });
 
-  async function setUp(found: readonly string[]) {
+  async function setUp(
+    found: readonly string[],
+    more: MarketServerOptions['items'] = {},
+  ) {
     const index = new IndexFake(found);
     const server = await createTestServer({
-      items,
+      items: { ...items, ...more },
       services: { search: index },
     });
     return { visitor: server.visitor(), index };
@@ -177,14 +198,16 @@ class IndexFake implements SearchSource {
 
   constructor(private readonly found: readonly string[]) {}
 
-  async search(request: SearchRequest) {
-    this.asked = request;
-    const { found } = this;
-    return { items: found, total: found.length, pageSize: 24, facets: [] };
+  search(request: SearchRequest) {
+    return Effect.sync(() => {
+      this.asked = request;
+      const { found } = this;
+      return { items: found, total: found.length, pageSize: 24, facets: [] };
+    });
   }
 
-  async suggest({ text }: { text: string }) {
-    return [`${text} shoes`];
+  suggest({ text }: { text: string }) {
+    return Effect.succeed([`${text} shoes`]);
   }
 }
 

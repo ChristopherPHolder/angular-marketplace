@@ -18,12 +18,12 @@ describe(ListingButtons, () => {
     );
 
     expect(actions.ran()).toEqual([
-      { name: 'compare.add', params: { listingId: 'demo:7' } },
+      { name: 'compare.toggle', params: { listingId: 'demo:7' } },
     ]);
   });
 
   it('leaves out what the market switched off', async () => {
-    mountButtons({ without: 'compare.add' });
+    mountButtons({ without: 'compare.toggle' });
 
     await screen.findByRole('button', { name: 'Save it for later: Comet' });
 

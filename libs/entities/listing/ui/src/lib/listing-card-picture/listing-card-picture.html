@@ -1,0 +1,134 @@
+<div
+  class="frame"
+  [interactionSharedPicture]="'listing/' + listing().id"
+  [style.background]="backdrop()"
+>
+  @if (swiping.choice() === 'save-or-skip') {
+    <span class="answer save" [class.near]="pull() > 0"
+      ><ds-icon name="heart" [filled]="true" [size]="32"
+    /></span>
+    <span class="answer skip" [class.near]="pull() < 0"
+      ><ds-icon name="close" [size]="32"
+    /></span>
+  }
+  <div
+    class="track"
+    [class.slides]="slides() || swiping.offset() !== 0"
+    [class.held]="swiping.offset() !== 0"
+    [style.--at]="at()"
+    [style.translate.px]="pull() || null"
+  >
+    @for (picture of pictures().slice(0, loaded()); track $index) {
+      <ds-image
+        [class.shown]="$index === at()"
+        [style.--place]="$index"
+        [style.background]="backdrop()"
+        [ratio]="ratio()"
+        [src]="picture.src"
+        [srcset]="picture.srcset"
+        [sizes]="sizes()"
+        [alt]="$first ? picture.alt : ''"
+        [fit]="picture.isCutOut ? 'contain' : 'cover'"
+      />
+    } @empty {
+      <ds-image class="shown" alt="" [ratio]="ratio()" [src]="undefined" />
+    }
+  </div>
+  @if (video(); as address) {
+    <video
+      interactionVideoWhilePointing
+      aria-hidden="true"
+      [class.plays]="pointing.effect() === 'play-video'"
+      [src]="address"
+    ></video>
+  }
+</div>
+@if (canTurn()) {
+  <div class="dots" aria-hidden="true">
+    @for (picture of pictures(); track $index) {
+      <i [class.shown]="$index === at()"></i>
+    }
+  </div>
+  <!-- Only for a mouse. All pictures are on the page of the listing. -->
+  <div class="arrows" aria-hidden="true">
+    @if (has(at() - 1)) {
+      <button type="button" class="previous" tabindex="-1" (click)="turn(-1)">
+        <ds-icon name="chevron-left" [size]="18" />
+      </button>
+    }
+    @if (has(at() + 1)) {
+      <button type="button" class="next" tabindex="-1" (click)="turn(1)">
+        <ds-icon name="chevron-right" [size]="18" />
+      </button>
+    }
+  </div>
+}
+@if (!plain() || endsAt()) {
+  <span class="notes">
+    @if (endsAt(); as end) {
+      <ds-badge [tone]="isSoon() ? 'danger' : 'neutral'" size="small">
+        <ds-icon name="gavel" [size]="14" />
+        {{ 'Ends {when}' | text: { when: end | ago } }}
+      </ds-badge>
+    }
+    @if (!plain()) {
+      @if (listing().sponsored) {
+        <ds-badge size="small">{{ 'Sponsored' | text }}</ds-badge>
+      }
+      @if (listing().status !== 'live') {
+        <core-kind-label [kind]="listingKind" [one]="listing()" />
+      }
+    }
+  </span>
+}
+@if (isSkipped()) {
+  <div class="skipped">
+    <button
+      type="button"
+      dsButton
+      size="small"
+      variant="secondary"
+      (click)="isSkipped.set(false)"
+    >
+      {{ 'Bring it back' | text }}
+    </button>
+  </div>
+} @else if (buttons() && actions) {
+  <div class="buttons">
+    <core-action-toggle
+      name="saved.toggle"
+      icon="heart"
+      label="Save it for later"
+      [about]="listing().title"
+      [params]="params()"
+    />
+    @if (
+      pointing.choice() === 'show-buttons' ||
+      swiping.choice() === 'show-actions'
+    ) {
+      <core-action-toggle
+        class="extra"
+        name="compare.toggle"
+        icon="compare"
+        label="Compare"
+        [about]="listing().title"
+        [params]="params()"
+      />
+    }
+    @if (swiping.choice() === 'save-or-skip') {
+      <button
+        type="button"
+        dsButton
+        iconOnly
+        size="small"
+        variant="secondary"
+        class="extra skip"
+        [attr.aria-label]="('Skip' | text) + ': ' + listing().title"
+        [title]="'Skip' | text"
+        (click)="do('skip')"
+      >
+        <ds-icon name="close" [size]="20" />
+      </button>
+    }
+  </div>
+}

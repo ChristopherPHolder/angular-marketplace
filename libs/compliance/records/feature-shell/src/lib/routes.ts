@@ -1,48 +1,35 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RecordsStore } from '@marketplace/compliance/records/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * What has to be kept.
- * Only for people with `compliance.records.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What has to be kept. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('compliance/records'),
-      permissionGuard('compliance.records.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Records',
-        resolve: { page: pageLayout('compliance/records/records') },
-        loadComponent: async () =>
-          (await import('@marketplace/compliance/records/feature-records'))
-            .RecordsPage,
-      },
-      {
-        path: 'record/:id',
-        title: 'Record',
-        resolve: { page: pageLayout('compliance/records/record') },
-        loadComponent: async () =>
-          (await import('@marketplace/compliance/records/feature-record'))
-            .RecordPage,
-      },
-      {
-        path: 'keep-a-record',
-        title: 'Keep a record',
-        resolve: { page: pageLayout('compliance/records/keep-a-record') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/compliance/records/feature-keep-a-record'
-            )
-          ).KeepARecordPage,
-      },
-    ],
+    domain: 'compliance/records',
+    access: 'permission',
+    store: RecordsStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'records',
+      title: 'Records',
+      intro: 'Everything kept because the law or we ourselves ask for it.',
+      always: { kind: 'record' },
+    },
+    {
+      page: 'detail',
+      name: 'record',
+      title: 'Record',
+    },
+    {
+      page: 'create',
+      name: 'keep-a-record',
+      title: 'Keep a record',
+      intro: 'Give it a title, a kind and a date to keep it until.',
+      submit: 'Keep it',
+      done: 'It is kept.',
+    },
+  ],
+);

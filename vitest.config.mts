@@ -30,7 +30,9 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     ngp({
-      tsconfig: 'tsconfig.spec.json',
+      tsconfig: project.startsWith('apps/')
+        ? 'tsconfig.spec.json'
+        : 'tsconfig.json',
       inlineStyleLanguage: 'scss',
       workspaceRoot: workspace,
       cache: { dir: join(workspace, 'node_modules/.cache/vite-plugin-ngp') },

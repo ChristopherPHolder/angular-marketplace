@@ -7,6 +7,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   MoneyPipe,
   NumberPipe,
@@ -29,8 +30,12 @@ import {
   Table,
   TableContainer,
 } from '@marketplace/design-system/table';
-import { Listing, ListingStatus } from '@marketplace/entities/listing/model';
-import { ListingLabel, ListingPicture } from '@marketplace/entities/listing/ui';
+import {
+  Listing,
+  LISTING_KIND,
+  ListingStatus,
+} from '@marketplace/entities/listing/model';
+import { ListingPicture } from '@marketplace/entities/listing/ui';
 import { InventoryStore } from '@marketplace/selling/inventory/data-access';
 import { listingSteps } from '@marketplace/selling/inventory/util';
 import { QuickEdit } from '../quick-edit/quick-edit';
@@ -47,7 +52,7 @@ export interface Move {
     Badge,
     Button,
     Checkbox,
-    ListingLabel,
+    KindLabel,
     ListingPicture,
     MarketLink,
     MoneyPipe,
@@ -63,6 +68,7 @@ export interface Move {
   styleUrl: './inventory-table.scss',
 })
 export class InventoryTable {
+  protected readonly listingKind = LISTING_KIND;
   private readonly store = inject(InventoryStore);
 
   readonly listings = input.required<readonly Listing[]>();
@@ -77,7 +83,7 @@ export class InventoryTable {
   protected readonly rows = computed(() =>
     this.listings().map((listing) => ({
       listing,
-      steps: listingSteps(this.store.steps(listing)).slice(0, 2),
+      steps: listingSteps(this.store.nextOf(listing)).slice(0, 2),
     })),
   );
   private readonly ids = computed(() => this.listings().map(({ id }) => id));

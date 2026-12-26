@@ -1,48 +1,58 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface AssetOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type AssetStatus = 'available' | 'out' | 'workshop' | 'retired';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const ASSET_STATUSES: readonly AssetOption<AssetStatus>[] = [
-  { value: 'available', label: 'Available', tone: 'success' },
-  { value: 'out', label: 'Lent out', tone: 'primary' },
-  { value: 'workshop', label: 'In the workshop', tone: 'warning' },
-  { value: 'retired', label: 'Retired', tone: 'neutral' },
-];
+export const ASSET_STATUSES = [
+  {
+    value: 'available',
+    label: 'Available',
+    tone: 'success',
+    next: ['out', 'workshop', 'retired'],
+    isOpen: true,
+    step: 'Make available',
+  },
+  {
+    value: 'out',
+    label: 'Lent out',
+    tone: 'primary',
+    next: ['available', 'workshop'],
+    isOpen: true,
+  },
+  {
+    value: 'workshop',
+    label: 'In the workshop',
+    tone: 'warning',
+    next: ['available', 'retired'],
+    isOpen: true,
+    step: 'Send to the workshop',
+  },
+  {
+    value: 'retired',
+    label: 'Retired',
+    tone: 'neutral',
+    next: [],
+    step: 'Retire',
+  },
+] as const satisfies readonly KindStatus[];
 
-export type AssetKind = 'tool' | 'transport' | 'event' | 'home';
+export type AssetStatus = ChoiceIn<typeof ASSET_STATUSES>;
 
-export const ASSET_KIND_OPTIONS: readonly AssetOption<AssetKind>[] = [
+export const ASSET_KIND_OPTIONS = [
   { value: 'tool', label: 'Tool', tone: 'primary' },
   { value: 'transport', label: 'Transport', tone: 'neutral' },
   { value: 'event', label: 'For events', tone: 'success' },
   { value: 'home', label: 'For the home', tone: 'neutral' },
-];
+] as const satisfies readonly KindChoice[];
 
-export type AssetCondition = 'new' | 'good' | 'worn';
+export type AssetKind = ChoiceIn<typeof ASSET_KIND_OPTIONS>;
 
-export const ASSET_CONDITION_OPTIONS: readonly AssetOption<AssetCondition>[] = [
+export const ASSET_CONDITION_OPTIONS = [
   { value: 'new', label: 'Like new', tone: 'success' },
   { value: 'good', label: 'Good', tone: 'neutral' },
   { value: 'worn', label: 'Worn', tone: 'warning' },
-];
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `assetOption(ASSET_STATUSES, asset.status)`. */
-export function assetOption<Value extends string>(
-  options: readonly AssetOption<Value>[],
-  value: Value,
-): AssetOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type AssetCondition = ChoiceIn<typeof ASSET_CONDITION_OPTIONS>;

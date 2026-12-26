@@ -1,9 +1,8 @@
 # entities-shift
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/shift/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/shift/data-access`.
 
-- [model](model/README.md): Shift. What it is: types and the rules that only need its own data.
-- [contract](contract/README.md): Shift. What the app asks of whoever provides it.
-- [data-access](data-access/README.md): Shift. Loads, keeps and changes it.
-- [ui](ui/README.md): Shift. How it looks.
-- [testing](testing/README.md): Shift. Fakes and sample data for tests.
+- `data-access`: Shift. Loads, keeps and changes it.
+- `model`: Shift. What it is: types and the rules that only need its own data.
+- `testing`: Shift. Fakes and sample data for tests.
+- `ui`: Shift. How it looks.

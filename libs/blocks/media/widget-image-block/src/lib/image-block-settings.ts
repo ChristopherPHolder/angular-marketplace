@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readImageBlockOptions } from './image-block-options';
 
 /** What the studio asks about “Image block”. */
-export const imageblockSettings = widgetSettings(readImageBlockOptions, [
+export const imageBlockSettings = widgetSettings(readImageBlockOptions, [
   {
     name: 'pictures',
     label: 'Picture',

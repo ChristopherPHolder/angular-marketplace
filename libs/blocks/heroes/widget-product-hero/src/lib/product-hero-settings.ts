@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readProductHeroOptions } from './product-hero-options';
 
 /** What the studio asks about “Product hero”. */
-export const productheroSettings = widgetSettings(readProductHeroOptions, [
+export const productHeroSettings = widgetSettings(readProductHeroOptions, [
   {
     name: 'show',
     label: 'What to show',

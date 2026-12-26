@@ -6,12 +6,11 @@ import {
   isTrainingLapsed,
 } from '@marketplace/entities/training/model';
 
-/** What people look for in a training. Every larger view has it in it. */
+/** What people look for in a training. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-training-highlight',
   imports: [Badge, TextPipe],
   templateUrl: './training-highlight.html',
-  styleUrl: './training-highlight.scss',
 })
 export class TrainingHighlight {
   readonly training = input.required<Training>();

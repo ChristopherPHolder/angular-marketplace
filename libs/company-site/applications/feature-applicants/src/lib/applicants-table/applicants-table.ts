@@ -1,4 +1,5 @@
 import { Component, computed, input, model } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   ChoicePipe,
   DatePipe,
@@ -13,13 +14,13 @@ import {
   TableContainer,
 } from '@marketplace/design-system/table';
 import {
-  JOB_APPLICATION_SOURCE_OPTIONS,
-  JobApplication,
   averageScore,
   daysWaiting,
   isAnswerLate,
+  JOB_APPLICATION_KIND,
+  JOB_APPLICATION_SOURCE_OPTIONS,
+  JobApplication,
 } from '@marketplace/entities/job-application/model';
-import { JobApplicationLabel } from '@marketplace/entities/job-application/ui';
 
 /** One row for each applicant, with how long they have been waiting. */
 @Component({
@@ -27,7 +28,7 @@ import { JobApplicationLabel } from '@marketplace/entities/job-application/ui';
   imports: [
     ChoicePipe,
     DatePipe,
-    JobApplicationLabel,
+    KindLabel,
     Link,
     MarketLink,
     SortHeader,
@@ -40,6 +41,7 @@ import { JobApplicationLabel } from '@marketplace/entities/job-application/ui';
   styleUrl: './applicants-table.scss',
 })
 export class ApplicantsTable {
+  protected readonly jobApplicationKind = JOB_APPLICATION_KIND;
   readonly items = input.required<readonly JobApplication[]>();
   /** Lowest first, or highest first with `-` before the name. */
   readonly sort = model('');

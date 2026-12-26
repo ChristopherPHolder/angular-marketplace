@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { FormValues } from '@marketplace/core/forms/util';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe, TimePipe } from '@marketplace/core/localization/ui';
 import { Modules } from '@marketplace/core/modules/util';
@@ -14,7 +15,7 @@ import { Button } from '@marketplace/design-system/button';
 import { Dialog } from '@marketplace/design-system/dialog';
 import { Icon } from '@marketplace/design-system/icon';
 import { Skeleton } from '@marketplace/design-system/skeleton';
-import { VenueEventLabel } from '@marketplace/entities/venue-event/ui';
+import { VENUE_EVENT_KIND } from '@marketplace/entities/venue-event/model';
 import { EventsStore } from '@marketplace/venues/events/data-access';
 import { EventFacts, EventFactsValue } from '@marketplace/venues/events/ui';
 import { EventSales } from '../event-sales/event-sales';
@@ -44,6 +45,7 @@ const PLACES = [
     EventStatus,
     EventSteps,
     Icon,
+    KindLabel,
     LoadFailure,
     MarketLink,
     PageHeading,
@@ -52,12 +54,12 @@ const PLACES = [
     Slot,
     TextPipe,
     TimePipe,
-    VenueEventLabel,
   ],
   templateUrl: './event-page-page.html',
   styleUrl: './event-page-page.scss',
 })
 export class EventPagePage {
+  protected readonly venueEventKind = VENUE_EVENT_KIND;
   protected readonly id = injectRouteId();
   private readonly store = inject(EventsStore);
   private readonly modules = inject(Modules);

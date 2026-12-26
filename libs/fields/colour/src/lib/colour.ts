@@ -1,4 +1,5 @@
 import { parseHex, toHex } from '@marketplace/toolkit/colors';
+import { textIn } from '@marketplace/fields/shared';
 
 /**
  * The colours of the things themselves, by the names people know. These aren't
@@ -48,8 +49,4 @@ export function codeOf(colour: string): string | undefined {
 /** The name for a code people picked, if it has one. */
 export function nameOf(code: string): string {
   return COLOUR_NAMES.find((name) => KNOWN[name] === code) ?? code;
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
 }

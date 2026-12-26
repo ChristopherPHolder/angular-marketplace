@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readClaimStatusOptions } from './claim-status-options';
 
 /** What the studio asks about “Claim status”. */
-export const claimstatusSettings = widgetSettings(readClaimStatusOptions, [
+export const claimStatusSettings = widgetSettings(readClaimStatusOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'whenEmpty',

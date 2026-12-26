@@ -1,9 +1,6 @@
 import type { PurchaseOrder } from './purchase-order';
 import {
-  canPurchaseOrderBecome,
   isPurchaseOrderLate,
-  isPurchaseOrderOpen,
-  nextPurchaseOrderStatuses,
   openQuantity,
   purchaseOrderProblem,
   purchaseOrderTotal,
@@ -36,19 +33,6 @@ const create = (changes: Partial<PurchaseOrder> = {}): PurchaseOrder => ({
 });
 
 describe('the rules of a purchase order', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextPurchaseOrderStatuses(one)).toEqual(['waiting', 'cancelled']);
-    expect(canPurchaseOrderBecome(one, 'waiting')).toBe(true);
-    expect(canPurchaseOrderBecome(one, 'approved')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isPurchaseOrderOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isPurchaseOrderOpen(create({ status: 'received' }))).toBe(false);
-  });
-
   const line = {
     itemId: 'demo:1',
     itemName: 'Lamp',

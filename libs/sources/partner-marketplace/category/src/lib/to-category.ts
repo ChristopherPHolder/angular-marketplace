@@ -1,7 +1,7 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Department,
   fromOwnId,
-  ourWord,
   fromAddress,
 } from '@marketplace/sources/partner-marketplace/connection';
 import type { Category } from '@marketplace/entities/category/model';

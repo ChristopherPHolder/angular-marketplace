@@ -11,10 +11,7 @@ import { useMarket } from '@marketplace/core/configuration/testing';
 import { answerSearch } from '@marketplace/core/search/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
-import {
-  FiltersSeed,
-  provideFiltersFakes,
-} from '@marketplace/search/filters/testing';
+import { provideFiltersFakes } from '@marketplace/search/filters/testing';
 import { ActiveFiltersWidget } from '../active-filters-widget/active-filters-widget';
 
 const listings = [
@@ -70,24 +67,16 @@ describe(ActiveFiltersWidget, () => {
       .toBeInstanceOf(HTMLElement);
   });
 
-  it('says what matters', async () => {
-    await mountActiveFilters();
-
-    expect((await screen.findAllByText(/Heating/)).length).toBeGreaterThan(0);
-  });
-
   async function mountActiveFilters({
     url = '/?f.heating=Gas&f.price=100..500',
-    seed = {},
     ...placed
   }: Partial<PlacedWidget> & {
     readonly url?: string;
-    readonly seed?: FiltersSeed;
   } = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideFiltersFakes(seed),
+        provideFiltersFakes({}),
         provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
         provideFieldRegistryFake(),

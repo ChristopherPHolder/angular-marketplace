@@ -1,27 +1,24 @@
 import { ResourceRef, Service, inject } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  DomainStore,
+  moreOf,
+  oneOf,
+} from '@marketplace/core/kinds/data-access';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
 
 /** Finds what the media of a page show. */
 @Service()
-export class MediaStore {
-  private readonly listingsLoader = inject(ListingLoader);
-
-  listings(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Listing> | undefined> {
-    return this.listingsLoader.list(request);
-  }
-
-  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
-    return this.listingsLoader.one(id);
-  }
+export class MediaStore extends DomainStore {
+  protected readonly domain = 'blocks/media';
+  readonly listings = moreOf(ListingLoader);
+  readonly listing = oneOf(ListingLoader);
+  private readonly listingLoader = inject(ListingLoader);
 
   /** These ones, in this order. */
   chosenListings(
     ids: () => readonly string[],
   ): ResourceRef<readonly Listing[] | undefined> {
-    return this.listingsLoader.many(ids);
+    return this.listingLoader.many(ids);
   }
 }

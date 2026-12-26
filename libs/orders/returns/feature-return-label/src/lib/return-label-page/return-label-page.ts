@@ -18,7 +18,7 @@ import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { Claim, canClaimBecome } from '@marketplace/entities/claim/model';
+import { Claim, CLAIM_KIND } from '@marketplace/entities/claim/model';
 import { ReturnsStore } from '@marketplace/orders/returns/data-access';
 import { DAYS_TO_RETURN } from '@marketplace/orders/returns/util';
 import { addDays, toDay } from '@marketplace/toolkit/dates';
@@ -92,7 +92,7 @@ export class ReturnLabelPage {
   });
   protected readonly canWithdraw = computed(() => {
     const claim = this.found();
-    return claim !== undefined && canClaimBecome(claim, 'withdrawn');
+    return claim !== undefined && CLAIM_KIND.canBecome(claim, 'withdrawn');
   });
   protected readonly withdrawing = new Attempt();
 

@@ -1,18 +1,15 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Order,
+  ORDER_KIND,
+  OrderDraft,
+  orderSubtotal,
+} from '@marketplace/entities/order/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { OrderSource } from '@marketplace/entities/order/contract';
-import {
-  Order,
-  OrderDraft,
-  canOrderBecome,
-  orderTitle,
-  selectOrders,
-  orderSubtotal,
-} from '@marketplace/entities/order/model';
 import { sumMoney } from '@marketplace/toolkit/money';
 import { OrderRecord, makeOrders } from './make-orders';
 
@@ -20,7 +17,7 @@ import { OrderRecord, makeOrders } from './make-orders';
 export function createDemoOrderSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): OrderSource {
+): DataSource<Order, OrderDraft> {
   const demo = connection.market(market);
   const { currency } = market;
   const settle = (item: OrderRecord): Order => {
@@ -33,7 +30,9 @@ export function createDemoOrderSource(
       addressName: demo.nameOf('address', item.addressId),
       lines: item.lines.map((one) => ({
         ...one,
-        listingName: demo.nameOf('listing', one.listingId),
+        listingName: [demo.nameOf('listing', one.listingId), one.version]
+          .filter(Boolean)
+          .join(', '),
       })),
       subtotal,
       total,
@@ -42,15 +41,12 @@ export function createDemoOrderSource(
       ),
     };
   };
-  const table = demo.table<Order>('order', orderTitle, (start, chance) =>
-    makeOrders(start, chance).map(settle),
-  );
+  const table = demo.tableOf(ORDER_KIND, makeOrders, settle);
 
   return demoSource<Order, OrderDraft, OrderRecord>({
-    label: 'order',
+    kind: ORDER_KIND,
     table,
-    select: selectOrders,
-    begin: (draft, id) => {
+    begin: (draft, id, now) => {
       const number = Number(id.slice('demo:'.length));
       return {
         status: 'placed',
@@ -61,13 +57,11 @@ export function createDemoOrderSource(
             ? 5.9
             : 0,
         ),
-        placedAt: demo.at(0),
+        placedAt: now,
         ...draft,
         id,
       };
     },
     settle,
-
-    canBecome: canOrderBecome,
   });
 }

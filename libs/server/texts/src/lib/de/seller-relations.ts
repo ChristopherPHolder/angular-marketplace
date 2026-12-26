@@ -2,6 +2,9 @@ import { Words } from '../words';
 
 /** What the area `seller-relations` says, in German. */
 export const sellerRelations: Words = {
+  '2 December': '2. Dezember',
+  '24 November': '24. November',
+  '9 November': '9. November',
   'A review counts for what happens afterwards.':
     'Ein Gespräch zählt durch das, was danach passiert.',
   'Accounts behind': 'Zurückliegende Konten',
@@ -14,9 +17,12 @@ export const sellerRelations: Words = {
   'Business review': 'Geschäftsgespräch',
   'Business reviews': 'Geschäftsgespräche',
   'Check again on': 'Erneut prüfen am',
+  Designed: 'Entworfen',
   'Growth against plan': 'Wachstum im Vergleich zum Plan',
+  Happy: 'Zufrieden',
   'Keep the actions': 'Maßnahmen speichern',
   Meeting: 'Termin',
+  Mixed: 'Gemischt',
   'No review has actions': 'Kein Gespräch hat Maßnahmen',
   'No review is due': 'Kein Gespräch fällig',
   'Pick a date and what to talk about.': 'Wählen Sie ein Datum und die Themen.',
@@ -26,10 +32,16 @@ export const sellerRelations: Words = {
   'Reviews due': 'Fällige Gespräche',
   'Reviews prepared, held and due.':
     'Vorbereitete, geführte und fällige Gespräche.',
+  'Searches without a match': 'Suchen ohne Treffer',
+  'Sellers asking': 'Verkäufer, die fragen',
   'So far this year': 'Bisher in diesem Jahr',
+  'still watched': 'noch beobachtet',
+  Summer: 'Sommer',
   'The review is planned and the seller is invited.':
     'Das Gespräch ist geplant und der Verkäufer eingeladen.',
+  'Times asked': 'Wie oft gefragt',
   Topics: 'Themen',
+  Unhappy: 'Unzufrieden',
   Warnings: 'Verwarnungen',
   'What the seller does': 'Was der Verkäufer tut',
   'Which important sellers had a review lately.':
@@ -44,8 +56,6 @@ export const sellerRelations: Words = {
   'Messages by channel': 'Nachrichten nach Kanal',
   'Narrow down': 'Eingrenzen',
   'New fee schedule': 'Neue Gebührenordnung',
-  'New messages show up here by themselves.':
-    'Neue Nachrichten erscheinen hier von selbst.',
   'Next to send': 'Als Nächstes zu senden',
   'Nothing is waiting to go out': 'Nichts wartet auf den Versand',
   'Nothing was sent yet': 'Noch nichts versendet',
@@ -67,8 +77,6 @@ export const sellerRelations: Words = {
     'Die Zielgruppe für dieses Rundschreiben ist festgelegt.',
   'The bulletin is saved. Choose who gets it.':
     'Das Rundschreiben ist gespeichert. Wählen Sie, wer es bekommt.',
-  'The text, its audience and how it was read.':
-    'Der Text, seine Zielgruppe und wie er gelesen wurde.',
   'Unread bulletins': 'Ungelesene Rundschreiben',
   'What should they do?': 'Was sollen sie tun?',
   'Who opened and who acted.': 'Wer geöffnet und wer gehandelt hat.',
@@ -147,8 +155,6 @@ export const sellerRelations: Words = {
   'Markets sellers can be invited into.':
     'Märkte, in die Verkäufer eingeladen werden können.',
   'Months without commission': 'Monate ohne Provision',
-  'New markets show up here by themselves.':
-    'Neue Märkte erscheinen hier von selbst.',
   'Nobody is ready yet': 'Noch ist niemand bereit',
   'Personal note': 'Persönliche Nachricht',
   'Ready to expand': 'Bereit zur Expansion',
@@ -230,8 +236,6 @@ export const sellerRelations: Words = {
     'Jemanden hinzufügen, der Verkäufern beim Verkaufen hilft.',
   'Both have each other’s contact now.':
     'Beide haben jetzt die Kontaktdaten des anderen.',
-  "Connect a seller's problem with someone who solves it.":
-    'Bringen Sie das Problem eines Verkäufers mit jemandem zusammen, der es löst.',
   'Connect a seller’s problem with someone who solves it.':
     'Bringen Sie das Problem eines Verkäufers mit jemandem zusammen, der es löst.',
   'Help needed with': 'Hilfe benötigt bei',
@@ -283,8 +287,6 @@ export const sellerRelations: Words = {
   'Publish a first listing': 'Erstes Angebot veröffentlichen',
   'Save the checklist': 'Checkliste speichern',
   'Sellers onboarding': 'Verkäufer im Onboarding',
-  "Sellers who joined and aren't selling yet.":
-    'Verkäufer, die beigetreten sind und noch nicht verkaufen.',
   'Sellers who joined and aren’t selling yet.':
     'Verkäufer, die beigetreten sind und noch nicht verkaufen.',
   'Set up delivery': 'Lieferung einrichten',

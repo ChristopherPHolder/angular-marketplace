@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readNeedsQuizOptions } from './needs-quiz-options';
 
 /** What the studio asks about “Needs quiz”. */
-export const needsquizSettings = widgetSettings(readNeedsQuizOptions, [
+export const needsQuizSettings = widgetSettings(readNeedsQuizOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'questions',

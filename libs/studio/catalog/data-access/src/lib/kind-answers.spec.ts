@@ -14,7 +14,7 @@ describe(KindAnswers, () => {
     });
     const about = (id: string, type: string, attributes: object) =>
       listingMother.build({ id, type, attributes: { ...attributes } });
-    TestBed.inject(ListingRepositoryFake).setListings([
+    TestBed.inject(ListingRepositoryFake).set([
       about('demo:1', 'shoe', { size: '41', box: false }),
       about('demo:2', 'shoe', { size: '' }),
       about('demo:3', 'shirt', { size: 'M' }),

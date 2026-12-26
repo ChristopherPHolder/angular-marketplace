@@ -1,0 +1,19 @@
+section {
+  margin-block-start: calc(var(--space) * 8);
+}
+section:first-child {
+  margin-block-start: 0;
+}
+h2 {
+  margin: 0 0 calc(var(--space) * 4);
+  font: 600 1.25rem / 1.3 var(--font-heading);
+}
+.amount {
+  margin: 0;
+  font: 600 1.5rem / 1.3 var(--font-heading);
+}
+ds-image {
+  display: block;
+  overflow: clip;
+  border-radius: var(--radius);
+}

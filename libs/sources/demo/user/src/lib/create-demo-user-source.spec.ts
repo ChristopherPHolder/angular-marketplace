@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { sellerMother } from '@marketplace/entities/seller/testing';
 import {
@@ -13,33 +15,45 @@ const market = mergeConfiguration({
 });
 
 describe(createDemoUserSource, () => {
-  it('makes people up where the market brought nothing', async () => {
-    const { total } = await setup().list();
+  it.effect('makes people up where the market brought nothing', () =>
+    Effect.gen(function* () {
+      const { total } = yield* setup().list();
 
-    expect(total).toBeGreaterThanOrEqual(60);
-  });
+      expect(total).toBeGreaterThanOrEqual(60);
+    }),
+  );
 
-  it('knows only who sells and who can be signed in as next to real things', async () => {
-    const { items } = await setup({
-      kinds: {
-        seller: [
-          sellerMother.build({
-            id: 'demo:7',
-            userId: 'demo:1007',
-            name: 'The Pier',
-          }),
-        ],
-      },
-    }).list();
+  it.effect(
+    'knows only who sells and who can be signed in as next to real things',
+    () =>
+      Effect.gen(function* () {
+        const { items } = yield* setup({
+          kinds: {
+            seller: [
+              sellerMother.build({
+                id: 'demo:7',
+                userId: 'demo:1007',
+                name: 'The Pier',
+              }),
+            ],
+          },
+        }).list();
 
-    expect(items).toHaveLength(4);
-    expect(items.at(-1)).toMatchObject({ id: 'demo:1007', name: 'The Pier' });
-  });
+        expect(items).toHaveLength(4);
+        expect(items.at(-1)).toMatchObject({
+          id: 'demo:1007',
+          name: 'The Pier',
+        });
+      }),
+  );
 });
 
 function setup(seeds?: Seeds) {
   return createDemoUserSource(
     market,
-    createDemoConnection({ now: fixedClock().now, seedsOf: () => seeds }),
+    createDemoConnection({
+      firstDay: fixedClock().now(),
+      seedsOf: () => seeds,
+    }),
   );
 }

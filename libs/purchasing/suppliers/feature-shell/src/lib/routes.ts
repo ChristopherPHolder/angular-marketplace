@@ -1,48 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SuppliersStore } from '@marketplace/purchasing/suppliers/data-access';
+import { SUPPLIER_VIEWS } from '@marketplace/entities/supplier/ui';
 
-/**
- * Who you buy from.
- * Only for people with `purchasing.suppliers.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Who you buy from. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('purchasing/suppliers'),
-      permissionGuard('purchasing.suppliers.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Suppliers',
-        resolve: { page: pageLayout('purchasing/suppliers/suppliers') },
-        loadComponent: async () =>
-          (await import('@marketplace/purchasing/suppliers/feature-suppliers'))
-            .SuppliersPage,
-      },
-      {
-        path: 'supplier/:id',
-        title: 'Supplier',
-        resolve: { page: pageLayout('purchasing/suppliers/supplier') },
-        loadComponent: async () =>
-          (await import('@marketplace/purchasing/suppliers/feature-supplier'))
-            .SupplierPage,
-      },
-      {
-        path: 'add-a-supplier',
-        title: 'Add a supplier',
-        resolve: { page: pageLayout('purchasing/suppliers/add-a-supplier') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchasing/suppliers/feature-add-a-supplier'
-            )
-          ).AddASupplierPage,
-      },
-    ],
+    domain: 'purchasing/suppliers',
+    access: 'permission',
+    store: SuppliersStore,
+    views: SUPPLIER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'suppliers',
+      title: 'Suppliers',
+      intro: 'Every supplier, how punctual and how reliable.',
+    },
+    {
+      page: 'detail',
+      name: 'supplier',
+      title: 'Supplier',
+    },
+    {
+      page: 'create',
+      name: 'add-a-supplier',
+      title: 'Add a supplier',
+      intro: 'Name a contact who answers.',
+      submit: 'Add them',
+      done: 'Added. Check their papers before the first order.',
+    },
+  ],
+);

@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { startWith } from './remembered';
 
-interface SharedLoad<T> {
+export interface SharedLoad<T> {
   /** Of the state the server sends along, so it says exactly what this is. */
   readonly id: string;
   readonly loader: () => Promise<T>;

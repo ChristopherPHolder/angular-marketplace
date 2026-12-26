@@ -2,22 +2,34 @@ import { Words } from '../words';
 
 /** What the area `personalization` says, in German. */
 export const personalization: Words = {
+  Affinity: 'Vorliebe',
   Aim: 'Ziel',
+  Barely: 'Kaum',
+  Bicycle: 'Fahrrad',
+  Cap: 'Obergrenze',
   'Experiments running and finished.': 'Laufende und beendete Experimente.',
-  'More experiments': 'Weitere Experimente',
+  Fallback: 'Ersatz',
+  Guards: 'Schutzregeln',
+  'Lift in per cent': 'Steigerung in Prozent',
+  Mix: 'Mischung',
   'No clear result yet': 'Noch kein klares Ergebnis',
-  'No experiments yet': 'Noch keine Experimente',
   'No test is running': 'Kein Test läuft',
   'No test yet': 'Noch kein Test',
+  'Pair of audiences': 'Zielgruppenpaar',
+  'People in both': 'Menschen in beiden',
+  'People lost': 'Verlorene Menschen',
   'Plan a test': 'Test planen',
+  Quiet: 'Ruhezeiten',
   'Running tests': 'Laufende Tests',
   'Significant results': 'Signifikante Ergebnisse',
   'State what you expect before you look.':
     'Halten Sie fest, was Sie erwarten, bevor Sie hinschauen.',
+  'still collecting': 'sammelt noch',
   'Stop a test early': 'Test vorzeitig beenden',
   'Stop for harm or a fault, not for impatience.':
     'Brechen Sie bei Schaden oder Fehlern ab, nicht aus Ungeduld.',
   'Stop it': 'Beenden',
+  Tent: 'Zelt',
   'Test calendar': 'Testkalender',
   'Test name': 'Testname',
   'Test result': 'Testergebnis',
@@ -29,8 +41,7 @@ export const personalization: Words = {
     'Der Test ist beendet und alle sehen die gewählte Version.',
   'The variant': 'Die Variante',
   'Visitors in it: highest first': 'Teilnehmende Besucher: höchste zuerst',
-  'We couldn’t load the experiments':
-    'Die Experimente konnten nicht geladen werden',
+  Weights: 'Gewichtung',
   'What runs when, so tests don’t collide.':
     'Was wann läuft, damit Tests nicht kollidieren.',
   'Affinity map': 'Affinitätskarte',
@@ -82,8 +93,6 @@ export const personalization: Words = {
     'Zwei Gruppen vereinen, überschneiden oder abziehen.',
   'Name of the new audience': 'Name der neuen Zielgruppe',
   'New parents and savers': 'Junge Eltern und Sparer',
-  'New segments show up here by themselves.':
-    'Neue Segmente erscheinen hier von selbst.',
   'No audience yet': 'Noch keine Zielgruppe',
   'Save the audience': 'Zielgruppe speichern',
   'Second audience': 'Zweite Zielgruppe',
@@ -131,6 +140,7 @@ export const personalization: Words = {
   'What was collected for it is deleted.':
     'Die dafür erhobenen Daten werden gelöscht.',
   'When consent runs out': 'Wenn die Einwilligung abläuft',
+  Widely: 'Weitgehend',
   Withdraws: 'Widerruft',
   'Content variant': 'Inhaltsvariante',
   'Content written for certain visitors.': 'Inhalte für bestimmte Besucher.',
@@ -195,8 +205,6 @@ export const personalization: Words = {
   'Add a journey step': 'Journey-Schritt hinzufügen',
   'Add the step': 'Schritt hinzufügen',
   'After how many days': 'Nach wie vielen Tagen',
-  'Audience, budget and results of one journey.':
-    'Zielgruppe, Budget und Ergebnisse einer Journey.',
   'Choose delivery': 'Lieferung wählen',
   'Come back': 'Wiederkommen',
   'Design a journey': 'Journey gestalten',
@@ -299,8 +307,6 @@ export const personalization: Words = {
   'Share of new items': 'Anteil neuer Artikel',
   'Share of popular items': 'Anteil beliebter Artikel',
   'Share of similar items': 'Anteil ähnlicher Artikel',
-  "Some things shouldn't be pushed.":
-    'Manche Dinge sollte man nicht anpreisen.',
   'Some things shouldn’t be pushed.':
     'Manche Dinge sollte man nicht anpreisen.',
   Span: 'Zeitraum',
@@ -315,8 +321,6 @@ export const personalization: Words = {
   'Week 48': 'Woche 48',
   'Week 49': 'Woche 49',
   'Week 50': 'Woche 50',
-  'What one strategy picks and boosts.':
-    'Was eine Strategie auswählt und hervorhebt.',
   'What suggestions sell.': 'Was Vorschläge verkaufen.',
   'A b tests': 'A/B-Tests',
   Affinities: 'Affinitäten',
@@ -416,8 +420,6 @@ export const personalization: Words = {
   'Set sending limits': 'Sendelimits festlegen',
   'Set up a trigger': 'Auslöser einrichten',
   'Template name': 'Name der Vorlage',
-  'Text, trigger and results of one message.':
-    'Text, Auslöser und Ergebnisse einer Nachricht.',
   'The trigger is saved. Activate it after a test.':
     'Der Auslöser ist gespeichert. Aktivieren Sie ihn nach einem Test.',
   'Too many messages make people leave.':

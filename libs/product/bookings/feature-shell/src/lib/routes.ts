@@ -1,43 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BookingsStore } from '@marketplace/product/bookings/data-access';
+import { BOOKING_VIEWS } from '@marketplace/entities/booking/ui';
 
-/**
- * Booking a time or a place.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('product/bookings')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Book',
-        resolve: { page: pageLayout('product/bookings/book') },
-        loadComponent: async () =>
-          (await import('@marketplace/product/bookings/feature-book')).BookPage,
-      },
-      {
-        path: 'my-bookings',
-        title: 'My bookings',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('product/bookings/my-bookings') },
-        loadComponent: async () =>
-          (await import('@marketplace/product/bookings/feature-my-bookings'))
-            .MyBookingsPage,
-      },
-      {
-        path: 'booking/:id',
-        title: 'Booking',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('product/bookings/booking') },
-        loadComponent: async () =>
-          (await import('@marketplace/product/bookings/feature-booking'))
-            .BookingPage,
-      },
-    ],
-  },
-];
+/** Booking a time or a place. */
+export const routes = pagesOf(
+  { domain: 'product/bookings', store: BookingsStore, views: BOOKING_VIEWS },
+  [
+    {
+      page: 'create',
+      name: 'book',
+      title: 'Book',
+      intro: 'Choose when, and for how many.',
+      submit: 'Book it',
+      done: 'Your booking is in. We tell you once it is confirmed.',
+      about: 'listing',
+    },
+    {
+      page: 'list',
+      name: 'my-bookings',
+      title: 'My bookings',
+      intro: 'What you booked, the nearest first.',
+      signedIn: true,
+    },
+    {
+      page: 'detail',
+      name: 'booking',
+      title: 'Booking',
+      signedIn: true,
+      related: { views: LISTING_VIEWS, all: 'listings' },
+    },
+  ],
+);

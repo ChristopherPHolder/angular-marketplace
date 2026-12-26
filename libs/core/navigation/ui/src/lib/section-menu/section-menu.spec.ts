@@ -35,7 +35,9 @@ describe(SectionMenu, () => {
     mountMenu();
 
     expect(
-      screen.getAllByRole('heading').map(({ textContent }) => textContent),
+      screen
+        .getAllByRole('heading')
+        .map(({ textContent }) => textContent?.trim()),
     ).toEqual(['Look', 'Words']);
   });
 
@@ -52,7 +54,21 @@ describe(SectionMenu, () => {
     expect(button.textContent).toContain('Themes');
   });
 
-  function mountMenu() {
+  it('shows one group at a time when it folds, first the one somebody is in', async () => {
+    mountMenu({ folds: true });
+    const [look, words] = ['Look', 'Words'].map((name) =>
+      screen.getByRole('button', { name }),
+    );
+    expect(look.getAttribute('aria-expanded')).toBe('false');
+    expect(words.getAttribute('aria-expanded')).toBe('true');
+
+    await userEvent.click(look);
+
+    await expect.poll(() => look.getAttribute('aria-expanded')).toBe('true');
+    expect(words.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  function mountMenu({ folds = false } = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'cars' }),
@@ -63,6 +79,7 @@ describe(SectionMenu, () => {
     TestBed.createComponent(SectionMenu, {
       bindings: [
         inputBinding('current', current),
+        inputBinding('folds', () => folds),
         inputBinding('sections', () => [
           {
             label: 'Look',

@@ -21,15 +21,11 @@ export const repairs: Words = {
   'It passed. The customer is told.': 'Ha pasado. El cliente está avisado.',
   'Items to check': 'Artículos por revisar',
   'Jobs that are nearly done.': 'Trabajos casi terminados.',
-  'New repairs show up here by themselves.':
-    'Las nuevas reparaciones aparecen aquí solas.',
-  'No repairs yet': 'Aún no hay reparaciones',
   'Pass it': 'Aprobar',
   'The fault is gone': 'El fallo ha desaparecido',
   'Tick each one. Anything left open goes back to the bench.':
     'Marca cada punto. Lo que quede abierto vuelve al banco.',
   'We couldn’t load the repairs': 'No hemos podido cargar las reparaciones',
-  'Worked: highest first': 'Trabajado: de mayor a menor',
   'All parts are there': 'Están todas las piezas',
   'Grade an item': 'Clasificar un artículo',
   'Grades this month': 'Calificaciones de este mes',
@@ -59,7 +55,6 @@ export const repairs: Words = {
   'Every job with its promised date.':
     'Todos los trabajos con su fecha prometida.',
   'It is on the bench right now.': 'Está ahora mismo en el banco de trabajo.',
-  'More repairs': 'Más reparaciones',
   'Repair status': 'Estado de la reparación',
   'Save the work': 'Guardar el trabajo',
   'See the repair': 'Ver la reparación',
@@ -69,6 +64,7 @@ export const repairs: Words = {
   'We know what is wrong. The repair comes next.':
     'Ya sabemos qué falla. Ahora viene la reparación.',
   'Work on a repair': 'Trabajar en una reparación',
+  'Worked: highest first': 'Trabajado: de mayor a menor',
   'Write down what you found and what it takes.':
     'Anota lo que has encontrado y lo que hace falta.',
   'Hand it over': 'Entregar',

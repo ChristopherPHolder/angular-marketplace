@@ -1,86 +1,116 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { SHIPMENT_VIEWS } from '@marketplace/entities/shipment/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DeliverySchedulesStore } from '@marketplace/recurring/delivery-schedules/data-access';
+import { SUBSCRIPTION_VIEWS } from '@marketplace/entities/subscription/ui';
 
-/**
- * When subscribed goods are sent.
- * Only for people with `recurring.delivery-schedules.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** When subscribed goods are sent. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('recurring/delivery-schedules'),
-      permissionGuard('recurring.delivery-schedules.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Delivery schedules',
-        resolve: {
-          page: pageLayout('recurring/delivery-schedules/delivery-schedules'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/delivery-schedules/feature-delivery-schedules'
-            )
-          ).DeliverySchedulesPage,
-      },
-      {
-        path: 'delivery-schedule/:id',
-        title: 'Delivery schedule',
-        resolve: {
-          page: pageLayout('recurring/delivery-schedules/delivery-schedule'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/delivery-schedules/feature-delivery-schedule'
-            )
-          ).DeliverySchedulePage,
-      },
-      {
-        path: 'change-a-schedule',
-        title: 'Change a schedule',
-        resolve: {
-          page: pageLayout('recurring/delivery-schedules/change-a-schedule'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/delivery-schedules/feature-change-a-schedule'
-            )
-          ).ChangeASchedulePage,
-      },
-      {
-        path: 'upcoming-volume',
-        title: 'Upcoming volume',
-        resolve: {
-          page: pageLayout('recurring/delivery-schedules/upcoming-volume'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/delivery-schedules/feature-upcoming-volume'
-            )
-          ).UpcomingVolumePage,
-      },
-      {
-        path: 'skip-a-delivery',
-        title: 'Skip a delivery',
-        resolve: {
-          page: pageLayout('recurring/delivery-schedules/skip-a-delivery'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/recurring/delivery-schedules/feature-skip-a-delivery'
-            )
-          ).SkipADeliveryPage,
-      },
-    ],
+    domain: 'recurring/delivery-schedules',
+    access: 'permission',
+    store: DeliverySchedulesStore,
+    views: SUBSCRIPTION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'delivery-schedules',
+      title: 'Delivery schedules',
+      intro: 'Who gets what, and how often.',
+    },
+    {
+      page: 'detail',
+      name: 'delivery-schedule',
+      title: 'Delivery schedule',
+      views: SHIPMENT_VIEWS,
+      one: 'shipment',
+      all: 'shipments',
+    },
+    {
+      page: 'ask',
+      name: 'change-a-schedule',
+      title: 'Change a schedule',
+      intro: 'Change the frequency or day.',
+      submit: 'Save the schedule',
+      done: 'The next delivery follows the new plan.',
+      steps: [
+        {
+          name: 'Schedule',
+          schema: {
+            fields: [
+              {
+                name: 'subscriptionReference',
+                label: 'Subscription reference',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'every',
+                label: 'Every',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Week', 'Two weeks', 'Month', 'Quarter']),
+              },
+              {
+                name: 'deliveryDay',
+                label: 'Delivery day',
+                type: 'choice',
+                options: toOptions(['Monday', 'Wednesday', 'Friday']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'upcoming-volume',
+      title: 'Upcoming volume',
+      intro: 'What must be packed in the coming weeks.',
+      views: SHIPMENT_VIEWS,
+      all: 'shipments',
+      notes: [
+        {
+          heading: 'Plan packing',
+          text: 'Holidays move peaks a week earlier.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'skip-a-delivery',
+      title: 'Skip a delivery',
+      intro: 'Going away? Miss one delivery and carry on.',
+      submit: 'Skip it',
+      done: 'Skipped. You will not be charged for it.',
+      steps: [
+        {
+          name: 'Skip',
+          schema: {
+            fields: [
+              {
+                name: 'subscriptionReference',
+                label: 'Subscription reference',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'deliveryDate',
+                label: 'Delivery date',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'choice',
+                options: toOptions(['Travelling', 'Too much', 'Other']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

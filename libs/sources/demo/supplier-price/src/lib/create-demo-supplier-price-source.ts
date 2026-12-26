@@ -1,19 +1,15 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  SUPPLIER_PRICE_KIND,
+  SupplierPrice,
+  SupplierPriceDraft,
+  supplierPriceProblem,
+} from '@marketplace/entities/supplier-price/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { SupplierPriceSource } from '@marketplace/entities/supplier-price/contract';
-import {
-  SupplierPrice,
-  SupplierPriceDraft,
-  canSupplierPriceBecome,
-  supplierPriceTitle,
-  selectSupplierPrices,
-  supplierPriceProblem,
-} from '@marketplace/entities/supplier-price/model';
-
 import {
   SupplierPriceRecord,
   makeSupplierPrices,
@@ -23,7 +19,7 @@ import {
 export function createDemoSupplierPriceSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): SupplierPriceSource {
+): DataSource<SupplierPrice, SupplierPriceDraft> {
   const demo = connection.market(market);
 
   const settle = (item: SupplierPriceRecord): SupplierPrice => ({
@@ -31,26 +27,20 @@ export function createDemoSupplierPriceSource(
     supplierName: demo.nameOf('supplier', item.supplierId),
     itemName: demo.nameOf('item', item.itemId),
   });
-  const table = demo.table<SupplierPrice>(
-    'supplier-price',
-    supplierPriceTitle,
-    (start, chance) => makeSupplierPrices(start, chance).map(settle),
-  );
+  const table = demo.tableOf(SUPPLIER_PRICE_KIND, makeSupplierPrices, settle);
 
   return demoSource<SupplierPrice, SupplierPriceDraft, SupplierPriceRecord>({
-    label: 'supplier price',
+    kind: SUPPLIER_PRICE_KIND,
     table,
-    select: selectSupplierPrices,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'asked',
-      updatedAt: demo.at(0),
+      updatedAt: now,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
 
-    canBecome: canSupplierPriceBecome,
     problem: (after) => supplierPriceProblem(after),
   });
 }

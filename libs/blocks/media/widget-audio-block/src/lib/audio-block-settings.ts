@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readAudioBlockOptions } from './audio-block-options';
 
 /** What the studio asks about “Audio block”. */
-export const audioblockSettings = widgetSettings(readAudioBlockOptions, [
+export const audioBlockSettings = widgetSettings(readAudioBlockOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'Text below it', type: 'text' },
   { name: 'audio', label: 'Address of the sound', type: 'text' },

@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDealerFeedConnection } from '@marketplace/sources/dealer-feed/connection';
 import { fixedClock } from '@marketplace/toolkit/testing';
@@ -59,50 +61,60 @@ describe(toSeller, () => {
 });
 
 describe(createDealerFeedSellerSource, () => {
-  it('has what is there, under ids that name the source', async () => {
-    const { items, total } = await setup().list({ pageSize: 100 });
+  it.effect('has what is there, under ids that name the source', () =>
+    Effect.gen(function* () {
+      const { items, total } = yield* setup().list({ pageSize: 100 });
 
-    expect(total).toBeGreaterThan(4);
-    expect(items.filter(({ id }) => !id.startsWith('dealer-feed:'))).toEqual(
-      [],
-    );
-  });
+      expect(total).toBeGreaterThan(4);
+      expect(items.filter(({ id }) => !id.startsWith('dealer-feed:'))).toEqual(
+        [],
+      );
+    }),
+  );
 
-  it('finds them in the order asked for, and leaves out what is missing', async () => {
-    const source = setup();
-    const {
-      items: [first, second],
-    } = await source.list();
+  it.effect(
+    'finds them in the order asked for, and leaves out what is missing',
+    () =>
+      Effect.gen(function* () {
+        const source = setup();
+        const {
+          items: [first, second],
+        } = yield* source.list();
 
-    const found = await source.find([
-      second.id,
-      'dealer-feed:nothing',
-      first.id,
-    ]);
+        const found = yield* source.find([
+          second.id,
+          'dealer-feed:nothing',
+          first.id,
+        ]);
 
-    expect(found).toEqual([second, first]);
-  });
-
-  it('says what it can’t do, and refuses it', async () => {
-    const source = setup();
-
-    expect(source.cannot).toEqual(['create', 'change', 'remove']);
-    await expect(
-      source.create({
-        status: 'active',
-        name: 'Fennel & Finch',
-        userId: 'demo:7',
-        kind: 'professional',
-        logo: { src: '/pictures/7.jpg', alt: '', width: 960, height: 720 },
-        cover: { src: '/pictures/7.jpg', alt: '', width: 960, height: 720 },
-        about:
-          'A family business since 1987. Everything is checked before it leaves.',
-        specialties: ['Fast answers', 'Careful packing'],
-        addressId: 'demo:7',
-        city: 'Eastmere',
+        expect(found).toEqual([second, first]);
       }),
-    ).rejects.toMatchObject({ status: 405 });
-  });
+  );
+
+  it.effect('says what it can’t do, and refuses it', () =>
+    Effect.gen(function* () {
+      const source = setup();
+
+      expect(source.cannot).toEqual(['create', 'change', 'remove']);
+      expect(
+        yield* Effect.flip(
+          source.create({
+            status: 'active',
+            name: 'Fennel & Finch',
+            userId: 'demo:7',
+            kind: 'professional',
+            logo: { src: '/pictures/7.jpg', alt: '', width: 960, height: 720 },
+            cover: { src: '/pictures/7.jpg', alt: '', width: 960, height: 720 },
+            about:
+              'A family business since 1987. Everything is checked before it leaves.',
+            specialties: ['Fast answers', 'Careful packing'],
+            addressId: 'demo:7',
+            city: 'Eastmere',
+          }),
+        ),
+      ).toMatchObject({ _tag: 'NotPossible' });
+    }),
+  );
 });
 
 function setup() {

@@ -23,7 +23,7 @@
           <td>
             <ds-checkbox
               [checked]="chosen().has(conversation.id)"
-              [label]="conversation | conversationTitle"
+              [label]="conversation.subject"
               (checkedChange)="choose(conversation.id)"
             />
           </td>
@@ -33,7 +33,7 @@
             />
           </th>
           <td [attr.data-label]="'Status' | text">
-            <entity-conversation-label [conversation]="conversation" />
+            <core-kind-label [kind]="conversationKind" [one]="conversation" />
           </td>
           <td [attr.data-label]="'Kind' | text">
             {{ conversation.kind | choice: kindOptions }}

@@ -5,6 +5,7 @@ import {
 } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { toggleItem } from '@marketplace/toolkit/collections';
+import { readChosen } from '@marketplace/fields/shared';
 import { COLOUR_NAMES } from '../colour';
 import { ColourDot } from '../colour-dot/colour-dot';
 
@@ -42,11 +43,4 @@ export class ColourFilter {
     const chosen = toggleItem(this.value(), colour);
     this.valueChange.emit(chosen.length ? chosen : undefined);
   }
-}
-
-/** Filters come from an address, where anybody can write anything. */
-function readChosen(value: unknown): readonly string[] {
-  return Array.isArray(value)
-    ? value.filter((one) => typeof one === 'string')
-    : [];
 }

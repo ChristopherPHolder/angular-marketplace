@@ -1,5 +1,4 @@
 export * from './lib/question';
+export * from './lib/question-kind';
 export * from './lib/question-options';
 export * from './lib/question-rules';
-export * from './lib/read-question';
-export * from './lib/select-questions';

@@ -1,7 +1,5 @@
-<div class="highlight">
-  @if (owed(); as owed) {
-    <span class="line muted"
-      >{{ 'Not paid yet' | text }}: {{ owed.amount }} {{ owed.currency }}</span
-    >
-  }
-</div>
+@if (owed(); as owed) {
+  <span class="line muted"
+    >{{ 'Not paid yet' | text }}: {{ owed.amount }} {{ owed.currency }}</span
+  >
+}

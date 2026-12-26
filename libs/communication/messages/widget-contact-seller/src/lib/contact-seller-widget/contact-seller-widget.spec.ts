@@ -16,11 +16,13 @@ import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { ConversationRepositoryFake } from '@marketplace/entities/conversation/testing';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { sellerMother } from '@marketplace/entities/seller/testing';
+import { fakeIntersectionObserver } from '@marketplace/toolkit/testing';
 import { ContactSellerWidget } from '../contact-seller-widget/contact-seller-widget';
 
 describe(ContactSellerWidget, () => {
   it('sends the answers, and thanks for them', async () => {
-    mountContactSeller();
+    const { scrollToForm } = mountContactSeller();
+    await scrollToForm();
     await screen.findByLabelText(/^Your message/);
 
     await fillInForm({ 'Your message': 'Is it still for sale?' });
@@ -32,21 +34,21 @@ describe(ContactSellerWidget, () => {
   });
 
   it('writes to whoever sells it', async () => {
-    mountContactSeller({
+    const { scrollToForm } = mountContactSeller({
       seed: {
         listings: [listingMother.build({ id: 'demo:1', sellerId: 'demo:4' })],
         sellers: [sellerMother.build({ id: 'demo:4', userId: 'demo:9' })],
         conversations: [],
       },
     });
+    await scrollToForm();
+    await screen.findByLabelText(/^Your message/);
 
     await fillInForm({ 'Your message': 'Is it still for sale?' });
     await userEvent.click(screen.getByRole('button', { name: 'Send message' }));
     await screen.findByText('Your message is on its way');
 
-    expect(
-      TestBed.inject(ConversationRepositoryFake).getConversations(),
-    ).toMatchObject([
+    expect(TestBed.inject(ConversationRepositoryFake).all()).toMatchObject([
       {
         listingId: 'demo:1',
         withId: 'demo:9',
@@ -70,7 +72,8 @@ describe(ContactSellerWidget, () => {
   });
 
   it('sends nothing before it has what it needs', async () => {
-    mountContactSeller();
+    const { scrollToForm } = mountContactSeller();
+    await scrollToForm();
 
     await userEvent.click(
       await screen.findByRole('button', { name: 'Send message' }),
@@ -121,6 +124,15 @@ describe(ContactSellerWidget, () => {
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
+    const browser = fakeIntersectionObserver();
+    onTestFinished(() => browser.restore());
     TestBed.createComponent(ContactSellerWidget);
+    return {
+      /** Its questions only come once somebody gets there. */
+      scrollToForm: async () => {
+        const place = (await screen.findByRole('status')).parentElement;
+        if (place) browser.scrollTo(place);
+      },
+    };
   }
 });

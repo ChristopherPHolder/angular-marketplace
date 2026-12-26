@@ -1,6 +1,7 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
+import { TestClock } from 'effect/testing';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
-import { createDemoConnection } from '@marketplace/sources/demo/connection';
-import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoMediaSource } from './create-demo-media-source';
 
 const pier = {
@@ -18,79 +19,81 @@ const file = {
 };
 
 describe(createDemoMediaSource, () => {
-  it('turns what arrived into a picture', async () => {
-    const { source } = setup();
+  it.effect('turns what arrived into a picture', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    const { id, url } = await source.prepareUpload(pier);
-    source.arrived(id, file);
+      const { id, url } = yield* source.prepareUpload(pier);
+      yield* source.arrived(id, file);
 
-    expect(url).toBe(`/api/media/uploads/${id}`);
-    expect(await source.finishUpload(id)).toEqual({
-      src: '/media/pier.jpg',
-      width: 800,
-      height: 600,
-      alt: '',
-    });
-  });
+      expect(url).toBe(`/api/media/uploads/${id}`);
+      expect(yield* source.finishUpload(id)).toEqual({
+        src: '/media/pier.jpg',
+        width: 800,
+        height: 600,
+        alt: '',
+      });
+    }),
+  );
 
-  it('refuses a kind of file nobody can look at', async () => {
-    const program = {
-      ...pier,
-      name: 'pier.exe',
-      type: 'application/x-msdownload',
-    };
+  it.effect('refuses a kind of file nobody can look at', () =>
+    Effect.gen(function* () {
+      const program = {
+        ...pier,
+        name: 'pier.exe',
+        type: 'application/x-msdownload',
+      };
 
-    await expect(setup().source.prepareUpload(program)).rejects.toMatchObject({
-      status: 422,
-      message: 'pier.exe is not a kind of file we can use',
-    });
-  });
+      expect(yield* Effect.flip(setup().prepareUpload(program))).toMatchObject({
+        _tag: 'Invalid',
+        message: 'pier.exe is not a kind of file we can use',
+      });
+    }),
+  );
 
-  it('refuses something else than what was announced', async () => {
-    const { source } = setup();
-    const { id } = await source.prepareUpload(pier);
+  it.effect('refuses something else than what was announced', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const { id } = yield* source.prepareUpload(pier);
 
-    source.arrived(id, { ...file, size: 900_000 });
+      yield* source.arrived(id, { ...file, size: 900_000 });
 
-    await expect(source.finishUpload(id)).rejects.toMatchObject({
-      status: 422,
-    });
-  });
+      expect(yield* Effect.flip(source.finishUpload(id))).toMatchObject({
+        _tag: 'Invalid',
+      });
+    }),
+  );
 
-  it('only waits for a short time', async () => {
-    const { source, clock } = setup();
-    const { id } = await source.prepareUpload(pier);
-    await expect(source.finishUpload(id)).rejects.toMatchObject({
-      status: 409,
-    });
+  it.effect('only waits for a short time', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const { id } = yield* source.prepareUpload(pier);
+      expect(yield* Effect.flip(source.finishUpload(id))).toMatchObject({
+        _tag: 'Conflict',
+      });
 
-    clock.advance({ minutes: 16 });
+      yield* TestClock.adjust('16 minutes');
 
-    expect(() => source.arrived(id, file)).toThrow(
-      'only open for a short time',
-    );
-  });
+      expect(yield* Effect.flip(source.arrived(id, file))).toMatchObject({
+        message: expect.stringContaining('only open for a short time'),
+      });
+    }),
+  );
 
-  it('forgets what was removed', async () => {
-    const { source } = setup();
-    const { id } = await source.prepareUpload(pier);
+  it.effect('forgets what was removed', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const { id } = yield* source.prepareUpload(pier);
 
-    await source.remove(id);
+      yield* source.remove(id);
 
-    await expect(source.finishUpload(id)).rejects.toMatchObject({
-      status: 404,
-    });
-  });
+      expect(yield* Effect.flip(source.finishUpload(id))).toMatchObject({
+        _tag: 'NotFound',
+      });
+    }),
+  );
 });
 
 function setup() {
-  const clock = fixedClock();
-  const harbour = mergeConfiguration({ market: 'harbour' });
-  return {
-    clock,
-    source: createDemoMediaSource(
-      harbour,
-      createDemoConnection({ now: clock.now }),
-    ),
-  };
+  return createDemoMediaSource(mergeConfiguration({ market: 'harbour' }));
 }

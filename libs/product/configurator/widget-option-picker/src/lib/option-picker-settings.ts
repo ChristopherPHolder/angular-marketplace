@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readOptionPickerOptions } from './option-picker-options';
 
 /** What the studio asks about “Option picker”. */
-export const optionpickerSettings = widgetSettings(readOptionPickerOptions, [
+export const optionPickerSettings = widgetSettings(readOptionPickerOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

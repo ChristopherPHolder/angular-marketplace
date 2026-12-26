@@ -7,6 +7,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { Chip, ChipGroup } from '@marketplace/design-system/chip';
 import { TagInput } from '@marketplace/design-system/tag-input';
 import { toggleItem } from '@marketplace/toolkit/collections';
+import { readChosen } from '@marketplace/fields/shared';
 import { takesOwnWords } from '../multiple-choice';
 
 /** Beside the search results. Where people write words of their own, they can also look for them. */
@@ -55,11 +56,4 @@ export class MultipleChoiceFilter {
   protected choose(words: readonly string[]): void {
     this.valueChange.emit(words.length ? words : undefined);
   }
-}
-
-/** Filters come from an address, where anybody can write anything. */
-function readChosen(value: unknown): readonly string[] {
-  return Array.isArray(value)
-    ? value.filter((one) => typeof one === 'string')
-    : [];
 }

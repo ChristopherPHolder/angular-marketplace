@@ -52,7 +52,7 @@ describe(UnreadMessagesWidget, () => {
     mountUnreadMessages({ seed: { conversations: waiting(1) } });
     await screen.findByRole('link', { name: /1 waiting/ });
 
-    TestBed.inject(ConversationRepositoryFake).setConversations(waiting(3));
+    TestBed.inject(ConversationRepositoryFake).set(waiting(3));
     TestBed.inject(RealtimeFake).emit('changed', {
       kind: 'conversation',
       id: 'demo:3',

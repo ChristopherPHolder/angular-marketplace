@@ -1,86 +1,126 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ReceivingStore } from '@marketplace/returns-center/receiving/data-access';
+import { SHIPMENT_VIEWS } from '@marketplace/entities/shipment/ui';
 
-/**
- * Parcels arriving at the returns dock.
- * Only for people with `returns-center.receiving.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Parcels arriving at the returns dock. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('returns-center/receiving'),
-      permissionGuard('returns-center.receiving.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Inbound returns',
-        resolve: {
-          page: pageLayout('returns-center/receiving/inbound-returns'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/receiving/feature-inbound-returns'
-            )
-          ).InboundReturnsPage,
-      },
-      {
-        path: 'inbound-return/:id',
-        title: 'Inbound return',
-        resolve: {
-          page: pageLayout('returns-center/receiving/inbound-return'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/receiving/feature-inbound-return'
-            )
-          ).InboundReturnPage,
-      },
-      {
-        path: 'receive-a-return',
-        title: 'Receive a return',
-        resolve: {
-          page: pageLayout('returns-center/receiving/receive-a-return'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/receiving/feature-receive-a-return'
-            )
-          ).ReceiveAReturnPage,
-      },
-      {
-        path: 'inbound-volume',
-        title: 'Inbound volume',
-        resolve: {
-          page: pageLayout('returns-center/receiving/inbound-volume'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/receiving/feature-inbound-volume'
-            )
-          ).InboundVolumePage,
-      },
-      {
-        path: 'flag-a-wrong-item',
-        title: 'Flag a wrong item',
-        resolve: {
-          page: pageLayout('returns-center/receiving/flag-a-wrong-item'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/returns-center/receiving/feature-flag-a-wrong-item'
-            )
-          ).FlagAWrongItemPage,
-      },
-    ],
+    domain: 'returns-center/receiving',
+    access: 'permission',
+    store: ReceivingStore,
+    views: SHIPMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'inbound-returns',
+      title: 'Inbound returns',
+      intro: 'What is on the way back, and due when.',
+      always: { direction: 'return' },
+    },
+    {
+      page: 'detail',
+      name: 'inbound-return',
+      title: 'Inbound return',
+    },
+    {
+      page: 'ask',
+      name: 'receive-a-return',
+      title: 'Receive a return',
+      intro: 'Scan it, look once, move on.',
+      submit: 'Book it in',
+      done: 'The parcel is booked in and waits for inspection.',
+      steps: [
+        {
+          name: 'Parcel',
+          schema: {
+            fields: [
+              {
+                name: 'trackingNumber',
+                label: 'Tracking number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'conditionBox',
+                label: 'Condition of the box',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Intact', 'Damaged', 'Opened']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Contents',
+          schema: {
+            fields: [
+              {
+                name: 'piecesCounted',
+                label: 'Pieces counted',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 1000,
+              },
+              {
+                name: 'putWhere',
+                label: 'Put it where',
+                type: 'choice',
+                options: toOptions([
+                  'Inspection shelf',
+                  'Quarantine',
+                  'Straight back to stock',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'inbound-volume',
+      title: 'Inbound volume',
+      intro: 'Parcels expected this week against the hands available.',
+      views: TASK_VIEWS,
+      all: 'tasks',
+    },
+    {
+      page: 'ask',
+      name: 'flag-a-wrong-item',
+      title: 'Flag a wrong item',
+      intro: 'When the box holds something else.',
+      submit: 'Flag it',
+      done: 'The case goes to refunds with your note.',
+      steps: [
+        {
+          name: 'Item',
+          schema: {
+            fields: [
+              {
+                name: 'trackingNumber',
+                label: 'Tracking number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'wasInside',
+                label: 'What was inside',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'picturesTaken',
+                label: 'Pictures taken',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -41,7 +41,7 @@ describe(DeskStore, () => {
 
     await store.takeBack({ id: 'demo:1' });
 
-    expect(tickets.getTickets()[0].status).toBe('cancelled');
+    expect(tickets.all()[0].status).toBe('cancelled');
   });
 
   it('takes nothing back from somebody who is inside', async () => {

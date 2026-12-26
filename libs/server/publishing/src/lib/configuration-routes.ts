@@ -1,7 +1,21 @@
-import { FastifyPluginAsync } from 'fastify';
+import { DateTime, Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+} from 'effect/http-api';
+import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { runningTests } from '@marketplace/core/experiments/util';
-import { anyObject } from '@marketplace/server/http';
+import { answerOf, maybe, refusals } from '@marketplace/server/http';
+import {
+  CurrentMarket,
+  InMarket,
+  inMarket,
+} from '@marketplace/server/open-market';
+import { FromVisitor } from '@marketplace/server/session';
 import { translate } from '@marketplace/server/texts';
+import { forEverybody, kept } from './for-everybody';
 
 /**
  * The same for everybody, so a proxy may keep it for a moment. A browser asks
@@ -9,73 +23,86 @@ import { translate } from '@marketplace/server/texts';
  */
 const PUBLIC = 'public, max-age=0, s-maxage=60, stale-while-revalidate=600';
 
-const text = { type: 'string' } as const;
-const list = { type: 'array', items: anyObject } as const;
-const values = { type: 'object', additionalProperties: text } as const;
+const text = Schema.String;
+const values = Schema.Record(Schema.String, text);
+/** Whatever a market says about this. */
+const all = <Name extends keyof MarketConfiguration>() =>
+  answerOf<Extract<MarketConfiguration[Name], object>>();
 
 /** Everything a browser gets to know about a market. Never where its data comes from. */
-const configuration = {
-  type: 'object',
-  properties: {
-    market: text,
-    name: text,
-    language: text,
-    currency: text,
-    theme: values,
-    texts: values,
-    modules: { type: 'array', items: text },
-    rules: anyObject,
-    catalog: anyObject,
-    things: anyObject,
-    navigation: list,
-    frame: text,
-    frameOptions: anyObject,
-    pages: anyObject,
-    interactions: values,
-    notifications: list,
-    experiments: values,
-    consent: anyObject,
-    selling: anyObject,
-    legal: anyObject,
-    addresses: anyObject,
-    identity: anyObject,
-    tests: list,
-  },
-} as const;
+const Configuration = Schema.Struct({
+  market: text,
+  name: text,
+  language: text,
+  currency: text,
+  theme: values,
+  texts: values,
+  modules: Schema.Array(text),
+  rules: maybe(all<'rules'>()),
+  catalog: all<'catalog'>(),
+  things: maybe(all<'things'>()),
+  navigation: all<'navigation'>(),
+  frame: text,
+  frameOptions: all<'frameOptions'>(),
+  pages: all<'pages'>(),
+  interactions: values,
+  notifications: all<'notifications'>(),
+  experiments: values,
+  consent: maybe(all<'consent'>()),
+  selling: maybe(all<'selling'>()),
+  legal: maybe(all<'legal'>()),
+  addresses: maybe(all<'addresses'>()),
+  identity: maybe(all<'identity'>()),
+  tests: all<'tests'>(),
+});
+
+const ConfigurationApi = HttpApi.make('configuration').add(
+  HttpApiGroup.make('configuration')
+    .add(
+      HttpApiEndpoint.get('configuration', '/configuration', {
+        params: inMarket,
+        success: forEverybody(Configuration),
+        error: refusals,
+      }),
+      HttpApiEndpoint.get('texts', '/texts/:language', {
+        params: { ...inMarket, language: text },
+        success: forEverybody(Schema.Struct({ language: text, texts: values })),
+        error: refusals,
+      }),
+    )
+    .prefix('/api/markets/:market')
+    .middleware(InMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  ConfigurationApi,
+  'configuration',
+  (all) =>
+    all
+      .handle(
+        'configuration',
+        Effect.fnUntraced(function* () {
+          const market = yield* CurrentMarket;
+          const configuration = yield* market.configuration;
+          // With every text of its language. A page drawn with them carries on only what it shows.
+          const { texts } = yield* translate(market, configuration.language);
+          const today = DateTime.formatIsoDateUtc(yield* DateTime.now);
+          const tests = runningTests(configuration.tests, today);
+          // Search and groups of people stay here: the server is who uses them.
+          return kept(PUBLIC, { ...configuration, texts, tests });
+        }),
+      )
+      .handle(
+        'texts',
+        Effect.fnUntraced(function* ({ params }) {
+          const market = yield* CurrentMarket;
+          return kept(PUBLIC, yield* translate(market, params.language));
+        }),
+      ),
+);
 
 /** `/configuration` and `/texts/:language` of one market: what every visitor's app starts with. */
-export const configurationRoutes: FastifyPluginAsync = async (app) => {
-  app.get(
-    '/configuration',
-    { schema: { response: { 200: configuration } } },
-    async ({ market }, reply) => {
-      const { configuration } = market;
-      // With every text of its language, because the app asks for no more of it.
-      const { texts } = await translate(market, configuration.language);
-      reply.header('Cache-Control', PUBLIC);
-      // Search and groups of people stay here: the server is who uses them.
-      const today = new Date().toISOString().slice(0, 10);
-      const tests = runningTests(configuration.tests, today);
-      return { ...configuration, texts, tests };
-    },
-  );
-
-  app.get<{ Params: { language: string } }>(
-    '/texts/:language',
-    {
-      schema: {
-        response: {
-          200: {
-            type: 'object',
-            properties: { language: text, texts: values },
-          },
-        },
-      },
-    },
-    async ({ market, params }, reply) => {
-      const translation = await translate(market, params.language);
-      reply.header('Cache-Control', PUBLIC);
-      return translation;
-    },
-  );
-};
+export const configurationRoutes = HttpApiBuilder.layer(ConfigurationApi).pipe(
+  Layer.provide(handlers),
+);

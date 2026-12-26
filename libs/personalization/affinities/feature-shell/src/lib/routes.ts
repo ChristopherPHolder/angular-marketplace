@@ -1,86 +1,99 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AffinitiesStore } from '@marketplace/personalization/affinities/data-access';
+import { CATEGORY_VIEWS } from '@marketplace/entities/category/ui';
 
-/**
- * What people like, by category.
- * Only for people with `personalization.affinities.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What people like, by category. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('personalization/affinities'),
-      permissionGuard('personalization.affinities.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Affinity profiles',
-        resolve: {
-          page: pageLayout('personalization/affinities/affinity-profiles'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/affinities/feature-affinity-profiles'
-            )
-          ).AffinityProfilesPage,
-      },
-      {
-        path: 'affinity-profile/:id',
-        title: 'Affinity profile',
-        resolve: {
-          page: pageLayout('personalization/affinities/affinity-profile'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/affinities/feature-affinity-profile'
-            )
-          ).AffinityProfilePage,
-      },
-      {
-        path: 'tune-an-affinity',
-        title: 'Tune an affinity',
-        resolve: {
-          page: pageLayout('personalization/affinities/tune-an-affinity'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/affinities/feature-tune-an-affinity'
-            )
-          ).TuneAnAffinityPage,
-      },
-      {
-        path: 'affinity-map',
-        title: 'Affinity map',
-        resolve: {
-          page: pageLayout('personalization/affinities/affinity-map'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/affinities/feature-affinity-map'
-            )
-          ).AffinityMapPage,
-      },
-      {
-        path: 'merge-affinities',
-        title: 'Merge affinities',
-        resolve: {
-          page: pageLayout('personalization/affinities/merge-affinities'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/affinities/feature-merge-affinities'
-            )
-          ).MergeAffinitiesPage,
-      },
-    ],
+    domain: 'personalization/affinities',
+    access: 'permission',
+    store: AffinitiesStore,
+    views: CATEGORY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'affinity-profiles',
+      title: 'Affinity profiles',
+      intro: 'Categories and the interest in them.',
+    },
+    {
+      page: 'detail',
+      name: 'affinity-profile',
+      title: 'Affinity profile',
+    },
+    {
+      page: 'ask',
+      name: 'tune-an-affinity',
+      title: 'Tune an affinity',
+      intro: 'Correct what the data gets wrong.',
+      submit: 'Tune it',
+      done: 'The new strength applies from tonight.',
+      steps: [
+        {
+          name: 'Affinity',
+          schema: {
+            fields: [
+              {
+                name: 'category',
+                label: 'Category',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'relatedCategory',
+                label: 'Related category',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'strength',
+                label: 'Strength',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 100,
+              },
+              { name: 'why', label: 'Why', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'affinity-map',
+      title: 'Affinity map',
+      intro: 'Which interests go together.',
+    },
+    {
+      page: 'ask',
+      name: 'merge-affinities',
+      title: 'Merge affinities',
+      intro: 'Two names for one taste split the signal.',
+      submit: 'Merge them',
+      done: 'The interests are counted as one.',
+      steps: [
+        {
+          name: 'Merge',
+          schema: {
+            fields: [
+              { name: 'keep', label: 'Keep', type: 'text', required: true },
+              {
+                name: 'foldInto',
+                label: 'Fold into it',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'noteTeam',
+                label: 'Note for the team',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

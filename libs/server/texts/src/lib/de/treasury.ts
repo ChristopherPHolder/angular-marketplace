@@ -5,28 +5,32 @@ export const treasury: Words = {
   'Add an expected payment': 'Erwartete Zahlung hinzufügen',
   'Adjust a forecast': 'Prognose anpassen',
   'Amount expected': 'Erwarteter Betrag',
+  Assessment: 'Einschätzung',
   'Cash forecast': 'Liquiditätsprognose',
   'Cash forecasts': 'Liquiditätsprognosen',
   'Change in amount': 'Betragsänderung',
   'Coming in': 'Eingänge',
   'Correct a week when you know better.':
     'Korrigieren Sie eine Woche, wenn Sie es besser wissen.',
+  Debt: 'Schuld',
+  Drawing: 'Abruf',
   'Due date': 'Fälligkeitsdatum',
   'Entries to post': 'Zu buchende Einträge',
   'Everything is posted': 'Alles ist gebucht',
   'Forecast name': 'Name der Prognose',
   'Forecasts by period.': 'Prognosen nach Zeitraum.',
   'Going out': 'Ausgänge',
+  Guarantee: 'Bürgschaft',
   'How long the money lasts.': 'Wie lange das Geld reicht.',
   'Inflows and outflows': 'Zu- und Abflüsse',
   'It is part of the forecast.': 'Er ist Teil der Prognose.',
-  'New plans show up here by themselves.':
-    'Neue Pläne erscheinen hier von selbst.',
   'Next forecast step': 'Nächster Prognoseschritt',
   'No shortfall is in sight': 'Kein Engpass in Sicht',
   'Note money you know will move.':
     'Notieren Sie Geld, von dem Sie wissen, dass es fließen wird.',
   'Nothing was booked': 'Nichts wurde gebucht',
+  'Open latest conversion': 'Neueste Umrechnung öffnen',
+  'Open next to sign off': 'Nächste Freigabe öffnen',
   'Payer or payee': 'Zahler oder Empfänger',
   'Plan for your largest customer paying a month late.':
     'Planen Sie ein, dass Ihr größter Kunde einen Monat zu spät zahlt.',
@@ -85,8 +89,6 @@ export const treasury: Words = {
   'The agency has the case.': 'Das Inkassobüro hat den Fall.',
   'The plan is on file.': 'Der Plan ist hinterlegt.',
   'There are no invoices': 'Keine Rechnungen vorhanden',
-  'What is owed and what has been recovered.':
-    'Was offen ist und was eingetrieben wurde.',
   'Assess credit': 'Kredit prüfen',
   'Change a credit limit': 'Kreditlimit ändern',
   'Companies we give credit to.': 'Unternehmen, denen wir Kredit geben.',
@@ -112,7 +114,6 @@ export const treasury: Words = {
   'There are no customers': 'Keine Kunden vorhanden',
   'Watch list': 'Beobachtungsliste',
   'Who owes us the most.': 'Wer uns am meisten schuldet.',
-  'Amounts, rate and day.': 'Beträge, Kurs und Tag.',
   'Change money at the rate of the day.': 'Geld zum Tageskurs wechseln.',
   'Conversion cost': 'Umtauschkosten',
   'Conversion record': 'Umtauscheintrag',
@@ -127,8 +128,6 @@ export const treasury: Words = {
   'Keep foreign accounts for payments':
     'Fremdwährungskonten für Zahlungen behalten',
   'Latest conversion': 'Letzter Umtausch',
-  'New bank movements show up here by themselves.':
-    'Neue Kontobewegungen erscheinen hier von selbst.',
   'Nothing was converted': 'Nichts wurde umgetauscht',
   'Request the conversion': 'Umtausch beauftragen',
   'Run every': 'Ausführen alle',
@@ -207,8 +206,6 @@ export const treasury: Words = {
   'Move money': 'Geld umbuchen',
   'Movements on our accounts.': 'Bewegungen auf unseren Konten.',
   'No money moved': 'Kein Geld bewegt',
-  'One movement with its parties and purpose.':
-    'Eine Bewegung mit Beteiligten und Zweck.',
   'Open a bank account': 'Bankkonto eröffnen',
   'Pending moves': 'Ausstehende Umbuchungen',
   'Prepare the transfer': 'Überweisung vorbereiten',
@@ -236,14 +233,10 @@ export const treasury: Words = {
   'Enter a new loan or credit line.':
     'Neuen Kredit oder neue Kreditlinie erfassen.',
   'Facility name': 'Name der Kreditlinie',
-  'Limit, drawn amount, rate and end date.':
-    'Limit, abgerufener Betrag, Zinssatz und Enddatum.',
   'Loan bookings': 'Kreditbuchungen',
   'Loans and credit lines.': 'Kredite und Kreditlinien.',
   'Money and dates': 'Geld und Termine',
   'Needed on': 'Benötigt am',
-  'New contracts show up here by themselves.':
-    'Neue Verträge erscheinen hier von selbst.',
   'Next interest date': 'Nächster Zinstermin',
   'No covenant applies': 'Keine Auflage gilt',
   'No loan is booked': 'Kein Kredit ist gebucht',
@@ -256,8 +249,6 @@ export const treasury: Words = {
   'The request is sent to the bank.': 'Die Anfrage ist an die Bank gesendet.',
   'What we owe and when it falls due.':
     'Was wir schulden und wann es fällig wird.',
-  'Amount, recipient and approvals so far.':
-    'Betrag, Empfänger und bisherige Freigaben.',
   'Awaiting signatures': 'Warten auf Unterschriften',
   'Batch by method': 'Stapel nach Methode',
   'Batch title': 'Titel des Stapels',
@@ -297,8 +288,6 @@ export const treasury: Words = {
   'Every provider runs': 'Alle Anbieter laufen',
   'Fallback provider': 'Ersatzanbieter',
   'Method offered': 'Angebotene Zahlungsart',
-  'New partners show up here by themselves.':
-    'Neue Partner erscheinen hier von selbst.',
   'No route is priced': 'Keine Route ist bepreist',
   'Paused providers': 'Pausierte Anbieter',
   'Payment providers': 'Zahlungsanbieter',

@@ -1,9 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { DeliveryStore } from '@marketplace/orders/delivery/data-access';
 import {
   DeliveryEstimateOptions,
@@ -11,58 +8,40 @@ import {
 } from '../delivery-estimate-options';
 import { DeliveryEstimateView } from '../delivery-estimate-view/delivery-estimate-view';
 
-/** When the next parcel comes, and where it is until then. */
+/** When the next parcel comes, or that of the order on the page, and where it is until then. */
 @Component({
   selector: 'orders-delivery-estimate-widget',
-  imports: [
-    DeliveryEstimateView,
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    TextPipe,
-  ],
-  template: `@if (shipments.hasValue()) {
-      @if (!shipments.value().items.length) {
-        <ds-empty-state
-          [heading]="'Nothing is on its way to you' | text"
-          [level]="3"
-        />
-      } @else {
-        @if (!label) {
-          <h2>{{ options.title | text }}</h2>
-        }
-        <orders-delivery-estimate-view [one]="shipments.value().items[0]" />
-      }
-    } @else if (shipments.error()) {
-      <core-error-message
-        message="We couldn’t load the deliveries"
-        (retry)="shipments.reload()"
-      />
-    } @else {
-      <ds-loading-state like="card" [label]="'Loading' | text" />
-    }`,
+  imports: [DeliveryEstimateView, WidgetFrame],
+  template: `
+    <core-widget-frame
+      [of]="shipments"
+      [heading]="label ? '' : options.title"
+      [isEmpty]="shipments.hasValue() && !shipments.value().items.length"
+      empty="Nothing is on its way to you"
+      [whenEmpty]="options.whenEmpty"
+      failure="We couldn’t load the deliveries"
+      like="card"
+    >
+      <ng-template>
+        <orders-delivery-estimate-view [one]="shipments.value()!.items[0]" />
+      </ng-template>
+    </core-widget-frame>
+  `,
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((shipments.hasValue() && !shipments.value().items.length))`,
-  },
 })
 export class DeliveryEstimateWidget {
   private readonly widget = injectWidget<DeliveryEstimateOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(DeliveryStore);
   protected readonly options = readDeliveryEstimateOptions(this.widget.options);
+  private readonly orderId = this.widget.context['orderId'];
   protected readonly shipments = this.store.list(() => ({
     sort: '-sentAt',
+    filters: { ...(this.orderId && { orderId: this.orderId }) },
     pageSize: 1,
   }));
 }

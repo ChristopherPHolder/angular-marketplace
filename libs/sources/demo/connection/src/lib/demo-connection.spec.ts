@@ -6,7 +6,9 @@ const homes = mergeConfiguration({ market: 'homes', currency: 'CHF' });
 
 describe(createDemoConnection, () => {
   it('knows the new name of something that was renamed', () => {
-    const demo = createDemoConnection({ now: fixedClock().now }).market(homes);
+    const demo = createDemoConnection({ firstDay: fixedClock().now() }).market(
+      homes,
+    );
     const table = demo.table(
       'user',
       ({ name }: { id: string; name: string }) => name,
@@ -21,7 +23,7 @@ describe(createDemoConnection, () => {
   });
 
   it('shares what is in a market with whoever names it, and with nobody else', () => {
-    const connection = createDemoConnection({ now: fixedClock().now });
+    const connection = createDemoConnection({ firstDay: fixedClock().now() });
     const fill = () => [{ id: 'demo:1', name: 'Ada Field' }];
     const nameOf = ({ name }: { id: string; name: string }) => name;
 
@@ -42,14 +44,13 @@ describe(createDemoConnection, () => {
   });
 
   it('fills a table with the first day, whenever somebody first asks for it', () => {
-    const clock = fixedClock();
-    const demo = createDemoConnection({ now: clock.now }).market(homes);
+    const firstDay = fixedClock().now();
+    const demo = createDemoConnection({ firstDay }).market(homes);
     demo.table(
       'user',
       ({ name }: { id: string; name: string }) => name,
       () => [{ id: 'demo:1', name: 'Ada Marsh' }],
     );
-    clock.advance({ days: 3 });
 
     const notes = demo.table(
       'note',
@@ -62,7 +63,9 @@ describe(createDemoConnection, () => {
     expect(notes.all()).toEqual([
       { id: 'demo:1', by: 'Ada Field', at: '2026-03-08T12:00:00.000Z' },
     ]);
-    expect(demo.at(-1)).toBe('2026-03-11T12:00:00.000Z');
+    expect(demo.at(-1, '2026-03-12T12:00:00.000Z')).toBe(
+      '2026-03-11T12:00:00.000Z',
+    );
   });
 
   it('counts on from what is there', () => {

@@ -1,26 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/documents/home/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Papers that matter, and what waits for you.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Papers that matter, and what waits for you. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('documents/home'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Documents home',
-        resolve: { page: pageLayout('documents/home/documents-home') },
-        loadComponent: async () =>
-          (await import('@marketplace/documents/home/feature-documents-home'))
-            .DocumentsHomePage,
-      },
-    ],
+    domain: 'documents/home',
+    access: 'signed-in',
+    store: HomeStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'documents-home',
+      title: 'Documents home',
+      intro: 'What to sign, what ends soon and what came in.',
+    },
+  ],
+);

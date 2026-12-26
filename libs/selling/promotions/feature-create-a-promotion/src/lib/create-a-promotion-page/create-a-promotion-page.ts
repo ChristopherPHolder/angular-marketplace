@@ -8,6 +8,7 @@ import {
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindCard } from '@marketplace/core/kinds/ui';
 import {
   PageHeading,
   PageLayout,
@@ -26,7 +27,7 @@ import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Promotion } from '@marketplace/entities/promotion/model';
-import { PromotionCard } from '@marketplace/entities/promotion/ui';
+import { PROMOTION_VIEWS } from '@marketplace/entities/promotion/ui';
 import { PromotionsStore } from '@marketplace/selling/promotions/data-access';
 import {
   PromotionAnswers,
@@ -49,12 +50,12 @@ import { PromotionForm } from '../promotion-form/promotion-form';
     Alert,
     Button,
     ErrorMessage,
+    KindCard,
     LoadingState,
     MarketLink,
     PageHeading,
     PageLayout,
     PageSection,
-    PromotionCard,
     PromotionCheck,
     PromotionForm,
     Slot,
@@ -64,6 +65,7 @@ import { PromotionForm } from '../promotion-form/promotion-form';
   styleUrl: './create-a-promotion-page.scss',
 })
 export class CreateAPromotionPage {
+  protected readonly promotionViews = PROMOTION_VIEWS;
   private readonly store = inject(PromotionsStore);
   private readonly market = inject(MarketStore);
   private readonly navigation = inject(Navigation);
@@ -158,7 +160,7 @@ export class CreateAPromotionPage {
     };
     const { id } = this.unseen() ?? {};
     const isDone = await this.work.run(() =>
-      id ? this.store.replace(id, draft) : this.store.create(draft),
+      id ? this.store.replace(id, draft) : this.store.add(draft),
     );
     if (isDone) await this.navigation.open('selling/promotions');
   }

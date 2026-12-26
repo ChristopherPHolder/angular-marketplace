@@ -17,6 +17,7 @@ import {
 import { RecordHistory } from '@marketplace/core/activity/ui';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   PageLayout,
   RecordHeading,
@@ -37,11 +38,11 @@ import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   ApplicationInterview,
   ApplicationScore,
+  JOB_APPLICATION_KIND,
   JOB_APPLICATION_STATUSES,
   JobApplication,
   JobApplicationStatus,
 } from '@marketplace/entities/job-application/model';
-import { JobApplicationLabel } from '@marketplace/entities/job-application/ui';
 import { InterviewPlan } from '../interview-plan/interview-plan';
 import { Opinions } from '../opinions/opinions';
 
@@ -60,7 +61,7 @@ const FIELDS = {
     DecisionForm,
     ErrorMessage,
     InterviewPlan,
-    JobApplicationLabel,
+    KindLabel,
     Link,
     LoadingState,
     Opinions,
@@ -76,6 +77,7 @@ const FIELDS = {
   styleUrl: './applicant-page.scss',
 })
 export class ApplicantPage {
+  protected readonly jobApplicationKind = JOB_APPLICATION_KIND;
   readonly id = input<string>();
 
   private readonly hiring = inject(Hiring);

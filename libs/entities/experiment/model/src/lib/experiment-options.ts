@@ -1,32 +1,38 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface ExperimentOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type ExperimentStatus = 'draft' | 'running' | 'paused' | 'finished';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const EXPERIMENT_STATUSES: readonly ExperimentOption<ExperimentStatus>[] =
-  [
-    { value: 'draft', label: 'Draft', tone: 'neutral' },
-    { value: 'running', label: 'Running', tone: 'primary' },
-    { value: 'paused', label: 'Paused', tone: 'warning' },
-    { value: 'finished', label: 'Finished', tone: 'success' },
-  ];
+export const EXPERIMENT_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['running'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'running',
+    label: 'Running',
+    tone: 'primary',
+    next: ['paused', 'finished'],
+    isOpen: true,
+    step: 'Start',
+  },
+  {
+    value: 'paused',
+    label: 'Paused',
+    tone: 'warning',
+    next: ['running', 'finished'],
+    isOpen: true,
+    step: 'Pause',
+  },
+  {
+    value: 'finished',
+    label: 'Finished',
+    tone: 'success',
+    next: [],
+    step: 'Finish',
+  },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `experimentOption(EXPERIMENT_STATUSES, experiment.status)`. */
-export function experimentOption<Value extends string>(
-  options: readonly ExperimentOption<Value>[],
-  value: Value,
-): ExperimentOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type ExperimentStatus = ChoiceIn<typeof EXPERIMENT_STATUSES>;

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readListingGridOptions } from './listing-grid-options';
 
 /** What the studio asks about “Listing grid”. */
-export const listinggridSettings = widgetSettings(readListingGridOptions, [
+export const listingGridSettings = widgetSettings(readListingGridOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'show',

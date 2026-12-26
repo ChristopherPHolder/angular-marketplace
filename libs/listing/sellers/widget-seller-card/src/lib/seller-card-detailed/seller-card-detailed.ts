@@ -12,7 +12,6 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
 import { Rating } from '@marketplace/design-system/rating';
 import { Seller } from '@marketplace/entities/seller/model';
-import { SellerTitlePipe } from '@marketplace/entities/seller/ui';
 import { SellerCardOptions } from '../seller-card-options';
 import { SellerCardPhone } from '../seller-card-phone/seller-card-phone';
 
@@ -30,7 +29,6 @@ import { SellerCardPhone } from '../seller-card-phone/seller-card-phone';
     NumberPipe,
     Rating,
     SellerCardPhone,
-    SellerTitlePipe,
     TextPipe,
   ],
   templateUrl: './seller-card-detailed.html',

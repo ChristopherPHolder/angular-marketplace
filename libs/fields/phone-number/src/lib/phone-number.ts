@@ -1,5 +1,6 @@
 import { PhoneCountry } from '@marketplace/design-system/phone-input';
 import { checkPhone } from '@marketplace/toolkit/validation';
+import { textIn } from '@marketplace/fields/shared';
 
 /** The countries sellers can choose from, by what people dial for them. */
 const DIAL_CODES: Readonly<Record<string, string>> = {
@@ -87,8 +88,4 @@ export function phoneCountries(
       dialCode: DIAL_CODES[code],
       ...(NO_ZERO.includes(code) ? { trunkPrefix: '' } : {}),
     }));
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
 }

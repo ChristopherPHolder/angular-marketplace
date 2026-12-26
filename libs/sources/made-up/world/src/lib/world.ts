@@ -46,6 +46,7 @@ import {
 import { SAID_ANYWHERE } from './said-anywhere';
 import { Photographed, photographedOf } from './photographs/photographed';
 import { placeOf, placePictures } from './photographs/places';
+import { talkAbout } from './talk-about';
 import { titleOf, titleOfPhotographed } from './titles';
 import { VenueKind, VenueWorld, makeVenues } from './venues';
 import { versionsOf } from './versions';
@@ -148,6 +149,12 @@ interface NamedThing {
   readonly id: string;
   readonly name: string;
 }
+/** Two people about a listing. The name is what it is about. */
+export interface WorldConversation extends NamedThing {
+  readonly listing: WorldListing;
+  /** In turns, beginning with whoever wants to buy. */
+  readonly messages: readonly string[];
+}
 
 /** What other things point at, so a name is the same wherever it is written. */
 export interface World {
@@ -164,7 +171,7 @@ export interface World {
   /** What can be read there, by its title. */
   readonly guides: readonly NamedThing[];
   readonly promotions: readonly NamedThing[];
-  readonly conversations: readonly NamedThing[];
+  readonly conversations: readonly WorldConversation[];
   /** Halls and events. Made when somebody first asks: most markets have none. */
   readonly venues: VenueWorld;
   /** Jobs and who applied. Made when somebody first asks, like the halls. */
@@ -212,15 +219,6 @@ const PICTURE: InEveryLanguage<string> = {
   de: 'Bild',
   es: 'foto',
 };
-const SUBJECTS = [
-  'Is it still available?',
-  'Picking it up on Friday',
-  'A question about the size',
-  'Can you hold it for me?',
-  'Thank you!',
-  'Where is my parcel?',
-  'More pictures, please',
-];
 const OFFERS = [
   'Welcome',
   'Spring clean',
@@ -324,10 +322,11 @@ export function makeWorld(
       id: idOf(number),
       name: numbered(OFFERS, number),
     })),
-    conversations: count(80, (number) => ({
-      id: idOf(number),
-      name: SUBJECTS[number % SUBJECTS.length],
-    })),
+    conversations: makeConversations(
+      listings,
+      language,
+      chanceFor('conversations'),
+    ),
     forms: count(MADE_UP_FORMS, (number) => ({
       id: idOf(number),
       name: formAbout(language, number - 1).name,
@@ -676,6 +675,21 @@ export function makeListings(
     };
   });
 }
+
+const makeConversations = (
+  listings: readonly WorldListing[],
+  language: Language,
+  chance: Chance,
+): readonly WorldConversation[] =>
+  count(listings.length && 80, (number) => {
+    // The seller people sign in as talks a lot.
+    const listing =
+      number % 4 === 1
+        ? listings[(number - 1) % listings.length]
+        : chance.pick(listings);
+    const { subject, messages } = talkAbout(listing, language, chance);
+    return { id: idOf(number), name: subject, listing, messages };
+  });
 
 /** Every one once, and always in the same order. */
 const inAnyOrder = <T>(all: readonly T[], chance: Chance): readonly T[] =>

@@ -14,11 +14,13 @@ export class KeptPreferences extends NotificationPreferences {
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
   private readonly session = inject(Session);
-  private readonly path = computed(() =>
-    this.session.user()
-      ? `markets/${this.market.configuration().market}/settings/account/preferences/notification-settings`
-      : undefined,
-  );
+  private readonly path = computed(() => {
+    // A page can start before its market is there.
+    const { market } = this.market.configuration();
+    return market && this.session.user()
+      ? `markets/${market}/settings/account/preferences/notification-settings`
+      : undefined;
+  });
   private readonly kept = resource({
     // Another person has the same path, and other wishes.
     params: () => {

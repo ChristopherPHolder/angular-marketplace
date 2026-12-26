@@ -93,6 +93,7 @@ export const content: Words = {
   'Choose the part of a film that people see.':
     'Wählen Sie den Teil eines Films, den andere sehen.',
   Circle: 'Kreis',
+  'Clicked: highest first': 'Geklickt: höchste zuerst',
   'Code of the color': 'Code der Farbe',
   Color: 'Farbe',
   Colors: 'Farben',
@@ -181,10 +182,6 @@ export const content: Words = {
   'Listings, a map, a form or something else that lives':
     'Anzeigen, eine Karte, ein Formular oder etwas anderes Lebendiges',
   'Listings, forms, maps and more': 'Angebote, Formulare, Karten und mehr',
-  'Loading answers': 'Antworten werden geladen',
-  'Loading articles': 'Artikel werden geladen',
-  'Loading forms': 'Formulare werden geladen',
-  'Loading messages': 'Nachrichten werden geladen',
   'Look at it': 'Ansehen',
   'Look closer': 'Näher heran',
   'Look from further away': 'Weiter weg',
@@ -250,6 +247,7 @@ export const content: Words = {
   'Only you and your colleagues see it like this.':
     'Nur Sie und Ihr Team sehen die Seite so.',
   'Open {name}': '{name} öffnen',
+  'Opened: highest first': 'Geöffnet: höchste zuerst',
   optional: 'freiwillig',
   'Or later': 'Oder später',
   'Page builder': 'Seitenbaukasten',
@@ -305,12 +303,15 @@ export const content: Words = {
   Scheduled: 'Geplant',
   Screen: 'Bildschirm',
   'Search in articles': 'In Artikeln suchen',
+  'Search in files': 'Dateien durchsuchen',
+  'Search in pages': 'Seiten durchsuchen',
   Section: 'Abschnitt',
   'Section {count}': 'Abschnitt {count}',
   'See what changed in an article, and go back.':
     'Sehen, was sich in einem Artikel geändert hat, und zurückkehren.',
   'See what changed, and go back when it was better before.':
     'Sehen Sie, was sich geändert hat, und kehren Sie zurück, wenn es vorher besser war.',
+  'Sent: highest first': 'Gesendet: höchste zuerst',
   'Several of them at once': 'Mehrere auf einmal',
   'Several pictures side by side': 'Mehrere Bilder nebeneinander',
   'Short texts side by side': 'Kurze Texte nebeneinander',
@@ -370,6 +371,7 @@ export const content: Words = {
   'Three reasons': 'Drei Gründe',
   Tiles: 'Kacheln',
   'Time taken': 'Dauer',
+  'Time taken: highest first': 'Dauer: höchste zuerst',
   'Title in results': 'Titel in Ergebnissen',
   'To unfold': 'Zum Aufklappen',
   'Too long for a text message': 'Zu lang für eine SMS',
@@ -484,27 +486,23 @@ export const content: Words = {
   'Fewer fields get filled in better.':
     'Weniger Felder werden besser ausgefüllt.',
   Introduction: 'Einleitung',
-  'No forms yet': 'Noch keine Formulare',
   'Only once per person': 'Nur einmal pro Person',
   'Only with an account': 'Nur mit Konto',
   'Save the content type': 'Inhaltstyp speichern',
   'Saved. New content of this type asks for these fields.':
     'Gespeichert. Neue Inhalte dieses Typs fragen diese Felder ab.',
   'The shapes content can take.': 'Die Formen, die Inhalte annehmen können.',
-  'We couldn’t load the forms': 'Die Formulare konnten nicht geladen werden',
   'A new buyer': 'Ein neuer Käufer',
   'A regular': 'Ein Stammkunde',
   'A seller': 'Ein Verkäufer',
   'Answers go to': 'Antworten gehen an',
   'Change the words, and see the subject as readers will.':
     'Ändern Sie die Worte und sehen Sie den Betreff so, wie ihn die Leser sehen.',
-  'Clicked: highest first': 'Geklickt: höchste zuerst',
   'Email editor': 'E-Mail-Editor',
   'Email templates': 'E-Mail-Vorlagen',
   'Every email the market sends, and whether it is in use.':
     'Jede E-Mail, die der Marktplatz verschickt, und ob sie genutzt wird.',
   'No messages yet': 'Noch keine Nachrichten',
-  'Opened: highest first': 'Geöffnet: höchste zuerst',
   'Pretend the reader is': 'So tun, als wäre der Leser',
   'Preview line': 'Vorschauzeile',
   'Save the email': 'E-Mail speichern',
@@ -515,7 +513,6 @@ export const content: Words = {
   'Sent when': 'Gesendet wenn',
   'Sent. Look into your inbox in a minute.':
     'Gesendet. Schauen Sie gleich in Ihren Posteingang.',
-  'Sent: highest first': 'Gesendet: höchste zuerst',
   'Test an email': 'E-Mail testen',
   'We couldn’t load the messages':
     'Die Nachrichten konnten nicht geladen werden',
@@ -529,13 +526,9 @@ export const content: Words = {
   'Form builder': 'Formular-Baukasten',
   Forms: 'Formulare',
   'Latest answers': 'Neueste Antworten',
-  'New answers show up here by themselves.':
-    'Neue Antworten erscheinen hier von selbst.',
   'No answers yet': 'Noch keine Antworten',
   'The form is ready. It collects nothing until you open it.':
     'Das Formular ist fertig. Es sammelt nichts, bis Sie es öffnen.',
-  'Time taken: highest first': 'Dauer: höchste zuerst',
-  'We couldn’t load the answers': 'Die Antworten konnten nicht geladen werden',
   'What people sent in, newest first.':
     'Was eingesendet wurde, neueste zuerst.',
   'Content home': 'Inhalte-Startseite',

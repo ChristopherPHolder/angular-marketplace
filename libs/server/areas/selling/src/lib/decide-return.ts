@@ -1,56 +1,61 @@
-import {
-  Claim,
-  canClaimBecome,
-  isClaimOpen,
-} from '@marketplace/entities/claim/model';
+import { Effect, Schema } from 'effect';
+import { Claim, CLAIM_KIND } from '@marketplace/entities/claim/model';
 import type { Order } from '@marketplace/entities/order/model';
 import type { Payment } from '@marketplace/entities/payment/model';
-import { HttpError } from '@marketplace/server/http';
+import {
+  Conflict,
+  NotFound,
+  Unreadable,
+  oneOf,
+  textUpTo,
+} from '@marketplace/server/http';
 import type { AreaMarket } from '@marketplace/server/plugins';
 import type { Visitor } from '@marketplace/server/session';
 import { afterCancelling } from './keep-stock';
 
-export interface ReturnDecision {
-  readonly kind: 'refund' | 'partial-refund' | 'replacement' | 'decline';
+export const ReturnDecision = Schema.Struct({
+  kind: oneOf(['refund', 'partial-refund', 'replacement', 'decline']),
   /** Only for a part of the money, in the currency of the order. */
-  readonly amount?: number;
+  amount: Schema.optionalKey(Schema.Finite.check(Schema.isGreaterThan(0))),
   /** What the buyer reads. */
-  readonly words: string;
+  words: textUpTo(1000, 1),
   /** These can be sold again. */
-  readonly backInStock?: readonly string[];
-}
+  backInStock: Schema.optionalKey(
+    Schema.Array(textUpTo(100)).check(Schema.isMaxLength(100)),
+  ),
+});
+export type ReturnDecision = typeof ReturnDecision.Type;
 
 /**
  * A seller decides about something that went wrong. The money, another parcel and
  * the shelf follow in the same step, so that a buyer never reads “you get your
  * money back” without it being on its way.
  */
-export async function decideReturn(
+export const decideReturn = Effect.fn('decideReturn')(function* (
   { data }: AreaMarket,
   claimId: string,
   decision: ReturnDecision,
   by: Visitor,
-): Promise<unknown> {
-  const claim = (await data.findOne('claim', claimId)) as unknown as Claim;
-  const [found] = await data.find('order', [claim.orderId]);
+) {
+  const claim = (yield* data.findOne('claim', claimId)) as unknown as Claim;
+  const [found] = yield* data.find('order', [claim.orderId]);
   const order = found as unknown as Order | undefined;
   // Somebody else's claim is as good as none.
   if (!order || !by.sellerId || order.sellerId !== by.sellerId)
-    throw new HttpError(404, "This doesn't exist");
-  if (!isClaimOpen(claim) || !canClaimBecome(claim, 'decided'))
-    throw new HttpError(409, 'This is decided already');
+    return yield* new NotFound();
+  if (!CLAIM_KIND.isOpen(claim) || !CLAIM_KIND.canBecome(claim, 'decided'))
+    return yield* new Conflict({ message: 'This is decided already' });
 
-  const back = await moneyBack(data, claim, order, decision);
-  if (back) await data.change('payment', back.paymentId, back.changes, by);
-  if (decision.kind === 'replacement') await sendAnother(data, order, by);
+  const back = yield* moneyBack(data, claim, order, decision);
+  if (back) yield* data.change('payment', back.paymentId, back.changes, by);
+  if (decision.kind === 'replacement') yield* sendAnother(data, order, by);
   for (const listingId of decision.backInStock ?? []) {
     const line = order.lines.find((one) => one.listingId === listingId);
-    const [listing] = await data.find('listing', [listingId]);
-    const left =
-      line && listing && afterCancelling(listing as never, line.quantity);
-    if (left) await data.change('listing', listingId, left, by);
+    const [listing] = yield* data.find('listing', [listingId]);
+    const left = line && listing && afterCancelling(listing as never, line);
+    if (left) yield* data.change('listing', listingId, left, by);
   }
-  return data.change(
+  return yield* data.change(
     'claim',
     claimId,
     {
@@ -60,27 +65,31 @@ export async function decideReturn(
     },
     by,
   );
-}
+});
 
-async function moneyBack(
+const moneyBack = Effect.fnUntraced(function* (
   data: AreaMarket['data'],
   claim: Claim,
   order: Order,
   { kind, amount: part }: ReturnDecision,
 ) {
   if (kind !== 'refund' && kind !== 'partial-refund') return undefined;
-  const payments = (await data.all('payment', {
+  const payments = (yield* data.all('payment', {
     filters: { orderId: order.id },
   })) as unknown as readonly Payment[];
   const paid = payments.find(({ status }) =>
     ['paid', 'partly-refunded'].includes(status),
   );
-  if (!paid) throw new HttpError(409, 'Nothing was paid for this order');
+  if (!paid) {
+    return yield* new Conflict({ message: 'Nothing was paid for this order' });
+  }
   const already = paid.refunded?.amount ?? 0;
   const left = round(paid.amount.amount - already);
   const wanted = kind === 'refund' ? Math.min(claim.amount.amount, left) : part;
   if (!wanted || wanted <= 0 || wanted > left)
-    throw new HttpError(400, 'That is more than what was paid');
+    return yield* new Unreadable({
+      message: 'That is more than what was paid',
+    });
   const refunded = round(already + wanted);
   const { currency } = paid.amount;
   return {
@@ -94,18 +103,18 @@ async function moneyBack(
       refunded: { amount: refunded, currency },
     },
   };
-}
+});
 
 /** Another parcel to pack, with a label of its own. */
-async function sendAnother(
+const sendAnother = Effect.fnUntraced(function* (
   data: AreaMarket['data'],
   order: Order,
   by: Visitor,
-): Promise<void> {
+) {
   if (order.deliveryMode === 'pickup' || order.deliveryMode === 'digital')
     return;
-  const [seller] = await data.find('seller', [order.sellerId]);
-  await data.create(
+  const [seller] = yield* data.find('seller', [order.sellerId]);
+  yield* data.create(
     'shipment',
     {
       trackingNumber: `HH${order.number.replace(/\D/g, '')}-2`,
@@ -121,6 +130,6 @@ async function sendAnother(
     },
     by,
   );
-}
+});
 
 const round = (amount: number) => Math.round(amount * 100) / 100;

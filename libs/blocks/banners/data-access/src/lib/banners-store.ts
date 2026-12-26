@@ -1,40 +1,27 @@
 import { ResourceRef, Service, inject } from '@angular/core';
-import { ListRequest, Page } from '@marketplace/core/api/util';
+import {
+  DomainStore,
+  moreOf,
+  oneOf,
+} from '@marketplace/core/kinds/data-access';
+import { PromotionLoader } from '@marketplace/entities/promotion/data-access';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
-import { PromotionLoader } from '@marketplace/entities/promotion/data-access';
-import { Promotion } from '@marketplace/entities/promotion/model';
 
 /** Finds what the banners of a page show. */
 @Service()
-export class BannersStore {
-  private readonly promotionsLoader = inject(PromotionLoader);
-  private readonly listingsLoader = inject(ListingLoader);
-
-  promotions(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Promotion> | undefined> {
-    return this.promotionsLoader.list(request);
-  }
-
-  promotion(id: () => string | undefined): ResourceRef<Promotion | undefined> {
-    return this.promotionsLoader.one(id);
-  }
-
-  listings(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Listing> | undefined> {
-    return this.listingsLoader.list(request);
-  }
-
-  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
-    return this.listingsLoader.one(id);
-  }
+export class BannersStore extends DomainStore {
+  protected readonly domain = 'blocks/banners';
+  readonly promotions = moreOf(PromotionLoader);
+  readonly promotion = oneOf(PromotionLoader);
+  readonly listings = moreOf(ListingLoader);
+  readonly listing = oneOf(ListingLoader);
+  private readonly listingLoader = inject(ListingLoader);
 
   /** These ones, in this order. */
   chosenListings(
     ids: () => readonly string[],
   ): ResourceRef<readonly Listing[] | undefined> {
-    return this.listingsLoader.many(ids);
+    return this.listingLoader.many(ids);
   }
 }

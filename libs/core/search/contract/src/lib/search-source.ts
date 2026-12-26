@@ -1,3 +1,5 @@
+import type { Effect } from 'effect';
+import type { SourceError } from '@marketplace/core/sources/util';
 import { SearchQuery, SearchResult } from '@marketplace/core/search/util';
 
 export interface SearchRequest extends SearchQuery {
@@ -19,7 +21,11 @@ export interface SuggestionRequest {
  * first; the details come from the source each listing belongs to.
  */
 export interface SearchSource {
-  search(request: SearchRequest): Promise<SearchResult<string>>;
+  search(
+    request: SearchRequest,
+  ): Effect.Effect<SearchResult<string>, SourceError>;
   /** Whole searches that start like this, the most popular first. */
-  suggest(request: SuggestionRequest): Promise<readonly string[]>;
+  suggest(
+    request: SuggestionRequest,
+  ): Effect.Effect<readonly string[], SourceError>;
 }

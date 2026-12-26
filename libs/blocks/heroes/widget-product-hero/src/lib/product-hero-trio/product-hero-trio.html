@@ -4,19 +4,20 @@
       <a
         class="picture"
         [coreMarketLink]="'listing/details/' + one.id"
-        [attr.aria-label]="one | listingTitle"
+        [attr.aria-label]="one.title"
       >
         @if (one.pictures[0]; as picture) {
           <core-media-image
             ratio="auto"
             [picture]="picture"
+            [priority]="$first"
             [sizes]="{ phone: '90vw', desktop: '35vw' }"
           />
         }
       </a>
       <div class="step">
         @if ($first) {
-          <h1>{{ one | listingTitle }}</h1>
+          <h1>{{ one.title }}</h1>
           <p class="price">{{ one.price | money }}</p>
           <a
             dsButton
@@ -25,7 +26,7 @@
             >{{ options().label | text }}</a
           >
         } @else {
-          <h2>{{ one | listingTitle }}</h2>
+          <h2>{{ one.title }}</h2>
           <p class="price">{{ one.price | money }}</p>
         }
       </div>

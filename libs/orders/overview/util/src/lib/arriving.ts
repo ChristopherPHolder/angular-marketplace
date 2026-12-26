@@ -1,4 +1,4 @@
-import { Shipment, isShipmentOpen } from '@marketplace/entities/shipment/model';
+import { Shipment, SHIPMENT_KIND } from '@marketplace/entities/shipment/model';
 
 export interface ArrivingDay {
   /** Undefined where the carrier doesn't know yet. */
@@ -17,7 +17,8 @@ export function arrivingByDay(
     return day && day < today ? today : day;
   };
   const coming = shipments.filter(
-    (shipment) => shipment.direction === 'outbound' && isShipmentOpen(shipment),
+    (shipment) =>
+      shipment.direction === 'outbound' && SHIPMENT_KIND.isOpen(shipment),
   );
   const days = [...new Set(coming.map(dayOf))].toSorted((one, other) =>
     (one ?? '9999').localeCompare(other ?? '9999'),

@@ -26,7 +26,7 @@
           </th>
           <td [attr.data-label]="'Job' | text">{{ row.one.jobName }}</td>
           <td [attr.data-label]="'Status' | text">
-            <entity-job-application-label [jobApplication]="row.one" />
+            <core-kind-label [kind]="jobApplicationKind" [one]="row.one" />
           </td>
           <td
             data-numeric

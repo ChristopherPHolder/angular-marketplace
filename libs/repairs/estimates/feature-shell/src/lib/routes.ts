@@ -1,43 +1,81 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { EstimatesStore } from '@marketplace/repairs/estimates/data-access';
+import { QUOTE_VIEWS } from '@marketplace/entities/quote/ui';
 
-/**
- * Saying the price before the work.
- * Only for people with `repairs.estimates.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Saying the price before the work. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('repairs/estimates'),
-      permissionGuard('repairs.estimates.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Repair estimates',
-        resolve: { page: pageLayout('repairs/estimates/repair-estimates') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/repairs/estimates/feature-repair-estimates'
-            )
-          ).RepairEstimatesPage,
-      },
-      {
-        path: 'estimate-a-repair',
-        title: 'Estimate a repair',
-        resolve: { page: pageLayout('repairs/estimates/estimate-a-repair') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/repairs/estimates/feature-estimate-a-repair'
-            )
-          ).EstimateARepairPage,
-      },
-    ],
+    domain: 'repairs/estimates',
+    access: 'permission',
+    store: EstimatesStore,
+    views: QUOTE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'repair-estimates',
+      title: 'Repair estimates',
+      intro: 'Estimates, and which wait for a yes.',
+    },
+    {
+      page: 'ask',
+      name: 'estimate-a-repair',
+      title: 'Estimate a repair',
+      intro: 'What it takes and what it costs, before anybody starts.',
+      submit: 'Send the estimate',
+      done: 'The customer has it.',
+      steps: [
+        {
+          name: 'Work',
+          schema: {
+            fields: [
+              {
+                name: 'broken',
+                label: 'What is broken?',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'hours',
+                label: 'Hours',
+                type: 'number',
+                min: 0,
+                max: 200,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Price',
+          schema: {
+            fields: [
+              {
+                name: 'parts',
+                label: 'Parts',
+                type: 'number',
+                min: 0,
+                max: 100000,
+              },
+              {
+                name: 'labour',
+                label: 'Labour',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 100000,
+              },
+              {
+                name: 'validDays',
+                label: 'Valid for days',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 90,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

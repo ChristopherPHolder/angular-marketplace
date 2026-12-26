@@ -9,12 +9,13 @@ import { Texts } from '@marketplace/core/localization/util';
 import { Input } from '@marketplace/design-system/input';
 import { NumberInput } from '@marketplace/design-system/number-input';
 import { Slider } from '@marketplace/design-system/slider';
+import { Between, readRange } from '@marketplace/fields/shared';
 import { formatOf, readAs } from '../number';
 
 /** Number beside the search results. */
 @Component({
   selector: 'field-number-filter',
-  imports: [Input, NumberInput, Slider, TextPipe],
+  imports: [Between, Input, NumberInput, Slider, TextPipe],
   templateUrl: './number-filter.html',
   styles: `
     :host {
@@ -32,7 +33,8 @@ import { formatOf, readAs } from '../number';
       padding-block-end: calc(var(--space) * 3);
       color: var(--color-text-muted);
     }
-    ds-slider {
+    ds-slider,
+    field-between {
       flex: 1;
     }
   `,
@@ -56,11 +58,6 @@ export class NumberFilter {
         })
       : this.texts.text('Any');
 
-  protected readonly isReversed = computed(() => {
-    const { min = -Infinity, max = Infinity } = this.value();
-    return min > max;
-  });
-
   protected limit(end: keyof RangeFilter, text: string): void {
     const range = { ...this.value(), [end]: text ? Number(text) : undefined };
     const isSet = range.min !== undefined || range.max !== undefined;
@@ -76,13 +73,4 @@ export class NumberFilter {
   protected limitYear(end: keyof RangeFilter, text: string): void {
     if (!text || readAs(text, 'year')) this.limit(end, text);
   }
-}
-
-/** Filters come from an address, where anybody can write anything. */
-function readRange(value: unknown): RangeFilter {
-  const { min, max } = Object(value) as Record<string, unknown>;
-  return {
-    min: typeof min === 'number' ? min : undefined,
-    max: typeof max === 'number' ? max : undefined,
-  };
 }

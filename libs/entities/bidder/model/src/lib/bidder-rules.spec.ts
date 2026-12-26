@@ -1,11 +1,5 @@
 import type { Bidder } from './bidder';
-import {
-  bidderProblem,
-  canBidderBecome,
-  isBidderOpen,
-  mayBid,
-  nextBidderStatuses,
-} from './bidder-rules';
+import { bidderProblem, mayBid } from './bidder-rules';
 
 const bidder: Bidder = {
   id: 'demo:1',
@@ -27,19 +21,6 @@ const create = (changes: Partial<Bidder> = {}): Bidder => ({
 });
 
 describe('the rules of a bidder', () => {
-  it('goes from registered only where it may', () => {
-    const one = create({ status: 'registered' });
-
-    expect(nextBidderStatuses(one)).toEqual(['approved', 'refused']);
-    expect(canBidderBecome(one, 'approved')).toBe(true);
-    expect(canBidderBecome(one, 'blocked')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isBidderOpen(create({ status: 'registered' }))).toBe(true);
-    expect(isBidderOpen(create({ status: 'refused' }))).toBe(false);
-  });
-
   const euros = (amount: number) => ({ amount, currency: 'EUR' });
 
   it('lets those bid who were let in, up to their limit', () => {

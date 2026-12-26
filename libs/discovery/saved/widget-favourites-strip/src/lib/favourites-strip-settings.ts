@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readFavouritesStripOptions } from './favourites-strip-options';
 
 /** What the studio asks about “Favourites strip”. */
-export const favouritesstripSettings = widgetSettings(
+export const favouritesStripSettings = widgetSettings(
   readFavouritesStripOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

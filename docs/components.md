@@ -1,24 +1,24 @@
 # Components
 
-This is the plan the libraries are generated from. The numbers come from [`tools/map/map.json`](../tools/map/map.json), but most are counted by rule: a page of a certain kind is planned with a certain number of parts. Real pages will have more or fewer.
+How many components there are, and what they are for. `npm run map` counts them.
 
 <!-- map -->
 
-| Where                   | Components | How it is counted                                                                                 |
-| ----------------------- | ---------: | ------------------------------------------------------------------------------------------------- |
-| Pages                   |     12,798 | 3072 pages, 4.2 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs          |      1,171 | 109 of the 1030 widgets have several designs to choose from, the others have one                  |
-| Shared parts of domains |        138 | What several pages and widgets of a domain show, where there is any                               |
-| Fields                  |        238 | 34 types, shown in 7 places                                                                       |
-| Layouts                 |        119 | 62 frames, page templates and arrangements, each with a loading state                             |
-| Entities                |       2015 | 2 views each, and more where a page shows them                                                    |
-| Design system           |        282 | 94 components with 2 inner parts each                                                             |
-| Core                    |        122 | 32 chart parts, 16 printed documents and others                                                   |
-| **Total**               | **16,902** |                                                                                                   |
+| Where                   | Components | What they are                                              |
+| ----------------------- | ---------: | ---------------------------------------------------------- |
+| Pages of areas          |        443 | Those that are like no other                               |
+| Widgets                 |        595 | With the designs to choose from                            |
+| Shared parts of domains |        145 | What several pages and widgets of a domain show            |
+| Entities                |        135 | How a kind of thing looks, where it matters                |
+| Core                    |        210 | Pages and views for every kind of thing, charts, documents |
+| Fields                  |        216 | 34 types, shown in 7 places                                |
+| Layouts                 |        118 | Frames, page templates and arrangements                    |
+| Design system           |        132 | Buttons, dialogs, tables                                   |
+| **Total**               |  **2,007** | With the shell                                             |
 
 <!-- /map -->
 
-Icons, tests and pages made only of configuration aren't counted.
+A page or widget that is a shared one with a description of its own isn't counted: it has no component.
 
 ## Widgets, designs and settings
 
@@ -74,60 +74,81 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 
 <!-- lists -->
 
-| Widget                 | From                        | Designs                                                   |
-| ---------------------- | --------------------------- | --------------------------------------------------------- |
-| category menu          | `discovery/categories`      | tree, tiles                                               |
-| category grid          | `discovery/categories`      | equal, circles                                            |
-| collection carousel    | `discovery/collections`     | cards, covers                                             |
-| collection grid        | `discovery/collections`     | covers, rows                                              |
-| similar listings       | `discovery/recommendations` | carousel, grid                                            |
-| because you looked     | `discovery/recommendations` | carousel, grid                                            |
-| picked for you         | `discovery/recommendations` | grid, carousel                                            |
-| bought together        | `discovery/recommendations` | equation, list                                            |
-| related guides         | `discovery/guides`          | rows, carousel, magazine, panel                           |
-| deal of the day        | `discovery/deals`           | hero, tile                                                |
-| result list            | `search/results`            | rows, detailed rows, table                                |
-| result grid            | `search/results`            | small tiles, large tiles, masonry                         |
-| result map             | `search/results`            | split, full screen                                        |
-| result gallery         | `search/results`            | swipe deck, wall                                          |
-| result calendar        | `search/results`            | month, agenda                                             |
-| search bar             | `search/query`              | simple, with category, with place and dates               |
-| suggestions            | `search/query`              | text, with images                                         |
-| quick filters          | `search/filters`            | chips, list, tiles                                        |
-| filter panel           | `search/filters`            | sidebar, top bar                                          |
-| gallery                | `listing/details`           | thumbnails beside, grid, full bleed, scroller, one by one |
-| key facts              | `listing/details`           | icons, table, chips                                       |
-| specifications         | `listing/details`           | table, accordion, checklist                               |
-| listing heading        | `listing/details`           | plain, in a band                                          |
-| rating summary         | `listing/reviews`           | stars, breakdown                                          |
-| review list            | `listing/reviews`           | cards, with photos                                        |
-| seller card            | `listing/sellers`           | detailed, banner, contact box, centred, form              |
-| more from this seller  | `listing/sellers`           | rows, carousel, grid                                      |
-| variant picker         | `listing/variants`          | buttons, swatches, images, matrix                         |
-| buy box                | `purchase/bag`              | stacked, sticky bar, plain                                |
-| bag summary            | `purchase/bag`              | drawer, panel                                             |
-| bid box                | `purchase/auctions`         | simple, live, sealed                                      |
-| sponsored listings     | `advertising/boosts`        | in a grid, carousel, one by one                           |
-| contact seller         | `communication/messages`    | form, chat, phone number                                  |
-| unread messages        | `communication/messages`    | button, compact                                           |
-| story strip            | `community/stories`         | circles, cards                                            |
-| dated log              | `product/records`           | timeline, table                                           |
-| class label            | `product/scales`            | ladder, badges                                            |
-| profile                | `product/scales`            | wheel, bars                                               |
-| arrivals today         | `warehouse/receiving`       | compact rows, table                                       |
-| running low            | `warehouse/stock`           | rows, table                                               |
-| late stops             | `fleet/routes`              | compact rows, table                                       |
-| vehicles off the road  | `fleet/vehicles`            | cards, rows                                               |
-| store status           | `stores/directory`          | cards, table                                              |
-| open purchase orders   | `purchasing/today`          | table, detailed rows                                      |
-| recently changed items | `product-data/items`        | rows, cards                                               |
-| items without pictures | `product-data/pictures`     | cards, compact rows                                       |
-| new customers          | `customers/today`           | rows, cards                                               |
-| latest entries         | `finance/ledger`            | table, compact rows                                       |
-| account balance        | `finance/accounts`          | cards, table                                              |
-| overdue invoices       | `finance/receivables`       | table, compact rows                                       |
-| opening                | `company-site/home`         | name in large, picture beside, picture behind             |
-| milestones             | `company-site/about`        | ruler, chronicle                                          |
+109 of the 1,771 widgets have several designs to choose from. These have designs of their own:
+
+| Widget                      | From                        | Designs                                                   |
+| --------------------------- | --------------------------- | --------------------------------------------------------- |
+| category menu               | `discovery/categories`      | tree, tiles                                               |
+| category grid               | `discovery/categories`      | equal, circles                                            |
+| collection carousel         | `discovery/collections`     | cards, covers                                             |
+| collection grid             | `discovery/collections`     | covers, rows                                              |
+| similar listings            | `discovery/recommendations` | carousel, grid                                            |
+| because you looked          | `discovery/recommendations` | carousel, grid                                            |
+| picked for you              | `discovery/recommendations` | grid, carousel                                            |
+| bought together             | `discovery/recommendations` | equation, list                                            |
+| related guides              | `discovery/guides`          | rows, carousel, magazine, panel                           |
+| deal of the day             | `discovery/deals`           | hero, tile                                                |
+| result list                 | `search/results`            | rows, detailed rows, table                                |
+| result grid                 | `search/results`            | small tiles, large tiles, masonry                         |
+| result map                  | `search/results`            | split, full screen                                        |
+| result gallery              | `search/results`            | swipe deck, wall                                          |
+| result calendar             | `search/results`            | month, agenda                                             |
+| search bar                  | `search/query`              | simple, with category, with place and dates               |
+| suggestions                 | `search/query`              | text, with images                                         |
+| quick filters               | `search/filters`            | chips, list, tiles                                        |
+| filter panel                | `search/filters`            | sidebar, top bar                                          |
+| gallery                     | `listing/details`           | thumbnails beside, grid, full bleed, scroller, one by one |
+| key facts                   | `listing/details`           | icons, table, chips                                       |
+| specifications              | `listing/details`           | table, accordion, checklist                               |
+| listing heading             | `listing/details`           | plain, in a band                                          |
+| rating summary              | `listing/reviews`           | stars, breakdown                                          |
+| review list                 | `listing/reviews`           | cards, with photos                                        |
+| seller card                 | `listing/sellers`           | detailed, banner, contact box, centred, form              |
+| more from this seller       | `listing/sellers`           | rows, carousel, grid                                      |
+| variant picker              | `listing/variants`          | buttons, swatches, images, matrix                         |
+| buy box                     | `purchase/bag`              | stacked, sticky bar, plain                                |
+| bag summary                 | `purchase/bag`              | drawer, panel                                             |
+| bid box                     | `purchase/auctions`         | simple, live, sealed                                      |
+| sponsored listings          | `advertising/boosts`        | in a grid, carousel, one by one                           |
+| contact seller              | `communication/messages`    | form, chat, phone number                                  |
+| unread messages             | `communication/messages`    | button, compact                                           |
+| story strip                 | `community/stories`         | circles, cards                                            |
+| image banner                | `blocks/banners`            | full width, split, overlay                                |
+| search hero                 | `blocks/heroes`             | centred, split, with map, with picture                    |
+| product hero                | `blocks/heroes`             | single, trio, stage, turning                              |
+| editorial hero              | `blocks/heroes`             | magazine, portrait                                        |
+| listing carousel            | `blocks/listings`           | peek, coverflow, full bleed                               |
+| listing grid                | `blocks/listings`           | even, masonry, featured first, small rows                 |
+| brand wall                  | `blocks/showcases`          | logos, cards                                              |
+| lookbook                    | `blocks/showcases`          | hotspots, collage                                         |
+| video reel                  | `blocks/showcases`          | vertical, horizontal                                      |
+| seller grid                 | `blocks/showcases`          | cards, logos                                              |
+| gallery block               | `blocks/media`              | mosaic, strip                                             |
+| testimonials                | `blocks/social-proof`       | wall, single                                              |
+| quote                       | `blocks/text`               | large, with portrait                                      |
+| questions and answers block | `blocks/text`               | accordion, two columns                                    |
+| steps                       | `blocks/text`               | numbered, with images                                     |
+| button row                  | `blocks/calls-to-action`    | in a box, centred                                         |
+| social feed                 | `blocks/feeds`              | grid, slider                                              |
+| chart block                 | `blocks/numbers`            | line, bars, donut                                         |
+| shop header                 | `blocks/shopfronts`         | cover photo, video, logo only                             |
+| dated log                   | `product/records`           | timeline, table                                           |
+| class label                 | `product/scales`            | ladder, badges                                            |
+| profile                     | `product/scales`            | wheel, bars                                               |
+| arrivals today              | `warehouse/receiving`       | compact rows, table                                       |
+| running low                 | `warehouse/stock`           | rows, table                                               |
+| late stops                  | `fleet/routes`              | compact rows, table                                       |
+| vehicles off the road       | `fleet/vehicles`            | cards, rows                                               |
+| store status                | `stores/directory`          | cards, table                                              |
+| open purchase orders        | `purchasing/today`          | table, detailed rows                                      |
+| recently changed items      | `product-data/items`        | rows, cards                                               |
+| items without pictures      | `product-data/pictures`     | cards, compact rows                                       |
+| new customers               | `customers/today`           | rows, cards                                               |
+| latest entries              | `finance/ledger`            | table, compact rows                                       |
+| account balance             | `finance/accounts`          | cards, table                                              |
+| overdue invoices            | `finance/receivables`       | table, compact rows                                       |
+| opening                     | `company-site/home`         | name in large, picture beside, picture behind             |
+| milestones                  | `company-site/about`        | ruler, chronicle                                          |
 
 ## Families of designs
 
@@ -172,32 +193,6 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | notice     | something to know right now                   | one                    |      30 |
 | badge      | a promise somebody checked                    | one                    |       6 |
 | trail      | the way back up                               | one                    |       1 |
-
-## Blocks
-
-Sections that fit on any page: 15 groups, 55 blocks and 48 designs.
-
-| Widget                      | From                     | Designs                                   |
-| --------------------------- | ------------------------ | ----------------------------------------- |
-| image banner                | `blocks/banners`         | full width, split, overlay                |
-| search hero                 | `blocks/heroes`          | centred, split, with map, with picture    |
-| product hero                | `blocks/heroes`          | single, trio, stage, turning              |
-| editorial hero              | `blocks/heroes`          | magazine, portrait                        |
-| listing carousel            | `blocks/listings`        | peek, coverflow, full bleed               |
-| listing grid                | `blocks/listings`        | even, masonry, featured first, small rows |
-| brand wall                  | `blocks/showcases`       | logos, cards                              |
-| lookbook                    | `blocks/showcases`       | hotspots, collage                         |
-| seller grid                 | `blocks/showcases`       | cards, logos                              |
-| video reel                  | `blocks/showcases`       | vertical, horizontal                      |
-| gallery block               | `blocks/media`           | mosaic, strip                             |
-| testimonials                | `blocks/social-proof`    | wall, single                              |
-| quote                       | `blocks/text`            | large, with portrait                      |
-| questions and answers block | `blocks/text`            | accordion, two columns                    |
-| steps                       | `blocks/text`            | numbered, with images                     |
-| button row                  | `blocks/calls-to-action` | in a box, centred                         |
-| social feed                 | `blocks/feeds`           | grid, slider                              |
-| chart block                 | `blocks/numbers`         | line, bars, donut                         |
-| shop header                 | `blocks/shopfronts`      | cover photo, video, logo only             |
 
 ## Fields
 

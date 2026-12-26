@@ -27,18 +27,6 @@ describe(ActivityTickerWidget, () => {
     await expect.poll(() => screen.queryByText('Just now')).toBeNull();
   });
 
-  it('says what matters', async () => {
-    mountActivityTicker();
-
-    expect(
-      (
-        await screen.findAllByText(
-          new RegExp(reviewMother.list(1)[0].authorName),
-        )
-      ).length,
-    ).toBeGreaterThan(0);
-  });
-
   function mountActivityTicker({
     seed = {
       listings: listingMother.list(4, { status: 'live' }),

@@ -1,39 +1,33 @@
 import { Component } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { PlanColumns, PlanTable } from '@marketplace/core/catalog/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { HireOrBuyColumns } from '../hire-or-buy-columns/hire-or-buy-columns';
 import { HireOrBuyOptions, readHireOrBuyOptions } from '../hire-or-buy-options';
-import { HireOrBuyTable } from '../hire-or-buy-table/hire-or-buy-table';
 
 /** What it costs to hire it, beside what it costs to own it. */
 @Component({
   selector: 'product-hire-or-buy-widget',
-  imports: [HireOrBuyColumns, HireOrBuyTable, TextPipe],
-  template: `@if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
-    @switch (design) {
-      @case ('table') {
-        <product-hire-or-buy-table
-          [options]="options"
-          [plans]="options.plans"
-        />
-      }
-      @default {
-        <product-hire-or-buy-columns [plans]="options.plans" />
-      }
-    }`,
-  styles: `
-    :host {
-      display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
-    }
-  `,
+  imports: [PlanColumns, PlanTable, WidgetFrame],
+  template: `<core-widget-frame [heading]="label ? '' : options.title"
+    ><ng-template>
+      @switch (design) {
+        @case ('table') {
+          <core-plan-table
+            [label]="options.title"
+            [plans]="options.plans"
+            per="in total"
+            action="Go on like this"
+          />
+        }
+        @default {
+          <core-plan-columns
+            [plans]="options.plans"
+            per="in total"
+            action="Go on like this"
+          />
+        }
+      }</ng-template
+  ></core-widget-frame>`,
 })
 export class HireOrBuyWidget {
   private readonly widget = injectWidget<HireOrBuyOptions>();

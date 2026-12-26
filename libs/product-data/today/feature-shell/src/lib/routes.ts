@@ -1,32 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TodayStore } from '@marketplace/product-data/today/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
 
-/**
- * What product data needs today.
- * Only for people with `product-data.today.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What product data needs today. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('product-data/today'),
-      permissionGuard('product-data.today.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Product data today',
-        resolve: { page: pageLayout('product-data/today/product-data-today') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/today/feature-product-data-today'
-            )
-          ).ProductDataTodayPage,
-      },
-    ],
+    domain: 'product-data/today',
+    access: 'permission',
+    store: TodayStore,
+    views: ITEM_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'product-data-today',
+      title: 'Product data today',
+      intro: 'Items to approve, to translate and to finish.',
+    },
+  ],
+);

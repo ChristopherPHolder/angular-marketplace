@@ -1,18 +1,14 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  WEBHOOK_DELIVERY_KIND,
+  WebhookDelivery,
+  WebhookDeliveryDraft,
+} from '@marketplace/entities/webhook-delivery/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { WebhookDeliverySource } from '@marketplace/entities/webhook-delivery/contract';
-import {
-  WebhookDelivery,
-  WebhookDeliveryDraft,
-  canWebhookDeliveryBecome,
-  webhookDeliveryTitle,
-  selectWebhookDeliveries,
-} from '@marketplace/entities/webhook-delivery/model';
-
 import {
   WebhookDeliveryRecord,
   makeWebhookDeliveries,
@@ -22,17 +18,17 @@ import {
 export function createDemoWebhookDeliverySource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): WebhookDeliverySource {
+): DataSource<WebhookDelivery, WebhookDeliveryDraft> {
   const demo = connection.market(market);
 
   const settle = (item: WebhookDeliveryRecord): WebhookDelivery => ({
     ...item,
     webhookName: demo.nameOf('webhook', item.webhookId),
   });
-  const table = demo.table<WebhookDelivery>(
-    'webhook-delivery',
-    webhookDeliveryTitle,
-    (start, chance) => makeWebhookDeliveries(start, chance).map(settle),
+  const table = demo.tableOf(
+    WEBHOOK_DELIVERY_KIND,
+    makeWebhookDeliveries,
+    settle,
   );
 
   return demoSource<
@@ -40,18 +36,15 @@ export function createDemoWebhookDeliverySource(
     WebhookDeliveryDraft,
     WebhookDeliveryRecord
   >({
-    label: 'message',
+    kind: WEBHOOK_DELIVERY_KIND,
     table,
-    select: selectWebhookDeliveries,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'waiting',
       attempts: [],
-      createdAt: demo.at(0),
+      createdAt: now,
       ...draft,
       id,
     }),
     settle,
-
-    canBecome: canWebhookDeliveryBecome,
   });
 }

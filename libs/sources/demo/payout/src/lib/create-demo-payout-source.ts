@@ -1,18 +1,14 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Payout,
+  PAYOUT_KIND,
+  PayoutDraft,
+} from '@marketplace/entities/payout/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { PayoutSource } from '@marketplace/entities/payout/contract';
-import {
-  Payout,
-  PayoutDraft,
-  canPayoutBecome,
-  payoutTitle,
-  selectPayouts,
-} from '@marketplace/entities/payout/model';
-
 import { PayoutRecord, makePayouts } from './make-payouts';
 
 /** What the marketplace keeps of every sale. */
@@ -22,7 +18,7 @@ const FEE = 0.06;
 export function createDemoPayoutSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): PayoutSource {
+): DataSource<Payout, PayoutDraft> {
   const demo = connection.market(market);
 
   const settle = (item: PayoutRecord): Payout => {
@@ -34,27 +30,22 @@ export function createDemoPayoutSource(
       amount: demo.money(item.gross.amount - fees.amount),
     };
   };
-  const table = demo.table<Payout>('payout', payoutTitle, (start, chance) =>
-    makePayouts(start, chance).map(settle),
-  );
+  const table = demo.tableOf(PAYOUT_KIND, makePayouts, settle);
 
   return demoSource<Payout, PayoutDraft, PayoutRecord>({
-    label: 'payout',
+    kind: PAYOUT_KIND,
     table,
-    select: selectPayouts,
-    begin: (draft, id) => {
+    begin: (draft, id, now) => {
       const number = Number(id.slice('demo:'.length));
       return {
         status: 'scheduled',
         reference: `U-${2_000 + number}`,
         orders: 1,
-        createdAt: demo.at(0),
+        createdAt: now,
         ...draft,
         id,
       };
     },
     settle,
-
-    canBecome: canPayoutBecome,
   });
 }

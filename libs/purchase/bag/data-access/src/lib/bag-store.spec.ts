@@ -11,7 +11,7 @@ import {
   provideListingRepositoryFake,
 } from '@marketplace/entities/listing/testing';
 import { bagAdd } from './bag-add';
-import { bagItems, bagTotal, lineId } from './bag-line';
+import { bagItems, bagTotal, lineId } from '@marketplace/purchase/bag/util';
 import { BagStore } from './bag-store';
 
 describe(BagStore, () => {
@@ -31,7 +31,7 @@ describe(BagStore, () => {
 
   it('knows what everything costs at the price of today', async () => {
     const store = createStore();
-    TestBed.inject(ListingRepositoryFake).setListings([
+    TestBed.inject(ListingRepositoryFake).set([
       listingMother.build({
         id: 'demo:1',
         price: { amount: 30, currency: 'EUR' },
@@ -44,11 +44,9 @@ describe(BagStore, () => {
     store.add('demo:1', 2);
     store.add('demo:2');
 
-    const listings = TestBed.runInInjectionContext(() => store.listings());
+    const { total } = TestBed.runInInjectionContext(() => store.contents());
 
-    await expect
-      .poll(() => bagTotal(bagItems(store.lines(), listings.value() ?? [])))
-      .toEqual({ amount: 72, currency: 'EUR' });
+    await expect.poll(total).toEqual({ amount: 72, currency: 'EUR' });
   });
 
   it('keeps two sizes of one listing apart, each at its own price', () => {
@@ -118,7 +116,7 @@ describe(BagStore, () => {
         provideListingRepositoryFake(),
       ],
     });
-    TestBed.inject(ListingRepositoryFake).setListings(listingMother.list(6));
+    TestBed.inject(ListingRepositoryFake).set(listingMother.list(6));
     return TestBed.inject(BagStore);
   }
 });

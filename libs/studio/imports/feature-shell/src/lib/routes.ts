@@ -1,33 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ImportsStore } from '@marketplace/studio/imports/data-access';
+import { SOURCE_CONNECTION_VIEWS } from '@marketplace/entities/source-connection/ui';
 
-/**
- * Bringing things over.
- * Only for people with `studio.imports.view`.
- */
-export const routes: Routes = [
+/** Bringing things over. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('studio.imports.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Import runs',
-        resolve: { page: pageLayout('studio/imports/import-runs') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/imports/feature-import-runs'))
-            .ImportRunsPage,
-      },
-      {
-        path: 'import-run/:id',
-        title: 'Import run',
-        resolve: { page: pageLayout('studio/imports/import-run') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/imports/feature-import-run'))
-            .ImportRunPage,
-      },
-    ],
+    domain: 'studio/imports',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: ImportsStore,
+    views: SOURCE_CONNECTION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'import-runs',
+      title: 'Import runs',
+      intro: 'What came in, and what didn’t.',
+    },
+    {
+      page: 'detail',
+      name: 'import-run',
+      title: 'Import run',
+    },
+  ],
+);

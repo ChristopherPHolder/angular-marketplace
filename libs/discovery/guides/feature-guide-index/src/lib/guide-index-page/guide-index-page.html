@@ -22,9 +22,10 @@
       @let found = list.value();
       @if (found.items.length) {
         <core-arrangement [label]="'Guides' | text">
-          <entity-guide-card
+          <core-kind-card
+            [views]="guideViews"
             *coreEach="let guide of found.items"
-            [guide]="guide"
+            [one]="guide"
             [link]="'discovery/guides/guide/' + guide.id"
           />
         </core-arrangement>

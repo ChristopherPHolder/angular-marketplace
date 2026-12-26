@@ -1,56 +1,84 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { StocktakingStore } from '@marketplace/warehouse/stocktaking/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * Counting what is really there.
- * Only for people with `warehouse.stocktaking.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Counting what is really there. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('warehouse/stocktaking'),
-      permissionGuard('warehouse.stocktaking.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Stock counts',
-        resolve: { page: pageLayout('warehouse/stocktaking/stock-counts') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/warehouse/stocktaking/feature-stock-counts'
-            )
-          ).StockCountsPage,
-      },
-      {
-        path: 'count-a-place',
-        title: 'Count a place',
-        resolve: { page: pageLayout('warehouse/stocktaking/count-a-place') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/warehouse/stocktaking/feature-count-a-place'
-            )
-          ).CountAPlacePage,
-      },
-      {
-        path: 'count-differences',
-        title: 'Count differences',
-        resolve: {
-          page: pageLayout('warehouse/stocktaking/count-differences'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/warehouse/stocktaking/feature-count-differences'
-            )
-          ).CountDifferencesPage,
-      },
-    ],
+    domain: 'warehouse/stocktaking',
+    access: 'permission',
+    store: StocktakingStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'stock-counts',
+      title: 'Stock counts',
+      intro: 'Counts that are planned, running or finished.',
+      always: { kind: 'check' },
+    },
+    {
+      page: 'ask',
+      name: 'count-a-place',
+      title: 'Count a place',
+      intro: 'Count without looking at what the system says.',
+      submit: 'Save the count',
+      done: 'Saved. Differences appear in their own list.',
+      steps: [
+        {
+          name: 'Place',
+          schema: {
+            fields: [
+              {
+                name: 'whichPlace',
+                label: 'Which place',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'itemNumber',
+                label: 'Item number',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Count',
+          schema: {
+            fields: [
+              {
+                name: 'manyAreThere',
+                label: 'How many are there?',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 100000,
+              },
+              {
+                name: 'anythingUnusual',
+                label: 'Anything unusual',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'own-list',
+      name: 'count-differences',
+      title: 'Count differences',
+      intro: 'Where the shelf and the system disagree.',
+      columns: [
+        { name: 'place', label: 'Place', type: 'text' },
+        { name: 'item', label: 'Item', type: 'text' },
+        { name: 'expected', label: 'Expected', type: 'number' },
+        { name: 'counted', label: 'Counted', type: 'number' },
+        { name: 'checked', label: 'Checked', type: 'yes' },
+      ],
+    },
+  ],
+);

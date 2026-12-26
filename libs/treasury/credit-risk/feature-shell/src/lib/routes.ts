@@ -1,80 +1,115 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CreditRiskStore } from '@marketplace/treasury/credit-risk/data-access';
+import { COMPANY_VIEWS } from '@marketplace/entities/company/ui';
 
-/**
- * How far we trust customers to pay later.
- * Only for people with `treasury.credit-risk.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** How far we trust customers to pay later. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('treasury/credit-risk'),
-      permissionGuard('treasury.credit-risk.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Credit files',
-        resolve: { page: pageLayout('treasury/credit-risk/credit-files') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/credit-risk/feature-credit-files'
-            )
-          ).CreditFilesPage,
-      },
-      {
-        path: 'credit-file/:id',
-        title: 'Credit file',
-        resolve: { page: pageLayout('treasury/credit-risk/credit-file') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/credit-risk/feature-credit-file'
-            )
-          ).CreditFilePage,
-      },
-      {
-        path: 'assess-credit',
-        title: 'Assess credit',
-        resolve: { page: pageLayout('treasury/credit-risk/assess-credit') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/credit-risk/feature-assess-credit'
-            )
-          ).AssessCreditPage,
-      },
-      {
-        path: 'exposure-by-customer',
-        title: 'Exposure by customer',
-        resolve: {
-          page: pageLayout('treasury/credit-risk/exposure-by-customer'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/credit-risk/feature-exposure-by-customer'
-            )
-          ).ExposureByCustomerPage,
-      },
-      {
-        path: 'change-a-credit-limit',
-        title: 'Change a credit limit',
-        resolve: {
-          page: pageLayout('treasury/credit-risk/change-a-credit-limit'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/credit-risk/feature-change-a-credit-limit'
-            )
-          ).ChangeACreditLimitPage,
-      },
-    ],
+    domain: 'treasury/credit-risk',
+    access: 'permission',
+    store: CreditRiskStore,
+    views: COMPANY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'credit-files',
+      title: 'Credit files',
+      intro: 'Companies we give credit to.',
+    },
+    {
+      page: 'detail',
+      name: 'credit-file',
+      title: 'Credit file',
+    },
+    {
+      page: 'ask',
+      name: 'assess-credit',
+      title: 'Assess credit',
+      intro: 'Look at a customer before giving them credit.',
+      submit: 'Save the assessment',
+      done: 'The assessment is filed.',
+      steps: [
+        {
+          name: 'Assessment',
+          schema: {
+            fields: [
+              {
+                name: 'customerCompany',
+                label: 'Customer company',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'requestedLimit',
+                label: 'Requested limit',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 10000000,
+              },
+              {
+                name: 'rating',
+                label: 'Rating',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Strong', 'Fair', 'Weak']),
+              },
+              { name: 'sourcesUsed', label: 'Sources used', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'exposure-by-customer',
+      title: 'Exposure by customer',
+      intro: 'Who owes us the most.',
+      notes: [
+        {
+          heading: 'Concentration',
+          text: 'One customer above a fifth of the total deserves a talk.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'change-a-credit-limit',
+      title: 'Change a credit limit',
+      intro: 'Raise or lower what a customer may owe.',
+      submit: 'Change it',
+      done: 'The new limit applies.',
+      steps: [
+        {
+          name: 'Limit',
+          schema: {
+            fields: [
+              {
+                name: 'companyConcerned',
+                label: 'Company concerned',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newLimit',
+                label: 'New limit',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 10000000,
+              },
+              {
+                name: 'reasonChange',
+                label: 'Reason for the change',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

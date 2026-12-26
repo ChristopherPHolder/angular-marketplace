@@ -8,16 +8,12 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'content',
       about: 'Where the people who write and publish start their day.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'content/articles',
       label: 'Articles',
       area: 'content',
       about: 'Create, translate and publish what people read and see.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'content/page-builder',
@@ -25,15 +21,12 @@ export const blocks: AreaBlocks = {
       area: 'content',
       about: 'Create, translate and publish what people read and see.',
       uses: ['content/articles'],
-      isAlwaysOn: false,
     },
     {
       name: 'content/pages',
       label: 'Pages',
       area: 'content',
       about: 'Create, translate and publish what people read and see.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'content/emails',
@@ -41,15 +34,12 @@ export const blocks: AreaBlocks = {
       area: 'content',
       about: 'The messages the market sends by email.',
       uses: ['content/media'],
-      isAlwaysOn: false,
     },
     {
       name: 'content/forms',
       label: 'Forms',
       area: 'content',
       about: 'Questions people fill in, and what they answered.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'content/surveys',
@@ -57,15 +47,12 @@ export const blocks: AreaBlocks = {
       area: 'content',
       about: 'Asking people what they think.',
       uses: ['content/forms'],
-      isAlwaysOn: false,
     },
     {
       name: 'content/media',
       label: 'Media',
       area: 'content',
       about: 'Create, translate and publish what people read and see.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'content/social-posts',
@@ -73,15 +60,12 @@ export const blocks: AreaBlocks = {
       area: 'content',
       about: 'What the market says on social networks.',
       uses: ['content/media'],
-      isAlwaysOn: false,
     },
     {
       name: 'content/calendar',
       label: 'Calendar',
       area: 'content',
       about: 'When what gets published.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'content/approvals',
@@ -89,7 +73,6 @@ export const blocks: AreaBlocks = {
       area: 'content',
       about: 'Nothing goes out without a second pair of eyes.',
       uses: ['content/articles'],
-      isAlwaysOn: false,
     },
     {
       name: 'content/translation-desk',
@@ -97,7 +80,6 @@ export const blocks: AreaBlocks = {
       area: 'content',
       about: 'The same text in every language of the market.',
       uses: ['content/articles'],
-      isAlwaysOn: false,
     },
     {
       name: 'content/search-engines',
@@ -105,7 +87,6 @@ export const blocks: AreaBlocks = {
       area: 'content',
       about: 'How the market is found from outside.',
       uses: ['content/articles'],
-      isAlwaysOn: false,
     },
     {
       name: 'content/content-types',
@@ -113,7 +94,6 @@ export const blocks: AreaBlocks = {
       area: 'content',
       about: 'What kinds of content there are, and what each asks for.',
       uses: ['content/forms'],
-      isAlwaysOn: false,
     },
     {
       name: 'content/print',
@@ -121,7 +101,6 @@ export const blocks: AreaBlocks = {
       area: 'content',
       about: 'Catalogues, flyers and labels for paper.',
       uses: ['content/media'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -131,15 +110,13 @@ export const blocks: AreaBlocks = {
       module: 'content/home',
       path: 'content/home',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'content/articles/articles',
       label: 'Articles',
       module: 'content/articles',
-      path: 'content/articles/articles',
+      path: 'content/articles',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/articles/article-editor',
@@ -147,7 +124,6 @@ export const blocks: AreaBlocks = {
       module: 'content/articles',
       path: 'content/articles/article-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'content/articles/compare-versions',
@@ -155,15 +131,13 @@ export const blocks: AreaBlocks = {
       module: 'content/articles',
       path: 'content/articles/compare-versions',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'content/page-builder/content-pages',
       label: 'Content pages',
       module: 'content/page-builder',
-      path: 'content/page-builder/content-pages',
+      path: 'content/page-builder',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/page-builder/page-builder',
@@ -171,7 +145,6 @@ export const blocks: AreaBlocks = {
       module: 'content/page-builder',
       path: 'content/page-builder/page-builder',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'content/page-builder/page-preview',
@@ -179,15 +152,13 @@ export const blocks: AreaBlocks = {
       module: 'content/page-builder',
       path: 'content/page-builder/page-preview',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'content/pages/page',
       label: 'Page',
       module: 'content/pages',
-      path: 'content/pages/page',
+      path: 'content/pages',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'content/emails/email-templates',
@@ -195,7 +166,6 @@ export const blocks: AreaBlocks = {
       module: 'content/emails',
       path: 'content/emails',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/emails/email-editor',
@@ -204,7 +174,6 @@ export const blocks: AreaBlocks = {
       path: 'content/emails/email-editor',
       about: 'message-templates',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'content/emails/test-an-email',
@@ -212,7 +181,6 @@ export const blocks: AreaBlocks = {
       module: 'content/emails',
       path: 'content/emails/test-an-email',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'content/forms/forms',
@@ -220,7 +188,6 @@ export const blocks: AreaBlocks = {
       module: 'content/forms',
       path: 'content/forms',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/forms/form-builder',
@@ -228,7 +195,6 @@ export const blocks: AreaBlocks = {
       module: 'content/forms',
       path: 'content/forms/form-builder',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'content/forms/form-answers',
@@ -236,7 +202,6 @@ export const blocks: AreaBlocks = {
       module: 'content/forms',
       path: 'content/forms/form-answers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/surveys/surveys',
@@ -244,7 +209,6 @@ export const blocks: AreaBlocks = {
       module: 'content/surveys',
       path: 'content/surveys',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/surveys/survey-builder',
@@ -252,7 +216,6 @@ export const blocks: AreaBlocks = {
       module: 'content/surveys',
       path: 'content/surveys/survey-builder',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'content/surveys/survey-results',
@@ -260,15 +223,13 @@ export const blocks: AreaBlocks = {
       module: 'content/surveys',
       path: 'content/surveys/survey-results',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'content/media/media',
       label: 'Media',
       module: 'content/media',
-      path: 'content/media/media',
+      path: 'content/media',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/media/media-details',
@@ -276,7 +237,6 @@ export const blocks: AreaBlocks = {
       module: 'content/media',
       path: 'content/media/media-details',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'content/media/picture-editor',
@@ -284,7 +244,6 @@ export const blocks: AreaBlocks = {
       module: 'content/media',
       path: 'content/media/picture-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'content/media/video-trimmer',
@@ -292,7 +251,6 @@ export const blocks: AreaBlocks = {
       module: 'content/media',
       path: 'content/media/video-trimmer',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'content/social-posts/social-posts',
@@ -300,7 +258,6 @@ export const blocks: AreaBlocks = {
       module: 'content/social-posts',
       path: 'content/social-posts',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/social-posts/write-a-social-post',
@@ -308,7 +265,6 @@ export const blocks: AreaBlocks = {
       module: 'content/social-posts',
       path: 'content/social-posts/write-a-social-post',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'content/calendar/content-calendar',
@@ -316,7 +272,6 @@ export const blocks: AreaBlocks = {
       module: 'content/calendar',
       path: 'content/calendar',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'content/approvals/content-to-approve',
@@ -324,7 +279,6 @@ export const blocks: AreaBlocks = {
       module: 'content/approvals',
       path: 'content/approvals',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/approvals/review-content',
@@ -333,7 +287,6 @@ export const blocks: AreaBlocks = {
       path: 'content/approvals/review-content',
       about: 'articles',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'content/translation-desk/content-to-translate',
@@ -341,7 +294,6 @@ export const blocks: AreaBlocks = {
       module: 'content/translation-desk',
       path: 'content/translation-desk',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/translation-desk/translate-side-by-side',
@@ -350,7 +302,6 @@ export const blocks: AreaBlocks = {
       path: 'content/translation-desk/translate-side-by-side',
       about: 'articles',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'content/translation-desk/glossary',
@@ -358,7 +309,6 @@ export const blocks: AreaBlocks = {
       module: 'content/translation-desk',
       path: 'content/translation-desk/glossary',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/search-engines/search-engine-check',
@@ -366,7 +316,6 @@ export const blocks: AreaBlocks = {
       module: 'content/search-engines',
       path: 'content/search-engines',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'content/search-engines/page-titles',
@@ -374,7 +323,6 @@ export const blocks: AreaBlocks = {
       module: 'content/search-engines',
       path: 'content/search-engines/page-titles',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/search-engines/redirects',
@@ -382,7 +330,6 @@ export const blocks: AreaBlocks = {
       module: 'content/search-engines',
       path: 'content/search-engines/redirects',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/content-types/content-types',
@@ -390,7 +337,6 @@ export const blocks: AreaBlocks = {
       module: 'content/content-types',
       path: 'content/content-types',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/content-types/content-type-editor',
@@ -399,7 +345,6 @@ export const blocks: AreaBlocks = {
       path: 'content/content-types/content-type-editor',
       about: 'forms',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'content/print/print-layouts',
@@ -407,7 +352,6 @@ export const blocks: AreaBlocks = {
       module: 'content/print',
       path: 'content/print',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'content/print/print-editor',
@@ -416,7 +360,6 @@ export const blocks: AreaBlocks = {
       path: 'content/print/print-editor',
       about: 'documents',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -424,54 +367,42 @@ export const blocks: AreaBlocks = {
       name: 'content/home/waiting-for-me',
       label: 'Waiting for me',
       module: 'content/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'content/forms/form-answers-today',
       label: 'Form answers today',
       module: 'content/forms',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'content/media/media-picker',
       label: 'Media picker',
       module: 'content/media',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'content/social-posts/next-posts',
       label: 'Next posts',
       module: 'content/social-posts',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'content/calendar/published-this-week',
       label: 'Published this week',
       module: 'content/calendar',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'content/approvals/content-to-approve',
       label: 'Content to approve',
       module: 'content/approvals',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'content/search-engines/search-engine-score',
       label: 'Search engine score',
       module: 'content/search-engines',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/numbers/score',
     },
   ],
   widgetSettings: {

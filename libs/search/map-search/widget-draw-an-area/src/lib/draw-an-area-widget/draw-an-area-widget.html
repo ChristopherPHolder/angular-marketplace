@@ -1,13 +1,13 @@
-@if (listings.hasValue()) {
-  @if (!listings.value().items.length) {
-    <ds-empty-state
-      [heading]="'There is nothing on the map right now' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listings"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="listings.hasValue() && !listings.value().items.length"
+  empty="There is nothing on the map right now"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the listings"
+  like="picture"
+>
+  <ng-template>
     <div class="beside">
       <ul>
         @for (place of places(); track place.id) {
@@ -29,12 +29,5 @@
         [(selected)]="selected"
       />
     </div>
-  }
-} @else if (listings.error()) {
-  <core-error-message
-    message="We couldn’t load the listings"
-    (retry)="listings.reload()"
-  />
-} @else {
-  <ds-loading-state like="picture" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

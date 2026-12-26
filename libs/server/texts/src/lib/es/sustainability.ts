@@ -5,26 +5,33 @@ export const sustainability: Words = {
   'A buyer forgives wear that was described.':
     'Un comprador perdona el desgaste que estaba descrito.',
   'Accept a traded item': 'Aceptar un artículo canjeado',
+  Bill: 'Factura',
   'Check what arrived and give the credit.':
     'Comprueba lo que ha llegado y abona el saldo.',
   'Circular revenue': 'Ingresos circulares',
   'Condition on arrival': 'Estado a la llegada',
   'Credit offered': 'Saldo ofrecido',
   'Customer name': 'Nombre del cliente',
+  'Data point': 'Dato',
+  Declaration: 'Declaración',
   'Every item is valued': 'Todos los artículos están valorados',
   'Grade honestly': 'Califica con honestidad',
   'Items on their second life': 'Artículos en su segunda vida',
   'Make a trade-in offer': 'Hacer una oferta de canje',
+  Materials: 'Materiales',
   'Money made from goods on their second life.':
     'Dinero ganado con productos en su segunda vida.',
   'Notes on the item': 'Notas sobre el artículo',
   'Nothing was passed on yet': 'Aún no se ha traspasado nada',
   'Nothing was resold': 'No se ha revendido nada',
   'Offer reference': 'Referencia de la oferta',
+  'on the way': 'en camino',
   'Put a price on something a customer wants to give back.':
     'Pon precio a algo que un cliente quiere devolver.',
   'Resale by state': 'Reventa por estado',
+  Retirement: 'Cancelación',
   'The item is taken in.': 'El artículo se ha recibido.',
+  'Trade-in': 'Entrega a cuenta',
   'Trade-in offer': 'Oferta de canje',
   'Trade-in offers': 'Ofertas de canje',
   'Trade-ins and the orders that came of them.':
@@ -98,8 +105,6 @@ export const sustainability: Words = {
   'Evidence link': 'Enlace a las pruebas',
   'Exact wording': 'Redacción exacta',
   'Flagged listings': 'Anuncios marcados',
-  'New certificates show up here by themselves.':
-    'Los certificados nuevos aparecen aquí solos.',
   'No listing is flagged': 'Ningún anuncio marcado',
   'No proof runs out': 'Ninguna prueba caduca',
   'Remove a claim that no longer holds.':
@@ -108,16 +113,12 @@ export const sustainability: Words = {
   'Substantiate a claim': 'Fundamentar una alegación',
   'The claim is taken off.': 'La alegación se ha retirado.',
   'The claim is up for review.': 'La alegación está pendiente de revisión.',
-  'The wording, the evidence and until when it holds.':
-    'La redacción, las pruebas y hasta cuándo son válidas.',
   'Unproven claims': 'Alegaciones sin probar',
   'Vague words': 'Palabras vagas',
   'Which claims lack proof or are running out.':
     'Qué alegaciones carecen de pruebas o están a punto de caducar.',
   'Why it no longer holds': 'Por qué ya no se sostiene',
   'Withdraw a claim': 'Retirar una alegación',
-  'Aim, owner and progress so far.':
-    'Objetivo, responsable y progreso hasta ahora.',
   'Climate goals reached': 'Objetivos climáticos alcanzados',
   'Emissions measured': 'Emisiones medidas',
   'Footprint overview': 'Resumen de la huella',
@@ -127,8 +128,6 @@ export const sustainability: Words = {
   'Measure first': 'Primero mide',
   'Name what you want to reduce, and by when.':
     'Indica qué quieres reducir y para cuándo.',
-  'New goals show up here by themselves.':
-    'Los objetivos nuevos aparecen aquí solos.',
   'Next report date': 'Fecha del próximo informe',
   'No goals are set': 'No hay objetivos fijados',
   'No report is due': 'No hay informes pendientes',
@@ -142,6 +141,7 @@ export const sustainability: Words = {
     'La huella de este año frente al objetivo.',
   'The initiative is on the list.': 'La iniciativa está en la lista.',
   'What helped or hindered': 'Qué ha ayudado o frenado',
+  Withdrawal: 'Retirada',
   'Without a starting figure nobody can show a cut.':
     'Sin una cifra de partida nadie puede demostrar una reducción.',
   'Your update is saved.': 'Tu actualización se ha guardado.',
@@ -172,7 +172,6 @@ export const sustainability: Words = {
     'La opción se ofrece a partir de ahora.',
   'The reward is saved.': 'La recompensa está guardada.',
   'There are no carriers': 'No hay transportistas',
-  'Who sees it and on what conditions.': 'Quién la ve y con qué condiciones.',
   'Against which year': 'Respecto a qué año',
   'An offset does not undo a habit. Reduce, then balance the rest.':
     'Una compensación no anula un hábito. Primero reduce y luego compensa el resto.',
@@ -196,7 +195,6 @@ export const sustainability: Words = {
   'Offset purchases': 'Compras de compensaciones',
   'Offsets bought.': 'Compensaciones compradas.',
   'Order offsets': 'Pedir compensaciones',
-  'Project, amount and certificate.': 'Proyecto, cantidad y certificado.',
   'Retire offsets': 'Retirar compensaciones',
   'Retire them': 'Retirarlas',
   'The order is placed.': 'El pedido está hecho.',
@@ -257,7 +255,6 @@ export const sustainability: Words = {
     'Indica la huella de un artículo y cómo se obtuvo.',
   'Supplier data': 'Datos del proveedor',
   'The footprint is recorded.': 'La huella está registrada.',
-  'Value, method and proof.': 'Valor, método y prueba.',
   'Weight in grams': 'Peso en gramos',
   'Asking suppliers for their figures.': 'Pedir a los proveedores sus cifras.',
   'Assurance state': 'Estado de verificación',

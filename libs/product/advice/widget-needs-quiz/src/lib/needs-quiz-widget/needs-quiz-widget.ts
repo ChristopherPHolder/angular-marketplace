@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { NeedsQuizAnswers } from '../needs-quiz-answers';
 import { NeedsQuizOptions, readNeedsQuizOptions } from '../needs-quiz-options';
@@ -8,27 +8,15 @@ import { NeedsQuizView } from '../needs-quiz-view/needs-quiz-view';
 /** A few questions that say what to look at first. */
 @Component({
   selector: 'product-needs-quiz-widget',
-  imports: [NeedsQuizView, TextPipe],
-  template: `@if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
-    <product-needs-quiz-view
-      [options]="options"
-      [answers]="answers()"
-      [advice]="advice()"
-      (answered)="answers.set($event)"
-    />`,
-  styles: `
-    :host {
-      display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
-    }
-  `,
+  imports: [NeedsQuizView, WidgetFrame],
+  template: `<core-widget-frame [heading]="label ? '' : options.title"
+    ><ng-template>
+      <product-needs-quiz-view
+        [options]="options"
+        [answers]="answers()"
+        [advice]="advice()"
+        (answered)="answers.set($event)" /></ng-template
+  ></core-widget-frame>`,
 })
 export class NeedsQuizWidget {
   private readonly widget = injectWidget<NeedsQuizOptions>();

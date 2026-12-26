@@ -7,7 +7,6 @@ import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Icon } from '@marketplace/design-system/icon';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { Adding } from '@marketplace/interactions/adding-to-the-bag';
 import {
   ShoppableAdOptions,
@@ -24,7 +23,6 @@ import {
     Adding,
     AdsAdLabel,
     Icon,
-    ListingTitlePipe,
     MarketLink,
     MediaImage,
     MoneyPipe,

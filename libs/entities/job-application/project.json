@@ -6,22 +6,6 @@
   "projectType": "library",
   "tags": ["layer:entities", "type:domain"],
   "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/entities/job-application/ng-package.json",
-        "tsConfig": "libs/entities/job-application/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/entities/job-application/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    },
-    "test": {},
-    "test-legacy": {}
+    "test": {}
   }
 }

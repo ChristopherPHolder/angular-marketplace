@@ -1,40 +1,83 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TimeWindowsStore } from '@marketplace/fleet/time-windows/data-access';
 
-/**
- * When buyers can ask for delivery.
- * Only for people with `fleet.time-windows.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** When buyers can ask for delivery. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('fleet/time-windows'),
-      permissionGuard('fleet.time-windows.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Time windows',
-        resolve: { page: pageLayout('fleet/time-windows/time-windows') },
-        loadComponent: async () =>
-          (await import('@marketplace/fleet/time-windows/feature-time-windows'))
-            .TimeWindowsPage,
-      },
-      {
-        path: 'edit-time-windows',
-        title: 'Edit time windows',
-        resolve: { page: pageLayout('fleet/time-windows/edit-time-windows') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fleet/time-windows/feature-edit-time-windows'
-            )
-          ).EditTimeWindowsPage,
-      },
-    ],
+    domain: 'fleet/time-windows',
+    access: 'permission',
+    store: TimeWindowsStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'time-windows',
+      title: 'Time windows',
+      intro: 'The slots buyers can choose, and how many fit in each.',
+      columns: [
+        { name: 'day', label: 'Day', type: 'text' },
+        { name: 'from', label: 'From', type: 'text' },
+        { name: 'until', label: 'Until', type: 'text' },
+        { name: 'deliveries', label: 'Deliveries', type: 'number' },
+        { name: 'open', label: 'Open', type: 'yes' },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'edit-time-windows',
+      title: 'Edit time windows',
+      intro: 'Orders already placed keep their time.',
+      submit: 'Save the times',
+      done: 'Saved. New orders use these times.',
+      steps: [
+        {
+          name: 'Slots',
+          schema: {
+            fields: [
+              {
+                name: 'firstSlotStarts',
+                label: 'First slot starts',
+                type: 'time',
+                required: true,
+              },
+              {
+                name: 'lastSlotEnds',
+                label: 'Last slot ends',
+                type: 'time',
+                required: true,
+              },
+              {
+                name: 'hoursPerSlot',
+                label: 'Hours per slot',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 8,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Limits',
+          schema: {
+            fields: [
+              {
+                name: 'deliveriesPerSlot',
+                label: 'Deliveries per slot',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 100,
+              },
+              {
+                name: 'offerSameDay',
+                label: 'Offer the same day',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

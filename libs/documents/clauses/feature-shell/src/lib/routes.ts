@@ -1,34 +1,67 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ClausesStore } from '@marketplace/documents/clauses/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Wordings that were checked once and can be used again.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Wordings that were checked once and can be used again. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('documents/clauses'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Clauses',
-        resolve: { page: pageLayout('documents/clauses/clauses') },
-        loadComponent: async () =>
-          (await import('@marketplace/documents/clauses/feature-clauses'))
-            .ClausesPage,
-      },
-      {
-        path: 'clause-editor',
-        title: 'Clause editor',
-        resolve: { page: pageLayout('documents/clauses/clause-editor') },
-        loadComponent: async () =>
-          (await import('@marketplace/documents/clauses/feature-clause-editor'))
-            .ClauseEditorPage,
-      },
-    ],
+    domain: 'documents/clauses',
+    access: 'signed-in',
+    store: ClausesStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'clauses',
+      title: 'Clauses',
+      intro: 'Approved wordings for the parts every contract needs.',
+    },
+    {
+      page: 'ask',
+      name: 'clause-editor',
+      title: 'Clause editor',
+      intro: 'One part of a contract, written so anybody understands it.',
+      submit: 'Save the wording',
+      done: 'The wording is saved. A lawyer looks at it before anybody uses it.',
+      steps: [
+        {
+          name: 'Clause',
+          schema: {
+            fields: [
+              { name: 'title', label: 'Title', type: 'text', required: true },
+              {
+                name: 'belongs',
+                label: 'Belongs to',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Payment',
+                  'Delivery',
+                  'Liability',
+                  'Ending',
+                  'Privacy',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Text',
+          schema: {
+            fields: [
+              {
+                name: 'wording',
+                label: 'Wording',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'whenUse', label: 'When to use it', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

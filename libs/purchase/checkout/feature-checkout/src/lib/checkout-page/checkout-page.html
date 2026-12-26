@@ -1,52 +1,69 @@
-<core-page-layout
-  page="purchase/checkout/checkout"
-  [context]="{ orderId: orderId() ?? '' }"
->
+<core-page-layout page="purchase/checkout/checkout">
+  @if (orders().length) {
+    <ng-template coreSlot="main" use="alone">
+      <purchase-checkout-placed [orders]="orders()" />
+    </ng-template>
+  } @else if (isPaidAlready()) {
+    <ng-template coreSlot="main" use="alone">
+      <ds-empty-state icon="check" [heading]="'This is paid already' | text">
+        <p>{{ 'You find it with everything you bought.' | text }}</p>
+        <a dsButton coreMarketLink="orders/history">{{
+          'All your orders' | text
+        }}</a>
+      </ds-empty-state>
+    </ng-template>
+  } @else if (isEmpty()) {
+    <ng-template coreSlot="main" use="alone">
+      <ds-empty-state icon="bag" [heading]="'Your bag is empty' | text">
+        <p>{{ 'What you add waits here until you are ready.' | text }}</p>
+        <a dsButton coreMarketLink="search/results">{{
+          'Have a look around' | text
+        }}</a>
+      </ds-empty-state>
+    </ng-template>
+  }
   <ng-template coreSlot="main">
     <core-page-heading
       heading="Checkout"
       intro="A few short steps, and it is yours."
     />
     @if (offer.hasValue()) {
-      @let agreed = offer.value();
-      <section class="agreed" [attr.aria-label]="'What you agreed on' | text">
-        <ds-image
-          ratio="1"
-          alt=""
-          [src]="listing.hasValue() ? listing.value().pictures[0]?.src : ''"
-        />
-        <p>
-          <strong>{{ agreed.listingName }}</strong>
-          <span>{{
-            'You and {seller} agreed on this price'
-              | text: { seller: agreed.sellerName }
-          }}</span>
-        </p>
-        <p class="price">
-          <strong>{{ amount(agreed) | money }}</strong>
-          @if (amount(agreed).amount < agreed.askingPrice.amount) {
-            <s>{{ agreed.askingPrice | money }}</s>
-          }
-        </p>
-      </section>
-    } @else if (offer.error()) {
-      <core-load-failure [error]="offer.error()" (retry)="offer.reload()" />
+      <ds-alert tone="success">{{
+        'You and {seller} agreed on this price'
+          | text: { seller: offer.value().sellerName }
+      }}</ds-alert>
+    }
+    @if (bid.hasValue()) {
+      <ds-alert tone="success">{{
+        'You won this auction. Pay, and it is yours.' | text
+      }}</ds-alert>
+    }
+    @if (hasProblem()) {
+      <ds-alert tone="warning">
+        {{
+          'Something in your bag is sold out, or there are fewer left than you want.'
+            | text
+        }}
+        <a dsLink coreMarketLink="purchase/bag">{{
+          'Change your bag' | text
+        }}</a>
+      </ds-alert>
     }
   </ng-template>
   <ng-template coreSlot="main" use="last">
-    @if (flow.isDone()) {
-      <core-form-success
-        heading="Thank you. Your order is in, and the seller knows."
-        (again)="flow.startAgain()"
-      >
-        @if (orderedId(); as id) {
-          <a dsButton [coreMarketLink]="'orders/history/order/' + id">{{
-            'See your order' | text
-          }}</a>
-        }
-      </core-form-success>
+    <core-form-flow [flow]="flow" submitLabel="Pay now" (sent)="pay()" />
+  </ng-template>
+  <ng-template coreSlot="summary">
+    @if (offer.error() ?? bid.error() ?? bag.listings.error(); as error) {
+      <core-load-failure [error]="error" (retry)="reload()" />
+    } @else if (lines().length) {
+      <purchase-checkout-lines
+        [lines]="lines()"
+        [isSent]="isSent"
+        (removed)="store.remove($event)"
+      />
     } @else {
-      <core-form-flow [flow]="flow" submitLabel="Pay now" (sent)="send()" />
+      <ds-loading-state like="row" [count]="2" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>

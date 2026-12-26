@@ -9,7 +9,6 @@ export const blocks: AreaBlocks = {
       area: 'advertising',
       about: 'Being seen for money.',
       uses: ['advertising/budgets', 'advertising/creatives'],
-      isAlwaysOn: false,
     },
     {
       name: 'advertising/boosts',
@@ -17,23 +16,18 @@ export const blocks: AreaBlocks = {
       area: 'advertising',
       about: 'A push for one listing.',
       uses: ['advertising/campaigns'],
-      isAlwaysOn: false,
     },
     {
       name: 'advertising/creatives',
       label: 'Creatives',
       area: 'advertising',
       about: 'What an ad looks like.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'advertising/budgets',
       label: 'Budgets',
       area: 'advertising',
       about: 'What ads may cost.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'advertising/reports',
@@ -41,7 +35,6 @@ export const blocks: AreaBlocks = {
       area: 'advertising',
       about: 'Whether ads were worth it.',
       uses: ['advertising/campaigns'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -51,7 +44,6 @@ export const blocks: AreaBlocks = {
       module: 'advertising/campaigns',
       path: 'advertising/campaigns',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'advertising/campaigns/ad-campaign',
@@ -60,7 +52,6 @@ export const blocks: AreaBlocks = {
       path: 'advertising/campaigns/ad-campaign',
       about: 'campaigns',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'advertising/campaigns/create-a-campaign',
@@ -68,7 +59,6 @@ export const blocks: AreaBlocks = {
       module: 'advertising/campaigns',
       path: 'advertising/campaigns/create-a-campaign',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'advertising/boosts/boost-a-listing',
@@ -76,7 +66,6 @@ export const blocks: AreaBlocks = {
       module: 'advertising/boosts',
       path: 'advertising/boosts',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'advertising/creatives/creative-editor',
@@ -84,7 +73,6 @@ export const blocks: AreaBlocks = {
       module: 'advertising/creatives',
       path: 'advertising/creatives',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'advertising/budgets/budgets',
@@ -92,7 +80,6 @@ export const blocks: AreaBlocks = {
       module: 'advertising/budgets',
       path: 'advertising/budgets',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'advertising/reports/ad-report',
@@ -100,7 +87,6 @@ export const blocks: AreaBlocks = {
       module: 'advertising/reports',
       path: 'advertising/reports',
       kind: 'workspace',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -108,45 +94,52 @@ export const blocks: AreaBlocks = {
       name: 'advertising/campaigns/campaign-status',
       label: 'Campaign status',
       module: 'advertising/campaigns',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'advertising/boosts/sponsored-listings',
       label: 'Sponsored listings',
       module: 'advertising/boosts',
       designs: ['in-a-grid', 'carousel', 'one-by-one'],
-      isForStaff: false,
     },
     {
       name: 'advertising/boosts/sponsored-sellers',
       label: 'Sponsored sellers',
       module: 'advertising/boosts',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'advertising/creatives/ad-preview',
       label: 'Ad preview',
       module: 'advertising/creatives',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'advertising/budgets/budget-left',
       label: 'Budget left',
       module: 'advertising/budgets',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'advertising/reports/ad-performance',
       label: 'Ad performance',
       module: 'advertising/reports',
-      designs: [],
-      isForStaff: false,
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'advertising/campaigns/campaign-status': () =>
+      import('@marketplace/advertising/campaigns/widget-campaign-status').then(
+        (m) => m.campaignStatusSettings,
+      ),
+    'advertising/boosts/sponsored-listings': () =>
+      import('@marketplace/advertising/boosts/widget-sponsored-listings').then(
+        (m) => m.sponsoredListingsSettings,
+      ),
+    'advertising/budgets/budget-left': () =>
+      import('@marketplace/advertising/budgets/widget-budget-left').then(
+        (m) => m.budgetLeftSettings,
+      ),
+    'advertising/reports/ad-performance': () =>
+      import('@marketplace/advertising/reports/widget-ad-performance').then(
+        (m) => m.adPerformanceSettings,
+      ),
+  },
 };

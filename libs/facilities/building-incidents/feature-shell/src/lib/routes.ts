@@ -1,86 +1,80 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BuildingIncidentsStore } from '@marketplace/facilities/building-incidents/data-access';
+import { INCIDENT_VIEWS } from '@marketplace/entities/incident/ui';
 
-/**
- * Leaks, fires, break-ins and the like.
- * Only for people with `facilities.building-incidents.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Leaks, fires, break-ins and the like. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('facilities/building-incidents'),
-      permissionGuard('facilities.building-incidents.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Building incidents',
-        resolve: {
-          page: pageLayout('facilities/building-incidents/building-incidents'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/building-incidents/feature-building-incidents'
-            )
-          ).BuildingIncidentsPage,
-      },
-      {
-        path: 'building-incident/:id',
-        title: 'Building incident',
-        resolve: {
-          page: pageLayout('facilities/building-incidents/building-incident'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/building-incidents/feature-building-incident'
-            )
-          ).BuildingIncidentPage,
-      },
-      {
-        path: 'report-an-incident',
-        title: 'Report an incident',
-        resolve: {
-          page: pageLayout('facilities/building-incidents/report-an-incident'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/building-incidents/feature-report-an-incident'
-            )
-          ).ReportAnIncidentPage,
-      },
-      {
-        path: 'incident-trends',
-        title: 'Incident trends',
-        resolve: {
-          page: pageLayout('facilities/building-incidents/incident-trends'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/building-incidents/feature-incident-trends'
-            )
-          ).IncidentTrendsPage,
-      },
-      {
-        path: 'record-a-follow-up',
-        title: 'Record a follow-up',
-        resolve: {
-          page: pageLayout('facilities/building-incidents/record-a-follow-up'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/building-incidents/feature-record-a-follow-up'
-            )
-          ).RecordAFollowUpPage,
-      },
-    ],
+    domain: 'facilities/building-incidents',
+    access: 'permission',
+    store: BuildingIncidentsStore,
+    views: INCIDENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'building-incidents',
+      title: 'Building incidents',
+      intro: 'What happened, newest first.',
+    },
+    {
+      page: 'detail',
+      name: 'building-incident',
+      title: 'Building incident',
+    },
+    {
+      page: 'create',
+      name: 'report-an-incident',
+      title: 'Report an incident',
+      intro: 'Say what happened while the details are clear.',
+      submit: 'Report it',
+      done: 'The incident is logged.',
+    },
+    {
+      page: 'overview',
+      name: 'incident-trends',
+      title: 'Incident trends',
+      intro: 'Where trouble repeats.',
+      notes: [
+        {
+          heading: 'Near misses',
+          text: 'Report the close calls. They are the free warnings.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'record-a-follow-up',
+      title: 'Record a follow-up',
+      intro: 'Note what was done afterwards.',
+      submit: 'Save the follow-up',
+      done: 'Added to the incident.',
+      steps: [
+        {
+          name: 'Follow-up',
+          schema: {
+            fields: [
+              {
+                name: 'incidentTitle',
+                label: 'Incident title',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'actionTaken',
+                label: 'Action taken',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'insurerInformed',
+                label: 'Insurer informed',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

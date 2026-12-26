@@ -1,12 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
 import { fromSearchParams } from '@marketplace/core/search/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   QueryStore,
   suggestionsFor,
@@ -24,29 +21,13 @@ import { SuggestionsWithImages } from '../suggestions-with-images/suggestions-wi
  */
 @Component({
   selector: 'search-suggestions-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    SuggestionsText,
-    SuggestionsWithImages,
-    TextPipe,
-  ],
+  imports: [SuggestionsText, SuggestionsWithImages, WidgetFrame],
   templateUrl: './suggestions-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((categories.hasValue() && !words().length && !categories.value().items.length))`,
-  },
 })
 export class SuggestionsWidget {
   private readonly widget = injectWidget<SuggestionsOptions>();

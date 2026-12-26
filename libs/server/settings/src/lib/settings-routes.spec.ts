@@ -2,10 +2,7 @@
 import { createMarketServer } from '@marketplace/server/testing';
 import { settingsRoutes } from './settings-routes';
 
-const createTestServer = () =>
-  createMarketServer((app) =>
-    app.register(settingsRoutes, { prefix: '/settings' }),
-  );
+const createTestServer = () => createMarketServer(settingsRoutes);
 
 const PAGE = '/api/markets/sneakers/settings/selling/editor/drafts';
 

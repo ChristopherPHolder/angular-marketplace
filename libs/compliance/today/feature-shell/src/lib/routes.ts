@@ -1,32 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TodayStore } from '@marketplace/compliance/today/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * The duties of today.
- * Only for people with `compliance.today.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The duties of today. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('compliance/today'),
-      permissionGuard('compliance.today.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Compliance today',
-        resolve: { page: pageLayout('compliance/today/compliance-today') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/compliance/today/feature-compliance-today'
-            )
-          ).ComplianceTodayPage,
-      },
-    ],
+    domain: 'compliance/today',
+    access: 'permission',
+    store: TodayStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'compliance-today',
+      title: 'Compliance today',
+      intro: 'What is due, what is late, and what was reported.',
+      notes: [
+        {
+          heading: 'If something leaked',
+          text: 'Report a data incident at once. The clock runs from the moment somebody noticed.',
+        },
+      ],
+    },
+  ],
+);

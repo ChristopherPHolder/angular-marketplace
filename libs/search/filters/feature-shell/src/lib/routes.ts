@@ -1,18 +1,23 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { FiltersStore } from '@marketplace/search/filters/data-access';
+import { CATEGORY_VIEWS } from '@marketplace/entities/category/ui';
 
-/**
- * How a search gets narrower.
- * Every market has these pages.
- */
-export const routes: Routes = [
+/** How a search gets narrower. */
+export const routes = pagesOf(
   {
-    path: '',
-    pathMatch: 'full',
-    title: 'All filters',
-    resolve: { page: pageLayout('search/filters/all-filters') },
-    loadComponent: async () =>
-      (await import('@marketplace/search/filters/feature-all-filters'))
-        .AllFiltersPage,
+    domain: 'search/filters',
+    isAlwaysOn: true,
+    store: FiltersStore,
+    views: CATEGORY_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'all-filters',
+      title: 'All filters',
+      intro: 'Everything you can narrow a search down by.',
+      asCards: true,
+    },
+  ],
+);

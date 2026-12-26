@@ -1,143 +1,169 @@
-import '@marketplace/server/open-market';
-import { FastifyPluginAsync, FastifyRequest } from 'fastify';
-import { NewAccount } from '@marketplace/core/authentication/util';
-import { HttpError, nothing } from '@marketplace/server/http';
-import { confirmedFromNow, tooMany } from './front-door';
-import type { DoorOptions } from './session-routes';
+import { Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import {
+  BodyLimit,
+  NotPossible,
+  clientAddress,
+  refusals,
+  textUpTo,
+} from '@marketplace/server/http';
+import {
+  Access,
+  FromVisitor,
+  Sessions,
+  confirmed,
+  whenConfirmed,
+} from '@marketplace/server/session';
+import { Authentication } from './authentication';
+import { FrontDoor, confirmedFromNow, noMatch } from './front-door';
 import {
   SMALL,
   admitted,
-  bodyOf,
   code,
   email,
   newPassword,
   sentCode,
 } from './session-schemas';
-import { requireConfirmed, signedInOnly } from '@marketplace/server/session';
+
+const AccountsApi = HttpApi.make('accounts').add(
+  HttpApiGroup.make('accounts')
+    .add(
+      HttpApiEndpoint.post('register', '/accounts', {
+        payload: Schema.Struct({
+          name: textUpTo(100, 1).check(Schema.isPattern(/\S/)),
+          email,
+          password: newPassword,
+        }),
+        success: sentCode,
+        error: refusals,
+      }),
+      HttpApiEndpoint.post('sendCode', '/codes', {
+        payload: Schema.Struct({ email }),
+        success: sentCode,
+        error: refusals,
+      }),
+      HttpApiEndpoint.post('redeemCode', '/codes/redemption', {
+        payload: Schema.Struct({ email, code }),
+        success: admitted,
+        error: refusals,
+      }),
+      HttpApiEndpoint.put('changePassword', '/password', {
+        payload: Schema.Struct({ password: newPassword }),
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }).annotate(Access, whenConfirmed),
+    )
+    .annotateEndpoints(BodyLimit, SMALL)
+    .prefix('/api/session')
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  AccountsApi,
+  'accounts',
+  Effect.fnUntraced(function* (all) {
+    const door = yield* FrontDoor;
+    const sessions = yield* Sessions;
+    const authentication = yield* Authentication;
+
+    const accountsOf = Effect.fnUntraced(function* (
+      market: string | undefined,
+    ) {
+      const { accounts } = yield* authentication.sourceOf(market);
+      if (!accounts) {
+        return yield* new NotPossible({
+          message: 'Accounts are opened elsewhere',
+        });
+      }
+      return accounts;
+    });
+
+    /** Every code is an e-mail to somebody who may not have asked for it. */
+    const countCode = Effect.fnUntraced(function* (address: string) {
+      const mailbox = `mail:${address}`;
+      const client = yield* clientAddress;
+      yield* door.guesses.check(mailbox);
+      yield* door.perAddress.check(client);
+      yield* door.guesses.count(mailbox);
+      yield* door.perAddress.count(client);
+    });
+
+    return all
+      .handle(
+        'register',
+        Effect.fnUntraced(function* ({ payload }) {
+          const address = normal(payload.email);
+          yield* countCode(address);
+          const accounts = yield* accountsOf(
+            (yield* authentication.market)?.name,
+          );
+          yield* accounts.register({
+            name: payload.name.trim(),
+            email: address,
+            password: payload.password,
+          });
+          return { code: yield* accounts.sendCode(address) };
+        }),
+      )
+      .handle(
+        'sendCode',
+        Effect.fnUntraced(function* ({ payload }) {
+          const address = normal(payload.email);
+          yield* countCode(address);
+          const accounts = yield* accountsOf(
+            (yield* authentication.market)?.name,
+          );
+          return { code: yield* accounts.sendCode(address) };
+        }),
+      )
+      .handle(
+        'redeemCode',
+        Effect.fnUntraced(function* ({ payload }) {
+          const address = normal(payload.email);
+          const guess = `mail-code:${address}`;
+          yield* door.guesses.check(guess);
+          const market = (yield* authentication.market)?.name;
+          const accounts = yield* accountsOf(market);
+          const person = yield* accounts.redeemCode(
+            address,
+            payload.code.replaceAll(/\s/g, ''),
+          );
+          yield* door.guard(guess, Effect.succeed(person !== undefined));
+          if (!person) return yield* noMatch();
+          // Who reads their mail may also choose a new password.
+          return yield* door.admit(person, market, {
+            confirmedUntil: yield* confirmedFromNow,
+          });
+        }),
+      )
+      .handle(
+        'changePassword',
+        Effect.fnUntraced(function* ({ payload }) {
+          const { session } = yield* confirmed;
+          const { person, signedInAt } = session;
+          const accounts = yield* accountsOf(signedInAt);
+          yield* accounts.changePassword(person.id, payload.password);
+          // Whoever knew the old one is out.
+          for (const { id } of yield* sessions.ofTheSamePerson(session)) {
+            if (id !== session.id) yield* sessions.close(id);
+          }
+        }),
+      );
+  }),
+);
 
 /**
  * Opening an account and getting back into one. None of the answers says
  * whether an address has an account here.
  */
-export const accountRoutes: FastifyPluginAsync<DoorOptions> = async (
-  app,
-  { door, authentication },
-) => {
-  const marketOf = ({ currentMarket }: FastifyRequest) =>
-    currentMarket?.configuration.market;
-
-  const accountsOf = (market: string | undefined) => {
-    const { accounts } = authentication(market);
-    if (!accounts) throw new HttpError(405, 'Accounts are opened elsewhere');
-    return accounts;
-  };
-
-  /** Every code is an e-mail to somebody who may not have asked for it. */
-  const countCode = (request: FastifyRequest, address: string) => {
-    const mailbox = `mail:${address}`;
-    if (door.guesses.isBlocked(mailbox)) throw tooMany();
-    if (door.perAddress.isBlocked(request.ip)) throw tooMany();
-    door.guesses.count(mailbox);
-    door.perAddress.count(request.ip);
-  };
-
-  app.post<{ Body: NewAccount }>(
-    '/accounts',
-    {
-      bodyLimit: SMALL,
-      schema: {
-        body: bodyOf({
-          name: {
-            type: 'string',
-            minLength: 1,
-            maxLength: 100,
-            pattern: '\\S',
-          },
-          email,
-          password: newPassword,
-        }),
-        response: { 202: sentCode },
-      },
-    },
-    async (request, reply) => {
-      const address = normal(request.body.email);
-      countCode(request, address);
-      const accounts = accountsOf(marketOf(request));
-      await accounts.register({
-        name: request.body.name.trim(),
-        email: address,
-        password: request.body.password,
-      });
-      reply.code(202);
-      return { code: await accounts.sendCode(address) };
-    },
-  );
-
-  app.post<{ Body: { email: string } }>(
-    '/codes',
-    {
-      bodyLimit: SMALL,
-      schema: { body: bodyOf({ email }), response: { 202: sentCode } },
-    },
-    async (request, reply) => {
-      const address = normal(request.body.email);
-      countCode(request, address);
-      reply.code(202);
-      return {
-        code: await accountsOf(marketOf(request)).sendCode(address),
-      };
-    },
-  );
-
-  app.post<{ Body: { email: string; code: string } }>(
-    '/codes/redemption',
-    {
-      bodyLimit: SMALL,
-      schema: { body: bodyOf({ email, code }), response: admitted },
-    },
-    async (request, reply) => {
-      const address = normal(request.body.email);
-      const guess = `mail-code:${address}`;
-      if (door.guesses.isBlocked(guess)) throw tooMany();
-      const market = marketOf(request);
-      const person = await accountsOf(market).redeemCode(
-        address,
-        request.body.code.replaceAll(/\s/g, ''),
-      );
-      door.guard(guess, () => person !== undefined);
-      if (!person) throw new HttpError(422, "That doesn't match");
-      // Who reads their mail may also choose a new password.
-      return door.admit(request, reply, person, market, {
-        confirmedUntil: confirmedFromNow(),
-      });
-    },
-  );
-
-  app.put<{ Body: { password: string } }>(
-    '/password',
-    {
-      onRequest: signedInOnly,
-      bodyLimit: SMALL,
-      schema: {
-        body: bodyOf({ password: newPassword }),
-        response: { 204: nothing },
-      },
-    },
-    async (request, reply) => {
-      const { session } = requireConfirmed(request.visitor);
-      const { person, signedInAt } = session;
-      await accountsOf(signedInAt).changePassword(
-        person.id,
-        request.body.password,
-      );
-      // Whoever knew the old one is out.
-      door.sessions
-        .ofTheSamePerson(session)
-        .filter(({ id }) => id !== session.id)
-        .forEach((other) => door.end(other));
-      reply.code(204);
-    },
-  );
-};
+export const accountRoutes = HttpApiBuilder.layer(AccountsApi).pipe(
+  Layer.provide(handlers),
+);
 
 const normal = (address: string) => address.trim().toLowerCase();

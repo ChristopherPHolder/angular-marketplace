@@ -6,7 +6,7 @@
       <a
         class="thing"
         [coreMarketLink]="'listing/details/' + one.id"
-        [attr.aria-label]="one | listingTitle"
+        [attr.aria-label]="one.title"
       >
         @if (picture.turntable) {
           <core-media-turntable
@@ -19,6 +19,7 @@
         } @else {
           <core-media-image
             bare
+            priority
             [picture]="picture"
             [sizes]="{ phone: '100vw', desktop: '50vw' }"
           />

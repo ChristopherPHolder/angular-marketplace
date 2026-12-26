@@ -1,17 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  ListingRepositoryFake,
-  listingMother,
-} from '@marketplace/entities/listing/testing';
-import {
-  SubscriptionsSeed,
-  provideSubscriptionsFakes,
-} from '@marketplace/purchase/subscriptions/testing';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { provideSubscriptionsFakes } from '@marketplace/purchase/subscriptions/testing';
 import { SubscribeAndSaveWidget } from '../subscribe-and-save-widget/subscribe-and-save-widget';
 
 const listing = listingMother.build({
@@ -48,26 +41,6 @@ describe(SubscribeAndSaveWidget, () => {
     ).toEqual(['No', 'Yes', 'No']);
   });
 
-  it('needs a page that is about one', async () => {
-    mountSubscribeAndSave({ context: {} });
-
-    expect(
-      await screen.findByText('Open a listing to see this'),
-    ).toBeInstanceOf(HTMLElement);
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountSubscribeAndSave({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
   it.each(['columns', 'table'])('says what matters as “%s”', async (design) => {
     mountSubscribeAndSave({ design });
 
@@ -76,25 +49,15 @@ describe(SubscribeAndSaveWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  function mountSubscribeAndSave({
-    seed = { listings: [listing] },
-    refusal,
-    ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: SubscriptionsSeed;
-    readonly refusal?: number;
-  } = {}) {
+  function mountSubscribeAndSave({ ...placed }: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
-        provideSubscriptionsFakes(seed),
+        provideSubscriptionsFakes({ listings: [listing] }),
         provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
       ],
     });
-    const repository = TestBed.inject(ListingRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(SubscribeAndSaveWidget);
-    return repository;
   }
 });

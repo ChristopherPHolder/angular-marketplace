@@ -1,18 +1,11 @@
 import { Component, computed, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
-import { LoadingState } from '@marketplace/design-system/skeleton';
-import {
-  ListingLabel,
-  ListingTitlePipe,
-} from '@marketplace/entities/listing/ui';
-import {
-  SELLER_KIND_OPTIONS,
-  sellerOption,
-} from '@marketplace/entities/seller/model';
+import { LISTING_KIND } from '@marketplace/entities/listing/model';
+import { SELLER_KIND_OPTIONS } from '@marketplace/entities/seller/model';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import {
   ListingHeadingOptions,
@@ -25,16 +18,7 @@ import {
  */
 @Component({
   selector: 'listing-listing-heading-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    Icon,
-    ListingLabel,
-    ListingTitlePipe,
-    LoadingState,
-    NumberPipe,
-    TextPipe,
-  ],
+  imports: [Icon, KindLabel, NumberPipe, TextPipe, WidgetFrame],
   templateUrl: './listing-heading-widget.html',
   styleUrl: './listing-heading-widget.scss',
   host: { '[class]': 'design' },
@@ -42,6 +26,7 @@ import {
 export class ListingHeadingWidget {
   private readonly widget = injectWidget<ListingHeadingOptions>();
   private readonly store = inject(DetailsStore);
+  protected readonly listingKind = LISTING_KIND;
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'plain';
   protected readonly options = readListingHeadingOptions(this.widget.options);
@@ -53,6 +38,7 @@ export class ListingHeadingWidget {
   );
   protected readonly account = computed(() => {
     const seller = this.seller.hasValue() ? this.seller.value() : undefined;
-    return seller && sellerOption(SELLER_KIND_OPTIONS, seller.kind).label;
+    return SELLER_KIND_OPTIONS.find(({ value }) => value === seller?.kind)
+      ?.label;
   });
 }

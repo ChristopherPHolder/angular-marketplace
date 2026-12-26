@@ -1,0 +1,17 @@
+<records-frame
+  like="bar"
+  [feed]="feed"
+  [options]="options"
+  [headless]="!!label"
+>
+  <ng-template>
+    <core-goal
+      [label]="options.title | text"
+      [value]="value()"
+      [target]="target()"
+      [unit]="unit()"
+      [reached]="options.reached"
+      [open]="options.open"
+    />
+  </ng-template>
+</records-frame>

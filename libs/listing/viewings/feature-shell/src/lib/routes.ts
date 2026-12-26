@@ -1,36 +1,28 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ViewingsStore } from '@marketplace/listing/viewings/data-access';
+import { BOOKING_VIEWS } from '@marketplace/entities/booking/ui';
 
-/**
- * Seeing it before buying it.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('listing/viewings')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Book a viewing',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('listing/viewings/book-a-viewing') },
-        loadComponent: async () =>
-          (await import('@marketplace/listing/viewings/feature-book-a-viewing'))
-            .BookAViewingPage,
-      },
-      {
-        path: 'viewing/:id',
-        title: 'Viewing',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('listing/viewings/viewing') },
-        loadComponent: async () =>
-          (await import('@marketplace/listing/viewings/feature-viewing'))
-            .ViewingPage,
-      },
-    ],
-  },
-];
+/** Seeing it before buying it. */
+export const routes = pagesOf(
+  { domain: 'listing/viewings', store: ViewingsStore, views: BOOKING_VIEWS },
+  [
+    {
+      page: 'create',
+      name: 'book-a-viewing',
+      title: 'Book a viewing',
+      intro: 'Pick a time that suits you both.',
+      submit: 'Ask for this time',
+      done: 'The seller has your request. We tell you once it is confirmed.',
+      signedIn: true,
+      about: 'listing',
+    },
+    {
+      page: 'detail',
+      name: 'viewing',
+      title: 'Viewing',
+      signedIn: true,
+      related: { views: LISTING_VIEWS, all: 'listings' },
+    },
+  ],
+);

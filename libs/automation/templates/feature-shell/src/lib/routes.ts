@@ -1,45 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TemplatesStore } from '@marketplace/automation/templates/data-access';
+import { WORKFLOW_VIEWS } from '@marketplace/entities/workflow/ui';
 
-/**
- * Workflows ready to copy.
- * Only for people with `automation.templates.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Workflows ready to copy. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('automation/templates'),
-      permissionGuard('automation.templates.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Workflow templates',
-        resolve: {
-          page: pageLayout('automation/templates/workflow-templates'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/automation/templates/feature-workflow-templates'
-            )
-          ).WorkflowTemplatesPage,
-      },
-      {
-        path: 'workflow-template/:id',
-        title: 'Workflow template',
-        resolve: { page: pageLayout('automation/templates/workflow-template') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/automation/templates/feature-workflow-template'
-            )
-          ).WorkflowTemplatePage,
-      },
-    ],
+    domain: 'automation/templates',
+    access: 'permission',
+    store: TemplatesStore,
+    views: WORKFLOW_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'workflow-templates',
+      title: 'Workflow templates',
+      intro: 'Good starting points, for the jobs that come up every week.',
+    },
+    {
+      page: 'detail',
+      name: 'workflow-template',
+      title: 'Workflow template',
+    },
+  ],
+);

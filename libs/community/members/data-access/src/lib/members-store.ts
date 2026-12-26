@@ -1,64 +1,15 @@
-import {
-  ResourceRef,
-  Service,
-  Signal,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
+import { Service, inject } from '@angular/core';
+import { KindStore } from '@marketplace/core/kinds/data-access';
+import { User, UserDraft } from '@marketplace/entities/user/model';
 import {
   UserLoader,
   UserRepository,
 } from '@marketplace/entities/user/data-access';
-import { User, UserDraft } from '@marketplace/entities/user/model';
 
 /** The people of a market. */
 @Service()
-export class MembersStore {
-  private readonly usersLoader = inject(UserLoader);
-  private readonly repository = inject(UserRepository);
-  private readonly version = signal(0);
-
-  /** People, a page at a time. Loads again when something changed here, and nothing while there is no request. */
-  list(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<User> | undefined> {
-    const found = this.usersLoader.list(request);
-    return reloadOn(found, this.version);
-  }
-
-  one(id: () => string | undefined): ResourceRef<User | undefined> {
-    return this.usersLoader.one(id);
-  }
-
-  /** How many there are, such as `count({ status: 'active' })`. */
-  count(
-    filters: Readonly<Record<string, string>> = {},
-  ): Signal<number | undefined> {
-    const page = this.list(() => ({ filters, pageSize: 1 }));
-    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
-  }
-
-  async invite(draft: UserDraft): Promise<User> {
-    const user = await this.repository.create(draft);
-    this.refresh();
-    return user;
-  }
-
-  async change(id: string, changes: Partial<UserDraft>): Promise<User> {
-    const user = await this.repository.change(id, changes);
-    this.refresh();
-    return user;
-  }
-
-  async remove(ids: Iterable<string>): Promise<void> {
-    await Promise.all([...ids].map((id) => this.repository.remove(id)));
-    this.refresh();
-  }
-
-  /** Lists that are open load again. */
-  refresh(): void {
-    this.version.update((version) => version + 1);
-  }
+export class MembersStore extends KindStore<User, UserDraft> {
+  protected readonly domain = 'community/members';
+  protected readonly loader = inject(UserLoader);
+  protected readonly repository = inject(UserRepository);
 }

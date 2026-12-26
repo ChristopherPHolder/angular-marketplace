@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   PartnerChat,
   PartnerChatInput,
   fromOwnId,
-  ourWord,
   toOwnId,
   fromMillis,
   toMillis,

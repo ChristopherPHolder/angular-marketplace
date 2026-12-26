@@ -1,0 +1,56 @@
+# content
+
+One library with these parts. Import each by its own path, such as `@marketplace/content/approvals/data-access`.
+
+- `approvals/data-access`: Create, translate and publish what people read and see (approvals). Loads, keeps and changes it.
+- `approvals/feature-shell`: Create, translate and publish what people read and see (approvals). The routes.
+- `articles/data-access`: Create, translate and publish what people read and see (articles). Loads, keeps and changes it.
+- `articles/feature-article-editor`: Create, translate and publish what people read and see (articles). The "article editor" page.
+- `articles/feature-articles`: Create, translate and publish what people read and see (articles). The "articles" page.
+- `articles/feature-compare-versions`: Create, translate and publish what people read and see (articles). The "compare versions" page.
+- `articles/feature-shell`: Create, translate and publish what people read and see (articles). The routes.
+- `articles/testing`: Create, translate and publish what people read and see (articles). Fakes and sample data for tests.
+- `articles/ui`: Create, translate and publish what people read and see (articles). How it looks.
+- `articles/util`: Create, translate and publish what people read and see (articles). Types and plain functions.
+- `calendar/data-access`: Create, translate and publish what people read and see (calendar). Loads, keeps and changes it.
+- `calendar/feature-shell`: Create, translate and publish what people read and see (calendar). The routes.
+- `content-types/data-access`: Create, translate and publish what people read and see (content types). Loads, keeps and changes it.
+- `content-types/feature-shell`: Create, translate and publish what people read and see (content types). The routes.
+- `emails/data-access`: Create, translate and publish what people read and see (emails). Loads, keeps and changes it.
+- `emails/feature-shell`: Create, translate and publish what people read and see (emails). The routes.
+- `forms/data-access`: Create, translate and publish what people read and see (forms). Loads, keeps and changes it.
+- `forms/feature-shell`: Create, translate and publish what people read and see (forms). The routes.
+- `home/data-access`: Create, translate and publish what people read and see (home). Loads, keeps and changes it.
+- `home/feature-shell`: Create, translate and publish what people read and see (home). The routes.
+- `media/data-access`: Create, translate and publish what people read and see (media). Loads, keeps and changes it.
+- `media/feature-media`: Create, translate and publish what people read and see (media). The "media" page.
+- `media/feature-media-details`: Create, translate and publish what people read and see (media). The "media details" page.
+- `media/feature-picture-editor`: Create, translate and publish what people read and see (media). The "picture editor" page.
+- `media/feature-shell`: Create, translate and publish what people read and see (media). The routes.
+- `media/feature-video-trimmer`: Create, translate and publish what people read and see (media). The "video trimmer" page.
+- `media/testing`: Create, translate and publish what people read and see (media). Fakes and sample data for tests.
+- `media/ui`: Create, translate and publish what people read and see (media). How it looks.
+- `media/util`: Create, translate and publish what people read and see (media). Types and plain functions.
+- `media/widget-media-picker`: Create, translate and publish what people read and see (media). The "media picker" widget.
+- `page-builder/data-access`: Create, translate and publish what people read and see (page builder). Loads, keeps and changes it.
+- `page-builder/feature-content-pages`: Create, translate and publish what people read and see (page builder). The "content pages" page.
+- `page-builder/feature-page-builder`: Create, translate and publish what people read and see (page builder). The "page builder" page.
+- `page-builder/feature-page-preview`: Create, translate and publish what people read and see (page builder). The "page preview" page.
+- `page-builder/feature-shell`: Create, translate and publish what people read and see (page builder). The routes.
+- `page-builder/testing`: Create, translate and publish what people read and see (page builder). Fakes and sample data for tests.
+- `page-builder/ui`: Create, translate and publish what people read and see (page builder). How it looks.
+- `page-builder/util`: Create, translate and publish what people read and see (page builder). Types and plain functions.
+- `pages/data-access`: Create, translate and publish what people read and see (pages). Loads, keeps and changes it.
+- `pages/feature-page`: Create, translate and publish what people read and see (pages). The "page" page.
+- `pages/feature-shell`: Create, translate and publish what people read and see (pages). The routes.
+- `print/data-access`: Create, translate and publish what people read and see (print). Loads, keeps and changes it.
+- `print/feature-shell`: Create, translate and publish what people read and see (print). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `search-engines/data-access`: Create, translate and publish what people read and see (search engines). Loads, keeps and changes it.
+- `search-engines/feature-shell`: Create, translate and publish what people read and see (search engines). The routes.
+- `social-posts/data-access`: Create, translate and publish what people read and see (social posts). Loads, keeps and changes it.
+- `social-posts/feature-shell`: Create, translate and publish what people read and see (social posts). The routes.
+- `surveys/data-access`: Create, translate and publish what people read and see (surveys). Loads, keeps and changes it.
+- `surveys/feature-shell`: Create, translate and publish what people read and see (surveys). The routes.
+- `translation-desk/data-access`: Create, translate and publish what people read and see (translation desk). Loads, keeps and changes it.
+- `translation-desk/feature-shell`: Create, translate and publish what people read and see (translation desk). The routes.

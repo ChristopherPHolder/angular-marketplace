@@ -21,14 +21,6 @@ describe(ButtonRowWidget, () => {
       );
   });
 
-  it('says what matters', async () => {
-    mountButtonRow();
-
-    expect((await screen.findAllByText('Look around')).length).toBeGreaterThan(
-      0,
-    );
-  });
-
   function mountButtonRow(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [

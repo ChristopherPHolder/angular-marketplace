@@ -6,6 +6,7 @@ import {
 } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Input } from '@marketplace/design-system/input';
+import { readRange } from '@marketplace/fields/shared';
 
 /** Beside the search results. People know how old or how many they are, not a range: it finds where that fits. */
 @Component({
@@ -43,13 +44,4 @@ export class NumberRangeFilter {
   protected search(own: string): void {
     this.valueChange.emit(own ? { max: Number(own) } : undefined);
   }
-}
-
-/** Filters come from an address, where anybody can write anything. */
-function readRange(value: unknown): RangeFilter {
-  const { min, max } = Object(value) as Record<string, unknown>;
-  return {
-    min: typeof min === 'number' ? min : undefined,
-    max: typeof max === 'number' ? max : undefined,
-  };
 }

@@ -1,7 +1,7 @@
 /** What a market can choose about this widget. */
 export interface ResultGridOptions {
   /**
-   * `with-facts` also says who sells it and has buttons to save and compare it.
+   * `with-facts` also says who sells it.
    * `with-chips` has a chip for every fact, and shows more of it right here.
    */
   readonly card: 'small' | 'with-facts' | 'with-chips';

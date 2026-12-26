@@ -1,10 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { numberIn } from '@marketplace/core/catalog/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { PricingStore } from '@marketplace/listing/pricing/data-access';
 import { PriceRatingDial } from '../price-rating-dial/price-rating-dial';
 import {
@@ -23,29 +20,13 @@ const TONES = ['success', 'warning', 'danger'] as const;
 /** How the price compares to others like it. */
 @Component({
   selector: 'listing-price-rating-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    PriceRatingDial,
-    PriceRatingSteps,
-    TextPipe,
-  ],
+  imports: [PriceRatingDial, PriceRatingSteps, WidgetFrame],
   templateUrl: './price-rating-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !standing()))`,
-  },
 })
 export class PriceRatingWidget {
   private readonly widget = injectWidget<PriceRatingOptions>();

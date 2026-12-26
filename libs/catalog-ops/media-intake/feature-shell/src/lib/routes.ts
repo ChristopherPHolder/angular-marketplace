@@ -1,82 +1,85 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { MediaIntakeStore } from '@marketplace/catalog-ops/media-intake/data-access';
+import { MEDIA_ASSET_VIEWS } from '@marketplace/entities/media-asset/ui';
 
-/**
- * Pictures coming in for products.
- * Only for people with `catalog-ops.media-intake.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Pictures coming in for products. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('catalog-ops/media-intake'),
-      permissionGuard('catalog-ops.media-intake.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Image batches',
-        resolve: { page: pageLayout('catalog-ops/media-intake/image-batches') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/media-intake/feature-image-batches'
-            )
-          ).ImageBatchesPage,
-      },
-      {
-        path: 'image-review/:id',
-        title: 'Image review',
-        resolve: { page: pageLayout('catalog-ops/media-intake/image-review') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/media-intake/feature-image-review'
-            )
-          ).ImageReviewPage,
-      },
-      {
-        path: 'upload-product-images',
-        title: 'Upload product images',
-        resolve: {
-          page: pageLayout('catalog-ops/media-intake/upload-product-images'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/media-intake/feature-upload-product-images'
-            )
-          ).UploadProductImagesPage,
-      },
-      {
-        path: 'image-coverage',
-        title: 'Image coverage',
-        resolve: {
-          page: pageLayout('catalog-ops/media-intake/image-coverage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/media-intake/feature-image-coverage'
-            )
-          ).ImageCoveragePage,
-      },
-      {
-        path: 'crop-and-tag-images',
-        title: 'Crop and tag images',
-        resolve: {
-          page: pageLayout('catalog-ops/media-intake/crop-and-tag-images'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/catalog-ops/media-intake/feature-crop-and-tag-images'
-            )
-          ).CropAndTagImagesPage,
-      },
-    ],
+    domain: 'catalog-ops/media-intake',
+    access: 'permission',
+    store: MediaIntakeStore,
+    views: MEDIA_ASSET_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'image-batches',
+      title: 'Image batches',
+      intro: 'Images received and their processing state.',
+    },
+    {
+      page: 'detail',
+      name: 'image-review',
+      title: 'Image review',
+    },
+    {
+      page: 'create',
+      name: 'upload-product-images',
+      title: 'Upload product images',
+      intro: 'Add pictures to products.',
+      submit: 'Upload',
+      done: 'Uploaded. Processing has started.',
+    },
+    {
+      page: 'overview',
+      name: 'image-coverage',
+      title: 'Image coverage',
+      intro: 'Products without enough pictures.',
+      views: ITEM_VIEWS,
+      all: 'items',
+      notes: [
+        {
+          heading: 'Plain background',
+          text: 'Clean pictures sell and pass checks more often.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'crop-and-tag-images',
+      title: 'Crop and tag images',
+      intro: 'Trim and label pictures in one step.',
+      submit: 'Apply',
+      done: 'The images are being updated.',
+      steps: [
+        {
+          name: 'Edit',
+          schema: {
+            fields: [
+              {
+                name: 'folderBatch',
+                label: 'Folder or batch',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'crop',
+                label: 'Crop',
+                type: 'choice',
+                options: toOptions(['Square', 'Portrait', 'Keep']),
+              },
+              { name: 'tags', label: 'Tags', type: 'text' },
+              {
+                name: 'removeBackground',
+                label: 'Remove background',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { FileSizePipe } from '@marketplace/fields/shared';
 import { FileValue, readFile } from '../file';
 import { FileFormatPipe } from '../file-format-pipe';
-import { FileSizePipe } from '../file-size-pipe';
 
 /** File next to other listings. */
 @Component({

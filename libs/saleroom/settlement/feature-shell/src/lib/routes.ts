@@ -1,43 +1,35 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SettlementStore } from '@marketplace/saleroom/settlement/data-access';
+import { LOT_VIEWS } from '@marketplace/entities/lot/ui';
 
-/**
- * After the hammer.
- * Only for people with `saleroom.settlement.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** After the hammer. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('saleroom/settlement'),
-      permissionGuard('saleroom.settlement.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Sale results',
-        resolve: { page: pageLayout('saleroom/settlement/sale-results') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/saleroom/settlement/feature-sale-results'
-            )
-          ).SaleResultsPage,
-      },
-      {
-        path: 'settle-a-lot/:id',
-        title: 'Settle a lot',
-        resolve: { page: pageLayout('saleroom/settlement/settle-a-lot') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/saleroom/settlement/feature-settle-a-lot'
-            )
-          ).SettleALotPage,
-      },
-    ],
+    domain: 'saleroom/settlement',
+    access: 'permission',
+    store: SettlementStore,
+    views: LOT_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'sale-results',
+      title: 'Sale results',
+      intro: 'What sold, for how much, and what still has to be paid.',
+      notes: [
+        {
+          heading: 'Paying out',
+          text: 'Consignors get their money after the buyer has paid.',
+        },
+      ],
+    },
+    {
+      page: 'change',
+      name: 'settle-a-lot',
+      title: 'Settle a lot',
+      intro: 'Put down what it brought.',
+      submit: 'Save the result',
+      done: 'The lot is settled.',
+    },
+  ],
+);

@@ -1,56 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ConsignmentsStore } from '@marketplace/saleroom/consignments/data-access';
+import { CONSIGNMENT_VIEWS } from '@marketplace/entities/consignment/ui';
 
-/**
- * Things people bring to be sold.
- * Only for people with `saleroom.consignments.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Things people bring to be sold. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('saleroom/consignments'),
-      permissionGuard('saleroom.consignments.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Consignments',
-        resolve: { page: pageLayout('saleroom/consignments/consignments') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/saleroom/consignments/feature-consignments'
-            )
-          ).ConsignmentsPage,
-      },
-      {
-        path: 'consignment/:id',
-        title: 'Consignment',
-        resolve: { page: pageLayout('saleroom/consignments/consignment') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/saleroom/consignments/feature-consignment'
-            )
-          ).ConsignmentPage,
-      },
-      {
-        path: 'take-in-a-consignment',
-        title: 'Take in a consignment',
-        resolve: {
-          page: pageLayout('saleroom/consignments/take-in-a-consignment'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/saleroom/consignments/feature-take-in-a-consignment'
-            )
-          ).TakeInAConsignmentPage,
-      },
-    ],
+    domain: 'saleroom/consignments',
+    access: 'permission',
+    store: ConsignmentsStore,
+    views: CONSIGNMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'consignments',
+      title: 'Consignments',
+      intro: 'What was offered, and what still waits for an answer.',
+    },
+    {
+      page: 'detail',
+      name: 'consignment',
+      title: 'Consignment',
+    },
+    {
+      page: 'create',
+      name: 'take-in-a-consignment',
+      title: 'Take in a consignment',
+      intro: 'What it is, what it may bring, and our share.',
+      submit: 'Take it in',
+      done: 'It is registered. The owner gets an answer soon.',
+    },
+  ],
+);

@@ -1,84 +1,131 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { REWARD_VIEWS } from '@marketplace/entities/reward/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PartnerRewardsStore } from '@marketplace/rewards/partner-rewards/data-access';
+import { PARTNER_VIEWS } from '@marketplace/entities/partner/ui';
 
-/**
- * Other firms where points count too.
- * Only for people with `rewards.partner-rewards.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Other firms where points count too. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('rewards/partner-rewards'),
-      permissionGuard('rewards.partner-rewards.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Reward partners',
-        resolve: {
-          page: pageLayout('rewards/partner-rewards/reward-partners'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rewards/partner-rewards/feature-reward-partners'
-            )
-          ).RewardPartnersPage,
-      },
-      {
-        path: 'reward-partner/:id',
-        title: 'Reward partner',
-        resolve: { page: pageLayout('rewards/partner-rewards/reward-partner') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rewards/partner-rewards/feature-reward-partner'
-            )
-          ).RewardPartnerPage,
-      },
-      {
-        path: 'add-a-reward-partner',
-        title: 'Add a reward partner',
-        resolve: {
-          page: pageLayout('rewards/partner-rewards/add-a-reward-partner'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rewards/partner-rewards/feature-add-a-reward-partner'
-            )
-          ).AddARewardPartnerPage,
-      },
-      {
-        path: 'partner-exchange',
-        title: 'Partner exchange',
-        resolve: {
-          page: pageLayout('rewards/partner-rewards/partner-exchange'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rewards/partner-rewards/feature-partner-exchange'
-            )
-          ).PartnerExchangePage,
-      },
-      {
-        path: 'settle-with-a-partner',
-        title: 'Settle with a partner',
-        resolve: {
-          page: pageLayout('rewards/partner-rewards/settle-with-a-partner'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rewards/partner-rewards/feature-settle-with-a-partner'
-            )
-          ).SettleWithAPartnerPage,
-      },
-    ],
+    domain: 'rewards/partner-rewards',
+    access: 'permission',
+    store: PartnerRewardsStore,
+    views: PARTNER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'reward-partners',
+      title: 'Reward partners',
+      intro: 'Who accepts and issues our points.',
+    },
+    {
+      page: 'detail',
+      name: 'reward-partner',
+      title: 'Reward partner',
+      views: REWARD_VIEWS,
+      one: 'reward',
+      all: 'rewards',
+    },
+    {
+      page: 'ask',
+      name: 'add-a-reward-partner',
+      title: 'Add a reward partner',
+      intro: 'Invite a firm whose customers match ours.',
+      submit: 'Send the offer',
+      done: 'The partner gets our terms.',
+      steps: [
+        {
+          name: 'Partner',
+          schema: {
+            fields: [
+              {
+                name: 'firmName',
+                label: 'Firm name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'contactEMail',
+                label: 'Contact e-mail',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Terms',
+          schema: {
+            fields: [
+              {
+                name: 'ourPointsPer',
+                label: 'Our points per partner point',
+                type: 'number',
+                min: 0,
+                max: 100,
+              },
+              {
+                name: 'theyCanIssue',
+                label: 'They can issue points',
+                type: 'yes-no',
+              },
+              { name: 'start', label: 'Start', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'partner-exchange',
+      title: 'Partner exchange',
+      intro: 'Points that moved to and from partners.',
+      views: REWARD_VIEWS,
+      all: 'rewards',
+    },
+    {
+      page: 'ask',
+      name: 'settle-with-a-partner',
+      title: 'Settle with a partner',
+      intro: 'Square what each side owes for a period.',
+      submit: 'Start the settlement',
+      done: 'The statement is on its way to finance.',
+      steps: [
+        {
+          name: 'Settlement',
+          schema: {
+            fields: [
+              {
+                name: 'partnerName',
+                label: 'Partner name',
+                type: 'text',
+                required: true,
+              },
+              { name: 'from', label: 'From', type: 'date', required: true },
+              { name: 'until', label: 'Until', type: 'date', required: true },
+            ],
+          },
+        },
+        {
+          name: 'Money',
+          schema: {
+            fields: [
+              {
+                name: 'agreedRatePer',
+                label: 'Agreed rate per point',
+                type: 'number',
+                min: 0,
+                max: 10,
+              },
+              {
+                name: 'attachStatement',
+                label: 'Attach statement',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,10 +1,13 @@
 import { ResourceRef, Service, inject, signal } from '@angular/core';
-import { Page, reloadOn } from '@marketplace/core/api/util';
-import { Session } from '@marketplace/core/session/util';
 import {
-  CommentLoader,
-  CommentRepository,
-} from '@marketplace/entities/comment/data-access';
+  Page,
+  SharedLoads,
+  firstOf,
+  reloadOn,
+} from '@marketplace/core/api/util';
+import { MarketStore } from '@marketplace/core/configuration/util';
+import { Session } from '@marketplace/core/session/util';
+import { CommentRepository } from '@marketplace/entities/comment/data-access';
 import { Comment } from '@marketplace/entities/comment/model';
 
 export interface CommentsRequest {
@@ -17,7 +20,8 @@ export interface CommentsRequest {
 /** What people write below a guide. */
 @Service()
 export class GuideCommentsStore {
-  private readonly loader = inject(CommentLoader);
+  private readonly loads = inject(SharedLoads);
+  private readonly market = inject(MarketStore);
   private readonly repository = inject(CommentRepository);
   private readonly session = inject(Session);
   private readonly version = signal(0);
@@ -26,15 +30,22 @@ export class GuideCommentsStore {
   list(
     request: () => CommentsRequest | undefined,
   ): ResourceRef<Page<Comment> | undefined> {
-    const found = this.loader.list(() => {
+    const found = this.loads.follow(() => {
       const wanted = request();
-      return (
-        wanted && {
-          filters: { guideId: wanted.guideId, status: 'published' },
-          sort: wanted.newestFirst ? '-writtenAt' : 'writtenAt',
-          pageSize: wanted.count,
-        }
-      );
+      if (!wanted) return undefined;
+      const { market } = this.market.configuration();
+      const asked = {
+        filters: { guideId: wanted.guideId, status: 'published' },
+        sort: wanted.newestFirst ? '-writtenAt' : 'writtenAt',
+      };
+      return {
+        id: `guide-comments:${market}:${JSON.stringify(wanted)}`,
+        loader: () =>
+          firstOf(
+            (page) => this.repository.list({ ...asked, ...page }),
+            wanted.count,
+          ),
+      };
     });
     return reloadOn(found, this.version);
   }

@@ -1,41 +1,37 @@
-@if (bids.hasValue()) {
-  @if (!bids.value().items.length) {
-    <ds-empty-state
-      [heading]="'Nobody has bid yet. The first one leads' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="bids"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="bids.hasValue() && !bids.value().items.length"
+  empty="Nobody has bid yet. The first one leads"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the bids"
+  like="tile"
+  [count]="4"
+>
+  <ng-template>
     @switch (design) {
       @case ('carousel') {
         <core-arrangement like="carousel" [label]="options.title | text">
-          <entity-bid-card
-            *coreEach="let bid of bids.value().items"
+          <core-kind-card
+            [views]="bidViews"
+            *coreEach="let bid of bids.value()!.items"
             [animate.enter]="isShown() ? 'comes' : ''"
-            [bid]="bid"
+            [one]="bid"
             [link]="linkOf(bid)"
           />
         </core-arrangement>
       }
       @default {
         <core-arrangement like="rows" [label]="options.title | text">
-          <entity-bid-row
-            *coreEach="let bid of bids.value().items"
+          <core-kind-row
+            [kind]="bidKind"
+            *coreEach="let bid of bids.value()!.items"
             [animate.enter]="isShown() ? 'comes' : ''"
-            [bid]="bid"
+            [one]="bid"
             [link]="linkOf(bid)"
           />
         </core-arrangement>
       }
     }
-  }
-} @else if (bids.error()) {
-  <core-error-message
-    message="We couldn’t load the bids"
-    (retry)="bids.reload()"
-  />
-} @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

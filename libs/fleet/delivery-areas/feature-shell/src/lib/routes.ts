@@ -1,56 +1,35 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DeliveryAreasStore } from '@marketplace/fleet/delivery-areas/data-access';
+import { DELIVERY_AREA_VIEWS } from '@marketplace/entities/delivery-area/ui';
 
-/**
- * Where you deliver yourself.
- * Only for people with `fleet.delivery-areas.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Where you deliver yourself. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('fleet/delivery-areas'),
-      permissionGuard('fleet.delivery-areas.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Delivery areas',
-        resolve: { page: pageLayout('fleet/delivery-areas/delivery-areas') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fleet/delivery-areas/feature-delivery-areas'
-            )
-          ).DeliveryAreasPage,
-      },
-      {
-        path: 'delivery-area/:id',
-        title: 'Delivery area',
-        resolve: { page: pageLayout('fleet/delivery-areas/delivery-area') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fleet/delivery-areas/feature-delivery-area'
-            )
-          ).DeliveryAreaPage,
-      },
-      {
-        path: 'draw-a-delivery-area',
-        title: 'Draw a delivery area',
-        resolve: {
-          page: pageLayout('fleet/delivery-areas/draw-a-delivery-area'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/fleet/delivery-areas/feature-draw-a-delivery-area'
-            )
-          ).DrawADeliveryAreaPage,
-      },
-    ],
+    domain: 'fleet/delivery-areas',
+    access: 'permission',
+    store: DeliveryAreasStore,
+    views: DELIVERY_AREA_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'delivery-areas',
+      title: 'Delivery areas',
+      intro:
+        'Each district, what delivery costs there, and how soon it arrives.',
+    },
+    {
+      page: 'detail',
+      name: 'delivery-area',
+      title: 'Delivery area',
+    },
+    {
+      page: 'create',
+      name: 'draw-a-delivery-area',
+      title: 'Draw a delivery area',
+      intro: 'Start small. You can add postal codes later.',
+      submit: 'Save the area',
+      done: 'Saved. Buyers there can choose your own delivery.',
+    },
+  ],
+);

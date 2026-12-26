@@ -1,43 +1,37 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { StoriesStore } from '@marketplace/community/stories/data-access';
+import { GUIDE_VIEWS } from '@marketplace/entities/guide/ui';
 
-/**
- * What people made of what they bought.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What people made of what they bought. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('community/stories')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Stories',
-        resolve: { page: pageLayout('community/stories/stories') },
-        loadComponent: async () =>
-          (await import('@marketplace/community/stories/feature-stories'))
-            .StoriesPage,
-      },
-      {
-        path: 'story/:id',
-        title: 'Story',
-        resolve: { page: pageLayout('community/stories/story') },
-        loadComponent: async () =>
-          (await import('@marketplace/community/stories/feature-story'))
-            .StoryPage,
-      },
-      {
-        path: 'write-a-story',
-        title: 'Write a story',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('community/stories/write-a-story') },
-        loadComponent: async () =>
-          (await import('@marketplace/community/stories/feature-write-a-story'))
-            .WriteAStoryPage,
-      },
-    ],
+    domain: 'community/stories',
+    store: StoriesStore,
+    views: GUIDE_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'stories',
+      title: 'Stories',
+      intro: 'What people made of what they bought here.',
+      always: { kind: 'article' },
+      asCards: true,
+    },
+    {
+      page: 'detail',
+      name: 'story',
+      title: 'Story',
+    },
+    {
+      page: 'create',
+      name: 'write-a-story',
+      title: 'Write a story',
+      intro: 'Two pictures and five sentences are enough.',
+      submit: 'Send it in',
+      done: 'Thank you. We read it, and tell you when it is up.',
+      signedIn: true,
+    },
+  ],
+);

@@ -8,6 +8,7 @@
   <ds-image
     class="cover"
     ratio="3 / 1"
+    [interactionSharedPicture]="shared()"
     [priority]="true"
     [src]="picture.src"
     [alt]="picture.alt ?? ''"
@@ -15,9 +16,15 @@
 }
 <div class="names">
   @if (mark(); as picture) {
-    <ds-image class="mark" ratio="1" [src]="picture.src" alt="" />
+    <ds-image
+      class="mark"
+      ratio="1"
+      alt=""
+      [interactionSharedPicture]="shared()"
+      [src]="picture.src"
+    />
   }
-  <h1>{{ heading() }}</h1>
+  <h1 [interactionSharedTitle]="shared()">{{ heading() }}</h1>
   <ng-content select="[state]" />
 </div>
 <ng-content select="[summary]" />

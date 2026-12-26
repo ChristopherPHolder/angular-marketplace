@@ -1,6 +1,6 @@
 # 20. Fastify instead of Express
 
-Status: accepted
+Status: replaced by [33](0033-effect.md)
 
 ## Context
 

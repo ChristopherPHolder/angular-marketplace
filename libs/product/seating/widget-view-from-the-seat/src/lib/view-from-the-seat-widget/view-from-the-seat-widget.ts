@@ -1,13 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { Picture } from '@marketplace/core/media/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Lightbox } from '@marketplace/design-system/lightbox';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SeatingStore } from '@marketplace/product/seating/data-access';
 import {
   ViewFromTheSeatOptions,
@@ -18,24 +16,11 @@ import { ViewFromTheSeatShot } from '../view-from-the-seat-shot';
 /** What one sees from each part of the house. */
 @Component({
   selector: 'product-view-from-the-seat-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    Lightbox,
-    LoadingState,
-    MediaImage,
-    TextPipe,
-  ],
+  imports: [Lightbox, MediaImage, TextPipe, WidgetFrame],
   templateUrl: './view-from-the-seat-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .strip {
       display: flex;
@@ -59,9 +44,6 @@ import { ViewFromTheSeatShot } from '../view-from-the-seat-shot';
       block-size: 100%;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !shots().length))`,
-  },
 })
 export class ViewFromTheSeatWidget {
   private readonly widget = injectWidget<ViewFromTheSeatOptions>();

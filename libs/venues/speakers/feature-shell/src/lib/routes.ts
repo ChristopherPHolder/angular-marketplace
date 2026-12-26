@@ -1,45 +1,35 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SpeakersStore } from '@marketplace/venues/speakers/data-access';
+import { VENUE_EVENT_VIEWS } from '@marketplace/entities/venue-event/ui';
 
-/**
- * Who is on stage.
- * Only for people with `venues.speakers.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Who is on stage. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('venues/speakers'),
-      permissionGuard('venues.speakers.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Speakers',
-        resolve: { page: pageLayout('venues/speakers/speakers') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/speakers/feature-speakers'))
-            .SpeakersPage,
-      },
-      {
-        path: 'speaker/:id',
-        title: 'Speaker',
-        resolve: { page: pageLayout('venues/speakers/speaker') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/speakers/feature-speaker'))
-            .SpeakerPage,
-      },
-      {
-        path: 'call-for-talks',
-        title: 'Call for talks',
-        resolve: { page: pageLayout('venues/speakers/call-for-talks') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/speakers/feature-call-for-talks'))
-            .CallForTalksPage,
-      },
-    ],
+    domain: 'venues/speakers',
+    access: 'permission',
+    store: SpeakersStore,
+    views: VENUE_EVENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'speakers',
+      title: 'Speakers',
+      intro: 'Everybody who speaks or plays, and what they still need.',
+    },
+    {
+      page: 'detail',
+      name: 'speaker',
+      title: 'Speaker',
+    },
+    {
+      page: 'ask',
+      name: 'call-for-talks',
+      title: 'Call for talks',
+      intro: 'What people propose, and what others think of it.',
+      submit: 'Propose it',
+      done: 'It is with the programme team.',
+      about: 'user',
+    },
+  ],
+);

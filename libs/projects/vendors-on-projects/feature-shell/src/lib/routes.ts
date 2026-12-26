@@ -1,86 +1,116 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { VendorsOnProjectsStore } from '@marketplace/projects/vendors-on-projects/data-access';
+import { SUPPLIER_VIEWS } from '@marketplace/entities/supplier/ui';
 
-/**
- * Outside firms working on projects.
- * Only for people with `projects.vendors-on-projects.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Outside firms working on projects. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('projects/vendors-on-projects'),
-      permissionGuard('projects.vendors-on-projects.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Project vendors',
-        resolve: {
-          page: pageLayout('projects/vendors-on-projects/project-vendors'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/vendors-on-projects/feature-project-vendors'
-            )
-          ).ProjectVendorsPage,
-      },
-      {
-        path: 'project-vendor/:id',
-        title: 'Project vendor',
-        resolve: {
-          page: pageLayout('projects/vendors-on-projects/project-vendor'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/vendors-on-projects/feature-project-vendor'
-            )
-          ).ProjectVendorPage,
-      },
-      {
-        path: 'engage-a-vendor',
-        title: 'Engage a vendor',
-        resolve: {
-          page: pageLayout('projects/vendors-on-projects/engage-a-vendor'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/vendors-on-projects/feature-engage-a-vendor'
-            )
-          ).EngageAVendorPage,
-      },
-      {
-        path: 'vendor-spend',
-        title: 'Vendor spend',
-        resolve: {
-          page: pageLayout('projects/vendors-on-projects/vendor-spend'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/vendors-on-projects/feature-vendor-spend'
-            )
-          ).VendorSpendPage,
-      },
-      {
-        path: 'accept-a-deliverable',
-        title: 'Accept a deliverable',
-        resolve: {
-          page: pageLayout('projects/vendors-on-projects/accept-a-deliverable'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/vendors-on-projects/feature-accept-a-deliverable'
-            )
-          ).AcceptADeliverablePage,
-      },
-    ],
+    domain: 'projects/vendors-on-projects',
+    access: 'permission',
+    store: VendorsOnProjectsStore,
+    views: SUPPLIER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'project-vendors',
+      title: 'Project vendors',
+      intro: 'Vendors engaged, and on which work.',
+    },
+    {
+      page: 'detail',
+      name: 'project-vendor',
+      title: 'Project vendor',
+    },
+    {
+      page: 'ask',
+      name: 'engage-a-vendor',
+      title: 'Engage a vendor',
+      intro: 'Bring in a firm for a piece of a project.',
+      submit: 'Send the engagement',
+      done: 'The vendor is asked.',
+      steps: [
+        {
+          name: 'Engagement',
+          schema: {
+            fields: [
+              {
+                name: 'vendorName',
+                label: 'Vendor name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'workBeDone',
+                label: 'Work to be done',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'budgetAgreed',
+                label: 'Budget agreed',
+                type: 'number',
+                min: 0,
+                max: 10000000,
+              },
+              { name: 'wantedBy', label: 'Wanted by', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'vendor-spend',
+      title: 'Vendor spend',
+      intro: 'What goes to outside firms, by project.',
+      notes: [
+        {
+          heading: 'One basket',
+          text: 'A single vendor on every project is a risk of its own.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'accept-a-deliverable',
+      title: 'Accept a deliverable',
+      intro: 'Confirm that what you ordered has arrived and works.',
+      submit: 'Accept it',
+      done: 'The acceptance is recorded.',
+      steps: [
+        {
+          name: 'Acceptance',
+          schema: {
+            fields: [
+              {
+                name: 'deliverable',
+                label: 'Deliverable',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'deliveringVendor',
+                label: 'Delivering vendor',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'verdict',
+                label: 'Verdict',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Accepted',
+                  'Accepted with notes',
+                  'Sent back',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

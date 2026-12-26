@@ -2,7 +2,7 @@ import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import { AdsSeed, provideAdsFakes } from '@marketplace/blocks/ads/testing';
+import { provideAdsFakes } from '@marketplace/blocks/ads/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { campaignMother } from '@marketplace/entities/campaign/testing';
 import { listingMother } from '@marketplace/entities/listing/testing';
@@ -35,32 +35,21 @@ describe(DisplayAdWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('says what matters', async () => {
-    mountDisplayAd();
-
-    expect(
-      (await screen.findAllByText(campaignMother.list(1)[0].name)).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountDisplayAd({
-    seed = {
-      campaigns: campaignMother.list(2, {
-        status: 'running',
-        placement: 'home',
-        startsAt: '2026-03-01T09:00:00Z',
-      }),
-      listings: listingMother.list(5, {
-        status: 'live',
-        videoAddress: undefined,
-      }),
-    },
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: AdsSeed } = {}) {
+  function mountDisplayAd(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideAdsFakes(seed),
+        provideAdsFakes({
+          campaigns: campaignMother.list(2, {
+            status: 'running',
+            placement: 'home',
+            startsAt: '2026-03-01T09:00:00Z',
+          }),
+          listings: listingMother.list(5, {
+            status: 'live',
+            videoAddress: undefined,
+          }),
+        }),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });

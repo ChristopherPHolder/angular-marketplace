@@ -33,7 +33,7 @@ describe(BusinessDetailsPage, () => {
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(await screen.findByText('Saved')).toBeInstanceOf(HTMLElement);
-    expect(sellers.getSellers()).toMatchObject([
+    expect(sellers.all()).toMatchObject([
       { legalName: 'Harbour Supply Ltd', contactPhone: '+43 1 234567' },
     ]);
   });

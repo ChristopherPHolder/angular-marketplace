@@ -3,15 +3,14 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
 import { Order } from '@marketplace/entities/order/model';
-import { OrderTitlePipe } from '@marketplace/entities/order/ui';
 
 /** Tells one of the orders from the others. */
 @Component({
   selector: 'orders-warranties-page-item',
-  imports: [Icon, Link, MarketLink, OrderTitlePipe],
+  imports: [Icon, Link, MarketLink],
   template: `<span class="mark"><ds-icon name="package" [size]="20" /></span>
     <div>
-      <strong>{{ order() | orderTitle }}</strong>
+      <strong>{{ order().number }}</strong>
       <small>
         <a dsLink [coreMarketLink]="'listing/sellers/' + order().sellerId">{{
           order().sellerName

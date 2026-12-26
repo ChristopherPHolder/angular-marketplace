@@ -75,8 +75,8 @@ export function provideRentalFakes({
     provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
       inject(ApiClientFake).onGet(HANDOVER_API, handover);
-      inject(BookingRepositoryFake).setBookings([RENTAL]);
-      inject(ListingRepositoryFake).setListings(listings);
+      inject(BookingRepositoryFake).set([RENTAL]);
+      inject(ListingRepositoryFake).set(listings);
     }),
   ]);
 }

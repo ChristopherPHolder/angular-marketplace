@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  flex: none;
+}
+ds-image {
+  inline-size: 40px;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+}

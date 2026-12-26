@@ -3,12 +3,11 @@ import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 
 import { Market } from '@marketplace/entities/market/model';
 
-/** What people look for in a market. Every larger view has it in it. */
+/** What people look for in a market. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-market-highlight',
   imports: [NumberPipe, TextPipe],
   templateUrl: './market-highlight.html',
-  styleUrl: './market-highlight.scss',
 })
 export class MarketHighlight {
   readonly market = input.required<Market>();

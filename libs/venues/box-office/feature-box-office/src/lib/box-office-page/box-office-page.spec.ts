@@ -79,5 +79,5 @@ function openPage(seed: VenuesSeed) {
   });
   TestBed.createComponent(BoxOfficePage);
   const tickets = TestBed.inject(TicketRepositoryFake);
-  return { getTickets: () => tickets.getTickets() };
+  return { getTickets: () => tickets.all() };
 }

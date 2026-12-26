@@ -5,62 +5,51 @@ export const saleroom: Words = {
   'Absentee bids': 'Vorabgebote',
   'Bids left by people who will not be there.':
     'Gebote von Personen, die nicht dabei sein werden.',
+  'Bids: highest first': 'Gebote: höchste zuerst',
+  'Buyer’s premium: highest first': 'Käuferaufgeld: höchstes zuerst',
   'Call me if the lot passes my limit':
     'Rufen Sie mich an, wenn das Los mein Limit übersteigt',
   'It is noted. We bid for you up to your limit.':
     'Notiert. Wir bieten für Sie bis zu Ihrem Limit.',
   'Leave a bid': 'Gebot hinterlassen',
   'Leave the bid': 'Gebot hinterlassen',
+  'Lot number: highest first': 'Losnummer: höchste zuerst',
+  'Lot number: lowest first': 'Losnummer: niedrigste zuerst',
+  'Lots won: highest first': 'Ersteigerte Lose: höchste zuerst',
+  'Lots: highest first': 'Lose: höchste zuerst',
+  'Our share: highest first': 'Unser Anteil: höchster zuerst',
+  'Pieces: highest first': 'Stücke: höchste zuerst',
+  'See the lot': 'Los ansehen',
+  'See the sale': 'Auktion ansehen',
   'We bid for you, as low as the others allow.':
     'Wir bieten für Sie, so niedrig wie die anderen es zulassen.',
   'Your highest bid': 'Ihr Höchstgebot',
   'Bidders to approve': 'Freizugebende Bieter',
-  'Bids: highest first': 'Gebote: höchste zuerst',
   'Everybody registered for a sale.':
     'Alle, die für eine Auktion registriert sind.',
   'Highest total you want to spend':
     'Höchster Gesamtbetrag, den Sie ausgeben möchten',
   'How you bid': 'Wie Sie bieten',
   'I accept the terms of the sale': 'Ich akzeptiere die Auktionsbedingungen',
-  'Lots won: highest first': 'Ersteigerte Lose: höchste zuerst',
-  'More bidders': 'Mehr Bieter',
-  'New bidders show up here by themselves.':
-    'Neue Bieter erscheinen hier von selbst.',
-  'No bidders yet': 'Noch keine Bieter',
   'Nobody waits to be let in': 'Niemand wartet auf Einlass',
   Refuse: 'Ablehnen',
   Register: 'Registrieren',
   'Register once for each sale.': 'Einmal pro Auktion registrieren.',
   'Register to bid': 'Zum Bieten registrieren',
-  'Their paddle, their limit and what they won.':
-    'Ihre Bieternummer, ihr Limit und was sie ersteigert haben.',
   'We check it, and send your paddle number.':
     'Wir prüfen es und senden Ihnen Ihre Bieternummer.',
-  'We couldn’t load the bidders': 'Die Bieter konnten nicht geladen werden',
-  'Buyer’s premium: highest first': 'Käuferaufgeld: höchstes zuerst',
   'Coming sales and what is in them.':
     'Kommende Auktionen und was sie enthalten.',
   'From the catalog': 'Aus dem Katalog',
-  'Lots: highest first': 'Lose: höchste zuerst',
-  'More auctions': 'Mehr Auktionen',
-  'No auctions yet': 'Noch keine Auktionen',
   'Sale catalog': 'Auktionskatalog',
   'Sale catalogs': 'Auktionskataloge',
   'The catalog is still being written': 'Der Katalog wird noch geschrieben',
-  'We couldn’t load the auctions': 'Die Auktionen konnten nicht geladen werden',
-  'We couldn’t load the lots': 'Die Lose konnten nicht geladen werden',
   'Consignments to answer': 'Zu beantwortende Einlieferungen',
   'It is registered. The owner gets an answer soon.':
     'Ist erfasst. Der Eigentümer bekommt bald eine Antwort.',
-  'More consignments': 'Mehr Einlieferungen',
-  'No consignments yet': 'Noch keine Einlieferungen',
   'Nobody waits for an answer': 'Niemand wartet auf eine Antwort',
-  'Our share: highest first': 'Unser Anteil: höchster zuerst',
-  'Pieces: highest first': 'Stücke: höchste zuerst',
   'Put it in a sale': 'In eine Auktion aufnehmen',
   'Take in a consignment': 'Einlieferung annehmen',
-  'We couldn’t load the consignments':
-    'Die Einlieferungen konnten nicht geladen werden',
   'What it is, what it may bring, and our share.':
     'Was es ist, was es bringen kann, und unser Anteil.',
   'What was offered, and what still waits for an answer.':
@@ -82,12 +71,7 @@ export const saleroom: Words = {
   'Describe a lot': 'Los beschreiben',
   'Every lot by number.': 'Alle Lose nach Nummer.',
   'Every lot has its picture': 'Alle Lose haben ein Bild',
-  'Lot number: highest first': 'Losnummer: höchste zuerst',
-  'Lot number: lowest first': 'Losnummer: niedrigste zuerst',
   'Lots without pictures': 'Lose ohne Bilder',
-  'New lots show up here by themselves.':
-    'Neue Lose erscheinen hier von selbst.',
-  'No lots yet': 'Noch keine Lose',
   'Save the lot': 'Los speichern',
   'The lot is saved.': 'Das Los ist gespeichert.',
   'Write what a bidder needs to know.':

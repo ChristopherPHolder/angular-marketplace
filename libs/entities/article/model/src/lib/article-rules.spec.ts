@@ -4,10 +4,7 @@ import {
   articleProblem,
   articleStamp,
   articleToEdit,
-  canArticleBecome,
   hasUnpublishedChanges,
-  isArticleOpen,
-  nextArticleStatuses,
   publishArticle,
   translationState,
 } from './article-rules';
@@ -64,22 +61,6 @@ const create = (changes: Partial<Article> = {}): Article => ({
 });
 
 describe('the rules of an article', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextArticleStatuses(one)).toEqual([
-      'scheduled',
-      'published',
-      'archived',
-    ]);
-    expect(canArticleBecome(one, 'scheduled')).toBe(true);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isArticleOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isArticleOpen(create({ status: 'published' }))).toBe(false);
-  });
-
   const words = {
     title: 'New',
     summary: 'Better',

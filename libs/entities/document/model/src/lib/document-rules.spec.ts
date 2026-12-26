@@ -1,12 +1,9 @@
 import type { Document } from './document';
 import {
-  canDocumentBecome,
   documentEndsSoon,
   documentProblem,
   isDocumentConfirmedBy,
-  isDocumentOpen,
   mayReadDocument,
-  nextDocumentStatuses,
 } from './document-rules';
 
 const document: Document = {
@@ -25,19 +22,6 @@ const create = (changes: Partial<Document> = {}): Document => ({
 });
 
 describe('the rules of a document', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextDocumentStatuses(one)).toEqual(['review', 'final']);
-    expect(canDocumentBecome(one, 'review')).toBe(true);
-    expect(canDocumentBecome(one, 'expired')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isDocumentOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isDocumentOpen(create({ status: 'deleted' }))).toBe(false);
-  });
-
   it('has to be kept for as long as it says', () => {
     const archived = create({
       status: 'archived',

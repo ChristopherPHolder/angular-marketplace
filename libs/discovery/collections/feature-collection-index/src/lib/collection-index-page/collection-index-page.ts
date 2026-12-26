@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindTile } from '@marketplace/core/kinds/ui';
 import {
   Arrangement,
   Each,
@@ -20,8 +22,10 @@ import {
 import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CollectionsStore } from '@marketplace/discovery/collections/data-access';
-import { COLLECTION_KIND_OPTIONS } from '@marketplace/entities/collection/model';
-import { CollectionTile } from '@marketplace/entities/collection/ui';
+import {
+  COLLECTION_KIND,
+  COLLECTION_KIND_OPTIONS,
+} from '@marketplace/entities/collection/model';
 
 const ORDERS: readonly ListOrder[] = [
   { value: '-updatedAt', label: 'Newest first' },
@@ -37,9 +41,9 @@ const FILTERS: readonly ListFilter[] = [
   selector: 'discovery-collection-index-page',
   imports: [
     Arrangement,
-    CollectionTile,
     Each,
     ErrorMessage,
+    KindTile,
     ListEmpty,
     ListFilters,
     ListPages,
@@ -53,6 +57,7 @@ const FILTERS: readonly ListFilter[] = [
   templateUrl: './collection-index-page.html',
 })
 export class CollectionIndexPage {
+  protected readonly collectionKind = COLLECTION_KIND;
   private readonly store = inject(CollectionsStore);
 
   protected readonly address = injectListAddress({
@@ -61,7 +66,7 @@ export class CollectionIndexPage {
     always: { status: 'published' },
     pageSize: 24,
   });
-  protected readonly list = this.store.list(this.address.request);
+  protected readonly list = keepShowing(this.store.list(this.address.request));
   protected readonly orders = ORDERS;
   protected readonly fields = FILTERS;
 

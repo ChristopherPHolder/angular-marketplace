@@ -1,84 +1,107 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { FraudPaymentsStore } from '@marketplace/treasury/fraud-payments/data-access';
+import { ABUSE_REPORT_VIEWS } from '@marketplace/entities/abuse-report/ui';
 
-/**
- * Payments that look wrong.
- * Only for people with `treasury.fraud-payments.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Payments that look wrong. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('treasury/fraud-payments'),
-      permissionGuard('treasury.fraud-payments.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Flagged payments',
-        resolve: {
-          page: pageLayout('treasury/fraud-payments/flagged-payments'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/fraud-payments/feature-flagged-payments'
-            )
-          ).FlaggedPaymentsPage,
-      },
-      {
-        path: 'flagged-payment/:id',
-        title: 'Flagged payment',
-        resolve: {
-          page: pageLayout('treasury/fraud-payments/flagged-payment'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/fraud-payments/feature-flagged-payment'
-            )
-          ).FlaggedPaymentPage,
-      },
-      {
-        path: 'review-a-payment',
-        title: 'Review a payment',
-        resolve: {
-          page: pageLayout('treasury/fraud-payments/review-a-payment'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/fraud-payments/feature-review-a-payment'
-            )
-          ).ReviewAPaymentPage,
-      },
-      {
-        path: 'fraud-losses',
-        title: 'Fraud losses',
-        resolve: { page: pageLayout('treasury/fraud-payments/fraud-losses') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/fraud-payments/feature-fraud-losses'
-            )
-          ).FraudLossesPage,
-      },
-      {
-        path: 'write-a-payment-rule',
-        title: 'Write a payment rule',
-        resolve: {
-          page: pageLayout('treasury/fraud-payments/write-a-payment-rule'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/treasury/fraud-payments/feature-write-a-payment-rule'
-            )
-          ).WriteAPaymentRulePage,
-      },
-    ],
+    domain: 'treasury/fraud-payments',
+    access: 'permission',
+    store: FraudPaymentsStore,
+    views: ABUSE_REPORT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'flagged-payments',
+      title: 'Flagged payments',
+      intro: 'Reports of suspect payments.',
+    },
+    {
+      page: 'detail',
+      name: 'flagged-payment',
+      title: 'Flagged payment',
+    },
+    {
+      page: 'ask',
+      name: 'review-a-payment',
+      title: 'Review a payment',
+      intro: 'Decide whether a flagged payment is honest.',
+      submit: 'Record the review',
+      done: 'The review is recorded.',
+      steps: [
+        {
+          name: 'Review',
+          schema: {
+            fields: [
+              {
+                name: 'suspectPaymentReference',
+                label: 'Suspect payment reference',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'outcome',
+                label: 'Outcome',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Genuine', 'Fraud', 'Ask the buyer']),
+              },
+              { name: 'signsSaw', label: 'Signs you saw', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'fraud-losses',
+      title: 'Fraud losses',
+      intro: 'What fraud has cost.',
+      notes: [
+        {
+          heading: 'False alarms',
+          text: 'Every honest buyer blocked is a sale lost. Count those too.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'write-a-payment-rule',
+      title: 'Write a payment rule',
+      intro: 'Flag or block payments that match a pattern.',
+      submit: 'Submit the rule',
+      done: 'The rule is up for review.',
+      steps: [
+        {
+          name: 'Rule',
+          schema: {
+            fields: [
+              {
+                name: 'nameRule',
+                label: 'Name of the rule',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'flagAmountsAbove',
+                label: 'Flag amounts above',
+                type: 'number',
+                min: 1,
+                max: 1000000,
+              },
+              {
+                name: 'action',
+                label: 'Action',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Flag', 'Hold', 'Block']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

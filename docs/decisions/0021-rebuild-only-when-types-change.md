@@ -1,6 +1,6 @@
 # 21. Rebuild a library only when the types it uses change
 
-Status: accepted
+Status: replaced by [31](0031-one-build-from-source.md)
 
 ## Context
 
@@ -13,7 +13,7 @@ By default Nx rebuilds a library when any source file of a library below it chan
 
 - A library's build depends on its own files and on the `.d.ts` files of the libraries below it. It compiles against those, so nothing else can change its output.
 - The app still depends on everything.
-- After a rebuild, `tools/serve/rebuild-libraries.mjs` gives restored files the current time, so the dev server sees them.
+- After a rebuild, a script gives restored files the current time, so the dev server sees them.
 
 Each needs the other. Without the first, too many files change at once and the dev server misses some of them. Without the second, it ignores restored files.
 

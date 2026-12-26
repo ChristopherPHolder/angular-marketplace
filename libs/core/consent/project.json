@@ -6,22 +6,6 @@
   "projectType": "library",
   "tags": ["layer:core", "type:domain", "mechanism:consent"],
   "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/core/consent/ng-package.json",
-        "tsConfig": "libs/core/consent/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/core/consent/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    },
-    "test": {},
-    "test-legacy": {}
+    "test": {}
   }
 }

@@ -39,7 +39,12 @@ export class NotificationOutlet {
   /** Somebody pressed the button of a notification. */
   readonly action = output<NotificationAction>();
 
-  protected readonly banners = computed(() => this.openAt('banner'));
+  /** Several can say the same, such as each time somebody bids more. The last one is enough. */
+  protected readonly banners = computed(() =>
+    this.openAt('banner').filter(
+      (one, at, all) => !all.slice(at + 1).some((later) => isSame(one, later)),
+    ),
+  );
   protected readonly toasts = computed(() =>
     this.openAt('toast').slice(0, TOASTS_AT_ONCE),
   );
@@ -62,8 +67,9 @@ export class NotificationOutlet {
     this.close(one);
   }
 
-  protected close({ id }: Notification): void {
-    this.notifications.dismiss(id);
+  protected close(closed: Notification): void {
+    const hidden = this.openAt('banner').filter((one) => isSame(one, closed));
+    for (const { id } of [closed, ...hidden]) this.notifications.dismiss(id);
   }
 
   private openAt(place: string): readonly Notification[] {
@@ -75,3 +81,8 @@ export class NotificationOutlet {
       );
   }
 }
+
+const isSame = (one: Notification, other: Notification): boolean =>
+  one.topic === other.topic &&
+  one.text === other.text &&
+  JSON.stringify(one.values) === JSON.stringify(other.values);

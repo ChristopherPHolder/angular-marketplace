@@ -1,42 +1,5 @@
 import type { Money } from '@marketplace/toolkit/money';
 import type { LedgerEntry } from './ledger-entry';
-import type { LedgerEntryStatus } from './ledger-entry-options';
-
-/** What to call one, in a list or a page title. */
-export function ledgerEntryTitle(ledgerEntry: LedgerEntry): string {
-  return ledgerEntry.text;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<LedgerEntryStatus, readonly LedgerEntryStatus[]>> =
-  {
-    draft: ['posted', 'cancelled'],
-    posted: ['cancelled'],
-    cancelled: [],
-  };
-
-const OPEN: readonly LedgerEntryStatus[] = ['draft'];
-
-export function nextLedgerEntryStatuses({
-  status,
-}: Pick<LedgerEntry, 'status'>): readonly LedgerEntryStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canLedgerEntryBecome(
-  { status }: Pick<LedgerEntry, 'status'>,
-  next: LedgerEntryStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isLedgerEntryOpen({
-  status,
-}: Pick<LedgerEntry, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 /** What goes in on the debit side counts up, the other side down. */
 export function signedAmount({

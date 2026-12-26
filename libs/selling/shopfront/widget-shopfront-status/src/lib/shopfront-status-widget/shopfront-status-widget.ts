@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Permissions } from '@marketplace/core/permissions/util';
@@ -9,8 +10,7 @@ import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { Meter } from '@marketplace/design-system/meter';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { Seller } from '@marketplace/entities/seller/model';
-import { SellerLabel } from '@marketplace/entities/seller/ui';
+import { Seller, SELLER_KIND } from '@marketplace/entities/seller/model';
 import { ShopfrontStore } from '@marketplace/selling/shopfront/data-access';
 import {
   shopfrontAnswers,
@@ -29,11 +29,11 @@ import {
     Alert,
     Button,
     ErrorMessage,
+    KindLabel,
     LoadingState,
     MarketLink,
     Meter,
     NumberPipe,
-    SellerLabel,
     TextPipe,
   ],
   templateUrl: './shopfront-status-widget.html',
@@ -41,6 +41,7 @@ import {
   host: { '[hidden]': 'isDone()' },
 })
 export class ShopfrontStatusWidget {
+  protected readonly sellerKind = SELLER_KIND;
   private readonly widget = injectWidget<ShopfrontStatusOptions>();
   private readonly store = inject(ShopfrontStore);
   private readonly permissions = inject(Permissions);

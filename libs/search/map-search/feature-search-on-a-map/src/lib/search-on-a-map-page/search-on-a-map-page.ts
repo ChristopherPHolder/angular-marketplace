@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -43,7 +44,9 @@ export class SearchOnAMapPage {
     sort: '-publishedAt',
     pageSize: 100,
   });
-  protected readonly listings = this.store.list(this.address.request);
+  protected readonly listings = keepShowing(
+    this.store.list(this.address.request),
+  );
   protected readonly all = computed(() => this.listings.value()?.items ?? []);
   protected readonly selected = signal<string | undefined>(undefined);
   protected readonly area = signal<Bounds | undefined>(undefined);

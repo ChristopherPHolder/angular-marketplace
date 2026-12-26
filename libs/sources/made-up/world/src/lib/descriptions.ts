@@ -2,12 +2,17 @@ import type { Chance } from './chance';
 import type { Goods, Motif } from './goods';
 import type { InEveryLanguage, Language } from './languages';
 
-type About = Goods['nature'] | 'food' | 'evening';
+type About = Goods['nature'] | 'course' | 'food' | 'evening';
 
 interface Sentences {
   readonly openings: Readonly<Record<About, readonly string[]>>;
   readonly where: (city: string) => string;
-  readonly endings: readonly string[];
+  /** The same for people who come to you. */
+  readonly around: (city: string) => string;
+  /** Fits everything. */
+  readonly ending: string;
+  /** Only for what can be looked at before it is bought. */
+  readonly lookings: readonly string[];
 }
 
 const SENTENCES: InEveryLanguage<Sentences> = {
@@ -24,10 +29,15 @@ const SENTENCES: InEveryLanguage<Sentences> = {
         'Newly painted, with a view over the rooftops.',
         'In a quiet street with friendly neighbours.',
       ],
-      service: [
+      course: [
         'Small groups and plenty of time for questions.',
         'More than ten years of practice, and still curious.',
         'Tell us what you need and we find a date.',
+      ],
+      service: [
+        'We come to you, look at it and tell you what it costs.',
+        'One person from the first call to the last screw.',
+        'We clean up behind us, and the price stays what we said.',
       ],
       food: [
         'Made in small batches, and it tastes like it.',
@@ -41,8 +51,9 @@ const SENTENCES: InEveryLanguage<Sentences> = {
       ],
     },
     where: (city) => `You find it in ${city}.`,
-    endings: [
-      'Questions are welcome, we usually answer the same day.',
+    around: (city) => `Based in ${city} and at work all around it.`,
+    ending: 'Questions are welcome, we usually answer the same day.',
+    lookings: [
       'Have a look at the pictures, they show everything.',
       'Come and see it before you decide.',
     ],
@@ -60,10 +71,15 @@ const SENTENCES: InEveryLanguage<Sentences> = {
         'Frisch gestrichen, mit Blick über die Dächer.',
         'In einer ruhigen Straße mit netter Nachbarschaft.',
       ],
-      service: [
+      course: [
         'Kleine Gruppen und viel Zeit für Fragen.',
         'Über zehn Jahre Erfahrung und immer noch neugierig.',
         'Sagen Sie uns, was Sie brauchen, und wir finden einen Termin.',
+      ],
+      service: [
+        'Wir kommen vorbei, sehen es uns an und nennen einen Preis.',
+        'Ein Mensch vom ersten Anruf bis zur letzten Schraube.',
+        'Wir räumen hinter uns auf, und der Preis bleibt, wie er war.',
       ],
       food: [
         'In kleinen Mengen gemacht, und das schmeckt man.',
@@ -77,8 +93,10 @@ const SENTENCES: InEveryLanguage<Sentences> = {
       ],
     },
     where: (city) => `Zu finden in ${city}.`,
-    endings: [
-      'Fragen Sie gern, wir antworten meist am selben Tag.',
+    around: (city) =>
+      `Zu Hause in ${city} und in der ganzen Umgebung unterwegs.`,
+    ending: 'Fragen Sie gern, wir antworten meist am selben Tag.',
+    lookings: [
       'Auf den Bildern ist alles zu sehen.',
       'Kommen Sie vorbei, bevor Sie sich entscheiden.',
     ],
@@ -96,10 +114,15 @@ const SENTENCES: InEveryLanguage<Sentences> = {
         'Recién pintado y con vistas a los tejados.',
         'En una calle tranquila con buenos vecinos.',
       ],
-      service: [
+      course: [
         'Grupos pequeños y tiempo de sobra para preguntas.',
         'Más de diez años de experiencia y la misma curiosidad.',
         'Dinos qué necesitas y buscamos una fecha.',
+      ],
+      service: [
+        'Vamos, lo miramos y te decimos cuánto cuesta.',
+        'La misma persona desde la primera llamada hasta el último tornillo.',
+        'Dejamos todo limpio y el precio no cambia.',
       ],
       food: [
         'Hecho en pequeñas cantidades, y se nota.',
@@ -113,15 +136,14 @@ const SENTENCES: InEveryLanguage<Sentences> = {
       ],
     },
     where: (city) => `Está en ${city}.`,
-    endings: [
-      'Pregunta sin problema, solemos responder el mismo día.',
-      'En las fotos se ve todo.',
-      'Ven a verlo antes de decidirte.',
-    ],
+    around: (city) => `Desde ${city}, para toda la zona.`,
+    ending: 'Pregunta sin problema, solemos responder el mismo día.',
+    lookings: ['En las fotos se ve todo.', 'Ven a verlo antes de decidirte.'],
   },
 };
 
 const ABOUT: Partial<Record<Motif, About>> = {
+  book: 'course',
   plate: 'food',
   bottle: 'food',
   ticket: 'evening',
@@ -140,10 +162,18 @@ export function describe(
   },
   chance: Chance,
 ): string {
-  const { openings, where, endings } = SENTENCES[language];
+  const { openings, where, around, ending, lookings } = SENTENCES[language];
+  const about = aboutOf(goods);
+  const canBeSeen = about === 'thing' || about === 'place';
   return [
-    chance.pick(openings[ABOUT[goods.motif] ?? goods.nature]),
-    ...(chance.happens(0.6) ? [where(city)] : []),
-    chance.pick(endings),
+    chance.pick(openings[about]),
+    ...(chance.happens(0.6)
+      ? [about === 'service' ? around(city) : where(city)]
+      : []),
+    chance.pick(canBeSeen ? [ending, ...lookings] : [ending]),
   ].join(' ');
 }
+
+/** A book is a course only when somebody teaches it. */
+const aboutOf = ({ motif, nature }: Goods): About =>
+  motif === 'book' && nature !== 'service' ? nature : (ABOUT[motif] ?? nature);

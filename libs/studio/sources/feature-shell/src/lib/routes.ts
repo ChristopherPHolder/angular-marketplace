@@ -1,52 +1,91 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SourcesStore } from '@marketplace/studio/sources/data-access';
+import { SOURCE_CONNECTION_VIEWS } from '@marketplace/entities/source-connection/ui';
 
-/**
- * Where a market gets its things from.
- * Only for people with `studio.sources.view`.
- */
-export const routes: Routes = [
+/** Where a market gets its things from. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('studio.sources.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Connected sources',
-        resolve: { page: pageLayout('studio/sources/connected-sources') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/studio/sources/feature-connected-sources'
-            )
-          ).ConnectedSourcesPage,
-      },
-      {
-        path: 'connect-a-source',
-        title: 'Connect a source',
-        resolve: { page: pageLayout('studio/sources/connect-a-source') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/sources/feature-connect-a-source'))
-            .ConnectASourcePage,
-      },
-      {
-        path: 'source-choice/:id',
-        title: 'Source choice',
-        resolve: { page: pageLayout('studio/sources/source-choice') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/sources/feature-source-choice'))
-            .SourceChoicePage,
-      },
-      {
-        path: 'field-matching',
-        title: 'Field matching',
-        resolve: { page: pageLayout('studio/sources/field-matching') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/sources/feature-field-matching'))
-            .FieldMatchingPage,
-      },
-    ],
+    domain: 'studio/sources',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: SourcesStore,
+    views: SOURCE_CONNECTION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'connected-sources',
+      title: 'Connected sources',
+      intro: 'Where listings, orders and prices come from.',
+    },
+    {
+      page: 'create',
+      name: 'connect-a-source',
+      title: 'Connect a source',
+      intro: 'We test it before anything appears on your market.',
+      submit: 'Connect it',
+      done: 'Connected. We look around first, without changing anything.',
+    },
+    {
+      page: 'detail',
+      name: 'source-choice',
+      title: 'Source choice',
+    },
+    {
+      page: 'settings',
+      name: 'field-matching',
+      title: 'Field matching',
+      intro: 'What their fields are called here.',
+      submit: 'Save the matching',
+      done: 'Saved. We use it from the next run.',
+      steps: [
+        {
+          name: 'Listing',
+          schema: {
+            fields: [
+              {
+                name: 'titleComesFrom',
+                label: 'Title comes from',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'priceComesFrom',
+                label: 'Price comes from',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'picturesComeFrom',
+                label: 'Pictures come from',
+                type: 'text',
+              },
+              {
+                name: 'categoryComesFrom',
+                label: 'Category comes from',
+                type: 'text',
+              },
+            ],
+          },
+        },
+        {
+          name: 'Rules',
+          schema: {
+            fields: [
+              {
+                name: 'leaveOutWithout',
+                label: 'Leave out without a price',
+                type: 'yes-no',
+              },
+              {
+                name: 'turnCapitalsInto',
+                label: 'Turn capitals into normal words',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

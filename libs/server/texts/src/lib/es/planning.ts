@@ -2,9 +2,12 @@ import { Words } from '../words';
 
 /** What the area `planning` says, in Spanish. */
 export const planning: Words = {
+  Adoption: 'Adopción',
   'Allocation balance': 'Equilibrio del reparto',
   'Another shop may have what this one lacks.':
     'Puede que otra tienda tenga lo que a esta le falta.',
+  Commitment: 'Compromiso',
+  Disruption: 'Interrupción',
   'Equal parts': 'A partes iguales',
   'How many units': 'Cuántas unidades',
   'Item moving': 'Artículo que se traslada',
@@ -13,11 +16,14 @@ export const planning: Words = {
   'No store has too much': 'Ninguna tienda tiene de más',
   'No store runs dry': 'Ninguna tienda se queda sin stock',
   'No transfer is due': 'No hay ningún traslado pendiente',
+  'Open best case': 'Abrir el mejor caso',
+  'Open forecast headline': 'Abrir la previsión',
+  'Open latest disruption': 'Abrir la última interrupción',
+  'Open newest arrival': 'Abrir la última llegada',
+  'Open worst case': 'Abrir el peor caso',
   'Order the transfer': 'Pedir el traslado',
   'Past sales': 'Ventas anteriores',
   'Plan a store allocation': 'Planificar un reparto entre tiendas',
-  'Quantity, place and what is on order.':
-    'Cantidad, lugar y lo que está pedido.',
   'Receiving shop': 'Tienda que recibe',
   'Send goods from a shop with too much.':
     'Envía productos desde una tienda que tiene de más.',
@@ -138,8 +144,6 @@ export const planning: Words = {
   'Target adherence': 'Cumplimiento de objetivos',
   'Target changes': 'Cambios de objetivos',
   'Targets by item and place.': 'Objetivos por artículo y lugar.',
-  'The level wanted, and the level there is.':
-    'El nivel deseado y el nivel que hay.',
   'The target is set.': 'El objetivo está fijado.',
   'The targets are applied.': 'Los objetivos se han aplicado.',
   'Too much ties up money, too little loses sales. Red in either direction.':
@@ -203,7 +207,6 @@ export const planning: Words = {
   'The markdown is planned.': 'La rebaja está planificada.',
   'The new prices go live on the date.':
     'Los nuevos precios entran en vigor en la fecha.',
-  'Which items, by how much, and when.': 'Qué artículos, cuánto y cuándo.',
   'All of these': 'Todos estos',
   'Choose the older item whose history fits best.':
     'Elige el artículo anterior cuyo historial encaje mejor.',
@@ -254,8 +257,6 @@ export const planning: Words = {
   'Nothing is committed': 'No hay nada comprometido',
   'Open to buy': 'Disponible para comprar',
   Overbought: 'Compra excedida',
-  'Planned, committed and still open.':
-    'Planificado, comprometido y aún disponible.',
   'Shift money to where demand has gone.':
     'Mueve el dinero hacia donde se ha ido la demanda.',
   'Sum to move': 'Importe a mover',
@@ -381,10 +382,8 @@ export const planning: Words = {
   'Let the forecast suggest what to buy.':
     'Deja que la previsión sugiera qué comprar.',
   'Make a proposal': 'Crear una propuesta',
-  'More purchase orders': 'Más pedidos de compra',
   'Needed at the latest': 'Se necesita como muy tarde',
   'Next delivery expected': 'Próxima entrega prevista',
-  'No purchase orders yet': 'Aún no hay pedidos de compra',
   'Nothing was ordered': 'No se ha pedido nada',
   'Order value by state': 'Valor de pedidos por estado',
   'Orders planned and on the way.': 'Pedidos planificados y en camino.',

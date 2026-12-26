@@ -1,74 +1,114 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HolidaysStore } from '@marketplace/seller-success/holidays/data-access';
+import { SELLER_VIEWS } from '@marketplace/entities/seller/ui';
 
-/**
- * Time off without unhappy buyers.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Time off without unhappy buyers. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('seller-success/holidays'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Closures',
-        resolve: { page: pageLayout('seller-success/holidays/closures') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/holidays/feature-closures'
-            )
-          ).ClosuresPage,
-      },
-      {
-        path: 'closure/:id',
-        title: 'Closure',
-        resolve: { page: pageLayout('seller-success/holidays/closure') },
-        loadComponent: async () =>
-          (await import('@marketplace/seller-success/holidays/feature-closure'))
-            .ClosurePage,
-      },
-      {
-        path: 'plan-a-closure',
-        title: 'Plan a closure',
-        resolve: { page: pageLayout('seller-success/holidays/plan-a-closure') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/holidays/feature-plan-a-closure'
-            )
-          ).PlanAClosurePage,
-      },
-      {
-        path: 'selling-calendar',
-        title: 'Selling calendar',
-        resolve: {
-          page: pageLayout('seller-success/holidays/selling-calendar'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/holidays/feature-selling-calendar'
-            )
-          ).SellingCalendarPage,
-      },
-      {
-        path: 'set-an-away-message',
-        title: 'Set an away message',
-        resolve: {
-          page: pageLayout('seller-success/holidays/set-an-away-message'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/holidays/feature-set-an-away-message'
-            )
-          ).SetAnAwayMessagePage,
-      },
-    ],
+    domain: 'seller-success/holidays',
+    access: 'signed-in',
+    store: HolidaysStore,
+    views: SELLER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'closures',
+      title: 'Closures',
+      intro: 'Listings affected while you are away.',
+      views: LISTING_VIEWS,
+      all: 'listings',
+    },
+    {
+      page: 'detail',
+      name: 'closure',
+      title: 'Closure',
+      views: LISTING_VIEWS,
+      one: 'listing',
+      all: 'listings',
+    },
+    {
+      page: 'ask',
+      name: 'plan-a-closure',
+      title: 'Plan a closure',
+      intro: 'Say when your shop is shut.',
+      submit: 'Plan it',
+      done: 'Your closure is planned. Buyers see it.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Closure',
+          schema: {
+            fields: [
+              {
+                name: 'firstDay',
+                label: 'First day',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'lastDay',
+                label: 'Last day',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'ordersDuringClosure',
+                label: 'Orders during closure',
+                type: 'choice',
+                options: toOptions(['Block them', 'Accept and ship later']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'selling-calendar',
+      title: 'Selling calendar',
+      intro: 'Peaks, holidays and your own closed days.',
+      notes: [
+        {
+          heading: 'Tell early',
+          text: 'Buyers forgive a closure they knew about.',
+        },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'set-an-away-message',
+      title: 'Set an away message',
+      intro: 'What buyers read while you are gone.',
+      submit: 'Save message',
+      done: 'Saved. It shows while you are away.',
+      steps: [
+        {
+          name: 'Message',
+          schema: {
+            fields: [
+              {
+                name: 'awayMessage',
+                label: 'Away message',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'replyAutomatically',
+                label: 'Reply automatically',
+                type: 'yes-no',
+              },
+              {
+                name: 'showReturnDate',
+                label: 'Show return date',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

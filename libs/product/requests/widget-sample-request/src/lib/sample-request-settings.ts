@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSampleRequestOptions } from './sample-request-options';
 
 /** What the studio asks about “Sample request”. */
-export const samplerequestSettings = widgetSettings(readSampleRequestOptions, [
+export const sampleRequestSettings = widgetSettings(readSampleRequestOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'What it says above the form', type: 'text' },
   { name: 'submit', label: 'Text of the button', type: 'text' },

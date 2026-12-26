@@ -65,6 +65,6 @@ describe(VacanciesPage, () => {
     });
     await RouterTestingHarness.create('/jobs');
     const repository = TestBed.inject(JobRepositoryFake);
-    return { first: () => repository.getJobs()[0] };
+    return { first: () => repository.all()[0] };
   }
 });

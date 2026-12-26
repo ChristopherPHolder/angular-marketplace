@@ -97,7 +97,8 @@ export const encoreRow: MarketDefinition = {
         },
       },
       [DETAILS]: {
-        template: 'compact',
+        template: 'gallery-first',
+        options: { height: 'half' },
         slots: {
           main: [section('stack', ['listing/details/description'])],
         },

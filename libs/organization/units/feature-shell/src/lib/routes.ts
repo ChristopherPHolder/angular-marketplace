@@ -1,70 +1,100 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { UnitsStore } from '@marketplace/organization/units/data-access';
+import { COMPANY_VIEWS } from '@marketplace/entities/company/ui';
 
-/**
- * The parts of a company that buy.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The parts of a company that buy. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('organization/units'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Business units',
-        resolve: { page: pageLayout('organization/units/business-units') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/units/feature-business-units'
-            )
-          ).BusinessUnitsPage,
-      },
-      {
-        path: 'business-unit/:id',
-        title: 'Business unit',
-        resolve: { page: pageLayout('organization/units/business-unit') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/units/feature-business-unit'
-            )
-          ).BusinessUnitPage,
-      },
-      {
-        path: 'add-a-business-unit',
-        title: 'Add a business unit',
-        resolve: { page: pageLayout('organization/units/add-a-business-unit') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/units/feature-add-a-business-unit'
-            )
-          ).AddABusinessUnitPage,
-      },
-      {
-        path: 'organization-chart',
-        title: 'Organization chart',
-        resolve: { page: pageLayout('organization/units/organization-chart') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/units/feature-organization-chart'
-            )
-          ).OrganizationChartPage,
-      },
-      {
-        path: 'move-a-unit',
-        title: 'Move a unit',
-        resolve: { page: pageLayout('organization/units/move-a-unit') },
-        loadComponent: async () =>
-          (await import('@marketplace/organization/units/feature-move-a-unit'))
-            .MoveAUnitPage,
-      },
-    ],
+    domain: 'organization/units',
+    access: 'signed-in',
+    store: UnitsStore,
+    views: COMPANY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'business-units',
+      title: 'Business units',
+      intro: 'Every unit, its manager and its address.',
+    },
+    {
+      page: 'detail',
+      name: 'business-unit',
+      title: 'Business unit',
+    },
+    {
+      page: 'ask',
+      name: 'add-a-business-unit',
+      title: 'Add a business unit',
+      intro: 'Create a department, site or cost centre.',
+      submit: 'Add the unit',
+      done: 'The unit is added to the chart.',
+      steps: [
+        {
+          name: 'Unit',
+          schema: {
+            fields: [
+              {
+                name: 'name',
+                label: 'Name',
+                type: 'text',
+                required: true,
+                autocomplete: 'name',
+              },
+              { name: 'belongsUnder', label: 'Belongs under', type: 'text' },
+              { name: 'costCentre', label: 'Cost centre', type: 'text' },
+              {
+                name: 'headUnit',
+                label: 'Head of unit',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'organization-chart',
+      title: 'Organization chart',
+      intro: 'How the units sit under each other.',
+      notes: [
+        {
+          heading: 'Keep it simple',
+          text: 'Follow how money is approved, not the printed chart.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'move-a-unit',
+      title: 'Move a unit',
+      intro: 'Place a unit under a different parent.',
+      submit: 'Move it',
+      done: 'Moved. Approval paths follow the new place.',
+      steps: [
+        {
+          name: 'Move',
+          schema: {
+            fields: [
+              { name: 'unit', label: 'Unit', type: 'text', required: true },
+              {
+                name: 'newParent',
+                label: 'New parent',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'effectiveFrom',
+                label: 'Effective from',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

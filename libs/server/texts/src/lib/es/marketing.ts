@@ -4,10 +4,10 @@ import { Words } from '../words';
 export const marketing: Words = {
   'Brand guidelines': 'Directrices de marca',
   'Brand kit': 'Kit de marca',
-  'How one of the brand files is meant to be used.':
-    'Cómo debe usarse uno de los archivos de marca.',
+  Choice: 'Elección',
   'Never pull a logo from a website. Take it from here, so it is always the current one.':
     'Nunca saques un logotipo de una web. Cógelo de aquí y siempre será el actual.',
+  'Open partner of the moment': 'Abrir el socio del momento',
   'The files that are cleared for use.':
     'Los archivos autorizados para su uso.',
   'Use these': 'Usa estos',
@@ -15,18 +15,12 @@ export const marketing: Words = {
   'Create the campaign': 'Crear la campaña',
   'Every campaign, with what it spent and what it brought.':
     'Cada campaña, con lo que gastó y lo que aportó.',
-  'More marketing campaigns': 'Más campañas de marketing',
-  'New marketing campaigns show up here by themselves.':
-    'Las nuevas campañas de marketing aparecen aquí solas.',
   'No campaign ran': 'No hubo ninguna campaña',
-  'No marketing campaigns yet': 'Aún no hay campañas de marketing',
   'Saved as a draft. Nothing is sent before you start it.':
     'Guardado como borrador. No se envía nada antes de que la inicies.',
   'Say what you want to happen, then how much it may cost.':
     'Di qué quieres que ocurra y luego cuánto puede costar.',
   'Spend by channel': 'Gasto por canal',
-  'We couldn’t load the marketing campaigns':
-    'No hemos podido cargar las campañas de marketing',
   Contest: 'Concurso',
   'Contest ends in': 'El concurso termina en',
   Contests: 'Concursos',
@@ -101,7 +95,6 @@ export const marketing: Words = {
   'Save the newsletter': 'Guardar el boletín',
   'Saved. It is not sent before you say so.':
     'Guardado. No se envía hasta que tú lo digas.',
-  'What it says, and how many opened it.': 'Qué dice y cuántos lo abrieron.',
   'Write a newsletter': 'Escribir un boletín',
   'Write to one person, even if thousands read it.':
     'Escribe para una sola persona, aunque lo lean miles.',

@@ -37,12 +37,10 @@ export function provideBannersFakes(
     providePromotionRepositoryFake(),
     provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(PromotionRepositoryFake).setPromotions(
+      inject(PromotionRepositoryFake).set(
         seed.promotions ?? promotionMother.list(5),
       );
-      inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
-      );
+      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
     }),
   ]);
 }

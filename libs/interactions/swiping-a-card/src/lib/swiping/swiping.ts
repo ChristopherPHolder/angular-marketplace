@@ -32,13 +32,13 @@ const BUTTONS: Readonly<Record<SwipingChoice, readonly SwipeAction[]>> = {
 };
 
 /**
- * Turns swiping a card sideways with a finger into an action. The card follows
- * the finger and jumps back. Not everyone can swipe, so show the `buttons()`
- * for the same actions too:
+ * Turns swiping a card sideways with a finger into an action. Meanwhile
+ * `offset()` says how far the finger is, for whatever should follow it. Not
+ * everyone can swipe, so show the `buttons()` for the same actions too:
  *
  * ```html
  * <article interactionSwiping #swiping="interactionSwiping" (swiped)="do($event)">
- *   …
+ *   <img … [style.translate.px]="swiping.offset()" />
  *   @for (action of swiping.buttons(); track action) {
  *     <button type="button" (click)="do(action)">…</button>
  *   }
@@ -50,9 +50,9 @@ const BUTTONS: Readonly<Record<SwipingChoice, readonly SwipeAction[]>> = {
   exportAs: 'interactionSwiping',
   hostDirectives: [SwipeArea],
   host: {
-    // Without a choice, whatever is around the card can still be swiped.
-    '[style.touch-action]': "choice() === 'nothing' ? 'auto' : null",
-    '[style.translate]': "offset() ? offset() + 'px' : null",
+    // Without a choice, whatever is around the card can still be swiped. With
+    // one, `undefined` leaves it to the area, and `null` would remove it.
+    '[style.touch-action]': "choice() === 'nothing' ? 'auto' : undefined",
   },
 })
 export class Swiping {
@@ -70,7 +70,9 @@ export class Swiping {
   );
   readonly buttons = computed(() => BUTTONS[this.choice()]);
 
-  protected readonly offset = signal(0);
+  private readonly moved = signal(0);
+  /** In pixels, and zero while nobody swipes. */
+  readonly offset = this.moved.asReadonly();
   private hasSwiped = false;
 
   constructor() {
@@ -78,7 +80,7 @@ export class Swiping {
     area.swipeLeft.subscribe(() => this.swipe('left'));
     area.swipeRight.subscribe(() => this.swipe('right'));
     area.swipeMove.subscribe(({ x }) => {
-      if (this.choice() !== 'nothing') this.offset.set(x);
+      if (this.choice() !== 'nothing') this.moved.set(x);
     });
 
     const renderer = inject(Renderer2);

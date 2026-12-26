@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readRouteMapOptions } from './route-map-options';
 
 /** What the studio asks about “Route map”. */
-export const routemapSettings = widgetSettings(readRouteMapOptions, [
+export const routeMapSettings = widgetSettings(readRouteMapOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

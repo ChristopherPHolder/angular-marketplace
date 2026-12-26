@@ -1,13 +1,15 @@
-import type { AreaPlugin } from '@marketplace/server/plugins';
+import { Effect } from 'effect';
+import { Body } from '@marketplace/server/http';
+import { AreaMarkets } from '@marketplace/server/plugins';
 import { createPluginServer } from '@marketplace/server/testing';
 import { takeOverLateClaims } from './late-claims';
 import { ordersServer } from './orders-server';
 
 describe('orders server', () => {
   it('asks the buyer once the parcel is there', async () => {
-    const { data, told } = await openMarket();
+    const { change, told } = await openMarket();
 
-    await data.change('order', 'demo:1', { status: 'delivered' }, {});
+    await change('order', 'demo:1', { status: 'delivered' });
 
     await expect
       .poll(() => told)
@@ -15,13 +17,13 @@ describe('orders server', () => {
   });
 
   it('takes over what a seller doesn’t answer in time, and tells both', async () => {
-    const { data, told, lookAt } = await openMarket();
+    const { claim, told, lookAt } = await openMarket();
 
     await lookAt(new Date('2026-05-04T00:00:00Z'));
-    expect((await data.findOne('claim', 'demo:5'))['status']).toBe('open');
+    expect((await claim())['status']).toBe('open');
     await lookAt(new Date('2026-05-06T00:00:00Z'));
 
-    expect((await data.findOne('claim', 'demo:5'))['status']).toBe('escalated');
+    expect((await claim())['status']).toBe('escalated');
     await expect
       .poll(() => told)
       .toEqual([
@@ -31,24 +33,16 @@ describe('orders server', () => {
   });
 
   it('leaves alone what waits for the buyer', async () => {
-    const { data, lookAt } = await openMarket('waiting-for-buyer');
+    const { claim, lookAt } = await openMarket('waiting-for-buyer');
 
     await lookAt(new Date('2026-06-01T00:00:00Z'));
 
-    expect((await data.findOne('claim', 'demo:5'))['status']).toBe(
-      'waiting-for-buyer',
-    );
+    expect((await claim())['status']).toBe('waiting-for-buyer');
   });
 });
 
 async function openMarket(status = 'open') {
-  let lookAt: (now: Date) => Promise<void> = async () => undefined;
-  // The clock only knows real hours, so a test looks for itself.
-  const withClock: AreaPlugin = async (app, options) => {
-    lookAt = (now) => takeOverLateClaims(options.markets()[0], now);
-    await ordersServer(app, options);
-  };
-  const { data, told } = await createPluginServer(withClock, {
+  const { data, told, run } = await createPluginServer(ordersServer, {
     items: {
       order: [
         {
@@ -70,5 +64,18 @@ async function openMarket(status = 'open') {
       ],
     },
   });
-  return { data, told, lookAt: (now: Date) => lookAt(now) };
+  return {
+    told,
+    change: (kind: string, id: string, changes: Body) =>
+      run(data.change(kind, id, changes, {})),
+    claim: () => run(data.findOne('claim', 'demo:5')),
+    // The clock only knows real hours, so a test looks for itself.
+    lookAt: (now: Date) =>
+      run(
+        Effect.gen(function* () {
+          const [market] = yield* AreaMarkets.use(({ all }) => all);
+          yield* takeOverLateClaims(market, now.getTime());
+        }),
+      ),
+  };
 }

@@ -1,6 +1,6 @@
 import {
   Promotion,
-  isPromotionOpen,
+  PROMOTION_KIND,
 } from '@marketplace/entities/promotion/model';
 import {
   Day,
@@ -35,7 +35,7 @@ export function placeOnDays(
 ): readonly PlacedPromotion[] {
   const strip = { from: first, to: addDays(first, count - 1) };
   return promotions
-    .filter(isPromotionOpen)
+    .filter(PROMOTION_KIND.isOpen)
     .map((promotion) => ({ promotion, days: daysOf(promotion) }))
     .filter(({ days }) => rangesOverlap(days, strip))
     .sort((one, other) => (one.days.from < other.days.from ? -1 : 1))
@@ -61,7 +61,7 @@ export function runningOn(
     (promotion) =>
       promotion.id !== exceptId &&
       promotion.status !== 'draft' &&
-      isPromotionOpen(promotion) &&
+      PROMOTION_KIND.isOpen(promotion) &&
       rangesOverlap(days, daysOf(promotion)),
   );
 }

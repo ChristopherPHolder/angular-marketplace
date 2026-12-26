@@ -1,3 +1,4 @@
+import { Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { MapSource } from '@marketplace/core/maps/contract';
 import type { FoundPlace, MapShape } from '@marketplace/core/maps/util';
@@ -31,49 +32,52 @@ export function createDemoMapsSource(
   market: MarketConfiguration,
   connection: DemoConnection,
 ): MapSource {
-  // Streets are called what people there call them, whatever language somebody asks in.
   const demo = connection.market(market);
   const towns = townsIn(demo);
   if (towns) return onlyTowns(towns);
+  // Streets are called what people there call them, whatever language somebody asks in.
   const { addresses, language } = demo.world;
 
   return {
-    async findPlaces({ text, near }) {
-      const known = [
-        ...CITIES.map(cityPlace),
-        ...CITIES.flatMap((city) => streetPlaces(city, language)),
-        ...addresses.map(({ id, street, city }) => ({
-          id,
-          label: `${street}, ${city.postalCode} ${city.name}`,
-          coordinates: onStreet(street, city, language),
-        })),
-      ];
-      return bestOf(known, text, near);
-    },
+    findPlaces: ({ text, near }) =>
+      Effect.sync(() => {
+        const known = [
+          ...CITIES.map(cityPlace),
+          ...CITIES.flatMap((city) => streetPlaces(city, language)),
+          ...addresses.map(({ id, street, city }) => ({
+            id,
+            label: `${street}, ${city.postalCode} ${city.name}`,
+            coordinates: onStreet(street, city, language),
+          })),
+        ];
+        return bestOf(known, text, near);
+      }),
 
-    async nameOf({ coordinates }) {
-      const city = closest(CITIES, (one) => one.coordinates, coordinates);
-      if (distanceBetween(city.coordinates, coordinates) > NEARBY)
-        return undefined;
-      return {
-        ...closest(
-          streetPlaces(city, language),
-          (one) => one.coordinates,
+    nameOf: ({ coordinates }) =>
+      Effect.sync(() => {
+        const city = closest(CITIES, (one) => one.coordinates, coordinates);
+        if (distanceBetween(city.coordinates, coordinates) > NEARBY)
+          return undefined;
+        return {
+          ...closest(
+            streetPlaces(city, language),
+            (one) => one.coordinates,
+            coordinates,
+          ),
           coordinates,
-        ),
-        coordinates,
-      };
-    },
+        };
+      }),
 
-    async shapesIn({ bounds }) {
-      const isFar = bounds.north - bounds.south > STREETS_UP_TO;
-      return CITIES.filter((city) => overlap(boundsOfCity(city), bounds))
-        .flatMap((city) => shapesOf(city, language))
-        .filter(
-          ({ kind }: MapShape) =>
-            !isFar || kind === 'district' || kind === 'water',
-        );
-    },
+    shapesIn: ({ bounds }) =>
+      Effect.sync(() => {
+        const isFar = bounds.north - bounds.south > STREETS_UP_TO;
+        return CITIES.filter((city) => overlap(boundsOfCity(city), bounds))
+          .flatMap((city) => shapesOf(city, language))
+          .filter(
+            ({ kind }: MapShape) =>
+              !isFar || kind === 'district' || kind === 'water',
+          );
+      }),
   };
 }
 
@@ -94,19 +98,18 @@ function townsIn({
 }
 
 /** Nobody has streets to draw for them. */
-function onlyTowns(known: readonly FoundPlace[]): MapSource {
-  return {
-    findPlaces: async ({ text, near }) => bestOf(known, text, near),
-    async nameOf({ coordinates }) {
+const onlyTowns = (known: readonly FoundPlace[]): MapSource => ({
+  findPlaces: ({ text, near }) => Effect.sync(() => bestOf(known, text, near)),
+  nameOf: ({ coordinates }) =>
+    Effect.sync(() => {
       if (!known.length) return undefined;
       const town = closest(known, (one) => one.coordinates, coordinates);
       return distanceBetween(town.coordinates, coordinates) > NEARBY
         ? undefined
         : { ...town, coordinates };
-    },
-    shapesIn: async () => [],
-  };
-}
+    }),
+  shapesIn: () => Effect.succeed([]),
+});
 
 /** Where every word somebody typed is the start of one, with or without accents. */
 function bestOf(

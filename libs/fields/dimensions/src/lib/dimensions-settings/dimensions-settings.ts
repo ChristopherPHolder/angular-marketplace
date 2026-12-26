@@ -1,15 +1,14 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
-import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { Component } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { FormField } from '@marketplace/design-system/form-field';
 import { Select, SelectOption } from '@marketplace/design-system/select';
-import { Switch } from '@marketplace/design-system/switch';
+import { FieldSettings, UsageSettings } from '@marketplace/fields/shared';
 import { DIMENSION_UNITS } from '../dimensions';
 
 /** Dimensions in the studio, where a market sets up its catalog. */
 @Component({
   selector: 'field-dimensions-settings',
-  imports: [FormField, Select, Switch, TextPipe],
+  imports: [FormField, Select, TextPipe, UsageSettings],
   templateUrl: './dimensions-settings.html',
   styles: `
     :host {
@@ -18,37 +17,8 @@ import { DIMENSION_UNITS } from '../dimensions';
     }
   `,
 })
-export class DimensionsSettings {
-  readonly attribute = input.required<AttributeDefinition>();
-  readonly value = input<Partial<AttributeDefinition>, unknown>(
-    {},
-    { transform: readDraft },
-  );
-  readonly valueChange = output<AttributeDefinition>();
-
-  /** The attribute with what was changed here. `value` can hold a version that isn't saved yet. */
-  protected readonly settings = linkedSignal<AttributeDefinition>(() => ({
-    ...this.attribute(),
-    ...this.value(),
-  }));
-
+export class DimensionsSettings extends FieldSettings {
   protected readonly units: readonly SelectOption[] = DIMENSION_UNITS.map(
     (unit) => ({ value: unit, label: unit }),
   );
-
-  protected change(changes: Partial<AttributeDefinition>): void {
-    this.settings.update((settings) => ({ ...settings, ...changes }));
-    this.valueChange.emit(this.settings());
-  }
-}
-
-/** Anything but an attribute isn't a version of the settings. */
-function readDraft(value: unknown): Partial<AttributeDefinition> {
-  const isAttribute =
-    typeof value === 'object' &&
-    value !== null &&
-    'name' in value &&
-    'label' in value &&
-    'type' in value;
-  return isAttribute ? (value as Partial<AttributeDefinition>) : {};
 }

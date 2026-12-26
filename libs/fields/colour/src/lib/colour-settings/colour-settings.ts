@@ -1,16 +1,15 @@
-import { Component, input, linkedSignal, output } from '@angular/core';
-import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { Component } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Checkbox } from '@marketplace/design-system/checkbox';
-import { Switch } from '@marketplace/design-system/switch';
 import { toggleItem } from '@marketplace/toolkit/collections';
+import { FieldSettings, UsageSettings } from '@marketplace/fields/shared';
 import { COLOUR_NAMES } from '../colour';
 import { ColourDot } from '../colour-dot/colour-dot';
 
 /** Colour in the studio, where a market sets up its catalog. */
 @Component({
   selector: 'field-colour-settings',
-  imports: [Checkbox, ColourDot, Switch, TextPipe],
+  imports: [Checkbox, ColourDot, TextPipe, UsageSettings],
   templateUrl: './colour-settings.html',
   styles: `
     :host {
@@ -37,40 +36,11 @@ import { ColourDot } from '../colour-dot/colour-dot';
     }
   `,
 })
-export class ColourSettings {
-  readonly attribute = input.required<AttributeDefinition>();
-  readonly value = input<Partial<AttributeDefinition>, unknown>(
-    {},
-    { transform: readDraft },
-  );
-  readonly valueChange = output<AttributeDefinition>();
-
-  /** The attribute with what was changed here. `value` can hold a version that isn't saved yet. */
-  protected readonly settings = linkedSignal<AttributeDefinition>(() => ({
-    ...this.attribute(),
-    ...this.value(),
-  }));
-
+export class ColourSettings extends FieldSettings {
   protected readonly colours = COLOUR_NAMES;
 
   protected toggle(colour: string): void {
     const chosen = toggleItem(this.settings().options ?? [], colour);
-    this.change({ options: chosen.length ? chosen : undefined });
+    this.choose(chosen);
   }
-
-  protected change(changes: Partial<AttributeDefinition>): void {
-    this.settings.update((settings) => ({ ...settings, ...changes }));
-    this.valueChange.emit(this.settings());
-  }
-}
-
-/** Anything but an attribute isn't a version of the settings. */
-function readDraft(value: unknown): Partial<AttributeDefinition> {
-  const isAttribute =
-    typeof value === 'object' &&
-    value !== null &&
-    'name' in value &&
-    'label' in value &&
-    'type' in value;
-  return isAttribute ? (value as Partial<AttributeDefinition>) : {};
 }

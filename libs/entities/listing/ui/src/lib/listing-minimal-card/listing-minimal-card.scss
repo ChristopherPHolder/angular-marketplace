@@ -6,16 +6,9 @@
   color: var(--color-text);
   font: 400 0.9375rem / 1.4 var(--font-body);
 }
-entity-listing-picture {
+entity-listing-card-picture {
   overflow: clip;
   border-radius: var(--radius-card, var(--radius));
-}
-/* Above the link that covers the whole card. */
-.buttons {
-  position: absolute;
-  z-index: 2;
-  inset-block-start: calc(var(--space) * 2);
-  inset-inline-end: calc(var(--space) * 2);
 }
 .line {
   display: grid;

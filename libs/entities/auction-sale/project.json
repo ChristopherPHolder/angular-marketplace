@@ -4,22 +4,5 @@
   "sourceRoot": "libs/entities/auction-sale",
   "prefix": "entity",
   "projectType": "library",
-  "tags": ["layer:entities", "type:domain"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/entities/auction-sale/ng-package.json",
-        "tsConfig": "libs/entities/auction-sale/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/entities/auction-sale/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:entities", "type:domain"]
 }

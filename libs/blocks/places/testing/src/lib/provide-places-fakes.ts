@@ -29,7 +29,7 @@ export function providePlacesFakes(
     provideMarket({ market: 'wheels', name: 'Wheels' }),
     provideStoreRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(StoreRepositoryFake).setStores(seed.stores ?? storeMother.list(5));
+      inject(StoreRepositoryFake).set(seed.stores ?? storeMother.list(5));
     }),
   ]);
 }

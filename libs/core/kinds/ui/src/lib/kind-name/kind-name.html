@@ -1,0 +1,5 @@
+@if (link(); as path) {
+  <a [coreMarketLink]="path + '/' + one().id">{{ kind().titleOf(one()) }}</a>
+} @else {
+  <span>{{ kind().titleOf(one()) }}</span>
+}

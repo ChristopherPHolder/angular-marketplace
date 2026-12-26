@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { choiceIn } from '@marketplace/core/kinds/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import {
   DatePipe,
@@ -24,10 +25,7 @@ import {
 } from '@marketplace/design-system/segmented-control';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat } from '@marketplace/design-system/stat';
-import {
-  PLACE_HOLD_REASON_OPTIONS,
-  venueEventOption,
-} from '@marketplace/entities/venue-event/model';
+import { PLACE_HOLD_REASON_OPTIONS } from '@marketplace/entities/venue-event/model';
 import { EventsStore } from '@marketplace/venues/events/data-access';
 import { HoldsStore } from '@marketplace/venues/holds/data-access';
 import { HoldRow, holdRows, releaseHold } from '@marketplace/venues/holds/util';
@@ -106,8 +104,7 @@ export class HeldPlacesPage {
       .map((row) => ({
         ...row,
         key: `${row.event.id} ${row.hold.id}`,
-        reason: venueEventOption(PLACE_HOLD_REASON_OPTIONS, row.hold.reason)
-          .label,
+        reason: choiceIn(PLACE_HOLD_REASON_OPTIONS, row.hold.reason).label,
         price: this.moneyOf(row.worth),
         releaseLabel: this.texts.text('Release {name}', {
           name: `${row.hold.name}, ${row.event.title}`,

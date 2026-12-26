@@ -30,12 +30,12 @@
                   [coreMarketLink]="
                     'selling/returns-received/return-decision/' + row.claim.id
                   "
-                  >{{ row.claim | claimTitle }}</a
+                  >{{ row.claim.subject }}</a
                 >
                 @if (row.isMine) {
                   <selling-due [at]="row.claim.answerBy" />
                 } @else {
-                  <entity-claim-label [claim]="row.claim" />
+                  <core-kind-label [kind]="claimKind" [one]="row.claim" />
                 }
               </div>
               <p>{{ row.claim.description }}</p>

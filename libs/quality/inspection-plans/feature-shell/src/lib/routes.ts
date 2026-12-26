@@ -1,86 +1,82 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { InspectionPlansStore } from '@marketplace/quality/inspection-plans/data-access';
+import { PLAN_VIEWS } from '@marketplace/entities/plan/ui';
 
-/**
- * What to check, and how closely.
- * Only for people with `quality.inspection-plans.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What to check, and how closely. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('quality/inspection-plans'),
-      permissionGuard('quality.inspection-plans.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Inspection plans',
-        resolve: {
-          page: pageLayout('quality/inspection-plans/inspection-plans'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/inspection-plans/feature-inspection-plans'
-            )
-          ).InspectionPlansPage,
-      },
-      {
-        path: 'inspection-plan/:id',
-        title: 'Inspection plan',
-        resolve: {
-          page: pageLayout('quality/inspection-plans/inspection-plan'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/inspection-plans/feature-inspection-plan'
-            )
-          ).InspectionPlanPage,
-      },
-      {
-        path: 'write-an-inspection-plan',
-        title: 'Write an inspection plan',
-        resolve: {
-          page: pageLayout('quality/inspection-plans/write-an-inspection-plan'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/inspection-plans/feature-write-an-inspection-plan'
-            )
-          ).WriteAnInspectionPlanPage,
-      },
-      {
-        path: 'inspection-coverage',
-        title: 'Inspection coverage',
-        resolve: {
-          page: pageLayout('quality/inspection-plans/inspection-coverage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/inspection-plans/feature-inspection-coverage'
-            )
-          ).InspectionCoveragePage,
-      },
-      {
-        path: 'sample-size-rules',
-        title: 'Sample size rules',
-        resolve: {
-          page: pageLayout('quality/inspection-plans/sample-size-rules'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/inspection-plans/feature-sample-size-rules'
-            )
-          ).SampleSizeRulesPage,
-      },
-    ],
+    domain: 'quality/inspection-plans',
+    access: 'permission',
+    store: InspectionPlansStore,
+    views: PLAN_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'inspection-plans',
+      title: 'Inspection plans',
+      intro: 'Plans by product group.',
+    },
+    {
+      page: 'detail',
+      name: 'inspection-plan',
+      title: 'Inspection plan',
+    },
+    {
+      page: 'create',
+      name: 'write-an-inspection-plan',
+      title: 'Write an inspection plan',
+      intro: 'List the checks an inspector runs.',
+      submit: 'Save the plan',
+      done: 'The plan is saved.',
+    },
+    {
+      page: 'overview',
+      name: 'inspection-coverage',
+      title: 'Inspection coverage',
+      intro: 'Which goods have a plan and which slip through.',
+      notes: [
+        {
+          heading: 'Start with risk',
+          text: 'Children’s things and electrics first. Plain cloth can wait.',
+        },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'sample-size-rules',
+      title: 'Sample size rules',
+      intro: 'How many pieces to check from a delivery.',
+      submit: 'Save the rules',
+      done: 'The sampling rules are saved.',
+      steps: [
+        {
+          name: 'Sampling',
+          schema: {
+            fields: [
+              {
+                name: 'smallLotsPieces',
+                label: 'Small lots, pieces',
+                type: 'number',
+                min: 1,
+                max: 500,
+              },
+              {
+                name: 'largeLotsPercent',
+                label: 'Large lots, percent',
+                type: 'number',
+                min: 1,
+                max: 100,
+              },
+              {
+                name: 'doubleAfterRejection',
+                label: 'Double after a rejection',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

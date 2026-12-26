@@ -10,8 +10,8 @@
         {{ 'Returns to handle' | text }}
       </a>
       <div class="names">
-        <h1>{{ shown | claimTitle }}</h1>
-        <entity-claim-label [claim]="shown" />
+        <h1>{{ shown.subject }}</h1>
+        <core-kind-label [kind]="claimKind" [one]="shown" />
         @if (isMyTurn()) {
           <selling-due [at]="shown.answerBy" />
         }
@@ -105,7 +105,7 @@
         </div>
       </dl>
       @for (parcel of parcels(); track parcel.id) {
-        <entity-shipment-card [shipment]="parcel" />
+        <core-kind-card [views]="shipmentViews" [one]="parcel" />
       }
     </ng-template>
   } @else if (claim.error()) {

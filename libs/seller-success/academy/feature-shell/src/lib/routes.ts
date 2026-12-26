@@ -1,77 +1,97 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { SELLER_VIEWS } from '@marketplace/entities/seller/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AcademyStore } from '@marketplace/seller-success/academy/data-access';
+import { COURSE_VIEWS } from '@marketplace/entities/course/ui';
 
-/**
- * Learning to sell better.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Learning to sell better. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('seller-success/academy'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Seller lessons',
-        resolve: { page: pageLayout('seller-success/academy/seller-lessons') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/academy/feature-seller-lessons'
-            )
-          ).SellerLessonsPage,
-      },
-      {
-        path: 'seller-lesson/:id',
-        title: 'Seller lesson',
-        resolve: { page: pageLayout('seller-success/academy/seller-lesson') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/academy/feature-seller-lesson'
-            )
-          ).SellerLessonPage,
-      },
-      {
-        path: 'book-a-coaching-call',
-        title: 'Book a coaching call',
-        resolve: {
-          page: pageLayout('seller-success/academy/book-a-coaching-call'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/academy/feature-book-a-coaching-call'
-            )
-          ).BookACoachingCallPage,
-      },
-      {
-        path: 'learning-progress',
-        title: 'Learning progress',
-        resolve: {
-          page: pageLayout('seller-success/academy/learning-progress'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/academy/feature-learning-progress'
-            )
-          ).LearningProgressPage,
-      },
-      {
-        path: 'rate-a-lesson',
-        title: 'Rate a lesson',
-        resolve: { page: pageLayout('seller-success/academy/rate-a-lesson') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-success/academy/feature-rate-a-lesson'
-            )
-          ).RateALessonPage,
-      },
-    ],
+    domain: 'seller-success/academy',
+    access: 'signed-in',
+    store: AcademyStore,
+    views: COURSE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'seller-lessons',
+      title: 'Seller lessons',
+      intro: 'Lessons from short tips to full courses.',
+    },
+    {
+      page: 'detail',
+      name: 'seller-lesson',
+      title: 'Seller lesson',
+    },
+    {
+      page: 'ask',
+      name: 'book-a-coaching-call',
+      title: 'Book a coaching call',
+      intro: 'Talk with somebody who has sold a lot.',
+      submit: 'Book the call',
+      done: 'Booked. We send the link.',
+      steps: [
+        {
+          name: 'Call',
+          schema: {
+            fields: [
+              { name: 'topic', label: 'Topic', type: 'text', required: true },
+              { name: 'day', label: 'Day', type: 'date', required: true },
+              { name: 'time', label: 'Time', type: 'time', required: true },
+              {
+                name: 'wantSolve',
+                label: 'What do you want to solve?',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'learning-progress',
+      title: 'Learning progress',
+      intro: 'Lessons you finished and those left.',
+      views: SELLER_VIEWS,
+      all: 'sellers',
+      notes: [
+        {
+          heading: 'Ten minutes',
+          text: 'A short lesson a week is enough to keep improving.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'rate-a-lesson',
+      title: 'Rate a lesson',
+      intro: 'Say whether a lesson helped.',
+      submit: 'Send rating',
+      done: 'Thank you for the rating.',
+      steps: [
+        {
+          name: 'Rating',
+          schema: {
+            fields: [
+              { name: 'lesson', label: 'Lesson', type: 'text', required: true },
+              {
+                name: 'stars',
+                label: 'Stars',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 5,
+              },
+              {
+                name: 'wasMissing',
+                label: 'What was missing?',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

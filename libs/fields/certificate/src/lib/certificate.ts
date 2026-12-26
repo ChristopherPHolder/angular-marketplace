@@ -1,5 +1,6 @@
 import { Day, isDay } from '@marketplace/toolkit/dates';
 import { safeWebsite } from '@marketplace/toolkit/urls';
+import { partsOf, textIn } from '@marketplace/fields/shared';
 
 /** A promise somebody else checked, such as an organic label or an appraisal. */
 export interface Certificate {
@@ -42,15 +43,4 @@ export function readCertificate(
 /** On its last day it still counts. */
 export function isExpired({ validUntil }: Certificate, today: Day): boolean {
   return validUntil !== undefined && validUntil < today;
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
 }

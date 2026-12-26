@@ -1,47 +1,72 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TranslationsStore } from '@marketplace/product-data/translations/data-access';
+import { ITEM_VIEWS } from '@marketplace/entities/item/ui';
 
-/**
- * Items in other languages.
- * Only for people with `product-data.translations.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Items in other languages. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('product-data/translations'),
-      permissionGuard('product-data.translations.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Items to translate',
-        resolve: {
-          page: pageLayout('product-data/translations/items-to-translate'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/translations/feature-items-to-translate'
-            )
-          ).ItemsToTranslatePage,
-      },
-      {
-        path: 'translate-an-item',
-        title: 'Translate an item',
-        resolve: {
-          page: pageLayout('product-data/translations/translate-an-item'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/product-data/translations/feature-translate-an-item'
-            )
-          ).TranslateAnItemPage,
-      },
-    ],
+    domain: 'product-data/translations',
+    access: 'permission',
+    store: TranslationsStore,
+    views: ITEM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'items-to-translate',
+      title: 'Items to translate',
+      intro: 'Approved items that lack another language.',
+      always: { status: 'approved' },
+    },
+    {
+      page: 'ask',
+      name: 'translate-an-item',
+      title: 'Translate an item',
+      intro: 'Translate the meaning, not the words.',
+      submit: 'Save the translation',
+      done: 'Saved. Someone who speaks it reads it once.',
+      steps: [
+        {
+          name: 'Which',
+          schema: {
+            fields: [
+              {
+                name: 'itemNumber',
+                label: 'Item number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'language',
+                label: 'Language',
+                type: 'choice',
+                required: true,
+                options: toOptions(['German', 'French', 'Spanish', 'Italian']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Texts',
+          schema: {
+            fields: [
+              {
+                name: 'translatedName',
+                label: 'Translated name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'translatedDescription',
+                label: 'Translated description',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

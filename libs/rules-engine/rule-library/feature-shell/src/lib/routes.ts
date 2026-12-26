@@ -1,86 +1,130 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { BUSINESS_RULE_VIEWS } from '@marketplace/entities/business-rule/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RuleLibraryStore } from '@marketplace/rules-engine/rule-library/data-access';
+import { APP_VIEWS } from '@marketplace/entities/app/ui';
 
-/**
- * Rule patterns others already got right.
- * Only for people with `rules-engine.rule-library.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Rule patterns others already got right. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('rules-engine/rule-library'),
-      permissionGuard('rules-engine.rule-library.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Rule templates',
-        resolve: {
-          page: pageLayout('rules-engine/rule-library/rule-templates'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/rule-library/feature-rule-templates'
-            )
-          ).RuleTemplatesPage,
-      },
-      {
-        path: 'rule-template/:id',
-        title: 'Rule template',
-        resolve: {
-          page: pageLayout('rules-engine/rule-library/rule-template'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/rule-library/feature-rule-template'
-            )
-          ).RuleTemplatePage,
-      },
-      {
-        path: 'publish-a-rule-template',
-        title: 'Publish a rule template',
-        resolve: {
-          page: pageLayout('rules-engine/rule-library/publish-a-rule-template'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/rule-library/feature-publish-a-rule-template'
-            )
-          ).PublishARuleTemplatePage,
-      },
-      {
-        path: 'template-adoption',
-        title: 'Template adoption',
-        resolve: {
-          page: pageLayout('rules-engine/rule-library/template-adoption'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/rule-library/feature-template-adoption'
-            )
-          ).TemplateAdoptionPage,
-      },
-      {
-        path: 'use-a-template',
-        title: 'Use a template',
-        resolve: {
-          page: pageLayout('rules-engine/rule-library/use-a-template'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rules-engine/rule-library/feature-use-a-template'
-            )
-          ).UseATemplatePage,
-      },
-    ],
+    domain: 'rules-engine/rule-library',
+    access: 'permission',
+    store: RuleLibraryStore,
+    views: APP_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'rule-templates',
+      title: 'Rule templates',
+      intro: 'Ready-made rules to start from.',
+      views: BUSINESS_RULE_VIEWS,
+      all: 'businessRules',
+    },
+    {
+      page: 'detail',
+      name: 'rule-template',
+      title: 'Rule template',
+    },
+    {
+      page: 'ask',
+      name: 'publish-a-rule-template',
+      title: 'Publish a rule template',
+      intro: 'Share a rule that proved itself.',
+      submit: 'Publish',
+      done: 'The template is in the library after a check.',
+      steps: [
+        {
+          name: 'Template',
+          schema: {
+            fields: [
+              {
+                name: 'name',
+                label: 'Name',
+                type: 'text',
+                required: true,
+                autocomplete: 'name',
+              },
+              {
+                name: 'takenFromRule',
+                label: 'Taken from rule set',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Help',
+          schema: {
+            fields: [
+              {
+                name: 'solves',
+                label: 'What it solves',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'category',
+                label: 'Category',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Pricing', 'Fraud', 'Delivery', 'Service']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'template-adoption',
+      title: 'Template adoption',
+      intro: 'Which templates are used, and which gather dust.',
+    },
+    {
+      page: 'ask',
+      name: 'use-a-template',
+      title: 'Use a template',
+      intro: 'Fill in the blanks and have a working rule.',
+      submit: 'Start from it',
+      done: 'A draft rule set is ready for you.',
+      steps: [
+        {
+          name: 'Use',
+          schema: {
+            fields: [
+              {
+                name: 'templateName',
+                label: 'Template name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newRuleSet',
+                label: 'New rule set name',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Blanks',
+          schema: {
+            fields: [
+              {
+                name: 'thresholdValue',
+                label: 'Threshold value',
+                type: 'number',
+                min: 0,
+                max: 1000000,
+              },
+              { name: 'market', label: 'Market', type: 'text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

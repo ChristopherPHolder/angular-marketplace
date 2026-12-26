@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { NodeServices } from '@effect/platform-node';
+import { Effect } from 'effect';
 import {
   mergeConfiguration,
   sectionsIn,
@@ -15,13 +17,18 @@ import { readPlan } from '../testing/plan';
 import { expandModules } from '@marketplace/server/domains';
 import {
   MarketDefinition,
+  PERSONAL_PAGES,
   WORK_PAGES,
   markets,
 } from '@marketplace/server/markets';
 import { chooseMarkets } from './own-markets';
 
 /** The demo markets, and those of `markets/`, the folder of files. */
-const all = chooseMarkets({ builtIn: markets, folder: 'markets' });
+const all = await Effect.runPromise(
+  chooseMarkets({ builtIn: markets, folder: 'markets' }).pipe(
+    Effect.provide(NodeServices.layer),
+  ),
+);
 const named = all.map((market) => ({
   name: market.configuration.name,
   market,
@@ -51,7 +58,9 @@ describe('the markets in this repository', () => {
     const on = expandModules(modules);
 
     // Those are the same everywhere, and leave out what a market doesn't do.
-    const own = Object.entries(pages).filter(([page]) => !(page in WORK_PAGES));
+    const own = Object.entries(pages).filter(
+      ([page]) => !(page in WORK_PAGES || page in PERSONAL_PAGES),
+    );
     const shown = [...own.map(([, page]) => page), ...Object.values(catalog)]
       .flatMap(({ slots = {} }) => sectionsIn(slots))
       .flatMap(({ widgets }) => widgets.map(({ widget }) => widget));

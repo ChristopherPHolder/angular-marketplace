@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readResultGridOptions } from './result-grid-options';
 
 /** What the studio asks about “Result grid”. */
-export const resultgridSettings = widgetSettings(readResultGridOptions, [
+export const resultGridSettings = widgetSettings(readResultGridOptions, [
   {
     name: 'card',
     label: 'What a card says',

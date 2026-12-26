@@ -1,39 +1,4 @@
 import type { Form } from './form';
-import type { FormStatus } from './form-options';
-
-/** What to call one, in a list or a page title. */
-export function formTitle(form: Form): string {
-  return form.name;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<FormStatus, readonly FormStatus[]>> = {
-  draft: ['open', 'archived'],
-  open: ['closed'],
-  closed: ['open', 'archived'],
-  archived: ['draft'],
-};
-
-const OPEN: readonly FormStatus[] = ['draft'];
-
-export function nextFormStatuses({
-  status,
-}: Pick<Form, 'status'>): readonly FormStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canFormBecome(
-  { status }: Pick<Form, 'status'>,
-  next: FormStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isFormOpen({ status }: Pick<Form, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 /** Whether somebody could answer it at this moment. */
 export function isFormOpenAt(

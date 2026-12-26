@@ -1,80 +1,113 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SpendAnalysisStore } from '@marketplace/sourcing/spend-analysis/data-access';
+import { METRIC_VIEWS } from '@marketplace/entities/metric/ui';
 
-/**
- * Understanding where company money goes.
- * Only for people with `sourcing.spend-analysis.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Understanding where company money goes. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('sourcing/spend-analysis'),
-      permissionGuard('sourcing.spend-analysis.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Spend records',
-        resolve: { page: pageLayout('sourcing/spend-analysis/spend-records') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/spend-analysis/feature-spend-records'
-            )
-          ).SpendRecordsPage,
-      },
-      {
-        path: 'spend-breakdown/:id',
-        title: 'Spend breakdown',
-        resolve: {
-          page: pageLayout('sourcing/spend-analysis/spend-breakdown'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/spend-analysis/feature-spend-breakdown'
-            )
-          ).SpendBreakdownPage,
-      },
-      {
-        path: 'upload-spend-data',
-        title: 'Upload spend data',
-        resolve: {
-          page: pageLayout('sourcing/spend-analysis/upload-spend-data'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/spend-analysis/feature-upload-spend-data'
-            )
-          ).UploadSpendDataPage,
-      },
-      {
-        path: 'spend-cube',
-        title: 'Spend cube',
-        resolve: { page: pageLayout('sourcing/spend-analysis/spend-cube') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/spend-analysis/feature-spend-cube'
-            )
-          ).SpendCubePage,
-      },
-      {
-        path: 'classify-spend',
-        title: 'Classify spend',
-        resolve: { page: pageLayout('sourcing/spend-analysis/classify-spend') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sourcing/spend-analysis/feature-classify-spend'
-            )
-          ).ClassifySpendPage,
-      },
-    ],
+    domain: 'sourcing/spend-analysis',
+    access: 'permission',
+    store: SpendAnalysisStore,
+    views: METRIC_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'spend-records',
+      title: 'Spend records',
+      intro: 'Figures on spend, one measure at a time.',
+    },
+    {
+      page: 'detail',
+      name: 'spend-breakdown',
+      title: 'Spend breakdown',
+    },
+    {
+      page: 'ask',
+      name: 'upload-spend-data',
+      title: 'Upload spend data',
+      intro: 'Bring invoice lines from your finance system.',
+      submit: 'Start the upload',
+      done: 'We are reading the data. Classification follows.',
+      steps: [
+        {
+          name: 'File',
+          schema: {
+            fields: [
+              {
+                name: 'sourceSystem',
+                label: 'Source system',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'linkFile',
+                label: 'Link to the file',
+                type: 'link',
+                required: true,
+              },
+              {
+                name: 'periodFrom',
+                label: 'Period from',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'period',
+                label: 'Period to',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'spend-cube',
+      title: 'Spend cube',
+      intro: 'Spend by category, supplier and unit together.',
+      notes: [
+        {
+          heading: 'Off contract',
+          text: 'Purchases outside agreements are the first place to look.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'classify-spend',
+      title: 'Classify spend',
+      intro: 'Give unclassified lines a category.',
+      submit: 'Save the class',
+      done: 'Saved. Similar lines follow it.',
+      steps: [
+        {
+          name: 'Class',
+          schema: {
+            fields: [
+              {
+                name: 'supplierLineText',
+                label: 'Supplier or line text',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'category',
+                label: 'Category',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'applyPastRecords',
+                label: 'Apply to past records',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

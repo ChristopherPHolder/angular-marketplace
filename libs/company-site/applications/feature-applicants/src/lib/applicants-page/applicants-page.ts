@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { Hiring } from '@marketplace/company-site/applications/data-access';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -56,7 +57,9 @@ export class ApplicantsPage {
     sort: 'updatedAt',
     filters: ['status', 'jobId', 'source'],
   });
-  protected readonly applicants = this.hiring.applicants(this.address.request);
+  protected readonly applicants = keepShowing(
+    this.hiring.applicants(this.address.request),
+  );
   protected readonly orders = ORDERS;
   protected readonly fields = computed((): readonly ListFilter[] => [
     {

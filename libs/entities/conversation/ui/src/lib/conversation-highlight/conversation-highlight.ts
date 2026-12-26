@@ -6,7 +6,7 @@ import {
   lastMessageOf,
 } from '@marketplace/entities/conversation/model';
 
-/** What people look for in a conversation. Every larger view has it in it. */
+/** What people look for in a conversation. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-conversation-highlight',
   imports: [Badge, TextPipe],

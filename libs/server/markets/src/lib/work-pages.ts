@@ -2,39 +2,17 @@ import { ConfigurationLayer } from '@marketplace/core/configuration/util';
 import { section, widget } from './page-parts';
 
 /**
- * What belongs on the pages people come back to: their orders, and what they
- * sell. They work the same in every market, so every preset starts with them.
+ * What belongs on the pages people come back to: one of their orders, and
+ * what they sell. They work the same in every market, so every preset starts with them.
  * Whatever is about something a market doesn’t do, it leaves out by itself.
  */
 export const WORK_PAGES = {
-  'orders/overview/my-purchases': {
-    template: 'tabs',
-    slots: {
-      navigation: [
-        section('stack', [
-          widget('account/profile/account-menu', { look: 'row' }),
-        ]),
-      ],
-      main: [section('stack', ['orders/overview/spending-summary'])],
-    },
-  },
-  'orders/history/orders': {
-    template: 'tabs',
-    slots: {
-      navigation: [
-        section('stack', [
-          widget('account/profile/account-menu', { look: 'row' }),
-        ]),
-      ],
-      header: [section('stack', ['orders/overview/waiting-for-you'])],
-    },
-  },
   'orders/history/order': {
-    template: 'tabs',
+    template: '',
     slots: {
       main: [
         section('stack', [
-          'orders/delivery/delivery-estimate',
+          widget('orders/delivery/delivery-estimate', { title: 'Your parcel' }),
           'orders/claims/claim-status',
           'orders/refunds/refund-status',
           'orders/returns/return-eligibility',
@@ -45,7 +23,7 @@ export const WORK_PAGES = {
     },
   },
   'orders/delivery/track-delivery': {
-    template: 'tabs',
+    template: '',
     slots: {
       main: [section('stack', ['orders/delivery/pickup-points'])],
     },

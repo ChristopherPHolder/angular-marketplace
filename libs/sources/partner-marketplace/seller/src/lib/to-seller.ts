@@ -1,7 +1,7 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   PartnerShop,
   fromOwnId,
-  ourWord,
   fromAddress,
   fromMillis,
 } from '@marketplace/sources/partner-marketplace/connection';

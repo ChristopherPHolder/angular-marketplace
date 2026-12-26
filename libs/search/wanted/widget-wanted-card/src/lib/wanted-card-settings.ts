@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readWantedCardOptions } from './wanted-card-options';
 
 /** What the studio asks about “Wanted card”. */
-export const wantedcardSettings = widgetSettings(readWantedCardOptions, [
+export const wantedCardSettings = widgetSettings(readWantedCardOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'What it says above the form', type: 'text' },
   { name: 'submit', label: 'Text of the button', type: 'text' },

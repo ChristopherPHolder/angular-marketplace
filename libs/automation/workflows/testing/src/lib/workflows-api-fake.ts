@@ -58,10 +58,8 @@ export class WorkflowsApiFake
   }
 
   private keep(after: Workflow): Workflow {
-    this.repository.setWorkflows(
-      this.repository
-        .getWorkflows()
-        .map((one) => (one.id === after.id ? after : one)),
+    this.repository.set(
+      this.repository.all().map((one) => (one.id === after.id ? after : one)),
     );
     return after;
   }

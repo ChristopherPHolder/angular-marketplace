@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readNativeAdOptions } from './native-ad-options';
 
 /** What the studio asks about “Native ad”. */
-export const nativeadSettings = widgetSettings(readNativeAdOptions, [
+export const nativeAdSettings = widgetSettings(readNativeAdOptions, [
   {
     name: 'placement',
     label: 'Which campaigns, by the place they were booked for',

@@ -1,3 +1,4 @@
+import { Cause, DateTime, Duration, Effect, Result } from 'effect';
 import { decide } from '@marketplace/automation/decision-tables/util';
 import {
   FlowStep,
@@ -9,13 +10,14 @@ import {
   wayOut,
 } from '@marketplace/automation/workflows/util';
 import type { WorkflowRunStep } from '@marketplace/entities/workflow-run/model';
+import { Conflict } from '@marketplace/server/http';
 import {
   AutomationItems,
   KeptRun,
   KeptWorkflow,
   flowOfRun,
 } from './automation-items';
-import { AutomationWorld, Refusal } from './automation-world';
+import { AutomationWorld, WorldError } from './automation-world';
 import { ActionRequest, performAction } from './perform-action';
 
 const MOST_ATTEMPTS = 3;
@@ -25,19 +27,17 @@ export interface StepContext {
   readonly workflow: KeptWorkflow;
   readonly world: AutomationWorld;
   readonly items: AutomationItems;
-  /** Does it in the name of the workflow, so whatever starts because of it is counted. */
-  readonly inTurn: <T>(work: () => Promise<T>) => Promise<T>;
   readonly start: ActionRequest['start'];
 }
 
 /** Does one step. What needs a person or time is only `waiting` after that. */
-export async function runStep(
+export const runStep = Effect.fn('runStep')(function* (
   step: FlowStep,
   context: StepContext,
-): Promise<WorkflowRunStep> {
-  const { run, world, items } = context;
-  const values = run.values as FlowValues;
-  const now = world.now();
+): Effect.fn.Return<WorkflowRunStep> {
+  yield* Effect.annotateCurrentSpan({ type: step.type, uses: step.uses });
+  const values = context.run.values as FlowValues;
+  const now = yield* DateTime.nowAsDate;
   const kept = {
     stepId: step.id,
     name: stepTitle(step),
@@ -53,9 +53,9 @@ export async function runStep(
     case 'approval':
       return { ...kept, result: 'waiting' };
     case 'action':
-      return { ...kept, ...(await act(step, context)) };
+      return { ...kept, ...(yield* act(step, context)) };
     case 'table': {
-      const found = decide(await items.table(step), values);
+      const found = decide(yield* context.items.table(step), values);
       return found
         ? { ...kept, result: 'done', port: 'next', output: found.answer }
         : { ...kept, result: 'failed', problem: 'No line of the table fits' };
@@ -63,67 +63,71 @@ export async function runStep(
     default:
       return { ...kept, result: 'done', port: wayOut(step, values, now) };
   }
-}
+});
 
 type Acted = Pick<WorkflowRunStep, 'milliseconds' | 'attempts' | 'result'> &
   Partial<WorkflowRunStep>;
 
-async function act(step: FlowStep, context: StepContext): Promise<Acted> {
+const act = Effect.fnUntraced(function* (
+  step: FlowStep,
+  context: StepContext,
+): Effect.fn.Return<Acted> {
   const { run, workflow } = context;
   const input = filledSettings(step, run.values as FlowValues);
-  const started = performance.now();
-  for (let attempts = 1; ; attempts++) {
-    try {
-      const output = await perform(step, input, context);
-      const milliseconds = Math.round(performance.now() - started);
-      return {
-        result: 'done',
-        port: 'next',
-        milliseconds,
-        attempts,
-        input,
-        output,
-      };
-    } catch (error) {
-      if (attempts < MOST_ATTEMPTS && !isFinal(error)) continue;
-      // The words of another system stay on the server.
-      const problem = isFinal(error)
-        ? error.message
-        : 'The other side didn’t answer';
-      const milliseconds = Math.round(performance.now() - started);
-      const failed = { milliseconds, attempts, input, problem };
-      // Somebody thought of this and said what happens then.
-      return stepAfter(flowOfRun(workflow, run), step.id, 'failed')
-        ? { ...failed, result: 'done', port: 'failed' }
-        : { ...failed, result: 'failed' };
-    }
+  let attempts = 0;
+  const [took, outcome] = yield* Effect.suspend(() => {
+    attempts++;
+    return perform(step, input, context);
+  }).pipe(
+    // Whatever goes wrong in there, also what nobody thought of.
+    Effect.sandbox,
+    Effect.retry({
+      times: MOST_ATTEMPTS - 1,
+      while: (cause) => finalWords(cause) === undefined,
+    }),
+    Effect.result,
+    Effect.timed,
+  );
+  const milliseconds = Math.round(Duration.toMillis(took));
+  const done = { milliseconds, attempts, input };
+  if (Result.isSuccess(outcome)) {
+    return { ...done, result: 'done', port: 'next', output: outcome.success };
   }
-}
+  // The words of another system stay on the server.
+  const problem = finalWords(outcome.failure) ?? 'The other side didn’t answer';
+  // Somebody thought of this and said what happens then.
+  return stepAfter(flowOfRun(workflow, run), step.id, 'failed')
+    ? { ...done, problem, result: 'done', port: 'failed' }
+    : { ...done, problem, result: 'failed' };
+});
 
-async function perform(
+const perform = Effect.fnUntraced(function* (
   { uses = '' }: FlowStep,
   settings: ActionRequest['settings'],
-  { run, workflow, world, items, inTurn, start }: StepContext,
-): Promise<FlowValues> {
+  { run, workflow, world, items, start }: StepContext,
+) {
   // Asked every time: people get other jobs, and leave.
-  const owner = await world.person(workflow.ownerId);
+  const owner = yield* world.person(workflow.ownerId);
   const permission = actionOf(uses)?.permission;
   if (!owner || !permission || !owner.permissions?.includes(permission)) {
-    throw new Refusal('Whoever looks after this workflow may not do that');
+    return yield* new Conflict({
+      message: 'Whoever looks after this workflow may not do that',
+    });
   }
-  const about = await items.about(run);
+  const about = yield* items.about(run);
   const by = { ...owner, name: `${workflow.name} (${owner.name})` };
-  return inTurn(() =>
-    performAction({ name: uses, settings, about, owner, by, start }, world),
+  return yield* performAction(
+    { name: uses, settings, about, owner, by, start },
+    world,
   );
-}
+});
 
-/** A refusal, or something a source says no to: asking again changes nothing. */
-function isFinal(error: unknown): error is Error {
-  if (error instanceof Refusal) return true;
-  const { status, statusCode = status } = error as {
-    readonly status?: number;
-    readonly statusCode?: number;
-  };
-  return error instanceof Error && statusCode !== undefined && statusCode < 500;
+/** What a source or we said no with: asking again changes nothing. */
+function finalWords(cause: Cause.Cause<WorldError>): string | undefined {
+  const found = Cause.findError(cause);
+  if (Result.isFailure(found)) return undefined;
+  const { _tag, message } = found.success;
+  return _tag === 'SourceUnavailable' || _tag === 'Unavailable'
+    ? undefined
+    : message;
 }

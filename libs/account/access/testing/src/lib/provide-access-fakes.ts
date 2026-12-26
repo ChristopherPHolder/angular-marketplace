@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { provideAuthenticationFake } from '@marketplace/core/authentication/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
 import { MarketConfiguration } from '@marketplace/core/configuration/util';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 
@@ -20,13 +20,6 @@ export function provideAccessFakes(
     provideAuthenticationFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
   ]);
 }

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSponsoredListingsOptions } from './sponsored-listings-options';
 
 /** What the studio asks about “Sponsored listings”. */
-export const sponsoredlistingsSettings = widgetSettings(
+export const sponsoredListingsSettings = widgetSettings(
   readSponsoredListingsOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

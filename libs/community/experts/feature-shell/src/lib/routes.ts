@@ -1,35 +1,30 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ExpertsStore } from '@marketplace/community/experts/data-access';
+import { QUESTION_VIEWS } from '@marketplace/entities/question/ui';
 
-/**
- * People who really know.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** People who really know. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('community/experts')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Ask an expert',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('community/experts/ask-an-expert') },
-        loadComponent: async () =>
-          (await import('@marketplace/community/experts/feature-ask-an-expert'))
-            .AskAnExpertPage,
-      },
-      {
-        path: 'expert/:id',
-        title: 'Expert',
-        resolve: { page: pageLayout('community/experts/expert') },
-        loadComponent: async () =>
-          (await import('@marketplace/community/experts/feature-expert'))
-            .ExpertPage,
-      },
-    ],
+    domain: 'community/experts',
+    store: ExpertsStore,
+    views: QUESTION_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'create',
+      name: 'ask-an-expert',
+      title: 'Ask an expert',
+      intro: 'Somebody who does this for a living answers you.',
+      submit: 'Ask',
+      done: 'An expert answers within two days.',
+      signedIn: true,
+      about: 'listing',
+    },
+    {
+      page: 'detail',
+      name: 'expert',
+      title: 'Expert',
+    },
+  ],
+);

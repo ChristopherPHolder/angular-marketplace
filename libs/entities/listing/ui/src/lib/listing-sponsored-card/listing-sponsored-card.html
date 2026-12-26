@@ -4,7 +4,12 @@
     'Paid for by {seller}' | text: { seller: listing().sellerName }
   }}</span>
 </div>
-<entity-listing-picture [listing]="listing()" ratio="2 / 1" plain />
+<entity-listing-card-picture
+  [listing]="listing()"
+  [buttons]="!!link()"
+  ratio="2 / 1"
+  plain
+/>
 <div class="body">
   <div class="title">
     @if (link(); as path) {
@@ -13,10 +18,10 @@
         [coreMarketLink]="path"
         [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
         (opened)="opened.emit($event)"
-        >{{ listing() | listingTitle }}</a
+        >{{ listing().title }}</a
       >
     } @else {
-      <span>{{ listing() | listingTitle }}</span>
+      <span>{{ listing().title }}</span>
     }
   </div>
   <entity-price-label class="price" [price]="price()" />

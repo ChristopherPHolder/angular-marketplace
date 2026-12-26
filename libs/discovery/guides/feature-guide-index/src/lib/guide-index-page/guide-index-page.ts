@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindCard } from '@marketplace/core/kinds/ui';
 import {
   Arrangement,
   Each,
@@ -23,7 +25,7 @@ import {
   injectGuideAddress,
 } from '@marketplace/discovery/guides/data-access';
 import { GUIDE_KIND_OPTIONS } from '@marketplace/entities/guide/model';
-import { GuideCard } from '@marketplace/entities/guide/ui';
+import { GUIDE_VIEWS } from '@marketplace/entities/guide/ui';
 
 const ORDERS: readonly ListOrder[] = [
   { value: '-publishedAt', label: 'Newest first' },
@@ -42,7 +44,7 @@ const FILTERS: readonly ListFilter[] = [
     Arrangement,
     Each,
     ErrorMessage,
-    GuideCard,
+    KindCard,
     ListEmpty,
     ListFilters,
     ListPages,
@@ -56,10 +58,11 @@ const FILTERS: readonly ListFilter[] = [
   templateUrl: './guide-index-page.html',
 })
 export class GuideIndexPage {
+  protected readonly guideViews = GUIDE_VIEWS;
   private readonly store = inject(GuidesStore);
 
   protected readonly address = injectGuideAddress();
-  protected readonly list = this.store.list(this.address.request);
+  protected readonly list = keepShowing(this.store.list(this.address.request));
   protected readonly orders = ORDERS;
   protected readonly fields = FILTERS;
 

@@ -1,6 +1,6 @@
 # Using it for a real marketplace
 
-This was built as a demo. You can run it, keep what people do and sign real people in, but **it is not ready to take money from strangers.** This page says what works, what is a stand-in, and how to replace each one.
+You can run it, keep what people do and sign real people in, but **it is not ready to take money from strangers.** This page says what works, what is a stand-in, and how to replace each one.
 
 ## Run it
 
@@ -31,7 +31,8 @@ All from the environment. A value that makes no sense stops the server at the st
 | `PORT`, `HOST`                  | `4000`, all      | Where it listens                                                        |
 | `NG_ALLOWED_HOSTS`              | `localhost`      | The host names pages may be asked for, with commas. **Set your domain** |
 | `TRUST_PROXY`                   | `false`          | `true`, or how many proxies are in front, or their addresses            |
-| `LOG_LEVEL`                     | `warn`           | Of the request log                                                      |
+| `LOG_LEVEL`                     | `warn`           | How bad something has to be to be logged. `info` has every request      |
+| `OTEL_…`                        | nothing is sent  | Where [traces](#traces) go                                              |
 | `DATA_FILE`                     | nothing is kept  | The SQLite file. The container uses `/data/marketplace.db`              |
 | `DEMO`                          | `true`           | `false` closes the demo sign-in, see [below](#sign-in)                  |
 | `LIVELY`                        | `true`           | In a demo: `false` keeps made-up people from bidding and answering      |
@@ -43,6 +44,16 @@ All from the environment. A value that makes no sense stops the server at the st
 | `INTERNAL_ORIGIN`               | itself           | Where the server asks its own API while it draws a page. Rarely needed  |
 
 Behind a proxy that does TLS, set `TRUST_PROXY=1`. Without it the cookies aren't marked `Secure`, and the limit on attempts counts the proxy's address for everybody.
+
+### Traces
+
+The server can tell an OpenTelemetry collector what each request did, which systems it asked and how long that took. The variables are [the usual ones](https://opentelemetry.io/docs/specs/otel/protocol/exporter/), and each kind has to be turned on. Traces have the visitor's address and what they searched for, but no cookies, passwords or keys:
+
+```sh
+OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318 \
+OTEL_TRACES_EXPORTER=otlp OTEL_METRICS_EXPORTER=otlp OTEL_LOGS_EXPORTER=otlp \
+  node dist/apps/marketplace/server/server.js
+```
 
 ## A market of your own
 
@@ -139,7 +150,7 @@ Staff can also open a market in the studio. With `DATA_FILE` it is still there a
 - the stand-ins of outside systems (`commerce-platform`, `identity-provider`, `payment-provider` and the others)
 - tracked views, limits on attempts, unfinished sign-ins and e-mail codes
 
-**To replace it:** for one server, have more places take a `Storage`. For more than one, this is the wrong shape: write sources against a real database, one contract at a time, and give `SessionStore` a shared store.
+**To replace it:** for one server, have more places take a `Storage`. For more than one, this is the wrong shape: write sources against a real database, one contract at a time, and give `Sessions` a shared store.
 
 ### Sign-in
 

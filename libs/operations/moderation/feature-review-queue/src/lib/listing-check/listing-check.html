@@ -69,7 +69,7 @@
   @if (!waits()) {
     <p>
       {{ 'Nothing to decide here.' | text }}
-      <entity-listing-label [listing]="one" />
+      <core-kind-label [kind]="listingKind" [one]="one" />
     </p>
   } @else {
     @if (isMyTurn()) {

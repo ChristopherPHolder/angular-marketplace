@@ -36,6 +36,13 @@ export { pursesOf } from './lib/purses';
 export type { Purse } from './lib/purses';
 export { MADE_UP_MESSAGES, messageAbout } from './lib/message-about';
 export type { MadeUpMessage } from './lib/message-about';
+export {
+  introductionIn,
+  questionAbout,
+  reviewAbout,
+  strengthsIn,
+  talkAbout,
+} from './lib/talk-about';
 export * from './lib/world';
 export * from './lib/finance-names';
 export { goodsOf } from './lib/goods';

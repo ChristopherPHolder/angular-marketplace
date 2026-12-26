@@ -54,7 +54,7 @@ describe(OrderPage, () => {
     );
 
     await expect
-      .poll(() => fake.getOrders())
+      .poll(() => fake.all())
       .toMatchObject([{ status: 'delivered' }]);
     await expect
       .poll(() => screen.queryByRole('button', { name: 'I have it' }))

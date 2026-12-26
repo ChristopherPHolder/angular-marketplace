@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Thread,
   ThreadInput,
   fromOwnId,
-  ourWord,
 } from '@marketplace/sources/support-tool/connection';
 import type {
   Conversation,

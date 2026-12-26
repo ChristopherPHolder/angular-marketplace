@@ -1,19 +1,16 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-import { ApiError } from '@marketplace/core/api/util';
+import {
+  applicationProblem,
+  JOB_APPLICATION_KIND,
+  JobApplication,
+  JobApplicationDraft,
+} from '@marketplace/entities/job-application/model';
+import { isJobTaking, type Job } from '@marketplace/entities/job/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { JobApplicationSource } from '@marketplace/entities/job-application/contract';
-import {
-  JobApplication,
-  JobApplicationDraft,
-  canJobApplicationBecome,
-  jobApplicationTitle,
-  selectJobApplications,
-  applicationProblem,
-} from '@marketplace/entities/job-application/model';
-import { isJobTaking, type Job } from '@marketplace/entities/job/model';
 import {
   JobApplicationRecord,
   makeJobApplications,
@@ -23,7 +20,7 @@ import {
 export function createDemoJobApplicationSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): JobApplicationSource {
+): DataSource<JobApplication, JobApplicationDraft> {
   const demo = connection.market(market);
 
   const settle = (item: JobApplicationRecord): JobApplication => ({
@@ -41,31 +38,26 @@ export function createDemoJobApplicationSource(
       Date.parse(item.appliedAt) + (item.mayKeep ? 730 : 180) * 86_400_000,
     ).toISOString(),
   });
-  const table = demo.table<JobApplication>(
-    'job-application',
-    jobApplicationTitle,
-    (start, chance) => makeJobApplications(start, chance).map(settle),
-  );
+  const table = demo.tableOf(JOB_APPLICATION_KIND, makeJobApplications, settle);
 
   return demoSource<JobApplication, JobApplicationDraft, JobApplicationRecord>({
-    label: 'applicant',
+    kind: JOB_APPLICATION_KIND,
     table,
-    select: selectJobApplications,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'new',
-      appliedAt: demo.at(0),
-      updatedAt: demo.at(0),
+      appliedAt: now,
+      updatedAt: now,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
-    check: (draft) => {
+    touch: (item, now) => ({ ...item, updatedAt: now }),
+    check: (draft, now) => {
       const wanted = demo.opened<Job>('job')?.get(draft.jobId);
-      if (wanted && !isJobTaking(wanted, demo.now()))
-        throw new ApiError(409, 'Nobody can apply for this job any more');
+      return wanted && !isJobTaking(wanted, new Date(now))
+        ? 'Nobody can apply for this job any more'
+        : undefined;
     },
-    canBecome: canJobApplicationBecome,
     problem: (after) => applicationProblem(after),
     made: (jobApplication) => {
       const jobs = demo.opened<Job>('job');

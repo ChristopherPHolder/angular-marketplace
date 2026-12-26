@@ -1,3 +1,4 @@
+import { Effect } from 'effect';
 import { AuthenticationSource } from '@marketplace/core/authentication/contract';
 import { NewAccount } from '@marketplace/core/authentication/util';
 import { Person } from '@marketplace/server/session';
@@ -152,50 +153,59 @@ export function createAccounts(): AuthenticationSource {
     password === (passwords.get(id) ?? 'demo');
 
   return {
-    async signIn({ email, password }) {
-      const person = everybody.get(email);
-      return person && isRight(person.id, password) ? person : undefined;
-    },
-    find: async (id) =>
-      [...everybody.values()].find((person) => person.id === id),
-    confirm: async (id, password) => isRight(id, password),
-    signOut: async () => undefined,
+    signIn: ({ email, password }) =>
+      Effect.sync(() => {
+        const person = everybody.get(email);
+        return person && isRight(person.id, password) ? person : undefined;
+      }),
+    find: (id) =>
+      Effect.sync(() =>
+        [...everybody.values()].find((person) => person.id === id),
+      ),
+    confirm: (id, password) => Effect.sync(() => isRight(id, password)),
+    signOut: () => Effect.void,
     accounts: {
-      async register(account) {
-        if (!everybody.has(account.email)) waiting.set(account.email, account);
-      },
-      sendCode: async () => CODE,
-      async redeemCode(email, code) {
-        if (code !== CODE) return undefined;
-        const account = waiting.get(email);
-        if (account) {
-          const id = `demo:${account.name.toLowerCase()}`;
-          everybody.set(email, { id, name: account.name });
-          passwords.set(id, account.password);
-        }
-        return everybody.get(email);
-      },
-      async changePassword(id, password) {
-        passwords.set(id, password);
-      },
+      register: (account) =>
+        Effect.sync(() => {
+          if (!everybody.has(account.email)) {
+            waiting.set(account.email, account);
+          }
+        }),
+      sendCode: () => Effect.succeed(CODE),
+      redeemCode: (email, code) =>
+        Effect.sync(() => {
+          if (code !== CODE) return undefined;
+          const account = waiting.get(email);
+          if (account) {
+            const id = `demo:${account.name.toLowerCase()}`;
+            everybody.set(email, { id, name: account.name });
+            passwords.set(id, account.password);
+          }
+          return everybody.get(email);
+        }),
+      changePassword: (id, password) =>
+        Effect.sync(() => void passwords.set(id, password)),
     },
     companies: {
-      list: async (id) =>
-        id === people.ben.id
-          ? [
-              { id: 'demo:kicks', name: 'Kicks & Co', role: 'Owner' },
-              { id: 'demo:other', name: 'Other & Sons', role: 'Helps out' },
-            ]
-          : [],
-      async actFor(id, company) {
-        const { ben } = people;
-        if (id !== ben.id) return undefined;
-        if (!company) return { id, name: ben.name };
-        if (company === ben.sellerId) return ben;
-        return company === 'demo:other'
-          ? { id, name: ben.name, organization: 'Other & Sons' }
-          : undefined;
-      },
+      list: (id) =>
+        Effect.succeed(
+          id === people.ben.id
+            ? [
+                { id: 'demo:kicks', name: 'Kicks & Co', role: 'Owner' },
+                { id: 'demo:other', name: 'Other & Sons', role: 'Helps out' },
+              ]
+            : [],
+        ),
+      actFor: (id, company) =>
+        Effect.sync((): Person | undefined => {
+          const { ben } = people;
+          if (id !== ben.id) return undefined;
+          if (!company) return { id, name: ben.name };
+          if (company === ben.sellerId) return ben;
+          return company === 'demo:other'
+            ? { id, name: ben.name, organization: 'Other & Sons' }
+            : undefined;
+        }),
     },
   };
 }

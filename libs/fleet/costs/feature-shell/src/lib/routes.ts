@@ -1,26 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CostsStore } from '@marketplace/fleet/costs/data-access';
+import { METRIC_VIEWS } from '@marketplace/entities/metric/ui';
 
-/**
- * What delivering costs.
- * Only for people with `fleet.costs.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What delivering costs. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('fleet/costs'), permissionGuard('fleet.costs.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Cost per delivery',
-        resolve: { page: pageLayout('fleet/costs/cost-per-delivery') },
-        loadComponent: async () =>
-          (await import('@marketplace/fleet/costs/feature-cost-per-delivery'))
-            .CostPerDeliveryPage,
-      },
-    ],
+    domain: 'fleet/costs',
+    access: 'permission',
+    store: CostsStore,
+    views: METRIC_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'cost-per-delivery',
+      title: 'Cost per delivery',
+      intro: 'Fuel, wages and vehicles divided by what was delivered.',
+      notes: [
+        {
+          heading: 'What counts',
+          text: 'Only your own rounds. Parcel carriers are billed separately.',
+        },
+      ],
+    },
+  ],
+);

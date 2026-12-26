@@ -1,26 +1,22 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Lot,
+  LOT_KIND,
+  LotDraft,
+  lotProblem,
+} from '@marketplace/entities/lot/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { LotSource } from '@marketplace/entities/lot/contract';
-import {
-  Lot,
-  LotDraft,
-  canLotBecome,
-  lotTitle,
-  selectLots,
-  lotProblem,
-} from '@marketplace/entities/lot/model';
-
 import { LotRecord, makeLots } from './make-lots';
 
 /** Lots that live in memory. What people change stays until the server stops. */
 export function createDemoLotSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): LotSource {
+): DataSource<Lot, LotDraft> {
   const demo = connection.market(market);
 
   const settle = (item: LotRecord): Lot => ({
@@ -30,18 +26,13 @@ export function createDemoLotSource(
       ? demo.nameOf('listing', item.listingId)
       : undefined,
   });
-  const table = demo.table<Lot>('lot', lotTitle, (start, chance) =>
-    makeLots(start, chance).map(settle),
-  );
+  const table = demo.tableOf(LOT_KIND, makeLots, settle);
 
   return demoSource<Lot, LotDraft, LotRecord>({
-    label: 'lot',
+    kind: LOT_KIND,
     table,
-    select: selectLots,
     begin: (draft, id) => ({ status: 'draft', bids: 0, ...draft, id }),
     settle,
-
-    canBecome: canLotBecome,
     problem: (after) => lotProblem(after),
   });
 }

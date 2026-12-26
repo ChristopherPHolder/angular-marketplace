@@ -1,4 +1,5 @@
 import { LengthUnit, convert } from '@marketplace/toolkit/units';
+import { finite, partsOf } from '@marketplace/fields/shared';
 
 /** How large something is, in one unit for all sides. */
 export interface Dimensions {
@@ -55,17 +56,4 @@ export function inUnit(dimensions: Dimensions, unit: LengthUnit): Dimensions {
     ...(depth ? { depth: side(depth) } : {}),
     unit,
   };
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function finite(value: unknown): number | undefined {
-  return typeof value === 'number' && Number.isFinite(value)
-    ? value
-    : undefined;
 }

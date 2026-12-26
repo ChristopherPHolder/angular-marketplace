@@ -1,19 +1,15 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  STOCK_MOVEMENT_KIND,
+  StockMovement,
+  StockMovementDraft,
+  stockMovementProblem,
+} from '@marketplace/entities/stock-movement/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { StockMovementSource } from '@marketplace/entities/stock-movement/contract';
-import {
-  StockMovement,
-  StockMovementDraft,
-  canStockMovementBecome,
-  stockMovementTitle,
-  selectStockMovements,
-  stockMovementProblem,
-} from '@marketplace/entities/stock-movement/model';
-
 import {
   StockMovementRecord,
   makeStockMovements,
@@ -23,7 +19,7 @@ import {
 export function createDemoStockMovementSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): StockMovementSource {
+): DataSource<StockMovement, StockMovementDraft> {
   const demo = connection.market(market);
 
   const settle = (item: StockMovementRecord): StockMovement => ({
@@ -37,20 +33,13 @@ export function createDemoStockMovementSource(
       ? demo.nameOf('storage-place', item.toPlaceId)
       : undefined,
   });
-  const table = demo.table<StockMovement>(
-    'stock-movement',
-    stockMovementTitle,
-    (start, chance) => makeStockMovements(start, chance).map(settle),
-  );
+  const table = demo.tableOf(STOCK_MOVEMENT_KIND, makeStockMovements, settle);
 
   return demoSource<StockMovement, StockMovementDraft, StockMovementRecord>({
-    label: 'stock movement',
+    kind: STOCK_MOVEMENT_KIND,
     table,
-    select: selectStockMovements,
     begin: (draft, id) => ({ status: 'planned', ...draft, id }),
     settle,
-
-    canBecome: canStockMovementBecome,
     problem: (after) => stockMovementProblem(after),
   });
 }

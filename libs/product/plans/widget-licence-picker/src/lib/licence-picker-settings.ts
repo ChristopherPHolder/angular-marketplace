@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readLicencePickerOptions } from './licence-picker-options';
 
 /** What the studio asks about “Licence picker”. */
-export const licencepickerSettings = widgetSettings(readLicencePickerOptions, [
+export const licencePickerSettings = widgetSettings(readLicencePickerOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

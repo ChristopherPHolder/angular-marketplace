@@ -1,29 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/automation/home/data-access';
+import { WORKFLOW_VIEWS } from '@marketplace/entities/workflow/ui';
 
-/**
- * What runs on its own, and what it saves.
- * Only for people with `automation.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What runs on its own, and what it saves. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('automation/home'),
-      permissionGuard('automation.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Automation home',
-        resolve: { page: pageLayout('automation/home/automation-home') },
-        loadComponent: async () =>
-          (await import('@marketplace/automation/home/feature-automation-home'))
-            .AutomationHomePage,
-      },
-    ],
+    domain: 'automation/home',
+    access: 'permission',
+    store: HomeStore,
+    views: WORKFLOW_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'automation-home',
+      title: 'Automation home',
+      intro: 'What ran today, what failed, and the time it saved.',
+    },
+  ],
+);

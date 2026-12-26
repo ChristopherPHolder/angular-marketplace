@@ -1,4 +1,7 @@
+import { DateTime, Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
+import type { Kind, Thing } from '@marketplace/core/kinds/util';
+import type { SourceError } from '@marketplace/core/sources/util';
 import type { Money } from '@marketplace/toolkit/money';
 import {
   Chance,
@@ -11,8 +14,11 @@ import { DemoTable } from './demo-table';
 import { SeedRecord, Seeds, recordsOf, seedOf, thingsIn } from './seeds';
 
 export interface DemoOptions {
-  /** What time it is. Everything in the demo happened shortly before. */
-  readonly now?: () => Date;
+  /**
+   * Everything in the demo happened shortly before. The day a market opens
+   * unless somebody says otherwise.
+   */
+  readonly firstDay?: Date;
   /** Where changes are kept. In memory unless somebody says otherwise. */
   readonly storage?: Storage;
   readonly signIn?: DemoSignIn;
@@ -29,12 +35,21 @@ export interface DemoSignIn {
   /** Who runs the markets, when the demo isn't open. */
   readonly admin?: { readonly email: string; readonly password: string };
   /** Gets a code to its owner, when the demo isn't open. */
-  readonly sendCode?: (email: string, code: string) => Promise<void>;
+  readonly sendCode?: (
+    email: string,
+    code: string,
+  ) => Effect.Effect<void, SourceError>;
 }
 
 const DAY = 86_400_000;
 /** These say more than what is in the seeds, and see to it themselves. */
 const MADE_FROM_SEEDS: ReadonlySet<string> = new Set(['category', 'user']);
+
+/** What time it is, the way it is written down. */
+export const rightNow: Effect.Effect<string> = Effect.map(
+  DateTime.now,
+  DateTime.formatIso,
+);
 
 /** What every kind of listing in here has. */
 export interface ListingFacts {
@@ -63,7 +78,7 @@ export class DemoStart {
   constructor(
     readonly configuration: MarketConfiguration,
     readonly world: World,
-    readonly now: () => Date,
+    readonly firstDay: Date,
     /** What this market says it starts with. */
     readonly seeds?: Seeds,
   ) {}
@@ -76,16 +91,37 @@ export class DemoStart {
     };
   }
 
-  /** So many days from now, or before now. */
-  at(days: number): string {
-    return new Date(this.now().getTime() + days * DAY).toISOString();
+  /** So many days from the first day, or before it. Later on, say from when. */
+  at(days: number, from: string | Date = this.firstDay): string {
+    return new Date(new Date(from).getTime() + days * DAY).toISOString();
+  }
+
+  /** At that hour of that day, whatever time it is now. */
+  atHour(hour: number, days: number): string {
+    const date = new Date(this.at(days));
+    date.setUTCHours(hour, 0, 0, 0);
+    return date.toISOString();
   }
 
   /** When an auction is over: the same for the lot and for every bid on it. */
-  auctionEnd(listingId: string): string {
+  auctionEnd(listingId: string, from?: string): string {
     const { market } = this.configuration;
     const chance = new Chance(`${market}/auction of ${listingId}`);
-    return this.at(0.1 + chance.mostlyLow(0, 12));
+    const days = 0.1 + chance.mostlyLow(0, 12);
+    return this.at(this.isWon(listingId) ? -days : days, from);
+  }
+
+  /** How many bid on it: the same for the lot and for the list of them. */
+  bidsOn(listingId: string): number {
+    const { market } = this.configuration;
+    const chance = new Chance(`${market}/bids on ${listingId}`);
+    return chance.between(this.isWon(listingId) ? 2 : 0, 14);
+  }
+
+  /** Whoever has it, or is about to, won it some time ago. */
+  private isWon(listingId: string): boolean {
+    const lot = this.world.listings.find(({ id }) => id === listingId);
+    return lot?.status === 'reserved' || lot?.status === 'sold';
   }
 
   nameOf(kind: WorldKind, id: string): string {
@@ -101,15 +137,14 @@ export class DemoMarket extends DemoStart {
 
   constructor(
     configuration: MarketConfiguration,
-    now: () => Date,
+    firstDay: Date,
     private readonly storage: Storage = memoryStorage(),
     seeds?: Seeds,
   ) {
-    const firstDay = now();
     const things = seeds && thingsIn(seeds, configuration);
     const world = makeWorld(configuration, firstDay, things);
-    super(configuration, world, now, seeds);
-    this.start = new DemoStart(configuration, world, () => firstDay, seeds);
+    super(configuration, world, firstDay, seeds);
+    this.start = new DemoStart(configuration, world, firstDay, seeds);
   }
 
   /**
@@ -123,17 +158,36 @@ export class DemoMarket extends DemoStart {
   ): DemoTable<T> {
     let drawer = this.drawers.get(kind);
     if (!drawer) {
-      const saved = this.savedOf<T>(kind);
-      const own = MADE_FROM_SEEDS.has(kind)
-        ? undefined
-        : recordsOf<SeedRecord>(this.seeds, kind);
-      const table = own
-        ? DemoTable.ofSeeds<T>(own, saved)
-        : new DemoTable(this.firstDay(kind, fill), saved);
+      const items = fill(this.start, this.chanceFor(kind));
+      const table = new DemoTable(items, this.savedOf<T>(kind));
       drawer = { table, nameOf } as unknown as Drawer;
       this.drawers.set(kind, drawer);
     }
     return drawer.table as unknown as DemoTable<T>;
+  }
+
+  /**
+   * The table for a kind of thing, filled with what the market brought or with
+   * what `first` makes up. `settle` adds the names of what it belongs to.
+   */
+  tableOf<T extends Thing, Raw>(
+    { name, titleOf }: Pick<Kind<T>, 'name' | 'titleOf'>,
+    first: (start: DemoStart, chance: Chance) => readonly Raw[],
+    settle: (item: Raw, now: string) => T,
+  ): DemoTable<T> {
+    return this.table<T>(name, titleOf, (start, chance) =>
+      (this.brought<Raw>(name) ?? first(start, chance)).map((item) =>
+        settle(item, start.at(0)),
+      ),
+    );
+  }
+
+  /** Nothing where the market leaves it to us. */
+  private brought<Raw>(kind: string): readonly Raw[] | undefined {
+    if (MADE_FROM_SEEDS.has(kind)) return undefined;
+    if (seedOf(this.seeds, kind) === 'empty') return [];
+    const own = recordsOf<SeedRecord>(this.seeds, kind);
+    return own as unknown as readonly Raw[] | undefined;
   }
 
   /** What is kept so far, or nothing when nobody asked for this kind yet. */
@@ -156,15 +210,6 @@ export class DemoMarket extends DemoStart {
     return saved ?? this.world.listings.find((one) => one.id === id);
   }
 
-  private firstDay<T>(
-    kind: string,
-    fill: (start: DemoStart, chance: Chance) => readonly T[],
-  ): readonly T[] {
-    const isEmpty =
-      !MADE_FROM_SEEDS.has(kind) && seedOf(this.seeds, kind) === 'empty';
-    return isEmpty ? [] : fill(this.start, this.chanceFor(kind));
-  }
-
   private savedOf<T>(kind: string) {
     const { market } = this.configuration;
     return this.storage.records<T | null>(`demo/${market}/${kind}`);
@@ -180,7 +225,7 @@ export class DemoConnection {
   private readonly markets = new Map<string, DemoMarket>();
 
   constructor(
-    private readonly now: () => Date,
+    private readonly firstDay?: Date,
     readonly storage: Storage = memoryStorage(),
     readonly signIn: DemoSignIn = { isOpen: true },
     private readonly seedsOf: NonNullable<DemoOptions['seedsOf']> = () =>
@@ -192,9 +237,10 @@ export class DemoConnection {
     const { market } = configuration;
     const known = this.markets.get(market);
     if (known) return known;
+    const firstDay = this.firstDay ?? new Date();
     const made = new DemoMarket(
       configuration,
-      this.now,
+      firstDay,
       this.storage,
       this.seedsOf(market),
     );
@@ -205,10 +251,10 @@ export class DemoConnection {
 
 /** One per server: two of them would not see each other's changes. */
 export function createDemoConnection({
-  now = () => new Date(),
+  firstDay,
   storage,
   signIn,
   seedsOf,
 }: DemoOptions = {}): DemoConnection {
-  return new DemoConnection(now, storage, signIn, seedsOf);
+  return new DemoConnection(firstDay, storage, signIn, seedsOf);
 }

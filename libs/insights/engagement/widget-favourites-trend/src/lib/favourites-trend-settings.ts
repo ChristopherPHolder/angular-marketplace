@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readFavouritesTrendOptions } from './favourites-trend-options';
 
 /** What the studio asks about “Favourites trend”. */
-export const favouritestrendSettings = widgetSettings(
+export const favouritesTrendSettings = widgetSettings(
   readFavouritesTrendOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

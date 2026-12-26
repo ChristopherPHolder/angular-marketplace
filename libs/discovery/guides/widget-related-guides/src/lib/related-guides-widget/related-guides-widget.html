@@ -1,17 +1,14 @@
-@if (guides.hasValue()) {
-  @if (!others().length) {
-    @if (address.isNarrowed() && options.found) {
-      <ds-empty-state [heading]="'Nothing found' | text" [level]="3" />
-    } @else {
-      <ds-empty-state
-        [heading]="'There is nothing else to read yet' | text"
-        [level]="3"
-      />
-    }
-  } @else {
-    @if (!label && options.title) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="guides"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="!others().length"
+  [empty]="isSearch() ? 'Nothing found' : 'There is nothing else to read yet'"
+  [whenEmpty]="isSearch() ? 'say' : options.whenEmpty"
+  failure="We couldn’t load the guides"
+  like="tile"
+  [count]="4"
+>
+  <ng-template>
     @switch (design) {
       @case ('magazine') {
         <discovery-related-guides-magazine
@@ -27,18 +24,20 @@
       }
       @case ('carousel') {
         <core-arrangement like="carousel" [label]="options.title | text">
-          <entity-guide-card
+          <core-kind-card
+            [views]="guideViews"
             *coreEach="let guide of others()"
-            [guide]="guide"
+            [one]="guide"
             [link]="'discovery/guides/guide/' + guide.id"
           />
         </core-arrangement>
       }
       @default {
         <core-arrangement like="rows" [label]="options.title | text">
-          <entity-guide-row
+          <core-kind-row
+            [kind]="guideKind"
             *coreEach="let guide of others()"
-            [guide]="guide"
+            [one]="guide"
             [link]="'discovery/guides/guide/' + guide.id"
           />
         </core-arrangement>
@@ -52,12 +51,5 @@
         >{{ 'All guides' | text }}</a
       >
     }
-  }
-} @else if (guides.error()) {
-  <core-error-message
-    message="We couldn’t load the guides"
-    (retry)="guides.reload()"
-  />
-} @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

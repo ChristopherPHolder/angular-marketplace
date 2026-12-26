@@ -1,5 +1,11 @@
 import { randomInt } from 'node:crypto';
-import { FastifyRequest } from 'fastify';
+import { DateTime, Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+} from 'effect/http-api';
 import {
   LoyaltyAnswer,
   RewardVoucher,
@@ -9,9 +15,25 @@ import {
 } from '@marketplace/account/loyalty/util';
 import { loyaltyProgramOf } from '@marketplace/core/configuration/util';
 import { Order } from '@marketplace/entities/order/model';
-import { HttpError, anyObject } from '@marketplace/server/http';
-import { AreaMarket, AreaPlugin } from '@marketplace/server/plugins';
-import { requireSignedIn, signedInOnly } from '@marketplace/server/session';
+import {
+  Conflict,
+  NotFound,
+  answerOf,
+  refusals,
+} from '@marketplace/server/http';
+import {
+  CurrentAreaMarket,
+  InAreaMarket,
+  areaPath,
+  forEachMarket,
+  inMarket,
+} from '@marketplace/server/plugins';
+import {
+  Access,
+  FromVisitor,
+  signedIn,
+  whenSignedIn,
+} from '@marketplace/server/session';
 
 /** Easy to read out: nothing that looks like something else. */
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -20,89 +42,112 @@ interface Taken extends RewardVoucher {
   readonly points: number;
 }
 
+const LoyaltyApi = HttpApi.make('loyalty').add(
+  HttpApiGroup.make('loyalty')
+    .add(
+      HttpApiEndpoint.get('own', '/', {
+        params: inMarket,
+        success: answerOf<LoyaltyAnswer>(),
+        error: refusals,
+      }),
+      HttpApiEndpoint.post('take', '/rewards/:id', {
+        params: { ...inMarket, id: Schema.String },
+        success: answerOf<LoyaltyAnswer>(),
+        error: refusals,
+      }),
+    )
+    .annotateEndpoints(Access, whenSignedIn)
+    .prefix(`${areaPath('account')}/loyalty`)
+    .middleware(InAreaMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  LoyaltyApi,
+  'loyalty',
+  Effect.fnUntraced(function* (all) {
+    const takenIn = yield* forEachMarket(() =>
+      Effect.sync(() => new Map<string, readonly Taken[]>()),
+    );
+
+    const open = Effect.gen(function* () {
+      const { user } = yield* signedIn;
+      const market = yield* CurrentAreaMarket;
+      const rules = loyaltyProgramOf(yield* market.configuration);
+      const orders = (yield* market.data.all('order', {
+        filters: { buyerId: user.id, status: 'delivered' },
+      })) as unknown as readonly Order[];
+      const now = yield* DateTime.nowAsDate;
+      const { entries, lastYear } = earnedPoints(orders, rules, now);
+      const taken = yield* takenIn(market);
+      /** Never waits, so nobody takes something else in the meantime. */
+      const answer = (): LoyaltyAnswer => {
+        const vouchers = taken.get(user.id) ?? [];
+        return {
+          rules,
+          membership: membershipOf(lastYear, rules),
+          ledger: ledgerOf(
+            [
+              ...entries,
+              ...vouchers.map(({ code, at, points, name }) => ({
+                id: code,
+                at,
+                points: -points,
+                what: name,
+                kind: 'reward' as const,
+              })),
+            ],
+            rules.validMonths,
+            now,
+          ),
+          vouchers: vouchers.map(({ rewardId, name, code, at }) => ({
+            rewardId,
+            name,
+            code,
+            at,
+          })),
+        };
+      };
+      const take = (voucher: Taken) =>
+        void taken.set(user.id, [voucher, ...(taken.get(user.id) ?? [])]);
+      return { now, answer, take };
+    });
+
+    return all
+      .handle('own', () => Effect.map(open, ({ answer }) => answer()))
+      .handle(
+        'take',
+        Effect.fnUntraced(function* ({ params }) {
+          const { now, answer, take } = yield* open;
+          const { rules, ledger } = answer();
+          const reward = rules.rewards.find(({ id }) => id === params.id);
+          if (!reward) return yield* new NotFound();
+          if (ledger.balance < reward.points) {
+            return yield* new Conflict({ message: 'That takes more points' });
+          }
+          take({
+            rewardId: reward.id,
+            name: reward.name,
+            code: newCode(),
+            at: now.toISOString(),
+            points: reward.points,
+          });
+          return answer();
+        }),
+      );
+  }),
+);
+
 /**
  * Points for what somebody bought, and what they take for them. They are
  * counted from the orders every time, so a returned order takes its points
  * along. What was taken is in memory, like everything the demo keeps.
  */
-export const loyaltyRoutes: AreaPlugin = async (app, { marketOf }) => {
-  const taken = new Map<AreaMarket, Map<string, readonly Taken[]>>();
-  const takenBy = (market: AreaMarket, personId: string) =>
-    taken.get(market)?.get(personId) ?? [];
+export const loyaltyRoutes = HttpApiBuilder.layer(LoyaltyApi).pipe(
+  Layer.provide(handlers),
+);
 
-  const answerFor = async (request: FastifyRequest): Promise<LoyaltyAnswer> => {
-    const { user } = requireSignedIn(request.visitor);
-    const market = marketOf(request);
-    const rules = loyaltyProgramOf(market.configuration);
-    const now = new Date();
-    const orders = (await market.data.all('order', {
-      filters: { buyerId: user.id, status: 'delivered' },
-    })) as unknown as readonly Order[];
-    const { entries, lastYear } = earnedPoints(orders, rules, now);
-    const vouchers = takenBy(market, user.id);
-    return {
-      rules,
-      membership: membershipOf(lastYear, rules),
-      ledger: ledgerOf(
-        [
-          ...entries,
-          ...vouchers.map(({ code, at, points, name }) => ({
-            id: code,
-            at,
-            points: -points,
-            what: name,
-            kind: 'reward' as const,
-          })),
-        ],
-        rules.validMonths,
-        now,
-      ),
-      vouchers: vouchers.map(({ rewardId, name, code, at }) => ({
-        rewardId,
-        name,
-        code,
-        at,
-      })),
-    };
-  };
-
-  app.get(
-    '/',
-    { onRequest: signedInOnly, schema: { response: { 200: anyObject } } },
-    answerFor,
-  );
-
-  app.post<{ Params: { id: string } }>(
-    '/rewards/:id',
-    { onRequest: signedInOnly, schema: { response: { 200: anyObject } } },
-    async (request) => {
-      const { user } = requireSignedIn(request.visitor);
-      const market = marketOf(request);
-      const { rules, ledger } = await answerFor(request);
-      const reward = rules.rewards.find(({ id }) => id === request.params.id);
-      if (!reward) throw new HttpError(404, "This doesn't exist");
-      if (ledger.balance < reward.points) {
-        throw new HttpError(409, 'That takes more points');
-      }
-      const all = taken.get(market) ?? new Map<string, readonly Taken[]>();
-      taken.set(
-        market,
-        all.set(user.id, [
-          {
-            rewardId: reward.id,
-            name: reward.name,
-            code: newCode(),
-            at: new Date().toISOString(),
-            points: reward.points,
-          },
-          ...takenBy(market, user.id),
-        ]),
-      );
-      return answerFor(request);
-    },
-  );
-};
-
+/** Worth something, so nobody may guess it: not from `Random`. */
 const newCode = (): string =>
   Array.from({ length: 8 }, () => LETTERS[randomInt(LETTERS.length)])
     .join('')

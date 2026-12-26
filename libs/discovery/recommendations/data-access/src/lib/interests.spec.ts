@@ -48,7 +48,7 @@ describe(Interests, () => {
         provideBrowserStorageFake(),
       ],
     });
-    TestBed.inject(ListingRepositoryFake).setListings(
+    TestBed.inject(ListingRepositoryFake).set(
       kinds.map(([id, type, favorites]) =>
         listingMother.build({
           id,

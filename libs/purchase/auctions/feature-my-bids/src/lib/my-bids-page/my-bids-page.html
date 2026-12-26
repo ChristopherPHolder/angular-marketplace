@@ -4,51 +4,36 @@
       heading="My bids"
       intro="Where you lead, and where somebody was quicker."
     />
-    <core-list-toolbar
-      searchLabel="Search in bids"
-      [orders]="orders"
-      [text]="address.text()"
-      [sort]="address.sort()"
-      [total]="list.hasValue() ? list.value().total : undefined"
-      (textChange)="address.show({ text: $event })"
-      (sortChange)="address.show({ sort: $event })"
-    />
-    <core-list-filters
-      [fields]="fields"
-      [filters]="address.filters()"
-      (filtersChange)="address.show($event)"
-    />
-    @if (list.hasValue()) {
-      @let found = list.value();
-      @if (found.items.length) {
-        <entity-bid-ways [bids]="found.items" link="purchase/auctions">
-          <purchase-my-bids-page-table
-            [items]="found.items"
-            [sort]="address.sort()"
-            (sortChange)="address.show({ sort: $event })"
-          />
-        </entity-bid-ways>
-        <core-list-pages
-          [count]="address.pageCount(found.total)"
-          [page]="address.page()"
-          (pageChange)="address.show({ page: $event })"
-        />
-      } @else {
-        <core-list-empty
-          icon="gavel"
-          heading="No bids yet"
-          hint="New bids show up here by themselves."
-          [isNarrowed]="address.isNarrowed()"
-          (cleared)="address.clear()"
-        />
+    @if (lots(); as lots) {
+      @for (group of groups; track group.name) {
+        @if (lots[group.name].length) {
+          <section>
+            <h2>{{ group.heading | text }}</h2>
+            <purchase-lot-list [lots]="lots[group.name]" />
+          </section>
+        }
       }
-    } @else if (list.error()) {
+      @if (isEmpty()) {
+        <ds-empty-state
+          icon="gavel"
+          [level]="2"
+          [heading]="'You haven’t bid on anything yet' | text"
+        >
+          <p>
+            {{ 'Once you do, you see here whether you still lead.' | text }}
+          </p>
+          <a dsButton coreMarketLink="search/results">{{
+            'Look around' | text
+          }}</a>
+        </ds-empty-state>
+      }
+    } @else if (bids.error()) {
       <core-error-message
         message="We couldn’t load the bids"
-        (retry)="list.reload()"
+        (retry)="bids.reload()"
       />
     } @else {
-      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+      <ds-loading-state like="row" [count]="4" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>

@@ -1,33 +1,33 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { EventsStore } from '@marketplace/discovery/events/data-access';
+import { GUIDE_VIEWS } from '@marketplace/entities/guide/ui';
 
-/**
- * What happens where people meet.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What happens where people meet. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('discovery/events')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Event calendar',
-        resolve: { page: pageLayout('discovery/events/event-calendar') },
-        loadComponent: async () =>
-          (await import('@marketplace/discovery/events/feature-event-calendar'))
-            .EventCalendarPage,
-      },
-      {
-        path: 'event/:id',
-        title: 'Event',
-        resolve: { page: pageLayout('discovery/events/event') },
-        loadComponent: async () =>
-          (await import('@marketplace/discovery/events/feature-event'))
-            .EventPage,
-      },
-    ],
+    domain: 'discovery/events',
+    store: EventsStore,
+    views: GUIDE_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'event-calendar',
+      title: 'Event calendar',
+      intro: 'Fairs, open days and workshops in the coming weeks.',
+      always: { kind: 'event' },
+      notes: [
+        {
+          heading: 'Add your own',
+          text: 'Anyone who sells here can announce an event. We look at each before it appears.',
+        },
+      ],
+    },
+    {
+      page: 'detail',
+      name: 'event',
+      title: 'Event',
+    },
+  ],
+);

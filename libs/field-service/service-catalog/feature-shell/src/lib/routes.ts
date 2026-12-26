@@ -1,85 +1,84 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ServiceCatalogStore } from '@marketplace/field-service/service-catalog/data-access';
+import { PLAN_VIEWS } from '@marketplace/entities/plan/ui';
 
-/**
- * What we offer to do, and for how much.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What we offer to do, and for how much. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('field-service/service-catalog'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Service packages',
-        resolve: {
-          page: pageLayout('field-service/service-catalog/service-packages'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/service-catalog/feature-service-packages'
-            )
-          ).ServicePackagesPage,
-      },
-      {
-        path: 'service-package/:id',
-        title: 'Service package',
-        resolve: {
-          page: pageLayout('field-service/service-catalog/service-package'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/service-catalog/feature-service-package'
-            )
-          ).ServicePackagePage,
-      },
-      {
-        path: 'create-a-service-package',
-        title: 'Create a service package',
-        resolve: {
-          page: pageLayout(
-            'field-service/service-catalog/create-a-service-package',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/service-catalog/feature-create-a-service-package'
-            )
-          ).CreateAServicePackagePage,
-      },
-      {
-        path: 'package-sales',
-        title: 'Package sales',
-        resolve: {
-          page: pageLayout('field-service/service-catalog/package-sales'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/service-catalog/feature-package-sales'
-            )
-          ).PackageSalesPage,
-      },
-      {
-        path: 'set-visit-durations',
-        title: 'Set visit durations',
-        resolve: {
-          page: pageLayout('field-service/service-catalog/set-visit-durations'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/service-catalog/feature-set-visit-durations'
-            )
-          ).SetVisitDurationsPage,
-      },
-    ],
+    domain: 'field-service/service-catalog',
+    access: 'signed-in',
+    store: ServiceCatalogStore,
+    views: PLAN_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'service-packages',
+      title: 'Service packages',
+      intro: 'Packages customers can book.',
+    },
+    {
+      page: 'detail',
+      name: 'service-package',
+      title: 'Service package',
+    },
+    {
+      page: 'create',
+      name: 'create-a-service-package',
+      title: 'Create a service package',
+      intro: 'Bundle work, parts and time into one offer.',
+      submit: 'Create it',
+      done: 'The package is saved.',
+    },
+    {
+      page: 'overview',
+      name: 'package-sales',
+      title: 'Package sales',
+      intro: 'Which packages sell.',
+      notes: [
+        {
+          heading: 'Fixed price',
+          text: 'Customers book faster when they know the total.',
+        },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'set-visit-durations',
+      title: 'Set visit durations',
+      intro: 'How long each kind of job needs.',
+      submit: 'Save the times',
+      done: 'The durations are saved.',
+      steps: [
+        {
+          name: 'Minutes',
+          schema: {
+            fields: [
+              {
+                name: 'installation',
+                label: 'Installation',
+                type: 'number',
+                min: 15,
+                max: 600,
+              },
+              {
+                name: 'repair',
+                label: 'Repair',
+                type: 'number',
+                min: 15,
+                max: 480,
+              },
+              {
+                name: 'inspection',
+                label: 'Inspection',
+                type: 'number',
+                min: 10,
+                max: 240,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

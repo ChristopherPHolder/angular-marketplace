@@ -1,14 +1,17 @@
 // @vitest-environment node
+import { Exit, Layer, Queue, Random, Scope } from 'effect';
+import { TestClock } from 'effect/testing';
 import type { Conversation } from '@marketplace/entities/conversation/model';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import type { Listing } from '@marketplace/entities/listing/model';
 import { offerMother } from '@marketplace/entities/offer/testing';
 import { sellerMother } from '@marketplace/entities/seller/testing';
+import { entityRoutes } from '@marketplace/server/entities';
+import { EntityChanges } from '@marketplace/server/open-market';
 import { LiveHub } from '@marketplace/server/live';
-import type { Item, OpenMarket } from '@marketplace/server/open-market';
-import type { Visitor } from '@marketplace/server/session';
+import type { Item } from '@marketplace/server/open-market';
 import { createMarketServer } from '@marketplace/server/testing';
-import { MadeUpPeople } from './made-up-people';
+import { madeUpPeople } from './made-up-people';
 
 const VISITOR = 'demo:ada';
 const SELLER = 'demo:ben';
@@ -19,11 +22,11 @@ const person = (id: string, email = `${id.slice(5)}@mail.invalid`) => ({
   email,
 });
 
-describe(MadeUpPeople, () => {
+describe('madeUpPeople', () => {
   it('bids at an auction somebody looks at, up to a limit', async () => {
-    const { people, all, pass } = await setup({ saleMode: 'auction' });
+    const { open, all, pass } = await setup({ saleMode: 'auction' });
 
-    people.seen('sneakers', 'demo:1');
+    await open('demo:1');
     await pass(15);
     expect(await all('bid')).toMatchObject([
       { listingId: 'demo:1', bidderId: 'demo:cleo', amount: euros(100) },
@@ -40,23 +43,23 @@ describe(MadeUpPeople, () => {
   });
 
   it('leaves a market alone in which nobody is', async () => {
-    const { people, all, pass, leave } = await setup({ saleMode: 'auction' });
+    const { open, all, pass, leave } = await setup({ saleMode: 'auction' });
 
-    people.seen('sneakers', 'demo:1');
-    leave();
+    await open('demo:1');
+    await leave();
     await pass(120);
 
     expect(await all('bid')).toEqual([]);
   });
 
   it('buys some of many, and leaves enough', async () => {
-    const { people, all, pass } = await setup({
+    const { open, all, pass } = await setup({
       saleMode: 'fixed-price',
       per: 'once',
       quantity: 8,
     });
 
-    people.seen('sneakers', 'demo:1');
+    await open('demo:1');
     await pass(600);
 
     expect(await all('order')).toHaveLength(2);
@@ -72,7 +75,7 @@ describe(MadeUpPeople, () => {
 
     await say('Is it still available?');
     await pass(2.5);
-    expect(heard).toContain('message.typing');
+    expect(await heard()).toContain('message.typing');
     expect((await talk(all)).messages).toHaveLength(1);
     await pass(7);
 
@@ -156,12 +159,12 @@ describe(MadeUpPeople, () => {
   });
 
   it('leaves a market with real people in it alone', async () => {
-    const { people, say, offer, all, pass } = await setup(
+    const { open, say, offer, all, pass } = await setup(
       { saleMode: 'offers', status: 'live' },
       { isSellerHere: true, hasRealPeople: true },
     );
 
-    people.seen('sneakers', 'demo:1');
+    await open('demo:1');
     await say('Is it still available?');
     await offer(100);
     await pass(1200);
@@ -182,11 +185,20 @@ describe(MadeUpPeople, () => {
       sellerAddress = undefined as string | undefined,
     } = {},
   ) {
-    let market: OpenMarket | undefined;
-    await createMarketServer(
-      async (_app, { markets }) => {
-        market = markets.get('sneakers');
-      },
+    // Halfway between the soonest and the latest, and always the one in the middle.
+    const die = { nextDoubleUnsafe: () => 0.5, nextIntUnsafe: () => 1 };
+    const server = await createMarketServer(
+      Layer.mergeAll(
+        entityRoutes,
+        madeUpPeople({
+          played: [VISITOR, SELLER],
+          staysOutOf: () => hasRealPeople,
+        }),
+      ).pipe(
+        Layer.provideMerge(LiveHub.layer),
+        Layer.provideMerge(TestClock.layer()),
+        Layer.provide(Layer.succeed(Random.Random, die)),
+      ),
       {
         items: {
           listing: [
@@ -215,48 +227,48 @@ describe(MadeUpPeople, () => {
         },
       },
     );
-    if (!market) throw new Error('No market');
+    const market = await server.market();
     const { data } = market;
-    vi.useFakeTimers();
-    onTestFinished(() => {
-      vi.useRealTimers();
-    });
-    const hub = new LiveHub();
-    const heard: string[] = [];
-    const arrive = (personId: string) =>
-      hub.add({
-        personId,
-        sessionId: personId,
-        market: 'sneakers',
-        send: (topic) => heard.push(topic),
-        close: () => undefined,
-      });
-    const leave = arrive(VISITOR);
-    if (isSellerHere) arrive(SELLER);
-    const people = new MadeUpPeople({
-      markets: new Map([['sneakers', market]]),
-      hub,
-      onChange: (change) => people.hear(change),
-      report: (error) => {
-        throw error;
-      },
-      played: [VISITOR, SELLER],
-      staysOutOf: () => hasRealPeople,
-      random: () => 0.5,
-    });
-    onTestFinished(people.start());
-    const visitor: Visitor = {};
+    const { run } = server;
+    /** Somebody looks at the market, until they leave. */
+    const arrive = async (personId: string) => {
+      const scope = await run(Scope.make());
+      const messages = await run(
+        LiveHub.use(({ listen }) =>
+          listen({ personId, sessionId: personId, market: market.name }),
+        ).pipe(Scope.provide(scope)),
+      );
+      return {
+        leave: () => run(Scope.close(scope, Exit.void)),
+        heard: async () =>
+          (messages ? await run(Queue.clear(messages)) : []).map(
+            ({ topic }) => topic,
+          ),
+      };
+    };
+    const { leave, heard } = await arrive(VISITOR);
+    if (isSellerHere) await arrive(SELLER);
     const make = async (kind: string, draft: object) => {
-      const item = await data.create(kind, { ...draft });
-      people.hear({ market: market as OpenMarket, kind, item, visitor });
+      const item = await run(data.create(kind, { ...draft }));
+      await run(
+        EntityChanges.use(({ announce }) =>
+          announce({ market, kind, item, visitor: {} }),
+        ),
+      );
       return item;
     };
     return {
-      people,
       heard,
       leave,
-      all: (kind: string) => data.all(kind),
-      pass: (seconds: number) => vi.advanceTimersByTimeAsync(seconds * 1000),
+      /** Opens the page of a listing. */
+      open: async (id: string) => {
+        const answer = await server
+          .visitor()
+          .get(`/api/markets/sneakers/listings/${id}`);
+        expect(answer.statusCode).toBe(200);
+      },
+      all: (kind: string): Promise<readonly Item[]> => run(data.all(kind)),
+      pass: (seconds: number) => run(TestClock.adjust(seconds * 1000)),
       say: (text: string, offerId?: string) =>
         make('conversation', {
           kind: 'private',

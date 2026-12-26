@@ -1,85 +1,109 @@
-import { FastifyInstance } from 'fastify';
-import { HttpError, RateLimiter, sourceId } from '@marketplace/server/http';
-import { AreaPluginOptions } from '@marketplace/server/plugins';
+import { DateTime, Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import {
+  BodyLimit,
+  KB,
+  NotFound,
+  clientAddress,
+  makeRateLimiter,
+  refusals,
+  sourceId,
+  textUpTo,
+} from '@marketplace/server/http';
+import {
+  CurrentAreaMarket,
+  InAreaMarket,
+  areaPath,
+  inMarket,
+} from '@marketplace/server/plugins';
+import { CurrentVisitor, FromVisitor } from '@marketplace/server/session';
 
-interface Letter {
-  readonly name: string;
-  readonly email: string;
-  readonly phone?: string;
-  readonly text: string;
-  readonly listingId?: string;
-}
+/** Something to read, and not only spaces. */
+const words = (most: number) => textUpTo(most).check(Schema.isPattern(/\S/));
 
-const HOUR = 60 * 60 * 1000;
+const LetterApi = HttpApi.make('letters').add(
+  HttpApiGroup.make('letters')
+    .add(
+      HttpApiEndpoint.post('write', '/:id/letters', {
+        params: { ...inMarket, id: sourceId },
+        payload: Schema.Struct({
+          name: words(80),
+          email: textUpTo(200).check(Schema.isPattern(/^[^\s@<>]+@[^\s@<>]+$/)),
+          phone: Schema.optionalKey(
+            textUpTo(30).check(Schema.isPattern(/^[0-9+() .-]*$/)),
+          ),
+          text: words(5000),
+          listingId: Schema.optionalKey(sourceId),
+        }),
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }).annotate(BodyLimit, 32 * KB),
+    )
+    .prefix(`${areaPath('selling')}/shops`)
+    .middleware(InAreaMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  LetterApi,
+  'letters',
+  Effect.fnUntraced(function* (all) {
+    const perSender = yield* makeRateLimiter({ most: 10, period: '1 hour' });
+    return all.handle(
+      'write',
+      Effect.fnUntraced(function* ({ params, payload }) {
+        const visitor = yield* CurrentVisitor;
+        const authorId = visitor.user?.id ?? '';
+        const sender = authorId || (yield* clientAddress);
+        yield* perSender.check(sender);
+        yield* perSender.count(sender);
+        const { data } = yield* CurrentAreaMarket;
+        const seller = yield* data.findOne('seller', params.id);
+        if (seller['status'] !== 'active') {
+          return yield* new NotFound({ message: 'This shop isn’t open' });
+        }
+        const { text, listingId, name, email, phone } = payload;
+        const listing = listingId
+          ? yield* data.findOne('listing', listingId)
+          : undefined;
+        yield* data.create(
+          'conversation',
+          {
+            subject: 'Question about a listing',
+            kind: 'private',
+            // Of another shop it says nothing to this one.
+            listingId:
+              listing?.['sellerId'] === seller.id ? listing.id : undefined,
+            startedById: authorId,
+            withId: seller['userId'],
+            guest: { name: name.trim(), email, ...(phone && { phone }) },
+            messages: [
+              {
+                id: '1',
+                authorId,
+                text,
+                sentAt: DateTime.formatIso(yield* DateTime.now),
+              },
+            ],
+            unread: 1,
+          },
+          visitor,
+        );
+      }),
+    );
+  }),
+);
 
 /**
  * `/shops/:id/letters`: writing to a seller without an account. It arrives where
  * their other messages are, with how to reach whoever wrote it.
  */
-export function letterRoutes(
-  app: FastifyInstance,
-  { marketOf }: Pick<AreaPluginOptions, 'marketOf'>,
-): void {
-  const perSender = new RateLimiter(10, HOUR);
-
-  app.post<{ Params: { readonly id: string }; Body: Letter }>(
-    '/shops/:id/letters',
-    {
-      bodyLimit: 32 * 1024,
-      schema: {
-        params: { type: 'object', properties: { id: sourceId } },
-        body: {
-          type: 'object',
-          required: ['name', 'email', 'text'],
-          additionalProperties: false,
-          properties: {
-            name: { type: 'string', maxLength: 80, pattern: '\\S' },
-            email: {
-              type: 'string',
-              maxLength: 200,
-              pattern: '^[^\\s@<>]+@[^\\s@<>]+$',
-            },
-            phone: { type: 'string', maxLength: 30, pattern: '^[0-9+() .-]*$' },
-            text: { type: 'string', maxLength: 5000, pattern: '\\S' },
-            listingId: sourceId,
-          },
-        },
-      },
-    },
-    async (request, reply) => {
-      const { visitor, params, body, ip } = request;
-      const sender = visitor.user?.id ?? ip;
-      if (perSender.isBlocked(sender)) {
-        throw new HttpError(429, 'Too many attempts. Try again later');
-      }
-      perSender.count(sender);
-      const { data } = marketOf(request);
-      const seller = await data.findOne('seller', params.id);
-      if (seller['status'] !== 'active') {
-        throw new HttpError(404, 'This shop isn’t open');
-      }
-      const { text, listingId, name, email, phone } = body;
-      const listing = listingId && (await data.findOne('listing', listingId));
-      const authorId = visitor.user?.id ?? '';
-      await data.create(
-        'conversation',
-        {
-          subject: 'Question about a listing',
-          kind: 'private',
-          listingId:
-            listing && listing['sellerId'] === seller.id
-              ? listing.id
-              : undefined,
-          startedById: authorId,
-          withId: seller['userId'],
-          guest: { name: name.trim(), email, ...(phone && { phone }) },
-          messages: [
-            { id: '1', authorId, text, sentAt: new Date().toISOString() },
-          ],
-        },
-        visitor,
-      );
-      return reply.code(204).send();
-    },
-  );
-}
+export const letterRoutes = HttpApiBuilder.layer(LetterApi).pipe(
+  Layer.provide(handlers),
+);

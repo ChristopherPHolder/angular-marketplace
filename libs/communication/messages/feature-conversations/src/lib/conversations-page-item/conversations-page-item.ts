@@ -9,19 +9,18 @@ import {
   otherPersonIn,
   unreadFor,
 } from '@marketplace/entities/conversation/model';
-import { ConversationTitlePipe } from '@marketplace/entities/conversation/ui';
 
 /** Who it is with, what it is about, and what was said last. */
 @Component({
   selector: 'communication-conversations-page-item',
-  imports: [Avatar, ConversationTitlePipe, MarketLink, TextPipe],
+  imports: [Avatar, MarketLink, TextPipe],
   template: `<ds-avatar [name]="other().name" />
     <div [class.unread]="isUnread()">
       <a
         [coreMarketLink]="
           'communication/messages/conversation/' + conversation().id
         "
-        >{{ conversation() | conversationTitle }}</a
+        >{{ conversation().subject }}</a
       >
       <small>{{ other().name }}</small>
       @if (last(); as last) {

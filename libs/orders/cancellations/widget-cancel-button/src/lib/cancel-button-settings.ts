@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readCancelButtonOptions } from './cancel-button-options';
 
 /** What the studio asks about “Cancel button”. */
-export const cancelbuttonSettings = widgetSettings(readCancelButtonOptions, [
+export const cancelButtonSettings = widgetSettings(readCancelButtonOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'Why one would', type: 'text' },
   {

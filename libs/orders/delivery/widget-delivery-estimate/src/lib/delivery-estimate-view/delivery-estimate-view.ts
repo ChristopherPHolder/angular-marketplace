@@ -8,7 +8,6 @@ import {
   Shipment,
   ShipmentStatus,
 } from '@marketplace/entities/shipment/model';
-import { ShipmentTitlePipe } from '@marketplace/entities/shipment/ui';
 
 /** What happens now, in words. */
 const NEXT: Readonly<Partial<Record<ShipmentStatus, string>>> = {
@@ -24,9 +23,9 @@ const NEXT: Readonly<Partial<Record<ShipmentStatus, string>>> = {
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
   selector: 'orders-delivery-estimate-view',
-  imports: [Link, MarketLink, Moments, ShipmentTitlePipe, StatusWay, TextPipe],
+  imports: [Link, MarketLink, Moments, StatusWay, TextPipe],
   template: `<div class="head">
-      <strong>{{ one() | shipmentTitle }}</strong>
+      <strong>{{ one().trackingNumber }}</strong>
       <a dsLink [coreMarketLink]="'orders/delivery/' + one().id">{{
         'Follow it' | text
       }}</a>

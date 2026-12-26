@@ -22,7 +22,7 @@
         even
         [label]="options.title || 'Listings' | text"
         link="listing/details"
-        [listings]="others()"
+        [all]="others()"
       />
     }
   } @else if (listings.error()) {

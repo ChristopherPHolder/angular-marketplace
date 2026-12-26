@@ -10,6 +10,7 @@ import { DocumentPrinter } from '@marketplace/core/documents/data-access';
 import { PackingSlip } from '@marketplace/core/documents/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindCard, KindLabel } from '@marketplace/core/kinds/ui';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
@@ -24,14 +25,13 @@ import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { ClaimLabel, ClaimTitlePipe } from '@marketplace/entities/claim/ui';
+import { CLAIM_KIND } from '@marketplace/entities/claim/model';
 import {
+  ORDER_KIND,
   ORDER_STATUSES,
   OrderStatus,
-  orderTitle,
 } from '@marketplace/entities/order/model';
-import { OrderLabel } from '@marketplace/entities/order/ui';
-import { ShipmentCard } from '@marketplace/entities/shipment/ui';
+import { SHIPMENT_VIEWS } from '@marketplace/entities/shipment/ui';
 import { Due } from '@marketplace/selling/parts/ui';
 import { SalesStore } from '@marketplace/selling/sales/data-access';
 import {
@@ -50,22 +50,20 @@ import { SaleMoney } from '../sale-money/sale-money';
   imports: [
     Alert,
     Button,
-    ClaimLabel,
-    ClaimTitlePipe,
     Due,
     Icon,
+    KindCard,
+    KindLabel,
     Link,
     LoadFailure,
     LoadingState,
     MarketLink,
     NextSteps,
-    OrderLabel,
     PackingSlip,
     PageLayout,
     SaleAbout,
     SaleLine,
     SaleMoney,
-    ShipmentCard,
     Slot,
     StatusWay,
     TextPipe,
@@ -74,6 +72,9 @@ import { SaleMoney } from '../sale-money/sale-money';
   styleUrl: './sale-page.scss',
 })
 export class SalePage {
+  protected readonly claimKind = CLAIM_KIND;
+  protected readonly orderKind = ORDER_KIND;
+  protected readonly shipmentViews = SHIPMENT_VIEWS;
   private readonly store = inject(SalesStore);
   private readonly permissions = inject(Permissions);
   private readonly modules = inject(Modules);
@@ -106,7 +107,7 @@ export class SalePage {
   protected readonly steps = computed(() => {
     const order = this.found();
     return order && this.permissions.can('selling.sales.manage')
-      ? saleSteps(order, this.store.steps(order))
+      ? saleSteps(order, this.store.nextOf(order))
       : [];
   });
   protected readonly paper = computed(() => {
@@ -148,7 +149,10 @@ export class SalePage {
   constructor() {
     describePage(() => {
       const order = this.found();
-      return { title: order ? orderTitle(order) : 'Sale', isPrivate: true };
+      return {
+        title: order ? ORDER_KIND.titleOf(order) : 'Sale',
+        isPrivate: true,
+      };
     });
   }
 

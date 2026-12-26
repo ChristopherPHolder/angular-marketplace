@@ -84,7 +84,7 @@ describe(ReturnDecisionPage, () => {
     expect(await screen.findByText(/Now it is their turn/)).toBeInstanceOf(
       HTMLElement,
     );
-    expect(claims.getClaims()).toMatchObject([{ status: 'waiting-for-buyer' }]);
+    expect(claims.all()).toMatchObject([{ status: 'waiting-for-buyer' }]);
   });
 
   it('keeps everything when it can’t be sent', async () => {

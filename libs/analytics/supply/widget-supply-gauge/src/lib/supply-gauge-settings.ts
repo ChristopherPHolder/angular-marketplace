@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSupplyGaugeOptions } from './supply-gauge-options';
 
 /** What the studio asks about “Supply gauge”. */
-export const supplygaugeSettings = widgetSettings(readSupplyGaugeOptions, [
+export const supplyGaugeSettings = widgetSettings(readSupplyGaugeOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'period',

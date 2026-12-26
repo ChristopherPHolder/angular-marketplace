@@ -1,4 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import {
   ChoicePipe,
@@ -14,11 +16,11 @@ import { ListFilter, TableColumn } from '@marketplace/core/tables/util';
 import { Badge } from '@marketplace/design-system/badge';
 import { Link } from '@marketplace/design-system/link';
 import {
-  CLAIM_REASON_OPTIONS,
   Claim,
+  CLAIM_KIND,
+  CLAIM_REASON_OPTIONS,
   isClaimUrgent,
 } from '@marketplace/entities/claim/model';
-import { ClaimLabel } from '@marketplace/entities/claim/ui';
 import { DisputesStore } from '@marketplace/operations/disputes/data-access';
 
 const FILTERS: readonly ListFilter[] = [
@@ -62,8 +64,8 @@ const COLUMNS: readonly TableColumn<Claim>[] = [
   imports: [
     Badge,
     ChoicePipe,
-    ClaimLabel,
     DatePipe,
+    KindLabel,
     Link,
     MarketLink,
     MoneyPipe,
@@ -78,6 +80,7 @@ const COLUMNS: readonly TableColumn<Claim>[] = [
   styleUrl: './disputes-page.scss',
 })
 export class DisputesPage {
+  protected readonly claimKind = CLAIM_KIND;
   private readonly store = inject(DisputesStore);
   private readonly permissions = inject(Permissions);
 
@@ -88,7 +91,9 @@ export class DisputesPage {
     sort: 'answerBy',
     filters: ['status', 'reason', 'answerBy'],
   });
-  protected readonly claims = this.store.list(() => this.address.request());
+  protected readonly claims = keepShowing(
+    this.store.list(() => this.address.request()),
+  );
   protected readonly rows = computed(() =>
     this.claims.hasValue() ? this.claims.value().items : [],
   );

@@ -20,7 +20,7 @@ describe(ShopfrontStore, () => {
       ],
     });
     const store = TestBed.inject(ShopfrontStore);
-    TestBed.inject(SellerRepositoryFake).setSellers([
+    TestBed.inject(SellerRepositoryFake).set([
       sellerMother.build({ id: 'demo:1', city: 'Eastmere' }),
     ]);
     const own = TestBed.runInInjectionContext(() => store.own());

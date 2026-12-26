@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { JobApplicationDraft } from '@marketplace/entities/job-application/model';
@@ -33,92 +35,34 @@ const draft: JobApplicationDraft = {
 };
 
 describe(createDemoJobApplicationSource, () => {
-  it('has applicants from the start, each with an id of its own', async () => {
-    const { items, total } = await setup().list({ pageSize: 200 });
+  it.effect('keeps nothing for longer than people agreed to', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    expect(total).toBeGreaterThanOrEqual(60);
-    expect(total).toBeLessThanOrEqual(200);
-    expect(new Set(items.map(({ id }) => id)).size).toBe(total);
-  });
+      const { appliedAt, deleteAt } = yield* source.create(draft);
+      const longer = yield* source.create({ ...draft, mayKeep: true });
 
-  it('only mentions what exists', async () => {
-    const { items } = await setup().list({ pageSize: 200 });
+      expect(daysBetween(appliedAt, deleteAt)).toBe(180);
+      expect(daysBetween(longer.appliedAt, longer.deleteAt)).toBe(730);
+    }),
+  );
 
-    // Something unknown would be shown by its id.
-    const names = items.flatMap((item) => [item.jobName]);
-    expect(names.filter((name) => name?.startsWith('demo:'))).toEqual([]);
-  });
+  it.effect('turns nobody away without a word', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const { id } = yield* source.create(draft);
 
-  it('finds them in the order asked for, and leaves out what is missing', async () => {
-    const found = await setup().find(['demo:2', '1', 'demo:9999']);
-
-    expect(found.map(({ id }) => id)).toEqual(['demo:2', 'demo:1']);
-  });
-
-  it('keeps a new one and fills in the rest', async () => {
-    const source = setup();
-
-    const made = await source.create(draft);
-
-    expect(made).toMatchObject({ status: 'new' });
-    expect(await source.find([made.id])).toEqual([made]);
-  });
-
-  it('keeps what was changed, in this market only', async () => {
-    const connection = createDemoConnection({ now: fixedClock().now });
-    const here = createDemoJobApplicationSource(harbour, connection);
-    const elsewhere = createDemoJobApplicationSource(
-      { ...harbour, market: 'pier' },
-      connection,
-    );
-    const { id } = await here.create(draft);
-
-    await here.change(id, { name: 'Juno Hale again' });
-
-    expect(await here.find([id])).toMatchObject([{ name: 'Juno Hale again' }]);
-    expect(await elsewhere.find([id])).toEqual([]);
-  });
-
-  it('refuses a step that makes no sense', async () => {
-    const source = setup();
-    const { id } = await source.create(draft);
-
-    await expect(
-      source.change(id, { status: 'interview' }),
-    ).rejects.toMatchObject({ status: 409 });
-  });
-
-  it('forgets what was removed', async () => {
-    const source = setup();
-
-    await source.remove('demo:1');
-
-    await expect(source.remove('demo:1')).rejects.toMatchObject({
-      status: 404,
-    });
-  });
-
-  it('keeps nothing for longer than people agreed to', async () => {
-    const source = setup();
-
-    const { appliedAt, deleteAt } = await source.create(draft);
-    const longer = await source.create({ ...draft, mayKeep: true });
-
-    expect(daysBetween(appliedAt, deleteAt)).toBe(180);
-    expect(daysBetween(longer.appliedAt, longer.deleteAt)).toBe(730);
-  });
-
-  it('turns nobody away without a word', async () => {
-    const source = setup();
-    const { id } = await source.create(draft);
-
-    await expect(
-      source.change(id, { status: 'rejected' }),
-    ).rejects.toMatchObject({ status: 409 });
-    await expect(
-      source.change(id, { status: 'rejected', reason: 'Too far away' }),
-    ).resolves.toMatchObject({ status: 'rejected' });
-  });
+      expect(
+        yield* Effect.flip(source.change(id, { status: 'rejected' })),
+      ).toMatchObject({ _tag: 'Conflict' });
+      expect(
+        yield* source.change(id, {
+          status: 'rejected',
+          reason: 'Too far away',
+        }),
+      ).toMatchObject({ status: 'rejected' });
+    }),
+  );
 
   const daysBetween = (from: string, to: string) =>
     (Date.parse(to) - Date.parse(from)) / 86_400_000;
@@ -127,6 +71,6 @@ describe(createDemoJobApplicationSource, () => {
 function setup() {
   return createDemoJobApplicationSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

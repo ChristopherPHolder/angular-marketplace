@@ -11,26 +11,14 @@ import { ChangingPageChoice } from '../changing-page';
 import { withPageTransitions } from './page-transitions';
 
 describe(withPageTransitions, () => {
-  it('slides the next page in, and the other way when going back', async () => {
-    const { router, readMoves } = await startApp('slide');
+  it('says what the market chose, and when people go back', async () => {
+    const { router, played } = await startApp('slide');
 
     await router.navigateByUrl('/chairs');
-    await expect
-      .poll(readMoves)
-      .toEqual([
-        '::view-transition-old(root) to -4rem',
-        '::view-transition-new(root) to 0',
-      ]);
+    await expect.poll(played).toEqual([['slide']]);
 
     TestBed.inject(Location).back();
-    await expect
-      .poll(readMoves)
-      .toEqual([
-        '::view-transition-old(root) to -4rem',
-        '::view-transition-new(root) to 0',
-        '::view-transition-old(root) to 4rem',
-        '::view-transition-new(root) to 0',
-      ]);
+    await expect.poll(played).toEqual([['slide'], ['slide', 'back']]);
   });
 
   it('does not move when only the filters change', async () => {
@@ -67,22 +55,25 @@ describe(withPageTransitions, () => {
     TestBed.inject(MarketStore).use(
       mergeConfiguration({ interactions: { 'changing-page': choice } }),
     );
-    const { skipped, readMoves } = setUpViewTransitions();
+    const { skipped, played } = setUpViewTransitions();
     TestBed.createComponent(App);
     const router = TestBed.inject(Router);
     router.initialNavigation();
     await router.navigateByUrl('/');
-    return { router, skipped, readMoves };
+    return { router, skipped, played };
   }
 
-  /** jsdom has no view transitions and can't animate. */
+  /** jsdom has no view transitions. */
   function setUpViewTransitions() {
     const skipped = vi.fn();
-    const moves: string[] = [];
+    const transitions: Set<string>[] = [];
     Object.assign(document, {
       startViewTransition: (update: () => Promise<void>) => {
         const updated = Promise.resolve().then(update);
+        const types = new Set<string>();
+        transitions.push(types);
         return {
+          types,
           ready: updated,
           finished: updated,
           updateCallbackDone: updated,
@@ -90,17 +81,14 @@ describe(withPageTransitions, () => {
         };
       },
     });
-    document.documentElement.animate = (keyframes, options) => {
-      const { pseudoElement } = options as KeyframeAnimationOptions;
-      const last = (keyframes as Keyframe[])[1]['translate'];
-      moves.push(`${pseudoElement} to ${last}`);
-      return {} as Animation;
-    };
     onTestFinished(() => {
       Reflect.deleteProperty(document, 'startViewTransition');
-      Reflect.deleteProperty(document.documentElement, 'animate');
     });
-    return { skipped, readMoves: () => moves };
+    return {
+      skipped,
+      played: () =>
+        transitions.map((types) => [...types]).filter(({ length }) => length),
+    };
   }
 });
 

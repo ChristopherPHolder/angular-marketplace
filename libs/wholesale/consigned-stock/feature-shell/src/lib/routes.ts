@@ -1,86 +1,132 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ConsignedStockStore } from '@marketplace/wholesale/consigned-stock/data-access';
+import { CONSIGNMENT_VIEWS } from '@marketplace/entities/consignment/ui';
 
-/**
- * Goods that sit with dealers but are still ours.
- * Only for people with `wholesale.consigned-stock.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Goods that sit with dealers but are still ours. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('wholesale/consigned-stock'),
-      permissionGuard('wholesale.consigned-stock.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Stock at dealers',
-        resolve: {
-          page: pageLayout('wholesale/consigned-stock/stock-at-dealers'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/consigned-stock/feature-stock-at-dealers'
-            )
-          ).StockAtDealersPage,
-      },
-      {
-        path: 'dealer-consignment/:id',
-        title: 'Dealer consignment',
-        resolve: {
-          page: pageLayout('wholesale/consigned-stock/dealer-consignment'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/consigned-stock/feature-dealer-consignment'
-            )
-          ).DealerConsignmentPage,
-      },
-      {
-        path: 'place-consigned-stock',
-        title: 'Place consigned stock',
-        resolve: {
-          page: pageLayout('wholesale/consigned-stock/place-consigned-stock'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/consigned-stock/feature-place-consigned-stock'
-            )
-          ).PlaceConsignedStockPage,
-      },
-      {
-        path: 'consignment-turnover',
-        title: 'Consignment turnover',
-        resolve: {
-          page: pageLayout('wholesale/consigned-stock/consignment-turnover'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/consigned-stock/feature-consignment-turnover'
-            )
-          ).ConsignmentTurnoverPage,
-      },
-      {
-        path: 'report-consigned-sales',
-        title: 'Report consigned sales',
-        resolve: {
-          page: pageLayout('wholesale/consigned-stock/report-consigned-sales'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/consigned-stock/feature-report-consigned-sales'
-            )
-          ).ReportConsignedSalesPage,
-      },
-    ],
+    domain: 'wholesale/consigned-stock',
+    access: 'permission',
+    store: ConsignedStockStore,
+    views: CONSIGNMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'stock-at-dealers',
+      title: 'Stock at dealers',
+      intro: 'Every consignment, where it is and what has sold.',
+    },
+    {
+      page: 'detail',
+      name: 'dealer-consignment',
+      title: 'Dealer consignment',
+    },
+    {
+      page: 'ask',
+      name: 'place-consigned-stock',
+      title: 'Place consigned stock',
+      intro: 'Lend goods to a dealer who pays when they sell.',
+      submit: 'Arrange the delivery',
+      done: 'The consignment is planned. The dealer confirms on arrival.',
+      steps: [
+        {
+          name: 'Goods',
+          schema: {
+            fields: [
+              {
+                name: 'dealerNumber',
+                label: 'Dealer number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'articlesQuantities',
+                label: 'Articles and quantities',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Terms',
+          schema: {
+            fields: [
+              {
+                name: 'commissionPercent',
+                label: 'Commission in percent',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 80,
+              },
+              {
+                name: 'countAgainAfter',
+                label: 'Count again after how many days',
+                type: 'number',
+                min: 7,
+                max: 365,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'consignment-turnover',
+      title: 'Consignment turnover',
+      intro: 'How fast consigned goods sell, dealer by dealer.',
+    },
+    {
+      page: 'ask',
+      name: 'report-consigned-sales',
+      title: 'Report consigned sales',
+      intro: 'Tell us what left your shelves since the last report.',
+      submit: 'Report the sales',
+      done: 'Thank you. The invoice for the sold pieces follows.',
+      steps: [
+        {
+          name: 'Sales',
+          schema: {
+            fields: [
+              {
+                name: 'consignmentNumber',
+                label: 'Consignment number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'piecesSold',
+                label: 'Pieces sold',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 10000,
+              },
+              {
+                name: 'soldUp',
+                label: 'Sold up to',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Remarks',
+          schema: {
+            fields: [
+              {
+                name: 'damagedMissingPieces',
+                label: 'Damaged or missing pieces',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -7,12 +7,13 @@ import {
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Input } from '@marketplace/design-system/input';
+import { Between, readRange } from '@marketplace/fields/shared';
 import { readPriceOptions } from '../price';
 
 /** Beside the search results. Listings are compared by their lowest amount, in one currency. */
 @Component({
   selector: 'field-price-filter',
-  imports: [Input, TextPipe],
+  imports: [Between, Input, TextPipe],
   templateUrl: './price-filter.html',
   styles: `
     :host {
@@ -43,27 +44,12 @@ export class PriceFilter {
     readPriceOptions(this.attribute().settings),
   );
 
-  protected readonly isReversed = computed(() => {
-    const { min = -Infinity, max = Infinity } = this.value();
-    return min > max;
-  });
-
-  protected limit(end: keyof RangeFilter, text: string): void {
-    const range = { ...this.value(), [end]: text ? Number(text) : undefined };
-    const isSet = range.min !== undefined || range.max !== undefined;
-    this.valueChange.emit(isSet ? range : undefined);
+  protected spend(most: string): void {
+    this.valueChange.emit(most ? { max: Number(most) } : undefined);
   }
+
   /** The one of the attribute, or else of the market. */
   protected readonly currency = computed(
     () => this.attribute().unit ?? this.market.configuration().currency,
   );
-}
-
-/** Filters come from an address, where anybody can write anything. */
-function readRange(value: unknown): RangeFilter {
-  const { min, max } = Object(value) as Record<string, unknown>;
-  return {
-    min: typeof min === 'number' ? min : undefined,
-    max: typeof max === 'number' ? max : undefined,
-  };
 }

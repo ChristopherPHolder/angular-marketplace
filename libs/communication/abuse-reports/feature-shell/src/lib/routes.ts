@@ -1,43 +1,32 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AbuseReportsStore } from '@marketplace/communication/abuse-reports/data-access';
+import { ABUSE_REPORT_VIEWS } from '@marketplace/entities/abuse-report/ui';
 
-/**
- * Saying that something is wrong.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Saying that something is wrong. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('communication/abuse-reports')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Report a listing',
-        resolve: {
-          page: pageLayout('communication/abuse-reports/report-a-listing'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/communication/abuse-reports/feature-report-a-listing'
-            )
-          ).ReportAListingPage,
-      },
-      {
-        path: 'report-a-person',
-        title: 'Report a person',
-        resolve: {
-          page: pageLayout('communication/abuse-reports/report-a-person'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/communication/abuse-reports/feature-report-a-person'
-            )
-          ).ReportAPersonPage,
-      },
-    ],
+    domain: 'communication/abuse-reports',
+    store: AbuseReportsStore,
+    views: ABUSE_REPORT_VIEWS,
   },
-];
+  [
+    {
+      page: 'create',
+      name: 'report-a-listing',
+      title: 'Report a listing',
+      intro: 'The seller won’t know who told us.',
+      submit: 'Send the report',
+      done: 'Thank you. We look at it today.',
+      about: 'listing',
+    },
+    {
+      page: 'create',
+      name: 'report-a-person',
+      title: 'Report a person',
+      intro: 'They won’t know who told us.',
+      submit: 'Send the report',
+      done: 'Thank you. We look at it today.',
+      about: 'listing',
+    },
+  ],
+);

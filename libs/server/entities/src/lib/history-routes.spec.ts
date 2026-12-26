@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { FastifyInstance } from 'fastify';
+import { Layer } from 'effect';
 import { createMarketServer } from '@marketplace/server/testing';
 import { bidMother } from '@marketplace/entities/bid/testing';
 import { claimMother } from '@marketplace/entities/claim/testing';
@@ -7,20 +7,20 @@ import { listingMother } from '@marketplace/entities/listing/testing';
 import { orderMother } from '@marketplace/entities/order/testing';
 import { paymentMother } from '@marketplace/entities/payment/testing';
 import { userMother } from '@marketplace/entities/user/testing';
-import { announceChanges } from './announce-changes';
+import { onEntityChanges } from '@marketplace/server/open-market';
 import { entityRoutes } from './entity-routes';
+import { followUpAndTell } from './follow-up';
 import { historyRoutes } from './history-routes';
 
 const MARKET = '/api/markets/sneakers';
 const LISTING = `${MARKET}/listings/demo:1`;
 const ORDER_HISTORY = `${MARKET}/history/orders/demo:1`;
 
-const historyAndEntities = async (app: FastifyInstance) => {
-  await app.register(historyRoutes, { prefix: '/history' });
-  await app.register(entityRoutes, {
-    onChange: announceChanges({ log: app.log }),
-  });
-};
+const historyAndEntities = Layer.mergeAll(
+  historyRoutes,
+  entityRoutes,
+  onEntityChanges(followUpAndTell),
+);
 
 const server = () =>
   createMarketServer(historyAndEntities, {

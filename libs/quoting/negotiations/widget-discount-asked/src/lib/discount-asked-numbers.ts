@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface DiscountAskedNumbers {
   readonly total: number;
@@ -32,6 +32,13 @@ export const DISCOUNT_ASKED_FIELDS: readonly PlayedNumber<
     max: 60,
     step: 1,
   },
+];
+
+export const DISCOUNT_ASKED_OUTCOMES: readonly Outcome<
+  keyof DiscountAskedResult
+>[] = [
+  { name: 'left', label: 'Price after discount', unit: 'money' },
+  { name: 'given', label: 'Given away', unit: 'money' },
 ];
 
 /** Works out what the numbers come to. */

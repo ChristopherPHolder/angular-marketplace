@@ -55,7 +55,7 @@
     [coreTableCellOf]="year().invoices"
     let-invoice
   >
-    <entity-invoice-label [invoice]="invoice" />
+    <core-kind-label [kind]="invoiceKind" [one]="invoice" />
   </ng-template>
   <ng-template
     coreTableCell="total"

@@ -1,9 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { readFromPage } from '@marketplace/core/page-state/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Lightbox } from '@marketplace/design-system/lightbox';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
@@ -11,7 +10,7 @@ import {
   asVariant,
   chosenVariant,
 } from '@marketplace/entities/listing/model';
-import { SharedPictures } from '@marketplace/interactions/changing-page';
+import { SharedParts } from '@marketplace/interactions/changing-page';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { GalleryFirst } from '../gallery-first/gallery-first';
 import { GalleryFullBleed } from '../gallery-full-bleed/gallery-full-bleed';
@@ -25,8 +24,6 @@ import { GalleryThumbnailsBeside } from '../gallery-thumbnails-beside/gallery-th
 @Component({
   selector: 'listing-gallery-widget',
   imports: [
-    EmptyState,
-    ErrorMessage,
     GalleryFirst,
     GalleryFullBleed,
     GalleryGrid,
@@ -36,17 +33,14 @@ import { GalleryThumbnailsBeside } from '../gallery-thumbnails-beside/gallery-th
     Lightbox,
     LoadingState,
     TextPipe,
+    WidgetFrame,
   ],
   templateUrl: './gallery-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !listing.value().pictures.length))`,
-  },
 })
 export class GalleryWidget {
   private readonly widget = injectWidget<GalleryOptions>();
@@ -57,7 +51,7 @@ export class GalleryWidget {
   protected readonly options = readGalleryOptions(this.widget.options);
   protected readonly listing = this.store.one(() => this.listingId);
   /** The rest of the gallery comes once the picture from the card has landed. */
-  protected readonly pictureMoves = inject(SharedPictures).isMoving;
+  protected readonly pictureMoves = inject(SharedParts).isMoving;
   protected readonly isOpen = signal(false);
   protected readonly index = signal(0);
   /** What somebody chose comes first. */

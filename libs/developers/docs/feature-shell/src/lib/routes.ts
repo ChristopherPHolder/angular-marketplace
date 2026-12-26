@@ -1,44 +1,31 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DocsStore } from '@marketplace/developers/docs/data-access';
+import { ARTICLE_VIEWS } from '@marketplace/entities/article/ui';
 
-/**
- * How to build on the market.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('developers/docs')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Developer guides',
-        resolve: { page: pageLayout('developers/docs/developer-guides') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/developers/docs/feature-developer-guides'
-            )
-          ).DeveloperGuidesPage,
-      },
-      {
-        path: 'developer-guide/:id',
-        title: 'Developer guide',
-        resolve: { page: pageLayout('developers/docs/developer-guide') },
-        loadComponent: async () =>
-          (await import('@marketplace/developers/docs/feature-developer-guide'))
-            .DeveloperGuidePage,
-      },
-      {
-        path: 'changelog',
-        title: 'Changelog',
-        resolve: { page: pageLayout('developers/docs/changelog') },
-        loadComponent: async () =>
-          (await import('@marketplace/developers/docs/feature-changelog'))
-            .ChangelogPage,
-      },
-    ],
-  },
-];
+/** How to build on the market. */
+export const routes = pagesOf(
+  { domain: 'developers/docs', store: DocsStore, views: ARTICLE_VIEWS },
+  [
+    {
+      page: 'list',
+      name: 'developer-guides',
+      title: 'Developer guides',
+      intro: 'Step by step, from the first key to the first app in the store.',
+      always: { kind: 'guide' },
+      asCards: true,
+    },
+    {
+      page: 'detail',
+      name: 'developer-guide',
+      title: 'Developer guide',
+    },
+    {
+      page: 'list',
+      name: 'changelog',
+      title: 'Changelog',
+      intro: 'What changed for developers, newest first.',
+      always: { kind: 'news' },
+      asCards: true,
+    },
+  ],
+);

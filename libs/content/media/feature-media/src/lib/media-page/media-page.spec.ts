@@ -58,9 +58,11 @@ describe(MediaPage, () => {
     await expect
       .poll(() => screen.queryByRole('button', { name: 'Move' }))
       .toBeNull();
-    expect(
-      fake.getMediaAssets().map(({ name, folder }) => `${folder}/${name}`),
-    ).toEqual(['Harbour/pier.jpg', 'Harbour/boat.jpg', 'Products/tour.mp4']);
+    expect(fake.all().map(({ name, folder }) => `${folder}/${name}`)).toEqual([
+      'Harbour/pier.jpg',
+      'Harbour/boat.jpg',
+      'Products/tour.mp4',
+    ]);
   });
 
   it('adds a picture to the folder somebody is in', async () => {
@@ -82,7 +84,7 @@ describe(MediaPage, () => {
       'value',
       'Banners',
     );
-    expect(fake.getMediaAssets()[0]).toMatchObject({
+    expect(fake.all()[0]).toMatchObject({
       folder: 'Banners',
       status: 'ready',
       bytes: 6,

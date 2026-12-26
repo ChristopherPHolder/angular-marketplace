@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readRateMovementOptions } from './rate-movement-options';
 
 /** What the studio asks about “Rate movement”. */
-export const ratemovementSettings = widgetSettings(readRateMovementOptions, [
+export const rateMovementSettings = widgetSettings(readRateMovementOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'price',

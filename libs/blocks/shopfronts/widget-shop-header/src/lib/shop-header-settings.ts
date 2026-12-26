@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readShopHeaderOptions } from './shop-header-options';
 
 /** What the studio asks about “Shop header”. */
-export const shopheaderSettings = widgetSettings(readShopHeaderOptions, [
+export const shopHeaderSettings = widgetSettings(readShopHeaderOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'topics',

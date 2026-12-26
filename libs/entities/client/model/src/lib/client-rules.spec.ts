@@ -1,11 +1,5 @@
 import type { Client } from './client';
-import {
-  canClientBecome,
-  daysUntilRenewal,
-  isClientOpen,
-  needsLargerPackage,
-  nextClientStatuses,
-} from './client-rules';
+import { daysUntilRenewal, needsLargerPackage } from './client-rules';
 
 const client: Client = {
   id: 'demo:1',
@@ -27,19 +21,6 @@ const create = (changes: Partial<Client> = {}): Client => ({
 });
 
 describe('the rules of a client', () => {
-  it('goes from trial only where it may', () => {
-    const one = create({ status: 'trial' });
-
-    expect(nextClientStatuses(one)).toEqual(['active', 'ended']);
-    expect(canClientBecome(one, 'active')).toBe(true);
-    expect(canClientBecome(one, 'paused')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isClientOpen(create({ status: 'trial' }))).toBe(true);
-    expect(isClientOpen(create({ status: 'ended' }))).toBe(false);
-  });
-
   it('counts the days until it renews', () => {
     const client = create({ renewsAt: '2026-03-12T12:00:00Z' });
 

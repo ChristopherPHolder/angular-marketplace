@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   ShopFile,
   ShopFileInput,
   fromOwnId,
-  ourWord,
   fromImage,
   toImage,
   toOwnId,

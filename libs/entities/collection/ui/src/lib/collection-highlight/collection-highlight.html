@@ -1,11 +1,9 @@
-<div class="highlight">
-  <span class="line">
-    <strong>{{
-      '{count} listings' | text: { count: collection().listingIds.length }
-    }}</strong>
-    <span class="muted"
-      ><ds-icon name="heart" [size]="16" />
-      {{ collection().followers | number }}</span
-    >
-  </span>
-</div>
+<span class="line">
+  <strong>{{
+    '{count} listings' | text: { count: collection().listingIds.length }
+  }}</strong>
+  <span class="muted"
+    ><ds-icon name="heart" [size]="16" />
+    {{ collection().followers | number }}</span
+  >
+</span>

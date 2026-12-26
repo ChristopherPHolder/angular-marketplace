@@ -76,6 +76,19 @@ describe(EventSourceRealtime, () => {
     expect(connections).toMatchObject([{ isOpen: false }, { isOpen: true }]);
   });
 
+  it('keeps no connection for a page somebody left, until they come back', () => {
+    const { listen, connections, getConnection } = createRealtime();
+    const offers = listen('offer.accepted');
+
+    window.dispatchEvent(new Event('pagehide'));
+    expect(connections).toMatchObject([{ isOpen: false }]);
+
+    window.dispatchEvent(new Event('pageshow'));
+    getConnection().send('offer.accepted', { id: 7 });
+    expect(connections).toMatchObject([{ isOpen: false }, { isOpen: true }]);
+    expect(offers.received).toEqual([{ id: 7 }]);
+  });
+
   it('opens nothing on the server', () => {
     const open = vi.fn<(url: string) => void>();
     vi.stubGlobal('EventSource', open);

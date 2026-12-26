@@ -8,7 +8,6 @@ import {
   Repair,
   RepairStatus,
 } from '@marketplace/entities/repair/model';
-import { RepairTitlePipe } from '@marketplace/entities/repair/ui';
 
 /** What happens now, in words. */
 const NEXT: Readonly<Partial<Record<RepairStatus, string>>> = {
@@ -21,9 +20,9 @@ const NEXT: Readonly<Partial<Record<RepairStatus, string>>> = {
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
   selector: 'repairs-repair-status-view',
-  imports: [Link, MarketLink, RepairTitlePipe, StatusWay, TextPipe],
+  imports: [Link, MarketLink, StatusWay, TextPipe],
   template: `<div class="head">
-      <strong>{{ one() | repairTitle }}</strong>
+      <strong>{{ one().fault }}</strong>
       <a dsLink [coreMarketLink]="'repairs/jobs/repair/' + one().id">{{
         'See the repair' | text
       }}</a>

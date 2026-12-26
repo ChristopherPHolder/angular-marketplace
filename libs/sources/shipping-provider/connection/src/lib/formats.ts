@@ -1,3 +1,4 @@
+import { ownIds } from '@marketplace/core/sources/util';
 import type { Money } from '@marketplace/toolkit/money';
 
 /** As text, so nothing gets lost on the way: `"129.50"`. */
@@ -19,19 +20,4 @@ export const toGrams = (kilograms: number): number =>
   Math.round(kilograms * 1000);
 
 /** Their `812` is `shipping-provider:812` everywhere else. */
-export const fromOwnId = (id: string): string => `shipping-provider:${id}`;
-/** Theirs again. Without the name of the source it already is. */
-export const toOwnId = (id: string): string =>
-  id.replace(/^shipping-provider:/, '');
-
-/** Reads their word for something. What the shipping provider invents later becomes `otherwise`. */
-export function ourWord<Ours extends string>(
-  theirs: Readonly<Record<Ours, string>>,
-  word: string,
-  otherwise: Ours,
-): Ours {
-  return (
-    (Object.keys(theirs) as Ours[]).find((ours) => theirs[ours] === word) ??
-    otherwise
-  );
-}
+export const { fromOwnId, toOwnId } = ownIds('shipping-provider');

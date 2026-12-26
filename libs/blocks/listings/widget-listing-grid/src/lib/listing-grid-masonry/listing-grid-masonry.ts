@@ -6,7 +6,6 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Link } from '@marketplace/design-system/link';
 import { Masonry, MasonryItem } from '@marketplace/design-system/masonry';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { ListingGridOptions } from '../listing-grid-options';
 
 /** Cut to a few heights, because most pictures of a market have the same one. */
@@ -20,7 +19,6 @@ const RATIOS = ['4 / 5', '1', '3 / 4', '5 / 4', '2 / 3'];
   imports: [
     BlockHeading,
     Link,
-    ListingTitlePipe,
     MarketLink,
     Masonry,
     MasonryItem,

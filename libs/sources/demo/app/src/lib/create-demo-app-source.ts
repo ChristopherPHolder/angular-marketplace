@@ -1,55 +1,47 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  App,
+  APP_KIND,
+  AppDraft,
+  appProblem,
+} from '@marketplace/entities/app/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { AppSource } from '@marketplace/entities/app/contract';
-import {
-  App,
-  AppDraft,
-  canAppBecome,
-  appTitle,
-  selectApps,
-  appProblem,
-} from '@marketplace/entities/app/model';
-
 import { AppRecord, makeApps } from './make-apps';
 
 /** Apps that live in memory. What people change stays until the server stops. */
 export function createDemoAppSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): AppSource {
+): DataSource<App, AppDraft> {
   const demo = connection.market(market);
 
   const settle = (item: AppRecord): App => ({
     ...item,
     developerName: demo.nameOf('user', item.developerId),
   });
-  const table = demo.table<App>('app', appTitle, (start, chance) =>
-    makeApps(start, chance).map(settle),
-  );
+  const table = demo.tableOf(APP_KIND, makeApps, settle);
 
   return demoSource<App, AppDraft, AppRecord>({
-    label: 'app',
+    kind: APP_KIND,
     table,
-    select: selectApps,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'draft',
       version: 0,
       versions: [],
       installs: 0,
       rating: 0,
       reviews: 0,
-      updatedAt: demo.at(0),
+      updatedAt: now,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
 
-    canBecome: canAppBecome,
     problem: (after) => appProblem(after),
   });
 }

@@ -1,88 +1,116 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { SUPPLIER_VIEWS } from '@marketplace/entities/supplier/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TradeAgreementsStore } from '@marketplace/cross-border/trade-agreements/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Proof of origin, and the lower duty it earns.
- * Only for people with `cross-border.trade-agreements.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Proof of origin, and the lower duty it earns. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('cross-border/trade-agreements'),
-      permissionGuard('cross-border.trade-agreements.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Origin declarations',
-        resolve: {
-          page: pageLayout('cross-border/trade-agreements/origin-declarations'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/trade-agreements/feature-origin-declarations'
-            )
-          ).OriginDeclarationsPage,
-      },
-      {
-        path: 'origin-declaration/:id',
-        title: 'Origin declaration',
-        resolve: {
-          page: pageLayout('cross-border/trade-agreements/origin-declaration'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/trade-agreements/feature-origin-declaration'
-            )
-          ).OriginDeclarationPage,
-      },
-      {
-        path: 'request-an-origin-proof',
-        title: 'Request an origin proof',
-        resolve: {
-          page: pageLayout(
-            'cross-border/trade-agreements/request-an-origin-proof',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/trade-agreements/feature-request-an-origin-proof'
-            )
-          ).RequestAnOriginProofPage,
-      },
-      {
-        path: 'preference-usage',
-        title: 'Preference usage',
-        resolve: {
-          page: pageLayout('cross-border/trade-agreements/preference-usage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/trade-agreements/feature-preference-usage'
-            )
-          ).PreferenceUsagePage,
-      },
-      {
-        path: 'upload-an-agreement',
-        title: 'Upload an agreement',
-        resolve: {
-          page: pageLayout('cross-border/trade-agreements/upload-an-agreement'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/trade-agreements/feature-upload-an-agreement'
-            )
-          ).UploadAnAgreementPage,
-      },
-    ],
+    domain: 'cross-border/trade-agreements',
+    access: 'permission',
+    store: TradeAgreementsStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'origin-declarations',
+      title: 'Origin declarations',
+      intro: 'Declarations on file, and when they lapse.',
+      always: { kind: 'certificate' },
+    },
+    {
+      page: 'detail',
+      name: 'origin-declaration',
+      title: 'Origin declaration',
+    },
+    {
+      page: 'ask',
+      name: 'request-an-origin-proof',
+      title: 'Request an origin proof',
+      intro: 'Without proof the full duty applies.',
+      submit: 'Ask the supplier',
+      done: 'The request is sent.',
+      steps: [
+        {
+          name: 'Request',
+          schema: {
+            fields: [
+              {
+                name: 'supplierName',
+                label: 'Supplier name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'goodsCovered',
+                label: 'Goods covered',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Agreement',
+          schema: {
+            fields: [
+              {
+                name: 'agreement',
+                label: 'Agreement',
+                type: 'text',
+                required: true,
+              },
+              { name: 'neededBy', label: 'Needed by', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'preference-usage',
+      title: 'Preference usage',
+      intro: 'Duty saved, and duty lost for missing proof.',
+      views: SUPPLIER_VIEWS,
+      all: 'suppliers',
+    },
+    {
+      page: 'ask',
+      name: 'upload-an-agreement',
+      title: 'Upload an agreement',
+      intro: 'Keep the text where people look.',
+      submit: 'Upload',
+      done: 'The agreement is filed for review.',
+      steps: [
+        {
+          name: 'Agreement',
+          schema: {
+            fields: [
+              {
+                name: 'name',
+                label: 'Name',
+                type: 'text',
+                required: true,
+                autocomplete: 'name',
+              },
+              {
+                name: 'linkFile',
+                label: 'Link to the file',
+                type: 'link',
+                required: true,
+              },
+              {
+                name: 'forceFrom',
+                label: 'In force from',
+                type: 'date',
+                required: true,
+              },
+              { name: 'countries', label: 'Countries', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,3 +1,0 @@
-export type { DaysSinceOptions } from './lib/days-since-options';
-export * from './lib/days-since-widget/days-since-widget';
-export * from './lib/days-since-settings';

@@ -2,24 +2,35 @@ import { Words } from '../words';
 
 /** What the area `trust-safety` says, in German. */
 export const trustSafety: Words = {
+  '12 January': '12. Januar',
+  '29 December': '29. Dezember',
+  '5 January': '5. Januar',
   'Account risk file': 'Risikoakte des Kontos',
   'Accounts with signals worth a look.': 'Konten mit auffälligen Signalen.',
   'Ask for verification': 'Verifizierung anfordern',
   'Block payouts': 'Auszahlungen sperren',
   'Blocked accounts': 'Gesperrte Konten',
+  Comments: 'Kommentare',
+  Flagger: 'Hinweisgeber',
   'Full block': 'Vollsperrung',
+  'held or waiting': 'zurückgehalten oder wartend',
   'Lift automatically on': 'Automatisch aufheben am',
   'Limit only as much as the risk asks for.':
     'Nur so stark einschränken, wie das Risiko es verlangt.',
   'Linked accounts': 'Verknüpfte Konten',
+  'Listings removed': 'Entfernte Angebote',
   'Many failed sign-ins': 'Viele fehlgeschlagene Anmeldungen',
   'No linked accounts found': 'Keine verknüpften Konten gefunden',
   'No messages': 'Keine Nachrichten',
   'No new listings': 'Keine neuen Angebote',
   'No purchases': 'Keine Käufe',
   'Nothing unusual': 'Nichts Ungewöhnliches',
+  'Open the queue': 'Warteschlange öffnen',
+  'Open the report': 'Meldung öffnen',
   Pattern: 'Muster',
+  Police: 'Polizei',
   Reaction: 'Reaktion',
+  'Read the appeal': 'Einspruch lesen',
   'Restrict an account': 'Konto einschränken',
   'Restrict it': 'Einschränken',
   Restriction: 'Einschränkung',
@@ -29,6 +40,7 @@ export const trustSafety: Words = {
   'Set a risk rule': 'Risikoregel festlegen',
   'Shared device': 'Gemeinsames Gerät',
   Signal: 'Signal',
+  'still to check': 'noch zu prüfen',
   'Sudden sales spike': 'Plötzlicher Verkaufsanstieg',
   'The restriction is active and the owner is told why.':
     'Die Einschränkung ist aktiv und der Inhaber erfährt den Grund.',
@@ -38,6 +50,7 @@ export const trustSafety: Words = {
   'Turn a pattern you keep seeing into a rule.':
     'Machen Sie aus einem wiederkehrenden Muster eine Regel.',
   'Units sold': 'Verkaufte Stück',
+  'Upheld notices': 'Bestätigte Meldungen',
   'Which signals fire and how often they are right.':
     'Welche Signale anschlagen und wie oft sie richtig liegen.',
   'Why and how long': 'Warum und wie lange',
@@ -57,8 +70,6 @@ export const trustSafety: Words = {
   'Link to evidence': 'Link zum Nachweis',
   'Look at it fresh before you confirm or reverse.':
     'Schauen Sie unvoreingenommen hin, bevor Sie bestätigen oder aufheben.',
-  'New cases show up here by themselves.':
-    'Neue Fälle erscheinen hier von selbst.',
   'No appeal is waiting': 'Kein Einspruch wartet',
   'Objections waiting for a second look.':
     'Widersprüche, die auf eine zweite Prüfung warten.',
@@ -112,8 +123,6 @@ export const trustSafety: Words = {
   'How long reports wait and what they are about.':
     'Wie lange Meldungen warten und worum es geht.',
   'Keep watching': 'Weiter beobachten',
-  'New reports show up here by themselves.':
-    'Neue Meldungen erscheinen hier von selbst.',
   'Nobody was reported': 'Niemand wurde gemeldet',
   'Nothing urgent is open': 'Nichts Dringendes offen',
   'Oldest in the queue': 'Ältester in der Warteschlange',
@@ -226,8 +235,6 @@ export const trustSafety: Words = {
   'Examples of what is still allowed': 'Beispiele für weiterhin Erlaubtes',
   'Fair reviews': 'Faire Bewertungen',
   Intent: 'Absicht',
-  'New policies show up here by themselves.':
-    'Neue Richtlinien erscheinen hier von selbst.',
   'No rule is changing': 'Keine Regel ändert sich',
   'Open the consultation': 'Konsultation eröffnen',
   'Planned start': 'Geplanter Beginn',
@@ -260,8 +267,6 @@ export const trustSafety: Words = {
   'In a few words': 'In wenigen Worten',
   'In the inbox': 'Im Posteingang',
   'New recalls': 'Neue Rückrufe',
-  'New recalls show up here by themselves.':
-    'Neue Rückrufe erscheinen hier von selbst.',
   'Notify affected buyers': 'Betroffene Käufer benachrichtigen',
   'Publish a recall warning': 'Rückrufwarnung veröffentlichen',
   'Reach people who already have the product at home.':
@@ -378,8 +383,6 @@ export const trustSafety: Words = {
   'Keep the template': 'Vorlage behalten',
   'Lower ranking': 'Schlechteres Ranking',
   'Name of the template': 'Name der Vorlage',
-  'New documents show up here by themselves.':
-    'Neue Dokumente erscheinen hier von selbst.',
   'Not a good match': 'Passt nicht gut',
   'Payout hold': 'Auszahlungssperre',
   'Restriction mix': 'Mix der Einschränkungen',
@@ -444,8 +447,6 @@ export const trustSafety: Words = {
   'Compile a transparency report': 'Transparenzbericht erstellen',
   'Compile it': 'Erstellen',
   Contents: 'Inhalte',
-  "Gather a period's figures into one document.":
-    'Die Zahlen eines Zeitraums in einem Dokument bündeln.',
   'Gather a period’s figures into one document.':
     'Die Zahlen eines Zeitraums in einem Dokument bündeln.',
   'Give information': 'Auskunft erteilen',

@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindCard, KindLabel } from '@marketplace/core/kinds/ui';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
 import {
   ChoicePipe,
@@ -19,14 +20,13 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  Claim,
+  CLAIM_KIND,
   CLAIM_REASON_OPTIONS,
   CLAIM_WISH_OPTIONS,
-  Claim,
-  claimTitle,
   whoseTurn,
 } from '@marketplace/entities/claim/model';
-import { ClaimLabel, ClaimTitlePipe } from '@marketplace/entities/claim/ui';
-import { ShipmentCard } from '@marketplace/entities/shipment/ui';
+import { SHIPMENT_VIEWS } from '@marketplace/entities/shipment/ui';
 import { Due } from '@marketplace/selling/parts/ui';
 import { ReturnsReceivedStore } from '@marketplace/selling/returns-received/data-access';
 import { ReturnAnswer } from '@marketplace/selling/returns-received/util';
@@ -40,12 +40,12 @@ import { ReturnFacts } from '../return-facts/return-facts';
     Alert,
     Button,
     ChoicePipe,
-    ClaimLabel,
-    ClaimTitlePipe,
     DatePipe,
     DecideForm,
     Due,
     Icon,
+    KindCard,
+    KindLabel,
     Link,
     LoadFailure,
     LoadingState,
@@ -54,7 +54,6 @@ import { ReturnFacts } from '../return-facts/return-facts';
     MoneyPipe,
     PageLayout,
     ReturnFacts,
-    ShipmentCard,
     Slot,
     TextPipe,
   ],
@@ -62,6 +61,8 @@ import { ReturnFacts } from '../return-facts/return-facts';
   styleUrl: './return-decision-page.scss',
 })
 export class ReturnDecisionPage {
+  protected readonly claimKind = CLAIM_KIND;
+  protected readonly shipmentViews = SHIPMENT_VIEWS;
   private readonly store = inject(ReturnsReceivedStore);
   private readonly permissions = inject(Permissions);
 
@@ -101,7 +102,7 @@ export class ReturnDecisionPage {
     describePage(() => {
       const claim = this.found();
       return {
-        title: claim ? claimTitle(claim) : 'Return decision',
+        title: claim ? CLAIM_KIND.titleOf(claim) : 'Return decision',
         isPrivate: true,
       };
     });

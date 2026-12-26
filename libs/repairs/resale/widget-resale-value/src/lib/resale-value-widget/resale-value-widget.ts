@@ -1,10 +1,10 @@
-import { Component, computed, signal } from '@angular/core';
-import { NumberPlay } from '@marketplace/core/forms/ui';
-import { AmountPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { Component } from '@angular/core';
+import { Calculator } from '@marketplace/core/forms/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import {
   RESALE_VALUE_FIELDS,
-  ResaleValueNumbers,
+  RESALE_VALUE_OUTCOMES,
   workOutResaleValue,
 } from '../resale-value-numbers';
 import {
@@ -15,31 +15,26 @@ import {
 /** What a repaired item can bring, after what it cost. */
 @Component({
   selector: 'repairs-resale-value-widget',
-  imports: [AmountPipe, NumberPlay, TextPipe],
-  templateUrl: './resale-value-widget.html',
-  styleUrl: './resale-value-widget.scss',
+  imports: [Calculator, WidgetFrame],
+  template: `
+    <core-widget-frame [heading]="label ? '' : options.title">
+      <ng-template>
+        <core-calculator
+          [fields]="fields"
+          [start]="options"
+          [workOut]="workOut"
+          [outcomes]="outcomes"
+          hint="When nothing is left, recycling is the better way."
+        />
+      </ng-template>
+    </core-widget-frame>
+  `,
 })
 export class ResaleValueWidget {
   private readonly widget = injectWidget<ResaleValueOptions>();
   protected readonly label = this.widget.label;
   protected readonly options = readResaleValueOptions(this.widget.options);
-  private readonly typed = signal<Partial<ResaleValueNumbers>>({});
-  protected readonly numbers = computed((): ResaleValueNumbers => {
-    const { price, share, parts, hours, rate } = this.options;
-    return { price, share, parts, hours, rate, ...this.typed() };
-  });
-  protected readonly result = computed(() =>
-    workOutResaleValue(this.numbers()),
-  );
-
-  protected change({
-    name,
-    value,
-  }: {
-    readonly name: keyof ResaleValueNumbers;
-    readonly value: number;
-  }): void {
-    this.typed.update((typed) => ({ ...typed, [name]: value }));
-  }
   protected readonly fields = RESALE_VALUE_FIELDS;
+  protected readonly outcomes = RESALE_VALUE_OUTCOMES;
+  protected readonly workOut = workOutResaleValue;
 }

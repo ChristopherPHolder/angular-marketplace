@@ -60,13 +60,12 @@ export const farwharf: MarketDefinition = {
       'radius-button': '999px',
       'radius-card': '18px',
       shadow: '0 10px 30px -14px rgb(22 23 43 / 28%)',
-      'font-body': 'Archivo, "Helvetica Neue", Arial, sans-serif',
-      'font-heading': 'Archivo, "Helvetica Neue", Arial, sans-serif',
+      'font-body': 'Archivo, "Archivo Stand-in", sans-serif',
+      'font-heading': 'Archivo, "Archivo Stand-in", sans-serif',
     },
     frameOptions: { width: 'wide', footer: 'dark' },
     interactions: {
       'opening-a-listing': 'go-to-the-page',
-      'changing-page': 'picture-grows-into-the-next-page',
       'adding-to-the-bag': 'fly-to-the-bag',
     },
     texts: {

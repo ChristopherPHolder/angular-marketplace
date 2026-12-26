@@ -1,6 +1,7 @@
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
+import { questionAbout } from '@marketplace/sources/made-up/world';
 
-import { optional } from './book';
+import { optional } from '@marketplace/sources/made-up/stand-in';
 
 /** What somebody wants to know before they buy. */
 export interface ProductQuestion {
@@ -40,6 +41,7 @@ export function firstQuestions({
   return Array.from({ length: 70 }, (_, index) => index).map((_, index) => {
     const isAnswered = chance.happens(0.7);
     const listing = chance.pick(world.listings);
+    const { question, answer } = questionAbout(listing, world.language, chance);
     const seller = world.sellers.find(({ id }) => id === listing.sellerId);
     const askedById = world.somebody(chance).id;
     const listingId = listing.id;
@@ -47,21 +49,12 @@ export function firstQuestions({
     return {
       id: `que${index + 1}`,
       status: isAnswered ? 'answered' : 'unanswered',
-      body: chance.pick([
-        'Can I pick it up on a Sunday?',
-        'Is the invoice included?',
-        'Does it still have a warranty?',
-      ]),
+      body: question,
       asker_ref: askedById,
       asker_name: world.nameOf('user', askedById) ?? '',
       product_ref: listingId,
       product_name: world.nameOf('listing', listingId) ?? '',
-      answer: optional(
-        isAnswered
-          ? 'Yes. Send us a message if anything else is unclear.'
-          : undefined,
-        (it) => it,
-      ),
+      answer: optional(isAnswered ? answer : undefined, (it) => it),
       answerer_ref: answeredById ? answeredById : null,
       answerer_name: answeredById
         ? (world.nameOf('user', answeredById) ?? '')

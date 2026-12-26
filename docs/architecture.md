@@ -37,7 +37,7 @@ Arrows are imports. A layer may import itself and every layer below it, never on
 
 ## Libraries and their parts
 
-**An area is one library**, such as `libs/purchase`. The two largest, `selling` and `studio`, have one per domain instead. An entity, a mechanism of the core and an outside system are one library each. The design system, the toolkit, the fields, the layouts, the interactions, the shell and the server are one each as well. That makes 162, and each is built, tested and linted in one go.
+**An area is one library**, such as `libs/purchase`. The two largest, `selling` and `studio`, have one per domain instead. An entity, a mechanism of the core and an outside system are one library each. The design system, the toolkit, the fields, the layouts, the interactions, the shell and the server are one each as well. That makes 162, and each is tested and linted in one go.
 
 **A library has parts**, in folders by domain and then by type, page or widget. Each part has an entry point of its own and is imported by its own path: `@marketplace/purchase/bag/data-access`. So a widget still loads on its own, and a part's `src/index.ts` is all the others see of it. [Decision 28](decisions/0028-one-library-per-area.md) has the reasons and the numbers.
 
@@ -79,33 +79,51 @@ An order page shows a review form, but `orders` can't import `listing`. There ar
 
 Most areas need none: the server already reads and writes every entity, with [rules](access.md) for who may. An area gets a part `libs/server/areas/<area>` when something has to be decided where nobody can change it, such as running a workflow, checking a key or selling a seat only once.
 
-It holds one Fastify plugin, named after the area:
+It is written with [Effect](decisions/0033-effect.md), and holds one `AreaPlugin` named after the area: a layer with its endpoints, and with whatever happens there without a request.
 
 ```ts
-export const insightsServer: AreaPlugin = async (app, { marketOf }) => {
-  app.get(
-    '/orders.csv',
-    {
-      onRequest: async ({ visitor }) => requirePermission(visitor, 'insights.exports.view'),
-    },
-    async (request) => {
-      const { sellerId } = request.visitor;
-      const orders = await marketOf(request).data.all('order', { filters: { sellerId } });
+const InsightsApi = HttpApi.make('insights').add(
+  HttpApiGroup.make('insights')
+    .add(
+      HttpApiEndpoint.get('ordersCsv', '/orders.csv', {
+        params: inMarket,
+        success: Schema.String.pipe(HttpApiSchema.asText({ contentType: CSV })),
+        error: refusals,
+      }).annotate(Access, onlyWith('insights.exports.view')),
+    )
+    .prefix(areaPath('insights'))
+    .middleware(InAreaMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(InsightsApi, 'insights', (all) =>
+  all.handle(
+    'ordersCsv',
+    Effect.fnUntraced(function* () {
+      const { sellerId } = yield* CurrentVisitor;
+      const { data } = yield* CurrentAreaMarket;
+      const orders = yield* data.all('order', { filters: { sellerId } });
       // …
-    },
-  );
+    }),
+  ),
+);
+
+export const insightsServer: AreaPlugin = {
+  area: 'insights',
+  layer: HttpApiBuilder.layer(InsightsApi).pipe(Layer.provide(handlers)),
 };
 ```
 
 - **To add one**, write `"server": {}` next to the area's name in [`map.json`](../tools/map/map.json) and run `npm run libraries -- server/areas/<area>`. That creates the files and adds the plugin to the list the server registers. More of the core goes into `"server": { "core": ["documents"] }`.
 - **Its address** is `/api/markets/<market>/areas/<area>/…`.
-- **`request.visitor`** is who is asking, from their session. `requireSignedIn`, `requirePermission` and `can` come from `server/session`. Check in `onRequest`, before the body is read.
-- **`marketOf(request)`** has the market's configuration, its data and its audit log. The data comes unchecked: the route decides what this person may see of it. The same goes for writing: `data.create` and `data.change` ask who did it, for the history and the messages to others, and not whether they may.
-- **`listen`** hears every change in every market once it is stored, and **`markets()`** has all of them for what happens without a request, such as a clock. Stop the clock in an `onClose` hook.
-- **`check`** has a say before somebody changes something on a page, for rules that depend on the market: whether an article may go online without a second pair of eyes. What it throws refuses the request, and it can add to what is stored.
+- **`CurrentVisitor`** is who is asking, from their session. Who may ask at all is an annotation, `Access`, and checked before the body is read. `signedIn`, `allowedTo` and `can` come from `server/session`, for what depends on more.
+- **`CurrentAreaMarket`** has the market's configuration, its data and its audit log. The data comes unchecked: the endpoint decides what this person may see of it. The same goes for writing: `data.create` and `data.change` ask who did it, for the history and the messages to others, and not whether they may.
+- **`onChanges`** hears every change in every market once it is stored, and **`lookAfterMarkets`** looks at all of them now and then. Both are layers, and stop with the server.
+- **`beforeChanges`** has a say before somebody changes something on a page, for rules that depend on the market: whether an article may go online without a second pair of eyes. What it fails with refuses the request, and it can add to what is stored.
 - **`market.people`** finds somebody with what they may do right now, also while they are away, and tells them something. Whatever happens in somebody's name asks for them each time: people leave, and permissions change.
-- **Cookies, forged requests, error messages and caching** are taken care of before the plugin runs.
-- **State** belongs inside the plugin function, by market. A variable of the module would be shared by all of them.
+- **Cookies, forged requests, error messages and caching** are taken care of by `FromVisitor`.
+- **State** belongs to the layer, by market: `forEachMarket`. A variable of the module would be shared by all of them.
+- **A write in several steps** is `Effect.uninterruptible`, or a browser that goes away stops it halfway. `data.create` and `data.change` are already.
 - **Rules that both sides need** go into `<area>/<domain>/util` as plain functions.
 - **Tests** ask it over HTTP: `createPluginServer(plugin, { items })` from `server/testing`.
 
@@ -116,13 +134,13 @@ export const insightsServer: AreaPlugin = async (app, { marketOf }) => {
 What every area needs from the server is in `libs/server/<name>`, one part for each job. The [map](map.md) lists them with their purpose. They build on each other in this order:
 
 1. `http`, `session` and `sources`: how requests are answered, who sends them, and where data comes from.
-2. `open-market`: a market that is running, with its data, its history and its audit log. Every request below `/markets/<market>` has it as `request.market`.
+2. `open-market`: a market that is running, with its data, its history and its audit log. Every endpoint below `/markets/<market>` has it as `CurrentMarket`.
 3. `entities`: reading and changing everything a market has. **Who may do what is decided here and nowhere else**, in `entity-access.ts`.
 4. The rest, each with routes of its own: `sign-in`, `settings`, `search`, `live`, `reports`, `publishing` and so on. Only a few of them know each other.
 
 The app puts them together in `api.ts`. It also holds the lists of what exists, and the tests that need all of it, such as "does every text have a translation?".
 
-Routes are tested on a small server with only them: `createMarketServer((app) => app.register(mapRoutes), { prefix: '/maps' })` from `server/testing`. It has the same sessions, checks and errors as the real one.
+Routes are tested on a small server with only them: `createMarketServer(mapRoutes)` from `server/testing`. It has the same sessions, checks and errors as the real one.
 
 ## Library types
 
@@ -147,7 +165,7 @@ flowchart TB
 | `ui`           | Components, directives and pipes. Never `HttpClient`                                         | `ui`, `util`                                   |
 | `data-access`  | State, requests and guards                                                                   | `data-access`, `contract`, `util`              |
 | `contract`     | What a source has to deliver. Only types                                                     | `util`                                         |
-| `server`       | What runs on the server only: Fastify plugins, sessions and rules, and the sources           | `server`, `contract`, `util`                   |
+| `server`       | What runs on the server only: endpoints, sessions and rules, and the sources                 | `server`, `contract`, `util`                   |
 | `util`         | Types, abstract services and plain functions. For entities: `model`                          | `util`                                         |
 | `testing`      | Fakes and sample data, for specs                                                             | `testing`, `data-access`, `contract`, `util`   |
 
@@ -177,23 +195,15 @@ The rules are the `depConstraints` in [`eslint.config.mjs`](../eslint.config.mjs
 - circular dependencies between libraries
 - a relative import into another library, instead of its `@marketplace/...` path
 - an npm package that isn't in `package.json`
-- `peerDependencies` out of step with a library's imports
 - reading the user agent, or a variable that all visitors on the server would share
 
 That no code of the server ends up in what visitors download is also checked after a build, in [`browser-files.test.mjs`](../apps/marketplace/ssr-tests/browser-files.test.mjs).
 
-`npm run libraries -- --check` is stricter: the import also has to be [in the plan](map.md). It is how we know that the plan and the code still agree.
-
-**ESLint only sees libraries.** What the parts of one library use of each other is checked by `npm run libraries`, with the same rules and the plan. CI runs both.
+**ESLint only sees libraries.** What the parts of one library use of each other is checked by `npm run libraries`, with the same rules. CI runs both.
 
 ## Adding something
 
-Almost everything new is a part of a library that exists. Describe it in [`tools/map/map.json`](../tools/map/map.json), then run:
-
-```sh
-npm run map                               # check the plan and rewrite its docs
-npm run libraries -- listing/questions    # create the files around the code
-```
+Almost everything new is a part of a library that exists, and [much of it needs no code](building.md#a-new-domain):
 
 | What is new                                           | Where it goes                      | A new library?                          |
 | ----------------------------------------------------- | ---------------------------------- | --------------------------------------- |
@@ -204,13 +214,13 @@ npm run libraries -- listing/questions    # create the files around the code
 | An area                                               | `libs/<area>`                      | **Yes**                                 |
 | An entity, a mechanism of the core, an outside system | `libs/entities/<entity>` and so on | **Yes**                                 |
 
-The scripts know this rule from the plan and create the right files. Don't use Nx's own generator here: it doesn't know the tags or the plan. [Building a library](building.md) covers what goes inside.
+`npm run libraries` finds a new folder and writes the files around it. Don't use Nx's own generator here: it doesn't know the tags. [Building a library](building.md) covers what goes inside.
 
 ## When to split
 
-**A library**, when it is too large for one team or takes too long to build and test: `"split": true` makes an area one library per domain. `npm run libraries` says when, at 20,000 lines, and CI fails until it is done. More libraries aren't faster by themselves, because each one starts all the tools again.
+**A library**, when it is too large for one team or takes too long to test: `"split": true` makes an area one library per domain. `npm run libraries` says when, at 20,000 lines, and CI fails until it is done. More libraries aren't faster by themselves, because each one starts all the tools again.
 
-**A part**, when visitors shouldn't download both halves at once, or when one half is for others and the rest is private. Keep together what always changes together: a list and its detail page can share a feature, with [one line in the plan](decisions/0026-the-app-is-a-shell.md#pages-that-change-together).
+**A part**, when visitors shouldn't download both halves at once, or when one half is for others and the rest is private. Keep together what always changes together: a list and its detail page can share a feature.
 
 Don't prepare anything for later. `npm run libraries -- --check` fails for a part that nobody uses.
 
@@ -221,7 +231,7 @@ We follow it in most things: folders by business domain and not by type, a shell
 | Nx says                                                                                                                                                                                          | What we do                                                                                                                                                     |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | "You should not just go and create a library for each component. That's probably too much." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications))         | We follow it since we measured what it costs: [decision 28](decisions/0028-one-library-per-area.md). The whole design system is one library, and so is an area |
-| The time saved "may not warrant using incremental builds with Esbuild for Angular" ([Incremental builds](https://nx.dev/docs/kb/setup-incremental-builds-angular.md))                            | They are right, so building from source is [our default](builds.md).                                                                                           |
+| The time saved "may not warrant using incremental builds with Esbuild for Angular" ([Incremental builds](https://nx.dev/docs/kb/setup-incremental-builds-angular.md))                            | They are right, so we [build from source](builds.md).                                                                                                          |
 | "Keep the number of library types low", with four of them as the example ([Dependency rules](https://nx.dev/docs/kb/project-dependency-rules.md))                                                | **We have ten.** Each stops an import that the others would let through, see [decision 26](decisions/0026-the-app-is-a-shell.md#fewer-types-of-library)        |
-| "A common mistake is to think too much about the ideal end goal and prepare things 'just in case'." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications)) | We follow it, with a check for libraries nobody uses. The first version of our plan didn't                                                                     |
+| "A common mistake is to think too much about the ideal end goal and prepare things 'just in case'." ([Architecting Angular applications](https://nx.dev/blog/architecting-angular-applications)) | We follow it, with a check for libraries nobody uses                                                                                                           |
 | "Don't split what always changes together." ([Project size](https://nx.dev/docs/kb/project-size.md))                                                                                             | We follow it: an area is one library                                                                                                                           |

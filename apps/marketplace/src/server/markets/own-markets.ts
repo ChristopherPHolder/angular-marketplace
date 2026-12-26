@@ -1,32 +1,33 @@
+import { Effect, FileSystem, Path, Schema } from 'effect';
 import {
-  type Subjects,
+  ConfigurationLayer,
+  Subjects,
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
+import { KIND_BY_PLURAL } from '@marketplace/server/entities';
+import { answerOf } from '@marketplace/server/http';
 import { MarketDefinition, presets } from '@marketplace/server/markets';
 import { NewMarket, defineMarket } from '@marketplace/server/publishing';
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
-import { KIND_BY_PLURAL } from '@marketplace/server/entities';
+import { Seeds, bringsRecords } from '@marketplace/sources/demo/connection';
 import {
-  type Seeds,
-  bringsRecords,
-} from '@marketplace/sources/demo/connection';
-import {
-  type SeedChoices,
+  SeedChoices,
   copiedSeeds,
   readFavourites,
   readSeeds,
 } from './read-seeds';
+import { WrongMarket } from './wrong-market';
 
 /**
  * A market of your own, as a file: what the studio asks for, and any section of
  * the configuration that should differ. Each section replaces the whole one.
  */
-export interface MarketFile extends NewMarket {
-  readonly configuration?: MarketDefinition['configuration'];
-  /** What it starts with. It isn't in the configuration, which every browser gets. */
-  readonly seeds?: SeedChoices;
-}
+const MarketFile = Schema.Struct({
+  ...NewMarket.fields,
+  configuration: Schema.optionalKey(answerOf<ConfigurationLayer>()),
+  // What it starts with. It isn't in the configuration, which every browser gets.
+  seeds: Schema.optionalKey(SeedChoices),
+});
+const readFile = Schema.decodeUnknownEffect(Schema.fromJsonString(MarketFile));
 
 /** A market this server runs, with what it starts with. */
 export interface ChosenMarket extends MarketDefinition {
@@ -43,60 +44,65 @@ export interface MarketChoice {
   readonly folder?: string;
 }
 
+type Known = ReadonlyMap<string, ChosenMarket>;
+
 /** What this server runs. A file may be like a demo market that isn't served. */
-export function chooseMarkets({
+export const chooseMarkets = Effect.fn('chooseMarkets')(function* ({
   builtIn,
   serve,
   folder,
-}: MarketChoice): readonly ChosenMarket[] {
+}: MarketChoice) {
   const all = new Map<string, ChosenMarket>(
     builtIn.map((one) => [one.configuration.market, one] as const),
   );
-  const files = folder
-    ? readdirSync(folder)
-        .filter((name) => name.endsWith('.json'))
-        .sort()
-    : [];
-  for (const name of files) {
-    const file = JSON.parse(
-      readFileSync(join(folder as string, name), 'utf8'),
-    ) as MarketFile;
-    all.set(file.market, fromFile(file, all, name, folder as string));
+  if (folder) {
+    const files = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const names = yield* files.readDirectory(folder);
+    // One after the other: a market may be like the one in the file before.
+    for (const name of names.filter((one) => one.endsWith('.json')).sort()) {
+      const text = yield* files.readFileString(path.join(folder, name));
+      const market = yield* fromFile(text, all, folder).pipe(
+        Effect.mapError(
+          ({ message }) => new WrongMarket({ message: `${name}: ${message}` }),
+        ),
+      );
+      all.set(market.configuration.market, market);
+    }
   }
   const unknown = serve?.filter((address) => !all.has(address)) ?? [];
   if (unknown.length) {
-    throw new Error(`MARKETS names ${unknown.join(', ')}, which don't exist`);
+    return yield* new WrongMarket({
+      message: `MARKETS names ${unknown.join(', ')}, which don't exist`,
+    });
   }
   return [...all]
     .filter(([address]) => !serve || serve.includes(address))
     .map(([, market]) => market);
-}
+});
 
-function fromFile(
-  file: MarketFile,
-  known: ReadonlyMap<string, MarketDefinition>,
-  name: string,
+const fromFile = Effect.fnUntraced(function* (
+  text: string,
+  known: Known,
   folder: string,
-): ChosenMarket {
-  const refuse = (why: string): never => {
-    throw new Error(`${name}: ${why}`);
-  };
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(file.market)) {
-    refuse('"market" is its address: small letters, digits and dashes');
+) {
+  const file = yield* readFile(text);
+  if (known.has(file.market)) {
+    return yield* new WrongMarket({
+      message: `"${file.market}" exists already`,
+    });
   }
-  if (known.has(file.market)) refuse(`"${file.market}" exists already`);
-  if (!file.name?.trim()) refuse('it needs a "name"');
-  if (!/^[a-z]{2}(-[A-Z]{2})?$/.test(file.language)) {
-    refuse('"language" looks like "en" or "de-AT"');
+  const preset = Object.values(presets).find(
+    ({ name }) => name === file.preset,
+  );
+  const like = known.get(file.like);
+  if (!preset || !like) {
+    return yield* new WrongMarket({
+      message: preset
+        ? `there is no market "${file.like}"`
+        : `there is no preset "${file.preset}"`,
+    });
   }
-  if (!/^[A-Z]{3}$/.test(file.currency)) {
-    refuse('"currency" looks like "EUR"');
-  }
-  const preset =
-    Object.values(presets).find((one) => one.name === file.preset) ??
-    refuse(`there is no preset "${file.preset}"`);
-  const like =
-    known.get(file.like) ?? refuse(`there is no market "${file.like}"`);
   const defined = defineMarket(file, preset, {
     definition: like,
     configuration: mergeConfiguration(
@@ -104,24 +110,20 @@ function fromFile(
       like.configuration,
     ),
   });
-  const market = {
+  const market: ChosenMarket = {
     ...defined,
     configuration: { ...defined.configuration, ...file.configuration },
   };
-  const choices = file.seeds ?? copiedSeeds(folder, file.market);
+  const choices = file.seeds ?? (yield* copiedSeeds(folder, file.market));
   if (!choices) return market;
-  try {
-    const seeds = readSeeds(folder, choices);
-    return {
-      ...market,
-      seeds,
-      personal: readFavourites(folder, choices),
-      sources: withoutSeeded(market.sources, seeds),
-    };
-  } catch (error) {
-    return refuse((error as Error).message);
-  }
-}
+  const seeds = yield* readSeeds(folder, choices);
+  return {
+    ...market,
+    seeds,
+    personal: yield* readFavourites(folder, choices),
+    sources: withoutSeeded(market.sources, seeds),
+  };
+});
 
 /**
  * Seeds are in the demo source, so nobody else may answer for them. Neither may

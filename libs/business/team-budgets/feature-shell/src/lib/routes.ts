@@ -1,53 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TeamBudgetsStore } from '@marketplace/business/team-budgets/data-access';
+import { BUDGET_VIEWS } from '@marketplace/entities/budget/ui';
 
-/**
- * What each team may spend.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What each team may spend. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('business/team-budgets'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Team budgets',
-        resolve: { page: pageLayout('business/team-budgets/team-budgets') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/business/team-budgets/feature-team-budgets'
-            )
-          ).TeamBudgetsPage,
-      },
-      {
-        path: 'team-budget/:id',
-        title: 'Team budget',
-        resolve: { page: pageLayout('business/team-budgets/team-budget') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/business/team-budgets/feature-team-budget'
-            )
-          ).TeamBudgetPage,
-      },
-      {
-        path: 'set-a-team-budget',
-        title: 'Set a team budget',
-        resolve: {
-          page: pageLayout('business/team-budgets/set-a-team-budget'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/business/team-budgets/feature-set-a-team-budget'
-            )
-          ).SetATeamBudgetPage,
-      },
-    ],
+    domain: 'business/team-budgets',
+    access: 'signed-in',
+    store: TeamBudgetsStore,
+    views: BUDGET_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'team-budgets',
+      title: 'Team budgets',
+      intro: 'The budget of each team, and how much is left.',
+    },
+    {
+      page: 'detail',
+      name: 'team-budget',
+      title: 'Team budget',
+    },
+    {
+      page: 'create',
+      name: 'set-a-team-budget',
+      title: 'Set a team budget',
+      intro: 'One team, one amount, one period.',
+      submit: 'Set the budget',
+      done: 'The team sees it from now on.',
+    },
+  ],
+);

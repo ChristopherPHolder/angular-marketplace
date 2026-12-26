@@ -1,4 +1,5 @@
 import { Component, input, model } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   ChoicePipe,
   DatePipe,
@@ -12,10 +13,10 @@ import {
   TableContainer,
 } from '@marketplace/design-system/table';
 import {
-  ORDER_DELIVERY_MODE_OPTIONS,
   Order,
+  ORDER_DELIVERY_MODE_OPTIONS,
+  ORDER_KIND,
 } from '@marketplace/entities/order/model';
-import { OrderLabel } from '@marketplace/entities/order/ui';
 import { WarrantiesPageItem } from '../warranties-page-item/warranties-page-item';
 
 /** One row for each. Where there is little room, every row becomes a card. */
@@ -24,8 +25,8 @@ import { WarrantiesPageItem } from '../warranties-page-item/warranties-page-item
   imports: [
     ChoicePipe,
     DatePipe,
+    KindLabel,
     MoneyPipe,
-    OrderLabel,
     SortHeader,
     SortedBy,
     Table,
@@ -44,6 +45,7 @@ import { WarrantiesPageItem } from '../warranties-page-item/warranties-page-item
   `,
 })
 export class WarrantiesPageTable {
+  protected readonly orderKind = ORDER_KIND;
   readonly items = input.required<readonly Order[]>();
   /** Lowest first, or highest first with `-` before the name. */
   readonly sort = model('');

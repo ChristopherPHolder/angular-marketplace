@@ -1,47 +1,68 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CounterReturnsStore } from '@marketplace/stores/counter-returns/data-access';
+import { CLAIM_VIEWS } from '@marketplace/entities/claim/ui';
 
-/**
- * Returns brought to the store.
- * Only for people with `stores.counter-returns.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Returns brought to the store. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('stores/counter-returns'),
-      permissionGuard('stores.counter-returns.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Returns at the counter',
-        resolve: {
-          page: pageLayout('stores/counter-returns/returns-at-the-counter'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/stores/counter-returns/feature-returns-at-the-counter'
-            )
-          ).ReturnsAtTheCounterPage,
-      },
-      {
-        path: 'take-back-an-item',
-        title: 'Take back an item',
-        resolve: {
-          page: pageLayout('stores/counter-returns/take-back-an-item'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/stores/counter-returns/feature-take-back-an-item'
-            )
-          ).TakeBackAnItemPage,
-      },
-    ],
+    domain: 'stores/counter-returns',
+    access: 'permission',
+    store: CounterReturnsStore,
+    views: CLAIM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'returns-at-the-counter',
+      title: 'Returns at the counter',
+      intro: 'What people brought back to the counter.',
+    },
+    {
+      page: 'ask',
+      name: 'take-back-an-item',
+      title: 'Take back an item',
+      intro: 'Look at the item together with the person who brought it.',
+      submit: 'Take it back',
+      done: 'Taken back. The money is on its way.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Which',
+          schema: {
+            fields: [
+              {
+                name: 'receiptNumber',
+                label: 'Receipt number',
+                type: 'text',
+                required: true,
+              },
+              { name: 'item', label: 'Item', type: 'text', required: true },
+            ],
+          },
+        },
+        {
+          name: 'Decision',
+          schema: {
+            fields: [
+              {
+                name: 'state',
+                label: 'State',
+                type: 'choice',
+                required: true,
+                options: toOptions(['As new', 'Used', 'Damaged']),
+              },
+              {
+                name: 'giveBackAs',
+                label: 'Give back as',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Cash', 'Card', 'Voucher', 'Another item']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,37 +1,29 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PrintStore } from '@marketplace/content/print/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Catalogues, flyers and labels for paper.
- * Only for people with `content.print.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Catalogues, flyers and labels for paper. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('content/print'),
-      permissionGuard('content.print.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Print layouts',
-        resolve: { page: pageLayout('content/print/print-layouts') },
-        loadComponent: async () =>
-          (await import('@marketplace/content/print/feature-print-layouts'))
-            .PrintLayoutsPage,
-      },
-      {
-        path: 'print-editor/:id',
-        title: 'Print editor',
-        resolve: { page: pageLayout('content/print/print-editor') },
-        loadComponent: async () =>
-          (await import('@marketplace/content/print/feature-print-editor'))
-            .PrintEditorPage,
-      },
-    ],
+    domain: 'content/print',
+    access: 'permission',
+    store: PrintStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'print-layouts',
+      title: 'Print layouts',
+      intro: 'Layouts that are ready for the printer, and those still in work.',
+    },
+    {
+      page: 'change',
+      name: 'print-editor',
+      title: 'Print editor',
+      intro: 'Check names and prices before it goes to print.',
+      submit: 'Save the layout',
+      done: 'Saved.',
+    },
+  ],
+);

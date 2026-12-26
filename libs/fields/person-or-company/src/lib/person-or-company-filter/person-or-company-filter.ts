@@ -5,15 +5,15 @@ import {
 } from '@marketplace/core/catalog/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Checkbox } from '@marketplace/design-system/checkbox';
-import { Input } from '@marketplace/design-system/input';
 import { SearchField } from '@marketplace/design-system/search-field';
 import { toggleItem } from '@marketplace/toolkit/collections';
 import { matchesSearch } from '@marketplace/toolkit/text';
+import { Choices, readChosen } from '@marketplace/fields/shared';
 
 /** Beside the search results. There can be hundreds of brands, so people type to find theirs when the list is long. */
 @Component({
   selector: 'field-person-or-company-filter',
-  imports: [Checkbox, Input, SearchField, TextPipe],
+  imports: [Checkbox, Choices, SearchField, TextPipe],
   templateUrl: './person-or-company-filter.html',
   styles: `
     :host {
@@ -50,10 +50,6 @@ export class PersonOrCompanyFilter {
     this.valueChange.emit(chosen.length ? chosen : undefined);
   }
 
-  protected search(name: string): void {
-    this.valueChange.emit(name.trim() ? [name.trim()] : undefined);
-  }
-
   /** Enter takes the only one left, or a name the market doesn't list. */
   protected find(text: string): void {
     const left = this.found().filter((name) => !this.value().includes(name));
@@ -66,10 +62,3 @@ export class PersonOrCompanyFilter {
 
 /** How many names people look through without typing. */
 const IN_SIGHT = 8;
-
-/** Filters come from an address, where anybody can write anything. */
-function readChosen(value: unknown): readonly string[] {
-  return Array.isArray(value)
-    ? value.filter((one) => typeof one === 'string')
-    : [];
-}

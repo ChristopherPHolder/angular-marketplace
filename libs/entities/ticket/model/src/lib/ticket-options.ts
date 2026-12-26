@@ -1,56 +1,60 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface TicketOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type TicketStatus =
-  | 'reserved'
-  | 'valid'
-  | 'offered'
-  | 'inside'
-  | 'outside'
-  | 'cancelled';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const TICKET_STATUSES: readonly TicketOption<TicketStatus>[] = [
-  { value: 'reserved', label: 'Held for a moment', tone: 'warning' },
-  { value: 'valid', label: 'Valid', tone: 'success' },
-  { value: 'offered', label: 'For resale', tone: 'primary' },
-  { value: 'inside', label: 'Inside', tone: 'success' },
-  { value: 'outside', label: 'Went out', tone: 'neutral' },
-  { value: 'cancelled', label: 'Cancelled', tone: 'danger' },
-];
+export const TICKET_STATUSES = [
+  {
+    value: 'reserved',
+    label: 'Held for a moment',
+    tone: 'warning',
+    next: ['valid', 'cancelled'],
+    isOpen: true,
+  },
+  {
+    value: 'valid',
+    label: 'Valid',
+    tone: 'success',
+    next: ['inside', 'offered', 'cancelled'],
+    isOpen: true,
+    step: 'Accept as valid',
+  },
+  {
+    value: 'offered',
+    label: 'For resale',
+    tone: 'primary',
+    next: ['valid', 'cancelled'],
+    isOpen: true,
+    step: 'Offer it',
+  },
+  { value: 'inside', label: 'Inside', tone: 'success', next: ['outside'] },
+  { value: 'outside', label: 'Went out', tone: 'neutral', next: ['inside'] },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'danger',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type TicketChannel = 'online' | 'door' | 'guest' | 'season';
+export type TicketStatus = ChoiceIn<typeof TICKET_STATUSES>;
 
-export const TICKET_CHANNEL_OPTIONS: readonly TicketOption<TicketChannel>[] = [
+export const TICKET_CHANNEL_OPTIONS = [
   { value: 'online', label: 'Online', tone: 'primary' },
   { value: 'door', label: 'At the door', tone: 'warning' },
   { value: 'guest', label: 'Guest list', tone: 'success' },
   { value: 'season', label: 'Season ticket', tone: 'neutral' },
-];
+] as const satisfies readonly KindChoice[];
 
-export type TicketPaidWith = 'cash' | 'card';
+export type TicketChannel = ChoiceIn<typeof TICKET_CHANNEL_OPTIONS>;
 
-export const TICKET_PAID_WITH_OPTIONS: readonly TicketOption<TicketPaidWith>[] =
-  [
-    { value: 'cash', label: 'Cash', tone: 'neutral' },
-    { value: 'card', label: 'Card', tone: 'neutral' },
-  ];
+export const TICKET_PAID_WITH_OPTIONS = [
+  { value: 'cash', label: 'Cash', tone: 'neutral' },
+  { value: 'card', label: 'Card', tone: 'neutral' },
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `ticketOption(TICKET_STATUSES, ticket.status)`. */
-export function ticketOption<Value extends string>(
-  options: readonly TicketOption<Value>[],
-  value: Value,
-): TicketOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type TicketPaidWith = ChoiceIn<typeof TICKET_PAID_WITH_OPTIONS>;

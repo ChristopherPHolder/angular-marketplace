@@ -1,10 +1,11 @@
-import { ApiError } from '@marketplace/core/api/util';
+import { Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type {
   Delivery,
   NotificationSource,
 } from '@marketplace/core/notifications/contract';
-import type { DemoConnection } from '@marketplace/sources/demo/connection';
+import { NotFound } from '@marketplace/core/sources/util';
+import { DemoConnection, rightNow } from '@marketplace/sources/demo/connection';
 
 export interface DemoDelivery extends Delivery {
   readonly at: string;
@@ -29,10 +30,11 @@ export function createDemoNotificationsSource(
     get sent() {
       return sent;
     },
-    async deliver(delivery) {
+    deliver: Effect.fnUntraced(function* (delivery) {
+      const at = yield* rightNow;
       const { to, by, message } = delivery;
       if (demo.nameOf('user', to) === to)
-        throw new ApiError(404, `There is nobody called ${to}`);
+        return yield* new NotFound({ message: `There is nobody called ${to}` });
       // The same message can come twice, and nobody wants to read it twice.
       if (
         sent.some(
@@ -41,7 +43,7 @@ export function createDemoNotificationsSource(
         )
       )
         return;
-      sent = [{ ...delivery, at: demo.at(0) }, ...sent].slice(0, MOST);
-    },
+      sent = [{ ...delivery, at }, ...sent].slice(0, MOST);
+    }),
   };
 }

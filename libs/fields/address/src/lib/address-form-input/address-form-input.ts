@@ -13,7 +13,8 @@ import { FormField } from '@marketplace/design-system/form-field';
 import { Input } from '@marketplace/design-system/input';
 import { Select, SelectOption } from '@marketplace/design-system/select';
 import { checkPostcode } from '@marketplace/toolkit/validation';
-import { Address, countryOptions, readAddress } from '../address';
+import { countryOptions } from '@marketplace/fields/shared';
+import { Address, readAddress } from '../address';
 
 /** Address in the sell form. */
 @Component({

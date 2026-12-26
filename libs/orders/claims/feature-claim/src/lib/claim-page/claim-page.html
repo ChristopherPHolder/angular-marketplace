@@ -10,8 +10,8 @@
         {{ 'Returns and claims' | text }}
       </a>
       <div class="names">
-        <h1>{{ shown | claimTitle }}</h1>
-        <entity-claim-label [claim]="shown" />
+        <h1>{{ shown.subject }}</h1>
+        <core-kind-label [kind]="claimKind" [one]="shown" />
       </div>
       <orders-claim-turn [claim]="shown">
         @if (shown.decision; as decision) {

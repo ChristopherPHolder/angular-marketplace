@@ -1,6 +1,6 @@
 import { pursesOf } from '@marketplace/sources/made-up/world';
-import type { Book } from './book';
-import { numberIn } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
+import { numberIn } from '@marketplace/sources/made-up/stand-in';
 import { Minor, toMinor, toSeconds } from './formats';
 
 /** Money somebody paid, or is about to. */

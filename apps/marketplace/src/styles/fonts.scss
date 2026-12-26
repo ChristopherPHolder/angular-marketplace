@@ -3,6 +3,8 @@
  * page uses. Archivo comes in every weight and width in one file; its license is
  * next to it.
  */
+@use 'sass:math';
+
 $latin:
   U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
   U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
@@ -29,3 +31,25 @@ $latin-ext:
 @include archivo('Archivo', 100 900, 100%);
 /* For headings: wide and heavy, whatever weight they ask for. */
 @include archivo('Archivo Wide', 780 900, 122%);
+
+/*
+ * What people see until a font is here. As wide and as high as the font, so
+ * lines break in the same place and nothing moves when it arrives.
+ */
+@mixin stand-in($name, $fonts, $weight, $size) {
+  @font-face {
+    font-family: $name;
+    font-weight: $weight;
+    src: $fonts;
+    size-adjust: $size;
+    ascent-override: math.div(88%, $size) * 100%;
+    descent-override: math.div(21%, $size) * 100%;
+    line-gap-override: 0%;
+  }
+}
+$regular: local('Arial'), local('Liberation Sans');
+$bold: local('Arial Bold'), local('Liberation Sans Bold');
+
+@include stand-in('Archivo Stand-in', $regular, 100 599, 97.8%);
+@include stand-in('Archivo Stand-in', $bold, 600 900, 97.7%);
+@include stand-in('Archivo Wide Stand-in', $bold, 100 900, 125.2%);

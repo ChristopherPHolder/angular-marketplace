@@ -6,11 +6,12 @@
   [columns]="columns()"
   [single]="single()"
 >
-  <ng-container *coreEach="let listing of listings()">
+  <ng-container *coreEach="let listing of all()">
     @let path = link() && link() + '/' + listing.id;
     @switch (shownCard()) {
       @case ('minimal') {
         <entity-listing-minimal-card
+          [interactionSwiping]="swiping()"
           [listing]="listing"
           [link]="path"
           [openHere]="opensHere()"
@@ -18,16 +19,39 @@
         />
       }
       @case ('overlay') {
-        <entity-listing-overlay-card [listing]="listing" [link]="path" />
+        <entity-listing-overlay-card
+          [interactionSwiping]="swiping()"
+          [listing]="listing"
+          [link]="path"
+          [openHere]="opensHere()"
+          (opened)="viewing.set(listing)"
+        />
       }
       @case ('row') {
-        <entity-listing-row [listing]="listing" [link]="path" />
+        <entity-listing-row
+          [listing]="listing"
+          [link]="path"
+          [openHere]="opensHere()"
+          (opened)="viewing.set(listing)"
+        />
       }
       @case ('horizontal') {
-        <entity-listing-horizontal-card [listing]="listing" [link]="path" />
+        <entity-listing-horizontal-card
+          [interactionSwiping]="swiping()"
+          [listing]="listing"
+          [link]="path"
+          [openHere]="opensHere()"
+          (opened)="viewing.set(listing)"
+        />
       }
       @case ('detailed') {
-        <entity-listing-detailed-card [listing]="listing" [link]="path" />
+        <entity-listing-detailed-card
+          [interactionSwiping]="swiping()"
+          [listing]="listing"
+          [link]="path"
+          [openHere]="opensHere()"
+          (opened)="viewing.set(listing)"
+        />
       }
       @case ('chips') {
         <entity-listing-chip-card
@@ -49,20 +73,12 @@
       }
       @default {
         <entity-listing-card
+          [interactionSwiping]="swiping()"
           [listing]="listing"
           [link]="path"
           [openHere]="opensHere()"
           (opened)="viewing.set(listing)"
-        >
-          @if (buttons()) {
-            <entity-listing-buttons
-              slot="actions"
-              [listing]="listing"
-              [canView]="quickView()"
-              (viewed)="viewing.set(listing)"
-            />
-          }
-        </entity-listing-card>
+        />
       }
     }
   </ng-container>

@@ -1,43 +1,78 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TaxReportsStore } from '@marketplace/earnings/tax-reports/data-access';
+import { INVOICE_VIEWS } from '@marketplace/entities/invoice/ui';
 
-/**
- * What the tax office needs.
- * Only for people with `earnings.tax-reports.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What the tax office needs. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('earnings/tax-reports'),
-      permissionGuard('earnings.tax-reports.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Tax reports',
-        resolve: { page: pageLayout('earnings/tax-reports/tax-reports') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/earnings/tax-reports/feature-tax-reports'
-            )
-          ).TaxReportsPage,
-      },
-      {
-        path: 'tax-details',
-        title: 'Tax details',
-        resolve: { page: pageLayout('earnings/tax-reports/tax-details') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/earnings/tax-reports/feature-tax-details'
-            )
-          ).TaxDetailsPage,
-      },
-    ],
+    domain: 'earnings/tax-reports',
+    access: 'permission',
+    store: TaxReportsStore,
+    views: INVOICE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'tax-reports',
+      title: 'Tax reports',
+      intro: 'A report for each quarter.',
+      always: { kind: 'fees' },
+    },
+    {
+      page: 'settings',
+      name: 'tax-details',
+      title: 'Tax details',
+      intro: 'We put it on your reports and invoices.',
+      submit: 'Save',
+      done: 'Saved. It is on every report from now on.',
+      steps: [
+        {
+          name: 'You',
+          schema: {
+            fields: [
+              {
+                name: 'taxNumber',
+                label: 'Tax number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'country',
+                label: 'Country',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Austria',
+                  'France',
+                  'Germany',
+                  'Italy',
+                  'Netherlands',
+                ]),
+              },
+              {
+                name: 'iAmSmall',
+                label: 'I am a small business',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+        {
+          name: 'Office',
+          schema: {
+            fields: [
+              { name: 'taxOffice', label: 'Tax office', type: 'text' },
+              {
+                name: 'reportsGo',
+                label: 'Reports go to',
+                type: 'email',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

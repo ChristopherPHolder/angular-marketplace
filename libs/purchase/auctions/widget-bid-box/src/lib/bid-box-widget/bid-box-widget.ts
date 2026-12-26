@@ -1,13 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Actions } from '@marketplace/core/actions/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Session } from '@marketplace/core/session/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Alert } from '@marketplace/design-system/alert';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
+import { Button } from '@marketplace/design-system/button';
 import { highestBid, lowestNextBid } from '@marketplace/entities/bid/model';
 import { isAuctionRunning } from '@marketplace/entities/listing/model';
 import { AuctionsStore } from '@marketplace/purchase/auctions/data-access';
@@ -25,25 +24,21 @@ import { BidBoxSimple } from '../bid-box-simple/bid-box-simple';
     BidBoxLive,
     BidBoxSealed,
     BidBoxSimple,
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
+    Button,
     MoneyPipe,
     TextPipe,
+    WidgetFrame,
   ],
   templateUrl: './bid-box-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     ds-alert {
       margin-block-start: calc(var(--space) * 3);
+    }
+    .won p {
+      margin: var(--space) 0 calc(var(--space) * 3);
     }
     .outbid {
       animation: nudges calc(var(--motion) * 2.5) var(--ease-out);
@@ -57,9 +52,6 @@ import { BidBoxSimple } from '../bid-box-simple/bid-box-simple';
       }
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && listing.value().saleMode !== 'auction'))`,
-  },
 })
 export class BidBoxWidget {
   private readonly widget = injectWidget<BidBoxOptions>();
@@ -101,19 +93,29 @@ export class BidBoxWidget {
   protected readonly bidding = new Attempt();
   protected readonly mine = signal<Money | undefined>(undefined);
   protected readonly ownId = computed(() => this.session.user()?.id);
+  private readonly isSecret = computed(
+    () => this.design === 'sealed' && this.isRunning(),
+  );
   /** Also what somebody bid yesterday, or on their phone. */
   private readonly ownBids = this.store.list(() => {
     const [listingId, bidderId] = [this.listingId, this.ownId()];
     // Bids that stay secret say nothing about each other.
-    return listingId && bidderId && this.design !== 'sealed'
-      ? { filters: { listingId, bidderId }, sort: '-amount', pageSize: 1 }
+    return listingId && bidderId && !this.isSecret()
+      ? { filters: { listingId, bidderId }, sort: '-placedAt', pageSize: 1 }
       : undefined;
   });
+  protected readonly ownBid = computed(() =>
+    this.ownBids.hasValue()
+      ? highestBid(this.ownBids.value()?.items ?? [])
+      : undefined,
+  );
+  protected readonly ownStatus = computed(() => this.ownBid()?.status);
+  protected readonly canPay = computed(() =>
+    this.actions.isAvailable('checkout.start'),
+  );
   protected readonly own = computed((): Money | undefined => {
     const mine = this.mine();
-    const known = this.ownBids.hasValue()
-      ? highestBid(this.ownBids.value()?.items ?? [])?.amount
-      : undefined;
+    const known = this.ownBid()?.amount;
     return (mine?.amount ?? 0) >= (known?.amount ?? 0) ? mine : known;
   });
   protected readonly isBeaten = computed(() => {
@@ -126,12 +128,17 @@ export class BidBoxWidget {
     );
   });
 
+  protected pay(): void {
+    const params = { bidId: this.ownBid()?.id ?? '' };
+    void this.actions.run({ name: 'checkout.start', params });
+  }
+
   protected async place(amount: number): Promise<void> {
     const user = this.session.user();
     if (!user) return this.actions.run({ name: 'sign-in.start', params: {} });
     const bid = { amount, currency: this.current().currency };
     const isIn = await this.bidding.run(() =>
-      this.store.bid({
+      this.store.add({
         listingId: this.listingId ?? '',
         bidderId: user.id,
         amount: bid,

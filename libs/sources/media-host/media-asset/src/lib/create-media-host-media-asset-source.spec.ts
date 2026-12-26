@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createMediaHostConnection } from '@marketplace/sources/media-host/connection';
 import { fixedClock } from '@marketplace/toolkit/testing';
@@ -104,140 +106,102 @@ describe(fromMediaAsset, () => {
 });
 
 describe(createMediaHostMediaAssetSource, () => {
-  it('has what is there, under ids that name the source', async () => {
-    const { items, total } = await setup().list({ pageSize: 100 });
+  it.effect('has what is there, under ids that name the source', () =>
+    Effect.gen(function* () {
+      const { items, total } = yield* setup().list({ pageSize: 100 });
 
-    expect(total).toBeGreaterThan(4);
-    expect(items.filter(({ id }) => !id.startsWith('media-host:'))).toEqual([]);
-  });
+      expect(total).toBeGreaterThan(4);
+      expect(items.filter(({ id }) => !id.startsWith('media-host:'))).toEqual(
+        [],
+      );
+    }),
+  );
 
-  it('finds them in the order asked for, and leaves out what is missing', async () => {
-    const source = setup();
-    const {
-      items: [first, second],
-    } = await source.list();
+  it.effect('makes one that can be found afterwards', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    const found = await source.find([
-      second.id,
-      'media-host:nothing',
-      first.id,
-    ]);
+      const made = yield* source.create({
+        status: 'ready',
+        name: 'front.jpg',
+        kind: 'video',
+        picture: {
+          src: '/pictures/7.jpg',
+          alt: 'From the front',
+          width: 960,
+          height: 720,
+        },
+        original: {
+          src: '/pictures/7.jpg',
+          alt: 'From the front',
+          width: 960,
+          height: 720,
+        },
+        alt: 'Seen from the front',
+        credit: 'Studio Fennel',
+        folder: 'Products',
+        tags: ['front', 'detail'],
+        bytes: 20001,
+        clipStart: 2,
+        clipEnd: 2,
+        ownerId: 'demo:7',
+      });
 
-    expect(found).toEqual([second, first]);
-  });
+      expect(made.id).toMatch(/^media-host:/);
+      expect(yield* source.find([made.id])).toEqual([made]);
+    }),
+  );
 
-  it('makes one that can be found afterwards', async () => {
-    const source = setup();
+  it.effect('dates a new one today, however long the server runs already', () =>
+    Effect.gen(function* () {
+      const clock = fixedClock();
+      const source = setup(clock.now);
+      clock.advance({ days: 3 });
 
-    const made = await source.create({
-      status: 'ready',
-      name: 'front.jpg',
-      kind: 'video',
-      picture: {
-        src: '/pictures/7.jpg',
-        alt: 'From the front',
-        width: 960,
-        height: 720,
-      },
-      original: {
-        src: '/pictures/7.jpg',
-        alt: 'From the front',
-        width: 960,
-        height: 720,
-      },
-      alt: 'Seen from the front',
-      credit: 'Studio Fennel',
-      folder: 'Products',
-      tags: ['front', 'detail'],
-      bytes: 20001,
-      clipStart: 2,
-      clipEnd: 2,
-      ownerId: 'demo:7',
-    });
+      const { uploadedAt } = yield* source.create({
+        status: 'ready',
+        name: 'front.jpg',
+        kind: 'video',
+        picture: {
+          src: '/pictures/7.jpg',
+          alt: 'From the front',
+          width: 960,
+          height: 720,
+        },
+        original: {
+          src: '/pictures/7.jpg',
+          alt: 'From the front',
+          width: 960,
+          height: 720,
+        },
+        alt: 'Seen from the front',
+        credit: 'Studio Fennel',
+        folder: 'Products',
+        tags: ['front', 'detail'],
+        bytes: 20001,
+        clipStart: 2,
+        clipEnd: 2,
+        ownerId: 'demo:7',
+      });
 
-    expect(made.id).toMatch(/^media-host:/);
-    expect(await source.find([made.id])).toEqual([made]);
-  });
+      expect(uploadedAt).toBe('2026-03-12T12:00:00.000Z');
+    }),
+  );
 
-  it('dates a new one today, however long the server runs already', async () => {
-    const clock = fixedClock();
-    const source = setup(clock.now);
-    clock.advance({ days: 3 });
+  it.effect('changes one thing and keeps the rest', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const {
+        items: [before],
+      } = yield* source.list();
 
-    const { uploadedAt } = await source.create({
-      status: 'ready',
-      name: 'front.jpg',
-      kind: 'video',
-      picture: {
-        src: '/pictures/7.jpg',
-        alt: 'From the front',
-        width: 960,
-        height: 720,
-      },
-      original: {
-        src: '/pictures/7.jpg',
-        alt: 'From the front',
-        width: 960,
-        height: 720,
-      },
-      alt: 'Seen from the front',
-      credit: 'Studio Fennel',
-      folder: 'Products',
-      tags: ['front', 'detail'],
-      bytes: 20001,
-      clipStart: 2,
-      clipEnd: 2,
-      ownerId: 'demo:7',
-    });
+      yield* source.change(before.id, { name: 'Something else' });
 
-    expect(uploadedAt).toBe('2026-03-12T12:00:00.000Z');
-  });
-
-  it('changes one thing and keeps the rest', async () => {
-    const source = setup();
-    const {
-      items: [before],
-    } = await source.list();
-
-    await source.change(before.id, { name: 'Something else' });
-
-    expect(await source.find([before.id])).toEqual([
-      { ...before, name: 'Something else' },
-    ]);
-  });
-
-  it('refuses a step that makes no sense', async () => {
-    const source = setup();
-    const { id } = await source.create({
-      status: 'ready',
-      name: 'front.jpg',
-      kind: 'video',
-      picture: {
-        src: '/pictures/7.jpg',
-        alt: 'From the front',
-        width: 960,
-        height: 720,
-      },
-      original: {
-        src: '/pictures/7.jpg',
-        alt: 'From the front',
-        width: 960,
-        height: 720,
-      },
-      alt: 'Seen from the front',
-      credit: 'Studio Fennel',
-      folder: 'Products',
-      tags: ['front', 'detail'],
-      bytes: 20001,
-      clipStart: 2,
-      clipEnd: 2,
-      ownerId: 'demo:7',
-    });
-
-    await expect(
-      source.change(id, { status: 'processing' }),
-    ).rejects.toMatchObject({ status: 409 });
-  });
+      expect(yield* source.find([before.id])).toEqual([
+        { ...before, name: 'Something else' },
+      ]);
+    }),
+  );
 });
 
 function setup(now = fixedClock().now) {

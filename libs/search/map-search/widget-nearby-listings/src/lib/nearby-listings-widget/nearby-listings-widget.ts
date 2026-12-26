@@ -1,10 +1,8 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PlaceMap } from '@marketplace/core/maps/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { MapSearchStore } from '@marketplace/search/map-search/data-access';
 import {
   NearbyListingsOptions,
@@ -15,17 +13,11 @@ import { NearbyListingsPoint } from '../nearby-listings-point';
 /** What is offered around, the most wanted first. */
 @Component({
   selector: 'search-nearby-listings-widget',
-  imports: [EmptyState, ErrorMessage, LoadingState, PlaceMap, TextPipe],
+  imports: [PlaceMap, TextPipe, WidgetFrame],
   templateUrl: './nearby-listings-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     ul {
       margin: 0;
@@ -36,14 +28,28 @@ import { NearbyListingsPoint } from '../nearby-listings-point';
       display: grid;
       gap: calc(var(--space) * 4);
     }
+    core-map {
+      display: block;
+      block-size: 22rem;
+    }
+    @container (width < 44rem) {
+      core-map {
+        order: -1;
+      }
+    }
     @container (width >= 44rem) {
       .beside {
         grid-template-columns: 1fr 2fr;
       }
-    }
-    core-map {
-      display: block;
-      block-size: 22rem;
+      /* As high as the map, however many there are. */
+      ul {
+        block-size: 28rem;
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+      core-map {
+        block-size: 28rem;
+      }
     }
     button {
       display: grid;
@@ -65,9 +71,6 @@ import { NearbyListingsPoint } from '../nearby-listings-point';
       color: var(--color-text-muted);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((listings.hasValue() && !listings.value().items.length))`,
-  },
 })
 export class NearbyListingsWidget {
   private readonly widget = injectWidget<NearbyListingsOptions>();

@@ -6,12 +6,11 @@ import {
   stockChangeOf,
 } from '@marketplace/entities/stock-movement/model';
 
-/** What people look for in a stock movement. Every larger view has it in it. */
+/** What people look for in a stock movement. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-stock-movement-highlight',
   imports: [Icon, NumberPipe],
   templateUrl: './stock-movement-highlight.html',
-  styleUrl: './stock-movement-highlight.scss',
 })
 export class StockMovementHighlight {
   readonly stockMovement = input.required<StockMovement>();

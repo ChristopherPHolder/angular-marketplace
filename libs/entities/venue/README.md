@@ -1,9 +1,8 @@
 # entities-venue
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/venue/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/venue/data-access`.
 
-- [model](model/README.md): Venue. What it is: types and the rules that only need its own data.
-- [contract](contract/README.md): Venue. What the app asks of whoever provides it.
-- [data-access](data-access/README.md): Venue. Loads, keeps and changes it.
-- [ui](ui/README.md): Venue. How it looks.
-- [testing](testing/README.md): Venue. Fakes and sample data for tests.
+- `data-access`: Venue. Loads, keeps and changes it.
+- `model`: Venue. What it is: types and the rules that only need its own data.
+- `testing`: Venue. Fakes and sample data for tests.
+- `ui`: Venue. How it looks.

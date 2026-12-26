@@ -1,25 +1,23 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * One listing, with everything that helps to decide.
- * Every market has these pages.
- */
-export const routes: Routes = [
+/** One listing, with everything that helps to decide. */
+export const routes = pagesOf({ domain: 'listing/details', isAlwaysOn: true }, [
   {
-    path: 'listing-preview/:id',
-    title: 'Listing preview',
-    resolve: { page: pageLayout('listing/details/listing-preview') },
-    loadComponent: async () =>
-      (await import('@marketplace/listing/details/feature-listing-preview'))
-        .ListingPreviewPage,
-  },
-  {
-    path: ':id',
+    page: 'own',
+    name: 'listing-details',
     title: 'Listing details',
-    resolve: { page: pageLayout('listing/details/listing-details') },
-    loadComponent: async () =>
+    needsId: true,
+    load: async () =>
       (await import('@marketplace/listing/details/feature-listing-details'))
         .ListingDetailsPage,
   },
-];
+  {
+    page: 'own',
+    name: 'listing-preview',
+    title: 'Listing preview',
+    needsId: true,
+    load: async () =>
+      (await import('@marketplace/listing/details/feature-listing-preview'))
+        .ListingPreviewPage,
+  },
+]);

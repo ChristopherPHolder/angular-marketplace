@@ -2,11 +2,9 @@ import { Component, computed, inject } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
 import { LineChart } from '@marketplace/core/charts/ui';
 import { ChartSlice } from '@marketplace/core/charts/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
 import { MeasurementsStore } from '@marketplace/product/measurements/data-access';
 import {
@@ -18,34 +16,16 @@ import { MeasuredCurvePoint } from '../measured-curve-point';
 /** How it behaves as the load goes up. */
 @Component({
   selector: 'product-measured-curve-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    LineChart,
-    LoadingState,
-    NumberPipe,
-    Stat,
-    StatGroup,
-    TextPipe,
-  ],
+  imports: [LineChart, NumberPipe, Stat, StatGroup, TextPipe, WidgetFrame],
   templateUrl: './measured-curve-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     ds-stat-group {
       margin-block-start: calc(var(--space) * 4);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !rows().length))`,
-  },
 })
 export class MeasuredCurveWidget {
   private readonly widget = injectWidget<MeasuredCurveOptions>();

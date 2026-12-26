@@ -1,28 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AssistantStore } from '@marketplace/communication/assistant/data-access';
+import { CONVERSATION_VIEWS } from '@marketplace/entities/conversation/ui';
 
-/**
- * Quick answers by a machine.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Quick answers by a machine. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('communication/assistant')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Assistant',
-        resolve: { page: pageLayout('communication/assistant/assistant') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/communication/assistant/feature-assistant'
-            )
-          ).AssistantPage,
-      },
-    ],
+    domain: 'communication/assistant',
+    store: AssistantStore,
+    views: CONVERSATION_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'assistant',
+      title: 'Assistant',
+      intro:
+        'It knows your orders and our rules. A person takes over whenever you say so.',
+      notes: [
+        {
+          heading: 'Try this',
+          text: '“Where is my parcel?” or “I want to send something back.”',
+        },
+      ],
+    },
+  ],
+);

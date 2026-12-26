@@ -1,85 +1,9 @@
-import { Service, inject } from '@angular/core';
-import {
-  ApiClient,
-  ApiError,
-  ListRequest,
-  Page,
-  toQueryParams,
-  withEmptied,
-} from '@marketplace/core/api/util';
-import { MarketStore } from '@marketplace/core/configuration/util';
-import type { UserSource } from '@marketplace/entities/user/contract';
-import { User, UserDraft, readUser } from '@marketplace/entities/user/model';
-
-/** So many ids still fit in one address. */
-const IDS_AT_ONCE = 50;
+import { Service } from '@angular/core';
+import { KindRepository } from '@marketplace/core/kinds/data-access';
+import { User, UserDraft, USER_KIND } from '@marketplace/entities/user/model';
 
 /** The people of the current market, from our own backend. */
 @Service()
-export class UserRepository implements UserSource {
-  private readonly api = inject(ApiClient);
-  private readonly market = inject(MarketStore);
-
-  async list(request: ListRequest = {}): Promise<Page<User>> {
-    const page = await this.api.get<Page<unknown>>(
-      this.path(),
-      toQueryParams(request),
-    );
-    return { ...page, items: readAll(page.items) };
-  }
-
-  async find(ids: readonly string[]): Promise<readonly User[]> {
-    const wanted = [...new Set(ids)];
-    const parts = Array.from(
-      { length: Math.ceil(wanted.length / IDS_AT_ONCE) },
-      (_, index) =>
-        wanted.slice(index * IDS_AT_ONCE, (index + 1) * IDS_AT_ONCE),
-    );
-    const answers = await Promise.all(
-      parts.map((part) =>
-        this.api.get<Page<unknown>>(this.path(), { ids: part.join() }),
-      ),
-    );
-    const found = new Map(
-      answers
-        .flatMap(({ items }) => readAll(items))
-        .map((one) => [one.id, one]),
-    );
-    return ids.map((id) => found.get(id)).filter((one) => one !== undefined);
-  }
-
-  /** The one with this id. Rejects when there is none. */
-  async get(id: string): Promise<User> {
-    return readOne(await this.api.get<unknown>(this.path(id)));
-  }
-
-  async create(draft: UserDraft): Promise<User> {
-    return readOne(await this.api.post<unknown>(this.path(), draft));
-  }
-
-  async change(id: string, changes: Partial<UserDraft>): Promise<User> {
-    return readOne(
-      await this.api.put<unknown>(this.path(id), withEmptied(changes)),
-    );
-  }
-
-  remove(id: string): Promise<void> {
-    return this.api.delete(this.path(id));
-  }
-
-  private path(id?: string): string {
-    const all = `markets/${this.market.configuration().market}/users`;
-    return id === undefined ? all : `${all}/${encodeURIComponent(id)}`;
-  }
-}
-
-/** What isn't complete is left out, so one broken entry doesn't take the list with it. */
-function readAll(items: readonly unknown[]): readonly User[] {
-  return items.map(readUser).filter((one) => one !== undefined);
-}
-
-function readOne(value: unknown): User {
-  const user = readUser(value);
-  if (!user) throw new ApiError(502, 'The answer made no sense');
-  return user;
+export class UserRepository extends KindRepository<User, UserDraft> {
+  readonly kind = USER_KIND;
 }

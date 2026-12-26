@@ -13,11 +13,11 @@
     <entity-listing-collection
       [like]="isList() ? 'rows' : like"
       [card]="isList() ? 'horizontal' : card"
-      [buttons]="options.card !== 'small'"
+      [buttons]="options.card === 'with-chips'"
       [quickView]="options.card === 'with-chips'"
       [label]="'What we found' | text"
       link="listing/details"
-      [listings]="search.shown().items"
+      [all]="search.shown().items"
     />
     <button
       type="button"

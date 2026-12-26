@@ -1,25 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PlacesStore } from '@marketplace/product/places/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * What is around a place.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What is around a place. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('product/places')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Place explorer',
-        resolve: { page: pageLayout('product/places/place-explorer') },
-        loadComponent: async () =>
-          (await import('@marketplace/product/places/feature-place-explorer'))
-            .PlaceExplorerPage,
-      },
-    ],
+    domain: 'product/places',
+    store: PlacesStore,
+    views: LISTING_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'place-explorer',
+      title: 'Place explorer',
+      intro: 'Shops, stops and parks around what you are looking at.',
+      notes: [
+        {
+          heading: 'Distances',
+          text: 'We count the way on foot, not the straight line.',
+        },
+      ],
+    },
+  ],
+);

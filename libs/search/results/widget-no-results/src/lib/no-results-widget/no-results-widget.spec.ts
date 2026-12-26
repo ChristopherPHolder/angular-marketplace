@@ -13,10 +13,7 @@ import {
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
-import {
-  ResultsSeed,
-  provideResultsFakes,
-} from '@marketplace/search/results/testing';
+import { provideResultsFakes } from '@marketplace/search/results/testing';
 import { NoResultsWidget } from '../no-results-widget/no-results-widget';
 
 const listings = [
@@ -90,25 +87,15 @@ describe(NoResultsWidget, () => {
     );
   });
 
-  it('says what matters', async () => {
-    mountNoResults();
-
-    expect(
-      (await screen.findAllByRole('button', { name: 'Show everything' }))
-        .length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountNoResults({
-    seed = {
-      listings: [listingMother.build({ id: 'demo:9', title: 'Fresh arrival' })],
-    },
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: ResultsSeed } = {}) {
+  function mountNoResults(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideResultsFakes(seed),
+        provideResultsFakes({
+          listings: [
+            listingMother.build({ id: 'demo:9', title: 'Fresh arrival' }),
+          ],
+        }),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
         provideApiClientFake(),

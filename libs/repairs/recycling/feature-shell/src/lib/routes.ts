@@ -1,45 +1,81 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RecyclingStore } from '@marketplace/repairs/recycling/data-access';
+import { REPAIR_VIEWS } from '@marketplace/entities/repair/ui';
 
-/**
- * What can’t be repaired.
- * Only for people with `repairs.recycling.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What can’t be repaired. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('repairs/recycling'),
-      permissionGuard('repairs.recycling.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Items to recycle',
-        resolve: { page: pageLayout('repairs/recycling/items-to-recycle') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/repairs/recycling/feature-items-to-recycle'
-            )
-          ).ItemsToRecyclePage,
-      },
-      {
-        path: 'hand-over-for-recycling',
-        title: 'Hand over for recycling',
-        resolve: {
-          page: pageLayout('repairs/recycling/hand-over-for-recycling'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/repairs/recycling/feature-hand-over-for-recycling'
-            )
-          ).HandOverForRecyclingPage,
-      },
-    ],
+    domain: 'repairs/recycling',
+    access: 'permission',
+    store: RecyclingStore,
+    views: REPAIR_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'items-to-recycle',
+      title: 'Items to recycle',
+      intro: 'Things nobody will repair, waiting to leave.',
+      always: { status: 'cancelled' },
+    },
+    {
+      page: 'ask',
+      name: 'hand-over-for-recycling',
+      title: 'Hand over for recycling',
+      intro: 'Say what leaves, and who takes it.',
+      submit: 'Hand it over',
+      done: 'Recorded. Keep the slip they give you.',
+      steps: [
+        {
+          name: 'Load',
+          schema: {
+            fields: [
+              {
+                name: 'whatIsIt',
+                label: 'What is it?',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Electronics',
+                  'Batteries',
+                  'Metal',
+                  'Wood',
+                  'Mixed',
+                ]),
+              },
+              {
+                name: 'weightKilograms',
+                label: 'Weight in kilograms',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 10000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Receiver',
+          schema: {
+            fields: [
+              {
+                name: 'company',
+                label: 'Company',
+                type: 'text',
+                required: true,
+              },
+              { name: 'day', label: 'Day', type: 'date', required: true },
+              {
+                name: 'theySigned',
+                label: 'They signed for it',
+                type: 'yes-no',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

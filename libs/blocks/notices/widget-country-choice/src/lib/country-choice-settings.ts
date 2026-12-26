@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readCountryChoiceOptions } from './country-choice-options';
 
 /** What the studio asks about “Country choice”. */
-export const countrychoiceSettings = widgetSettings(readCountryChoiceOptions, [
+export const countryChoiceSettings = widgetSettings(readCountryChoiceOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'Text below it', type: 'text' },
   {

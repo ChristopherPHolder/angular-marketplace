@@ -1,37 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DriversStore } from '@marketplace/fleet/drivers/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * People who drive for you.
- * Only for people with `fleet.drivers.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** People who drive for you. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('fleet/drivers'),
-      permissionGuard('fleet.drivers.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Drivers',
-        resolve: { page: pageLayout('fleet/drivers/drivers') },
-        loadComponent: async () =>
-          (await import('@marketplace/fleet/drivers/feature-drivers'))
-            .DriversPage,
-      },
-      {
-        path: 'driver/:id',
-        title: 'Driver',
-        resolve: { page: pageLayout('fleet/drivers/driver') },
-        loadComponent: async () =>
-          (await import('@marketplace/fleet/drivers/feature-driver'))
-            .DriverPage,
-      },
-    ],
+    domain: 'fleet/drivers',
+    access: 'permission',
+    store: DriversStore,
+    views: USER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'drivers',
+      title: 'Drivers',
+      intro: 'Who drives, and who is on the road now.',
+      always: { role: 'staff' },
+    },
+    {
+      page: 'detail',
+      name: 'driver',
+      title: 'Driver',
+    },
+  ],
+);

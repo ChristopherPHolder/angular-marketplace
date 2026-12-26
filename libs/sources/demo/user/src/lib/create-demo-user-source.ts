@@ -1,45 +1,32 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import { User, USER_KIND, UserDraft } from '@marketplace/entities/user/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { UserSource } from '@marketplace/entities/user/contract';
-import {
-  User,
-  UserDraft,
-  canUserBecome,
-  userTitle,
-  selectUsers,
-} from '@marketplace/entities/user/model';
-
 import { makeUsers } from './make-users';
 
 /** People that live in memory. What people change stays until the server stops. */
 export function createDemoUserSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): UserSource {
+): DataSource<User, UserDraft> {
   const demo = connection.market(market);
 
   const settle = (item: User): User => item;
-  const table = demo.table<User>('user', userTitle, (start, chance) =>
-    makeUsers(start, chance).map(settle),
-  );
+  const table = demo.tableOf(USER_KIND, makeUsers, settle);
 
   return demoSource<User, UserDraft, User>({
-    label: 'person',
+    kind: USER_KIND,
     table,
-    select: selectUsers,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'active',
       verified: false,
-      joinedAt: demo.at(0),
+      joinedAt: now,
       ...draft,
       id,
     }),
     settle,
-
-    canBecome: canUserBecome,
   });
 }

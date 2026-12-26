@@ -1,4 +1,4 @@
-import { DOCUMENT, REQUEST } from '@angular/core';
+import { DOCUMENT, REQUEST, TransferState, makeStateKey } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   MarketStore,
@@ -61,6 +61,29 @@ describe(Languages, () => {
     await languages.restore();
 
     expect(texts.text('Add to bag')).toBe('Añadir a la cesta');
+  });
+
+  it('loads the texts that the server left out of the page', async () => {
+    const sentAlong = new TransferState();
+    sentAlong.set(makeStateKey<boolean>('sent-some-texts'), true);
+    TestBed.configureTestingModule({
+      providers: [{ provide: TransferState, useValue: sentAlong }],
+    });
+    const { languages, texts } = createLanguages();
+    TestBed.inject(MarketStore).use(
+      mergeConfiguration({
+        market: 'sneakers',
+        language: 'de',
+        texts: { Bag: 'Mein Korb' },
+      }),
+    );
+    expect(texts.text('Bag')).toBe('Mein Korb');
+    expect(texts.text('Add to bag')).toBe('Add to bag');
+
+    await languages.complete();
+
+    expect(texts.text('Bag')).toBe('Mein Korb');
+    expect(texts.text('Add to bag')).toBe('In den Warenkorb');
   });
 
   it('knows what there is to choose, and that Swiss German is German', () => {

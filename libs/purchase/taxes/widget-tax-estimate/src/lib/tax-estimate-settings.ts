@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readTaxEstimateOptions } from './tax-estimate-options';
 
 /** What the studio asks about “Tax estimate”. */
-export const taxestimateSettings = widgetSettings(readTaxEstimateOptions, [
+export const taxEstimateSettings = widgetSettings(readTaxEstimateOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'price',

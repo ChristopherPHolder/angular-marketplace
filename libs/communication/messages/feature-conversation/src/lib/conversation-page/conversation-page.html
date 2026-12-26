@@ -7,11 +7,12 @@
 
     <ng-template coreSlot="summary">
       <core-record-heading
-        [heading]="shown | conversationTitle"
+        [heading]="shown.subject"
+        [shared]="'conversation/' + shown.id"
         back="communication/messages"
         backLabel="Conversations"
       >
-        <entity-conversation-label state [conversation]="shown" />
+        <core-kind-label [kind]="conversationKind" state [one]="shown" />
         <core-next-steps
           [steps]="steps()"
           [busy]="moving.isBusy()"
@@ -62,8 +63,9 @@
         }
       </div>
 
-      <entity-conversation-inspector
-        [conversation]="shown"
+      <core-kind-inspector
+        [kind]="conversationKind"
+        [one]="shown"
         [editable]="true"
         (saved)="save($event)"
       />
@@ -81,9 +83,10 @@
       @if (others().length) {
         <h2>{{ 'More conversations' | text }}</h2>
         <core-arrangement even [label]="'More conversations' | text" small>
-          <entity-conversation-tile
+          <core-kind-tile
+            [kind]="conversationKind"
             *coreEach="let conversation of others()"
-            [conversation]="conversation"
+            [one]="conversation"
             [link]="'communication/messages/conversation/' + conversation.id"
           />
         </core-arrangement>

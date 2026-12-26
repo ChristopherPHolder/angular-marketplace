@@ -1,88 +1,78 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PersonalOffersStore } from '@marketplace/personalization/personal-offers/data-access';
+import { PROMOTION_VIEWS } from '@marketplace/entities/promotion/ui';
 
-/**
- * Offers made for one audience.
- * Only for people with `personalization.personal-offers.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Offers made for one audience. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('personalization/personal-offers'),
-      permissionGuard('personalization.personal-offers.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Personal offers',
-        resolve: {
-          page: pageLayout('personalization/personal-offers/personal-offers'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/personal-offers/feature-personal-offers'
-            )
-          ).PersonalOffersPage,
-      },
-      {
-        path: 'personal-offer/:id',
-        title: 'Personal offer',
-        resolve: {
-          page: pageLayout('personalization/personal-offers/personal-offer'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/personal-offers/feature-personal-offer'
-            )
-          ).PersonalOfferPage,
-      },
-      {
-        path: 'create-a-personal-offer',
-        title: 'Create a personal offer',
-        resolve: {
-          page: pageLayout(
-            'personalization/personal-offers/create-a-personal-offer',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/personal-offers/feature-create-a-personal-offer'
-            )
-          ).CreateAPersonalOfferPage,
-      },
-      {
-        path: 'offer-redemption',
-        title: 'Offer redemption',
-        resolve: {
-          page: pageLayout('personalization/personal-offers/offer-redemption'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/personal-offers/feature-offer-redemption'
-            )
-          ).OfferRedemptionPage,
-      },
-      {
-        path: 'cap-offer-spend',
-        title: 'Cap offer spend',
-        resolve: {
-          page: pageLayout('personalization/personal-offers/cap-offer-spend'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/personal-offers/feature-cap-offer-spend'
-            )
-          ).CapOfferSpendPage,
-      },
-    ],
+    domain: 'personalization/personal-offers',
+    access: 'permission',
+    store: PersonalOffersStore,
+    views: PROMOTION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'personal-offers',
+      title: 'Personal offers',
+      intro: 'Offers running and planned.',
+    },
+    {
+      page: 'detail',
+      name: 'personal-offer',
+      title: 'Personal offer',
+    },
+    {
+      page: 'create',
+      name: 'create-a-personal-offer',
+      title: 'Create a personal offer',
+      intro: 'A good reason to come back, for those it fits.',
+      submit: 'Create it',
+      done: 'The offer is saved.',
+    },
+    {
+      page: 'overview',
+      name: 'offer-redemption',
+      title: 'Offer redemption',
+      intro: 'Who used an offer and what it brought.',
+    },
+    {
+      page: 'ask',
+      name: 'cap-offer-spend',
+      title: 'Cap offer spend',
+      intro: 'No discount without a ceiling.',
+      submit: 'Set the cap',
+      done: 'The offer stops when the cap is reached.',
+      steps: [
+        {
+          name: 'Cap',
+          schema: {
+            fields: [
+              {
+                name: 'offerCode',
+                label: 'Offer code',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'highestTotalEuro',
+                label: 'Highest total in euro',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 10000000,
+              },
+              {
+                name: 'usesPerPerson',
+                label: 'Uses per person',
+                type: 'number',
+                min: 1,
+                max: 100,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,41 +1,23 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
-
 import { TRAFFIC } from './reports';
-/**
- * Who comes by.
- * Only for people with `insights.traffic.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [
-      moduleGuard('insights/traffic'),
-      permissionGuard('insights.traffic.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: TRAFFIC.title,
-        data: { report: TRAFFIC },
-        resolve: { page: pageLayout('insights/traffic/traffic') },
-        loadComponent: async () =>
-          (await import('@marketplace/core/reporting/feature')).ReportPage,
-      },
-      {
-        path: 'traffic-sources',
-        title: 'Traffic sources',
-        resolve: { page: pageLayout('insights/traffic/traffic-sources') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insights/traffic/feature-traffic-sources'
-            )
-          ).TrafficSourcesPage,
-      },
-    ],
-  },
-];
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TrafficStore } from '@marketplace/insights/traffic/data-access';
+
+/** Who comes by. */
+export const routes = pagesOf(
+  { domain: 'insights/traffic', access: 'permission', store: TrafficStore },
+  [
+    { page: 'report', name: 'traffic', report: TRAFFIC },
+    {
+      page: 'own-list',
+      name: 'traffic-sources',
+      title: 'Traffic sources',
+      intro: 'Where your visitors come from.',
+      columns: [
+        { name: 'source', label: 'Source', type: 'text' },
+        { name: 'visits', label: 'Visits', type: 'number' },
+        { name: 'share', label: 'Share', type: 'text' },
+        { name: 'bought', label: 'Bought', type: 'number' },
+      ],
+    },
+  ],
+);

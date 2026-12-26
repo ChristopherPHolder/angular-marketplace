@@ -1,11 +1,10 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { loadsOf } from '@marketplace/core/widgets/util';
+import { presets } from './presets';
 
 export const loads: WidgetLoads = {
-  'landing/trust-strip': () =>
-    import('@marketplace/discovery/landing/widget-trust-strip').then(
-      (m) => m.TrustStripWidget,
-    ),
+  ...loadsOf(presets),
   'landing/market-highlights': () =>
     import('@marketplace/discovery/landing/widget-market-highlights').then(
       (m) => m.MarketHighlightsWidget,
@@ -101,10 +100,6 @@ export const loads: WidgetLoads = {
   'trends/trending-now': () =>
     import('@marketplace/discovery/trends/widget-trending-now').then(
       (m) => m.TrendingNowWidget,
-    ),
-  'trends/price-index': () =>
-    import('@marketplace/discovery/trends/widget-price-index').then(
-      (m) => m.PriceIndexWidget,
     ),
   'events/upcoming-events': () =>
     import('@marketplace/discovery/events/widget-upcoming-events').then(

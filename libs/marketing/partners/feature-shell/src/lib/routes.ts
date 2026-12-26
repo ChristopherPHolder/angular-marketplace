@@ -1,56 +1,46 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PartnersStore } from '@marketplace/marketing/partners/data-access';
+import { PARTNER_VIEWS } from '@marketplace/entities/partner/ui';
 
-/**
- * People and companies who bring buyers.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** People and companies who bring buyers. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('marketing/partners'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Partner program',
-        resolve: { page: pageLayout('marketing/partners/partner-program') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/marketing/partners/feature-partner-program'
-            )
-          ).PartnerProgramPage,
-      },
-      {
-        path: 'partners',
-        title: 'Partners',
-        resolve: { page: pageLayout('marketing/partners/partners') },
-        loadComponent: async () =>
-          (await import('@marketplace/marketing/partners/feature-partners'))
-            .PartnersPage,
-      },
-      {
-        path: 'partner/:id',
-        title: 'Partner',
-        resolve: { page: pageLayout('marketing/partners/partner') },
-        loadComponent: async () =>
-          (await import('@marketplace/marketing/partners/feature-partner'))
-            .PartnerPage,
-      },
-      {
-        path: 'become-a-partner',
-        title: 'Become a partner',
-        resolve: { page: pageLayout('marketing/partners/become-a-partner') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/marketing/partners/feature-become-a-partner'
-            )
-          ).BecomeAPartnerPage,
-      },
-    ],
+    domain: 'marketing/partners',
+    access: 'signed-in',
+    store: PartnersStore,
+    views: PARTNER_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'partner-program',
+      title: 'Partner program',
+      intro: 'What partners earn, and who joined lately.',
+      notes: [
+        {
+          heading: 'How it pays',
+          text: 'You get a share of the fee for every sale that starts with your link. We pay once a month.',
+        },
+      ],
+    },
+    {
+      page: 'list',
+      name: 'partners',
+      title: 'Partners',
+      intro: 'Everyone in the program.',
+    },
+    {
+      page: 'detail',
+      name: 'partner',
+      title: 'Partner',
+    },
+    {
+      page: 'create',
+      name: 'become-a-partner',
+      title: 'Become a partner',
+      intro: 'Tell us who you reach, and how.',
+      submit: 'Send the application',
+      done: 'Thank you. We answer within a week.',
+    },
+  ],
+);

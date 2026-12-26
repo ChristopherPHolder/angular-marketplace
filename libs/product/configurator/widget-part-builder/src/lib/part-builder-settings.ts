@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPartBuilderOptions } from './part-builder-options';
 
 /** What the studio asks about “Part builder”. */
-export const partbuilderSettings = widgetSettings(readPartBuilderOptions, [
+export const partBuilderSettings = widgetSettings(readPartBuilderOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'parts',

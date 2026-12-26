@@ -1,0 +1,16 @@
+@let asked = field();
+@if (asked.name === 'status') {
+  <core-kind-label [kind]="kind()" [one]="one()" />
+} @else if (!isThere() || (asked.nameField && !name())) {
+  –
+} @else if (name(); as name) {
+  @if (asked.home; as home) {
+    <a dsLink [coreMarketLink]="home + '/' + value()">{{ name }}</a>
+  } @else {
+    <span>{{ name }}</span>
+  }
+} @else if (asked.kind === 'date') {
+  <time [attr.datetime]="value()">{{ one() | kindValue: asked }}</time>
+} @else {
+  {{ one() | kindValue: asked }}
+}

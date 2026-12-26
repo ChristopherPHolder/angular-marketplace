@@ -1,3 +1,5 @@
+import { partsOf, textIn } from '@marketplace/fields/shared';
+
 /**
  * What kind of text a market asks for: `line` is a few words, `long` has paragraphs, and
  * `code` is a number people could copy for a fake, so everybody sees only the end of it.
@@ -33,15 +35,4 @@ export function readAs(
 
 export function paragraphsOf(text: string): readonly string[] {
   return text.split('\n\n');
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
 }

@@ -1,29 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TodayStore } from '@marketplace/stores/today/data-access';
+import { ORDER_VIEWS } from '@marketplace/entities/order/ui';
 
-/**
- * The day in one store.
- * Only for people with `stores.today.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The day in one store. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('stores/today'),
-      permissionGuard('stores.today.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Store today',
-        resolve: { page: pageLayout('stores/today/store-today') },
-        loadComponent: async () =>
-          (await import('@marketplace/stores/today/feature-store-today'))
-            .StoreTodayPage,
-      },
-    ],
+    domain: 'stores/today',
+    access: 'permission',
+    store: TodayStore,
+    views: ORDER_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'store-today',
+      title: 'Store today',
+      intro: 'Sales so far, orders to hand over, and who has an appointment.',
+    },
+  ],
+);

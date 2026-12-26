@@ -28,7 +28,6 @@ export const insights: Words = {
   'Clicks from search': 'Clics desde la búsqueda',
   'Clicks per 100': 'Clics por cada 100',
   'Compare with similar sellers': 'Comparación con vendedores parecidos',
-  'Counted in: any': 'Contado en: cualquiera',
   'Create an alert': 'Crear un aviso',
   Customers: 'Clientes',
   'Demand forecast': 'Previsión de demanda',
@@ -71,22 +70,18 @@ export const insights: Words = {
   'Listing visibility': 'Visibilidad de los anuncios',
   'Listings with six pictures or more are opened twice as often.':
     'Los anuncios con seis fotos o más se abren el doble de veces.',
-  'New numbers show up here by themselves.':
-    'Las cifras nuevas aparecen aquí solas.',
-  'New people show up here by themselves.': 'La gente nueva aparece aquí sola.',
   'No numbers yet': 'Todavía no hay cifras',
-  'No people yet': 'Todavía nadie',
   'Nobody has bought anything on these days':
     'Nadie ha comprado nada en estos días',
   'Nobody has found you by searching yet':
     'Nadie te ha encontrado todavía buscando',
+  'Nothing changed much': 'Apenas ha cambiado nada',
   'Nothing unusual. We tell you when something is':
     'Nada fuera de lo normal. Te avisamos si algo cambia',
   'Nothing was sold on these days': 'No se ha vendido nada en estos días',
   'Now: highest first': 'Ahora: de mayor a menor',
   Numbers: 'Cifras',
   'On my phone': 'En mi móvil',
-  'Orders by step': 'Pedidos por paso',
   'Orders from ads': 'Pedidos por anuncios',
   'Orders per 100 views': 'Pedidos por cada 100 visitas',
   'Paid back': 'Devuelto',
@@ -94,7 +89,6 @@ export const insights: Words = {
     'La gente lee las cinco primeras palabras de un título. Los colores y los elogios pueden esperar.',
   'Price against others': 'Precio frente a otros',
   'Price position': 'Tus precios frente a otros',
-  'Purchases: highest first': 'Compras: de más a menos',
   'Put in a bag': 'Puesto en la cesta',
   'Quite sure for two weeks, a good guess for six. Weather and holidays are in it.':
     'Bastante seguros para dos semanas, una buena estimación para seis. Cuenta con el tiempo y los festivos.',
@@ -110,6 +104,7 @@ export const insights: Words = {
   'Search term': 'Término',
   'Search terms': 'Términos de búsqueda',
   Searches: 'Búsquedas',
+  'Searches without a result': 'Búsquedas sin resultados',
   'Seconds on a page': 'Segundos por página',
   'Sellers who answer within a few hours stand higher up.':
     'Quien responde en pocas horas aparece más arriba.',
@@ -119,19 +114,16 @@ export const insights: Words = {
   'Show it from every side': 'Enséñalo por todos los lados',
   'Something changed': 'Algo ha cambiado',
   'Spent on ads': 'Gastado en anuncios',
-  'Status: any': 'Estado: cualquiera',
   Step: 'Paso',
   'Step by step': 'Paso a paso',
+  'Tell me': 'Avísame',
   'Tell us which number matters, and when to speak up.':
     'Dinos qué cifra importa y cuándo avisarte.',
   'There is room to grow': 'Hay margen para crecer',
   'They came back. Say thank you.': 'Han vuelto. Dales las gracias.',
   'Times shown': 'Veces mostrado',
-  'Times shown by place': 'Veces mostrado, por lugar',
   'To be seen more': 'Para que te vean más',
-  'Topic: any': 'Tema: cualquiera',
   'Traffic sources': 'De dónde vienen las visitas',
-  'Views by source': 'Visitas por origen',
   Visibility: 'Visibilidad',
   Visitors: 'Visitantes',
   Visits: 'Visitas',
@@ -143,6 +135,7 @@ export const insights: Words = {
   'We couldn’t load the people': 'No pudimos cargar las personas',
   'We watch your numbers, so you don’t have to.':
     'Vigilamos tus cifras para que no tengas que hacerlo tú.',
+  'What changed most': 'Lo que más ha cambiado',
   'What people didn’t find': 'Lo que la gente no encontró',
   'What people do with your listings': 'Lo que la gente hace con tus anuncios',
   'What people searched to find you': 'Qué buscaban quienes te encontraron',
@@ -152,6 +145,7 @@ export const insights: Words = {
   'What people will look for in the coming weeks.':
     'Lo que se buscará en las próximas semanas.',
   'What sells best': 'Lo que más se vende',
+  'What sold best': 'Lo más vendido',
   'What you earned, after what went back.':
     'Lo que ganaste, descontadas las devoluciones.',
   'What your ads bring in': 'Lo que aportan tus anuncios de pago',
@@ -172,11 +166,16 @@ export const insights: Words = {
   'You and thirty shops like yours.': 'Tú y treinta tiendas como la tuya.',
   'You are doing very well': 'Lo estás haciendo muy bien',
   'You are on a good way': 'Vas por buen camino',
+  'You earned {amount}, as much as in the same time before.':
+    'Has ingresado {amount}, lo mismo que en el periodo anterior.',
+  'You earned {amount}, {share} less than in the same time before.':
+    'Has ingresado {amount}, un {share} menos que en el mismo periodo anterior.',
+  'You earned {amount}, {share} more than in the same time before.':
+    'Has ingresado {amount}, un {share} más que en el mismo periodo anterior.',
+  'You earned {amount}.': 'Has ingresado {amount}.',
   'Your prices, when 100 is usual': 'Tus precios, si 100 es lo habitual',
   'Your score': 'Tu puntuación',
   numbers: 'cifras',
-  '{count} days, compared with as many before':
-    '{count} días, comparados con otros tantos antes',
   'Ad contribution': 'Aportación de los anuncios publicitarios',
   'Being told when a number moves.':
     'Recibir un aviso cuando una cifra cambia.',
@@ -213,4 +212,5 @@ export const insights: Words = {
   'What people will want next.': 'Qué querrá la gente a continuación.',
   'Who buys.': 'Quién compra.',
   'Who comes by.': 'Quién pasa por aquí.',
+  '{now} instead of {before}': '{now} en lugar de {before}',
 };

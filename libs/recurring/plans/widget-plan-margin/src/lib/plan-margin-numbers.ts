@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface PlanMarginNumbers {
   readonly price: number;
@@ -42,6 +42,12 @@ export const PLAN_MARGIN_FIELDS: readonly PlayedNumber<
     step: 1,
   },
 ];
+
+export const PLAN_MARGIN_OUTCOMES: readonly Outcome<keyof PlanMarginResult>[] =
+  [
+    { name: 'margin', label: 'Margin a month', unit: 'money' },
+    { name: 'share', label: 'Margin in percent' },
+  ];
 
 /** Works out what the numbers come to. */
 export function workOutPlanMargin({

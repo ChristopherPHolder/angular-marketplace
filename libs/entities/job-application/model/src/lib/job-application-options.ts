@@ -1,62 +1,79 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface JobApplicationOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type JobApplicationStatus =
-  | 'new'
-  | 'screening'
-  | 'interview'
-  | 'offer'
-  | 'hired'
-  | 'rejected'
-  | 'withdrawn';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const JOB_APPLICATION_STATUSES: readonly JobApplicationOption<JobApplicationStatus>[] =
-  [
-    { value: 'new', label: 'New', tone: 'primary' },
-    { value: 'screening', label: 'Being read', tone: 'warning' },
-    { value: 'interview', label: 'Interview', tone: 'warning' },
-    { value: 'offer', label: 'Offer made', tone: 'success' },
-    { value: 'hired', label: 'Hired', tone: 'success' },
-    { value: 'rejected', label: 'Said no', tone: 'neutral' },
-    { value: 'withdrawn', label: 'Changed their mind', tone: 'neutral' },
-  ];
+export const JOB_APPLICATION_STATUSES = [
+  {
+    value: 'new',
+    label: 'New',
+    tone: 'primary',
+    next: ['screening', 'rejected', 'withdrawn'],
+    isOpen: true,
+    step: 'Match again',
+  },
+  {
+    value: 'screening',
+    label: 'Being read',
+    tone: 'warning',
+    next: ['interview', 'rejected', 'withdrawn'],
+    isOpen: true,
+  },
+  {
+    value: 'interview',
+    label: 'Interview',
+    tone: 'warning',
+    next: ['offer', 'screening', 'rejected', 'withdrawn'],
+    isOpen: true,
+  },
+  {
+    value: 'offer',
+    label: 'Offer made',
+    tone: 'success',
+    next: ['hired', 'interview', 'rejected', 'withdrawn'],
+    isOpen: true,
+  },
+  { value: 'hired', label: 'Hired', tone: 'success', next: [] },
+  {
+    value: 'rejected',
+    label: 'Said no',
+    tone: 'neutral',
+    next: ['screening'],
+    step: 'Reject',
+    isFinal: true,
+  },
+  {
+    value: 'withdrawn',
+    label: 'Changed their mind',
+    tone: 'neutral',
+    next: [],
+    step: 'Withdraw',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type JobApplicationSource = 'site' | 'friend' | 'job-board' | 'fair';
+export type JobApplicationStatus = ChoiceIn<typeof JOB_APPLICATION_STATUSES>;
 
-export const JOB_APPLICATION_SOURCE_OPTIONS: readonly JobApplicationOption<JobApplicationSource>[] =
-  [
-    { value: 'site', label: 'Our site', tone: 'primary' },
-    { value: 'friend', label: 'Somebody who works here', tone: 'success' },
-    { value: 'job-board', label: 'A job board', tone: 'neutral' },
-    { value: 'fair', label: 'A fair', tone: 'neutral' },
-  ];
+export const JOB_APPLICATION_SOURCE_OPTIONS = [
+  { value: 'site', label: 'Our site', tone: 'primary' },
+  { value: 'friend', label: 'Somebody who works here', tone: 'success' },
+  { value: 'job-board', label: 'A job board', tone: 'neutral' },
+  { value: 'fair', label: 'A fair', tone: 'neutral' },
+] as const satisfies readonly KindChoice[];
 
-export type ApplicationInterviewKind = 'phone' | 'video' | 'visit' | 'trial';
+export type JobApplicationSource = ChoiceIn<
+  typeof JOB_APPLICATION_SOURCE_OPTIONS
+>;
 
-export const APPLICATION_INTERVIEW_KIND_OPTIONS: readonly JobApplicationOption<ApplicationInterviewKind>[] =
-  [
-    { value: 'phone', label: 'By phone', tone: 'neutral' },
-    { value: 'video', label: 'Video call', tone: 'neutral' },
-    { value: 'visit', label: 'With us', tone: 'neutral' },
-    { value: 'trial', label: 'A day of trying it', tone: 'neutral' },
-  ];
+export const APPLICATION_INTERVIEW_KIND_OPTIONS = [
+  { value: 'phone', label: 'By phone', tone: 'neutral' },
+  { value: 'video', label: 'Video call', tone: 'neutral' },
+  { value: 'visit', label: 'With us', tone: 'neutral' },
+  { value: 'trial', label: 'A day of trying it', tone: 'neutral' },
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `jobApplicationOption(JOB_APPLICATION_STATUSES, jobApplication.status)`. */
-export function jobApplicationOption<Value extends string>(
-  options: readonly JobApplicationOption<Value>[],
-  value: Value,
-): JobApplicationOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type ApplicationInterviewKind = ChoiceIn<
+  typeof APPLICATION_INTERVIEW_KIND_OPTIONS
+>;

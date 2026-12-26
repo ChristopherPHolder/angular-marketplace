@@ -1,86 +1,133 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TranslationsStore } from '@marketplace/cross-border/translations/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * Listings in the buyer’s language.
- * Only for people with `cross-border.translations.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Listings in the buyer’s language. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('cross-border/translations'),
-      permissionGuard('cross-border.translations.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Listing translations',
-        resolve: {
-          page: pageLayout('cross-border/translations/listing-translations'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/translations/feature-listing-translations'
-            )
-          ).ListingTranslationsPage,
-      },
-      {
-        path: 'listing-translation/:id',
-        title: 'Listing translation',
-        resolve: {
-          page: pageLayout('cross-border/translations/listing-translation'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/translations/feature-listing-translation'
-            )
-          ).ListingTranslationPage,
-      },
-      {
-        path: 'order-a-translation',
-        title: 'Order a translation',
-        resolve: {
-          page: pageLayout('cross-border/translations/order-a-translation'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/translations/feature-order-a-translation'
-            )
-          ).OrderATranslationPage,
-      },
-      {
-        path: 'language-coverage',
-        title: 'Language coverage',
-        resolve: {
-          page: pageLayout('cross-border/translations/language-coverage'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/translations/feature-language-coverage'
-            )
-          ).LanguageCoveragePage,
-      },
-      {
-        path: 'edit-a-glossary-term',
-        title: 'Edit a glossary term',
-        resolve: {
-          page: pageLayout('cross-border/translations/edit-a-glossary-term'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/translations/feature-edit-a-glossary-term'
-            )
-          ).EditAGlossaryTermPage,
-      },
-    ],
+    domain: 'cross-border/translations',
+    access: 'permission',
+    store: TranslationsStore,
+    views: LISTING_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'listing-translations',
+      title: 'Listing translations',
+      intro: 'Listings offered in more than one language.',
+    },
+    {
+      page: 'detail',
+      name: 'listing-translation',
+      title: 'Listing translation',
+    },
+    {
+      page: 'ask',
+      name: 'order-a-translation',
+      title: 'Order a translation',
+      intro: 'Sell to people who don’t read your language.',
+      submit: 'Order it',
+      done: 'A translator has the job.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Listing',
+          schema: {
+            fields: [
+              {
+                name: 'listingNumber',
+                label: 'Listing number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'into',
+                label: 'Into',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'German',
+                  'French',
+                  'Spanish',
+                  'Italian',
+                  'Polish',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Service',
+          schema: {
+            fields: [
+              {
+                name: 'quality',
+                label: 'Quality',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Machine only',
+                  'Machine then person',
+                  'Person only',
+                ]),
+              },
+              { name: 'neededBy', label: 'Needed by', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'language-coverage',
+      title: 'Language coverage',
+      intro: 'Which listings are readable in which language.',
+    },
+    {
+      page: 'ask',
+      name: 'edit-a-glossary-term',
+      title: 'Edit a glossary term',
+      intro: 'Say once how a word is rendered.',
+      submit: 'Save the term',
+      done: 'Translators will use it from now.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Term',
+          schema: {
+            fields: [
+              {
+                name: 'originalWord',
+                label: 'Original word',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'translation',
+                label: 'Translation',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'language',
+                label: 'Language',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'German',
+                  'French',
+                  'Spanish',
+                  'Italian',
+                  'Polish',
+                ]),
+              },
+              { name: 'note', label: 'Note', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

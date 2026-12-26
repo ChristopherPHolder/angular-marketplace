@@ -1,0 +1,30 @@
+@let field = this.field();
+@switch (field.kind) {
+  @case ('rating') {
+    <ds-rating
+      [value]="$any(value())"
+      [label]="'{rating} out of 5 stars' | text: { rating: $any(value()) }"
+      [valueText]="$any(value()) | number"
+    />
+  }
+  @case ('flag') {
+    <ds-icon
+      [name]="value() ? 'check' : 'minus'"
+      [size]="18"
+      [label]="(value() ? 'Yes' : 'No') | text"
+    />
+  }
+  @case ('choice') {
+    <ds-badge size="small" [tone]="choice()?.tone ?? 'neutral'">{{
+      choice()?.label | text
+    }}</ds-badge>
+  }
+  @case ('date') {
+    <time [attr.datetime]="value()">{{
+      field.isRecent ? ($any(value()) | ago) : (one() | kindValue: field)
+    }}</time>
+  }
+  @default {
+    {{ one() | kindValue: field : unit() }}
+  }
+}

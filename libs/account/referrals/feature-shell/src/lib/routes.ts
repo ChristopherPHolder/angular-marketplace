@@ -1,29 +1,38 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ReferralsStore } from '@marketplace/account/referrals/data-access';
 
-/**
- * Bringing friends.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('account/referrals'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Invite friends',
-        resolve: { page: pageLayout('account/referrals/invite-friends') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/account/referrals/feature-invite-friends'
-            )
-          ).InviteFriendsPage,
-      },
-    ],
-  },
-];
+/** Bringing friends. */
+export const routes = pagesOf(
+  { domain: 'account/referrals', access: 'signed-in', store: ReferralsStore },
+  [
+    {
+      page: 'ask',
+      name: 'invite-friends',
+      title: 'Invite friends',
+      intro: 'Bring somebody along, and you both get something.',
+      submit: 'Send the invitations',
+      done: 'They are on their way. You both get a voucher after the first purchase.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Your friends',
+          schema: {
+            fields: [
+              {
+                name: 'theirEMail',
+                label: 'Their e-mail addresses',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'fewWordsFrom',
+                label: 'A few words from you',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

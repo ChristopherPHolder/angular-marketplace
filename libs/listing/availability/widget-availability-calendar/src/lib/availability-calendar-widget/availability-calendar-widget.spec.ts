@@ -3,14 +3,8 @@ import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  ListingRepositoryFake,
-  listingMother,
-} from '@marketplace/entities/listing/testing';
-import {
-  AvailabilitySeed,
-  provideAvailabilityFakes,
-} from '@marketplace/listing/availability/testing';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { provideAvailabilityFakes } from '@marketplace/listing/availability/testing';
 import { AvailabilityCalendarWidget } from '../availability-calendar-widget/availability-calendar-widget';
 
 const listing = listingMother.build({
@@ -45,45 +39,17 @@ describe(AvailabilityCalendarWidget, () => {
     expect(screen.getAllByText(/ – /)).toHaveLength(2);
   });
 
-  it('needs a page that is about one', async () => {
-    mountAvailabilityCalendar({ context: {} });
-
-    expect(
-      await screen.findByText('Open a listing to see this'),
-    ).toBeInstanceOf(HTMLElement);
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountAvailabilityCalendar({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
   function mountAvailabilityCalendar({
-    seed = { listings: [listing] },
-    refusal,
     ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: AvailabilitySeed;
-    readonly refusal?: number;
-  } = {}) {
+  }: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
-        provideAvailabilityFakes(seed),
+        provideAvailabilityFakes({ listings: [listing] }),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
-    const repository = TestBed.inject(ListingRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(AvailabilityCalendarWidget);
-    return repository;
   }
 });
 

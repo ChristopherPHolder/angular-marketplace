@@ -24,7 +24,7 @@ describe(ApplicationFormWidget, () => {
         'You hear from us within 10 days, also when it is a no.',
       ),
     ).toBeInstanceOf(HTMLElement);
-    expect(applications.getJobApplications()).toMatchObject([
+    expect(applications.all()).toMatchObject([
       {
         jobId: 'demo:1',
         name: 'Juno Hale',
@@ -78,7 +78,7 @@ describe(ApplicationFormWidget, () => {
         provideWidget({ context: { jobId: 'demo:1' } }),
       ],
     });
-    TestBed.inject(JobRepositoryFake).setJobs([
+    TestBed.inject(JobRepositoryFake).set([
       openJobWith({
         id: 'demo:1',
         questions: [

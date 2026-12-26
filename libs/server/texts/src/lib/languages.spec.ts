@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { de } from './de';
 import { es } from './es';
+import { forOne } from './for-one';
 import { allWords } from './words';
 
 const languages = [
@@ -35,4 +36,32 @@ describe.each(languages)('our words in $language', ({ areas, texts }) => {
 
     expect(broken).toEqual([]);
   });
+});
+
+describe('our words for only one', () => {
+  it('belong to a text with a number', () => {
+    const withOnes = new Set(
+      Object.keys(languages[0].texts).flatMap((english) => [
+        ...everyWayToBeOne(english),
+        // Units stand alone, and `amount` puts the number in front.
+        `1 ${english}`,
+      ]),
+    );
+
+    expect(Object.keys(forOne.en).filter((key) => !withOnes.has(key))).toEqual(
+      [],
+    );
+  });
+
+  /** Every text with a 1 in some of its places. */
+  function everyWayToBeOne(english: string): readonly string[] {
+    const places = english.match(/\{\w+\}/g) ?? [];
+    return places.reduce<readonly string[]>(
+      (texts, place) => [
+        ...texts,
+        ...texts.map((text) => text.replace(place, '1')),
+      ],
+      [english],
+    );
+  }
 });

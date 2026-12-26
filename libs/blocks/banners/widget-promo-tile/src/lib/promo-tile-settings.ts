@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPromoTileOptions } from './promo-tile-options';
 
 /** What the studio asks about “Promo tile”. */
-export const promotileSettings = widgetSettings(readPromoTileOptions, [
+export const promoTileSettings = widgetSettings(readPromoTileOptions, [
   { name: 'label', label: 'Text of the button', type: 'text' },
   { name: 'link', label: 'Where the button leads', type: 'text' },
   {

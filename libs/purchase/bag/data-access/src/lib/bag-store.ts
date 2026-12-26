@@ -6,12 +6,22 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MarketStore } from '@marketplace/core/configuration/util';
+import {
+  MarketStore,
+  PersonalStore,
+  personalSetting,
+  readPriceTerms,
+} from '@marketplace/core/configuration/util';
 import { Notifications } from '@marketplace/core/notifications/util';
 import { BrowserStorage } from '@marketplace/core/storage/util';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
-import { BagLine, lineId } from './bag-line';
+import {
+  BagLine,
+  bagItems,
+  bagTotal,
+  lineId,
+} from '@marketplace/purchase/bag/util';
 
 interface KeptBag {
   readonly lines: readonly BagLine[];
@@ -29,6 +39,15 @@ export class BagStore {
   private readonly storage = inject(BrowserStorage);
   private readonly key = `bag:${inject(MarketStore).configuration().market}`;
   private readonly kept = signal<KeptBag>(EMPTY);
+  private readonly found = signal(false);
+  private readonly terms = personalSetting(
+    inject(PersonalStore),
+    'prices',
+    readPriceTerms,
+  );
+
+  /** Whether we looked into this browser. Until then nobody knows what is in it. */
+  readonly isReady = this.found.asReadonly();
 
   readonly lines = computed(() => this.kept().lines);
   readonly later = computed(() => this.kept().later);
@@ -42,14 +61,21 @@ export class BagStore {
     afterNextRender(() => {
       const kept = this.storage.get<KeptBag>(this.key);
       if (kept) this.kept.set(kept);
+      this.found.set(true);
     });
   }
 
-  /** The listings behind the lines, at today's prices. Put them together with `bagItems()`. */
-  listings(): ResourceRef<readonly Listing[] | undefined> {
-    return this.loader.many(() =>
+  /** What is in it at today's prices, and what it comes to for whoever asks. */
+  contents() {
+    const listings = this.loader.many(() =>
       this.lines().map(({ listingId }) => listingId),
     );
+    const items = computed(() =>
+      listings.hasValue()
+        ? bagItems(this.lines(), listings.value() ?? [], this.terms())
+        : [],
+    );
+    return { listings, items, total: computed(() => bagTotal(items())) };
   }
 
   /** Any other one, such as the one somebody is looking at. */

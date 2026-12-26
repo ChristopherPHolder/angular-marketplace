@@ -1,6 +1,6 @@
 // @vitest-environment node
-import { FastifyInstance } from 'fastify';
-import { Item } from '@marketplace/server/open-market';
+import { Layer } from 'effect';
+import { Item, onEntityChanges } from '@marketplace/server/open-market';
 import { bookingMother } from '@marketplace/entities/booking/testing';
 import { campaignMother } from '@marketplace/entities/campaign/testing';
 import { conversationMother } from '@marketplace/entities/conversation/testing';
@@ -12,15 +12,14 @@ import { promotionMother } from '@marketplace/entities/promotion/testing';
 import { reviewMother } from '@marketplace/entities/review/testing';
 import { sellerMother } from '@marketplace/entities/seller/testing';
 import {
-  Client,
   MarketServerOptions,
   createMarketServer,
 } from '@marketplace/server/testing';
-import { announceChanges } from './announce-changes';
+import { Client } from '@marketplace/server/http/testing';
 import { entityRoutes } from './entity-routes';
+import { followUpAndTell } from './follow-up';
 
-const routes = (app: FastifyInstance) =>
-  app.register(entityRoutes, { onChange: announceChanges({ log: app.log }) });
+const routes = Layer.merge(entityRoutes, onEntityChanges(followUpAndTell));
 
 const MARKET = '/api/markets/sneakers';
 
@@ -78,11 +77,22 @@ describe('entityRoutes', () => {
     expect(await listingsFor(await server.signedIn('ben'))).toBe(2);
   });
 
+  it('asks once for all sellers of a list', async () => {
+    const others = { ...sneaker, id: 'demo:3', sellerId: 'demo:boots' };
+    const server = await setup({ listing: [sneaker, others], seller: [] });
+    const find = vi.spyOn(server.source('demo', 'seller'), 'find');
+
+    await server.visitor().get(`${MARKET}/listings`);
+
+    expect(find.mock.calls).toEqual([[['kicks', 'boots']]]);
+  });
+
   it('refuses what the market doesn’t sell, but not somebody’s draft', async () => {
     const server = await setup({ listing });
-    const versions = server.markets.get('sneakers')?.versions;
-    versions?.save(1, { selling: { limits: { lowestPrice: 5000 } } }, 'Elif');
-    versions?.publish(2, undefined, 'Elif');
+    const { versions } = await server.market();
+    const selling = { limits: { lowestPrice: 5000 } };
+    await server.run(versions.save(1, { selling }, 'Elif'));
+    await server.run(versions.publish(2, undefined, 'Elif'));
     const ben = await server.signedIn('ben');
     const change = (id: string, body: object) =>
       ben.put(`${MARKET}/listings/${id}`, body);

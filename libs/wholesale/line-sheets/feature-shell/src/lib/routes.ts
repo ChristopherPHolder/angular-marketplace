@@ -1,80 +1,136 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LineSheetsStore } from '@marketplace/wholesale/line-sheets/data-access';
+import { CATALOG_VIEWS } from '@marketplace/entities/catalog/ui';
 
-/**
- * Price lists with pictures that dealers order from.
- * Only for people with `wholesale.line-sheets.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Price lists with pictures that dealers order from. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('wholesale/line-sheets'),
-      permissionGuard('wholesale.line-sheets.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Line sheets',
-        resolve: { page: pageLayout('wholesale/line-sheets/line-sheets') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/line-sheets/feature-line-sheets'
-            )
-          ).LineSheetsPage,
-      },
-      {
-        path: 'line-sheet/:id',
-        title: 'Line sheet',
-        resolve: { page: pageLayout('wholesale/line-sheets/line-sheet') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/line-sheets/feature-line-sheet'
-            )
-          ).LineSheetPage,
-      },
-      {
-        path: 'compose-a-line-sheet',
-        title: 'Compose a line sheet',
-        resolve: {
-          page: pageLayout('wholesale/line-sheets/compose-a-line-sheet'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/line-sheets/feature-compose-a-line-sheet'
-            )
-          ).ComposeALineSheetPage,
-      },
-      {
-        path: 'line-sheet-reach',
-        title: 'Line sheet reach',
-        resolve: { page: pageLayout('wholesale/line-sheets/line-sheet-reach') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/line-sheets/feature-line-sheet-reach'
-            )
-          ).LineSheetReachPage,
-      },
-      {
-        path: 'schedule-a-release',
-        title: 'Schedule a release',
-        resolve: {
-          page: pageLayout('wholesale/line-sheets/schedule-a-release'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/line-sheets/feature-schedule-a-release'
-            )
-          ).ScheduleAReleasePage,
-      },
-    ],
+    domain: 'wholesale/line-sheets',
+    access: 'permission',
+    store: LineSheetsStore,
+    views: CATALOG_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'line-sheets',
+      title: 'Line sheets',
+      intro: 'Every sheet, the season it covers and who may see it.',
+    },
+    {
+      page: 'detail',
+      name: 'line-sheet',
+      title: 'Line sheet',
+    },
+    {
+      page: 'ask',
+      name: 'compose-a-line-sheet',
+      title: 'Compose a line sheet',
+      intro: 'Pick a range and decide what dealers see.',
+      submit: 'Compose it',
+      done: 'The sheet is drafted. Check prices before you release it.',
+      steps: [
+        {
+          name: 'Range',
+          schema: {
+            fields: [
+              {
+                name: 'sheetName',
+                label: 'Sheet name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'articleNumbersGroups',
+                label: 'Article numbers or groups',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Terms',
+          schema: {
+            fields: [
+              {
+                name: 'priceLevel',
+                label: 'Price level',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Registered', 'Silver', 'Gold']),
+              },
+              { name: 'orderBy', label: 'Order by', type: 'date' },
+              {
+                name: 'showRecommendedRetail',
+                label: 'Show recommended retail prices',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'line-sheet-reach',
+      title: 'Line sheet reach',
+      intro: 'Which dealers opened a sheet and which ordered from it.',
+    },
+    {
+      page: 'ask',
+      name: 'schedule-a-release',
+      title: 'Schedule a release',
+      intro: 'A sheet goes out to all chosen dealers at the same moment.',
+      submit: 'Schedule it',
+      done: 'The release is scheduled. Dealers hear of it that morning.',
+      steps: [
+        {
+          name: 'Release',
+          schema: {
+            fields: [
+              {
+                name: 'sheetName',
+                label: 'Sheet name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'release',
+                label: 'Release on',
+                type: 'date',
+                required: true,
+              },
+              { name: 'at', label: 'At', type: 'time' },
+            ],
+          },
+        },
+        {
+          name: 'Audience',
+          schema: {
+            fields: [
+              {
+                name: 'dealerLevels',
+                label: 'Dealer levels',
+                type: 'choices',
+                required: true,
+                options: toOptions([
+                  'Registered',
+                  'Silver',
+                  'Gold',
+                  'Flagship',
+                ]),
+              },
+              {
+                name: 'noteDealers',
+                label: 'Note to dealers',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

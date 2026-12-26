@@ -6,6 +6,7 @@ import {
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Chip, ChipGroup } from '@marketplace/design-system/chip';
 import { toggleItem } from '@marketplace/toolkit/collections';
+import { readChosen } from '@marketplace/fields/shared';
 import { WEEKDAYS } from '../schedule';
 import { WeekdayPipe } from '../weekday-pipe';
 
@@ -39,11 +40,4 @@ export class ScheduleFilter {
     const days = [...toggleItem(this.value(), String(day))].sort();
     this.valueChange.emit(days.length ? days : undefined);
   }
-}
-
-/** Filters come from an address, where anybody can write anything. */
-function readChosen(value: unknown): readonly string[] {
-  return Array.isArray(value)
-    ? value.filter((one) => typeof one === 'string')
-    : [];
 }

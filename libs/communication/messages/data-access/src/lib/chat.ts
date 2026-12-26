@@ -30,8 +30,8 @@ import {
 } from '@marketplace/entities/offer/data-access';
 import {
   Offer,
+  OFFER_KIND,
   OfferDraft,
-  isOfferOpen,
 } from '@marketplace/entities/offer/model';
 import { Money } from '@marketplace/toolkit/money';
 import { MessagesStore } from './messages-store';
@@ -165,7 +165,7 @@ export class Chat extends AboutSubject {
       isListingAvailable(listing) &&
       this.seller() !== undefined &&
       !this.isSeller();
-    const isWaiting = [...this.offers().values()].some(isOfferOpen);
+    const isWaiting = [...this.offers().values()].some(OFFER_KIND.isOpen);
     return isPossible && !isWaiting ? listing.price : undefined;
   });
 
@@ -229,7 +229,7 @@ export class Chat extends AboutSubject {
 
   private start(message: ConversationMessage): Promise<Conversation> {
     const { listingId } = this.subject();
-    return this.store.start({
+    return this.store.add({
       subject: this.listing()?.title ?? message.text.slice(0, 80),
       kind: 'private',
       startedById: message.authorId,

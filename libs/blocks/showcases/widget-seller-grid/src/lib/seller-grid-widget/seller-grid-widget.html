@@ -1,7 +1,13 @@
-@if (sellers.hasValue()) {
-  @if (!sellers.value().items.length) {
-    <ds-empty-state [heading]="'There are no sellers yet' | text" [level]="3" />
-  } @else {
+<core-widget-frame
+  [of]="sellers"
+  [isEmpty]="sellers.hasValue() && !sellers.value().items.length"
+  empty="There are no sellers yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the sellers"
+  like="tile"
+  [count]="4"
+>
+  <ng-template>
     @if (options.title || options.link) {
       <div class="top">
         <blocks-block-heading [heading]="options.title" />
@@ -15,7 +21,7 @@
       [class.logos]="design === 'logos'"
       [style.--wanted]="options.columns"
     >
-      @for (one of sellers.value().items; track one.id) {
+      @for (one of sellers.value()!.items; track one.id) {
         <li>
           @if (design === 'logos') {
             <a class="logo" [coreMarketLink]="'listing/sellers/' + one.id">
@@ -27,20 +33,14 @@
               <span>{{ one.name }}</span>
             </a>
           } @else {
-            <entity-seller-card
-              [seller]="one"
+            <core-kind-card
+              [views]="sellerViews"
+              [one]="one"
               [link]="'listing/sellers/' + one.id"
             />
           }
         </li>
       }
     </ul>
-  }
-} @else if (sellers.error()) {
-  <core-error-message
-    message="We couldn’t load the sellers"
-    (retry)="sellers.reload()"
-  />
-} @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

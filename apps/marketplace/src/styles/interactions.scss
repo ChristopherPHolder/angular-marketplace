@@ -4,18 +4,6 @@
  * with styles of its own for one of these wins, because its rules come later.
  */
 
-/* Buttons on a card wait for the mouse, where there is one. */
-@media (hover: hover) {
-  [data-on-pointing='show-buttons'] .buttons {
-    transition: opacity var(--motion);
-  }
-
-  /* Not hidden from the keyboard: the focus shows them too. */
-  [data-on-pointing='show-buttons']:not([data-pointing]) .buttons {
-    opacity: 0;
-  }
-}
-
 /*
  * The market's header sits inside the one of the frame, which is what sticks to
  * the top. Attributes twice, to win from what the frame says about itself.
@@ -120,29 +108,106 @@ header:has([data-header='hidden'][data-header]) {
 
 /*
  * One page into the next. The old one leaves fast, so that people never read two
- * at once, and a picture that both have moves and grows.
+ * at once, and a part that both have moves and grows. The types are the market's
+ * choice, and `back`: everything then goes the other way.
  */
+:root {
+  --page-turn: 1;
+  --page-x: 0rem;
+  --page-y: 1.25rem;
+}
+
+/* On their own: a browser that doesn't know types drops the rule it is in. */
+:root:active-view-transition-type(slide) {
+  --page-x: 4rem;
+  --page-y: 0rem;
+}
+
+:root:active-view-transition-type(back) {
+  --page-turn: -1;
+}
+
+@keyframes page-leaves {
+  to {
+    opacity: 0;
+    translate: calc(var(--page-x) * var(--page-turn) * -1)
+      calc(var(--page-y) * var(--page-turn) * -1);
+  }
+}
+
+@keyframes page-comes {
+  from {
+    opacity: 0;
+    translate: calc(var(--page-x) * var(--page-turn))
+      calc(var(--page-y) * var(--page-turn));
+  }
+}
+
+/* Nobody has to wait for it: the new page can be pressed while it comes. */
+::view-transition {
+  pointer-events: none;
+}
+
 ::view-transition-group(*) {
-  animation-duration: calc(var(--motion) * 1.4);
+  animation-duration: calc(var(--motion) * 1.6);
   animation-timing-function: var(--ease-out);
 }
 
 ::view-transition-old(root) {
-  animation-duration: calc(var(--motion) * 0.6);
+  animation: page-leaves calc(var(--motion) * 0.6) ease-in both;
 }
 
 ::view-transition-new(root) {
-  animation-duration: calc(var(--motion) * 1.2);
+  animation: page-comes calc(var(--motion) * 1.4) var(--ease-out) both;
 }
 
 /* Two pictures of the same thing in frames of another form: neither is stretched. */
-::view-transition-image-pair(*) {
+::view-transition-image-pair(.shared-picture) {
   overflow: clip;
+  border-radius: var(--radius-card, var(--radius));
 }
 
-/* The header stays where it is while the page below it changes. */
+::view-transition-old(.shared-picture),
+::view-transition-new(.shared-picture) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+::view-transition-old(.shared-cut-out),
+::view-transition-new(.shared-cut-out) {
+  object-fit: contain;
+}
+
+/* The same words in another size: as high as the frame, and never squeezed. */
+::view-transition-old(.shared-title),
+::view-transition-new(.shared-title) {
+  inline-size: auto;
+  block-size: 100%;
+}
+
+::view-transition-group(.shared-title) {
+  z-index: 1;
+}
+
+/* What every page has stays where it is while the page changes. */
+header:has([data-header]) {
+  view-transition-name: market-header;
+}
+
+[data-stays=''] {
+  view-transition-name: market-menu;
+}
+
+/* On a phone it scrolls away with its page. */
 @media (width >= 48rem) {
-  header:has([data-header]) {
-    view-transition-name: market-header;
+  [data-stays='shop'] {
+    view-transition-name: shop-menu;
   }
+}
+
+::view-transition-group(market-header),
+::view-transition-group(shop-menu),
+::view-transition-group(market-menu) {
+  z-index: 2;
 }

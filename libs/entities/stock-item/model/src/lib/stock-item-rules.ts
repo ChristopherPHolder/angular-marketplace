@@ -1,42 +1,5 @@
 import type { Money } from '@marketplace/toolkit/money';
 import type { StockItem } from './stock-item';
-import type { StockItemStatus } from './stock-item-options';
-
-/** What to call one, in a list or a page title. */
-export function stockItemTitle(stockItem: StockItem): string {
-  return stockItem.itemName;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<StockItemStatus, readonly StockItemStatus[]>> = {
-  available: ['checking', 'blocked'],
-  checking: ['available', 'blocked', 'written-off'],
-  blocked: ['checking', 'available', 'written-off'],
-  'written-off': [],
-};
-
-const OPEN: readonly StockItemStatus[] = ['checking', 'blocked'];
-
-export function nextStockItemStatuses({
-  status,
-}: Pick<StockItem, 'status'>): readonly StockItemStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canStockItemBecome(
-  { status }: Pick<StockItem, 'status'>,
-  next: StockItemStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isStockItemOpen({
-  status,
-}: Pick<StockItem, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 /** What somebody could still buy. Nothing while it is checked or blocked. */
 export function availableQuantity({

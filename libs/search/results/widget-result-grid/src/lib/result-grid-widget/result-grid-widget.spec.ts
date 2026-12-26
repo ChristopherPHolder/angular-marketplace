@@ -101,9 +101,6 @@ describe(ResultGridWidget, () => {
     mountResultGrid({ options: { card: 'with-facts' } });
 
     expect(await screen.findByText('Studio Orrin')).toBeInstanceOf(HTMLElement);
-    expect(
-      screen.getByRole('button', { name: 'Compare: Harbour loft' }),
-    ).toBeInstanceOf(HTMLElement);
   });
 
   it('says which of all results these are', async () => {

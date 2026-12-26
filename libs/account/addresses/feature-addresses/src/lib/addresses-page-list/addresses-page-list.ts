@@ -1,17 +1,18 @@
 import { Component, input, output } from '@angular/core';
+import { KindCard } from '@marketplace/core/kinds/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Address } from '@marketplace/entities/address/model';
-import { AddressCard } from '@marketplace/entities/address/ui';
+import { ADDRESS_VIEWS } from '@marketplace/entities/address/ui';
 
 /** Every address as a card, with what can be done with it. */
 @Component({
   selector: 'account-addresses-page-list',
-  imports: [AddressCard, Button, TextPipe],
+  imports: [Button, KindCard, TextPipe],
   template: `<ul>
     @for (address of addresses(); track address.id) {
       <li>
-        <entity-address-card [address]="address">
+        <core-kind-card [views]="addressViews" [one]="address">
           <button
             slot="actions"
             type="button"
@@ -46,7 +47,7 @@ import { AddressCard } from '@marketplace/entities/address/ui';
               {{ 'Suggest first' | text }}
             </button>
           }
-        </entity-address-card>
+        </core-kind-card>
       </li>
     }
   </ul>`,
@@ -59,12 +60,13 @@ import { AddressCard } from '@marketplace/entities/address/ui';
       padding: 0;
       list-style: none;
     }
-    entity-address-card {
+    core-kind-card {
       block-size: 100%;
     }
   `,
 })
 export class AddressesPageList {
+  protected readonly addressViews = ADDRESS_VIEWS;
   readonly addresses = input.required<readonly Address[]>();
   readonly edited = output<Address>();
   readonly removed = output<Address>();

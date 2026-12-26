@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RunsStore } from '@marketplace/automation/runs/data-access';
 import { RunList } from '@marketplace/automation/runs/ui';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import {
   ItemsSkeleton,
@@ -47,7 +48,7 @@ export class RunsPage {
     sort: '-startedAt',
     filters: ['status', 'workflowId'],
   });
-  protected readonly runs = this.store.list(this.address.request);
+  protected readonly runs = keepShowing(this.store.list(this.address.request));
   private readonly workflow = this.store.workflowOf(() => {
     const { workflowId } = this.address.filters();
     return typeof workflowId === 'string' && workflowId

@@ -1,26 +1,22 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Incident,
+  INCIDENT_KIND,
+  IncidentDraft,
+  incidentProblem,
+} from '@marketplace/entities/incident/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { IncidentSource } from '@marketplace/entities/incident/contract';
-import {
-  Incident,
-  IncidentDraft,
-  canIncidentBecome,
-  incidentTitle,
-  selectIncidents,
-  incidentProblem,
-} from '@marketplace/entities/incident/model';
-
 import { IncidentRecord, makeIncidents } from './make-incidents';
 
 /** Incidents that live in memory. What people change stays until the server stops. */
 export function createDemoIncidentSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): IncidentSource {
+): DataSource<Incident, IncidentDraft> {
   const demo = connection.market(market);
 
   const settle = (item: IncidentRecord): Incident => ({
@@ -30,20 +26,13 @@ export function createDemoIncidentSource(
       ? demo.nameOf('user', item.assigneeId)
       : undefined,
   });
-  const table = demo.table<Incident>(
-    'incident',
-    incidentTitle,
-    (start, chance) => makeIncidents(start, chance).map(settle),
-  );
+  const table = demo.tableOf(INCIDENT_KIND, makeIncidents, settle);
 
   return demoSource<Incident, IncidentDraft, IncidentRecord>({
-    label: 'incident',
+    kind: INCIDENT_KIND,
     table,
-    select: selectIncidents,
     begin: (draft, id) => ({ status: 'open', ...draft, id }),
     settle,
-
-    canBecome: canIncidentBecome,
     problem: (after) => incidentProblem(after),
   });
 }

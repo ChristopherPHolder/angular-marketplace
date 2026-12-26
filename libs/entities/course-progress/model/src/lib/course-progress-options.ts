@@ -1,31 +1,22 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface CourseProgressOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type CourseProgressStatus = 'started' | 'finished' | 'stopped';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const COURSE_PROGRESS_STATUSES: readonly CourseProgressOption<CourseProgressStatus>[] =
-  [
-    { value: 'started', label: 'Under way', tone: 'primary' },
-    { value: 'finished', label: 'Finished', tone: 'success' },
-    { value: 'stopped', label: 'Put aside', tone: 'neutral' },
-  ];
+export const COURSE_PROGRESS_STATUSES = [
+  {
+    value: 'started',
+    label: 'Under way',
+    tone: 'primary',
+    next: ['finished', 'stopped'],
+    isOpen: true,
+  },
+  {
+    value: 'finished',
+    label: 'Finished',
+    tone: 'success',
+    next: [],
+    step: 'Finish',
+  },
+  { value: 'stopped', label: 'Put aside', tone: 'neutral', next: ['started'] },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `courseProgressOption(COURSE_PROGRESS_STATUSES, courseProgress.status)`. */
-export function courseProgressOption<Value extends string>(
-  options: readonly CourseProgressOption<Value>[],
-  value: Value,
-): CourseProgressOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type CourseProgressStatus = ChoiceIn<typeof COURSE_PROGRESS_STATUSES>;

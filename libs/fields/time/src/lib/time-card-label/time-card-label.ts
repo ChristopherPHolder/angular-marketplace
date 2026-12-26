@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { Icon } from '@marketplace/design-system/icon';
-import { ClockPipe } from '../clock-pipe';
+import { ClockPipe } from '@marketplace/fields/shared';
 import { readTime } from '../time';
 
 /** Time on a card, where there is room for a few letters. */

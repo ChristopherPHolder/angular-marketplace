@@ -1,21 +1,16 @@
-import { ApiError } from '@marketplace/core/api/util';
+import { Effect } from 'effect';
+import {
+  ProviderAccount,
+  ProviderRequest,
+  ProviderResponse,
+  SourceError,
+  secondsIn,
+} from '@marketplace/core/sources/util';
 import type {
   DealerFeedRecords,
   DealerFeedResource,
 } from './dealer-feed-records';
 import { parseTable } from './table';
-
-/** How to get there. Replaced in tests, and by a stand-in in the demo. */
-export interface Reach {
-  readonly fetch: typeof globalThis.fetch;
-  readonly key: string;
-  readonly wait: (milliseconds: number) => Promise<void>;
-  readonly now: () => Date;
-}
-
-const ADDRESS = 'https://feed.invalid/export';
-/** Trying more often only makes a busy system busier. */
-const ATTEMPTS = 3;
 
 interface NightlyFile {
   /** Changes with the file. */
@@ -27,93 +22,64 @@ interface NightlyFile {
  * A table with semicolons, one file for each kind of thing. It changes once a night, so we
  * ask whether ours is still the newest and only read it again when it isn’t.
  */
-export class DealerFeedAccount {
+export class DealerFeedAccount extends ProviderAccount {
+  readonly provider = 'dealer feed';
+  protected readonly address = 'https://feed.invalid/export';
   private readonly files = new Map<string, NightlyFile>();
 
-  constructor(
-    private readonly market: string,
-    private readonly reach: Reach,
-  ) {}
+  protected headersOf(key: string, { path }: ProviderRequest) {
+    const file = this.files.get(path);
+    return {
+      Authorization: `Basic ${btoa(`${this.market}:${key}`)}`,
+      ...(file && { 'If-None-Match': file.tag }),
+    };
+  }
+
+  protected reasonIn({ message }: { message?: string }) {
+    return message;
+  }
+
+  protected override isFine(response: ProviderResponse): boolean {
+    return super.isFine(response) || response.status === 304;
+  }
+
+  protected override pauseIn(response: ProviderResponse): number {
+    return secondsIn(response, 30);
+  }
 
   /** Everything of one kind, however many pages that takes. */
-  async all<R extends DealerFeedResource>(
+  all<R extends DealerFeedResource>(
     resource: R,
-  ): Promise<readonly DealerFeedRecords[R][]> {
-    const path = this.path(resource);
-    const response = await this.send('GET', path);
-    const known = this.files.get(path);
-    if (known && response.status === 304)
-      return known.rows as readonly DealerFeedRecords[R][];
-    const rows = parseTable(await response.text());
-    this.files.set(path, { tag: response.headers.get('ETag') ?? '', rows });
-    return rows as unknown as readonly DealerFeedRecords[R][];
+  ): Effect.Effect<readonly DealerFeedRecords[R][], SourceError> {
+    return this.newest(this.path(resource)) as Effect.Effect<
+      readonly DealerFeedRecords[R][],
+      SourceError
+    >;
   }
 
-  async one<R extends DealerFeedResource>(
+  one<R extends DealerFeedResource>(
     resource: R,
     id: string,
-  ): Promise<DealerFeedRecords[R] | undefined> {
-    return (await this.all(resource)).find((row) => row.id === id);
+  ): Effect.Effect<DealerFeedRecords[R] | undefined, SourceError> {
+    return Effect.map(this.all(resource), (all) =>
+      all.find((row) => row.id === id),
+    );
   }
+
+  private readonly newest = Effect.fnUntraced(function* (
+    this: DealerFeedAccount,
+    path: string,
+  ): Effect.fn.Return<readonly unknown[], SourceError> {
+    const response = yield* this.send('GET', path);
+    const known = this.files.get(path);
+    if (known && response.status === 304) return known.rows;
+    const text = yield* this.textOf(response);
+    const rows = parseTable(text);
+    this.files.set(path, { tag: response.headers['etag'] ?? '', rows });
+    return rows;
+  });
 
   private path(resource: DealerFeedResource): string {
     return `/${this.market}/${resource}.csv`;
   }
-
-  /** Waits when they ask for it, and tells what went wrong in our terms. */
-  private async send(
-    method: string,
-    path: string,
-    body?: unknown,
-  ): Promise<Response> {
-    for (let attempt = 1; ; attempt++) {
-      const response = await this.ask(method, path, body);
-      if (response.ok || response.status === 304) return response;
-
-      if (response.status === 429 && attempt < ATTEMPTS) {
-        await this.reach.wait(
-          Number(response.headers.get('Retry-After') ?? 30) * 1000,
-        );
-        continue;
-      }
-      const answer = (await response.json().catch(() => ({}))) as {
-        message?: string;
-      };
-      throw new ApiError(
-        ourStatus(response.status),
-        answer.message ?? 'The dealer feed refused, and didn’t say why',
-      );
-    }
-  }
-
-  private async ask(
-    method: string,
-    path: string,
-    body?: unknown,
-  ): Promise<Response> {
-    const file = this.files.get(path);
-    return this.reachOut(path, {
-      method,
-      headers: {
-        Authorization: `Basic ${btoa(`${this.market}:${this.reach.key}`)}`,
-        ...(file && { 'If-None-Match': file.tag }),
-      },
-      ...(body !== undefined && { body: JSON.stringify(body) }),
-    });
-  }
-
-  private async reachOut(path: string, init: RequestInit): Promise<Response> {
-    try {
-      return await this.reach.fetch(ADDRESS + path, init);
-    } catch {
-      throw new ApiError(0, 'The dealer feed doesn’t answer');
-    }
-  }
-}
-
-/** A wrong key is our problem, and nothing a visitor could solve by signing in. */
-function ourStatus(status: number): number {
-  if (status === 401 || status === 403 || status >= 500) return 502;
-  if (status === 429) return 503;
-  return status === 400 ? 422 : status;
 }

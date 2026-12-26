@@ -1,50 +1,5 @@
 import { wordsOfBlocks } from '@marketplace/core/editor/util';
 import type { MessageTemplate } from './message-template';
-import type { MessageTemplateStatus } from './message-template-options';
-
-/** What to call one, in a list or a page title. */
-export function messageTemplateTitle(messageTemplate: MessageTemplate): string {
-  return messageTemplate.name;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<
-  Record<MessageTemplateStatus, readonly MessageTemplateStatus[]>
-> = {
-  draft: ['review', 'active', 'archived'],
-  review: ['draft', 'active'],
-  active: ['paused'],
-  paused: ['draft', 'active', 'archived'],
-  archived: ['draft'],
-};
-
-const OPEN: readonly MessageTemplateStatus[] = [
-  'draft',
-  'review',
-  'paused',
-  'archived',
-];
-
-export function nextMessageTemplateStatuses({
-  status,
-}: Pick<MessageTemplate, 'status'>): readonly MessageTemplateStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canMessageTemplateBecome(
-  { status }: Pick<MessageTemplate, 'status'>,
-  next: MessageTemplateStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isMessageTemplateOpen({
-  status,
-}: Pick<MessageTemplate, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 /** The words somebody fills in when it is sent, such as `firstName`, each of them once. */
 export function placeholdersIn(

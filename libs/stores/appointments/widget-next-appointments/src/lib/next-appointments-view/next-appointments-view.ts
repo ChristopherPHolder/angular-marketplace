@@ -8,7 +8,6 @@ import {
   Booking,
   BookingStatus,
 } from '@marketplace/entities/booking/model';
-import { BookingTitlePipe } from '@marketplace/entities/booking/ui';
 
 /** What happens now, in words. */
 const NEXT: Readonly<Partial<Record<BookingStatus, string>>> = {
@@ -18,9 +17,9 @@ const NEXT: Readonly<Partial<Record<BookingStatus, string>>> = {
 /** Every state on its way, when it got there, and what happens next. */
 @Component({
   selector: 'stores-next-appointments-view',
-  imports: [BookingTitlePipe, Link, MarketLink, Moments, StatusWay, TextPipe],
+  imports: [Link, MarketLink, Moments, StatusWay, TextPipe],
   template: `<div class="head">
-      <strong>{{ one() | bookingTitle }}</strong>
+      <strong>{{ one().listingName }}</strong>
       <a
         dsLink
         [coreMarketLink]="'stores/appointments/store-appointment/' + one().id"

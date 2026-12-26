@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readResultListOptions } from './result-list-options';
 
 /** What the studio asks about “Result list”. */
-export const resultlistSettings = widgetSettings(readResultListOptions, [
+export const resultListSettings = widgetSettings(readResultListOptions, [
   {
     name: 'whenEmpty',
     label: 'When there is nothing to show',

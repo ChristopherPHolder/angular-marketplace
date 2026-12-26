@@ -1,38 +1,32 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Address,
+  ADDRESS_KIND,
+  AddressDraft,
+} from '@marketplace/entities/address/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { AddressSource } from '@marketplace/entities/address/contract';
-import {
-  Address,
-  AddressDraft,
-  addressTitle,
-  selectAddresses,
-} from '@marketplace/entities/address/model';
-
 import { AddressRecord, makeAddresses } from './make-addresses';
 
 /** Addresses that live in memory. What people change stays until the server stops. */
 export function createDemoAddressSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): AddressSource {
+): DataSource<Address, AddressDraft> {
   const demo = connection.market(market);
 
   const settle = (item: AddressRecord): Address => ({
     ...item,
     userName: demo.nameOf('user', item.userId),
   });
-  const table = demo.table<Address>('address', addressTitle, (start, chance) =>
-    makeAddresses(start, chance).map(settle),
-  );
+  const table = demo.tableOf(ADDRESS_KIND, makeAddresses, settle);
 
   return demoSource<Address, AddressDraft, AddressRecord>({
-    label: 'address',
+    kind: ADDRESS_KIND,
     table,
-    select: selectAddresses,
     begin: (draft, id) => ({ ...draft, id }),
     settle,
   });

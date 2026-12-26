@@ -10,4 +10,16 @@ export const loads: WidgetLoads = {
     import('@marketplace/records/explorer/widget-record-breakdown').then(
       (m) => m.RecordBreakdownWidget,
     ),
+  'explorer/record-progress': () =>
+    import('@marketplace/records/explorer/widget-record-progress').then(
+      (m) => m.RecordProgressWidget,
+    ),
+  'explorer/record-countdown': () =>
+    import('@marketplace/records/explorer/widget-record-countdown').then(
+      (m) => m.RecordCountdownWidget,
+    ),
+  'explorer/record-spotlight': () =>
+    import('@marketplace/records/explorer/widget-record-spotlight').then(
+      (m) => m.RecordSpotlightWidget,
+    ),
 };

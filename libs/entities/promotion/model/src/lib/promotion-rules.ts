@@ -1,48 +1,5 @@
 import { Money, percentageOf } from '@marketplace/toolkit/money';
 import type { Promotion } from './promotion';
-import type { PromotionStatus } from './promotion-options';
-
-/** What to call one, in a list or a page title. */
-export function promotionTitle(promotion: Promotion): string {
-  return promotion.name;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<PromotionStatus, readonly PromotionStatus[]>> = {
-  draft: ['planned', 'active'],
-  planned: ['active', 'ended'],
-  active: ['paused', 'ended'],
-  paused: ['active', 'ended'],
-  ended: [],
-};
-
-const OPEN: readonly PromotionStatus[] = [
-  'draft',
-  'planned',
-  'active',
-  'paused',
-];
-
-export function nextPromotionStatuses({
-  status,
-}: Pick<Promotion, 'status'>): readonly PromotionStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canPromotionBecome(
-  { status }: Pick<Promotion, 'status'>,
-  next: PromotionStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isPromotionOpen({
-  status,
-}: Pick<Promotion, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 /** Where it stands at this moment: a planned one starts by itself, and every one ends. */
 export function currentPromotion(

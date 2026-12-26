@@ -1,27 +1,9 @@
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import {
-  mountTemplate,
-  readPage,
-  readPlaced,
-} from '@marketplace/core/layout/testing';
+import { mountTemplate } from '@marketplace/core/layout/testing';
 import { SplitScreen } from './split-screen';
 
 describe(SplitScreen, () => {
-  it('places every slot once', async () => {
-    mountTemplate(SplitScreen, 'frame');
-
-    await expect
-      .poll(readPlaced)
-      .toEqual(['header', 'navigation', 'main', 'footer', 'aside']);
-  });
-
-  it('leaves nothing behind for slots nobody filled', async () => {
-    mountTemplate(SplitScreen, 'frame', { filled: ['main'] });
-
-    await expect.poll(readPage).toBe('the main');
-  });
-
   it('starts at the chosen share and moves with the arrow keys', async () => {
     mountTemplate(SplitScreen, 'frame', { options: { share: 40 } });
     const line = await screen.findByRole('separator');

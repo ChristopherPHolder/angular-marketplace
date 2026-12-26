@@ -4,10 +4,12 @@ import { Words } from '../words';
 export const community: Words = {
   'An expert answers': 'Responde un experto',
   'An expert answers within two days.': 'Un experto responde en dos días.',
+  'Ask your own': 'Haz la tuya',
   Expert: 'Experto',
-  'More questions': 'Más preguntas',
   'No question has been answered yet':
     'Todavía no se ha respondido ninguna pregunta',
+  'See all groups': 'Ver todos los grupos',
+  'See the profile': 'Ver el perfil',
   'Somebody who does this for a living answers you.':
     'Te responde alguien que se dedica a ello.',
   'Ask, show and argue, in a friendly way.':
@@ -19,13 +21,11 @@ export const community: Words = {
   'Look first whether somebody asked it before.':
     'Mira primero si alguien ya lo ha preguntado.',
   'Nobody has started a thread yet': 'Nadie ha abierto un hilo todavía',
-  'Read along, or say something.': 'Sigue la conversación o di algo.',
   'Start a thread': 'Abrir un hilo',
   Thread: 'Hilo',
   'Find the people who care about the same things.':
     'Encuentra a la gente a la que le interesa lo mismo.',
   Groups: 'Grupos',
-  'More people': 'Más personas',
   'New in the group': 'Novedades del grupo',
   'Nobody has joined yet': 'Todavía no se ha unido nadie',
   'Everyone who said hello.': 'Todos los que han saludado.',

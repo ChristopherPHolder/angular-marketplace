@@ -9,11 +9,12 @@ import {
   makeStateKey,
   signal,
 } from '@angular/core';
-import { MarketStore } from '@marketplace/core/configuration/util';
+import { MarketStore, SentTexts } from '@marketplace/core/configuration/util';
 import {
   TextSource,
   Translation,
 } from '@marketplace/core/localization/contract';
+import { Texts } from '@marketplace/core/localization/util';
 
 /** What people can choose. Named in its own words, so everybody finds theirs. */
 export interface Language {
@@ -39,6 +40,9 @@ export class Languages {
   private readonly document = inject(DOCUMENT);
   private readonly request = inject(REQUEST, { optional: true });
   private readonly transferState = inject(TransferState);
+  private readonly sent = inject(SentTexts);
+  private readonly texts = inject(Texts);
+  private completing?: Promise<void>;
   private readonly loaded = new Map<string, Promise<Translation>>();
   private readonly wanted = signal<string | undefined>(undefined);
 
@@ -72,6 +76,21 @@ export class Languages {
     await this.show(chosen).catch(() => undefined);
   }
 
+  /**
+   * Loads what the server left out of the first page. Without it, what isn't
+   * there is in English, so a failure is worth another try with the next page.
+   */
+  complete(): Promise<void> {
+    if (!this.sent.areSome) return Promise.resolve();
+    const { market, language } = this.market.configuration();
+    return (this.completing ??= this.source
+      .translation({ market, language })
+      .then(({ texts }) => this.texts.add(market, language, texts))
+      .catch(() => {
+        this.completing = undefined;
+      }));
+  }
+
   private async show(language: string): Promise<boolean> {
     const { market } = this.market.configuration();
     this.wanted.set(language);
@@ -101,7 +120,11 @@ export class Languages {
     this.loaded.set(key, loading);
     loading.then(
       (translation) => {
-        if (this.request) this.transferState.set(state, translation);
+        if (!this.request) return;
+        this.transferState.onSerialize(state, () => ({
+          ...translation,
+          texts: this.sent.onlyUsed(translation.texts),
+        }));
       },
       () => this.loaded.delete(key),
     );

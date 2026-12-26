@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+header {
+  position: relative;
+  display: grid;
+  align-items: center;
+  overflow: clip;
+  min-block-size: clamp(9rem, 7rem + 9vw, 15rem);
+  border-radius: var(--radius-card, var(--radius));
+  background: var(--color-surface);
+}
+
+.words {
+  padding: calc(var(--space) * 4) clamp(1rem, 4vw, 3rem);
+}
+.words:not(:only-child) {
+  padding-inline-end: calc(40% + var(--space) * 2);
+}
+
+h1 {
+  margin: 0;
+  font: 700 clamp(1.75rem, 1.2rem + 3vw, 3.5rem) / 1.05 var(--font-heading);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+p {
+  max-inline-size: 45ch;
+  margin: calc(var(--space) * 2) 0 0;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+/* Never higher than the words need. */
+core-media-image {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 40%;
+}

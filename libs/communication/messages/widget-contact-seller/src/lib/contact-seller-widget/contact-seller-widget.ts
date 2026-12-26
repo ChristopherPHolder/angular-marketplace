@@ -14,6 +14,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ContactSellerChat } from '../contact-seller-chat/contact-seller-chat';
 import { ContactSellerForm } from '../contact-seller-form/contact-seller-form';
 import {
@@ -33,6 +34,7 @@ import { ContactSellerPhoneNumber } from '../contact-seller-phone-number/contact
     ContactSellerPhoneNumber,
     EmptyState,
     FormSuccess,
+    LoadingState,
     TextPipe,
   ],
   templateUrl: './contact-seller-widget.html',

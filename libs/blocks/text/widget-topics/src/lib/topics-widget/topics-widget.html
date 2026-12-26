@@ -1,0 +1,22 @@
+<core-widget-frame [heading]="label ? '' : options.title"
+  ><ng-template>
+    @if (design === 'boxes') {
+      <ul>
+        @for (topic of options.topics; track $index) {
+          <li>
+            <h3>{{ topic.title | text }}</h3>
+            <p>{{ topic.text | text }}</p>
+          </li>
+        }
+      </ul>
+    } @else {
+      <ds-accordion single>
+        @for (topic of options.topics; track $index) {
+          <ds-accordion-item [heading]="topic.title | text" [open]="$first">
+            <p>{{ topic.text | text }}</p>
+          </ds-accordion-item>
+        }
+      </ds-accordion>
+    }
+  </ng-template></core-widget-frame
+>

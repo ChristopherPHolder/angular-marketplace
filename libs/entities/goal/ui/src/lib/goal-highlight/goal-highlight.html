@@ -1,14 +1,12 @@
-<div class="highlight">
-  <ds-progress [value]="progress()" [label]="'Reached' | text" />
-  <span class="line muted"
-    >{{
-      '{current} of {target}'
-        | text
-          : {
-              current: (goal().current | number),
-              target: (goal().target | number),
-            }
-    }}
-    {{ goal().measure }}</span
-  >
-</div>
+<ds-progress [value]="progress()" [label]="'Reached' | text" />
+<span class="line muted"
+  >{{
+    '{current} of {target}'
+      | text
+        : {
+            current: (goal().current | number),
+            target: (goal().target | number),
+          }
+  }}
+  {{ goal().measure }}</span
+>

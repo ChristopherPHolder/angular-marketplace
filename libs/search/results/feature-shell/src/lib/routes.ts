@@ -1,17 +1,12 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * What was found.
- * Every market has these pages.
- */
-export const routes: Routes = [
+/** What was found. */
+export const routes = pagesOf({ domain: 'search/results', isAlwaysOn: true }, [
   {
-    path: '',
-    pathMatch: 'full',
+    page: 'own',
+    name: 'results',
     title: 'Results',
-    resolve: { page: pageLayout('search/results/results') },
-    loadComponent: async () =>
+    load: async () =>
       (await import('@marketplace/search/results/feature-results')).ResultsPage,
   },
-];
+]);

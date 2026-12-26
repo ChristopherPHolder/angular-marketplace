@@ -1,12 +1,12 @@
 import { Component, computed, inject, input, output } from '@angular/core';
+import { choiceIn } from '@marketplace/core/kinds/util';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
 import { Badge } from '@marketplace/design-system/badge';
 import { Button } from '@marketplace/design-system/button';
 import {
-  TICKET_PAID_WITH_OPTIONS,
   Ticket,
-  ticketOption,
+  TICKET_PAID_WITH_OPTIONS,
 } from '@marketplace/entities/ticket/model';
 import { canGiveBack } from '@marketplace/venues/box-office/util';
 
@@ -63,7 +63,7 @@ export class SoldList {
         ticket.desk,
         ticket.paidWith &&
           this.texts.text(
-            ticketOption(TICKET_PAID_WITH_OPTIONS, ticket.paidWith).label,
+            choiceIn(TICKET_PAID_WITH_OPTIONS, ticket.paidWith).label,
           ),
       ]
         .filter(Boolean)

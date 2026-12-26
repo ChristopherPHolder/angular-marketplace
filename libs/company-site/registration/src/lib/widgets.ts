@@ -1,7 +1,10 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { loadsOf } from '@marketplace/core/widgets/util';
+import { presets } from './presets';
 
 export const loads: WidgetLoads = {
+  ...loadsOf(presets),
   'home/opening': () =>
     import('@marketplace/company-site/home/widget-opening').then(
       (m) => m.OpeningWidget,
@@ -90,10 +93,6 @@ export const loads: WidgetLoads = {
     import('@marketplace/company-site/applications/widget-new-applicants').then(
       (m) => m.NewApplicantsWidget,
     ),
-  'investors/share-price': () =>
-    import('@marketplace/company-site/investors/widget-share-price').then(
-      (m) => m.SharePriceWidget,
-    ),
   'responsibility/climate-progress': () =>
     import(
       '@marketplace/company-site/responsibility/widget-climate-progress'
@@ -105,14 +104,6 @@ export const loads: WidgetLoads = {
   'pricing/plans': () =>
     import('@marketplace/company-site/pricing/widget-plans').then(
       (m) => m.PlansWidget,
-    ),
-  'customers-stories/story-of-the-week': () =>
-    import(
-      '@marketplace/company-site/customers-stories/widget-story-of-the-week'
-    ).then((m) => m.StoryOfTheWeekWidget),
-  'trust/service-status-now': () =>
-    import('@marketplace/company-site/trust/widget-service-status-now').then(
-      (m) => m.ServiceStatusNowWidget,
     ),
   'contact/ways-to-reach-us': () =>
     import('@marketplace/company-site/contact/widget-ways-to-reach-us').then(

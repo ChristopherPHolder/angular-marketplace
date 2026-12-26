@@ -1,11 +1,9 @@
-<div class="highlight">
-  <span class="line">
-    <strong class="figure">{{ segment().size | number }}</strong>
-    @if (growth(); as more) {
-      <span class="muted">{{
-        '{count} in a month'
-          | text: { count: (more | number: { signDisplay: 'always' }) }
-      }}</span>
-    }
-  </span>
-</div>
+<span class="line">
+  <strong class="figure">{{ segment().size | number }}</strong>
+  @if (growth(); as more) {
+    <span class="muted">{{
+      '{count} in a month'
+        | text: { count: (more | number: { signDisplay: 'always' }) }
+    }}</span>
+  }
+</span>

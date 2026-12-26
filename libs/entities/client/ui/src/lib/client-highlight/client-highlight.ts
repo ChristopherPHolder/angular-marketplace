@@ -4,12 +4,11 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Meter } from '@marketplace/design-system/meter';
 import { Client, needsLargerPackage } from '@marketplace/entities/client/model';
 
-/** What people look for in a client. Every larger view has it in it. */
+/** What people look for in a client. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-client-highlight',
   imports: [Icon, Meter, NumberPipe, TextPipe],
   templateUrl: './client-highlight.html',
-  styleUrl: './client-highlight.scss',
 })
 export class ClientHighlight {
   readonly client = input.required<Client>();

@@ -1,26 +1,22 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Shift,
+  SHIFT_KIND,
+  ShiftDraft,
+  shiftProblem,
+} from '@marketplace/entities/shift/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { ShiftSource } from '@marketplace/entities/shift/contract';
-import {
-  Shift,
-  ShiftDraft,
-  canShiftBecome,
-  shiftTitle,
-  selectShifts,
-  shiftProblem,
-} from '@marketplace/entities/shift/model';
-
 import { ShiftRecord, makeShifts } from './make-shifts';
 
 /** Shifts that live in memory. What people change stays until the server stops. */
 export function createDemoShiftSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): ShiftSource {
+): DataSource<Shift, ShiftDraft> {
   const demo = connection.market(market);
 
   const settle = (item: ShiftRecord): Shift => ({
@@ -28,18 +24,13 @@ export function createDemoShiftSource(
     userName: item.userId ? demo.nameOf('user', item.userId) : undefined,
     storeName: item.storeId ? demo.nameOf('store', item.storeId) : undefined,
   });
-  const table = demo.table<Shift>('shift', shiftTitle, (start, chance) =>
-    makeShifts(start, chance).map(settle),
-  );
+  const table = demo.tableOf(SHIFT_KIND, makeShifts, settle);
 
   return demoSource<Shift, ShiftDraft, ShiftRecord>({
-    label: 'shift',
+    kind: SHIFT_KIND,
     table,
-    select: selectShifts,
     begin: (draft, id) => ({ status: 'open', ...draft, id }),
     settle,
-
-    canBecome: canShiftBecome,
     problem: (after) => shiftProblem(after, table.all()),
   });
 }

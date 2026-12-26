@@ -1,40 +1,43 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface TrainingOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type TrainingStatus = 'open' | 'booked' | 'passed';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const TRAINING_STATUSES: readonly TrainingOption<TrainingStatus>[] = [
-  { value: 'open', label: 'To do', tone: 'warning' },
-  { value: 'booked', label: 'Booked', tone: 'primary' },
-  { value: 'passed', label: 'Passed', tone: 'success' },
-];
+export const TRAINING_STATUSES = [
+  {
+    value: 'open',
+    label: 'To do',
+    tone: 'warning',
+    next: ['booked', 'passed'],
+    isOpen: true,
+    step: 'Open again',
+  },
+  {
+    value: 'booked',
+    label: 'Booked',
+    tone: 'primary',
+    next: ['passed', 'open'],
+    isOpen: true,
+    step: 'Book it',
+  },
+  {
+    value: 'passed',
+    label: 'Passed',
+    tone: 'success',
+    next: ['open'],
+    step: 'Mark as passed',
+  },
+] as const satisfies readonly KindStatus[];
 
-export type TrainingTopic = 'safety' | 'sales' | 'driving' | 'law';
+export type TrainingStatus = ChoiceIn<typeof TRAINING_STATUSES>;
 
-export const TRAINING_TOPIC_OPTIONS: readonly TrainingOption<TrainingTopic>[] =
-  [
-    { value: 'safety', label: 'Safety', tone: 'warning' },
-    { value: 'sales', label: 'Sales', tone: 'primary' },
-    { value: 'driving', label: 'Driving', tone: 'neutral' },
-    { value: 'law', label: 'Rules and law', tone: 'neutral' },
-  ];
+export const TRAINING_TOPIC_OPTIONS = [
+  { value: 'safety', label: 'Safety', tone: 'warning' },
+  { value: 'sales', label: 'Sales', tone: 'primary' },
+  { value: 'driving', label: 'Driving', tone: 'neutral' },
+  { value: 'law', label: 'Rules and law', tone: 'neutral' },
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `trainingOption(TRAINING_STATUSES, training.status)`. */
-export function trainingOption<Value extends string>(
-  options: readonly TrainingOption<Value>[],
-  value: Value,
-): TrainingOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type TrainingTopic = ChoiceIn<typeof TRAINING_TOPIC_OPTIONS>;

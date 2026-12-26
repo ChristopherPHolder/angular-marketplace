@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readMoreFromThisSellerOptions } from './more-from-this-seller-options';
 
 /** What the studio asks about “More from this seller”. */
-export const morefromthissellerSettings = widgetSettings(
+export const moreFromThisSellerSettings = widgetSettings(
   readMoreFromThisSellerOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

@@ -23,6 +23,7 @@ import {
   FilterValues,
   SearchQuery,
   SearchResult,
+  SearchView,
   fromSearchParams,
   otherParams,
   pageCount,
@@ -32,8 +33,12 @@ import {
 export interface SearchOptions {
   /** Where to ask, such as `sellers/demo:4/listings`. Everything the market has otherwise. */
   readonly path?: string;
-  /** What is always asked for, such as a lower price than before. Not in the address. */
-  readonly always?: FilterValues;
+  /**
+   * What is always asked for, such as a lower price than before. Not in the
+   * address. A function where it changes while the page stays, such as the
+   * category somebody is in.
+   */
+  readonly always?: FilterValues | (() => FilterValues);
 }
 
 /** What was found, and by which search. */
@@ -96,7 +101,7 @@ class LastSearches extends Remembered<Found<unknown>> {
  * works. Changing it means navigating, and the results follow.
  */
 @Service({ autoProvided: false })
-export class SearchStore<T = unknown> {
+export class SearchStore<T = unknown> implements SearchView<T> {
   private readonly router = inject(Router);
   private readonly api = inject(ApiClient);
   private readonly options = inject(SEARCH_OPTIONS);
@@ -117,42 +122,56 @@ export class SearchStore<T = unknown> {
     fromSearchParams(Object.fromEntries(new URLSearchParams(this.key()))),
   );
 
+  private readonly always = computed(() => {
+    const { always = EMPTY_QUERY.filters } = this.options;
+    return new URLSearchParams(
+      toSearchParams({
+        ...EMPTY_QUERY,
+        filters: typeof always === 'function' ? always() : always,
+      }),
+    ).toString();
+  });
+  /** Everything that is asked for. Searches that differ in what is always asked are different ones. */
+  private readonly name = computed(
+    () => `${this.path}?${this.key()}&${this.always()}`,
+  );
+
   private readonly found = resource({
-    id: `search:${this.path}?${this.key()}`,
-    params: this.query,
-    loader: async ({ params: query }): Promise<Found<T>> => ({
+    id: `search:${this.name()}`,
+    params: () => ({ query: this.query(), always: this.always() }),
+    loader: async ({ params: { query, always } }): Promise<Found<T>> => ({
       query,
-      result: await this.api.get<SearchResult<T>>(
-        this.path,
-        toSearchParams({
-          ...query,
-          filters: { ...query.filters, ...this.options.always },
-        }),
-      ),
+      result: await this.api.get<SearchResult<T>>(this.path, {
+        ...toSearchParams(query),
+        ...Object.fromEntries(new URLSearchParams(always)),
+      }),
     }),
   });
 
   constructor() {
     const last = inject(LastSearches);
-    const nameOf = (key: string) => `${this.path}?${key}`;
     startWith(
       this.found as ResourceRef<Found<T> | undefined>,
-      last.get(nameOf(this.key())) as Found<T> | undefined,
+      last.get(this.name()) as Found<T> | undefined,
     );
     effect(() => {
       if (!this.found.hasValue() || this.found.isLoading()) return;
-      last.add(nameOf(untracked(this.key)), this.found.value());
+      last.add(untracked(this.name), this.found.value());
     });
   }
 
-  /** Stays while the next one loads, so the page doesn't jump. */
+  /** Stays while the next one loads, so the page doesn't jump. Not in another category: those would be the wrong ones. */
   readonly result = linkedSignal<
-    SearchResult<T> | undefined,
+    { readonly result?: SearchResult<T>; readonly always: string },
     SearchResult<T> | undefined
   >({
-    source: () =>
-      this.found.hasValue() ? this.found.value().result : undefined,
-    computation: (result, previous) => result ?? previous?.value,
+    source: () => ({
+      result: this.found.hasValue() ? this.found.value().result : undefined,
+      always: this.always(),
+    }),
+    computation: ({ result, always }, previous) =>
+      result ??
+      (previous?.source.always === always ? previous.value : undefined),
   }).asReadonly();
   /**
    * For lists that grow: what `showMore()` found, below what was there. Starts
@@ -207,6 +226,10 @@ export class SearchStore<T = unknown> {
   /** Keeps the words, forgets the filters. */
   clearFilters(): Promise<boolean> {
     return this.filter(EMPTY_QUERY.filters);
+  }
+
+  startOver(): Promise<boolean> {
+    return this.change({ text: '', filters: EMPTY_QUERY.filters });
   }
 
   reload(): void {

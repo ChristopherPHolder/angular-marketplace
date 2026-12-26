@@ -19,3 +19,18 @@ p {
 select {
   flex: 0 1 14rem;
 }
+
+/* The search has a row of its own. How many there are and their order share one. */
+@media (width < 48rem) {
+  :host {
+    gap: calc(var(--space) * 2) calc(var(--space) * 3);
+  }
+
+  ds-search-field {
+    flex-basis: 100%;
+  }
+
+  p {
+    flex: 1;
+  }
+}

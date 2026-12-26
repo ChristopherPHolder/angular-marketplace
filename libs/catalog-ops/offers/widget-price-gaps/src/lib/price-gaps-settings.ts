@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPriceGapsOptions } from './price-gaps-options';
 
 /** What the studio asks about “Price gaps”. */
-export const pricegapsSettings = widgetSettings(readPriceGapsOptions, [
+export const priceGapsSettings = widgetSettings(readPriceGapsOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'ours',

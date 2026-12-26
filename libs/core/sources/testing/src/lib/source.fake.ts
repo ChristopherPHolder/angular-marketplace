@@ -1,4 +1,8 @@
-import { formatSourceId } from '@marketplace/core/sources/util';
+import { Effect } from 'effect';
+import {
+  SourceUnavailable,
+  formatSourceId,
+} from '@marketplace/core/sources/util';
 
 export interface Thing {
   readonly id: string;
@@ -25,13 +29,21 @@ export class SourceFake {
     this.state = 'silent';
   }
 
-  async load(ids: readonly string[]): Promise<readonly Thing[]> {
-    if (this.state === 'broken') throw new Error(`${this.source} is down`);
-    if (this.state === 'silent') return new Promise(() => undefined);
-    return ids.flatMap((id) => {
-      const name = this.names[id];
-      const { source } = this;
-      return name ? [{ id: formatSourceId({ source, id }), name }] : [];
+  load(
+    ids: readonly string[],
+  ): Effect.Effect<readonly Thing[], SourceUnavailable> {
+    return Effect.suspend(() => {
+      const { source, state } = this;
+      if (state === 'broken') {
+        return new SourceUnavailable({ message: `${source} is down` });
+      }
+      if (state === 'silent') return Effect.never;
+      return Effect.succeed(
+        ids.flatMap((id) => {
+          const name = this.names[id];
+          return name ? [{ id: formatSourceId({ source, id }), name }] : [];
+        }),
+      );
     });
   }
 

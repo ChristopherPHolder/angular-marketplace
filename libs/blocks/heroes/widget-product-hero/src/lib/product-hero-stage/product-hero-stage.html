@@ -26,13 +26,13 @@
         [attr.data-place]="placeOf($index)"
         [attr.inert]="$index === at() ? null : ''"
         [coreMarketLink]="'listing/details/' + listing.id"
-        [attr.aria-label]="listing | listingTitle"
+        [attr.aria-label]="listing.title"
       >
         @if (listing.pictures[0]; as picture) {
           <core-media-image
             bare
             [interactionSharedPicture]="
-              $index === at() ? listing.id : undefined
+              $index === at() ? 'listing/' + listing.id : undefined
             "
             [picture]="picture"
             [priority]="$first"
@@ -62,7 +62,7 @@
         animate.enter="rises"
         [coreMarketLink]="'listing/details/' + listing.id"
       >
-        <strong>{{ listing | listingTitle }}</strong>
+        <strong>{{ listing.title }}</strong>
         <span>{{ listing.price | money }}</span>
       </a>
     }
@@ -75,7 +75,7 @@
         <button
           type="button"
           class="pick"
-          [attr.aria-label]="listing | listingTitle"
+          [attr.aria-label]="listing.title"
           [attr.aria-pressed]="$index === at()"
           [style.--own]="colorOf(listing)"
           (click)="at.set($index)"

@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { ListRequest } from '@marketplace/core/api/util';
 import { demoSource } from './demo-source';
 import { DemoTable } from './demo-table';
@@ -9,47 +11,103 @@ interface Shelf {
 }
 
 describe(demoSource, () => {
-  it('says why something can’t be like this, and leaves it as it was', async () => {
-    const shelves = setup();
-    const { id } = await shelves.create({ boxes: 2 });
+  it.effect(
+    'finds them in the order asked for, and leaves out what is missing',
+    () =>
+      Effect.gen(function* () {
+        const shelves = setup();
+        yield* shelves.create({ boxes: 1 });
+        yield* shelves.create({ boxes: 2 });
 
-    await expect(shelves.change(id, { boxes: -1 })).rejects.toMatchObject({
-      status: 409,
-      message: 'Nothing is less than empty',
-    });
-    await expect(shelves.create({ boxes: -1 })).rejects.toMatchObject({
-      status: 409,
-    });
+        const found = yield* shelves.find(['demo:2', '1', 'demo:9999']);
 
-    expect(await shelves.list()).toMatchObject({
-      total: 1,
-      items: [{ boxes: 2 }],
-    });
-  });
+        expect(found.map(({ id }) => id)).toEqual(['demo:2', 'demo:1']);
+      }),
+  );
 
-  it('knows what it was like before', async () => {
-    const shelves = setup();
-    const { id } = await shelves.create({ boxes: 2 });
+  it.effect('forgets what was removed', () =>
+    Effect.gen(function* () {
+      const shelves = setup();
+      const { id } = yield* shelves.create({ boxes: 2 });
 
-    await shelves.change(id, { status: 'full' });
+      yield* shelves.remove(id);
 
-    await expect(shelves.change(id, { boxes: 3 })).rejects.toMatchObject({
-      message: 'Nothing fits in a full shelf',
-    });
-  });
+      expect(yield* Effect.flip(shelves.remove(id))).toMatchObject({
+        _tag: 'NotFound',
+      });
+    }),
+  );
+
+  it.effect('refuses a step that makes no sense', () =>
+    Effect.gen(function* () {
+      const shelves = setup();
+      const { id } = yield* shelves.create({ status: 'full' });
+
+      expect(
+        yield* Effect.flip(shelves.change(id, { status: 'open' })),
+      ).toMatchObject({
+        _tag: 'Conflict',
+        message: "This shelf is full and can't become open",
+      });
+    }),
+  );
+
+  it.effect(
+    'says why something can’t be like this, and leaves it as it was',
+    () =>
+      Effect.gen(function* () {
+        const shelves = setup();
+        const { id } = yield* shelves.create({ boxes: 2 });
+
+        expect(
+          yield* Effect.flip(shelves.change(id, { boxes: -1 })),
+        ).toMatchObject({
+          _tag: 'Conflict',
+          message: 'Nothing is less than empty',
+        });
+        expect(yield* Effect.flip(shelves.create({ boxes: -1 }))).toMatchObject(
+          {
+            _tag: 'Conflict',
+          },
+        );
+
+        expect(yield* shelves.list()).toMatchObject({
+          total: 1,
+          items: [{ boxes: 2 }],
+        });
+      }),
+  );
+
+  it.effect('knows what it was like before', () =>
+    Effect.gen(function* () {
+      const shelves = setup();
+      const { id } = yield* shelves.create({ boxes: 2 });
+
+      yield* shelves.change(id, { status: 'full' });
+
+      expect(
+        yield* Effect.flip(shelves.change(id, { boxes: 3 })),
+      ).toMatchObject({
+        message: 'Nothing fits in a full shelf',
+      });
+    }),
+  );
 });
 
 function setup() {
   const table = new DemoTable<Shelf>([]);
   return demoSource<Shelf, Partial<Shelf>, Shelf>({
-    label: 'shelf',
+    kind: {
+      label: 'Shelf',
+      canBecome: ({ status }, next) => status === next || next === 'full',
+      select: (items, { page = 1, pageSize = 24 }: ListRequest = {}) => ({
+        items,
+        total: items.length,
+        page,
+        pageSize,
+      }),
+    },
     table,
-    select: (items, { page = 1, pageSize = 24 }: ListRequest = {}) => ({
-      items,
-      total: items.length,
-      page,
-      pageSize,
-    }),
     begin: (draft, id) => ({ status: 'open', boxes: 0, ...draft, id }),
     settle: (item) => item,
     problem: (after, before) => {

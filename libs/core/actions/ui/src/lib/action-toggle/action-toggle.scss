@@ -1,0 +1,61 @@
+:host {
+  display: block;
+}
+
+button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  color: var(--color-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--motion),
+    color var(--motion),
+    scale var(--motion) var(--ease-out);
+
+  /* As large as a thumb. */
+  &::before {
+    position: absolute;
+    inset: -5px;
+    border-radius: inherit;
+    content: '';
+  }
+
+  &:active {
+    scale: 0.88;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--color-primary);
+  }
+
+  &.pressed[aria-pressed='true'] ds-icon {
+    animation: jump calc(var(--motion) * 2.5) var(--ease-spring);
+  }
+}
+
+@media (hover: hover) {
+  button:hover {
+    background: var(--color-surface);
+    scale: 1.08;
+  }
+}
+
+@keyframes jump {
+  from {
+    scale: 0.4;
+  }
+}

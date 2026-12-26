@@ -2,8 +2,15 @@ import type { Listing } from '@marketplace/entities/listing/model';
 
 /** What people ask before they buy, by how it is sold. In English, for the `text` pipe. */
 export function quickQuestions(
-  listing: Pick<Listing, 'saleMode'> | undefined,
+  listing: Pick<Listing, 'saleMode' | 'per'> | undefined,
 ): readonly string[] {
+  if (listing?.per === 'hour') {
+    return [
+      'How soon could you begin?',
+      'What would it cost, roughly?',
+      'Do you bring the material?',
+    ];
+  }
   switch (listing?.saleMode) {
     case 'auction':
       return [

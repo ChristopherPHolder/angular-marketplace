@@ -8,8 +8,6 @@ export const blocks: AreaBlocks = {
       label: 'Balance',
       area: 'earnings',
       about: 'What a seller has in their account.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'earnings/payouts',
@@ -17,15 +15,12 @@ export const blocks: AreaBlocks = {
       area: 'earnings',
       about: 'Money on its way to the bank.',
       uses: ['earnings/balance'],
-      isAlwaysOn: false,
     },
     {
       name: 'earnings/fees',
       label: 'Fees',
       area: 'earnings',
       about: 'What selling here costs.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'earnings/statements',
@@ -33,7 +28,6 @@ export const blocks: AreaBlocks = {
       area: 'earnings',
       about: 'What the bookkeeper needs.',
       uses: ['earnings/balance'],
-      isAlwaysOn: false,
     },
     {
       name: 'earnings/tax-reports',
@@ -41,7 +35,6 @@ export const blocks: AreaBlocks = {
       area: 'earnings',
       about: 'What the tax office needs.',
       uses: ['earnings/statements'],
-      isAlwaysOn: false,
     },
     {
       name: 'earnings/seller-credit',
@@ -49,7 +42,6 @@ export const blocks: AreaBlocks = {
       area: 'earnings',
       about: 'Money before the sale.',
       uses: ['earnings/balance'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -59,7 +51,6 @@ export const blocks: AreaBlocks = {
       module: 'earnings/balance',
       path: 'earnings/balance',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'earnings/balance/transactions',
@@ -67,7 +58,6 @@ export const blocks: AreaBlocks = {
       module: 'earnings/balance',
       path: 'earnings/balance/transactions',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'earnings/payouts/payouts',
@@ -75,7 +65,6 @@ export const blocks: AreaBlocks = {
       module: 'earnings/payouts',
       path: 'earnings/payouts',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'earnings/payouts/payout',
@@ -84,7 +73,6 @@ export const blocks: AreaBlocks = {
       path: 'earnings/payouts/payout',
       about: 'payouts',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'earnings/payouts/payout-account',
@@ -92,7 +80,6 @@ export const blocks: AreaBlocks = {
       module: 'earnings/payouts',
       path: 'earnings/payouts/payout-account',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'earnings/fees/fees',
@@ -100,7 +87,6 @@ export const blocks: AreaBlocks = {
       module: 'earnings/fees',
       path: 'earnings/fees',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'earnings/fees/fee-calculator',
@@ -108,7 +94,6 @@ export const blocks: AreaBlocks = {
       module: 'earnings/fees',
       path: 'earnings/fees/fee-calculator',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'earnings/statements/statements',
@@ -116,7 +101,6 @@ export const blocks: AreaBlocks = {
       module: 'earnings/statements',
       path: 'earnings/statements',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'earnings/statements/statement',
@@ -125,7 +109,6 @@ export const blocks: AreaBlocks = {
       path: 'earnings/statements/statement',
       about: 'invoices',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'earnings/tax-reports/tax-reports',
@@ -133,7 +116,6 @@ export const blocks: AreaBlocks = {
       module: 'earnings/tax-reports',
       path: 'earnings/tax-reports',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'earnings/tax-reports/tax-details',
@@ -141,7 +123,6 @@ export const blocks: AreaBlocks = {
       module: 'earnings/tax-reports',
       path: 'earnings/tax-reports/tax-details',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'earnings/seller-credit/seller-credit',
@@ -149,7 +130,6 @@ export const blocks: AreaBlocks = {
       module: 'earnings/seller-credit',
       path: 'earnings/seller-credit',
       kind: 'workspace',
-      isForStaff: false,
     },
     {
       name: 'earnings/seller-credit/credit-application',
@@ -157,7 +137,6 @@ export const blocks: AreaBlocks = {
       module: 'earnings/seller-credit',
       path: 'earnings/seller-credit/credit-application',
       kind: 'workspace',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -165,30 +144,36 @@ export const blocks: AreaBlocks = {
       name: 'earnings/balance/balance-card',
       label: 'Balance card',
       module: 'earnings/balance',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'earnings/payouts/next-payout',
       label: 'Next payout',
       module: 'earnings/payouts',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'earnings/fees/fee-estimate',
       label: 'Fee estimate',
       module: 'earnings/fees',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'earnings/seller-credit/credit-offer',
       label: 'Credit offer',
       module: 'earnings/seller-credit',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/notices/notice',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'earnings/balance/balance-card': () =>
+      import('@marketplace/earnings/balance/widget-balance-card').then(
+        (m) => m.balanceCardSettings,
+      ),
+    'earnings/payouts/next-payout': () =>
+      import('@marketplace/earnings/payouts/widget-next-payout').then(
+        (m) => m.nextPayoutSettings,
+      ),
+    'earnings/fees/fee-estimate': () =>
+      import('@marketplace/earnings/fees/widget-fee-estimate').then(
+        (m) => m.feeEstimateSettings,
+      ),
+  },
 };

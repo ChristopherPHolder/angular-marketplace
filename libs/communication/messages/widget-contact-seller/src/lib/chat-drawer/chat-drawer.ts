@@ -1,6 +1,5 @@
 import {
   Component,
-  InjectionToken,
   computed,
   effect,
   inject,
@@ -10,10 +9,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationStart, Router } from '@angular/router';
-import {
-  ChatSubject,
-  injectChat,
-} from '@marketplace/communication/messages/data-access';
+import { injectChat } from '@marketplace/communication/messages/data-access';
 import {
   MessageComposer,
   MessageThread,
@@ -31,21 +27,13 @@ import { Drawer } from '@marketplace/design-system/drawer';
 import { Icon } from '@marketplace/design-system/icon';
 import { Image } from '@marketplace/design-system/image';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { Offer } from '@marketplace/entities/offer/model';
 import { Money } from '@marketplace/toolkit/money';
 import { filter } from 'rxjs';
+import { CHAT_TO_OPEN } from '../chat-to-open';
 
 /** Until it has slid out of sight. */
 const SLIDES_OUT = 300;
-
-export interface ChatToOpen {
-  readonly subject: ChatSubject;
-  /** Said as soon as we know whether there is a conversation already. */
-  readonly text?: string;
-}
-
-export const CHAT_TO_OPEN = new InjectionToken<ChatToOpen>('ChatToOpen');
 
 /** A conversation over the page it is about, so nobody loses their place. */
 @Component({
@@ -56,7 +44,6 @@ export const CHAT_TO_OPEN = new InjectionToken<ChatToOpen>('ChatToOpen');
     ErrorMessage,
     Icon,
     Image,
-    ListingTitlePipe,
     LoadingState,
     MarketLink,
     MessageComposer,

@@ -28,7 +28,7 @@ export const denseMarketplace: Preset = {
             section('stack', ['discovery/categories/category-grid']),
             section('stack', [PICKED_FOR_YOU]),
             section('stack', ['blocks/listings/listing-grid']),
-            section('columns', [
+            section('stack', [
               'discovery/trends/trending-now',
               'discovery/landing/market-highlights',
             ]),
@@ -111,7 +111,7 @@ export const denseMarketplace: Preset = {
       'applying-filters': 'at-once',
       'moving-a-carousel': 'arrows',
       'appearing-on-screen': 'nothing',
-      'changing-page': 'nothing',
+      'changing-page': 'picture-grows-into-the-next-page',
       searching: 'as-you-type',
       scrolling: 'normal',
       waiting: 'skeleton',

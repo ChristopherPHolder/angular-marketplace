@@ -6,7 +6,7 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Icon } from '@marketplace/design-system/icon';
 import { Turns } from '@marketplace/design-system/turns';
-import { listingTitle } from '@marketplace/entities/listing/model';
+import { LISTING_KIND } from '@marketplace/entities/listing/model';
 import { ShownSlide } from '../shown-slide';
 import {
   SliderHeroOptions,
@@ -54,7 +54,7 @@ export class SliderHeroWidget {
         }))
       : this.listings().map((listing) => ({
           id: listing.id,
-          title: listingTitle(listing),
+          title: LISTING_KIND.titleOf(listing),
           text: '',
           price: listing.price,
           link: 'listing/details/' + listing.id,

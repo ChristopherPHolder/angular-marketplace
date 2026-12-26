@@ -145,7 +145,7 @@ describe(ListingTypePage, () => {
     TestBed.inject(FieldRegistryFake).setFields({
       'size/settings': SizeSettingsFake,
     });
-    TestBed.inject(ListingRepositoryFake).setListings(
+    TestBed.inject(ListingRepositoryFake).set(
       listingMother.list(2, { type: 'sneaker', attributes: { size: '41' } }),
     );
     TestBed.createComponent(ListingTypePage).componentRef.setInput(

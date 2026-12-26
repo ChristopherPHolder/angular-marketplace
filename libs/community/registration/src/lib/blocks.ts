@@ -9,7 +9,6 @@ export const blocks: AreaBlocks = {
       area: 'community',
       about: 'Talking about what people like.',
       uses: ['community/members'],
-      isAlwaysOn: false,
     },
     {
       name: 'community/groups',
@@ -17,7 +16,6 @@ export const blocks: AreaBlocks = {
       area: 'community',
       about: 'People who share something.',
       uses: ['community/members'],
-      isAlwaysOn: false,
     },
     {
       name: 'community/stories',
@@ -25,15 +23,12 @@ export const blocks: AreaBlocks = {
       area: 'community',
       about: 'What people made of what they bought.',
       uses: ['community/members'],
-      isAlwaysOn: false,
     },
     {
       name: 'community/members',
       label: 'Members',
       area: 'community',
       about: 'The people of a market.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'community/experts',
@@ -41,7 +36,6 @@ export const blocks: AreaBlocks = {
       area: 'community',
       about: 'People who really know.',
       uses: ['community/members'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -51,7 +45,6 @@ export const blocks: AreaBlocks = {
       module: 'community/forums',
       path: 'community/forums',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'community/forums/thread',
@@ -60,7 +53,6 @@ export const blocks: AreaBlocks = {
       path: 'community/forums/thread',
       about: 'conversations',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'community/forums/start-a-thread',
@@ -68,7 +60,6 @@ export const blocks: AreaBlocks = {
       module: 'community/forums',
       path: 'community/forums/start-a-thread',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'community/groups/groups',
@@ -76,7 +67,6 @@ export const blocks: AreaBlocks = {
       module: 'community/groups',
       path: 'community/groups',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'community/groups/group',
@@ -85,7 +75,6 @@ export const blocks: AreaBlocks = {
       path: 'community/groups/group',
       about: 'users',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'community/stories/stories',
@@ -93,7 +82,6 @@ export const blocks: AreaBlocks = {
       module: 'community/stories',
       path: 'community/stories',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'community/stories/story',
@@ -102,7 +90,6 @@ export const blocks: AreaBlocks = {
       path: 'community/stories/story',
       about: 'guides',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'community/stories/write-a-story',
@@ -110,7 +97,6 @@ export const blocks: AreaBlocks = {
       module: 'community/stories',
       path: 'community/stories/write-a-story',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'community/members/member',
@@ -119,7 +105,6 @@ export const blocks: AreaBlocks = {
       path: 'community/members',
       about: 'users',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'community/members/member-directory',
@@ -127,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'community/members',
       path: 'community/members/member-directory',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'community/experts/ask-an-expert',
@@ -135,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'community/experts',
       path: 'community/experts',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'community/experts/expert',
@@ -144,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'community/experts/expert',
       about: 'questions',
       kind: 'details',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -152,38 +134,37 @@ export const blocks: AreaBlocks = {
       name: 'community/forums/latest-threads',
       label: 'Latest threads',
       module: 'community/forums',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'community/groups/group-card',
       label: 'Group card',
       module: 'community/groups',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'community/stories/story-strip',
       label: 'Story strip',
       module: 'community/stories',
       designs: ['circles', 'cards'],
-      isForStaff: false,
     },
     {
       name: 'community/members/member-card',
       label: 'Member card',
       module: 'community/members',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'community/experts/expert-answer',
       label: 'Expert answer',
       module: 'community/experts',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'community/stories/story-strip': () =>
+      import('@marketplace/community/stories/widget-story-strip').then(
+        (m) => m.storyStripSettings,
+      ),
+  },
 };

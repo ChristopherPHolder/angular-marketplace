@@ -18,9 +18,10 @@
       @let found = list.value();
       @if (found.items.length) {
         <core-arrangement small [label]="'Categories' | text">
-          <entity-category-tile
+          <core-kind-tile
+            [kind]="categoryKind"
             *coreEach="let category of found.items"
-            [category]="category"
+            [one]="category"
             [link]="'discovery/categories/category/' + category.id"
           />
         </core-arrangement>

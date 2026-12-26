@@ -13,6 +13,7 @@ import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { Actions } from '@marketplace/core/actions/util';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindInspector, KindLabel, KindTile } from '@marketplace/core/kinds/ui';
 import {
   Arrangement,
   Each,
@@ -28,15 +29,9 @@ import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   Conversation,
+  CONVERSATION_KIND,
   ConversationStatus,
-  conversationTitle,
 } from '@marketplace/entities/conversation/model';
-import {
-  ConversationInspector,
-  ConversationLabel,
-  ConversationTile,
-  ConversationTitlePipe,
-} from '@marketplace/entities/conversation/ui';
 import { Offer } from '@marketplace/entities/offer/model';
 import { Money } from '@marketplace/toolkit/money';
 import { ConversationPageFacts } from '../conversation-page-facts/conversation-page-facts';
@@ -48,16 +43,15 @@ import { ConversationPageFacts } from '../conversation-page-facts/conversation-p
     ActionsMenu,
     Alert,
     Arrangement,
-    ConversationInspector,
-    ConversationLabel,
     ConversationPageFacts,
-    MessageComposer,
-    MessageThread,
-    ConversationTile,
-    ConversationTitlePipe,
     Each,
+    KindInspector,
+    KindLabel,
+    KindTile,
     LoadFailure,
     LoadingState,
+    MessageComposer,
+    MessageThread,
     NextSteps,
     PageLayout,
     RecordHeading,
@@ -89,6 +83,7 @@ import { ConversationPageFacts } from '../conversation-page-facts/conversation-p
   `,
 })
 export class ConversationPage {
+  protected readonly conversationKind = CONVERSATION_KIND;
   private readonly store = inject(MessagesStore);
   private readonly actions = inject(Actions);
 
@@ -120,7 +115,9 @@ export class ConversationPage {
         ? this.conversation.value()
         : undefined;
       return {
-        title: conversation ? conversationTitle(conversation) : 'Conversation',
+        title: conversation
+          ? CONVERSATION_KIND.titleOf(conversation)
+          : 'Conversation',
         description: 'Keep it here, and we can help if something goes wrong.',
         isPrivate: true,
       };

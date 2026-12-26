@@ -7,6 +7,7 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { MovingList } from '@marketplace/core/motion/ui';
 import { Swiper, SwiperSlide } from '@marketplace/design-system/swiper';
 import { Each } from '../each/each';
 
@@ -18,7 +19,7 @@ import { Each } from '../each/each';
  * - `mosaic`: tiles of different sizes, the first one large
  * - `masonry`: columns without gaps, for pictures of every shape
  * - `wall`: edge to edge
- * - `rows`: below each other, with a line between them
+ * - `rows`: below each other, for rows that draw the line below them
  * - `carousel`: on to the side, a few at a time
  */
 export type ArrangementName =
@@ -42,7 +43,7 @@ export type ArrangementName =
  */
 @Component({
   selector: 'core-arrangement',
-  imports: [NgTemplateOutlet, Swiper, SwiperSlide, TextPipe],
+  imports: [MovingList, NgTemplateOutlet, Swiper, SwiperSlide, TextPipe],
   templateUrl: './arrangement.html',
   styleUrl: './arrangement.scss',
 })

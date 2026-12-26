@@ -7,12 +7,12 @@ import {
   numberAttribute,
   signal,
 } from '@angular/core';
+import { Interactions } from '@marketplace/core/interactions/util';
 import {
   Arrangement,
   ArrangementName,
   Each,
 } from '@marketplace/core/layout/ui';
-import { Interactions } from '@marketplace/core/interactions/util';
 import { Listing } from '@marketplace/entities/listing/model';
 import { openingAListing } from '@marketplace/interactions/opening-a-listing';
 import { ListingButtons } from '../listing-buttons/listing-buttons';
@@ -55,7 +55,7 @@ const SMALL_CARDS: readonly ListingCardName[] = ['minimal', 'overlay'];
  *   like="carousel"
  *   link="listing/details"
  *   [label]="'Similar listings' | text"
- *   [listings]="listings()"
+ *   [all]="listings()"
  * />
  * ```
  */
@@ -82,7 +82,7 @@ const SMALL_CARDS: readonly ListingCardName[] = ['minimal', 'overlay'];
   `,
 })
 export class ListingCollection {
-  readonly listings = input.required<readonly Listing[]>();
+  readonly all = input.required<readonly Listing[]>();
   /** What they are together, for people who can't see them. */
   readonly label = input.required<string>();
   readonly like = input<ArrangementName>('grid');
@@ -90,7 +90,7 @@ export class ListingCollection {
   readonly card = input<ListingCardName>();
   /** The page of a listing without its id. Nothing leads anywhere without it. */
   readonly link = input<string>();
-  /** Whether a full card has buttons to save and compare it. */
+  /** Whether a card with chips has buttons to save and compare it. Others have a heart. */
   readonly buttons = input(false, { transform: booleanAttribute });
   /** Whether a card with chips says who sells it. */
   readonly seller = input(false, { transform: booleanAttribute });
@@ -98,19 +98,24 @@ export class ListingCollection {
   readonly quickView = input(false, { transform: booleanAttribute });
   /** For a carousel in a narrow place: one at a time. */
   readonly single = input(false, { transform: booleanAttribute });
-  /** For a fixed number of listings, see `<core-arrangement even>`. */
+  /** Where there is room, see `<core-arrangement columns>`. As many as fit with 0. */
   readonly columns = input(0, { transform: numberAttribute });
+  /** For a fixed number of listings, see `<core-arrangement even>`. */
   readonly even = input(false, { transform: booleanAttribute });
 
   protected readonly shownCard = computed(
     () => this.card() ?? USUAL_CARDS[this.like()],
   );
   private readonly interactions = inject(Interactions);
-  /** Where the market chose that, a click on a card shows it right here too. */
+  /** Where the market chose that, a click on a card shows it right here. */
   protected readonly opensHere = computed(
     () => this.interactions.choice(openingAListing) === 'quick-view',
   );
   protected readonly viewing = signal<Listing | undefined>(undefined);
+  /** In a carousel a finger moves the carousel. */
+  protected readonly swiping = computed(() =>
+    this.like() === 'carousel' ? 'nothing' : '',
+  );
   protected readonly isSmall = computed(() =>
     SMALL_CARDS.includes(this.shownCard()),
   );

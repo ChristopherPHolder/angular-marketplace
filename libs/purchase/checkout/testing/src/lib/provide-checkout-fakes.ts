@@ -5,7 +5,8 @@ import {
   provideEnvironmentInitializer,
 } from '@angular/core';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
+import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import { Address } from '@marketplace/entities/address/model';
@@ -14,6 +15,11 @@ import {
   addressMother,
   provideAddressRepositoryFake,
 } from '@marketplace/entities/address/testing';
+import { Bid } from '@marketplace/entities/bid/model';
+import {
+  BidRepositoryFake,
+  provideBidRepositoryFake,
+} from '@marketplace/entities/bid/testing';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
@@ -39,6 +45,7 @@ export interface CheckoutSeed {
   readonly addresses?: readonly Address[];
   readonly listings?: readonly Listing[];
   readonly offers?: readonly Offer[];
+  readonly bids?: readonly Bid[];
 }
 
 /**
@@ -53,28 +60,22 @@ export function provideCheckoutFakes(
     provideMarket({ market: 'wheels', name: 'Wheels' }),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
+    provideBrowserStorageFake(),
     provideOrderRepositoryFake(),
     provideAddressRepositoryFake(),
     provideListingRepositoryFake(),
     provideOfferRepositoryFake(),
+    provideBidRepositoryFake(),
     providePaymentRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(OrderRepositoryFake).setOrders(seed.orders ?? orderMother.list(5));
-      inject(AddressRepositoryFake).setAddresses(
+      inject(OrderRepositoryFake).set(seed.orders ?? orderMother.list(5));
+      inject(AddressRepositoryFake).set(
         seed.addresses ?? addressMother.list(5),
       );
-      inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
-      );
-      inject(OfferRepositoryFake).setOffers(seed.offers ?? []);
+      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
+      inject(OfferRepositoryFake).set(seed.offers ?? []);
+      inject(BidRepositoryFake).set(seed.bids ?? []);
     }),
   ]);
 }

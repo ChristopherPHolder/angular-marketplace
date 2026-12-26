@@ -1,53 +1,61 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface PromotionOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type PromotionStatus =
-  | 'draft'
-  | 'planned'
-  | 'active'
-  | 'paused'
-  | 'ended';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const PROMOTION_STATUSES: readonly PromotionOption<PromotionStatus>[] = [
-  { value: 'draft', label: 'Draft', tone: 'neutral' },
-  { value: 'planned', label: 'Planned', tone: 'primary' },
-  { value: 'active', label: 'Active', tone: 'success' },
-  { value: 'paused', label: 'Paused', tone: 'warning' },
-  { value: 'ended', label: 'Ended', tone: 'neutral' },
-];
+export const PROMOTION_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['planned', 'active'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'planned',
+    label: 'Planned',
+    tone: 'primary',
+    next: ['active', 'ended'],
+    isOpen: true,
+    step: 'Plan it',
+  },
+  {
+    value: 'active',
+    label: 'Active',
+    tone: 'success',
+    next: ['paused', 'ended'],
+    isOpen: true,
+    step: 'Make active',
+  },
+  {
+    value: 'paused',
+    label: 'Paused',
+    tone: 'warning',
+    next: ['active', 'ended'],
+    isOpen: true,
+    step: 'Pause',
+  },
+  {
+    value: 'ended',
+    label: 'Ended',
+    tone: 'neutral',
+    next: [],
+    step: 'End it',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type PromotionKind =
-  | 'percentage'
-  | 'amount'
-  | 'free-delivery'
-  | 'bundle'
-  | 'reward';
+export type PromotionStatus = ChoiceIn<typeof PROMOTION_STATUSES>;
 
-export const PROMOTION_KIND_OPTIONS: readonly PromotionOption<PromotionKind>[] =
-  [
-    { value: 'percentage', label: 'Percentage off', tone: 'primary' },
-    { value: 'amount', label: 'Amount off', tone: 'neutral' },
-    { value: 'free-delivery', label: 'Free delivery', tone: 'success' },
-    { value: 'bundle', label: 'Bundle', tone: 'neutral' },
-    { value: 'reward', label: 'Reward', tone: 'neutral' },
-  ];
+export const PROMOTION_KIND_OPTIONS = [
+  { value: 'percentage', label: 'Percentage off', tone: 'primary' },
+  { value: 'amount', label: 'Amount off', tone: 'neutral' },
+  { value: 'free-delivery', label: 'Free delivery', tone: 'success' },
+  { value: 'bundle', label: 'Bundle', tone: 'neutral' },
+  { value: 'reward', label: 'Reward', tone: 'neutral' },
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `promotionOption(PROMOTION_STATUSES, promotion.status)`. */
-export function promotionOption<Value extends string>(
-  options: readonly PromotionOption<Value>[],
-  value: Value,
-): PromotionOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type PromotionKind = ChoiceIn<typeof PROMOTION_KIND_OPTIONS>;

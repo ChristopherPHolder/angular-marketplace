@@ -61,6 +61,21 @@ describe(NotificationOutlet, () => {
     expect(read()).not.toContain('Added');
   });
 
+  it('says the same only once across the page, and closes all of it', async () => {
+    const { notifications, user, read } = mountOutlet();
+    const [topic, text] = ['market.announcement', 'Closed on {day}'];
+    for (const day of ['Monday', 'Friday', 'Friday']) {
+      notifications.push({ topic, text, values: { day } });
+    }
+
+    await expect.poll(read).toContain('Closed on Friday');
+    expect(screen.getAllByText(/Closed on/)).toHaveLength(2);
+    await user.click(screen.getAllByRole('button', { name: 'Close' })[1]);
+
+    await expect.poll(read).not.toContain('Friday');
+    expect(read()).toContain('Closed on Monday');
+  });
+
   it('shows bad news the way the market wants it, unless it has a rule', async () => {
     const { notifications, read } = mountOutlet({
       'showing-feedback': 'dialog',

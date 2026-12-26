@@ -1,47 +1,48 @@
-@if (!label) {
-  <h2>{{ options.title | text }}</h2>
-}
-<div class="both">
-  <core-number-play
-    [fields]="questions"
-    [values]="answers()"
-    (changed)="change($event)"
-  />
-  <div class="result" aria-live="polite">
-    @if (result(); as result) {
-      <span>{{ 'You can look for something up to' | text }}</span>
-      <strong>{{ result.price | amount: 'money' }}</strong>
-      <p>
-        {{
-          '{monthly} a month at {bank}. The rest stays yours.'
-            | text
-              : {
-                  monthly: result.monthly | amount: 'money',
-                  bank: result.lender.name,
-                }
-        }}
-      </p>
-      <a
-        dsButton
-        wide
-        coreMarketLink="search/results"
-        [marketLinkParams]="search()"
-        >{{ 'Show me what there is' | text }}</a
-      >
-    } @else {
-      <span>{{ 'With this, nobody lends you money' | text }}</span>
-      <p>
-        {{
-          'Something always has to be left at the end of the month. Try more months, or lower costs.'
-            | text
-        }}
-      </p>
-    }
-    <p class="hint">
-      {{
-        'An example with made-up banks, not an offer. What you type stays on this page.'
-          | text
-      }}
-    </p>
-  </div>
-</div>
+<core-widget-frame [heading]="label ? '' : options.title"
+  ><ng-template
+    ><div class="both">
+      <core-number-play
+        [fields]="questions"
+        [values]="answers()"
+        (changed)="change($event)"
+      />
+      <div class="result" aria-live="polite">
+        @if (result(); as result) {
+          <span>{{ 'You can look for something up to' | text }}</span>
+          <strong>{{ result.price | amount: 'money' }}</strong>
+          <p>
+            {{
+              '{monthly} a month at {bank}. The rest stays yours.'
+                | text
+                  : {
+                      monthly: result.monthly | amount: 'money',
+                      bank: result.lender.name,
+                    }
+            }}
+          </p>
+          <a
+            dsButton
+            wide
+            coreMarketLink="search/results"
+            [marketLinkParams]="search()"
+            >{{ 'Show me what there is' | text }}</a
+          >
+        } @else {
+          <span>{{ 'With this, nobody lends you money' | text }}</span>
+          <p>
+            {{
+              'Something always has to be left at the end of the month. Try more months, or lower costs.'
+                | text
+            }}
+          </p>
+        }
+        <p class="hint">
+          {{
+            'An example with made-up banks, not an offer. What you type stays on this page.'
+              | text
+          }}
+        </p>
+      </div>
+    </div>
+  </ng-template></core-widget-frame
+>

@@ -1,3 +1,4 @@
+import { Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { SearchSource } from '@marketplace/core/search/contract';
 import { searchWithin } from '@marketplace/core/search/util';
@@ -70,36 +71,38 @@ export function createDemoSearchSource(
     feed(all) {
       fed = all;
     },
-    async search({ pageSize, facets, ...query }) {
-      const found = searchWithin(ranked(query.sort), query, {
-        text: words,
-        values: ({ attributes, ...listing }) => ({
-          ...attributes,
-          currency: listing.price?.currency,
-          ...listing,
-        }),
-        pageSize,
-        facets,
-      });
-      return { ...found, items: found.items.map(({ id }) => id) };
-    },
-    async suggest({ text, limit }) {
-      const start = text.trim().toLowerCase();
-      if (!start) return [];
-      const counts = new Map<string, number>();
-      for (const { title, categoryName, sellerName } of listings()) {
-        for (const phrase of new Set([categoryName, sellerName, title])) {
-          const isMeant = ` ${phrase.toLowerCase()}`.includes(` ${start}`);
-          if (isMeant) counts.set(phrase, (counts.get(phrase) ?? 0) + 1);
+    search: ({ pageSize, facets, ...query }) =>
+      Effect.sync(() => {
+        const found = searchWithin(ranked(query.sort), query, {
+          text: words,
+          values: ({ attributes, ...listing }) => ({
+            ...attributes,
+            currency: listing.price?.currency,
+            ...listing,
+          }),
+          pageSize,
+          facets,
+        });
+        return { ...found, items: found.items.map(({ id }) => id) };
+      }),
+    suggest: ({ text, limit }) =>
+      Effect.sync(() => {
+        const start = text.trim().toLowerCase();
+        if (!start) return [];
+        const counts = new Map<string, number>();
+        for (const { title, categoryName, sellerName } of listings()) {
+          for (const phrase of new Set([categoryName, sellerName, title])) {
+            const isMeant = ` ${phrase.toLowerCase()}`.includes(` ${start}`);
+            if (isMeant) counts.set(phrase, (counts.get(phrase) ?? 0) + 1);
+          }
         }
-      }
-      return [...counts]
-        .sort(
-          ([one, many], [other, more]) =>
-            more - many || one.localeCompare(other),
-        )
-        .slice(0, limit)
-        .map(([phrase]) => phrase);
-    },
+        return [...counts]
+          .sort(
+            ([one, many], [other, more]) =>
+              more - many || one.localeCompare(other),
+          )
+          .slice(0, limit)
+          .map(([phrase]) => phrase);
+      }),
   };
 }

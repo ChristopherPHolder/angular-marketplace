@@ -2,38 +2,15 @@
   {{ 'Ask for a spot on the map' | text }}
 </ds-switch>
 @if (!isExact()) {
-  <ds-form-field
-    [label]="'Places to filter by' | text"
-    [help]="'Without any, people type a name' | text"
-  >
-    <ds-tag-input
-      [label]="'Places to filter by' | text"
-      [removeLabel]="'Remove' | text"
-      [value]="settings().options ?? []"
-      (valueChange)="change({ options: $event.length ? $event : undefined })"
-    />
-  </ds-form-field>
+  <field-options-setting
+    label="Places to filter by"
+    help="Without any, people type a name"
+    [value]="settings().options"
+    (changed)="choose($event)"
+  />
 }
-<ds-switch
-  labelFirst
-  [checked]="settings().required ?? false"
-  (checkedChange)="change({ required: $event })"
->
-  {{ 'Sellers have to fill it in' | text }}
-</ds-switch>
-<ds-switch
-  labelFirst
-  [checked]="settings().onCard ?? false"
-  (checkedChange)="change({ onCard: $event })"
->
-  {{ 'Show it on cards' | text }}
-</ds-switch>
-<ds-switch
-  labelFirst
-  [checked]="!!settings().filter"
-  (checkedChange)="
-    change({ filter: $event ? (isExact() ? 'yes-no' : 'list') : undefined })
-  "
->
-  {{ 'Let people filter by it' | text }}
-</ds-switch>
+<field-usage-settings
+  [settings]="settings()"
+  [filter]="isExact() ? 'yes-no' : 'list'"
+  (changed)="change($event)"
+/>

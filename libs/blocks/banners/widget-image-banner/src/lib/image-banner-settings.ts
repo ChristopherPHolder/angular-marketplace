@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readImageBannerOptions } from './image-banner-options';
 
 /** What the studio asks about “Image banner”. */
-export const imagebannerSettings = widgetSettings(readImageBannerOptions, [
+export const imageBannerSettings = widgetSettings(readImageBannerOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'Text below it', type: 'text' },
   { name: 'label', label: 'Text of the button', type: 'text' },

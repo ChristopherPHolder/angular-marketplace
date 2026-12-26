@@ -1,86 +1,124 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { StockOrdersStore } from '@marketplace/wholesale/stock-orders/data-access';
+import { STOCK_ITEM_VIEWS } from '@marketplace/entities/stock-item/ui';
 
-/**
- * Refills that keep dealers from running out.
- * Only for people with `wholesale.stock-orders.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Refills that keep dealers from running out. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('wholesale/stock-orders'),
-      permissionGuard('wholesale.stock-orders.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Replenishment orders',
-        resolve: {
-          page: pageLayout('wholesale/stock-orders/replenishment-orders'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/stock-orders/feature-replenishment-orders'
-            )
-          ).ReplenishmentOrdersPage,
-      },
-      {
-        path: 'replenishment-order/:id',
-        title: 'Replenishment order',
-        resolve: {
-          page: pageLayout('wholesale/stock-orders/replenishment-order'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/stock-orders/feature-replenishment-order'
-            )
-          ).ReplenishmentOrderPage,
-      },
-      {
-        path: 'set-auto-replenishment',
-        title: 'Set auto replenishment',
-        resolve: {
-          page: pageLayout('wholesale/stock-orders/set-auto-replenishment'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/stock-orders/feature-set-auto-replenishment'
-            )
-          ).SetAutoReplenishmentPage,
-      },
-      {
-        path: 'dealer-stock-levels',
-        title: 'Dealer stock levels',
-        resolve: {
-          page: pageLayout('wholesale/stock-orders/dealer-stock-levels'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/stock-orders/feature-dealer-stock-levels'
-            )
-          ).DealerStockLevelsPage,
-      },
-      {
-        path: 'upload-dealer-stock',
-        title: 'Upload dealer stock',
-        resolve: {
-          page: pageLayout('wholesale/stock-orders/upload-dealer-stock'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/wholesale/stock-orders/feature-upload-dealer-stock'
-            )
-          ).UploadDealerStockPage,
-      },
-    ],
+    domain: 'wholesale/stock-orders',
+    access: 'permission',
+    store: StockOrdersStore,
+    views: STOCK_ITEM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'replenishment-orders',
+      title: 'Replenishment orders',
+      intro: 'Stock lines that are due for a refill.',
+    },
+    {
+      page: 'detail',
+      name: 'replenishment-order',
+      title: 'Replenishment order',
+    },
+    {
+      page: 'settings',
+      name: 'set-auto-replenishment',
+      title: 'Set auto replenishment',
+      intro: 'Decide once, and the shelves fill themselves.',
+      submit: 'Save the rule',
+      done: 'The rule is saved. We order when stock drops below your mark.',
+      steps: [
+        {
+          name: 'When',
+          schema: {
+            fields: [
+              {
+                name: 'reorderBelowMany',
+                label: 'Reorder below how many units',
+                type: 'number',
+                min: 0,
+                max: 10000,
+              },
+              {
+                name: 'fillUp',
+                label: 'Fill up to',
+                type: 'number',
+                min: 1,
+                max: 20000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'How',
+          schema: {
+            fields: [
+              {
+                name: 'order',
+                label: 'Order on',
+                type: 'choice',
+                options: toOptions(['Monday', 'Wednesday', 'Friday']),
+              },
+              {
+                name: 'askMeBefore',
+                label: 'Ask me before sending',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'dealer-stock-levels',
+      title: 'Dealer stock levels',
+      intro: 'How full dealers’ shelves are, as far as they tell us.',
+    },
+    {
+      page: 'ask',
+      name: 'upload-dealer-stock',
+      title: 'Upload dealer stock',
+      intro: 'Send your stock file, and we work out what you need.',
+      submit: 'Upload the counts',
+      done: 'The counts are in. Suggestions follow within the hour.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Your file',
+          schema: {
+            fields: [
+              {
+                name: 'linkStockFile',
+                label: 'Link to the stock file',
+                type: 'link',
+                required: true,
+              },
+              {
+                name: 'counted',
+                label: 'Counted on',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Note',
+          schema: {
+            fields: [
+              {
+                name: 'anythingUnusualAbout',
+                label: 'Anything unusual about these numbers',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

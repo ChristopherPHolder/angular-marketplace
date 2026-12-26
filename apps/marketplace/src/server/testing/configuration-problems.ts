@@ -58,7 +58,8 @@ export function problemsOf(configuration: MarketConfiguration) {
       check('Widget', widget, plan.widgets);
       // Nobody knows yet what one looks like that isn't built.
       const built = builtWidget(widget);
-      if (built && design) check(`Design of ${widget}`, design, built.designs);
+      if (built && design)
+        check(`Design of ${widget}`, design, built.designs ?? []);
     }
     const missing = missingOnPage(slots, (name) => builtWidget(name)?.onPage);
     for (const { widget, key, isNeeded } of missing) {
@@ -71,7 +72,7 @@ export function problemsOf(configuration: MarketConfiguration) {
     check('Page', name, plan.pages);
     // `personal/tabs` says which kind it means, `two-columns` leaves it to the page.
     const [template, kind = kindOf(name)] = page.template.split('/').reverse();
-    check(`Template of ${name}`, template, plan.layouts(kind));
+    if (template) check(`Template of ${name}`, template, plan.layouts(kind));
     checkSlots(page.slots);
   }
   for (const [name, choice] of Object.entries(configuration.interactions)) {

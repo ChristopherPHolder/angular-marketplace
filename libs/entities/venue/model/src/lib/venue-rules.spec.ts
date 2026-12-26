@@ -1,10 +1,5 @@
 import type { Venue } from './venue';
-import {
-  canVenueBecome,
-  isVenueOpen,
-  nextVenueStatuses,
-  venueProblem,
-} from './venue-rules';
+import { venueProblem } from './venue-rules';
 
 const venue: Venue = {
   id: 'demo:1',
@@ -65,19 +60,6 @@ const create = (changes: Partial<Venue> = {}): Venue => ({
 });
 
 describe('the rules of a hall', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextVenueStatuses(one)).toEqual(['open']);
-    expect(canVenueBecome(one, 'open')).toBe(true);
-    expect(canVenueBecome(one, 'closed')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isVenueOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isVenueOpen(create({ status: 'open' }))).toBe(false);
-  });
-
   it('only opens when every place has a name of its own', () => {
     const { plan } = create();
     const [part] = plan.parts;

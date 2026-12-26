@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readVariantPickerOptions } from './variant-picker-options';
 
 /** What the studio asks about “Variant picker”. */
-export const variantpickerSettings = widgetSettings(readVariantPickerOptions, [
+export const variantPickerSettings = widgetSettings(readVariantPickerOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'whenEmpty',

@@ -16,6 +16,25 @@ describe(ChartBlockWidget, () => {
     },
   );
 
+  it('puts the largest first where that is what counts', async () => {
+    mountChartBlock({
+      options: {
+        as: 'ranking',
+        rows: [
+          { label: 'Post', value: 12 },
+          { label: 'Courier', value: 40 },
+        ],
+      },
+    });
+
+    const names = await screen.findAllByRole('rowheader');
+
+    expect(names.map(({ textContent }) => textContent?.trim())).toEqual([
+      'Courier',
+      'Post',
+    ]);
+  });
+
   function mountChartBlock(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [

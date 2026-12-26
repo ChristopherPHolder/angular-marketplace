@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readRecentlyViewedOptions } from './recently-viewed-options';
 
 /** What the studio asks about “Recently viewed”. */
-export const recentlyviewedSettings = widgetSettings(
+export const recentlyViewedSettings = widgetSettings(
   readRecentlyViewedOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

@@ -1,9 +1,13 @@
+import { Picture } from '@marketplace/core/media/util';
+import type { Bid } from '@marketplace/entities/bid/model';
 import { Claim, whoseTurn } from '@marketplace/entities/claim/model';
+import type { Listing } from '@marketplace/entities/listing/model';
 import { Order, canReturnOrder } from '@marketplace/entities/order/model';
 
 /** What only the buyer can do. */
 export type WaitingKind =
   | 'answer-claim'
+  | 'pay-lot'
   | 'pay'
   | 'pick-up'
   | 'report-late'
@@ -14,6 +18,9 @@ export interface WaitingTask {
   readonly kind: WaitingKind;
   /** What it is about, such as the name of what was bought. */
   readonly about: string;
+  /** More about it, such as what somebody complained about. */
+  readonly detail?: string;
+  readonly picture?: Picture;
   /** Where it is done. */
   readonly path: string;
   readonly params: Readonly<Record<string, string>>;
@@ -34,6 +41,7 @@ function taskFor(order: Order, now: Date): WaitingTask | undefined {
   const task = {
     id: `order-${order.id}`,
     about: nameOf(order),
+    picture: order.lines[0]?.picture,
     params: { orderId: order.id },
   };
   const page = `orders/history/order/${order.id}`;
@@ -63,35 +71,61 @@ function taskFor(order: Order, now: Date): WaitingTask | undefined {
 
 const ORDER_OF_KINDS: readonly WaitingKind[] = [
   'answer-claim',
+  'pay-lot',
   'report-late',
   'pay',
   'last-days-to-return',
   'pick-up',
 ];
 
+export interface Waiting {
+  readonly orders: readonly Order[];
+  readonly claims: readonly Claim[];
+  /** Those that won an auction. */
+  readonly bids?: readonly Bid[];
+  /** What they won, for its pictures. */
+  readonly lots?: readonly Listing[];
+}
+
 /** Everything that stands still until its buyer does something, the most pressing first. */
 export function waitingForYou(
-  orders: readonly Order[],
-  claims: readonly Claim[],
+  { orders, claims, bids = [], lots = [] }: Waiting,
   now = new Date(),
 ): readonly WaitingTask[] {
+  const won = bids
+    .filter(({ status }) => status === 'won')
+    .map(
+      ({ id, listingId, listingName }): WaitingTask => ({
+        id: `bid-${id}`,
+        kind: 'pay-lot',
+        about: listingName,
+        picture: lots.find((lot) => lot.id === listingId)?.pictures[0],
+        path: 'purchase/checkout',
+        params: { bidId: id },
+      }),
+    );
   const answers = claims
     .filter((claim) => whoseTurn(claim) === 'buyer')
-    .map(
-      (claim): WaitingTask => ({
+    .map((claim): WaitingTask => {
+      const order = orders.find(({ id }) => id === claim.orderId);
+      return {
         id: `claim-${claim.id}`,
         kind: 'answer-claim',
-        about: claim.subject,
+        about: order ? nameOf(order) : claim.subject,
+        detail: order && claim.subject,
+        picture: order?.lines[0]?.picture,
         path: `orders/claims/claim/${claim.id}`,
         params: {},
         until: claim.answerBy,
-      }),
-    );
+      };
+    });
   return [
     ...answers,
+    ...won,
     ...orders.flatMap((order) => taskFor(order, now) ?? []),
   ].toSorted(
     (one, other) =>
-      ORDER_OF_KINDS.indexOf(one.kind) - ORDER_OF_KINDS.indexOf(other.kind),
+      ORDER_OF_KINDS.indexOf(one.kind) - ORDER_OF_KINDS.indexOf(other.kind) ||
+      (one.until ?? '').localeCompare(other.until ?? ''),
   );
 }

@@ -1,84 +1,142 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { COVER_VIEWS } from '@marketplace/entities/cover/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ClaimsHandlingStore } from '@marketplace/insurance/claims-handling/data-access';
+import { CLAIM_VIEWS } from '@marketplace/entities/claim/ui';
 
-/**
- * Losses reported, and what we pay.
- * Only for people with `insurance.claims-handling.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Losses reported, and what we pay. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('insurance/claims-handling'),
-      permissionGuard('insurance.claims-handling.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Cover claims',
-        resolve: { page: pageLayout('insurance/claims-handling/cover-claims') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/claims-handling/feature-cover-claims'
-            )
-          ).CoverClaimsPage,
-      },
-      {
-        path: 'cover-claim-file/:id',
-        title: 'Cover claim file',
-        resolve: {
-          page: pageLayout('insurance/claims-handling/cover-claim-file'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/claims-handling/feature-cover-claim-file'
-            )
-          ).CoverClaimFilePage,
-      },
-      {
-        path: 'report-a-loss',
-        title: 'Report a loss',
-        resolve: {
-          page: pageLayout('insurance/claims-handling/report-a-loss'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/claims-handling/feature-report-a-loss'
-            )
-          ).ReportALossPage,
-      },
-      {
-        path: 'claim-pipeline',
-        title: 'Claim pipeline',
-        resolve: {
-          page: pageLayout('insurance/claims-handling/claim-pipeline'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/claims-handling/feature-claim-pipeline'
-            )
-          ).ClaimPipelinePage,
-      },
-      {
-        path: 'record-a-settlement',
-        title: 'Record a settlement',
-        resolve: {
-          page: pageLayout('insurance/claims-handling/record-a-settlement'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/insurance/claims-handling/feature-record-a-settlement'
-            )
-          ).RecordASettlementPage,
-      },
-    ],
+    domain: 'insurance/claims-handling',
+    access: 'permission',
+    store: ClaimsHandlingStore,
+    views: CLAIM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'cover-claims',
+      title: 'Cover claims',
+      intro: 'Claims by state and age.',
+    },
+    {
+      page: 'detail',
+      name: 'cover-claim-file',
+      title: 'Cover claim file',
+    },
+    {
+      page: 'ask',
+      name: 'report-a-loss',
+      title: 'Report a loss',
+      intro: 'Tell us what happened while it is fresh.',
+      submit: 'Report it',
+      done: 'Your claim is in. We answer within two working days.',
+      steps: [
+        {
+          name: 'Loss',
+          schema: {
+            fields: [
+              {
+                name: 'coverNumber',
+                label: 'Cover number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'dayHappened',
+                label: 'Day it happened',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'kind',
+                label: 'Kind',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Damage', 'Theft', 'Loss', 'Breakdown']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Story',
+          schema: {
+            fields: [
+              {
+                name: 'happened',
+                label: 'What happened',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'estimatedCost',
+                label: 'Estimated cost',
+                type: 'number',
+                min: 0,
+                max: 1000000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'claim-pipeline',
+      title: 'Claim pipeline',
+      intro: 'Claims at each stage, and the money in them.',
+      views: COVER_VIEWS,
+      all: 'covers',
+    },
+    {
+      page: 'ask',
+      name: 'record-a-settlement',
+      title: 'Record a settlement',
+      intro: 'Close a claim with what was agreed.',
+      submit: 'Record it',
+      done: 'The payment is queued.',
+      steps: [
+        {
+          name: 'Settlement',
+          schema: {
+            fields: [
+              {
+                name: 'claimNumber',
+                label: 'Claim number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'amountPaid',
+                label: 'Amount paid',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 10000000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Terms',
+          schema: {
+            fields: [
+              {
+                name: 'method',
+                label: 'Method',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Payment', 'Repair', 'Replacement']),
+              },
+              {
+                name: 'finalSettlement',
+                label: 'Final settlement',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

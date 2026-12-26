@@ -6,27 +6,32 @@ import {
   input,
   output,
 } from '@angular/core';
+import { CardAttributes } from '@marketplace/core/catalog/ui';
+import { MarketStore } from '@marketplace/core/configuration/util';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   DatePipe,
   NumberPipe,
   TextPipe,
 } from '@marketplace/core/localization/ui';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Avatar } from '@marketplace/design-system/avatar';
 import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
 import { Rating } from '@marketplace/design-system/rating';
-import { Listing, listingPrice } from '@marketplace/entities/listing/model';
-import { MarketLink } from '@marketplace/core/navigation/ui';
+import {
+  Listing,
+  LISTING_KIND,
+  listingPrice,
+} from '@marketplace/entities/listing/model';
+import { PriceLabel } from '@marketplace/entities/price/ui';
 import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
-import { PriceLabel } from '@marketplace/entities/price/ui';
-import { CardAttributes } from '@marketplace/core/catalog/ui';
-import { MarketStore } from '@marketplace/core/configuration/util';
-import { ListingLabel } from '../listing-label/listing-label';
-import { ListingPicture } from '../listing-picture/listing-picture';
-import { ListingTitlePipe } from '../listing-title-pipe';
+import { Pointing } from '@marketplace/interactions/pointing-at-a-card';
+import { Swiping } from '@marketplace/interactions/swiping-a-card';
+import { ListingCardPicture } from '../listing-card-picture/listing-card-picture';
 
 /** Everything somebody needs to decide without opening it. */
 @Component({
@@ -37,9 +42,8 @@ import { ListingTitlePipe } from '../listing-title-pipe';
     CardLink,
     DatePipe,
     Icon,
-    ListingLabel,
-    ListingPicture,
-    ListingTitlePipe,
+    KindLabel,
+    ListingCardPicture,
     MarketLink,
     NumberPipe,
     Opening,
@@ -49,8 +53,13 @@ import { ListingTitlePipe } from '../listing-title-pipe';
   ],
   templateUrl: './listing-detailed-card.html',
   styleUrl: './listing-detailed-card.scss',
+  hostDirectives: [
+    Pointing,
+    { directive: Swiping, inputs: ['interactionSwiping'] },
+  ],
 })
 export class ListingDetailedCard {
+  protected readonly listingKind = LISTING_KIND;
   readonly listing = input.required<Listing>();
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();

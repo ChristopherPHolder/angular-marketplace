@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface BundleSavingsNumbers {
   readonly single: number;
@@ -32,6 +32,13 @@ export const BUNDLE_SAVINGS_FIELDS: readonly PlayedNumber<
     max: 100000,
     step: 1,
   },
+];
+
+export const BUNDLE_SAVINGS_OUTCOMES: readonly Outcome<
+  keyof BundleSavingsResult
+>[] = [
+  { name: 'saved', label: 'You save', unit: 'money' },
+  { name: 'share', label: 'Saving in percent' },
 ];
 
 /** Works out what the numbers come to. */

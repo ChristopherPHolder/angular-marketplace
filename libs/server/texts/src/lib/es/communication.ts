@@ -5,8 +5,12 @@ export const communication: Words = {
   Dismiss: 'Descartar',
   'Sign in to write a message': 'Inicia sesión para escribir un mensaje',
   'Report a listing': 'Denunciar un anuncio',
+  'Do you bring the material?': '¿Llevas tú el material?',
+  'How soon could you begin?': '¿Cuándo podrías empezar?',
   'Report a person': 'Denunciar a una persona',
   'Report this listing': 'Denunciar este anuncio',
+  'Say it': 'Dilo',
+  'Search in conversations': 'Buscar en las conversaciones',
   'Somebody reported {what}': 'Alguien ha denunciado {what}',
   'Thank you. We look at it today.': 'Gracias. Lo revisamos hoy.',
   'The seller won’t know who told us.':
@@ -21,16 +25,15 @@ export const communication: Words = {
   'Try this': 'Prueba esto',
   '{name} has no account here. Answer by e-mail or phone.':
     '{name} no tiene cuenta aquí. Responde por correo o teléfono.',
+  'What would it cost, roughly?': '¿Cuánto costaría, más o menos?',
   '“Where is my parcel?” or “I want to send something back.”':
     '«¿Dónde está mi paquete?» o «Quiero devolver algo».',
   'A person reads it, and answers within a day.':
     'Una persona lo lee y responde en el plazo de un día.',
   Case: 'Caso',
   'Mark as solved': 'Marcar como resuelto',
-  'More cases': 'Más casos',
   'My cases': 'Mis casos',
   'New case: {what}': 'Caso nuevo: {what}',
-  'No cases yet': 'Aún no hay casos',
   'See the case': 'Ver el caso',
   'Send it': 'Enviarlo',
   'Somebody takes it on shortly.': 'Alguien se ocupará en breve.',
@@ -99,7 +102,6 @@ export const communication: Words = {
   'Keep it here, and we can help if something goes wrong.':
     'Quédate aquí y podremos ayudarte si algo sale mal.',
   'More conversations': 'Más conversaciones',
-  'New messages': 'Mensajes nuevos',
   'No conversations yet': 'Todavía no hay conversaciones',
   'Question about a listing': 'Pregunta sobre un anuncio',
   'Quick replies': 'Respuestas rápidas',

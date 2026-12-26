@@ -1,15 +1,14 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!rows().length) {
-    <ds-empty-state
-      [heading]="'There are no documents with this one' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [isEmpty]="!rows().length"
+  empty="There are no documents with this one"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="table"
+>
+  <ng-template>
     @switch (design) {
       @case ('timeline') {
         <listing-documents-timeline [options]="options" [rows]="rows()" />
@@ -18,12 +17,5 @@
         <listing-documents-table [options]="options" [rows]="rows()" />
       }
     }
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="table" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

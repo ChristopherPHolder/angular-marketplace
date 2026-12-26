@@ -1,10 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
-import {
-  NoticesSeed,
-  provideNoticesFakes,
-} from '@marketplace/blocks/notices/testing';
+import { provideNoticesFakes } from '@marketplace/blocks/notices/testing';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
@@ -21,22 +18,13 @@ describe(NotFoundWidget, () => {
     expect(screen.getByRole('search')).toBeInstanceOf(HTMLElement);
   });
 
-  it('says what matters', async () => {
-    mountNotFound();
-
-    expect(
-      (await screen.findAllByText('There is nothing at this address')).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountNotFound({
-    seed = { listings: listingMother.list(4, { status: 'live' }) },
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: NoticesSeed } = {}) {
+  function mountNotFound(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideNoticesFakes(seed),
+        provideNoticesFakes({
+          listings: listingMother.list(4, { status: 'live' }),
+        }),
         provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
       ],

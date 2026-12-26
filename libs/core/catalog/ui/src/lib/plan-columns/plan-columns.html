@@ -1,0 +1,29 @@
+<div class="plans">
+  @for (plan of plans(); track plan.name) {
+    <article [class.best]="$index === best()">
+      @if ($index === best()) {
+        <ds-badge tone="primary" variant="solid">{{
+          'Most people take this' | text
+        }}</ds-badge>
+      }
+      <h3>{{ plan.name | text }}</h3>
+      <p>{{ plan.text | text }}</p>
+      <p class="price">
+        {{ plan.price | amount: 'money' }} <small>{{ per() | text }}</small>
+      </p>
+      <ul>
+        @for (one of partsOf(plan); track one) {
+          <li><ds-icon name="check" /> {{ one | text }}</li>
+        }
+      </ul>
+      <a
+        dsButton
+        wide
+        [variant]="$index === best() ? 'primary' : 'secondary'"
+        coreMarketLink="purchase/checkout"
+        [marketLinkParams]="{ plan: plan.name }"
+        >{{ action() | text }}</a
+      >
+    </article>
+  }
+</div>

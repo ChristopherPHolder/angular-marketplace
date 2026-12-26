@@ -1,26 +1,22 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Bidder,
+  BIDDER_KIND,
+  BidderDraft,
+  bidderProblem,
+} from '@marketplace/entities/bidder/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { BidderSource } from '@marketplace/entities/bidder/contract';
-import {
-  Bidder,
-  BidderDraft,
-  canBidderBecome,
-  bidderTitle,
-  selectBidders,
-  bidderProblem,
-} from '@marketplace/entities/bidder/model';
-
 import { BidderRecord, makeBidders } from './make-bidders';
 
 /** Bidders that live in memory. What people change stays until the server stops. */
 export function createDemoBidderSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): BidderSource {
+): DataSource<Bidder, BidderDraft> {
   const demo = connection.market(market);
 
   const settle = (item: BidderRecord): Bidder => ({
@@ -28,25 +24,20 @@ export function createDemoBidderSource(
     userName: demo.nameOf('user', item.userId),
     saleName: demo.nameOf('auction-sale', item.saleId),
   });
-  const table = demo.table<Bidder>('bidder', bidderTitle, (start, chance) =>
-    makeBidders(start, chance).map(settle),
-  );
+  const table = demo.tableOf(BIDDER_KIND, makeBidders, settle);
 
   return demoSource<Bidder, BidderDraft, BidderRecord>({
-    label: 'bidder',
+    kind: BIDDER_KIND,
     table,
-    select: selectBidders,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'registered',
       bids: 0,
       won: 0,
-      registeredAt: demo.at(0),
+      registeredAt: now,
       ...draft,
       id,
     }),
     settle,
-
-    canBecome: canBidderBecome,
     problem: (after) => bidderProblem(after),
   });
 }

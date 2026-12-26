@@ -30,7 +30,7 @@ import {
       tabindex="0"
       role="group"
       interactionViewing
-      [interactionSharedPicture]="listingId()"
+      [interactionSharedPicture]="listingId() && 'listing/' + listingId()"
       [attr.aria-label]="picture().alt"
       (opened)="opened.emit()"
     >
@@ -107,13 +107,35 @@ import {
     button {
       position: absolute;
       z-index: 2;
-      inset-block-end: calc(var(--space) * 4);
+      inset-block-end: calc(
+        var(--media-covered, 0px) + var(--above, 0px) + var(--space) * 4
+      );
     }
     .turn {
       inset-inline-start: calc(var(--space) * 4);
     }
     .expand {
       inset-inline-end: calc(var(--space) * 4);
+    }
+    @container filled (width > 0) {
+      :host {
+        block-size: 100cqb;
+      }
+      .frame,
+      core-media-image {
+        inline-size: 100%;
+        block-size: 100%;
+      }
+      .frame,
+      core-media-turntable {
+        border-radius: 0;
+      }
+    }
+    /* Pressing the picture does the same. */
+    @container filled (width < 16rem) {
+      button {
+        display: none;
+      }
     }
   `,
 })

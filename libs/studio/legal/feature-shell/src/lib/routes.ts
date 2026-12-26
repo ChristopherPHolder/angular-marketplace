@@ -1,33 +1,37 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LegalStore } from '@marketplace/studio/legal/data-access';
 
-/**
- * What the law wants.
- * Only for people with `studio.legal.view`.
- */
-export const routes: Routes = [
+/** What the law wants. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('studio.legal.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Terms by country',
-        resolve: { page: pageLayout('studio/legal/terms-by-country') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/legal/feature-terms-by-country'))
-            .TermsByCountryPage,
-      },
-      {
-        path: 'required-notices',
-        title: 'Required notices',
-        resolve: { page: pageLayout('studio/legal/required-notices') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/legal/feature-required-notices'))
-            .RequiredNoticesPage,
-      },
-    ],
+    domain: 'studio/legal',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: LegalStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'terms-by-country',
+      title: 'Terms by country',
+      intro: 'Which terms count where.',
+      columns: [
+        { name: 'country', label: 'Country', type: 'text' },
+        { name: 'version', label: 'Version', type: 'text' },
+        { name: 'since', label: 'Since', type: 'date' },
+        { name: 'daysReturn', label: 'Days to return', type: 'number' },
+      ],
+    },
+    {
+      page: 'own-list',
+      name: 'required-notices',
+      title: 'Required notices',
+      intro: 'What has to be said, and where.',
+      columns: [
+        { name: 'notice', label: 'Notice', type: 'text' },
+        { name: 'where', label: 'Where', type: 'text' },
+        { name: 'country', label: 'Country', type: 'text' },
+      ],
+    },
+  ],
+);

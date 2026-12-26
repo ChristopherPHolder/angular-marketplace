@@ -6,7 +6,6 @@ import { Interests } from '@marketplace/discovery/recommendations/data-access';
 import {
   ListingCollection,
   ListingPicture,
-  ListingTitlePipe,
 } from '@marketplace/entities/listing/ui';
 import {
   BecauseYouLookedOptions,
@@ -20,13 +19,7 @@ import {
  */
 @Component({
   selector: 'discovery-because-you-looked-widget',
-  imports: [
-    ListingCollection,
-    ListingPicture,
-    ListingTitlePipe,
-    MarketLink,
-    TextPipe,
-  ],
+  imports: [ListingCollection, ListingPicture, MarketLink, TextPipe],
   templateUrl: './because-you-looked-widget.html',
   styles: `
     :host {

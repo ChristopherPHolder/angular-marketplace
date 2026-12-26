@@ -8,16 +8,12 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'learning',
       about: 'Learning to sell, buy and run a business here.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'learning/catalog',
       label: 'Catalog',
       area: 'learning',
       about: 'Every course there is.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'learning/lessons',
@@ -25,7 +21,6 @@ export const blocks: AreaBlocks = {
       area: 'learning',
       about: 'One lesson at a time.',
       uses: ['learning/catalog'],
-      isAlwaysOn: false,
     },
     {
       name: 'learning/exercises',
@@ -33,7 +28,6 @@ export const blocks: AreaBlocks = {
       area: 'learning',
       about: 'Trying what you just learned.',
       uses: ['learning/lessons'],
-      isAlwaysOn: false,
     },
     {
       name: 'learning/exams',
@@ -41,15 +35,12 @@ export const blocks: AreaBlocks = {
       area: 'learning',
       about: 'Showing you know it.',
       uses: ['learning/lessons'],
-      isAlwaysOn: false,
     },
     {
       name: 'learning/certificates',
       label: 'Certificates',
       area: 'learning',
       about: 'Proof of what you finished.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'learning/paths',
@@ -57,15 +48,12 @@ export const blocks: AreaBlocks = {
       area: 'learning',
       about: 'Courses in a good order.',
       uses: ['learning/catalog'],
-      isAlwaysOn: false,
     },
     {
       name: 'learning/webinars',
       label: 'Webinars',
       area: 'learning',
       about: 'Learning together, live.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'learning/course-editor',
@@ -73,15 +61,12 @@ export const blocks: AreaBlocks = {
       area: 'learning',
       about: 'Writing courses for others.',
       uses: ['learning/catalog'],
-      isAlwaysOn: false,
     },
     {
       name: 'learning/groups',
       label: 'Groups',
       area: 'learning',
       about: 'Who in a team has learned what.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +76,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/home',
       path: 'learning/home',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'learning/catalog/all-courses',
@@ -99,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/catalog',
       path: 'learning/catalog',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'learning/catalog/course-page',
@@ -108,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'learning/catalog/course-page',
       about: 'courses',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'learning/lessons/lesson',
@@ -117,7 +99,6 @@ export const blocks: AreaBlocks = {
       path: 'learning/lessons',
       about: 'courses',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'learning/exercises/exercise',
@@ -125,7 +106,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/exercises',
       path: 'learning/exercises',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'learning/exercises/exercise-result',
@@ -134,7 +114,6 @@ export const blocks: AreaBlocks = {
       path: 'learning/exercises/exercise-result',
       about: 'course-progresses',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'learning/exams/exam',
@@ -142,7 +121,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/exams',
       path: 'learning/exams',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'learning/exams/exam-result',
@@ -151,7 +129,6 @@ export const blocks: AreaBlocks = {
       path: 'learning/exams/exam-result',
       about: 'course-progresses',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'learning/certificates/my-certificates',
@@ -159,7 +136,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/certificates',
       path: 'learning/certificates',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'learning/certificates/certificate-check',
@@ -167,7 +143,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/certificates',
       path: 'learning/certificates/certificate-check',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'learning/paths/learning-paths',
@@ -175,7 +150,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/paths',
       path: 'learning/paths',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'learning/paths/learning-path',
@@ -184,7 +158,6 @@ export const blocks: AreaBlocks = {
       path: 'learning/paths/learning-path',
       about: 'courses',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'learning/webinars/webinars',
@@ -192,7 +165,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/webinars',
       path: 'learning/webinars',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'learning/webinars/webinar',
@@ -201,7 +173,6 @@ export const blocks: AreaBlocks = {
       path: 'learning/webinars/webinar',
       about: 'bookings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'learning/webinars/webinar-room',
@@ -209,7 +180,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/webinars',
       path: 'learning/webinars/webinar-room',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'learning/course-editor/course-editor',
@@ -218,7 +188,6 @@ export const blocks: AreaBlocks = {
       path: 'learning/course-editor',
       about: 'courses',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'learning/course-editor/lesson-editor',
@@ -226,7 +195,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/course-editor',
       path: 'learning/course-editor/lesson-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'learning/course-editor/question-editor',
@@ -234,7 +202,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/course-editor',
       path: 'learning/course-editor/question-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'learning/groups/learning-groups',
@@ -242,7 +209,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/groups',
       path: 'learning/groups',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'learning/groups/learning-group',
@@ -251,7 +217,6 @@ export const blocks: AreaBlocks = {
       path: 'learning/groups/learning-group',
       about: 'course-progresses',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'learning/groups/assign-a-course',
@@ -259,7 +224,6 @@ export const blocks: AreaBlocks = {
       module: 'learning/groups',
       path: 'learning/groups/assign-a-course',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -267,43 +231,36 @@ export const blocks: AreaBlocks = {
       name: 'learning/home/continue-learning',
       label: 'Continue learning',
       module: 'learning/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'learning/catalog/course-tip',
       label: 'Course tip',
       module: 'learning/catalog',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'learning/exercises/question-of-the-day',
       label: 'Question of the day',
       module: 'learning/exercises',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'learning/paths/path-progress',
       label: 'Path progress',
       module: 'learning/paths',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'learning/webinars/next-webinar',
       label: 'Next webinar',
       module: 'learning/webinars',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'learning/groups/overdue-courses',
       label: 'Overdue courses',
       module: 'learning/groups',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
   ],

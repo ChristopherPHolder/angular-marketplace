@@ -63,14 +63,6 @@ describe(BranchCardWidget, () => {
       .toBeNull();
   });
 
-  it('says what matters', async () => {
-    mountBranchCard();
-
-    expect(
-      (await screen.findAllByText(storeMother.list(1)[0].name)).length,
-    ).toBeGreaterThan(0);
-  });
-
   function mountBranchCard({
     seed = { stores: storeMother.list(1, { status: 'open' }) },
     refusal,

@@ -1,8 +1,8 @@
 export * from './lib/link-display/link-display';
 export * from './lib/link-card-label/link-card-label';
-export * from './lib/link-filter/link-filter';
+export { OnlyWithFilter as LinkFilter } from '@marketplace/fields/shared';
 export * from './lib/link-form-input/link-form-input';
-export * from './lib/link-comparison-cell/link-comparison-cell';
+export { LinkCardLabel as LinkComparisonCell } from './lib/link-card-label/link-card-label';
 export * from './lib/link-table-cell/link-table-cell';
-export * from './lib/link-settings/link-settings';
+export { PlainSettings as LinkSettings } from '@marketplace/fields/shared';
 export type { WebLink } from './lib/link';

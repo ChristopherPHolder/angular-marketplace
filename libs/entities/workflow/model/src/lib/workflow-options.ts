@@ -1,61 +1,55 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface WorkflowOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type WorkflowStatus = 'draft' | 'on' | 'paused' | 'archived';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const WORKFLOW_STATUSES: readonly WorkflowOption<WorkflowStatus>[] = [
-  { value: 'draft', label: 'Draft', tone: 'neutral' },
-  { value: 'on', label: 'On', tone: 'success' },
-  { value: 'paused', label: 'Paused', tone: 'warning' },
-  { value: 'archived', label: 'Archived', tone: 'neutral' },
-];
+export const WORKFLOW_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['on', 'archived'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  { value: 'on', label: 'On', tone: 'success', next: ['paused', 'archived'] },
+  {
+    value: 'paused',
+    label: 'Paused',
+    tone: 'warning',
+    next: ['on', 'archived'],
+    isOpen: true,
+    step: 'Pause',
+  },
+  {
+    value: 'archived',
+    label: 'Archived',
+    tone: 'neutral',
+    next: [],
+    step: 'Archive',
+  },
+] as const satisfies readonly KindStatus[];
 
-export type WorkflowKind =
-  | 'flow'
-  | 'approval'
-  | 'table'
-  | 'data-flow'
-  | 'assistant';
+export type WorkflowStatus = ChoiceIn<typeof WORKFLOW_STATUSES>;
 
-export const WORKFLOW_KIND_OPTIONS: readonly WorkflowOption<WorkflowKind>[] = [
+export const WORKFLOW_KIND_OPTIONS = [
   { value: 'flow', label: 'Workflow', tone: 'primary' },
   { value: 'approval', label: 'Approval chain', tone: 'warning' },
   { value: 'table', label: 'Decision table', tone: 'success' },
   { value: 'data-flow', label: 'Data flow', tone: 'neutral' },
   { value: 'assistant', label: 'Assistant', tone: 'primary' },
-];
+] as const satisfies readonly KindChoice[];
 
-export type WorkflowTeam =
-  | 'orders'
-  | 'stock'
-  | 'customers'
-  | 'money'
-  | 'content';
+export type WorkflowKind = ChoiceIn<typeof WORKFLOW_KIND_OPTIONS>;
 
-export const WORKFLOW_TEAM_OPTIONS: readonly WorkflowOption<WorkflowTeam>[] = [
+export const WORKFLOW_TEAM_OPTIONS = [
   { value: 'orders', label: 'Orders', tone: 'neutral' },
   { value: 'stock', label: 'Stock', tone: 'neutral' },
   { value: 'customers', label: 'Customers', tone: 'neutral' },
   { value: 'money', label: 'Money', tone: 'neutral' },
   { value: 'content', label: 'Content', tone: 'neutral' },
-];
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `workflowOption(WORKFLOW_STATUSES, workflow.status)`. */
-export function workflowOption<Value extends string>(
-  options: readonly WorkflowOption<Value>[],
-  value: Value,
-): WorkflowOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type WorkflowTeam = ChoiceIn<typeof WORKFLOW_TEAM_OPTIONS>;

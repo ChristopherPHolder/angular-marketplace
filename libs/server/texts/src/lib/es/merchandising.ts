@@ -5,23 +5,36 @@ export const merchandising: Words = {
   'Assortment breadth': 'Amplitud del surtido',
   'Assortment plan': 'Plan de surtido',
   'Assortment plans': 'Planes de surtido',
+  'Badge rule': 'Regla de distintivo',
   'Build an assortment': 'Crear un surtido',
   'Drop a range': 'Retirar una gama',
   'Drop the range': 'Retirar la gama',
+  Fairness: 'Equidad',
   'Gaps in the data': 'Huecos en los datos',
   'Health of the range': 'Estado de la gama',
   'How many items': 'Cuántos artículos',
   'Last order day': 'Último día de pedido',
   Leftovers: 'Restos',
   'Mark down': 'Rebajar',
+  Matches: 'Coincidencias',
   'Name of the plan': 'Nombre del plan',
+  'not on sale': 'fuera de venta',
+  'not yet live': 'aún sin publicar',
+  'on sale': 'a la venta',
+  'Open the image': 'Abrir la imagen',
+  'Open the launch': 'Abrir el lanzamiento',
+  'Open the listing': 'Abrir el anuncio',
+  'Open the plan': 'Abrir el plan',
+  'Open the promotion': 'Abrir la promoción',
   'Range to drop': 'Gama que se retira',
   Ranges: 'Gamas',
   Season: 'Temporada',
   'Set out the ranges you want to carry next season.':
     'Define las gamas que quieres tener la próxima temporada.',
+  'still closed': 'aún cerrado',
   'Stop buying a range, and decide what happens to the rest.':
     'Deja de comprar una gama y decide qué pasa con lo que queda.',
+  Synonym: 'Sinónimo',
   'Target margin in percent': 'Margen objetivo en porcentaje',
   'The long tail': 'La larga cola',
   'The range is empty': 'La gama está vacía',
@@ -104,7 +117,6 @@ export const merchandising: Words = {
     'Deja que las condiciones elijan los anuncios en vez de escoger uno a uno.',
   'Matching listings are being added.':
     'Se están añadiendo los anuncios que encajan.',
-  'More collections': 'Más colecciones',
   'Next to go live': 'Próximas en publicarse',
   'No seasons yet': 'Aún no hay temporadas',
   'Nothing is planned': 'No hay nada previsto',
@@ -120,8 +132,6 @@ export const merchandising: Words = {
   'The seasons ahead, and what has to be ready for each.':
     'Las próximas temporadas y lo que debe estar listo para cada una.',
   'Thin collections': 'Colecciones escasas',
-  'We couldn’t load the season tickets':
-    'No hemos podido cargar los abonos de temporada',
   'Basket affinity': 'Afinidad de cesta',
   'Both directions': 'Ambas direcciones',
   'Bring pairings from a spreadsheet instead of typing each.':
@@ -147,8 +157,6 @@ export const merchandising: Words = {
   'Stale pairs': 'Pares obsoletos',
   'Suggest one thing to whoever looks at another.':
     'Sugiere una cosa a quien esté mirando otra.',
-  'The two sides, how often they sell together and when it applies.':
-    'Los dos lados, cuántas veces se venden juntos y cuándo se aplica.',
   'We read the file and list what didn’t match.':
     'Leemos el archivo y enumeramos lo que no coincidió.',
   'What people buy together without being asked.':
@@ -205,8 +213,6 @@ export const merchandising: Words = {
   'Every badge, what it says and where it appears.':
     'Cada distintivo, qué dice y dónde aparece.',
   'Highly rated': 'Muy bien valorado',
-  'How it looks, what earns it and how many carry it.':
-    'Cómo se ve, qué hace ganarlo y cuántos lo llevan.',
   'Let listings earn a badge, instead of handing it out.':
     'Deja que los anuncios se ganen un distintivo en vez de repartirlo.',
   'Listings get the badge as they qualify.':
@@ -281,8 +287,6 @@ export const merchandising: Words = {
   'Try a search as a shopper, with your rules applied.':
     'Prueba una búsqueda como comprador, con tus reglas aplicadas.',
   'What a shopper types': 'Lo que escribe un comprador',
-  'What it lifts, by how much, and since when.':
-    'Qué sube, cuánto y desde cuándo.',
   'What should move up?': '¿Qué debería subir?',
   'Where rules meet': 'Dónde se cruzan las reglas',
   'Write a boost rule': 'Escribir una regla de impulso',
@@ -396,8 +400,6 @@ export const merchandising: Words = {
   'Synonym groups': 'Grupos de sinónimos',
   'Tell the search that a sofa and a couch are one thing.':
     'Dile al buscador que un sofá y un diván son lo mismo.',
-  'The words in the group, and what they found.':
-    'Las palabras del grupo y lo que encontraron.',
   'What people typed and got nothing for.':
     'Lo que la gente escribió sin obtener nada.',
   'Where to send it': 'Adónde enviarlo',

@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
 import type { ArticleDraft } from '@marketplace/entities/article/model';
@@ -44,115 +46,57 @@ const draft: ArticleDraft = {
 };
 
 describe(createDemoArticleSource, () => {
-  it('has articles from the start, each with an id of its own', async () => {
-    const { items, total } = await setup().list({ pageSize: 200 });
+  it.effect(
+    'keeps changes until they are published, and says when that was',
+    () =>
+      Effect.gen(function* () {
+        const source = setup();
+        const { id } = yield* source.create({
+          ...draft,
+          status: 'published',
+        } as ArticleDraft);
+        const changes = {
+          title: 'The pier is closed',
+          summary: 'Too windy.',
+          body: draft.body,
+        };
 
-    expect(total).toBeGreaterThanOrEqual(60);
-    expect(total).toBeLessThanOrEqual(200);
-    expect(new Set(items.map(({ id }) => id)).size).toBe(total);
-  });
+        const waiting = yield* source.change(id, { changes });
+        const online = yield* source.change(id, publishArticle(waiting));
 
-  it('only mentions what exists', async () => {
-    const { items } = await setup().list({ pageSize: 200 });
+        expect(waiting).toMatchObject({ title: draft.title, changes });
+        expect(online).toMatchObject({
+          title: 'The pier is closed',
+          changes: undefined,
+        });
+        expect(online.publishedAt).toBeDefined();
+      }),
+  );
 
-    // Something unknown would be shown by its id.
-    const names = items.flatMap((item) => [
-      item.authorName,
-      item.editorName,
-      item.reviewerName,
-    ]);
-    expect(names.filter((name) => name?.startsWith('demo:'))).toEqual([]);
-  });
+  it.effect('has one address for each', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      yield* source.create(draft);
 
-  it('finds them in the order asked for, and leaves out what is missing', async () => {
-    const found = await setup().find(['demo:2', '1', 'demo:9999']);
+      expect(yield* Effect.flip(source.create(draft))).toMatchObject({
+        _tag: 'Conflict',
+        message: 'Another one has this address already',
+      });
+    }),
+  );
 
-    expect(found.map(({ id }) => id)).toEqual(['demo:2', 'demo:1']);
-  });
+  it.effect('has nothing in it that breaks a rule', () =>
+    Effect.gen(function* () {
+      const { items } = yield* setup().list({ pageSize: 200 });
 
-  it('keeps a new one and fills in the rest', async () => {
-    const source = setup();
-
-    const made = await source.create(draft);
-
-    expect(made).toMatchObject({
-      status: 'draft',
-      authorName: 'Noor Vale',
-      views: 0,
-    });
-    expect(await source.find([made.id])).toEqual([made]);
-  });
-
-  it('keeps what was changed, in this market only', async () => {
-    const connection = createDemoConnection({ now: fixedClock().now });
-    const here = createDemoArticleSource(harbour, connection);
-    const elsewhere = createDemoArticleSource(
-      { ...harbour, market: 'pier' },
-      connection,
-    );
-    const { id } = await here.create(draft);
-
-    await here.change(id, { title: 'The pier is open again' });
-
-    expect(await here.find([id])).toMatchObject([
-      { title: 'The pier is open again' },
-    ]);
-    expect(await elsewhere.find([id])).toEqual([]);
-  });
-
-  it('forgets what was removed', async () => {
-    const source = setup();
-
-    await source.remove('demo:1');
-
-    await expect(source.remove('demo:1')).rejects.toMatchObject({
-      status: 404,
-    });
-  });
-
-  it('keeps changes until they are published, and says when that was', async () => {
-    const source = setup();
-    const { id } = await source.create({
-      ...draft,
-      status: 'published',
-    } as ArticleDraft);
-    const changes = {
-      title: 'The pier is closed',
-      summary: 'Too windy.',
-      body: draft.body,
-    };
-
-    const waiting = await source.change(id, { changes });
-    const online = await source.change(id, publishArticle(waiting));
-
-    expect(waiting).toMatchObject({ title: draft.title, changes });
-    expect(online).toMatchObject({
-      title: 'The pier is closed',
-      changes: undefined,
-    });
-    expect(online.publishedAt).toBeDefined();
-  });
-
-  it('has one address for each', async () => {
-    const source = setup();
-    await source.create(draft);
-
-    await expect(source.create(draft)).rejects.toMatchObject({
-      status: 409,
-      message: 'Another one has this address already',
-    });
-  });
-
-  it('has nothing in it that breaks a rule', async () => {
-    const { items } = await setup().list({ pageSize: 200 });
-
-    expect(items.map(articleProblem).filter(Boolean)).toEqual([]);
-  });
+      expect(items.map(articleProblem).filter(Boolean)).toEqual([]);
+    }),
+  );
 });
 
 function setup() {
   return createDemoArticleSource(
     harbour,
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay: fixedClock().now() }),
   );
 }

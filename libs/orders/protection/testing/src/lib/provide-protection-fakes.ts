@@ -7,7 +7,7 @@ import {
 import { provideActionsFake } from '@marketplace/core/actions/testing';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import { Order } from '@marketplace/entities/order/model';
@@ -36,17 +36,10 @@ export function provideProtectionFakes(
     provideActionsFake(),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
     provideOrderRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(OrderRepositoryFake).setOrders(seed.orders ?? orderMother.list(5));
+      inject(OrderRepositoryFake).set(seed.orders ?? orderMother.list(5));
     }),
   ]);
 }

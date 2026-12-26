@@ -1,26 +1,22 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { EscrowStore } from '@marketplace/purchase/escrow/data-access';
+import { PAYMENT_VIEWS } from '@marketplace/entities/payment/ui';
 
-/**
- * Money that waits until both sides are happy.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Money that waits until both sides are happy. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('purchase/escrow'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Escrow status',
-        resolve: { page: pageLayout('purchase/escrow/escrow-status') },
-        loadComponent: async () =>
-          (await import('@marketplace/purchase/escrow/feature-escrow-status'))
-            .EscrowStatusPage,
-      },
-    ],
+    domain: 'purchase/escrow',
+    access: 'signed-in',
+    store: EscrowStore,
+    views: PAYMENT_VIEWS,
+    oneByOne: true,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'escrow-status',
+      title: 'Escrow status',
+      intro: 'Money we hold until both sides are happy.',
+    },
+  ],
+);

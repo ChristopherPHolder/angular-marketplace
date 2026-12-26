@@ -1,87 +1,71 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AccountDocumentsStore } from '@marketplace/organization/account-documents/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Company papers kept with the account.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Company papers kept with the account. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('organization/account-documents'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Company documents',
-        resolve: {
-          page: pageLayout('organization/account-documents/company-documents'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/account-documents/feature-company-documents'
-            )
-          ).CompanyDocumentsPage,
-      },
-      {
-        path: 'company-document/:id',
-        title: 'Company document',
-        resolve: {
-          page: pageLayout('organization/account-documents/company-document'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/account-documents/feature-company-document'
-            )
-          ).CompanyDocumentPage,
-      },
-      {
-        path: 'file-a-company-document',
-        title: 'File a company document',
-        resolve: {
-          page: pageLayout(
-            'organization/account-documents/file-a-company-document',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/account-documents/feature-file-a-company-document'
-            )
-          ).FileACompanyDocumentPage,
-      },
-      {
-        path: 'document-completeness',
-        title: 'Document completeness',
-        resolve: {
-          page: pageLayout(
-            'organization/account-documents/document-completeness',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/account-documents/feature-document-completeness'
-            )
-          ).DocumentCompletenessPage,
-      },
-      {
-        path: 'request-a-document',
-        title: 'Request a document',
-        resolve: {
-          page: pageLayout('organization/account-documents/request-a-document'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/organization/account-documents/feature-request-a-document'
-            )
-          ).RequestADocumentPage,
-      },
-    ],
+    domain: 'organization/account-documents',
+    access: 'signed-in',
+    store: AccountDocumentsStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'company-documents',
+      title: 'Company documents',
+      intro: 'Contracts, certificates and reports on file.',
+    },
+    {
+      page: 'detail',
+      name: 'company-document',
+      title: 'Company document',
+    },
+    {
+      page: 'create',
+      name: 'file-a-company-document',
+      title: 'File a company document',
+      intro: 'Keep an important paper where others find it.',
+      submit: 'File it',
+      done: 'Filed. Colleagues with access can read it.',
+    },
+    {
+      page: 'overview',
+      name: 'document-completeness',
+      title: 'Document completeness',
+      intro: 'Which expected papers are on file and which are missing.',
+      notes: [
+        {
+          heading: 'Check yearly',
+          text: 'Old copies of policies cause real confusion.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'request-a-document',
+      title: 'Request a document',
+      intro: 'Ask for a paper you cannot find.',
+      submit: 'Request it',
+      done: 'Your request is sent.',
+      steps: [
+        {
+          name: 'Request',
+          schema: {
+            fields: [
+              {
+                name: 'whichDocument',
+                label: 'Which document?',
+                type: 'text',
+                required: true,
+              },
+              { name: 'neededBy', label: 'Needed by', type: 'date' },
+              { name: 'why', label: 'Why?', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

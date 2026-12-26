@@ -1,25 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SamplesStore } from '@marketplace/product/samples/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * Looking and listening before buying.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Looking and listening before buying. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('product/samples')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Sample viewer',
-        resolve: { page: pageLayout('product/samples/sample-viewer') },
-        loadComponent: async () =>
-          (await import('@marketplace/product/samples/feature-sample-viewer'))
-            .SampleViewerPage,
-      },
-    ],
+    domain: 'product/samples',
+    store: SamplesStore,
+    views: LISTING_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'sample-viewer',
+      title: 'Sample viewer',
+      intro: 'A few pages, a short clip or a close look, before you decide.',
+      notes: [
+        {
+          heading: 'What a sample shows',
+          text: 'It is taken from the thing that is on sale, not from an advertisement.',
+        },
+      ],
+    },
+  ],
+);

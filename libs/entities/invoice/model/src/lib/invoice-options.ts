@@ -1,41 +1,59 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface InvoiceOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type InvoiceStatus = 'draft' | 'open' | 'overdue' | 'paid' | 'cancelled';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const INVOICE_STATUSES: readonly InvoiceOption<InvoiceStatus>[] = [
-  { value: 'draft', label: 'Draft', tone: 'neutral' },
-  { value: 'open', label: 'Open', tone: 'warning' },
-  { value: 'overdue', label: 'Overdue', tone: 'danger' },
-  { value: 'paid', label: 'Paid', tone: 'success' },
-  { value: 'cancelled', label: 'Cancelled', tone: 'neutral' },
-];
+export const INVOICE_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['open', 'cancelled'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'open',
+    label: 'Open',
+    tone: 'warning',
+    next: ['paid', 'overdue', 'cancelled'],
+    isOpen: true,
+    step: 'Open again',
+  },
+  {
+    value: 'overdue',
+    label: 'Overdue',
+    tone: 'danger',
+    next: ['paid', 'cancelled'],
+    isOpen: true,
+    step: 'Mark as overdue',
+  },
+  {
+    value: 'paid',
+    label: 'Paid',
+    tone: 'success',
+    next: [],
+    step: 'Mark as paid',
+  },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'neutral',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type InvoiceKind = 'purchase' | 'fees' | 'subscription' | 'credit-note';
+export type InvoiceStatus = ChoiceIn<typeof INVOICE_STATUSES>;
 
-export const INVOICE_KIND_OPTIONS: readonly InvoiceOption<InvoiceKind>[] = [
+export const INVOICE_KIND_OPTIONS = [
   { value: 'purchase', label: 'Purchase', tone: 'neutral' },
   { value: 'fees', label: 'Fees', tone: 'neutral' },
   { value: 'subscription', label: 'Subscription', tone: 'neutral' },
   { value: 'credit-note', label: 'Credit note', tone: 'warning' },
-];
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `invoiceOption(INVOICE_STATUSES, invoice.status)`. */
-export function invoiceOption<Value extends string>(
-  options: readonly InvoiceOption<Value>[],
-  value: Value,
-): InvoiceOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type InvoiceKind = ChoiceIn<typeof INVOICE_KIND_OPTIONS>;

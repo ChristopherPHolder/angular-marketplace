@@ -1,30 +1,26 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Article,
+  ARTICLE_KIND,
+  ArticleDraft,
+  articleProblem,
+  articleStamp,
+} from '@marketplace/entities/article/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { ArticleSource } from '@marketplace/entities/article/contract';
-import {
-  Article,
-  ArticleDraft,
-  canArticleBecome,
-  articleTitle,
-  selectArticles,
-  articleProblem,
-  articleStamp,
-} from '@marketplace/entities/article/model';
-
 import { ArticleRecord, makeArticles } from './make-articles';
 
 /** Articles that live in memory. What people change stays until the server stops. */
 export function createDemoArticleSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): ArticleSource {
+): DataSource<Article, ArticleDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: ArticleRecord): Article => ({
+  const settle = (item: ArticleRecord, now: string): Article => ({
     ...item,
     authorName: demo.nameOf('user', item.authorId),
     editorName: item.editorId ? demo.nameOf('user', item.editorId) : undefined,
@@ -32,16 +28,13 @@ export function createDemoArticleSource(
       ? demo.nameOf('user', item.reviewerId)
       : undefined,
     publishedAt:
-      item.publishedAt ??
-      (item.status === 'published' ? demo.at(0) : undefined),
+      item.publishedAt ?? (item.status === 'published' ? now : undefined),
     changes:
       item.changes && articleStamp(item.changes) !== articleStamp(item)
         ? item.changes
         : undefined,
   });
-  const table = demo.table<Article>('article', articleTitle, (start, chance) =>
-    makeArticles(start, chance).map(settle),
-  );
+  const table = demo.tableOf(ARTICLE_KIND, makeArticles, settle);
   /** Two pages can't have the same address. */
   const taken = ({ id, slug, kind }: Article) =>
     table
@@ -51,20 +44,18 @@ export function createDemoArticleSource(
       : undefined;
 
   return demoSource<Article, ArticleDraft, ArticleRecord>({
-    label: 'article',
+    kind: ARTICLE_KIND,
     table,
-    select: selectArticles,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'draft',
-      updatedAt: demo.at(0),
+      updatedAt: now,
       views: 0,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
 
-    canBecome: canArticleBecome,
     problem: (after) => articleProblem(after) ?? taken(after),
   });
 }

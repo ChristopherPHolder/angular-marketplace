@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readCloseUpOptions } from './close-up-options';
 
 /** What the studio asks about “Close up”. */
-export const closeupSettings = widgetSettings(readCloseUpOptions, [
+export const closeUpSettings = widgetSettings(readCloseUpOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

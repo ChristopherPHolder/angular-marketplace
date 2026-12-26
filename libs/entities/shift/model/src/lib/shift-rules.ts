@@ -1,46 +1,4 @@
 import type { Shift } from './shift';
-import type { ShiftStatus } from './shift-options';
-
-/** What to call one, in a list or a page title. */
-export function shiftTitle(shift: Shift): string {
-  return shift.work;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<ShiftStatus, readonly ShiftStatus[]>> = {
-  open: ['planned', 'cancelled'],
-  planned: ['confirmed', 'offered', 'open', 'cancelled'],
-  confirmed: ['done', 'offered', 'cancelled'],
-  offered: ['planned', 'confirmed', 'cancelled'],
-  done: [],
-  cancelled: [],
-};
-
-const OPEN: readonly ShiftStatus[] = [
-  'open',
-  'planned',
-  'confirmed',
-  'offered',
-];
-
-export function nextShiftStatuses({
-  status,
-}: Pick<Shift, 'status'>): readonly ShiftStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canShiftBecome(
-  { status }: Pick<Shift, 'status'>,
-  next: ShiftStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isShiftOpen({ status }: Pick<Shift, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 const HOUR = 3_600_000;
 const LONGEST = 10;

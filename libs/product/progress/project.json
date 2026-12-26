@@ -4,22 +4,5 @@
   "sourceRoot": "libs/product/progress",
   "prefix": "product",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:product"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/product/progress/ng-package.json",
-        "tsConfig": "libs/product/progress/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/product/progress/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:product"]
 }

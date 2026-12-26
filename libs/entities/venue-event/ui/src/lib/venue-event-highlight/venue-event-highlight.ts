@@ -11,12 +11,11 @@ import {
   placesLeft,
 } from '@marketplace/entities/venue-event/model';
 
-/** What people look for in an event. Every larger view has it in it. */
+/** What people look for in an event. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-venue-event-highlight',
   imports: [DatePipe, Icon, MoneyPipe, TextPipe],
   templateUrl: './venue-event-highlight.html',
-  styleUrl: './venue-event-highlight.scss',
 })
 export class VenueEventHighlight {
   readonly venueEvent = input.required<VenueEvent>();

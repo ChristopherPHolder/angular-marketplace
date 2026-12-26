@@ -8,40 +8,30 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'live',
       about: 'Selling live, with everybody watching.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'live/shows',
       label: 'Shows',
       area: 'live',
       about: 'The programme of live shows.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'live/room',
       label: 'Room',
       area: 'live',
       about: 'Where a show is watched.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'live/replays',
       label: 'Replays',
       area: 'live',
       about: 'Shows you missed.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'live/planning',
       label: 'Planning',
       area: 'live',
       about: 'Preparing a show.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'live/control-room',
@@ -49,39 +39,30 @@ export const blocks: AreaBlocks = {
       area: 'live',
       about: 'Running a show while it is on.',
       uses: ['live/planning'],
-      isAlwaysOn: false,
     },
     {
       name: 'live/audience',
       label: 'Audience',
       area: 'live',
       about: 'What viewers want to know.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'live/moderation',
       label: 'Moderation',
       area: 'live',
       about: 'Keeping the chat friendly.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'live/results',
       label: 'Results',
       area: 'live',
       about: 'How shows sell.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'live/hosts',
       label: 'Hosts',
       area: 'live',
       about: 'The people who present.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +72,6 @@ export const blocks: AreaBlocks = {
       module: 'live/home',
       path: 'live/home',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'live/shows/shows',
@@ -99,7 +79,6 @@ export const blocks: AreaBlocks = {
       module: 'live/shows',
       path: 'live/shows',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'live/shows/show',
@@ -108,7 +87,6 @@ export const blocks: AreaBlocks = {
       path: 'live/shows/show',
       about: 'live-shows',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'live/room/watch-a-show',
@@ -116,7 +94,6 @@ export const blocks: AreaBlocks = {
       module: 'live/room',
       path: 'live/room',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'live/replays/replays',
@@ -124,7 +101,6 @@ export const blocks: AreaBlocks = {
       module: 'live/replays',
       path: 'live/replays',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'live/replays/replay',
@@ -133,7 +109,6 @@ export const blocks: AreaBlocks = {
       path: 'live/replays/replay',
       about: 'live-shows',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'live/planning/my-shows',
@@ -141,7 +116,6 @@ export const blocks: AreaBlocks = {
       module: 'live/planning',
       path: 'live/planning',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'live/planning/plan-a-show',
@@ -149,7 +123,6 @@ export const blocks: AreaBlocks = {
       module: 'live/planning',
       path: 'live/planning/plan-a-show',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'live/planning/show-script',
@@ -157,7 +130,6 @@ export const blocks: AreaBlocks = {
       module: 'live/planning',
       path: 'live/planning/show-script',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'live/control-room/control-room',
@@ -165,7 +137,6 @@ export const blocks: AreaBlocks = {
       module: 'live/control-room',
       path: 'live/control-room',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'live/control-room/camera-check',
@@ -173,7 +144,6 @@ export const blocks: AreaBlocks = {
       module: 'live/control-room',
       path: 'live/control-room/camera-check',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'live/audience/audience-questions',
@@ -181,7 +151,6 @@ export const blocks: AreaBlocks = {
       module: 'live/audience',
       path: 'live/audience',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'live/audience/audience-vote',
@@ -189,7 +158,6 @@ export const blocks: AreaBlocks = {
       module: 'live/audience',
       path: 'live/audience/audience-vote',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'live/moderation/show-moderation',
@@ -197,7 +165,6 @@ export const blocks: AreaBlocks = {
       module: 'live/moderation',
       path: 'live/moderation',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'live/results/show-results',
@@ -205,7 +172,6 @@ export const blocks: AreaBlocks = {
       module: 'live/results',
       path: 'live/results',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'live/hosts/hosts',
@@ -213,7 +179,6 @@ export const blocks: AreaBlocks = {
       module: 'live/hosts',
       path: 'live/hosts',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'live/hosts/host',
@@ -222,7 +187,6 @@ export const blocks: AreaBlocks = {
       path: 'live/hosts/host',
       about: 'users',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'live/hosts/become-a-host',
@@ -230,7 +194,6 @@ export const blocks: AreaBlocks = {
       module: 'live/hosts',
       path: 'live/hosts/become-a-host',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -238,38 +201,30 @@ export const blocks: AreaBlocks = {
       name: 'live/home/live-now',
       label: 'Live now',
       module: 'live/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'live/shows/next-show',
       label: 'Next show',
       module: 'live/shows',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'live/replays/best-moments',
       label: 'Best moments',
       module: 'live/replays',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'live/audience/live-vote',
       label: 'Live vote',
       module: 'live/audience',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'live/results/show-sales',
       label: 'Show sales',
       module: 'live/results',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
   ],

@@ -1,67 +1,80 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { MacrosStore } from '@marketplace/helpdesk/macros/data-access';
+import { MESSAGE_TEMPLATE_VIEWS } from '@marketplace/entities/message-template/ui';
 
-/**
- * Answers written once and used often.
- * Only for people with `helpdesk.macros.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Answers written once and used often. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('helpdesk/macros'),
-      permissionGuard('helpdesk.macros.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Saved replies',
-        resolve: { page: pageLayout('helpdesk/macros/saved-replies') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/macros/feature-saved-replies'))
-            .SavedRepliesPage,
-      },
-      {
-        path: 'saved-reply/:id',
-        title: 'Saved reply',
-        resolve: { page: pageLayout('helpdesk/macros/saved-reply') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/macros/feature-saved-reply'))
-            .SavedReplyPage,
-      },
-      {
-        path: 'write-a-saved-reply',
-        title: 'Write a saved reply',
-        resolve: { page: pageLayout('helpdesk/macros/write-a-saved-reply') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/macros/feature-write-a-saved-reply'
-            )
-          ).WriteASavedReplyPage,
-      },
-      {
-        path: 'reply-usage',
-        title: 'Reply usage',
-        resolve: { page: pageLayout('helpdesk/macros/reply-usage') },
-        loadComponent: async () =>
-          (await import('@marketplace/helpdesk/macros/feature-reply-usage'))
-            .ReplyUsagePage,
-      },
-      {
-        path: 'organise-reply-folders',
-        title: 'Organise reply folders',
-        resolve: { page: pageLayout('helpdesk/macros/organise-reply-folders') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/macros/feature-organise-reply-folders'
-            )
-          ).OrganiseReplyFoldersPage,
-      },
-    ],
+    domain: 'helpdesk/macros',
+    access: 'permission',
+    store: MacrosStore,
+    views: MESSAGE_TEMPLATE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'saved-replies',
+      title: 'Saved replies',
+      intro: 'Ready answers, grouped by subject.',
+    },
+    {
+      page: 'detail',
+      name: 'saved-reply',
+      title: 'Saved reply',
+    },
+    {
+      page: 'create',
+      name: 'write-a-saved-reply',
+      title: 'Write a saved reply',
+      intro: 'Turn an answer you keep typing into one click.',
+      submit: 'Save the reply',
+      done: 'The reply is saved.',
+    },
+    {
+      page: 'overview',
+      name: 'reply-usage',
+      title: 'Reply usage',
+      intro: 'Which replies help, and which nobody picks.',
+      notes: [
+        {
+          heading: 'Still true',
+          text: 'Read the ten most used once a quarter. Prices and rules change under them.',
+        },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'organise-reply-folders',
+      title: 'Organise reply folders',
+      intro: 'Keep replies where agents will look for them.',
+      submit: 'Save the folders',
+      done: 'The folders are saved.',
+      steps: [
+        {
+          name: 'Folders',
+          schema: {
+            fields: [
+              {
+                name: 'folderNewReplies',
+                label: 'Folder for new replies',
+                type: 'text',
+              },
+              {
+                name: 'showUnusedReplies',
+                label: 'Show unused replies last',
+                type: 'yes-no',
+              },
+              {
+                name: 'sortBy',
+                label: 'Sort by',
+                type: 'choice',
+                options: toOptions(['Name', 'Use', 'Date changed']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

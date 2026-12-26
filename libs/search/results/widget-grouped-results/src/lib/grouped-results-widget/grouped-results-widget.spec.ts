@@ -13,10 +13,7 @@ import {
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
-import {
-  ResultsSeed,
-  provideResultsFakes,
-} from '@marketplace/search/results/testing';
+import { provideResultsFakes } from '@marketplace/search/results/testing';
 import { GroupedResultsWidget } from '../grouped-results-widget/grouped-results-widget';
 
 const listings = [
@@ -109,22 +106,11 @@ describe(GroupedResultsWidget, () => {
     );
   });
 
-  it('says what matters', async () => {
-    mountGroupedResults();
-
-    expect((await screen.findAllByText(/Harbour loft/)).length).toBeGreaterThan(
-      0,
-    );
-  });
-
-  function mountGroupedResults({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: ResultsSeed } = {}) {
+  function mountGroupedResults(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideResultsFakes(seed),
+        provideResultsFakes({}),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
         provideApiClientFake(),

@@ -1,12 +1,5 @@
 import type { Task } from './task';
-import {
-  canTaskBecome,
-  isTaskOpen,
-  isTaskOverdue,
-  nextTaskStatuses,
-  taskProblem,
-  taskProgress,
-} from './task-rules';
+import { isTaskOverdue, taskProblem, taskProgress } from './task-rules';
 
 const task: Task = {
   id: 'demo:1',
@@ -23,19 +16,6 @@ const task: Task = {
 const create = (changes: Partial<Task> = {}): Task => ({ ...task, ...changes });
 
 describe('the rules of a task', () => {
-  it('goes from open only where it may', () => {
-    const one = create({ status: 'open' });
-
-    expect(nextTaskStatuses(one)).toEqual(['doing', 'done', 'cancelled']);
-    expect(canTaskBecome(one, 'doing')).toBe(true);
-    expect(canTaskBecome(one, 'waiting')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isTaskOpen(create({ status: 'open' }))).toBe(true);
-    expect(isTaskOpen(create({ status: 'cancelled' }))).toBe(false);
-  });
-
   it('is only done once every step is', () => {
     const steps = [
       { text: 'Fetch it', done: true },

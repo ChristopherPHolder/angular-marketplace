@@ -5,7 +5,7 @@ import {
   provideEnvironmentInitializer,
 } from '@angular/core';
 import { provideMarket } from '@marketplace/core/configuration/testing';
-import { LayoutRegistry } from '@marketplace/core/layout/util';
+import { provideNoLayouts } from '@marketplace/core/layout/testing';
 import { provideSignedInUser } from '@marketplace/core/session/testing';
 import { provideTrackerFake } from '@marketplace/core/tracking/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
@@ -41,23 +41,12 @@ export function providePaymentsFakes(
     provideSignedInUser({ id: 'demo:1', name: 'Ada Buyer', permissions: [] }),
     provideTrackerFake(),
     provideWidgetRegistryFake(),
-    {
-      // Nobody arranged these pages, so they show only their own content.
-      provide: LayoutRegistry,
-      useValue: {
-        find: () => undefined,
-        load: () => Promise.reject(new Error('No layouts here')),
-      } satisfies LayoutRegistry,
-    },
+    provideNoLayouts(),
     providePaymentRepositoryFake(),
     provideListingRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(PaymentRepositoryFake).setPayments(
-        seed.payments ?? paymentMother.list(5),
-      );
-      inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
-      );
+      inject(PaymentRepositoryFake).set(seed.payments ?? paymentMother.list(5));
+      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
     }),
   ]);
 }

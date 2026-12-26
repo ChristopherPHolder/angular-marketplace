@@ -1,7 +1,9 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
+import { TestClock } from 'effect/testing';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import type { TicketDraft } from '@marketplace/entities/ticket/model';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
-import { fixedClock } from '@marketplace/toolkit/testing';
 import { createDemoTicketSource } from './create-demo-ticket-source';
 
 const harbour = mergeConfiguration({ market: 'harbour', name: 'Harbour' });
@@ -15,296 +17,364 @@ const draft: TicketDraft = {
 };
 
 describe(createDemoTicketSource, () => {
-  it('sold every place at most once before the first day', async () => {
-    const { tickets } = setup();
+  it.effect('sold every place at most once before the first day', () =>
+    Effect.gen(function* () {
+      const { tickets } = yield* setup();
 
-    const { items } = await tickets.list({ pageSize: 5000 });
+      const { items } = yield* tickets.list({ pageSize: 5000 });
 
-    const taken = items
-      .filter(({ status }) => status !== 'cancelled')
-      .map((one) => `${one.eventId} ${one.placeId}`);
-    expect(new Set(taken).size).toBe(taken.length);
-    expect(taken.length).toBeGreaterThan(500);
-    // Something unknown would be shown by its id, and a place without a price as nothing.
-    const names = items.flatMap((one) => [
-      one.eventName,
-      one.buyerName,
-      one.seasonName,
-      one.zoneName,
-    ]);
-    expect(
-      names.filter((name) => name === '' || name?.startsWith('demo:')),
-    ).toEqual([]);
-    expect(new Set(items.map(({ code }) => code)).size).toBe(items.length);
-  });
+      const taken = items
+        .filter(({ status }) => status !== 'cancelled')
+        .map((one) => `${one.eventId} ${one.placeId}`);
+      expect(new Set(taken).size).toBe(taken.length);
+      expect(taken.length).toBeGreaterThan(500);
+      // Something unknown would be shown by its id, and a place without a price as nothing.
+      const names = items.flatMap((one) => [
+        one.eventName,
+        one.buyerName,
+        one.seasonName,
+        one.zoneName,
+      ]);
+      expect(
+        names.filter((name) => name === '' || name?.startsWith('demo:')),
+      ).toEqual([]);
+      expect(new Set(items.map(({ code }) => code)).size).toBe(items.length);
+    }),
+  );
 
   describe('when many people want the same place', () => {
-    it('gives it to one of them', async () => {
-      const { tickets, freeSeats } = setup();
-      const [seat] = await freeSeats();
+    it.effect('gives it to one of them', () =>
+      Effect.gen(function* () {
+        const { tickets, freeSeats } = yield* setup();
+        const [seat] = yield* freeSeats();
 
-      const answers = await Promise.all(
-        Array.from({ length: 40 }, () =>
-          tickets.hold({ eventId, places: [seat] }),
-        ),
-      );
+        const answers = yield* Effect.all(
+          Array.from({ length: 40 }, () =>
+            tickets.hold({ eventId, places: [seat] }),
+          ),
+          { concurrency: 'unbounded' },
+        );
 
-      const winners = answers.filter(({ holdCode }) => holdCode);
-      expect(winners).toHaveLength(1);
-      expect(winners[0].tickets).toMatchObject([
-        { placeId: seat, status: 'reserved' },
-      ]);
-      expect(answers.filter(({ gone }) => gone.includes(seat))).toHaveLength(
-        39,
-      );
-    });
+        const winners = answers.filter(({ holdCode }) => holdCode);
+        expect(winners).toHaveLength(1);
+        expect(winners[0].tickets).toMatchObject([
+          { placeId: seat, status: 'reserved' },
+        ]);
+        expect(answers.filter(({ gone }) => gone.includes(seat))).toHaveLength(
+          39,
+        );
+      }),
+    );
 
-    it('gives it to one of them at the door and online together', async () => {
-      const { tickets, freeSeats } = setup();
-      const [seat] = await freeSeats();
+    it.effect('gives it to one of them at the door and online together', () =>
+      Effect.gen(function* () {
+        const { tickets, freeSeats } = yield* setup();
+        const [seat] = yield* freeSeats();
 
-      const [online, atTheDoor] = await Promise.allSettled([
-        tickets.hold({ eventId, places: [seat] }),
-        tickets.create({ ...draft, placeId: seat }),
-      ]);
+        const [online, atTheDoor] = yield* Effect.all(
+          [
+            tickets.hold({ eventId, places: [seat] }),
+            Effect.flip(tickets.create({ ...draft, placeId: seat })),
+          ],
+          { concurrency: 'unbounded' },
+        );
 
-      expect(online).toMatchObject({ value: { tickets: [{ placeId: seat }] } });
-      expect(atTheDoor).toMatchObject({
-        reason: { status: 409, message: 'Somebody else has this place' },
-      });
-    });
+        expect(online).toMatchObject({ tickets: [{ placeId: seat }] });
+        expect(atTheDoor).toMatchObject({
+          _tag: 'Conflict',
+          message: 'Somebody else has this place',
+        });
+      }),
+    );
 
-    it('never lets more people stand than there is room', async () => {
-      const { tickets } = setup();
+    it.effect('never lets more people stand than there is room', () =>
+      Effect.gen(function* () {
+        const { tickets } = yield* setup();
 
-      const answers = await Promise.all(
-        Array.from({ length: 30 }, () =>
-          tickets.hold({ eventId, places: ['F', 'F', 'F'] }),
-        ),
-      );
+        const answers = yield* Effect.all(
+          Array.from({ length: 30 }, () =>
+            tickets.hold({ eventId, places: ['F', 'F', 'F'] }),
+          ),
+          { concurrency: 'unbounded' },
+        );
 
-      const { items } = await tickets.list({
-        filters: { eventId },
-        pageSize: 5000,
-      });
-      const standing = items.filter(
-        ({ placeId, status }) =>
-          placeId.startsWith('F/') && status !== 'cancelled',
-      );
-      expect(standing.length).toBeLessThanOrEqual(60);
-      expect(new Set(standing.map(({ placeId }) => placeId)).size).toBe(
-        standing.length,
-      );
-      expect(answers.some(({ holdCode }) => !holdCode)).toBe(true);
-    });
+        const { items } = yield* tickets.list({
+          filters: { eventId },
+          pageSize: 5000,
+        });
+        const standing = items.filter(
+          ({ placeId, status }) =>
+            placeId.startsWith('F/') && status !== 'cancelled',
+        );
+        expect(standing.length).toBeLessThanOrEqual(60);
+        expect(new Set(standing.map(({ placeId }) => placeId)).size).toBe(
+          standing.length,
+        );
+        expect(answers.some(({ holdCode }) => !holdCode)).toBe(true);
+      }),
+    );
   });
 
   describe('a hold', () => {
-    it('is for all of the places, or only for the rest if somebody wants that', async () => {
-      const { tickets, freeSeats } = setup();
-      const [first, second] = await freeSeats();
-      await tickets.hold({ eventId, places: [first] });
+    it.effect(
+      'is for all of the places, or only for the rest if somebody wants that',
+      () =>
+        Effect.gen(function* () {
+          const { tickets, freeSeats } = yield* setup();
+          const [first, second] = yield* freeSeats();
+          yield* tickets.hold({ eventId, places: [first] });
 
-      const none = await tickets.hold({ eventId, places: [first, second] });
-      const rest = await tickets.hold({
-        eventId,
-        places: [first, second],
-        keepRest: true,
-      });
+          const none = yield* tickets.hold({
+            eventId,
+            places: [first, second],
+          });
+          const rest = yield* tickets.hold({
+            eventId,
+            places: [first, second],
+            keepRest: true,
+          });
 
-      expect(none).toEqual({ tickets: [], gone: [first] });
-      expect(rest).toMatchObject({
-        tickets: [{ placeId: second }],
-        gone: [first],
-      });
-    });
+          expect(none).toEqual({ tickets: [], gone: [first] });
+          expect(rest).toMatchObject({
+            tickets: [{ placeId: second }],
+            gone: [first],
+          });
+        }),
+    );
 
-    it('ends by itself, and then the place is free for the next one', async () => {
-      const { tickets, clock, freeSeats } = setup();
-      const [seat] = await freeSeats();
-      const { holdCode = '', until } = await tickets.hold({
-        eventId,
-        places: [seat],
-      });
-      expect(until).toBe('2026-03-09T12:10:00.000Z');
+    it.effect(
+      'ends by itself, and then the place is free for the next one',
+      () =>
+        Effect.gen(function* () {
+          const { tickets, freeSeats } = yield* setup();
+          const [seat] = yield* freeSeats();
+          const { holdCode = '', until } = yield* tickets.hold({
+            eventId,
+            places: [seat],
+          });
+          expect(until).toBe('2026-03-09T12:10:00.000Z');
 
-      clock.advance({ minutes: 10 });
-      const next = await tickets.hold({ eventId, places: [seat] });
+          yield* TestClock.adjust('10 minutes');
+          const next = yield* tickets.hold({ eventId, places: [seat] });
 
-      expect(next.gone).toEqual([]);
-      await expect(tickets.confirm(holdCode)).rejects.toMatchObject({
-        status: 409,
-      });
-      expect(await tickets.confirm(next.holdCode ?? '')).toMatchObject([
-        { placeId: seat, status: 'valid' },
-      ]);
-    });
+          expect(next.gone).toEqual([]);
+          expect(yield* Effect.flip(tickets.confirm(holdCode))).toMatchObject({
+            _tag: 'Conflict',
+          });
+          expect(yield* tickets.confirm(next.holdCode ?? '')).toMatchObject([
+            { placeId: seat, status: 'valid' },
+          ]);
+        }),
+    );
 
-    it('becomes tickets with names once they have paid, and is no longer in the way when let go', async () => {
-      const { tickets, freeSeats } = setup();
-      const [first, second, third] = await freeSeats();
-      const kept = await tickets.hold({ eventId, places: [first, second] });
-      const dropped = await tickets.hold({ eventId, places: [third] });
+    it.effect(
+      'becomes tickets with names once they have paid, and is no longer in the way when let go',
+      () =>
+        Effect.gen(function* () {
+          const { tickets, freeSeats } = yield* setup();
+          const [first, second, third] = yield* freeSeats();
+          const kept = yield* tickets.hold({
+            eventId,
+            places: [first, second],
+          });
+          const dropped = yield* tickets.hold({ eventId, places: [third] });
 
-      const paid = await tickets.confirm(kept.holdCode ?? '', {
-        buyerId: 'demo:1',
-        holderNames: ['Ada Field', 'Bo Reed'],
-      });
-      await tickets.release(dropped.holdCode ?? '');
-      await tickets.release(dropped.holdCode ?? '');
+          const paid = yield* tickets.confirm(kept.holdCode ?? '', {
+            buyerId: 'demo:1',
+            holderNames: ['Ada Field', 'Bo Reed'],
+          });
+          yield* tickets.release(dropped.holdCode ?? '');
+          yield* tickets.release(dropped.holdCode ?? '');
 
-      expect(paid).toMatchObject([
-        { status: 'valid', holderName: 'Ada Field', buyerName: 'Ada Field' },
-        { status: 'valid', holderName: 'Bo Reed' },
-      ]);
-      expect(paid[0].reservedUntil).toBeUndefined();
-      expect(await tickets.hold({ eventId, places: [third] })).toMatchObject({
-        gone: [],
-      });
-    });
+          expect(paid).toMatchObject([
+            {
+              status: 'valid',
+              holderName: 'Ada Field',
+              buyerName: 'Ada Field',
+            },
+            { status: 'valid', holderName: 'Bo Reed' },
+          ]);
+          expect(paid[0].reservedUntil).toBeUndefined();
+          expect(
+            yield* tickets.hold({ eventId, places: [third] }),
+          ).toMatchObject({
+            gone: [],
+          });
+        }),
+    );
 
-    it('costs less for those who show why, one place for each time it was asked', async () => {
-      const { tickets, freeSeats } = setup();
-      const [seat] = await freeSeats();
+    it.effect(
+      'costs less for those who show why, one place for each time it was asked',
+      () =>
+        Effect.gen(function* () {
+          const { tickets, freeSeats } = yield* setup();
+          const [seat] = yield* freeSeats();
 
-      const { tickets: held } = await tickets.hold({
-        eventId,
-        places: [seat, 'F', 'F'],
-        reduced: ['F'],
-      });
+          const { tickets: held } = yield* tickets.hold({
+            eventId,
+            places: [seat, 'F', 'F'],
+            reduced: ['F'],
+          });
 
-      expect(held.map(({ needsProof }) => needsProof)).toEqual([
-        false,
-        true,
-        false,
-      ]);
-      expect(held[1].price.amount).toBeLessThan(held[2].price.amount);
-    });
+          expect(held.map(({ needsProof }) => needsProof)).toEqual([
+            false,
+            true,
+            false,
+          ]);
+          expect(held[1].price.amount).toBeLessThan(held[2].price.amount);
+        }),
+    );
 
-    it('knows which desk took the money', async () => {
-      const { tickets, freeSeats } = setup();
-      const { holdCode = '' } = await tickets.hold({
-        eventId,
-        places: (await freeSeats()).slice(0, 1),
-      });
+    it.effect('knows which desk took the money', () =>
+      Effect.gen(function* () {
+        const { tickets, freeSeats } = yield* setup();
+        const { holdCode = '' } = yield* tickets.hold({
+          eventId,
+          places: (yield* freeSeats()).slice(0, 1),
+        });
 
-      const paid = await tickets.confirm(holdCode, {
-        channel: 'door',
-        desk: 'Main desk',
-        paidWith: 'cash',
-      });
+        const paid = yield* tickets.confirm(holdCode, {
+          channel: 'door',
+          desk: 'Main desk',
+          paidWith: 'cash',
+        });
 
-      expect(paid).toMatchObject([
-        { channel: 'door', desk: 'Main desk', paidWith: 'cash' },
-      ]);
-    });
+        expect(paid).toMatchObject([
+          { channel: 'door', desk: 'Main desk', paidWith: 'cash' },
+        ]);
+      }),
+    );
 
-    it('needs an event on sale, and has a limit for each person', async () => {
-      const { tickets, freeSeats } = setup();
-      const seats = await freeSeats();
+    it.effect('needs an event on sale, and has a limit for each person', () =>
+      Effect.gen(function* () {
+        const { tickets, freeSeats } = yield* setup();
+        const seats = yield* freeSeats();
 
-      await expect(
-        tickets.hold({ eventId: 'demo:12', places: seats.slice(0, 1) }),
-      ).rejects.toMatchObject({ status: 409 });
-      await expect(
-        tickets.hold({ eventId: 'demo:99', places: ['A/1/1'] }),
-      ).rejects.toMatchObject({ status: 404 });
-      await expect(
-        tickets.hold({ eventId, places: seats.slice(0, 9) }),
-      ).rejects.toMatchObject({ status: 400 });
-    });
+        expect(
+          yield* Effect.flip(
+            tickets.hold({ eventId: 'demo:12', places: seats.slice(0, 1) }),
+          ),
+        ).toMatchObject({ _tag: 'Conflict' });
+        expect(
+          yield* Effect.flip(
+            tickets.hold({ eventId: 'demo:99', places: ['A/1/1'] }),
+          ),
+        ).toMatchObject({ _tag: 'NotFound' });
+        expect(
+          yield* Effect.flip(
+            tickets.hold({ eventId, places: seats.slice(0, 9) }),
+          ),
+        ).toMatchObject({ _tag: 'Invalid' });
+      }),
+    );
   });
 
-  it('knows itself what a place costs', async () => {
-    const { tickets } = setup();
-    const sent = {
-      ...draft,
-      price: { amount: 1, currency: 'EUR' },
-    } as TicketDraft;
+  it.effect('knows itself what a place costs', () =>
+    Effect.gen(function* () {
+      const { tickets } = yield* setup();
+      const sent = {
+        ...draft,
+        price: { amount: 1, currency: 'EUR' },
+      } as TicketDraft;
 
-    const full = await tickets.create(sent);
-    const season = await tickets.create({
-      ...sent,
-      placeId: 'F/59',
-      channel: 'season',
-      seasonId: 'demo:1',
-    });
-    const guest = await tickets.create({
-      ...sent,
-      placeId: 'F/58',
-      channel: 'guest',
-    });
+      const full = yield* tickets.create(sent);
+      const season = yield* tickets.create({
+        ...sent,
+        placeId: 'F/59',
+        channel: 'season',
+        seasonId: 'demo:1',
+      });
+      const guest = yield* tickets.create({
+        ...sent,
+        placeId: 'F/58',
+        channel: 'guest',
+      });
 
-    expect(full.price.amount).toBeGreaterThan(1);
-    expect(season.price.amount).toBeCloseTo(full.price.amount * 0.8);
-    expect(guest.price.amount).toBe(0);
-    expect(full).toMatchObject({
-      zoneName: 'Front of stage',
-      placeName: 'Front of stage',
-    });
-  });
+      expect(full.price.amount).toBeGreaterThan(1);
+      expect(season.price.amount).toBeCloseTo(full.price.amount * 0.8);
+      expect(guest.price.amount).toBe(0);
+      expect(full).toMatchObject({
+        zoneName: 'Front of stage',
+        placeName: 'Front of stage',
+      });
+    }),
+  );
 
-  it('refuses a place this hall does not have', async () => {
-    const { tickets } = setup();
+  it.effect('refuses a place this hall does not have', () =>
+    Effect.gen(function* () {
+      const { tickets } = yield* setup();
 
-    await expect(
-      tickets.create({ ...draft, placeId: 'Z/1/1' }),
-    ).rejects.toMatchObject({ status: 409 });
-  });
+      expect(
+        yield* Effect.flip(tickets.create({ ...draft, placeId: 'Z/1/1' })),
+      ).toMatchObject({ _tag: 'Conflict' });
+    }),
+  );
 
-  it('lets nobody make money with a resale', async () => {
-    const { tickets } = setup();
-    const { id, price } = await tickets.create(draft);
-    const more = { amount: price.amount + 0.01, currency: price.currency };
+  it.effect('lets nobody make money with a resale', () =>
+    Effect.gen(function* () {
+      const { tickets } = yield* setup();
+      const { id, price } = yield* tickets.create(draft);
+      const more = { amount: price.amount + 0.01, currency: price.currency };
 
-    await expect(
-      tickets.change(id, { status: 'offered' }),
-    ).rejects.toMatchObject({ status: 409 });
-    await expect(
-      tickets.change(id, { status: 'offered', askingPrice: more }),
-    ).rejects.toMatchObject({ status: 409 });
-    expect(
-      await tickets.change(id, { status: 'offered', askingPrice: price }),
-    ).toMatchObject({ status: 'offered' });
-    expect(
-      (await tickets.change(id, { status: 'valid' })).askingPrice,
-    ).toBeUndefined();
-  });
+      expect(
+        yield* Effect.flip(tickets.change(id, { status: 'offered' })),
+      ).toMatchObject({ _tag: 'Conflict' });
+      expect(
+        yield* Effect.flip(
+          tickets.change(id, { status: 'offered', askingPrice: more }),
+        ),
+      ).toMatchObject({ _tag: 'Conflict' });
+      expect(
+        yield* tickets.change(id, { status: 'offered', askingPrice: price }),
+      ).toMatchObject({ status: 'offered' });
+      expect(
+        (yield* tickets.change(id, { status: 'valid' })).askingPrice,
+      ).toBeUndefined();
+    }),
+  );
 
-  it('gives a cancelled place to somebody else, and does not take it away again', async () => {
-    const { tickets } = setup();
-    const first = await tickets.create(draft);
-    await tickets.change(first.id, { status: 'cancelled' });
+  it.effect(
+    'gives a cancelled place to somebody else, and does not take it away again',
+    () =>
+      Effect.gen(function* () {
+        const { tickets } = yield* setup();
+        const first = yield* tickets.create(draft);
+        yield* tickets.change(first.id, { status: 'cancelled' });
 
-    expect(await tickets.create(draft)).toMatchObject({
-      status: 'valid',
-      placeId: 'F/60',
-    });
-    await expect(
-      tickets.change(first.id, { status: 'valid' }),
-    ).rejects.toMatchObject({ status: 409 });
-  });
+        expect(yield* tickets.create(draft)).toMatchObject({
+          status: 'valid',
+          placeId: 'F/60',
+        });
+        expect(
+          yield* Effect.flip(tickets.change(first.id, { status: 'valid' })),
+        ).toMatchObject({ _tag: 'Conflict' });
+      }),
+  );
 
-  it('writes down when somebody came in, once', async () => {
-    const { tickets, clock } = setup();
-    const { id } = await tickets.create(draft);
+  it.effect('writes down when somebody came in, once', () =>
+    Effect.gen(function* () {
+      const { tickets } = yield* setup();
+      const { id } = yield* tickets.create(draft);
 
-    await tickets.change(id, { status: 'inside' });
-    clock.advance({ minutes: 30 });
-    await tickets.change(id, { status: 'outside' });
-    const back = await tickets.change(id, { status: 'inside' });
+      yield* tickets.change(id, { status: 'inside' });
+      yield* TestClock.adjust('30 minutes');
+      yield* tickets.change(id, { status: 'outside' });
+      const back = yield* tickets.change(id, { status: 'inside' });
 
-    expect(back.enteredAt).toBe('2026-03-09T12:00:00.000Z');
-  });
+      expect(back.enteredAt).toBe('2026-03-09T12:00:00.000Z');
+    }),
+  );
 });
 
-function setup() {
-  const clock = fixedClock();
-  const connection = createDemoConnection({ now: clock.now });
+const firstDay = new Date('2026-03-09T12:00:00Z');
+
+const setup = Effect.fnUntraced(function* () {
+  yield* TestClock.setTime(firstDay.getTime());
+  const connection = createDemoConnection({ firstDay });
   const tickets = createDemoTicketSource(harbour, connection);
   /** Seats in the stalls nobody has bought. */
-  const freeSeats = async () => {
-    const { items } = await tickets.list({
+  const freeSeats = Effect.fnUntraced(function* () {
+    const { items } = yield* tickets.list({
       filters: { eventId },
       pageSize: 5000,
     });
@@ -318,6 +388,6 @@ function setup() {
         Array.from({ length: 14 }, (_, seat) => `A/${row}/${seat + 1}`),
       )
       .filter((id) => !taken.has(id) && !id.startsWith('A/3/'));
-  };
-  return { tickets, clock, freeSeats };
-}
+  });
+  return { tickets, freeSeats };
+});

@@ -4,22 +4,23 @@ import { Words } from '../words';
 export const sellerSuccess: Words = {
   'A short lesson a week is enough to keep improving.':
     'Una lección corta por semana basta para seguir mejorando.',
+  Acknowledgement: 'Confirmación',
   'Book a coaching call': 'Reservar una llamada de coaching',
   'Book the call': 'Reservar la llamada',
   'Booked. We send the link.': 'Reservada. Te enviamos el enlace.',
   'Courses published': 'Cursos publicados',
+  'in the works': 'en proceso',
   'Learning progress': 'Progreso de aprendizaje',
   'Lessons for you': 'Lecciones para ti',
   'Lessons from short tips to full courses.':
     'Lecciones, desde consejos breves hasta cursos completos.',
   'Lessons you finished and those left.':
     'Las lecciones que terminaste y las que quedan.',
-  'New courses show up here by themselves.':
-    'Los cursos nuevos aparecen aquí solos.',
   'New in the academy': 'Novedades en la academia',
   'No course yet': 'Aún no hay cursos',
   'No new course': 'No hay cursos nuevos',
   'Rate a lesson': 'Valorar una lección',
+  'Read the rule': 'Leer la regla',
   'Say whether a lesson helped.': 'Di si una lección te ayudó.',
   'Seller lesson': 'Lección para vendedores',
   'Seller lessons': 'Lecciones para vendedores',
@@ -29,6 +30,7 @@ export const sellerSuccess: Words = {
   'Ten minutes': 'Diez minutos',
   'Thank you for the rating.': 'Gracias por la valoración.',
   'There are no courses yet': 'Aún no hay cursos',
+  Times: 'Tiempos',
   'What do you want to solve?': '¿Qué quieres resolver?',
   'A warning is easier to clear than a restriction.':
     'Una advertencia es más fácil de resolver que una restricción.',
@@ -254,7 +256,6 @@ export const sellerSuccess: Words = {
     'Algunos productos requieren permiso previo.',
   'Start early': 'Empieza pronto',
   'The permit is renewed.': 'El permiso está renovado.',
-  'What it allows and until when.': 'Qué permite y hasta cuándo.',
   'Where do you source it?': '¿Dónde te abasteces?',
   'You applied for nothing': 'No has solicitado nada',
   'Your application is in review.': 'Tu solicitud está en revisión.',
@@ -442,5 +443,4 @@ export const sellerSuccess: Words = {
   'Verification step': 'Paso de verificación',
   'Verification steps': 'Pasos de verificación',
   'What still needs proof.': 'Lo que aún hay que acreditar.',
-  'What to send and why it is needed.': 'Qué enviar y por qué es necesario.',
 };

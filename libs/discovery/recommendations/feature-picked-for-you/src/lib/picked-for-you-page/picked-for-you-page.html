@@ -8,11 +8,12 @@
     @if (suggestions.listings(); as listings) {
       <h2>{{ heading() | text }}</h2>
       @if (listings.length) {
-        <entity-listing-collection
+        <core-kind-collection
           even
           [label]="heading() | text"
           link="listing/details"
-          [listings]="listings"
+          [views]="views"
+          [all]="listings"
         />
       } @else {
         <ds-empty-state

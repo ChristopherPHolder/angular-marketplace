@@ -212,7 +212,7 @@ async function openEditor({
   TestBed.createComponent(SeatingPlanEditorPage);
   await screen.findByRole('heading', { level: 1 });
   return {
-    savedPlan: () => TestBed.inject(VenueRepositoryFake).getVenues()[0].plan,
+    savedPlan: () => TestBed.inject(VenueRepositoryFake).all()[0].plan,
   };
 }
 

@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readFinderTeaserOptions } from './finder-teaser-options';
 
 /** What the studio asks about “Finder teaser”. */
-export const finderteaserSettings = widgetSettings(readFinderTeaserOptions, [
+export const finderTeaserSettings = widgetSettings(readFinderTeaserOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'questions',

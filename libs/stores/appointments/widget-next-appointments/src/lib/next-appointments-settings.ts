@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readNextAppointmentsOptions } from './next-appointments-options';
 
 /** What the studio asks about “Next appointments”. */
-export const nextappointmentsSettings = widgetSettings(
+export const nextAppointmentsSettings = widgetSettings(
   readNextAppointmentsOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

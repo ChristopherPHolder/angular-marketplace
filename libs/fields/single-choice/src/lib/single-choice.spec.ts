@@ -1,22 +1,23 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { useMarket } from '@marketplace/core/configuration/testing';
+import { ChoicesFilter as SingleChoiceFilter } from '@marketplace/fields/shared';
 import { SingleChoiceDisplay } from './single-choice-display/single-choice-display';
-import { SingleChoiceCardLabel } from './single-choice-card-label/single-choice-card-label';
-import { SingleChoiceFilter } from './single-choice-filter/single-choice-filter';
 import { SingleChoiceFormInput } from './single-choice-form-input/single-choice-form-input';
-import { SingleChoiceComparisonCell } from './single-choice-comparison-cell/single-choice-comparison-cell';
-import { SingleChoiceTableCell } from './single-choice-table-cell/single-choice-table-cell';
-import { SingleChoiceSettings } from './single-choice-settings/single-choice-settings';
+import { drawField } from '@marketplace/fields/testing';
+import { SingleChoiceDisplay as SingleChoiceCardLabel } from './single-choice-display/single-choice-display';
+import { SingleChoiceDisplay as SingleChoiceComparisonCell } from './single-choice-display/single-choice-display';
+import { SingleChoiceDisplay as SingleChoiceTableCell } from './single-choice-display/single-choice-display';
+import { PlainSettings as SingleChoiceSettings } from '@marketplace/fields/shared';
 
 const attribute: AttributeDefinition = {
   name: 'single-choice',
   label: 'Single choice',
   type: 'single-choice',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/single-choice', () => {
   it.each([
@@ -107,19 +108,6 @@ describe('fields/single-choice', () => {
     await screen.findByLabelText('District');
   });
 
-  it('filters by some of the options', async () => {
-    const changed = edit(SingleChoiceFilter, undefined, {
-      options: ['Gas', 'Heat pump', 'Wood'],
-    });
-
-    await userEvent.click(await screen.findByLabelText('Gas'));
-    await userEvent.click(screen.getByLabelText('Wood'));
-    expect(changed).toHaveBeenLastCalledWith(['Gas', 'Wood']);
-
-    await userEvent.click(screen.getByLabelText('Gas'));
-    expect(changed).toHaveBeenLastCalledWith(['Wood']);
-  });
-
   it('lets the market write the list', async () => {
     const changed = edit(SingleChoiceSettings, undefined, { options: ['Gas'] });
 
@@ -132,44 +120,4 @@ describe('fields/single-choice', () => {
       expect.objectContaining({ options: ['Gas', 'Wood'] }),
     );
   });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

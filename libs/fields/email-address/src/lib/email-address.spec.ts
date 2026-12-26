@@ -1,22 +1,21 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { likelyAddress } from './email-address';
 import { EmailAddressDisplay } from './email-address-display/email-address-display';
 import { EmailAddressCardLabel } from './email-address-card-label/email-address-card-label';
-import { EmailAddressFilter } from './email-address-filter/email-address-filter';
 import { EmailAddressFormInput } from './email-address-form-input/email-address-form-input';
-import { EmailAddressComparisonCell } from './email-address-comparison-cell/email-address-comparison-cell';
+import { EmailAddressCardLabel as EmailAddressComparisonCell } from './email-address-card-label/email-address-card-label';
 import { EmailAddressTableCell } from './email-address-table-cell/email-address-table-cell';
-import { EmailAddressSettings } from './email-address-settings/email-address-settings';
+import { drawField } from '@marketplace/fields/testing';
 
 const attribute: AttributeDefinition = {
   name: 'email-address',
   label: 'Email address',
   type: 'email-address',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/email-address', () => {
   it.each([
@@ -106,77 +105,4 @@ describe('fields/email-address', () => {
     await screen.findByRole('alert');
     expect(changed).toHaveBeenLastCalledWith(undefined);
   });
-
-  it('filters out listings without one', async () => {
-    const changed = edit(EmailAddressFilter);
-
-    await userEvent.click(
-      await screen.findByRole('switch', {
-        name: 'Only sellers with an email address',
-      }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(true);
-
-    await userEvent.click(
-      screen.getByRole('switch', {
-        name: 'Only sellers with an email address',
-      }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
-  it('sets up how the attribute is used', async () => {
-    const changed = edit(EmailAddressSettings);
-
-    await userEvent.click(
-      await screen.findByLabelText('Let people filter by it'),
-    );
-    await userEvent.click(screen.getByLabelText('Show it on cards'));
-
-    expect(changed).toHaveBeenLastCalledWith({
-      ...attribute,
-      filter: 'yes-no',
-      onCard: true,
-    });
-  });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

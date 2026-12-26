@@ -1,12 +1,10 @@
-<div class="highlight">
-  <span class="line">
-    <strong class="figure">{{ hours() | number }}</strong>
-    <span class="muted">{{ 'hours saved so far' | text }}</span>
-  </span>
-  @if (workflow().lastRunAt; as at) {
-    <span class="line muted"
-      ><ds-icon name="clock" [size]="16" />
-      {{ 'Last run {day}' | text: { day: (at | date) } }}</span
-    >
-  }
-</div>
+<span class="line">
+  <strong class="figure">{{ hours() | number }}</strong>
+  <span class="muted">{{ 'hours saved so far' | text }}</span>
+</span>
+@if (workflow().lastRunAt; as at) {
+  <span class="line muted"
+    ><ds-icon name="clock" [size]="16" />
+    {{ 'Last run {day}' | text: { day: (at | date) } }}</span
+  >
+}

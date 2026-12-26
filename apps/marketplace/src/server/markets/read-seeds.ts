@@ -1,15 +1,20 @@
-import { KIND_BY_PLURAL } from '@marketplace/server/entities';
-import type { Seed, Seeds } from '@marketplace/sources/demo/connection';
+import { Effect, FileSystem, Path, Schema } from 'effect';
 import { SAVED, type Subjects } from '@marketplace/core/configuration/util';
 import type { FoundPlace } from '@marketplace/core/maps/util';
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { KIND_BY_PLURAL } from '@marketplace/server/entities';
+import type {
+  Seed,
+  SeedRecord,
+  Seeds,
+} from '@marketplace/sources/demo/connection';
+import { WrongMarket } from './wrong-market';
 
 /**
  * What a market file says it starts with: `"reviews": "made-up"`, `"empty"`, or
  * a file next to it with a list. By the name the API uses, such as `listings`.
  */
-export type SeedChoices = Readonly<Record<string, string>>;
+export const SeedChoices = Schema.Record(Schema.String, Schema.String);
+export type SeedChoices = typeof SeedChoices.Type;
 
 /** Files a copied site has, in a folder named like the market. */
 const COPIED = {
@@ -24,20 +29,29 @@ const COPIED = {
 };
 
 /** @param folder where the market file is, and what its paths start from */
-export function readSeeds(folder: string, choices: SeedChoices): Seeds {
-  const { towns, favourites: _, ...others } = choices;
-  const kinds = Object.entries(others).map(([name, choice]) => {
-    const kind = KIND_BY_PLURAL.get(name);
-    if (!kind) {
-      throw new Error(`"seeds" has "${name}", ${closest(name)}`);
-    }
-    return [kind, readSeed(folder, name, choice)] as const;
-  });
+export const readSeeds = Effect.fn('readSeeds')(function* (
+  folder: string,
+  { towns, favourites: _, ...others }: SeedChoices,
+) {
+  const kinds = yield* Effect.forEach(
+    Object.entries(others),
+    Effect.fnUntraced(function* ([name, choice]) {
+      const kind = KIND_BY_PLURAL.get(name);
+      if (!kind) {
+        return yield* new WrongMarket({
+          message: `"seeds" has "${name}", ${closest(name)}`,
+        });
+      }
+      return [kind, yield* readSeed(folder, name, choice)] as const;
+    }),
+  );
   return {
     kinds: Object.fromEntries(kinds),
-    ...(towns && { towns: readSeed<FoundPlace>(folder, 'towns', towns) }),
-  };
-}
+    ...(towns && {
+      towns: yield* readSeed<FoundPlace>(folder, 'towns', towns),
+    }),
+  } satisfies Seeds;
+});
 
 /** Listings and sellers somebody saved, the newest first. */
 interface Favourites {
@@ -48,64 +62,80 @@ interface Favourites {
 }
 
 /** What people have saved from the start, by their id. They aren't in any source. */
-export function readFavourites(
+export const readFavourites = Effect.fn('readFavourites')(function* (
   folder: string,
   { favourites }: SeedChoices,
-): ReadonlyMap<string, Subjects> | undefined {
+) {
   if (!favourites) return undefined;
-  const seed = readSeed<Favourites>(folder, 'favourites', favourites);
+  const seed = yield* readSeed<Favourites>(folder, 'favourites', favourites);
   if (seed === 'made-up') {
-    throw new Error(
-      '"seeds.favourites": nobody makes them up, say "empty" or which file',
-    );
+    return yield* new WrongMarket({
+      message:
+        '"seeds.favourites": nobody makes them up, say "empty" or which file',
+    });
   }
   return new Map(
     (seed === 'empty' ? [] : seed).map(
-      ({ id, listings = [], sellers = [] }) => [
+      ({ id, listings = [], sellers = [] }): readonly [string, Subjects] => [
         id,
         { [SAVED]: { listings, sellers } },
       ],
     ),
   );
-}
+});
 
 /** A market that doesn't choose starts with the folder of its copied site, if it has one. */
-export function copiedSeeds(
+export const copiedSeeds = Effect.fn('copiedSeeds')(function* (
   folder: string,
   market: string,
-): SeedChoices | undefined {
-  if (!existsSync(join(folder, market, 'listings.json'))) return undefined;
-  return Object.fromEntries(
-    Object.entries(COPIED)
-      .map(([name, file]) => [name, `./${market}/${file}.json`] as const)
-      .filter(([, file]) => existsSync(join(folder, file))),
+) {
+  const files = yield* FileSystem.FileSystem;
+  const { join } = yield* Path.Path;
+  const there = yield* Effect.filter(
+    Object.entries(COPIED).map(
+      ([name, file]) => [name, `./${market}/${file}.json`] as const,
+    ),
+    ([, file]) => files.exists(join(folder, file)),
   );
-}
+  return there.some(([name]) => name === 'listings')
+    ? (Object.fromEntries(there) satisfies SeedChoices)
+    : undefined;
+});
 
-function readSeed<T extends { readonly id: string }>(
+const readJson = Schema.decodeUnknownEffect(
+  Schema.fromJsonString(Schema.Unknown),
+);
+
+const readSeed = <T extends { readonly id: string } = SeedRecord>(
   folder: string,
   name: string,
-  choice: unknown,
-): Seed<T> {
-  if (choice === 'made-up' || choice === 'empty') return choice;
-  const refuse = (why: string): never => {
-    throw new Error(`"seeds.${name}": ${why}`);
-  };
-  if (typeof choice !== 'string' || !choice.endsWith('.json')) {
-    return refuse('say "made-up", "empty", or which .json file it is in');
-  }
-  const file = join(folder, choice);
-  if (!existsSync(file)) return refuse(`there is no file ${file}`);
-  let records: unknown;
-  try {
-    records = JSON.parse(readFileSync(file, 'utf8'));
-  } catch (error) {
-    return refuse(`${file} isn't JSON: ${(error as Error).message}`);
-  }
-  return Array.isArray(records)
-    ? records
-    : refuse(`${file} has to hold a list`);
-}
+  choice: string,
+) =>
+  Effect.gen(function* () {
+    if (choice === 'made-up' || choice === 'empty') return choice;
+    const refuse = (why: string) =>
+      new WrongMarket({ message: `"seeds.${name}": ${why}` });
+    if (!choice.endsWith('.json')) {
+      return yield* refuse(
+        'say "made-up", "empty", or which .json file it is in',
+      );
+    }
+    const files = yield* FileSystem.FileSystem;
+    const { join } = yield* Path.Path;
+    const file = join(folder, choice);
+    if (!(yield* files.exists(file))) {
+      return yield* refuse(`there is no file ${file}`);
+    }
+    const records = yield* readJson(yield* files.readFileString(file)).pipe(
+      Effect.mapError(({ message }) =>
+        refuse(`${file} isn't JSON: ${message}`),
+      ),
+    );
+    // What is in each of them is looked at when the market opens.
+    return Array.isArray(records)
+      ? (records as readonly T[])
+      : yield* refuse(`${file} has to hold a list`);
+  }).pipe(Effect.map((seed): Seed<T> => seed));
 
 function closest(name: string): string {
   const all = [...KIND_BY_PLURAL.keys(), 'favourites', 'towns'];

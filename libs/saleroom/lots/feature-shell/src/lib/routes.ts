@@ -1,43 +1,36 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { LotsStore } from '@marketplace/saleroom/lots/data-access';
+import { LOT_VIEWS } from '@marketplace/entities/lot/ui';
 
-/**
- * What goes under the hammer.
- * Only for people with `saleroom.lots.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What goes under the hammer. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('saleroom/lots'),
-      permissionGuard('saleroom.lots.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Lots',
-        resolve: { page: pageLayout('saleroom/lots/lots') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/lots/feature-lots')).LotsPage,
-      },
-      {
-        path: 'lot/:id',
-        title: 'Lot',
-        resolve: { page: pageLayout('saleroom/lots/lot') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/lots/feature-lot')).LotPage,
-      },
-      {
-        path: 'describe-a-lot/:id',
-        title: 'Describe a lot',
-        resolve: { page: pageLayout('saleroom/lots/describe-a-lot') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/lots/feature-describe-a-lot'))
-            .DescribeALotPage,
-      },
-    ],
+    domain: 'saleroom/lots',
+    access: 'permission',
+    store: LotsStore,
+    views: LOT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'lots',
+      title: 'Lots',
+      intro: 'Every lot by number.',
+    },
+    {
+      page: 'detail',
+      name: 'lot',
+      title: 'Lot',
+      related: { views: LISTING_VIEWS, all: 'listings' },
+    },
+    {
+      page: 'change',
+      name: 'describe-a-lot',
+      title: 'Describe a lot',
+      intro: 'Write what a bidder needs to know.',
+      submit: 'Save the lot',
+      done: 'The lot is saved.',
+    },
+  ],
+);

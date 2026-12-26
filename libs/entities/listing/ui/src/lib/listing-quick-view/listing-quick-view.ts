@@ -8,7 +8,6 @@ import { Dialog } from '@marketplace/design-system/dialog';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { ListingPictures } from '../listing-pictures/listing-pictures';
-import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** What matters about a listing, above the page somebody is on. Open while there is one. */
 @Component({
@@ -18,7 +17,6 @@ import { ListingTitlePipe } from '../listing-title-pipe';
     CardAttributes,
     Dialog,
     ListingPictures,
-    ListingTitlePipe,
     MarketLink,
     PriceLabel,
     TextPipe,
@@ -27,7 +25,7 @@ import { ListingTitlePipe } from '../listing-title-pipe';
     <ds-dialog
       size="large"
       [open]="true"
-      [heading]="shown | listingTitle"
+      [heading]="shown.title"
       [closeLabel]="'Close' | text"
       (openChange)="close($event)"
     >

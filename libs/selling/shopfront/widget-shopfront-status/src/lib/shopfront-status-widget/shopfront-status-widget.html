@@ -4,7 +4,7 @@
 @if (seller(); as shop) {
   <p class="shop">
     <a [coreMarketLink]="'listing/sellers/' + shop.id">{{ shop.name }}</a>
-    <entity-seller-label [seller]="shop" />
+    <core-kind-label [kind]="sellerKind" [one]="shop" />
   </p>
   @if (shop.status === 'away' && canManage()) {
     <button

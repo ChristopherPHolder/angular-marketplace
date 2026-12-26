@@ -53,13 +53,13 @@ describe(DraftsPage, () => {
     const { listingFake } = openPage();
     const [first] = await screen.findAllByRole('button', { name: 'Delete' });
     await userEvent.click(first);
-    expect(listingFake.getListings()).toHaveLength(2);
+    expect(listingFake.all()).toHaveLength(2);
 
     await userEvent.click(
       screen.getByRole('button', { name: 'Yes, delete it' }),
     );
 
-    await expect.poll(() => listingFake.getListings()).toHaveLength(1);
+    await expect.poll(() => listingFake.all()).toHaveLength(1);
   });
 
   it('remembers what was only started in this browser', async () => {

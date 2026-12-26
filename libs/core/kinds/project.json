@@ -1,0 +1,11 @@
+{
+  "name": "core-kinds",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/kinds",
+  "prefix": "core",
+  "projectType": "library",
+  "tags": ["layer:core", "type:domain", "mechanism:kinds"],
+  "targets": {
+    "test": {}
+  }
+}

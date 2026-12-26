@@ -1,31 +1,29 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface PriceListOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type PriceListStatus = 'draft' | 'active' | 'expired';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const PRICE_LIST_STATUSES: readonly PriceListOption<PriceListStatus>[] =
-  [
-    { value: 'draft', label: 'Draft', tone: 'neutral' },
-    { value: 'active', label: 'In use', tone: 'success' },
-    { value: 'expired', label: 'Expired', tone: 'warning' },
-  ];
+export const PRICE_LIST_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['active'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'active',
+    label: 'In use',
+    tone: 'success',
+    next: ['expired', 'draft'],
+    step: 'Make active',
+  },
+  {
+    value: 'expired',
+    label: 'Expired',
+    tone: 'warning',
+    next: ['draft'],
+    step: 'Mark as expired',
+  },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `priceListOption(PRICE_LIST_STATUSES, priceList.status)`. */
-export function priceListOption<Value extends string>(
-  options: readonly PriceListOption<Value>[],
-  value: Value,
-): PriceListOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type PriceListStatus = ChoiceIn<typeof PRICE_LIST_STATUSES>;

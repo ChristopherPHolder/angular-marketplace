@@ -1,0 +1,279 @@
+import { Effect } from 'effect';
+import type { MarketConfiguration } from '@marketplace/core/configuration/util';
+import { paymentsFor } from '@marketplace/core/selling/util';
+import type { Address } from '@marketplace/entities/address/model';
+import type { Bid } from '@marketplace/entities/bid/model';
+import type { Listing } from '@marketplace/entities/listing/model';
+import { Offer, amountOnTheTable } from '@marketplace/entities/offer/model';
+import type {
+  Order,
+  OrderDraft,
+  OrderLine,
+} from '@marketplace/entities/order/model';
+import { PAYMENT_METHOD_OPTIONS } from '@marketplace/entities/payment/model';
+import {
+  BagItem,
+  BagLine,
+  bagItems,
+  itemProblem,
+  lineId,
+} from '@marketplace/purchase/bag/util';
+import {
+  CheckoutAddress,
+  CheckoutWish,
+  isPaidAtOnce,
+} from '@marketplace/purchase/checkout/util';
+import { Conflict, Invalid } from '@marketplace/server/http';
+import { AreaMarket, MarketItem } from '@marketplace/server/plugins';
+import type { SignedIn } from '@marketplace/server/session';
+import { groupBy } from '@marketplace/toolkit/collections';
+
+/** What goes to one seller. */
+interface Purchase {
+  readonly sellerId: string;
+  readonly lines: readonly OrderLine[];
+  /** Nobody else has a say about this price any more. */
+  readonly isAgreed: boolean;
+}
+
+/**
+ * Makes an order for each seller, and pays it. What it costs is worked out here,
+ * from what the market knows right now. Nothing is made before all of it is
+ * checked, so nobody pays for half a bag.
+ */
+export const placeOrders = Effect.fn('placeOrders')(function* (
+  market: AreaMarket,
+  buyer: SignedIn,
+  wish: CheckoutWish,
+) {
+  const { data } = market;
+  const configuration = yield* market.configuration;
+  yield* checkWay(wish, configuration);
+  const agreed = agreedIn(wish);
+  const purchases = agreed
+    ? [yield* findAgreed(market, buyer, agreed)]
+    : yield* findBag(market, wish.lines ?? []);
+  if (purchases.some(({ sellerId }) => sellerId === buyer.sellerId)) {
+    return yield* new Conflict({ message: 'You can’t buy from yourself' });
+  }
+  const { id: buyerId } = buyer.user;
+  const drafts = yield* Effect.forEach(
+    purchases,
+    ({ sellerId, lines, isAgreed }) => {
+      const draft = {
+        buyerId,
+        sellerId,
+        lines,
+        deliveryMode: wish.deliveryMode,
+        ...(wish.note && { note: wish.note }),
+      };
+      return isAgreed ? Effect.succeed(draft) : data.ask('order', draft, buyer);
+    },
+  );
+  const addressId = yield* findAddress(market, buyer, wish.address);
+  const orders = yield* Effect.forEach(drafts, (draft) =>
+    order(market, buyer, { ...draft, addressId } as OrderDraft, wish),
+  );
+  // What they agreed on is done, and can't be bought a second time.
+  if (agreed) {
+    yield* data.change(agreed.kind, agreed.id, { status: 'paid' }, buyer);
+  }
+  return orders;
+});
+
+/** What the page of this market wouldn't have offered. */
+const checkWay = Effect.fnUntraced(function* (
+  { method, deliveryMode, address }: CheckoutWish,
+  { selling }: MarketConfiguration,
+) {
+  const ways = paymentsFor(selling?.checkout ?? {}, { isGuest: false });
+  if (!ways.some(({ value }) => value === nameOf(method))) {
+    return yield* new Invalid({ message: 'This market has no such payment' });
+  }
+  if (['parcel', 'freight'].includes(deliveryMode) && !address) {
+    return yield* new Invalid({ message: 'Say where it should go' });
+  }
+});
+
+const findBag = Effect.fnUntraced(function* (
+  market: AreaMarket,
+  asked: readonly BagLine[],
+) {
+  const lines = together(asked);
+  const listings = (yield* market.data.find('listing', [
+    ...new Set(lines.map(({ listingId }) => listingId)),
+  ])) as unknown as readonly Listing[];
+  const configuration = yield* market.configuration;
+  const items = bagItems(lines, listings);
+  const isWrong =
+    !items.length ||
+    items.length < lines.length ||
+    items.some((item) => itemProblem(item, configuration));
+  if (isWrong) {
+    return yield* new Conflict({
+      message:
+        'Something in your bag is sold out, or there are fewer left than you want.',
+    });
+  }
+  const bySeller = groupBy(items, ({ listing }) => listing.sellerId);
+  return [...bySeller].map(
+    ([sellerId, items]): Purchase => ({
+      sellerId,
+      lines: items.map(toLine),
+      isAgreed: false,
+    }),
+  );
+});
+
+/** Where a price was agreed on: an offer the seller took, or a bid that won. */
+interface Agreed {
+  readonly kind: 'offer' | 'bid';
+  readonly id: string;
+}
+
+function agreedIn({ offerId, bidId }: CheckoutWish): Agreed | undefined {
+  if (offerId) return { kind: 'offer', id: offerId };
+  return bidId ? { kind: 'bid', id: bidId } : undefined;
+}
+
+/** Who may have it for how much. Nothing while it isn't theirs, or once it is paid. */
+function rightTo(kind: Agreed['kind'], item: MarketItem | undefined) {
+  if (kind === 'offer') {
+    const offer = item as unknown as Offer | undefined;
+    if (offer?.status !== 'accepted') return undefined;
+    const { listingId, buyerId } = offer;
+    return { listingId, buyerId, price: amountOnTheTable(offer) };
+  }
+  const bid = item as unknown as Bid | undefined;
+  if (bid?.status !== 'won') return undefined;
+  const { listingId, bidderId: buyerId, amount: price } = bid;
+  return { listingId, buyerId, price };
+}
+
+const findAgreed = Effect.fnUntraced(function* (
+  { data }: AreaMarket,
+  { user }: SignedIn,
+  { kind, id }: Agreed,
+) {
+  const [item] = yield* data.find(kind, [id]);
+  const right = rightTo(kind, item);
+  const [listing] = right
+    ? ((yield* data.find('listing', [
+        right.listingId,
+      ])) as unknown as readonly Listing[])
+    : [];
+  const isAgreed =
+    right?.buyerId === user.id &&
+    // Often it is reserved for them. Without any left, somebody has it.
+    ['live', 'reserved'].includes(listing?.status) &&
+    listing.quantity > 0;
+  if (!isAgreed) {
+    return yield* new Conflict({
+      message: 'This can’t be bought for that price any more',
+    });
+  }
+  const sold = { ...listing, price: right.price };
+  return {
+    sellerId: listing.sellerId,
+    lines: [toLine({ listing: sold, listingId: listing.id, quantity: 1 })],
+    isAgreed,
+  };
+});
+
+/** One they had before, or it is with the others from now on. */
+const findAddress = Effect.fnUntraced(function* (
+  { data }: AreaMarket,
+  buyer: SignedIn,
+  address: CheckoutAddress | undefined,
+) {
+  if (!address) return '';
+  const { id: userId } = buyer.user;
+  const known = (yield* data.all('address', {
+    filters: { userId },
+  })) as unknown as readonly Address[];
+  const same = known.find((one) =>
+    (['recipient', 'street', 'postalCode', 'city'] as const).every(
+      (field) => one[field] === address[field],
+    ),
+  );
+  if (same) return same.id;
+  const usual = known.find(({ preferred }) => preferred) ?? known.at(0);
+  const { id } = yield* data.create(
+    'address',
+    {
+      country: usual?.country ?? '',
+      ...address,
+      userId,
+      label: address.street,
+      use: 'delivery',
+      preferred: !known.length,
+    },
+    buyer,
+  );
+  return id;
+});
+
+/** Whoever really takes the money is asked here. */
+const order = Effect.fnUntraced(function* (
+  { data }: AreaMarket,
+  buyer: SignedIn,
+  draft: OrderDraft,
+  { method }: CheckoutWish,
+) {
+  const placed = (yield* data.create(
+    'order',
+    { ...draft },
+    buyer,
+  )) as unknown as Order;
+  const isPaid = isPaidAtOnce(method);
+  yield* data.create(
+    'payment',
+    {
+      orderId: placed.id,
+      payerId: buyer.user.id,
+      purpose: 'order',
+      amount: placed.total,
+      method,
+      methodText: nameOf(method),
+      status: isPaid ? 'paid' : 'pending',
+    },
+    buyer,
+  );
+  if (!isPaid) return placed;
+  const paid = yield* data.change(
+    'order',
+    placed.id,
+    { status: 'paid' },
+    buyer,
+  );
+  return paid as unknown as Order;
+});
+
+/** Whatever is in there twice counts together. */
+function together(lines: readonly BagLine[]): readonly BagLine[] {
+  return [...groupBy(lines, lineId).values()].map((same) => ({
+    ...same[0],
+    quantity: same.reduce((sum, { quantity }) => sum + quantity, 0),
+  }));
+}
+
+function toLine({
+  listing,
+  quantity,
+  variant,
+  version,
+}: Omit<BagItem, 'id'>): OrderLine {
+  const [picture] = listing.pictures;
+  return {
+    listingId: listing.id,
+    listingName: [listing.title, version].filter(Boolean).join(', '),
+    quantity,
+    price: listing.price,
+    ...(variant && { variant }),
+    ...(version && { version }),
+    ...(picture && { picture }),
+  };
+}
+
+const nameOf = (method: CheckoutWish['method']) =>
+  PAYMENT_METHOD_OPTIONS.find(({ value }) => value === method)?.label;

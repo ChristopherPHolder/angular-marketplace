@@ -1,18 +1,15 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Venue,
+  VENUE_KIND,
+  VenueDraft,
+  venueProblem,
+} from '@marketplace/entities/venue/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { VenueSource } from '@marketplace/entities/venue/contract';
-import {
-  Venue,
-  VenueDraft,
-  canVenueBecome,
-  venueTitle,
-  selectVenues,
-  venueProblem,
-} from '@marketplace/entities/venue/model';
 import { capacityOf } from '@marketplace/toolkit/hall-plan';
 import { VenueRecord, makeVenues } from './make-venues';
 
@@ -20,7 +17,7 @@ import { VenueRecord, makeVenues } from './make-venues';
 export function createDemoVenueSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): VenueSource {
+): DataSource<Venue, VenueDraft> {
   const demo = connection.market(market);
 
   const settle = (item: VenueRecord): Venue => ({
@@ -30,24 +27,20 @@ export function createDemoVenueSource(
       : undefined,
     capacity: capacityOf(item.plan),
   });
-  const table = demo.table<Venue>('venue', venueTitle, (start, chance) =>
-    makeVenues(start, chance).map(settle),
-  );
+  const table = demo.tableOf(VENUE_KIND, makeVenues, settle);
 
   return demoSource<Venue, VenueDraft, VenueRecord>({
-    label: 'hall',
+    kind: VENUE_KIND,
     table,
-    select: selectVenues,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'draft',
-      updatedAt: demo.at(0),
+      updatedAt: now,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
 
-    canBecome: canVenueBecome,
     problem: (after) => venueProblem(after),
   });
 }

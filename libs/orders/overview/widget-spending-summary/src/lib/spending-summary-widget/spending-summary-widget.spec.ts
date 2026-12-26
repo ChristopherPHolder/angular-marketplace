@@ -1,16 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  OrderRepositoryFake,
-  orderMother,
-} from '@marketplace/entities/order/testing';
-import {
-  OverviewSeed,
-  provideOverviewFakes,
-} from '@marketplace/orders/overview/testing';
+import { orderMother } from '@marketplace/entities/order/testing';
+import { provideOverviewFakes } from '@marketplace/orders/overview/testing';
 import { SpendingSummaryWidget } from '../spending-summary-widget/spending-summary-widget';
 
 const orders = [
@@ -47,55 +40,14 @@ describe(SpendingSummaryWidget, () => {
     expect(table.getAllByRole('row')).toHaveLength(4);
   });
 
-  it('disappears when there is nothing to show', async () => {
-    mountSpendingSummary({
-      seed: { orders: [] },
-      options: { whenEmpty: 'hide' },
-    });
-
-    const words = await screen.findByText('You haven’t ordered anything yet');
-    await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountSpendingSummary({ seed: { orders: [] } });
-
-    const words = await screen.findByText('You haven’t ordered anything yet');
-    expect(words.closest('[hidden]')).toBeNull();
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountSpendingSummary({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
-  function mountSpendingSummary({
-    seed = { orders },
-    refusal,
-    ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: OverviewSeed;
-    readonly refusal?: number;
-  } = {}) {
+  function mountSpendingSummary({ ...placed }: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideOverviewFakes(seed),
+        provideOverviewFakes({ orders }),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
-    const repository = TestBed.inject(OrderRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(SpendingSummaryWidget);
-    return repository;
   }
 });

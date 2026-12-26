@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readDiscountAskedOptions } from './discount-asked-options';
 
 /** What the studio asks about “Discount asked”. */
-export const discountaskedSettings = widgetSettings(readDiscountAskedOptions, [
+export const discountAskedSettings = widgetSettings(readDiscountAskedOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'total',

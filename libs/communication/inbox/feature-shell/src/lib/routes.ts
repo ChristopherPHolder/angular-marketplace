@@ -1,28 +1,22 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { InboxStore } from '@marketplace/communication/inbox/data-access';
+import { NOTIFICATION_VIEWS } from '@marketplace/entities/notification/ui';
 
-/**
- * What the market has to say.
- * Visitors sign in first.
- */
-export const routes: Routes = [
+/** What the market has to say. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Notifications',
-        resolve: { page: pageLayout('communication/inbox/notifications') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/communication/inbox/feature-notifications'
-            )
-          ).NotificationsPage,
-      },
-    ],
+    domain: 'communication/inbox',
+    access: 'signed-in',
+    isAlwaysOn: true,
+    store: InboxStore,
+    views: NOTIFICATION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'notifications',
+      title: 'Notifications',
+      intro: 'What happened since you were last here.',
+    },
+  ],
+);

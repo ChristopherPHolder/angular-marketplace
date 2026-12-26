@@ -2,13 +2,18 @@ import { Words } from '../words';
 
 /** What the area `recurring` says, in Spanish. */
 export const recurring: Words = {
+  Adjustment: 'Ajuste',
   'Any failure': 'Cualquier fallo',
   'Billing calendar': 'Calendario de facturación',
   'Billing run': 'Ciclo de facturación',
   'Billing runs': 'Ciclos de facturación',
   'Bills held back': 'Facturas retenidas',
+  'Change the box': 'Cambiar la caja',
   'Choose when and for whom invoices are made.':
     'Elige cuándo y para quién se generan las facturas.',
+  Edition: 'Edición',
+  Extension: 'Prórroga',
+  Grant: 'Concesión',
   'Hold for review first': 'Retener primero para revisión',
   'Invoices produced by recurring billing.':
     'Facturas generadas por la facturación recurrente.',
@@ -16,10 +21,12 @@ export const recurring: Words = {
   'Month ends': 'Fines de mes',
   'Next billing run': 'Próximo ciclo de facturación',
   'No bill is held': 'No hay facturas retenidas',
+  'not offered': 'no ofrecido',
   'Nothing is to be billed': 'No hay nada que facturar',
   'On the day it is due.': 'El día de su vencimiento.',
   'Only those with': 'Solo los que tengan',
   'Payment refused': 'Pago rechazado',
+  'Payments so far: highest first': 'Pagos hasta ahora: de mayor a menor',
   'Plans to bill': 'Planes por facturar',
   'Price, usage and tax.': 'Precio, consumo e impuestos.',
   'Rerun failed invoices': 'Volver a ejecutar las facturas fallidas',
@@ -30,17 +37,15 @@ export const recurring: Words = {
   'Runs on the last days often fail at the bank.':
     'Los ciclos de los últimos días suelen fallar en el banco.',
   'Schedule a billing run': 'Programar un ciclo de facturación',
+  'See the subscription': 'Ver la suscripción',
   'Subscriptions that are due.': 'Suscripciones pendientes de cobro.',
   'Take payment': 'Cobrar el pago',
   'The bill to the payer.': 'La factura para quien paga.',
   'The run is scheduled.': 'El ciclo está programado.',
   'They are running again.': 'Se están ejecutando de nuevo.',
-  'We couldn’t load the subscriptions':
-    'No hemos podido cargar las suscripciones',
+  'to post': 'por contabilizar',
   'What a billing run does': 'Qué hace un ciclo de facturación',
   'What is billed on which day.': 'Qué se factura cada día.',
-  'What one invoice contains and whether it went through.':
-    'Qué contiene una factura y si se ha completado.',
   'Box edition': 'Edición de la caja',
   'Box satisfaction': 'Satisfacción con las cajas',
   'Box subscriptions and their state.': 'Suscripciones de cajas y su estado.',
@@ -53,12 +58,8 @@ export const recurring: Words = {
   'In this month’s box': 'En la caja de este mes',
   'Item instead': 'Artículo de sustitución',
   'Item to leave out': 'Artículo a excluir',
-  'New subscriptions show up here by themselves.':
-    'Las nuevas suscripciones aparecen aquí solas.',
   'No item is listed': 'No hay artículos en la lista',
-  'No subscriptions yet': 'Aún no hay suscripciones',
   'Number of boxes': 'Número de cajas',
-  'Payments so far: highest first': 'Pagos hasta ahora: de mayor a menor',
   'Plan a box edition': 'Planificar una edición de la caja',
   'Ready to pack': 'Listo para empaquetar',
   'Repeating a favourite is fine. Repeating it twice is not.':
@@ -78,7 +79,6 @@ export const recurring: Words = {
   Variety: 'Variedad',
   'Change a schedule': 'Cambiar un calendario',
   'Change the frequency or day.': 'Cambia la frecuencia o el día.',
-  'Coming and past deliveries.': 'Entregas próximas y pasadas.',
   'Delivery date': 'Fecha de entrega',
   'Delivery day': 'Día de entrega',
   'Delivery schedule': 'Calendario de entregas',
@@ -129,8 +129,6 @@ export const recurring: Words = {
     'Indica cuándo reintentar y cuándo escribir.',
   'Second retry after days': 'Segundo reintento a los (días)',
   'The offer is sent.': 'La oferta se ha enviado.',
-  'What failed, what was tried and what is next.':
-    'Qué falló, qué se intentó y qué viene ahora.',
   'Write a dunning schedule': 'Crear un calendario de reclamaciones',
   'Access ending': 'Accesos que terminan',
   'Access is granted.': 'Acceso concedido.',
@@ -164,7 +162,6 @@ export const recurring: Words = {
   'Billing day': 'Día de facturación',
   'Change a subscription in bulk': 'Cambiar una suscripción en bloque',
   'Change many subscriptions at once.': 'Cambia muchas suscripciones a la vez.',
-  'More subscriptions': 'Más suscripciones',
   'Net change': 'Cambio neto',
   'New value': 'Nuevo valor',
   'Newest subscribers': 'Suscriptores más recientes',
@@ -178,8 +175,6 @@ export const recurring: Words = {
   'Sign a customer up to a plan.': 'Da de alta a un cliente en un plan.',
   'Start a subscription': 'Iniciar una suscripción',
   'Subscription file': 'Ficha de la suscripción',
-  'The plan, payments and history of one subscription.':
-    'El plan, los pagos y el historial de una suscripción.',
   'The subscription is active from its start date.':
     'La suscripción está activa desde su fecha de inicio.',
   'Watch new and lost together. Either alone misleads.':
@@ -327,8 +322,6 @@ export const recurring: Words = {
   'Thank you. It helps us improve.': 'Gracias. Nos ayuda a mejorar.',
   'The offer shows up in matching cases.':
     'La oferta aparece en los casos que coinciden.',
-  'Their history, reason and what was offered.':
-    'Su historial, el motivo y lo que se ofreció.',
   'Too expensive': 'Demasiado caro',
   'What to offer': 'Qué ofrecer',
   'Which offers keep people, and which do not.':
@@ -344,8 +337,6 @@ export const recurring: Words = {
   'Change how the rest is spread.': 'Cambia cómo se reparte el resto.',
   'Close a revenue month': 'Cerrar un mes de ingresos',
   'Deferred revenue': 'Ingresos diferidos',
-  'Entries that recognise revenue month by month.':
-    'Asientos que reconocen ingresos mes a mes.',
   'Every line is posted': 'Todas las líneas están contabilizadas',
   'Lines to post': 'Líneas por contabilizar',
   'Lock entries once they are checked.':

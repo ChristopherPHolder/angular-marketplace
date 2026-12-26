@@ -1,34 +1,66 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SwapsStore } from '@marketplace/staff/swaps/data-access';
+import { SHIFT_VIEWS } from '@marketplace/entities/shift/ui';
 
-/**
- * Trading shifts with each other.
- * Only for people with `staff.swaps.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Trading shifts with each other. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('staff/swaps'), permissionGuard('staff.swaps.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Shifts to swap',
-        resolve: { page: pageLayout('staff/swaps/shifts-to-swap') },
-        loadComponent: async () =>
-          (await import('@marketplace/staff/swaps/feature-shifts-to-swap'))
-            .ShiftsToSwapPage,
-      },
-      {
-        path: 'offer-a-shift',
-        title: 'Offer a shift',
-        resolve: { page: pageLayout('staff/swaps/offer-a-shift') },
-        loadComponent: async () =>
-          (await import('@marketplace/staff/swaps/feature-offer-a-shift'))
-            .OfferAShiftPage,
-      },
-    ],
+    domain: 'staff/swaps',
+    access: 'permission',
+    store: SwapsStore,
+    views: SHIFT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'shifts-to-swap',
+      title: 'Shifts to swap',
+      intro: 'Shifts colleagues would like to hand over.',
+      always: { status: 'offered' },
+    },
+    {
+      page: 'ask',
+      name: 'offer-a-shift',
+      title: 'Offer a shift',
+      intro: 'Pick the shift and say what you would like instead.',
+      submit: 'Offer it',
+      done: 'Your team is asked. It stays yours until somebody takes it.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Shift',
+          schema: {
+            fields: [
+              { name: 'day', label: 'Day', type: 'date', required: true },
+              {
+                name: 'starting',
+                label: 'Starting at',
+                type: 'time',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Wish',
+          schema: {
+            fields: [
+              {
+                name: 'answerReturn',
+                label: 'In return',
+                type: 'choice',
+                options: toOptions(['Another shift', 'A day off', 'Nothing']),
+              },
+              {
+                name: 'wordTeam',
+                label: 'A word to your team',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

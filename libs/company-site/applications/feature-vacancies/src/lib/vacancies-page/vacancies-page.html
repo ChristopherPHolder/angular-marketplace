@@ -40,7 +40,7 @@
                   "
                   >{{ job.title }}</a
                 >
-                <entity-job-label [job]="job" />
+                <core-kind-label [kind]="jobKind" [one]="job" />
               </h2>
               <p>
                 {{ job.team | choice: teams }} · {{ job.city }}

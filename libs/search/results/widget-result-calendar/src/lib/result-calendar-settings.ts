@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readResultCalendarOptions } from './result-calendar-options';
 
 /** What the studio asks about “Result calendar”. */
-export const resultcalendarSettings = widgetSettings(
+export const resultCalendarSettings = widgetSettings(
   readResultCalendarOptions,
   [
     {

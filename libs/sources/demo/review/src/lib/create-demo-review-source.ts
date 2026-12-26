@@ -1,25 +1,21 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Review,
+  REVIEW_KIND,
+  ReviewDraft,
+} from '@marketplace/entities/review/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { ReviewSource } from '@marketplace/entities/review/contract';
-import {
-  Review,
-  ReviewDraft,
-  canReviewBecome,
-  reviewTitle,
-  selectReviews,
-} from '@marketplace/entities/review/model';
-
 import { ReviewRecord, makeReviews } from './make-reviews';
 
 /** Reviews that live in memory. What people change stays until the server stops. */
 export function createDemoReviewSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): ReviewSource {
+): DataSource<Review, ReviewDraft> {
   const demo = connection.market(market);
 
   const settle = (item: ReviewRecord): Review => ({
@@ -28,24 +24,19 @@ export function createDemoReviewSource(
     listingName: demo.nameOf('listing', item.listingId),
     sellerName: demo.nameOf('seller', item.sellerId),
   });
-  const table = demo.table<Review>('review', reviewTitle, (start, chance) =>
-    makeReviews(start, chance).map(settle),
-  );
+  const table = demo.tableOf(REVIEW_KIND, makeReviews, settle);
 
   return demoSource<Review, ReviewDraft, ReviewRecord>({
-    label: 'review',
+    kind: REVIEW_KIND,
     table,
-    select: selectReviews,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'pending',
       verified: false,
       helpful: 0,
-      writtenAt: demo.at(0),
+      writtenAt: now,
       ...draft,
       id,
     }),
     settle,
-
-    canBecome: canReviewBecome,
   });
 }

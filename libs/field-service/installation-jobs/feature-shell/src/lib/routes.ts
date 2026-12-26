@@ -1,89 +1,83 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { InstallationJobsStore } from '@marketplace/field-service/installation-jobs/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * Setting things up at the customer.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Setting things up at the customer. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('field-service/installation-jobs'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Installations',
-        resolve: {
-          page: pageLayout('field-service/installation-jobs/installations'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/installation-jobs/feature-installations'
-            )
-          ).InstallationsPage,
-      },
-      {
-        path: 'installation-job/:id',
-        title: 'Installation job',
-        resolve: {
-          page: pageLayout('field-service/installation-jobs/installation-job'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/installation-jobs/feature-installation-job'
-            )
-          ).InstallationJobPage,
-      },
-      {
-        path: 'plan-an-installation',
-        title: 'Plan an installation',
-        resolve: {
-          page: pageLayout(
-            'field-service/installation-jobs/plan-an-installation',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/installation-jobs/feature-plan-an-installation'
-            )
-          ).PlanAnInstallationPage,
-      },
-      {
-        path: 'first-time-fix-rate',
-        title: 'First-time fix rate',
-        resolve: {
-          page: pageLayout(
-            'field-service/installation-jobs/first-time-fix-rate',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/installation-jobs/feature-first-time-fix-rate'
-            )
-          ).FirstTimeFixRatePage,
-      },
-      {
-        path: 'sign-off-an-installation',
-        title: 'Sign off an installation',
-        resolve: {
-          page: pageLayout(
-            'field-service/installation-jobs/sign-off-an-installation',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/installation-jobs/feature-sign-off-an-installation'
-            )
-          ).SignOffAnInstallationPage,
-      },
-    ],
+    domain: 'field-service/installation-jobs',
+    access: 'signed-in',
+    store: InstallationJobsStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'installations',
+      title: 'Installations',
+      intro: 'Installation jobs and their state.',
+    },
+    {
+      page: 'detail',
+      name: 'installation-job',
+      title: 'Installation job',
+    },
+    {
+      page: 'create',
+      name: 'plan-an-installation',
+      title: 'Plan an installation',
+      intro: 'List the work and the date.',
+      submit: 'Plan it',
+      done: 'The installation is planned.',
+    },
+    {
+      page: 'overview',
+      name: 'first-time-fix-rate',
+      title: 'First-time fix rate',
+      intro: 'Jobs finished in one visit.',
+      notes: [
+        {
+          heading: 'Right parts',
+          text: 'Most second visits are for something left in the warehouse.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'sign-off-an-installation',
+      title: 'Sign off an installation',
+      intro: 'The customer confirms that it works.',
+      submit: 'Sign off',
+      done: 'The job is signed off.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Sign-off',
+          schema: {
+            fields: [
+              {
+                name: 'jobNumber',
+                label: 'Job number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'nameCustomer',
+                label: 'Name of the customer',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'worksAsAgreed',
+                label: 'Works as agreed',
+                type: 'yes-no',
+                required: true,
+              },
+              { name: 'remarks', label: 'Remarks', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -11,6 +11,7 @@ import {
 import { RecordHistory } from '@marketplace/core/activity/ui';
 import { RecordFields } from '@marketplace/core/activity/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { ChoicePipe, TextPipe } from '@marketplace/core/localization/ui';
 import {
   Decision,
@@ -20,8 +21,11 @@ import {
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ABUSE_REPORT_REASON_OPTIONS } from '@marketplace/entities/abuse-report/model';
-import { LISTING_STATUSES, Listing } from '@marketplace/entities/listing/model';
-import { ListingLabel } from '@marketplace/entities/listing/ui';
+import {
+  Listing,
+  LISTING_KIND,
+  LISTING_STATUSES,
+} from '@marketplace/entities/listing/model';
 import {
   ListingDecision,
   ModerationStore,
@@ -58,7 +62,7 @@ const PICTURES_TO_COMPARE = 2;
     ChoicePipe,
     DecisionForm,
     ErrorMessage,
-    ListingLabel,
+    KindLabel,
     LoadingState,
     LookAlikes,
     PolicyHints,
@@ -71,6 +75,7 @@ const PICTURES_TO_COMPARE = 2;
   styleUrl: './listing-check.scss',
 })
 export class ListingCheck {
+  protected readonly listingKind = LISTING_KIND;
   private readonly store = inject(ModerationStore);
   private readonly prints = inject(PicturePrints);
   private readonly desk = inject(ReviewDesk);

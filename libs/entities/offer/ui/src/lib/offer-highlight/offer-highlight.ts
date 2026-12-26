@@ -11,12 +11,11 @@ import {
   belowAskingPrice,
 } from '@marketplace/entities/offer/model';
 
-/** What people look for in an offer. Every larger view has it in it. */
+/** What people look for in an offer. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-offer-highlight',
   imports: [MoneyPipe, NumberPipe, TextPipe],
   templateUrl: './offer-highlight.html',
-  styleUrl: './offer-highlight.scss',
 })
 export class OfferHighlight {
   readonly offer = input.required<Offer>();

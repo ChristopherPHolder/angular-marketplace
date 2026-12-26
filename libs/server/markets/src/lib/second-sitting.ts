@@ -10,6 +10,7 @@ import {
   SHOPPING,
 } from './module-groups';
 import {
+  ASK_THE_SELLER,
   DETAILS,
   HOW_IT_WORKS,
   LANDING,
@@ -60,6 +61,7 @@ export const secondSitting: MarketDefinition = {
       'search/wanted',
       'listing/location',
       'purchase/offers',
+      'communication/messages',
       'purchase/reservations',
     ],
     catalog: {
@@ -121,11 +123,15 @@ export const secondSitting: MarketDefinition = {
         text: 'Tables, lamps and armchairs from people nearby, ready to be picked up.',
       }),
       [DETAILS]: {
-        template: 'compact',
+        template: 'two-columns',
+        options: { media: 'wide' },
         slots: {
           main: [
             section('stack', ['listing/details/description']),
             section('stack', ['listing/details/specifications']),
+          ],
+          side: [
+            section('stack', ['listing/sellers/seller-card', ASK_THE_SELLER]),
           ],
         },
       },

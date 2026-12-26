@@ -1,0 +1,36 @@
+@use '../view';
+@use '../table';
+
+article {
+  max-inline-size: 48rem;
+  margin-block-start: calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  padding: calc(var(--space) * 6);
+}
+h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+}
+p {
+  white-space: pre-line;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--space) * 8);
+  margin-block-start: calc(var(--space) * 16);
+}
+footer span {
+  flex: 1;
+  border-block-start: 1px solid var(--color-text);
+  padding-block-start: var(--space);
+}
+@media print {
+  button {
+    display: none;
+  }
+  article {
+    border: 0;
+    padding: 0;
+  }
+}

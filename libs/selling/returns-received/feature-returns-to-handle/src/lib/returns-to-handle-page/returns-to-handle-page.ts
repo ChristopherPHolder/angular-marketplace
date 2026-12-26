@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import {
   ChoicePipe,
@@ -20,11 +21,11 @@ import { ListFilter } from '@marketplace/core/tables/util';
 import { Icon } from '@marketplace/design-system/icon';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
+  CLAIM_KIND,
   CLAIM_REASON_OPTIONS,
   CLAIM_WISH_OPTIONS,
   whoseTurn,
 } from '@marketplace/entities/claim/model';
-import { ClaimLabel, ClaimTitlePipe } from '@marketplace/entities/claim/ui';
 import { Due, StageTab, StageTabs } from '@marketplace/selling/parts/ui';
 import { ReturnsReceivedStore } from '@marketplace/selling/returns-received/data-access';
 import {
@@ -41,12 +42,11 @@ const FILTERS: readonly ListFilter[] = [
   selector: 'selling-returns-to-handle-page',
   imports: [
     ChoicePipe,
-    ClaimLabel,
-    ClaimTitlePipe,
     DatePipe,
     Due,
     ErrorMessage,
     Icon,
+    KindLabel,
     ListEmpty,
     ListFilters,
     ListPages,
@@ -64,6 +64,7 @@ const FILTERS: readonly ListFilter[] = [
   styleUrl: './returns-to-handle-page.scss',
 })
 export class ReturnsToHandlePage {
+  protected readonly claimKind = CLAIM_KIND;
   private readonly store = inject(ReturnsReceivedStore);
 
   protected readonly address = injectListAddress({

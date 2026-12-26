@@ -15,7 +15,6 @@ export function worldOf({ data, people }: AreaMarket): AutomationWorld {
     },
     person: (id) => people.find(id),
     tell: (personId, message) => people.tell(personId, message),
-    now: () => new Date(),
   };
 }
 

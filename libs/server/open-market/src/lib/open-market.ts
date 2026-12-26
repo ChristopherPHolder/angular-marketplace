@@ -1,16 +1,20 @@
+import { Effect } from 'effect';
 import {
   MarketConfiguration,
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
 import { SourceDefinition } from '@marketplace/server/sources';
 import { SourceRoutes } from '@marketplace/core/sources/util';
-import { FastifyBaseLogger } from 'fastify';
-import { Storage, memoryStorage } from '@marketplace/toolkit/storage';
-import { AuditLog } from './audit-log';
-import { MarketData } from './market-data';
-import { History } from './history';
-import { ExpandModules, MarketVersions } from '@marketplace/server/versions';
+import { AuditLog, makeAuditLog } from './audit-log';
+import { MarketData, makeMarketData } from './market-data';
+import { History, makeHistory } from './history';
+import {
+  ExpandModules,
+  MarketVersions,
+  makeMarketVersions,
+} from '@marketplace/server/versions';
 import { MarketDefinition } from '@marketplace/server/markets';
+import { KeptData } from '@marketplace/server/storage';
 
 /** Makes the adapters of one market. Each of them knows its currency and catalog. */
 export type SourcesFor = (
@@ -21,16 +25,15 @@ export interface OpenMarketOptions {
   readonly sourcesFor: SourcesFor;
   /** With everything the chosen modules need. */
   readonly expandModules: ExpandModules;
-  readonly log: FastifyBaseLogger;
-  /** Where history and published versions are kept. */
-  readonly storage?: Storage;
 }
 
 /** A market that is running on this server. */
 export interface OpenMarket {
+  /** Its address, which never changes: `sneakers`. */
+  readonly name: string;
   readonly definition: MarketDefinition;
   /** What visitors see now. The studio can change it while the server runs. */
-  readonly configuration: MarketConfiguration;
+  readonly configuration: Effect.Effect<MarketConfiguration>;
   readonly versions: MarketVersions;
   readonly data: MarketData;
   /** What happened to its things, and what people wrote about them. */
@@ -39,48 +42,42 @@ export interface OpenMarket {
   readonly audit: AuditLog;
 }
 
-export function openMarket(
+/** History and published versions are kept, so they are there after a restart. */
+export const openMarket = Effect.fn('openMarket')(function* (
   definition: MarketDefinition,
-  {
-    sourcesFor,
-    expandModules,
-    log,
-    storage = memoryStorage(),
-  }: OpenMarketOptions,
-): OpenMarket {
+  { sourcesFor, expandModules }: OpenMarketOptions,
+) {
+  const storage = yield* KeptData;
   const configuration = mergeConfiguration(
     definition.preset.configuration,
     definition.configuration,
   );
-  const kept = <T>(what: string) =>
-    storage.records<T>(`${configuration.market}/${what}`);
-  const versions = new MarketVersions(
-    configuration,
+  const { market: name } = configuration;
+  const kept = <T>(what: string) => storage.records<T>(`${name}/${what}`);
+  const versions = yield* makeMarketVersions(configuration, {
     expandModules,
-    undefined,
-    kept('versions'),
+    saved: kept('versions'),
+  });
+  const sources = sourcesFor(yield* versions.published);
+  const data = yield* makeMarketData(
+    sources,
+    routesFor(sources, definition.sources),
   );
-  const { published } = versions;
-  const sources = sourcesFor(published);
-  const routes = routesFor(sources, definition.sources);
-  const data = new MarketData(sources, routes, (error, where) =>
-    log.warn(error, `${published.market}: ${where}`),
-  );
-  const history = new History(kept('history'));
+  const history = yield* makeHistory(kept('history'));
+  const audit = yield* makeAuditLog(history, {
+    lines: kept('audit'),
+    looks: kept('account-looks'),
+  });
   return {
+    name,
     definition,
-    data,
+    configuration: versions.published,
     versions,
+    data,
     history,
-    audit: new AuditLog(history, {
-      lines: kept('audit'),
-      looks: kept('account-looks'),
-    }),
-    get configuration() {
-      return versions.published;
-    },
-  };
-}
+    audit,
+  } satisfies OpenMarket as OpenMarket;
+});
 
 /** `demo` answers for everything a market doesn't say anything about. */
 function routesFor(

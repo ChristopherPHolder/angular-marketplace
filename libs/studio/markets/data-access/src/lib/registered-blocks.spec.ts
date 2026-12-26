@@ -1,4 +1,4 @@
-import { preset, settingsOf } from '@marketplace/core/widgets/util';
+import { settingsOf } from '@marketplace/core/widgets/util';
 import { TestBed } from '@angular/core/testing';
 import { AreaBlocks } from '@marketplace/core/areas/util';
 import { defineOptions, wholeNumber } from '@marketplace/core/layout/util';
@@ -71,7 +71,10 @@ describe(provideBuildingBlocks, () => {
       widgets: [
         {
           name: LATE_ORDERS.name,
-          load: preset('search/query/suggestions', { columns: 3 }),
+          load: async () => ({
+            like: 'search/query/suggestions',
+            options: { columns: 3 },
+          }),
         },
       ],
       loadBlocks: async (): Promise<AreaBlocks> => {

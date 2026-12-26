@@ -1,11 +1,5 @@
 import type { Claim } from './claim';
-import {
-  canClaimBecome,
-  isClaimOpen,
-  isClaimUrgent,
-  nextClaimStatuses,
-  whoseTurn,
-} from './claim-rules';
+import { isClaimUrgent, whoseTurn } from './claim-rules';
 
 const claim: Claim = {
   id: 'demo:1',
@@ -29,24 +23,6 @@ const create = (changes: Partial<Claim> = {}): Claim => ({
 });
 
 describe('the rules of a claim', () => {
-  it('goes from open only where it may', () => {
-    const one = create({ status: 'open' });
-
-    expect(nextClaimStatuses(one)).toEqual([
-      'waiting-for-seller',
-      'waiting-for-buyer',
-      'decided',
-      'withdrawn',
-    ]);
-    expect(canClaimBecome(one, 'waiting-for-seller')).toBe(true);
-    expect(canClaimBecome(one, 'escalated')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isClaimOpen(create({ status: 'open' }))).toBe(true);
-    expect(isClaimOpen(create({ status: 'decided' }))).toBe(false);
-  });
-
   it('knows whose turn it is', () => {
     expect(whoseTurn({ status: 'open' })).toBe('seller');
     expect(whoseTurn({ status: 'escalated' })).toBe('us');

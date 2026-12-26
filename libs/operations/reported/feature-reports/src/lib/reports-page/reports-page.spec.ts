@@ -51,7 +51,7 @@ describe(ReportsPage, () => {
     await expect.poll(names).toEqual(['Lantern']);
     expect(
       reports
-        .getAbuseReports()
+        .all()
         .filter(({ listingName }) => listingName === 'Comet 3')
         .map(({ status }) => status),
     ).toEqual(['dismissed', 'dismissed']);

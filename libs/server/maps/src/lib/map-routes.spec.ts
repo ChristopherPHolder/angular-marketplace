@@ -1,16 +1,8 @@
 // @vitest-environment node
+import { Effect } from 'effect';
 import { MapSource } from '@marketplace/core/maps/contract';
-import {
-  MarketServerOptions,
-  createMarketServer,
-} from '@marketplace/server/testing';
+import { createMarketServer } from '@marketplace/server/testing';
 import { mapRoutes } from './map-routes';
-
-const createTestServer = (options: MarketServerOptions) =>
-  createMarketServer((app) => app.register(mapRoutes), {
-    prefix: '/maps',
-    ...options,
-  });
 
 const HARBOUR = {
   id: 'harbour',
@@ -73,13 +65,17 @@ describe('mapRoutes', () => {
 
   async function setUp() {
     const map = {
-      findPlaces: vi.fn<MapSource['findPlaces']>(async () => [HARBOUR]),
-      nameOf: vi.fn<MapSource['nameOf']>(async ({ coordinates }) =>
-        coordinates.latitude === 40.1 ? HARBOUR : undefined,
+      findPlaces: vi.fn<MapSource['findPlaces']>(() =>
+        Effect.succeed([HARBOUR]),
       ),
-      shapesIn: vi.fn<MapSource['shapesIn']>(async () => []),
+      nameOf: vi.fn<MapSource['nameOf']>(({ coordinates }) =>
+        Effect.succeed(coordinates.latitude === 40.1 ? HARBOUR : undefined),
+      ),
+      shapesIn: vi.fn<MapSource['shapesIn']>(() => Effect.succeed([])),
     };
-    const server = await createTestServer({ services: { maps: map } });
+    const server = await createMarketServer(mapRoutes, {
+      services: { maps: map },
+    });
     return { visitor: server.visitor(), map };
   }
 });

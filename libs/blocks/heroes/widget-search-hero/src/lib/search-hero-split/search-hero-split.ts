@@ -4,7 +4,6 @@ import { MoneyPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Listing } from '@marketplace/entities/listing/model';
-import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { SearchHeroOptions } from '../search-hero-options';
 
 /**
@@ -13,14 +12,7 @@ import { SearchHeroOptions } from '../search-hero-options';
  */
 @Component({
   selector: 'blocks-search-hero-split',
-  imports: [
-    BlockHeading,
-    BlockSearch,
-    ListingTitlePipe,
-    MarketLink,
-    MediaImage,
-    MoneyPipe,
-  ],
+  imports: [BlockHeading, BlockSearch, MarketLink, MediaImage, MoneyPipe],
   templateUrl: './search-hero-split.html',
   styles: `
     .hero {

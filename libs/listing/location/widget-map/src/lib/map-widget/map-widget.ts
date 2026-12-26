@@ -1,11 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rowsIn } from '@marketplace/core/catalog/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { PlaceMap } from '@marketplace/core/maps/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { LocationStore } from '@marketplace/listing/location/data-access';
 import { MapOptions, readMapOptions } from '../map-options';
 import { MapPoint } from '../map-point';
@@ -13,43 +11,33 @@ import { MapPoint } from '../map-point';
 /** About where it is. The exact place is between buyer and seller. */
 @Component({
   selector: 'listing-map-widget',
-  imports: [EmptyState, ErrorMessage, LoadingState, PlaceMap, TextPipe],
-  template: `@if (!listingId) {
-      <ds-empty-state
-        [heading]="'Open a listing to see this' | text"
-        [level]="3"
-      />
-    } @else if (listing.hasValue()) {
-      @if (!label) {
-        <h2>{{ options.title | text }}</h2>
-      }
-      <core-map
-        [label]="options.title | text"
-        [places]="places()"
-        [circle]="around()"
-        [(selected)]="selected"
-      />
-      @let place = places()[0];
-      <p>
-        <strong>{{ place.label }}</strong> {{ place.note }}
-      </p>
-    } @else if (listing.error()) {
-      <core-error-message
-        message="We couldn’t load this listing"
-        (retry)="listing.reload()"
-      />
-    } @else {
-      <ds-loading-state like="picture" [label]="'Loading' | text" />
-    }`,
+  imports: [PlaceMap, TextPipe, WidgetFrame],
+  template: `
+    <core-widget-frame
+      [of]="listing"
+      [heading]="label ? '' : options.title"
+      [isMissing]="!listingId"
+      [whenEmpty]="options.whenEmpty"
+      failure="We couldn’t load this listing"
+      like="picture"
+    >
+      <ng-template>
+        <core-map
+          [label]="options.title | text"
+          [places]="places()"
+          [circle]="around()"
+          [(selected)]="selected"
+        />
+        @let place = places()[0];
+        <p>
+          <strong>{{ place.label }}</strong> {{ place.note }}
+        </p>
+      </ng-template>
+    </core-widget-frame>
+  `,
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     core-map {
       display: block;
@@ -63,7 +51,6 @@ import { MapPoint } from '../map-point';
       color: var(--color-text);
     }
   `,
-  host: { '[hidden]': `options.whenEmpty === 'hide' && (!listingId)` },
 })
 export class MapWidget {
   private readonly widget = injectWidget<MapOptions>();

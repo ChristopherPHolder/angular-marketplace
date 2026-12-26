@@ -29,8 +29,8 @@ describe(ImportListingsPage, () => {
     expect(await screen.findByText('2 listings added')).toBeInstanceOf(
       HTMLElement,
     );
-    expect(listingFake.getListings()).toHaveLength(2);
-    expect(listingFake.getListings()).toContainEqual(
+    expect(listingFake.all()).toHaveLength(2);
+    expect(listingFake.all()).toContainEqual(
       expect.objectContaining({
         title: 'Town bike',
         status: 'draft',

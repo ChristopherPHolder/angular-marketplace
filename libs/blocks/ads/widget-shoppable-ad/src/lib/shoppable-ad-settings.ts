@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readShoppableAdOptions } from './shoppable-ad-options';
 
 /** What the studio asks about “Shoppable ad”. */
-export const shoppableadSettings = widgetSettings(readShoppableAdOptions, [
+export const shoppableAdSettings = widgetSettings(readShoppableAdOptions, [
   {
     name: 'placement',
     label: 'Which campaigns, by the place they were booked for',

@@ -1,41 +1,36 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { GuidesStore } from '@marketplace/discovery/guides/data-access';
+import { GUIDE_VIEWS } from '@marketplace/entities/guide/ui';
 
-/**
- * Advice that helps people choose.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Advice that helps people choose. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('discovery/guides')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Guides and advice',
-        resolve: { page: pageLayout('discovery/guides/guide-index') },
-        loadComponent: async () =>
-          (await import('@marketplace/discovery/guides/feature-guide-index'))
-            .GuideIndexPage,
-      },
-      {
-        path: 'guide/:id',
-        title: 'Guide',
-        resolve: { page: pageLayout('discovery/guides/guide') },
-        loadComponent: async () =>
-          (await import('@marketplace/discovery/guides/feature-guide'))
-            .GuidePage,
-      },
-      {
-        path: 'guide-topic/:id',
-        title: 'Guide topic',
-        resolve: { page: pageLayout('discovery/guides/guide-topic') },
-        loadComponent: async () =>
-          (await import('@marketplace/discovery/guides/feature-guide-topic'))
-            .GuideTopicPage,
-      },
-    ],
+    domain: 'discovery/guides',
+    store: GuidesStore,
+    views: GUIDE_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'own',
+      name: 'guide-index',
+      title: 'Guides and advice',
+      load: async () =>
+        (await import('@marketplace/discovery/guides/feature-guide-index'))
+          .GuideIndexPage,
+    },
+    {
+      page: 'own',
+      name: 'guide',
+      title: 'Guide',
+      needsId: true,
+      load: async () =>
+        (await import('@marketplace/discovery/guides/feature-guide')).GuidePage,
+    },
+    {
+      page: 'detail',
+      name: 'guide-topic',
+      title: 'Guide topic',
+    },
+  ],
+);

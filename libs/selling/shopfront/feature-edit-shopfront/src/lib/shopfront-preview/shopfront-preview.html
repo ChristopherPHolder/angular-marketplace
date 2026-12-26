@@ -14,13 +14,13 @@
         <p class="name">
           {{ shown().name }}
           @if (shown().status !== 'active') {
-            <entity-seller-label [seller]="shown()" />
+            <core-kind-label [kind]="sellerKind" [one]="shown()" />
           }
         </p>
         <p class="muted">{{ shown().city }}</p>
       </div>
     </div>
-    <entity-seller-highlight [seller]="shown()" />
+    <core-kind-highlight [views]="sellerViews" [one]="shown()" />
     @if (shown().about; as about) {
       <p>{{ about }}</p>
     }
@@ -28,7 +28,7 @@
       <entity-listing-collection
         even
         [label]="'In the window' | text"
-        [listings]="featured()"
+        [all]="featured()"
       />
     }
   </div>

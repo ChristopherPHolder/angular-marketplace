@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Icon } from '@marketplace/design-system/icon';
 import { OverviewStore } from '@marketplace/orders/overview/data-access';
@@ -13,31 +14,21 @@ import {
 /** Orders somebody has to do something about, or can look forward to. */
 @Component({
   selector: 'orders-waiting-for-you-widget',
-  imports: [Icon, MarketLink, NumberPipe, TextPipe],
-  template: `@if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
-    <ul>
-      @for (one of counts(); track one.name) {
-        <li>
-          <a [coreMarketLink]="one.path">
-            <ds-icon [name]="one.icon" /> <span>{{ one.name | text }}</span>
-            <strong>{{ one.count | number }}</strong>
-            <ds-icon name="chevron-right" />
-          </a>
-        </li>
-      }
-    </ul>`,
+  imports: [Icon, MarketLink, NumberPipe, TextPipe, WidgetFrame],
+  template: `<core-widget-frame [heading]="label ? '' : options.title"
+    ><ng-template>
+      <ul>
+        @for (one of counts(); track one.name) {
+          <li>
+            <a [coreMarketLink]="one.path">
+              <ds-icon [name]="one.icon" /> <span>{{ one.name | text }}</span>
+              <strong>{{ one.count | number }}</strong>
+              <ds-icon name="chevron-right" />
+            </a>
+          </li>
+        }</ul></ng-template
+  ></core-widget-frame>`,
   styles: `
-    :host {
-      display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
-    }
     ul {
       margin: 0;
       padding: 0;

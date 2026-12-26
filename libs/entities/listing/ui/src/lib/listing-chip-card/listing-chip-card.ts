@@ -9,18 +9,21 @@ import {
 import { Field } from '@marketplace/core/catalog/ui';
 import { AttributeWithValue, hasValue } from '@marketplace/core/catalog/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Avatar } from '@marketplace/design-system/avatar';
 import { Card, CardLink } from '@marketplace/design-system/card';
-import { Listing, listingPrice } from '@marketplace/entities/listing/model';
+import {
+  Listing,
+  LISTING_KIND,
+  listingPrice,
+} from '@marketplace/entities/listing/model';
 import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
-import { ListingLabel } from '../listing-label/listing-label';
 import { ListingPicture } from '../listing-picture/listing-picture';
-import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** Name, price and every fact of a card in a chip of its own, with labels on the picture. */
 @Component({
@@ -30,9 +33,8 @@ import { ListingTitlePipe } from '../listing-title-pipe';
     Card,
     CardLink,
     Field,
-    ListingLabel,
+    KindLabel,
     ListingPicture,
-    ListingTitlePipe,
     MarketLink,
     MoneyPipe,
     Opening,
@@ -42,6 +44,7 @@ import { ListingTitlePipe } from '../listing-title-pipe';
   styleUrl: './listing-chip-card.scss',
 })
 export class ListingChipCard {
+  protected readonly listingKind = LISTING_KIND;
   readonly listing = input.required<Listing>();
   /** The page about it, within the market: `listing/details/demo:12`. */
   readonly link = input<string>();

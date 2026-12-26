@@ -1,34 +1,26 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CrewStore } from '@marketplace/venues/crew/data-access';
+import { SHIFT_VIEWS } from '@marketplace/entities/shift/ui';
 
-/**
- * Who works at an event.
- * Only for people with `venues.crew.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Who works at an event. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('venues/crew'), permissionGuard('venues.crew.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Crew plan',
-        resolve: { page: pageLayout('venues/crew/crew-plan') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/crew/feature-crew-plan'))
-            .CrewPlanPage,
-      },
-      {
-        path: 'crew-briefing/:id',
-        title: 'Crew briefing',
-        resolve: { page: pageLayout('venues/crew/crew-briefing') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/crew/feature-crew-briefing'))
-            .CrewBriefingPage,
-      },
-    ],
+    domain: 'venues/crew',
+    access: 'permission',
+    store: CrewStore,
+    views: SHIFT_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'crew-plan',
+      title: 'Crew plan',
+      intro: 'Who stands where and when, and which place is still free.',
+    },
+    {
+      page: 'detail',
+      name: 'crew-briefing',
+      title: 'Crew briefing',
+    },
+  ],
+);

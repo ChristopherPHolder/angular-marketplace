@@ -1,7 +1,10 @@
-import { ApiError } from '@marketplace/core/api/util';
+import { DataSource, providerSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-import type { PayoutSource } from '@marketplace/entities/payout/contract';
-import { selectPayouts } from '@marketplace/entities/payout/model';
+import {
+  Payout,
+  PAYOUT_KIND,
+  PayoutDraft,
+} from '@marketplace/entities/payout/model';
 import {
   PaymentProviderConnection,
   toOwnId,
@@ -12,29 +15,14 @@ import { fromPayout, toPayout } from './to-payout';
 export function createPaymentProviderPayoutSource(
   market: MarketConfiguration,
   connection: PaymentProviderConnection,
-): PayoutSource {
-  const account = connection.account(market);
-  return {
+): DataSource<Payout, PayoutDraft> {
+  return providerSource({
+    kind: PAYOUT_KIND,
+    account: connection.account(market),
+    resource: 'transfers',
+    toOwnId,
+    toOurs: toPayout,
+    toTheirs: fromPayout,
     cannot: ['change', 'remove'],
-    // They can't search or sort by our terms, so we take all and choose here.
-    list: async (request) =>
-      selectPayouts((await account.all('transfers')).map(toPayout), request),
-    async find(ids) {
-      const found = await Promise.all(
-        ids.map((id) => account.one('transfers', toOwnId(id))),
-      );
-      return found.filter((one) => one !== undefined).map(toPayout);
-    },
-    create: async (draft) =>
-      toPayout(await account.create('transfers', fromPayout(draft))),
-    change: () => refuse('change'),
-    remove: () => refuse('remove'),
-  };
-}
-
-async function refuse(what: string): Promise<never> {
-  throw new ApiError(
-    405,
-    `Nobody can ${what} payouts in the payment provider from here`,
-  );
+  });
 }

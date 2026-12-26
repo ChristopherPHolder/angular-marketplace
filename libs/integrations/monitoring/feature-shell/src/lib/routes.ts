@@ -1,81 +1,111 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { MonitoringStore } from '@marketplace/integrations/monitoring/data-access';
+import { INCIDENT_VIEWS } from '@marketplace/entities/incident/ui';
 
-/**
- * Alerts about integrations.
- * Only for people with `integrations.monitoring.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Alerts about integrations. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('integrations/monitoring'),
-      permissionGuard('integrations.monitoring.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Integration alerts',
-        resolve: {
-          page: pageLayout('integrations/monitoring/integration-alerts'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/monitoring/feature-integration-alerts'
-            )
-          ).IntegrationAlertsPage,
-      },
-      {
-        path: 'integration-alert/:id',
-        title: 'Integration alert',
-        resolve: {
-          page: pageLayout('integrations/monitoring/integration-alert'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/monitoring/feature-integration-alert'
-            )
-          ).IntegrationAlertPage,
-      },
-      {
-        path: 'create-an-alert',
-        title: 'Create an alert',
-        resolve: {
-          page: pageLayout('integrations/monitoring/create-an-alert'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/monitoring/feature-create-an-alert'
-            )
-          ).CreateAnAlertPage,
-      },
-      {
-        path: 'uptime',
-        title: 'Uptime',
-        resolve: { page: pageLayout('integrations/monitoring/uptime') },
-        loadComponent: async () =>
-          (await import('@marketplace/integrations/monitoring/feature-uptime'))
-            .UptimePage,
-      },
-      {
-        path: 'silence-an-alert',
-        title: 'Silence an alert',
-        resolve: {
-          page: pageLayout('integrations/monitoring/silence-an-alert'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/integrations/monitoring/feature-silence-an-alert'
-            )
-          ).SilenceAnAlertPage,
-      },
-    ],
+    domain: 'integrations/monitoring',
+    access: 'permission',
+    store: MonitoringStore,
+    views: INCIDENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'integration-alerts',
+      title: 'Integration alerts',
+      intro: 'Problems happening and recently solved.',
+    },
+    {
+      page: 'detail',
+      name: 'integration-alert',
+      title: 'Integration alert',
+    },
+    {
+      page: 'settings',
+      name: 'create-an-alert',
+      title: 'Create an alert',
+      intro: 'Hear of trouble before the customers do.',
+      submit: 'Save the alert',
+      done: 'The alert is watching.',
+      steps: [
+        {
+          name: 'Trigger',
+          schema: {
+            fields: [
+              {
+                name: 'watch',
+                label: 'Watch',
+                type: 'choice',
+                options: toOptions([
+                  'Failed runs',
+                  'Delay',
+                  'Missing files',
+                  'Error rate',
+                ]),
+              },
+              {
+                name: 'alertAbove',
+                label: 'Alert above',
+                type: 'number',
+                min: 1,
+                max: 10000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Notify',
+          schema: {
+            fields: [
+              { name: 'eMailTeam', label: 'E-mail the team', type: 'yes-no' },
+              {
+                name: 'phoneUrgentCases',
+                label: 'Phone for urgent cases',
+                type: 'phone',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'uptime',
+      title: 'Uptime',
+      intro: 'How available each connection was.',
+    },
+    {
+      page: 'ask',
+      name: 'silence-an-alert',
+      title: 'Silence an alert',
+      intro: 'For planned work, not for wishing problems away.',
+      submit: 'Silence it',
+      done: 'The alert stays quiet until the time you set.',
+      steps: [
+        {
+          name: 'Silence',
+          schema: {
+            fields: [
+              {
+                name: 'alertName',
+                label: 'Alert name',
+                type: 'text',
+                required: true,
+              },
+              { name: 'until', label: 'Until', type: 'date', required: true },
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

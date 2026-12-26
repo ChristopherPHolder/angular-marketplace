@@ -1,29 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TodayStore } from '@marketplace/repairs/today/data-access';
+import { REPAIR_VIEWS } from '@marketplace/entities/repair/ui';
 
-/**
- * The workshop today.
- * Only for people with `repairs.today.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The workshop today. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('repairs/today'),
-      permissionGuard('repairs.today.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Workshop today',
-        resolve: { page: pageLayout('repairs/today/workshop-today') },
-        loadComponent: async () =>
-          (await import('@marketplace/repairs/today/feature-workshop-today'))
-            .WorkshopTodayPage,
-      },
-    ],
+    domain: 'repairs/today',
+    access: 'permission',
+    store: TodayStore,
+    views: REPAIR_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'workshop-today',
+      title: 'Workshop today',
+      intro: 'What is on the benches, and what was promised for today.',
+      notes: [
+        {
+          heading: 'Promised dates',
+          text: 'If a date can’t be kept, tell the customer before the day comes.',
+        },
+      ],
+    },
+  ],
+);

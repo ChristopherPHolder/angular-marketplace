@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readLocationPickerOptions } from './location-picker-options';
 
 /** What the studio asks about “Location picker”. */
-export const locationpickerSettings = widgetSettings(
+export const locationPickerSettings = widgetSettings(
   readLocationPickerOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

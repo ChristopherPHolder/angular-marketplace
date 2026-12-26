@@ -1,61 +1,57 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { QuotasStore } from '@marketplace/quoting/quotas/data-access';
+import { GOAL_VIEWS } from '@marketplace/entities/goal/ui';
 
-/**
- * Targets for each seller.
- * Only for people with `quoting.quotas.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Targets for each seller. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('quoting/quotas'),
-      permissionGuard('quoting.quotas.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Sales quotas',
-        resolve: { page: pageLayout('quoting/quotas/sales-quotas') },
-        loadComponent: async () =>
-          (await import('@marketplace/quoting/quotas/feature-sales-quotas'))
-            .SalesQuotasPage,
-      },
-      {
-        path: 'sales-quota/:id',
-        title: 'Sales quota',
-        resolve: { page: pageLayout('quoting/quotas/sales-quota') },
-        loadComponent: async () =>
-          (await import('@marketplace/quoting/quotas/feature-sales-quota'))
-            .SalesQuotaPage,
-      },
-      {
-        path: 'set-a-quota',
-        title: 'Set a quota',
-        resolve: { page: pageLayout('quoting/quotas/set-a-quota') },
-        loadComponent: async () =>
-          (await import('@marketplace/quoting/quotas/feature-set-a-quota'))
-            .SetAQuotaPage,
-      },
-      {
-        path: 'quota-attainment',
-        title: 'Quota attainment',
-        resolve: { page: pageLayout('quoting/quotas/quota-attainment') },
-        loadComponent: async () =>
-          (await import('@marketplace/quoting/quotas/feature-quota-attainment'))
-            .QuotaAttainmentPage,
-      },
-      {
-        path: 'adjust-a-quota/:id',
-        title: 'Adjust a quota',
-        resolve: { page: pageLayout('quoting/quotas/adjust-a-quota') },
-        loadComponent: async () =>
-          (await import('@marketplace/quoting/quotas/feature-adjust-a-quota'))
-            .AdjustAQuotaPage,
-      },
-    ],
+    domain: 'quoting/quotas',
+    access: 'permission',
+    store: QuotasStore,
+    views: GOAL_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'sales-quotas',
+      title: 'Sales quotas',
+      intro: 'Targets and progress for every person.',
+    },
+    {
+      page: 'detail',
+      name: 'sales-quota',
+      title: 'Sales quota',
+    },
+    {
+      page: 'create',
+      name: 'set-a-quota',
+      title: 'Set a quota',
+      intro: 'Give a person or team a target.',
+      submit: 'Set it',
+      done: 'The quota is set.',
+    },
+    {
+      page: 'overview',
+      name: 'quota-attainment',
+      title: 'Quota attainment',
+      intro: 'Who is ahead and who needs help.',
+      views: USER_VIEWS,
+      all: 'users',
+      notes: [
+        {
+          heading: 'Fair targets',
+          text: 'A quota should fit the territory behind it.',
+        },
+      ],
+    },
+    {
+      page: 'change',
+      name: 'adjust-a-quota',
+      title: 'Adjust a quota',
+      intro: 'Change a target when the territory changes.',
+      submit: 'Save the change',
+      done: 'The new target applies.',
+    },
+  ],
+);

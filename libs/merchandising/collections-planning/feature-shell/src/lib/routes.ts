@@ -1,96 +1,102 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { SEASON_VIEWS } from '@marketplace/entities/season/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CollectionsPlanningStore } from '@marketplace/merchandising/collections-planning/data-access';
+import { COLLECTION_VIEWS } from '@marketplace/entities/collection/ui';
 
-/**
- * What goes live together, and when.
- * Only for people with `merchandising.collections-planning.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What goes live together, and when. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('merchandising/collections-planning'),
-      permissionGuard('merchandising.collections-planning.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Planned collections',
-        resolve: {
-          page: pageLayout(
-            'merchandising/collections-planning/planned-collections',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/merchandising/collections-planning/feature-planned-collections'
-            )
-          ).PlannedCollectionsPage,
-      },
-      {
-        path: 'planned-collection/:id',
-        title: 'Planned collection',
-        resolve: {
-          page: pageLayout(
-            'merchandising/collections-planning/planned-collection',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/merchandising/collections-planning/feature-planned-collection'
-            )
-          ).PlannedCollectionPage,
-      },
-      {
-        path: 'plan-a-collection',
-        title: 'Plan a collection',
-        resolve: {
-          page: pageLayout(
-            'merchandising/collections-planning/plan-a-collection',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/merchandising/collections-planning/feature-plan-a-collection'
-            )
-          ).PlanACollectionPage,
-      },
-      {
-        path: 'seasonal-calendar',
-        title: 'Seasonal calendar',
-        resolve: {
-          page: pageLayout(
-            'merchandising/collections-planning/seasonal-calendar',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/merchandising/collections-planning/feature-seasonal-calendar'
-            )
-          ).SeasonalCalendarPage,
-      },
-      {
-        path: 'fill-a-collection-by-rules',
-        title: 'Fill a collection by rules',
-        resolve: {
-          page: pageLayout(
-            'merchandising/collections-planning/fill-a-collection-by-rules',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/merchandising/collections-planning/feature-fill-a-collection-by-rules'
-            )
-          ).FillACollectionByRulesPage,
-      },
-    ],
+    domain: 'merchandising/collections-planning',
+    access: 'permission',
+    store: CollectionsPlanningStore,
+    views: COLLECTION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'planned-collections',
+      title: 'Planned collections',
+      intro: 'Collections being put together for later.',
+      always: { status: 'draft' },
+    },
+    {
+      page: 'detail',
+      name: 'planned-collection',
+      title: 'Planned collection',
+    },
+    {
+      page: 'create',
+      name: 'plan-a-collection',
+      title: 'Plan a collection',
+      intro: 'Start a collection early, while there is still time to fill it.',
+      submit: 'Plan it',
+      done: 'The collection is in the calendar.',
+    },
+    {
+      page: 'overview',
+      name: 'seasonal-calendar',
+      title: 'Seasonal calendar',
+      intro: 'The seasons ahead, and what has to be ready for each.',
+      views: SEASON_VIEWS,
+      all: 'seasons',
+    },
+    {
+      page: 'ask',
+      name: 'fill-a-collection-by-rules',
+      title: 'Fill a collection by rules',
+      intro: 'Let conditions choose the listings, instead of picking each one.',
+      submit: 'Fill it',
+      done: 'Matching listings are being added.',
+      steps: [
+        {
+          name: 'Collection',
+          schema: {
+            fields: [
+              {
+                name: 'collectionName',
+                label: 'Collection name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'mostMany',
+                label: 'At most how many',
+                type: 'number',
+                min: 1,
+                max: 500,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Conditions',
+          schema: {
+            fields: [
+              {
+                name: 'category',
+                label: 'Category',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'lowestPrice',
+                label: 'Lowest price',
+                type: 'number',
+                min: 0,
+                max: 100000,
+              },
+              {
+                name: 'highestPrice',
+                label: 'Highest price',
+                type: 'number',
+                min: 0,
+                max: 100000,
+              },
+              { name: 'onlyStock', label: 'Only in stock', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

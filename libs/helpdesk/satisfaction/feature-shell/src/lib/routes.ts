@@ -1,84 +1,83 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SatisfactionStore } from '@marketplace/helpdesk/satisfaction/data-access';
+import { FORM_VIEWS } from '@marketplace/entities/form/ui';
 
-/**
- * What customers thought of the help.
- * Only for people with `helpdesk.satisfaction.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What customers thought of the help. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('helpdesk/satisfaction'),
-      permissionGuard('helpdesk.satisfaction.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Survey answers',
-        resolve: { page: pageLayout('helpdesk/satisfaction/survey-answers') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/satisfaction/feature-survey-answers'
-            )
-          ).SurveyAnswersPage,
-      },
-      {
-        path: 'survey-answer/:id',
-        title: 'Survey answer',
-        resolve: { page: pageLayout('helpdesk/satisfaction/survey-answer') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/satisfaction/feature-survey-answer'
-            )
-          ).SurveyAnswerPage,
-      },
-      {
-        path: 'design-a-satisfaction-survey',
-        title: 'Design a satisfaction survey',
-        resolve: {
-          page: pageLayout(
-            'helpdesk/satisfaction/design-a-satisfaction-survey',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/satisfaction/feature-design-a-satisfaction-survey'
-            )
-          ).DesignASatisfactionSurveyPage,
-      },
-      {
-        path: 'satisfaction-trend',
-        title: 'Satisfaction trend',
-        resolve: {
-          page: pageLayout('helpdesk/satisfaction/satisfaction-trend'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/satisfaction/feature-satisfaction-trend'
-            )
-          ).SatisfactionTrendPage,
-      },
-      {
-        path: 'follow-up-a-bad-score',
-        title: 'Follow up a bad score',
-        resolve: {
-          page: pageLayout('helpdesk/satisfaction/follow-up-a-bad-score'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/helpdesk/satisfaction/feature-follow-up-a-bad-score'
-            )
-          ).FollowUpABadScorePage,
-      },
-    ],
+    domain: 'helpdesk/satisfaction',
+    access: 'permission',
+    store: SatisfactionStore,
+    views: FORM_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'survey-answers',
+      title: 'Survey answers',
+      intro: 'Surveys and the answers they gathered.',
+    },
+    {
+      page: 'detail',
+      name: 'survey-answer',
+      title: 'Survey answer',
+    },
+    {
+      page: 'create',
+      name: 'design-a-satisfaction-survey',
+      title: 'Design a satisfaction survey',
+      intro: 'Ask a few short questions after a ticket is solved.',
+      submit: 'Save the survey',
+      done: 'The survey is saved.',
+    },
+    {
+      page: 'overview',
+      name: 'satisfaction-trend',
+      title: 'Satisfaction trend',
+      intro: 'Whether people are happier than last month.',
+      notes: [
+        {
+          heading: 'Read the words',
+          text: 'A score says that something is wrong. The comment says what.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'follow-up-a-bad-score',
+      title: 'Follow up a bad score',
+      intro: 'Call or write when somebody left unhappy.',
+      submit: 'Record the follow-up',
+      done: 'Noted on the ticket.',
+      steps: [
+        {
+          name: 'Follow-up',
+          schema: {
+            fields: [
+              {
+                name: 'ticketNumber',
+                label: 'Ticket number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'did',
+                label: 'What you did',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Called',
+                  'Wrote',
+                  'Offered a voucher',
+                  'Nothing possible',
+                ]),
+              },
+              { name: 'notes', label: 'Notes', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

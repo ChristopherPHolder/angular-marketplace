@@ -1,15 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { HeroesStore } from '@marketplace/blocks/heroes/data-access';
 import { HeroesDayPipe } from '@marketplace/blocks/heroes/ui';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
-import { LoadingState } from '@marketplace/design-system/skeleton';
-import { GuideTitlePipe } from '@marketplace/entities/guide/ui';
 import { EventHeroOptions, readEventHeroOptions } from '../event-hero-options';
 
 /**
@@ -18,22 +15,9 @@ import { EventHeroOptions, readEventHeroOptions } from '../event-hero-options';
  */
 @Component({
   selector: 'blocks-event-hero-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    GuideTitlePipe,
-    HeroesDayPipe,
-    Icon,
-    LoadingState,
-    MarketLink,
-    MediaImage,
-    TextPipe,
-  ],
+  imports: [HeroesDayPipe, Icon, MarketLink, MediaImage, TextPipe, WidgetFrame],
   templateUrl: './event-hero-widget.html',
   styleUrl: './event-hero-widget.scss',
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((guides.hasValue() && !coming().length))`,
-  },
 })
 export class EventHeroWidget {
   private readonly widget = injectWidget<EventHeroOptions>();

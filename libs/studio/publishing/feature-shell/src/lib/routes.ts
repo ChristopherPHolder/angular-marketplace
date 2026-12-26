@@ -1,41 +1,32 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * From draft to live.
- * Only for people with `studio.publishing.view`.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [permissionGuard('studio.publishing.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Changes',
-        resolve: { page: pageLayout('studio/publishing/changes') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/publishing/feature-changes'))
-            .ChangesPage,
-      },
-      {
-        path: 'publish',
-        title: 'Publish',
-        resolve: { page: pageLayout('studio/publishing/publish') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/publishing/feature-publish'))
-            .PublishPage,
-      },
-      {
-        path: 'versions',
-        title: 'Versions',
-        resolve: { page: pageLayout('studio/publishing/versions') },
-        loadComponent: async () =>
-          (await import('@marketplace/studio/publishing/feature-versions'))
-            .VersionsPage,
-      },
-    ],
-  },
-];
+/** From draft to live. */
+export const routes = pagesOf(
+  { domain: 'studio/publishing', access: 'permission', isAlwaysOn: true },
+  [
+    {
+      page: 'own',
+      name: 'changes',
+      title: 'Changes',
+      load: async () =>
+        (await import('@marketplace/studio/publishing/feature-changes'))
+          .ChangesPage,
+    },
+    {
+      page: 'own',
+      name: 'publish',
+      title: 'Publish',
+      load: async () =>
+        (await import('@marketplace/studio/publishing/feature-publish'))
+          .PublishPage,
+    },
+    {
+      page: 'own',
+      name: 'versions',
+      title: 'Versions',
+      load: async () =>
+        (await import('@marketplace/studio/publishing/feature-versions'))
+          .VersionsPage,
+    },
+  ],
+);

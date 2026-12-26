@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSubscribeAndSaveOptions } from './subscribe-and-save-options';
 
 /** What the studio asks about “Subscribe and save”. */
-export const subscribeandsaveSettings = widgetSettings(
+export const subscribeAndSaveSettings = widgetSettings(
   readSubscribeAndSaveOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

@@ -27,7 +27,7 @@ describe(CatalogGapsWidget, () => {
     TestBed.configureTestingModule({
       providers: [provideMarketsFakes(), provideListingRepositoryFake()],
     });
-    TestBed.inject(ListingRepositoryFake).setListings(
+    TestBed.inject(ListingRepositoryFake).set(
       listingMother.list(2, { type: 'sneaker', attributes }),
     );
     TestBed.createComponent(CatalogGapsWidget);

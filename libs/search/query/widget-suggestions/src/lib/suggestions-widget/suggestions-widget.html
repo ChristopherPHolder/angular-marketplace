@@ -1,33 +1,27 @@
-@if (categories.hasValue()) {
-  @if (!words().length && !categories.value().items.length) {
-    <ds-empty-state
-      [heading]="'Nothing comes to mind right now' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="categories"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="
+    categories.hasValue() && !words().length && !categories.value().items.length
+  "
+  empty="Nothing comes to mind right now"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the categories"
+>
+  <ng-template>
     @switch (design) {
       @case ('with-images') {
         <search-suggestions-with-images
           [words]="words()"
-          [categories]="categories.value().items"
+          [categories]="categories.value()!.items"
         />
       }
       @default {
         <search-suggestions-text
           [words]="words()"
-          [categories]="categories.value().items"
+          [categories]="categories.value()!.items"
         />
       }
     }
-  }
-} @else if (categories.error()) {
-  <core-error-message
-    message="We couldn’t load the categories"
-    (retry)="categories.reload()"
-  />
-} @else {
-  <ds-loading-state [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

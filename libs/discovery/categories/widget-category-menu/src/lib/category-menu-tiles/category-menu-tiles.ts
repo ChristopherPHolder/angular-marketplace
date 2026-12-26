@@ -1,16 +1,18 @@
 import { Component, input } from '@angular/core';
-import { CategoryTile } from '@marketplace/entities/category/ui';
+import { KindTile } from '@marketplace/core/kinds/ui';
+import { CATEGORY_KIND } from '@marketplace/entities/category/model';
 import { CategoryMenuGroup } from '../category-menu-group';
 
 /** A picture for each, for markets people look around in. */
 @Component({
   selector: 'discovery-category-menu-tiles',
-  imports: [CategoryTile],
+  imports: [KindTile],
   template: `<ul>
     @for (group of groups(); track group.category.id) {
       <li>
-        <entity-category-tile
-          [category]="group.category"
+        <core-kind-tile
+          [kind]="categoryKind"
+          [one]="group.category"
           [link]="'discovery/categories/category/' + group.category.id"
         />
       </li>
@@ -30,5 +32,6 @@ import { CategoryMenuGroup } from '../category-menu-group';
   `,
 })
 export class CategoryMenuTiles {
+  protected readonly categoryKind = CATEGORY_KIND;
   readonly groups = input.required<readonly CategoryMenuGroup[]>();
 }

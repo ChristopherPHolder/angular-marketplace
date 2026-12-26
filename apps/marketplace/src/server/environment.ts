@@ -1,87 +1,135 @@
-/** Everything the server takes from its environment. See `docs/adopting.md`. */
-export interface Environment {
-  readonly port: number;
-  readonly host: string;
-  readonly logLevel: string;
-  /** Without one, everything is forgotten when the server stops. */
-  readonly dataFile?: string;
-  /** Anybody can sign in as one of the demo people. */
-  readonly isDemo: boolean;
-  /** Made-up people bid, buy and answer while somebody looks. */
-  readonly isLively: boolean;
-  readonly admin?: { readonly email: string; readonly password: string };
-  readonly sessions: { readonly length?: number; readonly idle?: number };
-  /** See Fastify's `trustProxy`. */
-  readonly trustProxy:
-    | boolean
-    | string
-    | ((address: string, hop: number) => boolean);
-  /** The addresses of the markets to serve. All of them without one. */
-  readonly markets?: readonly string[];
-  /** A folder with a JSON file for each market of your own. */
-  readonly marketsFolder?: string;
-}
+import {
+  Config,
+  ConfigProvider,
+  Duration,
+  Effect,
+  LogLevel,
+  Redacted,
+  Result,
+  Schema,
+} from 'effect';
+import { IpNetwork, NetAddress } from 'effect/net';
+import { TrustedProxies } from '@marketplace/server/http';
 
-type Variables = Readonly<Record<string, string | undefined>>;
+const LONG_ENOUGH = 10;
 
-/** Throws on a value that makes no sense, so it is noticed at the start. */
-export function readEnvironment(variables: Variables): Environment {
-  const read = (name: string) => variables[name]?.trim() || undefined;
+const text = (name: string) =>
+  Config.map(Config.String(name), (value) => value.trim());
 
-  const number = (name: string): number | undefined => {
-    const value = read(name);
-    if (value === undefined) return undefined;
-    const found = Number(value);
-    if (!(found > 0)) throw new Error(`${name} has to be a number above 0`);
-    return found;
-  };
+/** Only these two words, so that nobody opens a demo with a typo. */
+const flag = (name: string) =>
+  Config.map(Config.Literals(['true', 'false'], name), (is) => is === 'true');
 
-  const flag = (name: string, otherwise: boolean): boolean => {
-    const value = read(name);
-    if (value === undefined) return otherwise;
-    if (value !== 'true' && value !== 'false') {
-      throw new Error(`${name} has to be true or false`);
-    }
-    return value === 'true';
-  };
+const aboveZero = (name: string) =>
+  Config.schema(Schema.FiniteFromString.check(Schema.isGreaterThan(0)), name);
 
-  const isDemo = flag('DEMO', true);
-  const email = read('ADMIN_EMAIL');
-  const password = variables['ADMIN_PASSWORD'];
-  if (!isDemo && (!email || (password?.length ?? 0) < 10)) {
-    throw new Error(
-      'With DEMO=false, set ADMIN_EMAIL and an ADMIN_PASSWORD of at least 10 characters',
-    );
-  }
-  const hours = number('SESSION_HOURS');
-  const minutes = number('SESSION_IDLE_MINUTES');
-
-  return {
-    port: number('PORT') ?? 4000,
-    host: read('HOST') ?? '0.0.0.0',
-    logLevel: read('LOG_LEVEL') ?? 'warn',
-    dataFile: read('DATA_FILE'),
-    isDemo,
-    // Never among real people.
-    isLively: isDemo && flag('LIVELY', true),
-    admin: !isDemo && email && password ? { email, password } : undefined,
-    sessions: {
-      ...(hours && { length: hours * 60 * 60 * 1000 }),
-      ...(minutes && { idle: minutes * 60 * 1000 }),
-    },
-    trustProxy: proxies(read('TRUST_PROXY')),
-    markets: read('MARKETS')
-      ?.split(',')
+const names = (name: string) =>
+  Config.map(Config.String(name), (value) =>
+    value
+      .split(',')
       .map((one) => one.trim())
       .filter(Boolean),
-    marketsFolder: read('MARKETS_DIR'),
-  };
-}
+  );
+
+/** `silent`, or how bad something has to be to be in the log. */
+const logLevel = Config.map(
+  Config.Literals(
+    ['silent', 'fatal', 'error', 'warn', 'info', 'debug', 'trace'],
+    'LOG_LEVEL',
+  ),
+  (level): LogLevel.LogLevel => LEVELS[level],
+);
+
+const LEVELS = {
+  silent: 'None',
+  fatal: 'Fatal',
+  error: 'Error',
+  warn: 'Warn',
+  info: 'Info',
+  debug: 'Debug',
+  trace: 'Trace',
+} as const;
+
+const refuse = (message: string) =>
+  Effect.fail(
+    new Config.ConfigError(new ConfigProvider.SourceError({ message })),
+  );
 
 /** `true`, a number of proxies in front, or their addresses. */
-function proxies(value = 'false'): Environment['trustProxy'] {
-  if (value === 'true' || value === 'false') return value === 'true';
-  // So many proxies in front: the hops closest to us.
-  if (/^\d+$/.test(value)) return (_address, hop) => hop < Number(value);
-  return value;
-}
+const trustProxy = names('TRUST_PROXY').pipe(
+  Config.mapEffect(
+    (said): Effect.Effect<TrustedProxies, Config.ConfigError> => {
+      const [first = 'false'] = said;
+      if (first === 'true' || first === 'false') {
+        return Effect.succeed(first === 'true');
+      }
+      if (/^\d+$/.test(first)) return Effect.succeed(Number(first));
+      return Effect.forEach(said, (one) =>
+        Result.match(networkOf(one), {
+          onSuccess: Effect.succeed,
+          onFailure: () => refuse(`TRUST_PROXY: "${one}" is no address`),
+        }),
+      );
+    },
+  ),
+);
+
+const networkOf = (address: string) =>
+  address.includes('/')
+    ? IpNetwork.fromString(address)
+    : Result.flatMap(NetAddress.ipFromString(address), (one) =>
+        IpNetwork.fromAddress(one, NetAddress.isIpv4Address(one) ? 32 : 128),
+      );
+
+const admin = Config.all({
+  email: text('ADMIN_EMAIL'),
+  password: Config.Redacted('ADMIN_PASSWORD'),
+});
+
+/**
+ * Everything the server takes from its environment. A value that makes no sense
+ * fails, so it is noticed at the start. See `docs/adopting.md`.
+ */
+export const environment = Config.all({
+  port: Config.withDefault(Config.Port('PORT'), 4000),
+  host: Config.withDefault(text('HOST'), '0.0.0.0'),
+  logLevel: Config.withDefault(logLevel, LEVELS.warn),
+  /** Without one, everything is forgotten when the server stops. */
+  dataFile: Config.withDefault(text('DATA_FILE'), undefined),
+  /** Anybody can sign in as one of the demo people. */
+  isDemo: Config.withDefault(flag('DEMO'), true),
+  /** Made-up people bid, buy and answer while somebody looks. */
+  isLively: Config.withDefault(flag('LIVELY'), true),
+  admin: Config.withDefault(admin, undefined),
+  sessions: Config.all({
+    length: Config.withDefault(
+      Config.map(aboveZero('SESSION_HOURS'), Duration.hours),
+      undefined,
+    ),
+    idle: Config.withDefault(
+      Config.map(aboveZero('SESSION_IDLE_MINUTES'), Duration.minutes),
+      undefined,
+    ),
+  }),
+  trustProxy: Config.withDefault(trustProxy, false),
+  /** Where a page asks for its data while the server draws it. */
+  ownAddress: Config.withDefault(text('INTERNAL_ORIGIN'), undefined),
+  /** The addresses of the markets to serve. All of them without one. */
+  markets: Config.withDefault(names('MARKETS'), undefined),
+  /** A folder with a JSON file for each market of your own. */
+  marketsFolder: Config.withDefault(text('MARKETS_DIR'), undefined),
+}).pipe(
+  Config.mapEffect((read) => {
+    // Nobody runs a demo.
+    if (read.isDemo) return Effect.succeed({ ...read, admin: undefined });
+    const { length } = read.admin ? Redacted.value(read.admin.password) : '';
+    return length >= LONG_ENOUGH
+      ? // Made-up people have no place among real ones.
+        Effect.succeed({ ...read, isLively: false })
+      : refuse(
+          `With DEMO=false, set ADMIN_EMAIL and an ADMIN_PASSWORD of at least ${LONG_ENOUGH} characters`,
+        );
+  }),
+);
+
+export type Environment = Config.Success<typeof environment>;

@@ -1,53 +1,5 @@
 import type { Money } from '@marketplace/toolkit/money';
 import type { PurchaseOrder, PurchaseOrderLine } from './purchase-order';
-import type { PurchaseOrderStatus } from './purchase-order-options';
-
-/** What to call one, in a list or a page title. */
-export function purchaseOrderTitle(purchaseOrder: PurchaseOrder): string {
-  return purchaseOrder.number;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<
-  Record<PurchaseOrderStatus, readonly PurchaseOrderStatus[]>
-> = {
-  draft: ['waiting', 'cancelled'],
-  waiting: ['approved', 'draft', 'cancelled'],
-  approved: ['ordered', 'cancelled'],
-  ordered: ['partly-received', 'received', 'cancelled'],
-  'partly-received': ['received'],
-  received: [],
-  cancelled: [],
-};
-
-const OPEN: readonly PurchaseOrderStatus[] = [
-  'draft',
-  'waiting',
-  'approved',
-  'ordered',
-  'partly-received',
-];
-
-export function nextPurchaseOrderStatuses({
-  status,
-}: Pick<PurchaseOrder, 'status'>): readonly PurchaseOrderStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canPurchaseOrderBecome(
-  { status }: Pick<PurchaseOrder, 'status'>,
-  next: PurchaseOrderStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isPurchaseOrderOpen({
-  status,
-}: Pick<PurchaseOrder, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 /** From here on a second person has to agree. */
 const APPROVAL_FROM = 1_000;

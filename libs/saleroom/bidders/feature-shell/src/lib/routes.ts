@@ -1,48 +1,90 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BiddersStore } from '@marketplace/saleroom/bidders/data-access';
+import { BIDDER_VIEWS } from '@marketplace/entities/bidder/ui';
 
-/**
- * Who may bid.
- * Only for people with `saleroom.bidders.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Who may bid. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('saleroom/bidders'),
-      permissionGuard('saleroom.bidders.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Bidders',
-        resolve: { page: pageLayout('saleroom/bidders/bidders') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/bidders/feature-bidders'))
-            .BiddersPage,
-      },
-      {
-        path: 'bidder/:id',
-        title: 'Bidder',
-        resolve: { page: pageLayout('saleroom/bidders/bidder') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/bidders/feature-bidder'))
-            .BidderPage,
-      },
-      {
-        path: 'register-to-bid',
-        title: 'Register to bid',
-        resolve: { page: pageLayout('saleroom/bidders/register-to-bid') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/saleroom/bidders/feature-register-to-bid'
-            )
-          ).RegisterToBidPage,
-      },
-    ],
+    domain: 'saleroom/bidders',
+    access: 'permission',
+    store: BiddersStore,
+    views: BIDDER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'bidders',
+      title: 'Bidders',
+      intro: 'Everybody registered for a sale.',
+    },
+    {
+      page: 'detail',
+      name: 'bidder',
+      title: 'Bidder',
+    },
+    {
+      page: 'ask',
+      name: 'register-to-bid',
+      title: 'Register to bid',
+      intro: 'Register once for each sale.',
+      submit: 'Register',
+      done: 'We check it, and send your paddle number.',
+      steps: [
+        {
+          name: 'You',
+          schema: {
+            fields: [
+              {
+                name: 'fullName',
+                label: 'Full name',
+                type: 'text',
+                required: true,
+                autocomplete: 'name',
+              },
+              {
+                name: 'phone',
+                label: 'Phone',
+                type: 'phone',
+                required: true,
+                autocomplete: 'tel',
+              },
+              {
+                name: 'bid',
+                label: 'How you bid',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'In the room',
+                  'Online',
+                  'By phone',
+                  'In writing',
+                ]),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Limit',
+          schema: {
+            fields: [
+              {
+                name: 'highestTotalWant',
+                label: 'Highest total you want to spend',
+                type: 'number',
+                min: 0,
+                max: 10000000,
+              },
+              {
+                name: 'iAcceptTerms',
+                label: 'I accept the terms of the sale',
+                type: 'yes-no',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

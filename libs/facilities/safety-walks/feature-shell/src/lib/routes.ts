@@ -1,86 +1,107 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SafetyWalksStore } from '@marketplace/facilities/safety-walks/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * Walking through and writing down hazards.
- * Only for people with `facilities.safety-walks.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Walking through and writing down hazards. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('facilities/safety-walks'),
-      permissionGuard('facilities.safety-walks.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Safety inspections',
-        resolve: {
-          page: pageLayout('facilities/safety-walks/safety-inspections'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/safety-walks/feature-safety-inspections'
-            )
-          ).SafetyInspectionsPage,
-      },
-      {
-        path: 'safety-inspection/:id',
-        title: 'Safety inspection',
-        resolve: {
-          page: pageLayout('facilities/safety-walks/safety-inspection'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/safety-walks/feature-safety-inspection'
-            )
-          ).SafetyInspectionPage,
-      },
-      {
-        path: 'run-a-safety-inspection',
-        title: 'Run a safety inspection',
-        resolve: {
-          page: pageLayout('facilities/safety-walks/run-a-safety-inspection'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/safety-walks/feature-run-a-safety-inspection'
-            )
-          ).RunASafetyInspectionPage,
-      },
-      {
-        path: 'findings-overview',
-        title: 'Findings overview',
-        resolve: {
-          page: pageLayout('facilities/safety-walks/findings-overview'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/safety-walks/feature-findings-overview'
-            )
-          ).FindingsOverviewPage,
-      },
-      {
-        path: 'close-a-finding',
-        title: 'Close a finding',
-        resolve: {
-          page: pageLayout('facilities/safety-walks/close-a-finding'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/safety-walks/feature-close-a-finding'
-            )
-          ).CloseAFindingPage,
-      },
-    ],
+    domain: 'facilities/safety-walks',
+    access: 'permission',
+    store: SafetyWalksStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'safety-inspections',
+      title: 'Safety inspections',
+      intro: 'Rounds planned and finished.',
+    },
+    {
+      page: 'detail',
+      name: 'safety-inspection',
+      title: 'Safety inspection',
+    },
+    {
+      page: 'ask',
+      name: 'run-a-safety-inspection',
+      title: 'Run a safety inspection',
+      intro: 'Tick through the checks on your way round.',
+      submit: 'Finish the round',
+      done: 'The inspection is saved.',
+      steps: [
+        {
+          name: 'Round',
+          schema: {
+            fields: [
+              {
+                name: 'building',
+                label: 'Building',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'fireExitsAre',
+                label: 'Fire exits are clear',
+                type: 'yes-no',
+              },
+              {
+                name: 'extinguishersAreDate',
+                label: 'Extinguishers are in date',
+                type: 'yes-no',
+              },
+              { name: 'findings', label: 'Findings', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'findings-overview',
+      title: 'Findings overview',
+      intro: 'Open findings by building.',
+      notes: [
+        {
+          heading: 'Photo helps',
+          text: 'A picture shows the next person exactly where to look.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'close-a-finding',
+      title: 'Close a finding',
+      intro: 'Confirm that a hazard has been removed.',
+      submit: 'Close it',
+      done: 'The finding is closed.',
+      steps: [
+        {
+          name: 'Closure',
+          schema: {
+            fields: [
+              {
+                name: 'findingNumber',
+                label: 'Finding number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'wasDone',
+                label: 'What was done',
+                type: 'long-text',
+                required: true,
+              },
+              {
+                name: 'checkedSite',
+                label: 'Checked on site',
+                type: 'yes-no',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,90 +1,107 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AssortmentGapsStore } from '@marketplace/seller-relations/assortment-gaps/data-access';
+import { CATEGORY_VIEWS } from '@marketplace/entities/category/ui';
 
-/**
- * What buyers want and nobody offers.
- * Only for people with `seller-relations.assortment-gaps.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What buyers want and nobody offers. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('seller-relations/assortment-gaps'),
-      permissionGuard('seller-relations.assortment-gaps.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Assortment gaps',
-        resolve: {
-          page: pageLayout('seller-relations/assortment-gaps/assortment-gaps'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-relations/assortment-gaps/feature-assortment-gaps'
-            )
-          ).AssortmentGapsPage,
-      },
-      {
-        path: 'assortment-gap/:id',
-        title: 'Assortment gap',
-        resolve: {
-          page: pageLayout('seller-relations/assortment-gaps/assortment-gap'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-relations/assortment-gaps/feature-assortment-gap'
-            )
-          ).AssortmentGapPage,
-      },
-      {
-        path: 'request-sellers-for-a-gap',
-        title: 'Request sellers for a gap',
-        resolve: {
-          page: pageLayout(
-            'seller-relations/assortment-gaps/request-sellers-for-a-gap',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-relations/assortment-gaps/feature-request-sellers-for-a-gap'
-            )
-          ).RequestSellersForAGapPage,
-      },
-      {
-        path: 'demand-without-supply',
-        title: 'Demand without supply',
-        resolve: {
-          page: pageLayout(
-            'seller-relations/assortment-gaps/demand-without-supply',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-relations/assortment-gaps/feature-demand-without-supply'
-            )
-          ).DemandWithoutSupplyPage,
-      },
-      {
-        path: 'assign-a-gap',
-        title: 'Assign a gap',
-        resolve: {
-          page: pageLayout('seller-relations/assortment-gaps/assign-a-gap'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/seller-relations/assortment-gaps/feature-assign-a-gap'
-            )
-          ).AssignAGapPage,
-      },
-    ],
+    domain: 'seller-relations/assortment-gaps',
+    access: 'permission',
+    store: AssortmentGapsStore,
+    views: CATEGORY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'assortment-gaps',
+      title: 'Assortment gaps',
+      intro: 'Categories with more searches than listings.',
+    },
+    {
+      page: 'detail',
+      name: 'assortment-gap',
+      title: 'Assortment gap',
+    },
+    {
+      page: 'ask',
+      name: 'request-sellers-for-a-gap',
+      title: 'Request sellers for a gap',
+      intro: 'Ask for sellers where buyers leave empty-handed.',
+      submit: 'Send the request',
+      done: 'Recruitment has the request.',
+      steps: [
+        {
+          name: 'Gap',
+          schema: {
+            fields: [
+              {
+                name: 'category',
+                label: 'Category',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'buyersLook',
+                label: 'What buyers look for',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Goal',
+          schema: {
+            fields: [
+              {
+                name: 'sellersWanted',
+                label: 'Sellers wanted',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 200,
+              },
+              { name: 'byWhen', label: 'By when', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'demand-without-supply',
+      title: 'Demand without supply',
+      intro: 'The searches that found nothing, ranked.',
+    },
+    {
+      page: 'ask',
+      name: 'assign-a-gap',
+      title: 'Assign a gap',
+      intro: 'A gap without a name stays open.',
+      submit: 'Assign it',
+      done: 'The gap has an owner now.',
+      steps: [
+        {
+          name: 'Assignment',
+          schema: {
+            fields: [
+              {
+                name: 'category',
+                label: 'Category',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'ownerEMail',
+                label: 'Owner e-mail',
+                type: 'email',
+                required: true,
+              },
+              { name: 'reportBack', label: 'Report back on', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

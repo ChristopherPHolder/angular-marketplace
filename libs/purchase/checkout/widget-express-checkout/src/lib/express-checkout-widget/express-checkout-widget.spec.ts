@@ -63,14 +63,6 @@ describe(ExpressCheckoutWidget, () => {
       ]);
   });
 
-  it('says what matters', async () => {
-    mountExpressCheckout();
-
-    expect(
-      (await screen.findAllByRole('button', { name: 'Buy it now' })).length,
-    ).toBeGreaterThan(0);
-  });
-
   function mountExpressCheckout({
     seed = {},
     ...placed

@@ -16,7 +16,6 @@ export const blocks: AreaBlocks = {
       label: 'Query',
       area: 'search',
       about: 'What somebody asks for.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -24,7 +23,6 @@ export const blocks: AreaBlocks = {
       label: 'Filters',
       area: 'search',
       about: 'How a search gets narrower.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -33,7 +31,6 @@ export const blocks: AreaBlocks = {
       area: 'search',
       about: 'Searching by place.',
       uses: ['search/filters'],
-      isAlwaysOn: false,
     },
     {
       name: 'search/photo-search',
@@ -41,7 +38,6 @@ export const blocks: AreaBlocks = {
       area: 'search',
       about: 'Searching with a picture.',
       uses: ['search/query'],
-      isAlwaysOn: false,
     },
     {
       name: 'search/chat-search',
@@ -49,7 +45,6 @@ export const blocks: AreaBlocks = {
       area: 'search',
       about: 'Searching in a conversation.',
       uses: ['search/query', 'search/filters'],
-      isAlwaysOn: false,
     },
     {
       name: 'search/guided-search',
@@ -57,15 +52,12 @@ export const blocks: AreaBlocks = {
       area: 'search',
       about: 'A few questions instead of a search field.',
       uses: ['search/filters'],
-      isAlwaysOn: false,
     },
     {
       name: 'search/number-search',
       label: 'Number search',
       area: 'search',
       about: 'Finding one thing by its number.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'search/saved-searches',
@@ -73,15 +65,12 @@ export const blocks: AreaBlocks = {
       area: 'search',
       about: 'Searches that go on by themselves.',
       uses: ['search/query', 'search/filters'],
-      isAlwaysOn: false,
     },
     {
       name: 'search/wanted',
       label: 'Wanted',
       area: 'search',
       about: 'What people are looking for themselves.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +80,6 @@ export const blocks: AreaBlocks = {
       module: 'search/results',
       path: 'search/results',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'search/query/advanced-search',
@@ -99,7 +87,6 @@ export const blocks: AreaBlocks = {
       module: 'search/query',
       path: 'search/query',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'search/filters/all-filters',
@@ -107,7 +94,6 @@ export const blocks: AreaBlocks = {
       module: 'search/filters',
       path: 'search/filters',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'search/map-search/search-on-a-map',
@@ -115,7 +101,6 @@ export const blocks: AreaBlocks = {
       module: 'search/map-search',
       path: 'search/map-search',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'search/photo-search/search-by-photo',
@@ -123,7 +108,6 @@ export const blocks: AreaBlocks = {
       module: 'search/photo-search',
       path: 'search/photo-search',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'search/chat-search/describe-what-you-want',
@@ -131,7 +115,6 @@ export const blocks: AreaBlocks = {
       module: 'search/chat-search',
       path: 'search/chat-search',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'search/guided-search/help-me-choose',
@@ -139,7 +122,6 @@ export const blocks: AreaBlocks = {
       module: 'search/guided-search',
       path: 'search/guided-search',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'search/number-search/look-up-by-number',
@@ -147,7 +129,6 @@ export const blocks: AreaBlocks = {
       module: 'search/number-search',
       path: 'search/number-search',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'search/saved-searches/saved-searches',
@@ -155,7 +136,6 @@ export const blocks: AreaBlocks = {
       module: 'search/saved-searches',
       path: 'search/saved-searches',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'search/saved-searches/search-alert',
@@ -163,7 +143,6 @@ export const blocks: AreaBlocks = {
       module: 'search/saved-searches',
       path: 'search/saved-searches/search-alert',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'search/wanted/wanted-ads',
@@ -171,7 +150,6 @@ export const blocks: AreaBlocks = {
       module: 'search/wanted',
       path: 'search/wanted',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'search/wanted/wanted-ad',
@@ -180,7 +158,6 @@ export const blocks: AreaBlocks = {
       path: 'search/wanted/wanted-ad',
       about: 'listings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'search/wanted/post-a-wanted-ad',
@@ -188,7 +165,6 @@ export const blocks: AreaBlocks = {
       module: 'search/wanted',
       path: 'search/wanted/post-a-wanted-ad',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -197,28 +173,23 @@ export const blocks: AreaBlocks = {
       label: 'Result list',
       module: 'search/results',
       designs: ['rows', 'detailed-rows', 'table'],
-      isForStaff: false,
     },
     {
       name: 'search/results/result-map',
       label: 'Result map',
       module: 'search/results',
       designs: ['split', 'full-screen'],
-      isForStaff: false,
     },
     {
       name: 'search/results/result-gallery',
       label: 'Result gallery',
       module: 'search/results',
       designs: ['swipe-deck', 'wall'],
-      isForStaff: false,
     },
     {
       name: 'search/results/sort-menu',
       label: 'Sort menu',
       module: 'search/results',
-      designs: [],
-      isForStaff: false,
       onPage: { shares: ['RESULT_LOOK'] },
     },
     {
@@ -226,7 +197,6 @@ export const blocks: AreaBlocks = {
       label: 'Result grid',
       module: 'search/results',
       designs: ['small-tiles', 'large-tiles', 'masonry'],
-      isForStaff: false,
       onPage: { reads: ['RESULT_LOOK'] },
     },
     {
@@ -234,174 +204,236 @@ export const blocks: AreaBlocks = {
       label: 'Result calendar',
       module: 'search/results',
       designs: ['month', 'agenda'],
-      isForStaff: false,
     },
     {
       name: 'search/results/result-comparison',
       label: 'Result comparison',
       module: 'search/results',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/results/grouped-results',
       label: 'Grouped results',
       module: 'search/results',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/results/no-results',
       label: 'No results',
       module: 'search/results',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/results/search-trail',
       label: 'Search trail',
       module: 'search/results',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/query/search-bar',
       label: 'Search bar',
       module: 'search/query',
       designs: ['simple', 'with-category', 'with-place-and-dates'],
-      isForStaff: false,
     },
     {
       name: 'search/query/suggestions',
       label: 'Suggestions',
       module: 'search/query',
       designs: ['text', 'with-images'],
-      isForStaff: false,
     },
     {
       name: 'search/query/recent-searches',
       label: 'Recent searches',
       module: 'search/query',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/query/spelling-correction',
       label: 'Spelling correction',
       module: 'search/query',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/filters/filter-panel',
       label: 'Filter panel',
       module: 'search/filters',
       designs: ['sidebar', 'top-bar'],
-      isForStaff: false,
     },
     {
       name: 'search/filters/active-filters',
       label: 'Active filters',
       module: 'search/filters',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/filters/quick-filters',
       label: 'Quick filters',
       module: 'search/filters',
       designs: ['chips', 'list', 'tiles'],
-      isForStaff: false,
     },
     {
       name: 'search/filters/price-histogram',
       label: 'Price histogram',
       module: 'search/filters',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/map-search/draw-an-area',
       label: 'Draw an area',
       module: 'search/map-search',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/map-search/nearby-listings',
       label: 'Nearby listings',
       module: 'search/map-search',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/map-search/location-picker',
       label: 'Location picker',
       module: 'search/map-search',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/photo-search/photo-search-button',
       label: 'Photo search button',
       module: 'search/photo-search',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/voice-search/voice-search-button',
       label: 'Voice search button',
       module: 'search/voice-search',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/chat-search/search-chat',
       label: 'Search chat',
       module: 'search/chat-search',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/guided-search/finder-teaser',
       label: 'Finder teaser',
       module: 'search/guided-search',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/number-search/number-field',
       label: 'Number field',
       module: 'search/number-search',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/saved-searches/save-this-search',
       label: 'Save this search',
       module: 'search/saved-searches',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'search/saved-searches/new-matches',
       label: 'New matches',
       module: 'search/saved-searches',
-      designs: ['rows', 'carousel'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'search/wanted/wanted-card',
       label: 'Wanted card',
       module: 'search/wanted',
-      designs: [],
-      isForStaff: false,
     },
   ],
   widgetSettings: {
+    'search/results/result-list': () =>
+      import('@marketplace/search/results/widget-result-list').then(
+        (m) => m.resultListSettings,
+      ),
+    'search/results/result-map': () =>
+      import('@marketplace/search/results/widget-result-map').then(
+        (m) => m.resultMapSettings,
+      ),
+    'search/results/result-gallery': () =>
+      import('@marketplace/search/results/widget-result-gallery').then(
+        (m) => m.resultGallerySettings,
+      ),
+    'search/results/sort-menu': () =>
+      import('@marketplace/search/results/widget-sort-menu').then(
+        (m) => m.sortMenuSettings,
+      ),
+    'search/results/result-grid': () =>
+      import('@marketplace/search/results/widget-result-grid').then(
+        (m) => m.resultGridSettings,
+      ),
+    'search/results/result-calendar': () =>
+      import('@marketplace/search/results/widget-result-calendar').then(
+        (m) => m.resultCalendarSettings,
+      ),
+    'search/results/result-comparison': () =>
+      import('@marketplace/search/results/widget-result-comparison').then(
+        (m) => m.resultComparisonSettings,
+      ),
+    'search/results/grouped-results': () =>
+      import('@marketplace/search/results/widget-grouped-results').then(
+        (m) => m.groupedResultsSettings,
+      ),
+    'search/results/no-results': () =>
+      import('@marketplace/search/results/widget-no-results').then(
+        (m) => m.noResultsSettings,
+      ),
+    'search/query/search-bar': () =>
+      import('@marketplace/search/query/widget-search-bar').then(
+        (m) => m.searchBarSettings,
+      ),
     'search/query/suggestions': () =>
       import('@marketplace/search/query/widget-suggestions').then(
         (m) => m.suggestionsSettings,
+      ),
+    'search/query/recent-searches': () =>
+      import('@marketplace/search/query/widget-recent-searches').then(
+        (m) => m.recentSearchesSettings,
+      ),
+    'search/query/spelling-correction': () =>
+      import('@marketplace/search/query/widget-spelling-correction').then(
+        (m) => m.spellingCorrectionSettings,
+      ),
+    'search/filters/filter-panel': () =>
+      import('@marketplace/search/filters/widget-filter-panel').then(
+        (m) => m.filterPanelSettings,
+      ),
+    'search/filters/active-filters': () =>
+      import('@marketplace/search/filters/widget-active-filters').then(
+        (m) => m.activeFiltersSettings,
+      ),
+    'search/filters/quick-filters': () =>
+      import('@marketplace/search/filters/widget-quick-filters').then(
+        (m) => m.quickFiltersSettings,
+      ),
+    'search/filters/price-histogram': () =>
+      import('@marketplace/search/filters/widget-price-histogram').then(
+        (m) => m.priceHistogramSettings,
+      ),
+    'search/map-search/draw-an-area': () =>
+      import('@marketplace/search/map-search/widget-draw-an-area').then(
+        (m) => m.drawAnAreaSettings,
+      ),
+    'search/map-search/nearby-listings': () =>
+      import('@marketplace/search/map-search/widget-nearby-listings').then(
+        (m) => m.nearbyListingsSettings,
+      ),
+    'search/map-search/location-picker': () =>
+      import('@marketplace/search/map-search/widget-location-picker').then(
+        (m) => m.locationPickerSettings,
+      ),
+    'search/photo-search/photo-search-button': () =>
+      import(
+        '@marketplace/search/photo-search/widget-photo-search-button'
+      ).then((m) => m.photoSearchButtonSettings),
+    'search/voice-search/voice-search-button': () =>
+      import(
+        '@marketplace/search/voice-search/widget-voice-search-button'
+      ).then((m) => m.voiceSearchButtonSettings),
+    'search/chat-search/search-chat': () =>
+      import('@marketplace/search/chat-search/widget-search-chat').then(
+        (m) => m.searchChatSettings,
+      ),
+    'search/guided-search/finder-teaser': () =>
+      import('@marketplace/search/guided-search/widget-finder-teaser').then(
+        (m) => m.finderTeaserSettings,
+      ),
+    'search/number-search/number-field': () =>
+      import('@marketplace/search/number-search/widget-number-field').then(
+        (m) => m.numberFieldSettings,
+      ),
+    'search/saved-searches/save-this-search': () =>
+      import('@marketplace/search/saved-searches/widget-save-this-search').then(
+        (m) => m.saveThisSearchSettings,
+      ),
+    'search/wanted/wanted-card': () =>
+      import('@marketplace/search/wanted/widget-wanted-card').then(
+        (m) => m.wantedCardSettings,
       ),
   },
 };

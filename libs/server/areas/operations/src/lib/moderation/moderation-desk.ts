@@ -1,3 +1,4 @@
+import { Clock, Effect } from 'effect';
 import {
   Desk,
   DeskLook,
@@ -26,67 +27,63 @@ interface Asked {
 const MOST_QUESTIONS = 500;
 
 /** Who looks at what on one market. It is all right to forget it. */
-export class ModerationDesk {
-  private readonly looks = new Map<string, Look>();
-  private readonly asked = new Map<string, Asked>();
+export const makeModerationDesk = Effect.sync(() => {
+  const looks = new Map<string, Look>();
+  const asked = new Map<string, Asked>();
 
-  constructor(private readonly now: () => number = Date.now) {}
-
-  /** Everybody looks at one listing at a time. */
-  look(by: Reviewer, listingId: string): void {
-    this.looks.set(by.id, { listingId, by, until: this.now() + LOOK_LASTS });
-  }
-
-  leave({ id }: Reviewer): void {
-    this.looks.delete(id);
-  }
-
-  ask(by: Reviewer, listingId: string, question: string): void {
-    this.asked.delete(listingId);
-    this.asked.set(listingId, {
-      question,
-      by,
-      at: new Date(this.now()).toISOString(),
-    });
-    const [oldest] = this.asked.keys();
-    if (this.asked.size > MOST_QUESTIONS) this.asked.delete(oldest);
-  }
-
-  askedBy(listingId: string): Reviewer | undefined {
-    return this.asked.get(listingId)?.by;
-  }
-
-  takeBack(listingId: string): void {
-    this.asked.delete(listingId);
-  }
-
-  /** Listings that wait for a second look. */
-  get waiting(): readonly string[] {
-    return [...this.asked.keys()];
-  }
-
-  seenBy(person: Reviewer): Desk {
-    return { looks: this.looksFor(person), secondLooks: this.askedFor(person) };
-  }
-
-  private looksFor({ id }: Reviewer): readonly DeskLook[] {
-    for (const [personId, { until }] of this.looks) {
-      if (until <= this.now()) this.looks.delete(personId);
+  const looksFor = ({ id }: Reviewer, now: number): readonly DeskLook[] => {
+    for (const [personId, { until }] of looks) {
+      if (until <= now) looks.delete(personId);
     }
-    return [...this.looks.values()].map(({ listingId, by }) => ({
+    return [...looks.values()].map(({ listingId, by }) => ({
       listingId,
       personName: by.name,
       isMine: by.id === id,
     }));
-  }
+  };
 
-  private askedFor({ id }: Reviewer): readonly SecondLook[] {
-    return [...this.asked].map(([listingId, { question, by, at }]) => ({
+  const askedFor = ({ id }: Reviewer): readonly SecondLook[] =>
+    [...asked].map(([listingId, { question, by, at }]) => ({
       listingId,
       question,
       askedByName: by.name,
       askedAt: at,
       isMine: by.id === id,
     }));
-  }
-}
+
+  return {
+    /** Everybody looks at one listing at a time. */
+    look: (by: Reviewer, listingId: string) =>
+      Effect.map(Clock.currentTimeMillis, (now) => {
+        looks.set(by.id, { listingId, by, until: now + LOOK_LASTS });
+      }),
+
+    leave: ({ id }: Reviewer) => Effect.sync(() => void looks.delete(id)),
+
+    ask: (by: Reviewer, listingId: string, question: string) =>
+      Effect.map(Clock.currentTimeMillis, (now) => {
+        asked.delete(listingId);
+        const at = new Date(now).toISOString();
+        asked.set(listingId, { question, by, at });
+        const [oldest] = asked.keys();
+        if (asked.size > MOST_QUESTIONS) asked.delete(oldest);
+      }),
+
+    askedBy: (listingId: string) => Effect.sync(() => asked.get(listingId)?.by),
+
+    takeBack: (listingId: string) =>
+      Effect.sync(() => void asked.delete(listingId)),
+
+    /** Listings that wait for a second look. */
+    waiting: Effect.sync(() => [...asked.keys()]),
+
+    seenBy: (person: Reviewer) =>
+      Effect.map(
+        Clock.currentTimeMillis,
+        (now): Desk => ({
+          looks: looksFor(person, now),
+          secondLooks: askedFor(person),
+        }),
+      ),
+  };
+});

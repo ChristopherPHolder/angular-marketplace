@@ -2,6 +2,9 @@ import { Words } from '../words';
 
 /** What the area `commissions` says, in Spanish. */
 export const commissions: Words = {
+  '10 January': '10 de enero',
+  '15 February': '15 de febrero',
+  '19 January': '19 de enero',
   'Adjust a commission': 'Ajustar una comisión',
   'Adjust it': 'Ajustarla',
   'After plans and waivers': 'Después de planes y exenciones',
@@ -11,6 +14,7 @@ export const commissions: Words = {
   'Billed by': 'Facturación por',
   'Category concerned': 'Categoría afectada',
   'Change on last month': 'Cambio respecto al mes anterior',
+  Collectibles: 'Coleccionismo',
   'Commission in euro': 'Comisión en euros',
   'Commission line': 'Línea de comisión',
   'Commission lines': 'Líneas de comisión',
@@ -21,28 +25,39 @@ export const commissions: Words = {
     'Cada regla que se queda una parte y a qué se aplica.',
   'Earned today': 'Ganado hoy',
   'Effective rate': 'Tasa efectiva',
+  Electronics: 'Electrónica',
   Entry: 'Apunte',
+  'Euro at risk': 'Euros en riesgo',
   'Explain the mistake': 'Explica el error',
+  Fashion: 'Moda',
   'Fix one amount without touching the rule.':
     'Corrige un importe sin tocar la regla.',
-  'How one share is worked out and when it changed.':
-    'Cómo se calcula una parte y cuándo cambió.',
+  'Free to try: highest first': 'Prueba gratuita: de mayor a menor',
   'Listed rate': 'Tasa publicada',
+  'Millions of euro': 'Millones de euros',
   'Mostly new waivers': 'Sobre todo exenciones nuevas',
   'New commission in euro': 'Nueva comisión en euros',
   'No rules yet': 'Aún no hay reglas',
+  'not running': 'sin activar',
   'Note for the seller': 'Nota para el vendedor',
   'Nothing is disputed': 'No hay nada en disputa',
+  'Notice: highest first': 'Preaviso: de mayor a menor',
   'Order: highest first': 'Orden: de mayor a menor',
   'Order: lowest first': 'Orden: de menor a mayor',
+  'Orders: highest first': 'Pedidos: de mayor a menor',
   'Right rate in percent': 'Tasa correcta en porcentaje',
+  'See the new rate': 'Ver la nueva tarifa',
+  'See the payout': 'Ver el pago',
   Side: 'Parte',
+  'So far: highest first': 'Hasta ahora: de mayor a menor',
+  'Subscribers: highest first': 'Suscriptores: de mayor a menor',
   'Take rate overview': 'Resumen de la tasa de comisión',
+  'Target: highest first': 'Objetivo: de mayor a menor',
+  'Tax rate: highest first': 'Tipo impositivo: de mayor a menor',
   'The correction is booked and shown to the seller.':
     'La corrección está contabilizada y el vendedor la ve.',
   'The corrections are queued. You get a summary when they are booked.':
     'Las correcciones están en cola. Recibirás un resumen cuando se contabilicen.',
-  'We couldn’t load the entries': 'No hemos podido cargar los apuntes',
   'What we keep of every hundred euro, and where it differs.':
     'Lo que nos quedamos de cada cien euros y dónde cambia.',
   'When a rate was wrong, repair every sale it touched.':
@@ -59,7 +74,6 @@ export const commissions: Words = {
   'Grant it': 'Concederla',
   'Highest amount in euro': 'Importe máximo en euros',
   'Monthly plan': 'Plan mensual',
-  'More promotions': 'Más promociones',
   'Name of the offer': 'Nombre de la oferta',
   'No offer is running': 'No hay ninguna oferta activa',
   'No waiver ends soon': 'Ninguna exención termina pronto',
@@ -112,7 +126,6 @@ export const commissions: Words = {
   'Save the fee': 'Guardar la tarifa',
   'Set a listing fee': 'Fijar una tarifa por anuncio',
   'Small shops': 'Tiendas pequeñas',
-  'Tax rate: highest first': 'Tipo impositivo: de mayor a menor',
   'Technical fault': 'Fallo técnico',
   'The fee is credited on the seller’s next invoice.':
     'La tarifa se abona en la próxima factura del vendedor.',
@@ -122,8 +135,6 @@ export const commissions: Words = {
   'Waive for new sellers': 'Eximir a los vendedores nuevos',
   'What listing fees bring in, month by month.':
     'Lo que aportan las tarifas por anuncio, mes a mes.',
-  'Which listings one charge covers and when it is due.':
-    'Qué anuncios cubre un cargo y cuándo vence.',
   'Being agreed': 'En negociación',
   'Commission in percent': 'Comisión en porcentaje',
   Contract: 'Contrato',
@@ -134,14 +145,12 @@ export const commissions: Words = {
   'Look at what the seller did before you extend.':
     'Mira lo que hizo el vendedor antes de ampliar.',
   'Mark as signed': 'Marcar como firmado',
-  'More contracts': 'Más contratos',
   'Negotiate seller terms': 'Negociar las condiciones del vendedor',
   'New end date': 'Nueva fecha de fin',
   'No contracts yet': 'Aún no hay contratos',
   'No terms end soon': 'Ninguna condición termina pronto',
   'Nothing waits for approval': 'No hay nada pendiente de aprobación',
   Notice: 'Preaviso',
-  'Notice: highest first': 'Preaviso: de mayor a menor',
   "Offer a rate that fits a seller's volume.":
     'Ofrece una tasa acorde al volumen de un vendedor.',
   'Offer a rate that fits a seller’s volume.':
@@ -163,9 +172,6 @@ export const commissions: Words = {
   'The proposal is with the seller.': 'El vendedor ya tiene la propuesta.',
   'The renewal is prepared for signature.':
     'La renovación está lista para firmar.',
-  'The terms, their dates and who signed.':
-    'Las condiciones, sus fechas y quién firmó.',
-  'We couldn’t load the contracts': 'No hemos podido cargar los contratos',
   'What else changes': 'Qué más cambia',
   'What special rates cost compared with the standard.':
     'Cuánto cuestan las tasas especiales frente a la estándar.',
@@ -184,13 +190,10 @@ export const commissions: Words = {
   'Money by state': 'Dinero por estado',
   'Money in, money held and money about to leave.':
     'Dinero que entra, dinero retenido y dinero a punto de salir.',
-  'More payouts': 'Más pagos',
   'Negative balance': 'Saldo negativo',
   'Next payout': 'Próximo pago',
   'No payout is scheduled': 'No hay ningún pago programado',
-  'No payouts yet': 'Aún no hay pagos',
   'Open dispute': 'Disputa abierta',
-  'Orders: highest first': 'Pedidos: de mayor a menor',
   'Pay everybody who is due, in one go.':
     'Paga a todos los que toca de una sola vez.',
   'Pay on': 'Pagar el',
@@ -216,14 +219,10 @@ export const commissions: Words = {
     'La remesa está programada. Verás el total el día anterior.',
   'There are no payouts': 'No hay pagos',
   'We couldn’t load the payouts': 'No hemos podido cargar los pagos',
-  'What makes up one payment and where it went.':
-    'De qué se compone un pago y adónde fue.',
   'Bank line reference': 'Referencia de la línea bancaria',
   'Bank movement': 'Movimiento bancario',
   'Bank says': 'Según el banco',
   'Books say': 'Según la contabilidad',
-  "Bring in the provider's daily file when it didn't arrive by itself.":
-    'Carga el archivo diario del proveedor cuando no haya llegado solo.',
   'Bring in the provider’s daily file when it didn’t arrive by itself.':
     'Carga el archivo diario del proveedor cuando no haya llegado solo.',
   'Card acquirer': 'Adquirente de tarjetas',
@@ -242,11 +241,7 @@ export const commissions: Words = {
   'Match by hand': 'Conciliar a mano',
   'Match them': 'Conciliarlos',
   Matched: 'Conciliado',
-  'More bank movements': 'Más movimientos bancarios',
-  'No bank movements yet': 'Aún no hay movimientos bancarios',
   'No file has arrived': 'No ha llegado ningún archivo',
-  'One bank line and the payment it belongs to.':
-    'Una línea bancaria y el pago al que corresponde.',
   'Our account': 'Nuestra cuenta',
   'Payment reference': 'Referencia de pago',
   'Posted entries': 'Apuntes contabilizados',
@@ -265,8 +260,6 @@ export const commissions: Words = {
   'Unmatched lines': 'Líneas sin conciliar',
   'Unmatched money': 'Dinero sin conciliar',
   'Wallet service': 'Servicio de monedero',
-  'We couldn’t load the bank movements':
-    'No hemos podido cargar los movimientos bancarios',
   'What arrived or left that nobody can explain yet.':
     'Lo que ha entrado o salido y nadie puede explicar todavía.',
   'When the reference is mangled, you decide.':
@@ -319,7 +312,6 @@ export const commissions: Words = {
     'Retén una parte cuando el riesgo sea alto.',
   'Largest exposure': 'Mayor exposición',
   'Long delivery times': 'Plazos de entrega largos',
-  'More payments': 'Más pagos',
   'Negative balances': 'Saldos negativos',
   'No balance is below zero': 'Ningún saldo está por debajo de cero',
   'Nothing waits for release': 'No hay nada pendiente de liberar',
@@ -339,8 +331,6 @@ export const commissions: Words = {
   'The amount joins the next payout.': 'El importe se suma al próximo pago.',
   'The reserve applies to new sales of this seller.':
     'La reserva se aplica a las nuevas ventas de este vendedor.',
-  'What is held from one payment and when it is free.':
-    'Qué se retiene de un pago y cuándo queda libre.',
   'Why it is safe now': 'Por qué ya es seguro',
   'A number, a date and somebody who owns it.':
     'Una cifra, una fecha y alguien responsable.',
@@ -358,12 +348,8 @@ export const commissions: Words = {
   'Mark as at risk': 'Marcar como en riesgo',
   'Mark as reached': 'Marcar como alcanzado',
   'Model a scenario': 'Modelar un escenario',
-  'More goals': 'Más objetivos',
   'No figure changed': 'No ha cambiado ninguna cifra',
-  'No goals yet': 'Aún no hay objetivos',
   'On track': 'Según lo previsto',
-  'One target, how close we are and why.':
-    'Un objetivo, lo cerca que estamos y por qué.',
   'Raise plan prices': 'Subir los precios de los planes',
   Reached: 'Alcanzado',
   'Revenue forecast': 'Previsión de ingresos',
@@ -377,8 +363,6 @@ export const commissions: Words = {
   'Set revenue targets': 'Fijar objetivos de ingresos',
   'Set the target': 'Fijar el objetivo',
   'So far': 'Hasta ahora',
-  'So far: highest first': 'Hasta ahora: de mayor a menor',
-  'Target: highest first': 'Objetivo: de mayor a menor',
   'Targets and the assumptions behind them.':
     'Objetivos y los supuestos que hay detrás.',
   'The plan holds': 'El plan se mantiene',
@@ -388,7 +372,6 @@ export const commissions: Words = {
     'El objetivo está fijado y se sigue desde hoy.',
   'Turn a few knobs and see the year.':
     'Ajusta unos cuantos parámetros y mira cómo queda el año.',
-  'We couldn’t load the goals': 'No hemos podido cargar los objetivos',
   'Where the year ends if nothing changes.':
     'Cómo acaba el año si nada cambia.',
   Whose: 'De quién',
@@ -408,17 +391,13 @@ export const commissions: Words = {
   'Every category has a rate': 'Todas las categorías tienen una tasa',
   'Leave out negotiated sellers':
     'Excluir a los vendedores con condiciones negociadas',
-  'More rate cards': 'Más tarifarios',
   'Name the table and set its terms.':
     'Pon nombre a la tabla y define sus condiciones.',
   'No change is planned': 'No hay cambios previstos',
-  'No rate cards yet': 'Aún no hay tarifarios',
   'Per kilogram': 'Por kilogramo',
   'Per parcel': 'Por paquete',
   'Rate card': 'Tarifario',
   'Rate coverage': 'Cobertura de tasas',
-  'Rates, minimums and exceptions of one table.':
-    'Tasas, mínimos y excepciones de una tabla.',
   Retired: 'Retirada',
   'Run the simulation': 'Ejecutar la simulación',
   'Schedule name': 'Nombre de la tabla',
@@ -434,7 +413,6 @@ export const commissions: Words = {
     'La simulación usa las ventas del último trimestre.',
   'Unrated categories': 'Categorías sin tasa',
   'Upcoming change': 'Próximo cambio',
-  'We couldn’t load the rate cards': 'No hemos podido cargar los tarifarios',
   Zone: 'Zona',
   'Billing cycle': 'Ciclo de facturación',
   'Correct an invoice the proper way, with a credit note.':
@@ -444,8 +422,6 @@ export const commissions: Words = {
   'Disputed lines': 'Líneas en disputa',
   'Due on': 'Vence el',
   'Every invoice is paid': 'Todas las facturas están pagadas',
-  'Every line, the tax and the payment of one invoice.':
-    'Todas las líneas, el impuesto y el pago de una factura.',
   "For charges the monthly run doesn't know about.":
     'Para cargos que el proceso mensual no conoce.',
   'For charges the monthly run doesn’t know about.':
@@ -458,7 +434,6 @@ export const commissions: Words = {
   'Issue it': 'Emitirla',
   Line: 'Línea',
   'Listed by mistake': 'Publicado por error',
-  'More invoices': 'Más facturas',
   'Net amount in euro': 'Importe neto en euros',
   'Never ran': 'Nunca se ejecutó',
   'No invoices this cycle': 'No hay facturas en este ciclo',
@@ -481,9 +456,7 @@ export const commissions: Words = {
   'Design a seller plan': 'Diseñar un plan para vendedores',
   'Downgrade risk': 'Riesgo de bajar de plan',
   'Free to try': 'Prueba gratuita',
-  'Free to try: highest first': 'Prueba gratuita: de mayor a menor',
   July: 'Julio',
-  'More plans': 'Más planes',
   'Move sellers to a plan': 'Pasar vendedores a un plan',
   'Move them': 'Pasarlos',
   'New plan': 'Plan nuevo',
@@ -503,7 +476,6 @@ export const commissions: Words = {
   'Seller plan': 'Plan de vendedor',
   'Seller plans': 'Planes para vendedores',
   September: 'Septiembre',
-  'Subscribers: highest first': 'Suscriptores: de mayor a menor',
   'Switch on': 'Activar',
   'The plan is saved as a draft.': 'El plan se ha guardado como borrador.',
   'The plans, their price and what they include.':
@@ -512,7 +484,6 @@ export const commissions: Words = {
     'Se avisa a los vendedores y cambian en la próxima factura.',
   'There are no plans': 'No hay planes',
   Upgrades: 'Mejoras de plan',
-  'We couldn’t load the plans': 'No hemos podido cargar los planes',
   'Who is on which plan and who moved lately.':
     'Quién está en cada plan y quién ha cambiado hace poco.',
   'Amount declared in euro': 'Importe declarado en euros',
@@ -536,13 +507,11 @@ export const commissions: Words = {
   'Legal basis': 'Base legal',
   'Marketplace tax lines': 'Líneas de impuestos del mercado',
   Missing: 'Falta',
-  'More entries': 'Más apuntes',
   'Next filings': 'Próximas declaraciones',
   'No entries yet': 'Aún no hay apuntes',
   'Nothing is due': 'No hay nada pendiente de pago',
   'One return per country and period.': 'Una declaración por país y periodo.',
   Posted: 'Contabilizado',
-  'Rate, base and country of one entry.': 'Tipo, base y país de un apunte.',
   'Save the responsibility': 'Guardar la responsabilidad',
   'Say when we, and not the seller, must collect.':
     'Indica cuándo debemos recaudar nosotros y no el vendedor.',

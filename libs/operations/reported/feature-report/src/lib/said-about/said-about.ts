@@ -6,8 +6,8 @@ import {
 } from '@marketplace/core/localization/ui';
 import { Badge } from '@marketplace/design-system/badge';
 import {
+  ABUSE_REPORT_KIND,
   ABUSE_REPORT_REASON_OPTIONS,
-  isAbuseReportOpen,
 } from '@marketplace/entities/abuse-report/model';
 import {
   ReportCase,
@@ -67,7 +67,7 @@ export class SaidAbout {
   protected readonly said = computed(() =>
     this.case().reports.map((report) => ({
       report,
-      isOpen: isAbuseReportOpen(report),
+      isOpen: ABUSE_REPORT_KIND.isOpen(report),
       record: this.recordOf()?.(report.reportedById) ?? {
         right: 0,
         wrong: 0,

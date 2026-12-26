@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createDemoArticleSource } from '@marketplace/sources/demo/article';
 import { createDemoConversationSource } from '@marketplace/sources/demo/conversation';
@@ -22,31 +24,40 @@ const boats = mergeConfiguration({
 });
 
 describe('a market with seeds', () => {
-  it('starts with its own things, and nothing made up next to them', async () => {
-    const connection = setup(boat);
+  it.effect(
+    'starts with its own things, and nothing made up next to them',
+    () =>
+      Effect.gen(function* () {
+        const connection = setup(boat);
 
-    const listings = await createDemoListingSource(boats, connection).list();
-    const sellers = await createDemoSellerSource(boats, connection).list();
-    const guides = await createDemoGuideSource(boats, connection).list();
-    const reviews = await createDemoReviewSource(boats, connection).list();
+        const listings = yield* createDemoListingSource(
+          boats,
+          connection,
+        ).list();
+        const sellers = yield* createDemoSellerSource(boats, connection).list();
+        const guides = yield* createDemoGuideSource(boats, connection).list();
+        const reviews = yield* createDemoReviewSource(boats, connection).list();
 
-    expect(listings.items).toMatchObject([
-      { title: 'Sloop', sellerName: 'The Pier', categoryName: 'Boats' },
-    ]);
-    expect(sellers.items).toMatchObject([
-      { name: 'The Pier', userName: 'The Pier' },
-    ]);
-    expect(guides.total + reviews.total).toBe(0);
-  });
+        expect(listings.items).toMatchObject([
+          { title: 'Sloop', sellerName: 'The Pier', categoryName: 'Boats' },
+        ]);
+        expect(sellers.items).toMatchObject([
+          { name: 'The Pier', userName: 'The Pier' },
+        ]);
+        expect(guides.total + reviews.total).toBe(0);
+      }),
+  );
 
-  it('lets people add to them, under a number nobody has', async () => {
-    const source = createDemoListingSource(boats, setup(boat));
-    const [{ id: _, ...sloop }] = (await source.list()).items;
+  it.effect('lets people add to them, under a number nobody has', () =>
+    Effect.gen(function* () {
+      const source = createDemoListingSource(boats, setup(boat));
+      const [{ id: _, ...sloop }] = (yield* source.list()).items;
 
-    const { id } = await source.create({ ...sloop, title: 'Dinghy' });
+      const { id } = yield* source.create({ ...sloop, title: 'Dinghy' });
 
-    expect(id).toBe('demo:26871');
-  });
+      expect(id).toBe('demo:26871');
+    }),
+  );
 
   it('refuses a listing of a seller who isn’t there', () => {
     expect(() => setup({ ...boat, seller: 'empty' }).market(boats)).toThrow(
@@ -54,90 +65,118 @@ describe('a market with seeds', () => {
     );
   });
 
-  it('makes up what it is asked to, about the things that are there', async () => {
-    const connection = setup({ ...boat, review: 'made-up' });
+  it.effect(
+    'makes up what it is asked to, about the things that are there',
+    () =>
+      Effect.gen(function* () {
+        const connection = setup({ ...boat, review: 'made-up' });
 
-    const { items, total } = await createDemoReviewSource(
-      boats,
-      connection,
-    ).list();
+        const { items, total } = yield* createDemoReviewSource(
+          boats,
+          connection,
+        ).list();
 
-    expect(total).toBeGreaterThan(20);
-    expect(items[0]).toMatchObject({
-      listingName: 'Sloop',
-      sellerName: 'The Pier',
-    });
-  });
+        expect(total).toBeGreaterThan(20);
+        expect(items[0]).toMatchObject({
+          listingName: 'Sloop',
+          sellerName: 'The Pier',
+        });
+      }),
+  );
 
-  it('starts any other kind with what the market brought, names and all', async () => {
-    const connection = setup({ ...boat, user: [ada], conversation: [letter] });
+  it.effect(
+    'starts any other kind with what the market brought, names and all',
+    () =>
+      Effect.gen(function* () {
+        const connection = setup({
+          ...boat,
+          user: [ada],
+          conversation: [letter],
+        });
 
-    const { items } = await createDemoConversationSource(
-      boats,
-      connection,
-    ).list();
+        const { items } = yield* createDemoConversationSource(
+          boats,
+          connection,
+        ).list();
 
-    expect(items).toMatchObject([
-      {
-        startedByName: 'Ada Reed',
-        withName: 'The Pier',
-        listingName: 'Sloop',
-        lastMessageAt: '2026-01-02T00:00:00.000Z',
-      },
-    ]);
-  });
+        expect(items).toMatchObject([
+          {
+            startedByName: 'Ada Reed',
+            withName: 'The Pier',
+            listingName: 'Sloop',
+            lastMessageAt: '2026-01-02T00:00:00.000Z',
+          },
+        ]);
+      }),
+  );
 
-  it('keeps what people changed about them', async () => {
-    const storage = memoryStorage();
-    const seeds = { ...boat, user: [ada], conversation: [letter] };
-    const first = createDemoConversationSource(boats, setup(seeds, storage));
-    await first.change('demo:1', { status: 'archived' });
+  it.effect('keeps what people changed about them', () =>
+    Effect.gen(function* () {
+      const storage = memoryStorage();
+      const seeds = { ...boat, user: [ada], conversation: [letter] };
+      const first = createDemoConversationSource(boats, setup(seeds, storage));
+      yield* first.change('demo:1', { status: 'archived' });
 
-    const later = createDemoConversationSource(boats, setup(seeds, storage));
+      const later = createDemoConversationSource(boats, setup(seeds, storage));
 
-    expect((await later.list()).items).toMatchObject([
-      { status: 'archived', startedByName: 'Ada Reed' },
-    ]);
-  });
+      expect((yield* later.list()).items).toMatchObject([
+        { status: 'archived', startedByName: 'Ada Reed' },
+      ]);
+    }),
+  );
 
-  it('leaves everything else made up when it only empties something', async () => {
-    const connection = setup({ order: 'empty' });
+  it.effect(
+    'leaves everything else made up when it only empties something',
+    () =>
+      Effect.gen(function* () {
+        const connection = setup({ order: 'empty' });
 
-    const orders = await createDemoOrderSource(boats, connection).list();
-    const reviews = await createDemoReviewSource(boats, connection).list();
-    const articles = await createDemoArticleSource(boats, connection).list();
+        const orders = yield* createDemoOrderSource(boats, connection).list();
+        const reviews = yield* createDemoReviewSource(boats, connection).list();
+        const articles = yield* createDemoArticleSource(
+          boats,
+          connection,
+        ).list();
 
-    expect(orders.total).toBe(0);
-    expect(reviews.total).toBeGreaterThan(20);
-    expect(articles.total).toBeGreaterThan(0);
-  });
+        expect(orders.total).toBe(0);
+        expect(reviews.total).toBeGreaterThan(20);
+        expect(articles.total).toBeGreaterThan(0);
+      }),
+  );
 
-  it('knows the people it names next to those to sign in as', async () => {
-    const users = createDemoUserSource(boats, setup({ ...boat, user: [ada] }));
+  it.effect('knows the people it names next to those to sign in as', () =>
+    Effect.gen(function* () {
+      const users = createDemoUserSource(
+        boats,
+        setup({ ...boat, user: [ada] }),
+      );
 
-    const { items } = await users.list();
+      const { items } = yield* users.list();
 
-    expect(items.map(({ id }) => id).sort()).toEqual([
-      'demo:1',
-      'demo:1007',
-      'demo:101',
-      'demo:2',
-      'demo:3',
-    ]);
-    expect(await users.find(['demo:101'])).toEqual([ada]);
-  });
+      expect(items.map(({ id }) => id).sort()).toEqual([
+        'demo:1',
+        'demo:1007',
+        'demo:101',
+        'demo:2',
+        'demo:3',
+      ]);
+      expect(yield* users.find(['demo:101'])).toEqual([ada]);
+    }),
+  );
 
-  it('makes up a crowd next to its own sellers', async () => {
-    const users = createDemoUserSource(
-      boats,
-      setup({ ...boat, user: 'made-up' }),
-    );
+  it.effect('makes up a crowd next to its own sellers', () =>
+    Effect.gen(function* () {
+      const users = createDemoUserSource(
+        boats,
+        setup({ ...boat, user: 'made-up' }),
+      );
 
-    expect((await users.list()).total).toBe(81);
-    expect(await users.find(['demo:1007'])).toMatchObject([
-      { name: 'The Pier', status: 'active' },
-    ]);
-  });
+      expect((yield* users.list()).total).toBe(81);
+      expect(yield* users.find(['demo:1007'])).toMatchObject([
+        { name: 'The Pier', status: 'active' },
+      ]);
+    }),
+  );
 
   it('refuses somebody with the number of the people to sign in as', () => {
     const user = [{ ...ada, id: 'demo:2' }];
@@ -241,7 +280,7 @@ function setup(
 ) {
   const seeds: Seeds = { kinds };
   return createDemoConnection({
-    now: fixedClock().now,
+    firstDay: fixedClock().now(),
     storage,
     seedsOf: (market) => (market === 'boats' ? seeds : undefined),
   });

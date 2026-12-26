@@ -1,54 +1,27 @@
 # business
 
-One library with these parts. Import each by its own path, such as `@marketplace/business/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/business/agreed-prices/data-access`.
 
-- [today/feature-shell](today/feature-shell/README.md): Buy for a company (today). The routes.
-- [today/feature-company-purchasing](today/feature-company-purchasing/README.md): Buy for a company (today). The "company purchasing" page.
-- [today/data-access](today/data-access/README.md): Buy for a company (today). Loads, keeps and changes it.
-- [today/testing](today/testing/README.md): Buy for a company (today). Fakes and sample data for tests.
-- [requisitions/feature-shell](requisitions/feature-shell/README.md): Buy for a company (requisitions). The routes.
-- [requisitions/feature-purchase-requests](requisitions/feature-purchase-requests/README.md): Buy for a company (requisitions). The "purchase requests" page.
-- [requisitions/feature-purchase-request](requisitions/feature-purchase-request/README.md): Buy for a company (requisitions). The "purchase request" page.
-- [requisitions/feature-ask-to-buy-something](requisitions/feature-ask-to-buy-something/README.md): Buy for a company (requisitions). The "ask to buy something" page.
-- [requisitions/data-access](requisitions/data-access/README.md): Buy for a company (requisitions). Loads, keeps and changes it.
-- [requisitions/testing](requisitions/testing/README.md): Buy for a company (requisitions). Fakes and sample data for tests.
-- [approvals/feature-shell](approvals/feature-shell/README.md): Buy for a company (approvals). The routes.
-- [approvals/feature-requests-to-approve](approvals/feature-requests-to-approve/README.md): Buy for a company (approvals). The "requests to approve" page.
-- [approvals/feature-approval-rules](approvals/feature-approval-rules/README.md): Buy for a company (approvals). The "approval rules" page.
-- [approvals/widget-requests-to-approve](approvals/widget-requests-to-approve/README.md): Buy for a company (approvals). The "requests to approve" widget.
-- [approvals/data-access](approvals/data-access/README.md): Buy for a company (approvals). Loads, keeps and changes it.
-- [approvals/testing](approvals/testing/README.md): Buy for a company (approvals). Fakes and sample data for tests.
-- [team-budgets/feature-shell](team-budgets/feature-shell/README.md): Buy for a company (team budgets). The routes.
-- [team-budgets/feature-team-budgets](team-budgets/feature-team-budgets/README.md): Buy for a company (team budgets). The "team budgets" page.
-- [team-budgets/feature-team-budget](team-budgets/feature-team-budget/README.md): Buy for a company (team budgets). The "team budget" page.
-- [team-budgets/feature-set-a-team-budget](team-budgets/feature-set-a-team-budget/README.md): Buy for a company (team budgets). The "set a team budget" page.
-- [team-budgets/widget-budget-left](team-budgets/widget-budget-left/README.md): Buy for a company (team budgets). The "budget left" widget.
-- [team-budgets/data-access](team-budgets/data-access/README.md): Buy for a company (team budgets). Loads, keeps and changes it.
-- [team-budgets/testing](team-budgets/testing/README.md): Buy for a company (team budgets). Fakes and sample data for tests.
-- [order-lists/feature-shell](order-lists/feature-shell/README.md): Buy for a company (order lists). The routes.
-- [order-lists/feature-order-lists](order-lists/feature-order-lists/README.md): Buy for a company (order lists). The "order lists" page.
-- [order-lists/feature-order-list](order-lists/feature-order-list/README.md): Buy for a company (order lists). The "order list" page.
-- [order-lists/feature-edit-an-order-list](order-lists/feature-edit-an-order-list/README.md): Buy for a company (order lists). The "edit an order list" page.
-- [order-lists/widget-reorder-in-one-step](order-lists/widget-reorder-in-one-step/README.md): Buy for a company (order lists). The "reorder in one step" widget.
-- [order-lists/data-access](order-lists/data-access/README.md): Buy for a company (order lists). Loads, keeps and changes it.
-- [order-lists/testing](order-lists/testing/README.md): Buy for a company (order lists). Fakes and sample data for tests.
-- [quick-order/feature-shell](quick-order/feature-shell/README.md): Buy for a company (quick order). The routes.
-- [quick-order/feature-quick-order](quick-order/feature-quick-order/README.md): Buy for a company (quick order). The "quick order" page.
-- [quick-order/widget-quick-order](quick-order/widget-quick-order/README.md): Buy for a company (quick order). The "quick order" widget.
-- [quick-order/data-access](quick-order/data-access/README.md): Buy for a company (quick order). Loads, keeps and changes it.
-- [quick-order/testing](quick-order/testing/README.md): Buy for a company (quick order). Fakes and sample data for tests.
-- [agreed-prices/feature-shell](agreed-prices/feature-shell/README.md): Buy for a company (agreed prices). The routes.
-- [agreed-prices/feature-agreed-prices](agreed-prices/feature-agreed-prices/README.md): Buy for a company (agreed prices). The "agreed prices" page.
-- [agreed-prices/widget-your-price](agreed-prices/widget-your-price/README.md): Buy for a company (agreed prices). The "your price" widget.
-- [agreed-prices/data-access](agreed-prices/data-access/README.md): Buy for a company (agreed prices). Loads, keeps and changes it.
-- [agreed-prices/testing](agreed-prices/testing/README.md): Buy for a company (agreed prices). Fakes and sample data for tests.
-- [cost-centers/feature-shell](cost-centers/feature-shell/README.md): Buy for a company (cost centers). The routes.
-- [cost-centers/feature-cost-centers](cost-centers/feature-cost-centers/README.md): Buy for a company (cost centers). The "cost centers" page.
-- [cost-centers/feature-edit-a-cost-center](cost-centers/feature-edit-a-cost-center/README.md): Buy for a company (cost centers). The "edit a cost center" page.
-- [cost-centers/data-access](cost-centers/data-access/README.md): Buy for a company (cost centers). Loads, keeps and changes it.
-- [cost-centers/testing](cost-centers/testing/README.md): Buy for a company (cost centers). Fakes and sample data for tests.
-- [spending/feature-shell](spending/feature-shell/README.md): Buy for a company (spending). The routes.
-- [spending/feature-spending-report](spending/feature-spending-report/README.md): Buy for a company (spending). The "spending report" page.
-- [spending/data-access](spending/data-access/README.md): Buy for a company (spending). Loads, keeps and changes it.
-- [spending/testing](spending/testing/README.md): Buy for a company (spending). Fakes and sample data for tests.
-- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `agreed-prices/data-access`: Buy for a company (agreed prices). Loads, keeps and changes it.
+- `agreed-prices/feature-shell`: Buy for a company (agreed prices). The routes.
+- `agreed-prices/widget-your-price`: Buy for a company (agreed prices). The "your price" widget.
+- `approvals/data-access`: Buy for a company (approvals). Loads, keeps and changes it.
+- `approvals/feature-shell`: Buy for a company (approvals). The routes.
+- `cost-centers/data-access`: Buy for a company (cost centers). Loads, keeps and changes it.
+- `cost-centers/feature-shell`: Buy for a company (cost centers). The routes.
+- `order-lists/data-access`: Buy for a company (order lists). Loads, keeps and changes it.
+- `order-lists/feature-shell`: Buy for a company (order lists). The routes.
+- `order-lists/widget-reorder-in-one-step`: Buy for a company (order lists). The "reorder in one step" widget.
+- `quick-order/data-access`: Buy for a company (quick order). Loads, keeps and changes it.
+- `quick-order/feature-shell`: Buy for a company (quick order). The routes.
+- `quick-order/testing`: Buy for a company (quick order). Fakes and sample data for tests.
+- `quick-order/widget-quick-order`: Buy for a company (quick order). The "quick order" widget.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `requisitions/data-access`: Buy for a company (requisitions). Loads, keeps and changes it.
+- `requisitions/feature-shell`: Buy for a company (requisitions). The routes.
+- `spending/data-access`: Buy for a company (spending). Loads, keeps and changes it.
+- `spending/feature-shell`: Buy for a company (spending). The routes.
+- `team-budgets/data-access`: Buy for a company (team budgets). Loads, keeps and changes it.
+- `team-budgets/feature-shell`: Buy for a company (team budgets). The routes.
+- `today/data-access`: Buy for a company (today). Loads, keeps and changes it.
+- `today/feature-shell`: Buy for a company (today). The routes.

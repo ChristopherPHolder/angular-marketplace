@@ -1,25 +1,17 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import { Case, CASE_KIND, CaseDraft } from '@marketplace/entities/case/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { CaseSource } from '@marketplace/entities/case/contract';
-import {
-  Case,
-  CaseDraft,
-  canCaseBecome,
-  caseTitle,
-  selectCases,
-} from '@marketplace/entities/case/model';
-
 import { CaseRecord, makeCases } from './make-cases';
 
 /** Cases that live in memory. What people change stays until the server stops. */
 export function createDemoCaseSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): CaseSource {
+): DataSource<Case, CaseDraft> {
   const demo = connection.market(market);
 
   const settle = (item: CaseRecord): Case => ({
@@ -32,28 +24,23 @@ export function createDemoCaseSource(
       ? demo.nameOf('conversation', item.conversationId)
       : undefined,
   });
-  const table = demo.table<Case>('case', caseTitle, (start, chance) =>
-    makeCases(start, chance).map(settle),
-  );
+  const table = demo.tableOf(CASE_KIND, makeCases, settle);
 
   return demoSource<Case, CaseDraft, CaseRecord>({
-    label: 'case',
+    kind: CASE_KIND,
     table,
-    select: selectCases,
-    begin: (draft, id) => {
+    begin: (draft, id, now) => {
       const number = Number(id.slice('demo:'.length));
       return {
         status: 'new',
         number: `C-${500 + number}`,
-        openedAt: demo.at(0),
-        updatedAt: demo.at(0),
+        openedAt: now,
+        updatedAt: now,
         ...draft,
         id,
       };
     },
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
-
-    canBecome: canCaseBecome,
+    touch: (item, now) => ({ ...item, updatedAt: now }),
   });
 }

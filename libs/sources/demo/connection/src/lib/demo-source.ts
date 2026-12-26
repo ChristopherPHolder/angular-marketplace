@@ -1,9 +1,8 @@
-import {
-  ApiError,
-  DataSource,
-  ListRequest,
-  Page,
-} from '@marketplace/core/api/util';
+import { Effect } from 'effect';
+import type { ListRequest, Page } from '@marketplace/core/api/util';
+import type { Kind } from '@marketplace/core/kinds/util';
+import { Conflict, DataSource, NotFound } from '@marketplace/core/sources/util';
+import { rightNow } from './demo-connection';
 import type { DemoTable } from './demo-table';
 
 interface Kept {
@@ -11,77 +10,89 @@ interface Kept {
   readonly status?: string;
 }
 
-/** What is special about one kind of thing. The rest works the same for all of them. */
+/**
+ * What is special about one kind of thing. The rest works the same for all of them.
+ * Whatever depends on the time is told what time it is, as `now`.
+ */
 export interface DemoRules<T extends Raw, Draft, Raw extends Kept> {
-  /** For messages, such as `listing`. */
-  readonly label: string;
+  readonly kind: Pick<Kind<T>, 'label' | 'select' | 'canBecome'>;
   readonly table: DemoTable<T>;
-  readonly select: (items: readonly T[], request?: ListRequest) => Page<T>;
+  /** Only when something has to be counted before it is sorted. */
+  readonly select?: (
+    items: readonly T[],
+    request: ListRequest | undefined,
+    now: string,
+  ) => Page<T>;
   /** Fills in what nobody is asked for, such as when something was made. */
-  readonly begin: (draft: Draft, id: string) => Raw;
+  readonly begin: (draft: Draft, id: string, now: string) => Raw;
   /** Adds names and sums, every time it was made or changed. */
-  readonly settle: (item: Raw) => T;
+  readonly settle: (item: Raw, now: string) => T;
   /** Remembers when it was changed. */
-  readonly touch?: (item: T) => T;
-  /** Throws an `ApiError` when this can't be made. */
-  readonly check?: (draft: Draft) => void;
+  readonly touch?: (item: T, now: string) => T;
+  /** Why this can't be made, in words for people. Asked before there is anything. */
+  readonly check?: (draft: Draft, now: string) => string | undefined;
   /** Why it can't be like this, in words for people. Asked for a new one and after every change. */
-  readonly problem?: (after: T, before?: T) => string | undefined;
-  readonly canBecome?: (item: T, status: NonNullable<T['status']>) => boolean;
+  readonly problem?: (
+    after: T,
+    before: T | undefined,
+    now: string,
+  ) => string | undefined;
   /** For what happens somewhere else because of it. */
   readonly made?: (item: T) => void;
 }
 
-/** Really lists, finds, makes and changes things, all of it in memory. */
+/**
+ * Really lists, finds, makes and changes things, all of it in memory. Between the
+ * check and what is written because of it nothing else gets a turn.
+ */
 export function demoSource<T extends Raw, Draft, Raw extends Kept>({
-  label,
+  kind,
   table,
-  select,
+  select = (items, request) => kind.select(items, request),
   begin,
   settle,
-  canBecome = () => true,
   touch = (item) => item,
-  check,
+  check = () => undefined,
   problem = () => undefined,
   made,
 }: DemoRules<T, Draft, Raw>): DataSource<T, Draft> {
-  table.settle(settle);
-  const get = (id: string): T => {
-    const item = table.get(id);
-    if (!item) throw new ApiError(404, `There is no ${label} ${id}`);
-    return item;
-  };
-  const allowed = (after: T, before?: T): T => {
-    const reason = problem(after, before);
-    if (reason) throw new ApiError(409, reason);
-    return after;
-  };
+  const label = kind.label.toLowerCase();
+  const missing = (id: string) =>
+    new NotFound({ message: `There is no ${label} ${id}` });
   return {
-    list: async (request) => select(table.all(), request),
-    find: async (ids) =>
-      ids.map((id) => table.get(id)).filter((item) => item !== undefined),
-    async create(draft) {
-      check?.(draft);
-      const item = table.put(allowed(settle(begin(draft, table.nextId()))));
+    list: (request) =>
+      Effect.map(rightNow, (now) => select(table.all(), request, now)),
+    find: (ids) =>
+      Effect.sync(() =>
+        ids.map((id) => table.get(id)).filter((item) => item !== undefined),
+      ),
+    create: Effect.fnUntraced(function* (draft) {
+      const now = yield* rightNow;
+      const refused = check(draft, now);
+      if (refused) return yield* new Conflict({ message: refused });
+      const after = settle(begin(draft, table.nextId(), now), now);
+      const reason = problem(after, undefined, now);
+      if (reason) return yield* new Conflict({ message: reason });
+      const item = table.put(after);
       made?.(item);
       return item;
-    },
-    async change(id, changes) {
-      const before = get(id);
-      const after: T = { ...before, ...changes, id: before.id };
-      if (
-        after.status &&
-        !canBecome(before, after.status as NonNullable<T['status']>)
-      ) {
-        throw new ApiError(
-          409,
-          `This ${label} is ${before.status} and can't become ${after.status}`,
-        );
+    }),
+    change: Effect.fnUntraced(function* (id, changes) {
+      const now = yield* rightNow;
+      const before = table.get(id);
+      if (!before) return yield* missing(id);
+      const changed: T = { ...before, ...changes, id: before.id };
+      if (changed.status && !kind.canBecome(before, changed.status)) {
+        return yield* new Conflict({
+          message: `This ${label} is ${before.status} and can't become ${changed.status}`,
+        });
       }
-      return table.put(allowed(settle(touch(after)), before));
-    },
-    async remove(id) {
-      table.delete(get(id).id);
-    },
+      const after = settle(touch(changed, now), now);
+      const reason = problem(after, before, now);
+      if (reason) return yield* new Conflict({ message: reason });
+      return table.put(after);
+    }),
+    remove: (id) =>
+      Effect.suspend(() => (table.delete(id) ? Effect.void : missing(id))),
   };
 }

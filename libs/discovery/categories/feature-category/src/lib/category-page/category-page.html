@@ -1,60 +1,54 @@
-<core-page-layout
-  page="discovery/categories/category"
-  [context]="{ categoryId: id() }"
->
-  @if (category.hasValue()) {
-    @let shown = category.value();
-
-    <ng-template coreSlot="summary">
-      <core-record-heading
-        [heading]="shown | categoryTitle"
-        back="discovery/categories"
-        backLabel="All categories"
-        [cover]="shown.picture"
-      >
-        @if (shown.status !== 'visible') {
-          <entity-category-label state [category]="shown" />
-        }
-        <entity-category-highlight summary [category]="shown" />
-
-        <core-actions-menu [params]="{ categoryId: shown.id }" />
-      </core-record-heading>
-    </ng-template>
-    <ng-template coreSlot="main" use="default">
-      <discovery-category-page-story [category]="shown" />
-
-      <entity-category-inspector
-        [category]="shown"
-        [editable]="true"
-        (saved)="save($event)"
-      />
-      @if (saving.problem(); as problem) {
-        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
-      }
-    </ng-template>
-
-    <ng-template coreSlot="related" use="default">
-      @if (others().length) {
-        <h2>{{ 'More categories' | text }}</h2>
-        <core-arrangement even [label]="'More categories' | text" small>
-          <entity-category-tile
-            *coreEach="let category of others()"
-            [category]="category"
-            [link]="'discovery/categories/category/' + category.id"
-          />
-        </core-arrangement>
-      }
-    </ng-template>
-  } @else if (category.error()) {
+<core-page-layout page="discovery/categories/category" [context]="context()">
+  @if (one.error()) {
     <ng-template coreSlot="main" use="alone">
-      <core-load-failure
-        [error]="category.error()"
-        (retry)="category.reload()"
-      />
+      <core-load-failure [error]="one.error()" (retry)="one.reload()" />
     </ng-template>
   } @else {
     <ng-template coreSlot="summary">
-      <ds-loading-state like="heading" [label]="'Loading' | text" />
+      <div class="way">
+        <ds-breadcrumb
+          [label]="'You are here' | text"
+          [moreLabel]="'Show the steps in between' | text"
+          [items]="wayHere()"
+        />
+      </div>
+      <core-picture-banner
+        [heading]="category()?.name"
+        [text]="category()?.description"
+        [picture]="category()?.picture"
+        [shared]="'category/' + id()"
+      >
+        @if (!category()) {
+          <ds-loading-state like="heading" [label]="'Loading' | text" />
+        }
+      </core-picture-banner>
+      <nav [attr.aria-label]="'Categories' | text">
+        @for (category of near(); track category.id) {
+          <a
+            [coreMarketLink]="'discovery/categories/category/' + category.id"
+            [attr.aria-current]="category.id === id() ? 'page' : null"
+          >
+            @if (category.picture; as picture) {
+              <core-media-image
+                ratio="1"
+                [picture]="{ ...picture, alt: '' }"
+                [sizes]="{ phone: '3rem', desktop: '3rem' }"
+              />
+            }
+            <span>{{ category.name }}</span>
+            <small>{{ category.listings | number }}</small>
+          </a>
+        }
+      </nav>
+    </ng-template>
+    <ng-template coreSlot="filters" use="default">
+      <core-search-filters
+        [filters]="search.query().filters"
+        (filtersChange)="search.filter($event)"
+      />
+    </ng-template>
+    <ng-template coreSlot="main" use="default">
+      <entity-listing-results [search]="search" />
     </ng-template>
   }
 </core-page-layout>

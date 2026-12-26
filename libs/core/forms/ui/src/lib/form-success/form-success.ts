@@ -21,15 +21,19 @@ import { Icon } from '@marketplace/design-system/icon';
     <h2 tabindex="-1" #title>{{ heading() | text }}</h2>
     <p>
       <ng-content />
-      <button type="button" dsButton variant="ghost" (click)="again.emit()">
-        {{ 'Do another one' | text }}
-      </button>
+      @if (canRepeat()) {
+        <button type="button" dsButton variant="ghost" (click)="again.emit()">
+          {{ 'Do another one' | text }}
+        </button>
+      }
     </p>`,
   styleUrl: './form-success.scss',
 })
 export class FormSuccess {
   /** Such as `We have it. You hear from us within a day.` */
   readonly heading = input.required<string>();
+  /** Nobody pays the same bag twice. */
+  readonly canRepeat = input(true);
   readonly again = output();
 
   private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');

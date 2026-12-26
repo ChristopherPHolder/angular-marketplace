@@ -1,83 +1,103 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CustomerRatingsStore } from '@marketplace/field-service/customer-ratings/data-access';
+import { REVIEW_VIEWS } from '@marketplace/entities/review/ui';
 
-/**
- * What customers thought of the visit.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What customers thought of the visit. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('field-service/customer-ratings'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Visit ratings',
-        resolve: {
-          page: pageLayout('field-service/customer-ratings/visit-ratings'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/customer-ratings/feature-visit-ratings'
-            )
-          ).VisitRatingsPage,
-      },
-      {
-        path: 'visit-rating/:id',
-        title: 'Visit rating',
-        resolve: {
-          page: pageLayout('field-service/customer-ratings/visit-rating'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/customer-ratings/feature-visit-rating'
-            )
-          ).VisitRatingPage,
-      },
-      {
-        path: 'rate-a-visit',
-        title: 'Rate a visit',
-        resolve: {
-          page: pageLayout('field-service/customer-ratings/rate-a-visit'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/customer-ratings/feature-rate-a-visit'
-            )
-          ).RateAVisitPage,
-      },
-      {
-        path: 'rating-trends',
-        title: 'Rating trends',
-        resolve: {
-          page: pageLayout('field-service/customer-ratings/rating-trends'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/customer-ratings/feature-rating-trends'
-            )
-          ).RatingTrendsPage,
-      },
-      {
-        path: 'answer-a-rating',
-        title: 'Answer a rating',
-        resolve: {
-          page: pageLayout('field-service/customer-ratings/answer-a-rating'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/field-service/customer-ratings/feature-answer-a-rating'
-            )
-          ).AnswerARatingPage,
-      },
-    ],
+    domain: 'field-service/customer-ratings',
+    access: 'signed-in',
+    store: CustomerRatingsStore,
+    views: REVIEW_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'visit-ratings',
+      title: 'Visit ratings',
+      intro: 'Ratings of visits.',
+    },
+    {
+      page: 'detail',
+      name: 'visit-rating',
+      title: 'Visit rating',
+    },
+    {
+      page: 'ask',
+      name: 'rate-a-visit',
+      title: 'Rate a visit',
+      intro: 'Say how the technician did.',
+      submit: 'Send your rating',
+      done: 'Thank you for telling us.',
+      steps: [
+        {
+          name: 'Rating',
+          schema: {
+            fields: [
+              {
+                name: 'visitMean',
+                label: 'Visit you mean',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'stars',
+                label: 'Stars',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 5,
+              },
+              {
+                name: 'wentWellBadly',
+                label: 'What went well or badly',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'rating-trends',
+      title: 'Rating trends',
+      intro: 'Whether visits are getting better.',
+      notes: [
+        {
+          heading: 'Praise travels',
+          text: 'Pass good words to the technician by name.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'answer-a-rating',
+      title: 'Answer a rating',
+      intro: 'Reply calmly, and offer a way to put it right.',
+      submit: 'Post the answer',
+      done: 'Your answer is sent for publishing.',
+      steps: [
+        {
+          name: 'Reply',
+          schema: {
+            fields: [
+              {
+                name: 'ratingTitle',
+                label: 'Rating title',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'reply',
+                label: 'Your reply',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

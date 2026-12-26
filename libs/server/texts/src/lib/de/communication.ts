@@ -5,8 +5,12 @@ export const communication: Words = {
   Dismiss: 'Verwerfen',
   'Sign in to write a message': 'Zum Schreiben anmelden',
   'Report a listing': 'Angebot melden',
+  'Do you bring the material?': 'Bringen Sie das Material mit?',
+  'How soon could you begin?': 'Wann könnten Sie anfangen?',
   'Report a person': 'Person melden',
   'Report this listing': 'Dieses Angebot melden',
+  'Say it': 'Sagen Sie es',
+  'Search in conversations': 'Unterhaltungen durchsuchen',
   'Somebody reported {what}': 'Jemand hat {what} gemeldet',
   'Thank you. We look at it today.': 'Danke. Wir sehen es uns heute an.',
   'The seller won’t know who told us.':
@@ -21,17 +25,16 @@ export const communication: Words = {
     'Er kennt Ihre Bestellungen und unsere Regeln. Auf Ihren Wunsch übernimmt jederzeit eine Person.',
   'Try this': 'Probieren Sie es so',
   '{name} has no account here. Answer by e-mail or phone.':
-    '{name} hat hier kein Konto. Antworte per E-Mail oder Telefon.',
+    '{name} hat hier kein Konto. Antworten Sie per E-Mail oder Telefon.',
+  'What would it cost, roughly?': 'Was würde es ungefähr kosten?',
   '“Where is my parcel?” or “I want to send something back.”':
     '„Wo ist mein Paket?“ oder „Ich möchte etwas zurückschicken.“',
   'A person reads it, and answers within a day.':
     'Eine Person liest es und antwortet innerhalb eines Tages.',
   Case: 'Fall',
   'Mark as solved': 'Als gelöst markieren',
-  'More cases': 'Weitere Fälle',
   'My cases': 'Meine Fälle',
   'New case: {what}': 'Neuer Fall: {what}',
-  'No cases yet': 'Noch keine Fälle',
   'See the case': 'Fall ansehen',
   'Send it': 'Absenden',
   'Somebody takes it on shortly.': 'Gleich kümmert sich jemand darum.',
@@ -100,7 +103,6 @@ export const communication: Words = {
   'Keep it here, and we can help if something goes wrong.':
     'Bleiben Sie hier, dann können wir helfen, wenn etwas schiefgeht.',
   'More conversations': 'Weitere Unterhaltungen',
-  'New messages': 'Neue Nachrichten',
   'No conversations yet': 'Noch keine Unterhaltungen',
   'Question about a listing': 'Frage zu einem Angebot',
   'Quick replies': 'Schnellantworten',

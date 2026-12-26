@@ -1,7 +1,7 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   MetricRow,
   fromOwnId,
-  ourWord,
 } from '@marketplace/sources/data-warehouse/connection';
 import type { Metric } from '@marketplace/entities/metric/model';
 

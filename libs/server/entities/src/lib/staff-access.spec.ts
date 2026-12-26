@@ -1,14 +1,14 @@
 // @vitest-environment node
-import { readArticle } from '@marketplace/entities/article/model';
+import { ARTICLE_KIND } from '@marketplace/entities/article/model';
 import { articleMother } from '@marketplace/entities/article/testing';
 import { claimMother } from '@marketplace/entities/claim/testing';
-import { readForm } from '@marketplace/entities/form/model';
+import { FORM_KIND } from '@marketplace/entities/form/model';
 import { formMother } from '@marketplace/entities/form/testing';
 import { mediaAssetMother } from '@marketplace/entities/media-asset/testing';
 import { paymentMother } from '@marketplace/entities/payment/testing';
-import { workflowMother } from '@marketplace/entities/workflow/testing';
-import { workflowRunMother } from '@marketplace/entities/workflow-run/testing';
 import { userMother } from '@marketplace/entities/user/testing';
+import { workflowRunMother } from '@marketplace/entities/workflow-run/testing';
+import { workflowMother } from '@marketplace/entities/workflow/testing';
 import { Name, createMarketServer } from '@marketplace/server/testing';
 import { entityRoutes } from './entity-routes';
 
@@ -146,10 +146,10 @@ describe('what staff may see and change', () => {
     const items = async (url: string) =>
       (await visitor.get(`${MARKET}/${url}`)).json().items;
 
-    expect((await items('articles')).map(readArticle)).toMatchObject([
+    expect((await items('articles')).map(ARTICLE_KIND.read)).toMatchObject([
       { title: 'The pier is open' },
     ]);
-    expect((await items('forms')).map(readForm)).toMatchObject([
+    expect((await items('forms')).map(FORM_KIND.read)).toMatchObject([
       { name: 'Tell us more' },
     ]);
   });
@@ -165,7 +165,7 @@ describe('what staff may see and change', () => {
   });
 
   const server = () =>
-    createMarketServer((app) => app.register(entityRoutes), {
+    createMarketServer(entityRoutes, {
       items: {
         article: [article],
         'message-template': [],

@@ -1,37 +1,73 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TradeInStore } from '@marketplace/repairs/trade-in/data-access';
+import { QUOTE_VIEWS } from '@marketplace/entities/quote/ui';
 
-/**
- * Giving back the old one for credit.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Giving back the old one for credit. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('repairs/trade-in'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Trade in an item',
-        resolve: { page: pageLayout('repairs/trade-in/trade-in-an-item') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/repairs/trade-in/feature-trade-in-an-item'
-            )
-          ).TradeInAnItemPage,
-      },
-      {
-        path: 'my-trade-ins',
-        title: 'My trade-ins',
-        resolve: { page: pageLayout('repairs/trade-in/my-trade-ins') },
-        loadComponent: async () =>
-          (await import('@marketplace/repairs/trade-in/feature-my-trade-ins'))
-            .MyTradeInsPage,
-      },
-    ],
+    domain: 'repairs/trade-in',
+    access: 'signed-in',
+    store: TradeInStore,
+    views: QUOTE_VIEWS,
   },
-];
+  [
+    {
+      page: 'ask',
+      name: 'trade-in-an-item',
+      title: 'Trade in an item',
+      intro: 'Tell us about it, and we say what it is worth to us.',
+      submit: 'See what we give',
+      done: 'We look at it and name a price within a day.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Item',
+          schema: {
+            fields: [
+              {
+                name: 'whatIsIt',
+                label: 'What is it?',
+                type: 'text',
+                required: true,
+              },
+              { name: 'brand', label: 'Brand', type: 'text' },
+              {
+                name: 'condition',
+                label: 'Condition',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Like new', 'Good', 'Used', 'Broken']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'You',
+          schema: {
+            fields: [
+              {
+                name: 'getUs',
+                label: 'How to get it to us',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'I bring it',
+                  'Send me a label',
+                  'Pick it up',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'list',
+      name: 'my-trade-ins',
+      title: 'My trade-ins',
+      intro: 'Your offers, and what you said to them.',
+      always: { kind: 'valuation' },
+    },
+  ],
+);

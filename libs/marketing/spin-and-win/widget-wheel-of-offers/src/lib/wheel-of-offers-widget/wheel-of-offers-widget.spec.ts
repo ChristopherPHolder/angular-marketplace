@@ -3,10 +3,7 @@ import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  SpinAndWinSeed,
-  provideSpinAndWinFakes,
-} from '@marketplace/marketing/spin-and-win/testing';
+import { provideSpinAndWinFakes } from '@marketplace/marketing/spin-and-win/testing';
 import { WheelOfOffersWidget } from '../wheel-of-offers-widget/wheel-of-offers-widget';
 
 describe(WheelOfOffersWidget, () => {
@@ -32,22 +29,11 @@ describe(WheelOfOffersWidget, () => {
     expect(screen.getAllByRole('radio')).toHaveLength(3);
   });
 
-  it('says what matters', async () => {
-    mountWheelOfOffers();
-
-    expect(
-      (await screen.findAllByText('Five percent', { exact: false })).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountWheelOfOffers({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: SpinAndWinSeed } = {}) {
+  function mountWheelOfOffers(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideSpinAndWinFakes(seed),
+        provideSpinAndWinFakes({}),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });

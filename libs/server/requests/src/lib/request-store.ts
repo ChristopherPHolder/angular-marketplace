@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { Context, DateTime, Effect, Layer } from 'effect';
 import { Body } from '@marketplace/server/http';
-import { Records } from '@marketplace/toolkit/storage';
+import { KeptData } from '@marketplace/server/storage';
 
 /** What somebody asked for with a form that isn't about an entity. */
 export interface SentRequest {
@@ -23,46 +24,68 @@ export interface SavedRequest {
 }
 
 /** Only the last ones, so nobody can fill it up. */
-export class RequestStore {
-  private kept: readonly SavedRequest[] = [];
+const MOST = 5000;
 
-  constructor(
-    private readonly max = 5000,
-    private readonly saved?: Records<SavedRequest>,
-  ) {
-    this.kept = (saved?.entries() ?? []).map(([, one]) => one).reverse();
+/** What people asked for, in every market. */
+export class RequestStore extends Context.Service<
+  RequestStore,
+  {
+    /** Without a person nobody can read it back. */
+    readonly add: (
+      market: string,
+      personId: string | undefined,
+      asked: NewRequest,
+    ) => Effect.Effect<SentRequest>;
+    /** The newest first. */
+    readonly of: (
+      market: string,
+      personId: string,
+      kind?: string,
+    ) => Effect.Effect<readonly SentRequest[]>;
   }
+>()('marketplace/server/requests/RequestStore') {
+  static readonly layer = Layer.effect(
+    RequestStore,
+    Effect.gen(function* () {
+      const saved = (yield* KeptData).records<SavedRequest>('requests');
+      let kept: readonly SavedRequest[] = saved
+        .entries()
+        .map(([, one]) => one)
+        .reverse();
 
-  /** Without a person nobody can read it back. */
-  add(
-    market: string,
-    personId: string | undefined,
-    { kind, about, answers }: NewRequest,
-  ): SentRequest {
-    const request: SentRequest = {
-      id: randomUUID(),
-      kind,
-      ...(about ? { about } : {}),
-      answers,
-      status: 'sent',
-      sentAt: new Date().toISOString(),
-    };
-    this.saved?.set(request.id, { market, personId, request });
-    const all = [{ market, personId, request }, ...this.kept];
-    for (const old of all.slice(this.max)) this.saved?.delete(old.request.id);
-    this.kept = all.slice(0, this.max);
-    return request;
-  }
-
-  /** The newest first. */
-  of(market: string, personId: string, kind?: string): readonly SentRequest[] {
-    return this.kept
-      .filter(
-        (one) =>
-          one.market === market &&
-          one.personId === personId &&
-          (!kind || one.request.kind === kind),
-      )
-      .map(({ request }) => request);
-  }
+      return RequestStore.of({
+        add: Effect.fn('RequestStore.add')(function* (
+          market,
+          personId,
+          { kind, about, answers },
+        ) {
+          const request: SentRequest = {
+            id: randomUUID(),
+            kind,
+            ...(about ? { about } : {}),
+            answers,
+            status: 'sent',
+            sentAt: DateTime.formatIso(yield* DateTime.now),
+          };
+          const added = { market, personId, request };
+          saved.set(request.id, added);
+          const all = [added, ...kept];
+          for (const old of all.slice(MOST)) saved.delete(old.request.id);
+          kept = all.slice(0, MOST);
+          return request;
+        }),
+        of: (market, personId, kind) =>
+          Effect.sync(() =>
+            kept
+              .filter(
+                (one) =>
+                  one.market === market &&
+                  one.personId === personId &&
+                  (!kind || one.request.kind === kind),
+              )
+              .map(({ request }) => request),
+          ),
+      });
+    }),
+  );
 }

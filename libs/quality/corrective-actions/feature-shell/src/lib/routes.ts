@@ -1,88 +1,78 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CorrectiveActionsStore } from '@marketplace/quality/corrective-actions/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * Fixing the cause so it does not return.
- * Only for people with `quality.corrective-actions.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Fixing the cause so it does not return. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('quality/corrective-actions'),
-      permissionGuard('quality.corrective-actions.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Corrective actions',
-        resolve: {
-          page: pageLayout('quality/corrective-actions/corrective-actions'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/corrective-actions/feature-corrective-actions'
-            )
-          ).CorrectiveActionsPage,
-      },
-      {
-        path: 'corrective-action/:id',
-        title: 'Corrective action',
-        resolve: {
-          page: pageLayout('quality/corrective-actions/corrective-action'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/corrective-actions/feature-corrective-action'
-            )
-          ).CorrectiveActionPage,
-      },
-      {
-        path: 'open-a-corrective-action',
-        title: 'Open a corrective action',
-        resolve: {
-          page: pageLayout(
-            'quality/corrective-actions/open-a-corrective-action',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/corrective-actions/feature-open-a-corrective-action'
-            )
-          ).OpenACorrectiveActionPage,
-      },
-      {
-        path: 'action-effectiveness',
-        title: 'Action effectiveness',
-        resolve: {
-          page: pageLayout('quality/corrective-actions/action-effectiveness'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/corrective-actions/feature-action-effectiveness'
-            )
-          ).ActionEffectivenessPage,
-      },
-      {
-        path: 'verify-an-action',
-        title: 'Verify an action',
-        resolve: {
-          page: pageLayout('quality/corrective-actions/verify-an-action'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/quality/corrective-actions/feature-verify-an-action'
-            )
-          ).VerifyAnActionPage,
-      },
-    ],
+    domain: 'quality/corrective-actions',
+    access: 'permission',
+    store: CorrectiveActionsStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'corrective-actions',
+      title: 'Corrective actions',
+      intro: 'Actions underway and overdue.',
+    },
+    {
+      page: 'detail',
+      name: 'corrective-action',
+      title: 'Corrective action',
+    },
+    {
+      page: 'create',
+      name: 'open-a-corrective-action',
+      title: 'Open a corrective action',
+      intro: 'Name the cause and what will change.',
+      submit: 'Open it',
+      done: 'The action is open.',
+    },
+    {
+      page: 'overview',
+      name: 'action-effectiveness',
+      title: 'Action effectiveness',
+      intro: 'Whether fixed faults stayed fixed.',
+      notes: [
+        {
+          heading: 'Wait before praise',
+          text: 'Check again after three deliveries, not after one.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'verify-an-action',
+      title: 'Verify an action',
+      intro: 'Look for proof that the change works.',
+      submit: 'Verify',
+      done: 'The verification is recorded.',
+      steps: [
+        {
+          name: 'Proof',
+          schema: {
+            fields: [
+              {
+                name: 'actionTitle',
+                label: 'Action title',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'didFaultReturn',
+                label: 'Did the fault return?',
+                type: 'choice',
+                required: true,
+                options: toOptions(['No', 'Once', 'Often']),
+              },
+              { name: 'evidence', label: 'Evidence', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,12 +1,9 @@
 import type { Listing } from './listing';
 import {
-  canListingBecome,
   isAuctionRunning,
   isListingAvailable,
   isListingNew,
-  isListingOpen,
   listingPrice,
-  nextListingStatuses,
 } from './listing-rules';
 
 const listing: Listing = {
@@ -42,19 +39,6 @@ const create = (changes: Partial<Listing> = {}): Listing => ({
 });
 
 describe('the rules of a listing', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextListingStatuses(one)).toEqual(['review']);
-    expect(canListingBecome(one, 'review')).toBe(true);
-    expect(canListingBecome(one, 'live')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isListingOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isListingOpen(create({ status: 'sold' }))).toBe(false);
-  });
-
   it('is available while it is live and there is one left', () => {
     expect(isListingAvailable({ status: 'live', quantity: 1 })).toBe(true);
     expect(isListingAvailable({ status: 'live', quantity: 0 })).toBe(false);

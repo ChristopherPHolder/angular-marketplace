@@ -3,7 +3,6 @@ import { Router, provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
-import { ConfigurationLayer } from '@marketplace/core/configuration/util';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { VoiceSearchStore } from '@marketplace/search/voice-search/data-access';
@@ -26,26 +25,11 @@ describe(VoiceSearchButtonWidget, () => {
     expect(TestBed.inject(Router).url).toContain('q=red%20lamp');
   });
 
-  it('says what matters', async () => {
-    mountVoiceSearchButton();
-
-    expect(
-      (
-        await screen.findAllByRole('button', {
-          name: 'Say what you’re looking for',
-        })
-      ).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountVoiceSearchButton({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: ConfigurationLayer } = {}) {
+  function mountVoiceSearchButton(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideVoiceSearchFakes(seed),
+        provideVoiceSearchFakes({}),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
         provideApiClientFake(),

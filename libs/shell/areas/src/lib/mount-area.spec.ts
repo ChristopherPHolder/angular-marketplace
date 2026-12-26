@@ -70,6 +70,17 @@ describe('the address of an area itself', () => {
     );
   });
 
+  it('does not ask somebody to sign in who has done that', async () => {
+    const modules = ['orders/access', 'orders/returns'];
+
+    expect(await urlOf('/homes/orders', { modules })).toBe(
+      '/homes/orders/access',
+    );
+    expect(await urlOf('/homes/orders', { modules, permissions: [] })).toBe(
+      '/homes/orders/returns',
+    );
+  });
+
   it("doesn't exist where nothing of the area is open", async () => {
     for (const modules of [[], ['orders/parcel']]) {
       expect(await urlOf('/homes/orders', { modules })).toBe('/homes/orders');
@@ -104,6 +115,7 @@ describe('the address of an area itself', () => {
   ) {
     const start: Routes = [{ path: '', component: Landing }];
     const domains = [
+      domain('access', start),
       domain('parcel', [
         { path: '', children: [{ path: ':id', component: Landing }] },
       ]),

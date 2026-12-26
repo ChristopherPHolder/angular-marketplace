@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readRefundStatusOptions } from './refund-status-options';
 
 /** What the studio asks about “Refund status”. */
-export const refundstatusSettings = widgetSettings(readRefundStatusOptions, [
+export const refundStatusSettings = widgetSettings(readRefundStatusOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'whenEmpty',

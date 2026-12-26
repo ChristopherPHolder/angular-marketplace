@@ -1,15 +1,14 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (value() === undefined) {
-    <ds-empty-state
-      [heading]="'This one is not a group order' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [isEmpty]="value() === undefined"
+  empty="This one is not a group order"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="bar"
+>
+  <ng-template>
     <core-goal
       [label]="options.title | text"
       [value]="value() ?? 0"
@@ -18,12 +17,5 @@
       open="to go"
       complete="The group is full, the order goes out"
     />
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="bar" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

@@ -6,12 +6,10 @@ import {
   priceFor,
   readPriceTerms,
 } from '@marketplace/core/configuration/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { readFromPage, shareWithPage } from '@marketplace/core/page-state/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   CHOSEN_QUANTITY,
   CHOSEN_VARIANT,
@@ -21,7 +19,7 @@ import {
   chosenVariant,
   isListingAvailable,
 } from '@marketplace/entities/listing/model';
-import { SharedPictures } from '@marketplace/interactions/changing-page';
+import { SharedParts } from '@marketplace/interactions/changing-page';
 import { BagStore } from '@marketplace/purchase/bag/data-access';
 import { BuyBoxOptions, readBuyBoxOptions } from '../buy-box-options';
 import { BuyBoxStacked } from '../buy-box-stacked/buy-box-stacked';
@@ -44,31 +42,19 @@ const ACTIONS = { buy: 'bag.add', ask: 'message.start' } as const;
  */
 @Component({
   selector: 'purchase-buy-box-widget',
-  imports: [
-    BuyBoxStacked,
-    BuyBoxStickyBar,
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    MoneyPipe,
-    TextPipe,
-  ],
+  imports: [BuyBoxStacked, BuyBoxStickyBar, MoneyPipe, TextPipe, WidgetFrame],
   templateUrl: './buy-box-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !way()))`,
-  },
 })
 export class BuyBoxWidget {
   private readonly widget = injectWidget<BuyBoxOptions>();
   private readonly store = inject(BagStore);
   private readonly actions = inject(Actions);
-  private readonly pictures = inject(SharedPictures);
+  private readonly sharedParts = inject(SharedParts);
   private readonly chosen = readFromPage(CHOSEN_VARIANT);
   protected readonly howMany = shareWithPage(CHOSEN_QUANTITY);
   private readonly terms = personalSetting(
@@ -82,7 +68,7 @@ export class BuyBoxWidget {
   protected readonly listing = this.store.listing(() => this.listingId);
   /** The large one in the gallery, if there is one. */
   protected readonly picture = computed(() =>
-    this.listingId ? this.pictures.find(this.listingId) : undefined,
+    this.sharedParts.findPicture(`listing/${this.listingId}`),
   );
   protected readonly variant = computed(() =>
     chosenVariant(

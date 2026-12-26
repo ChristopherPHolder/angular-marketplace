@@ -1,38 +1,41 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface PlanOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type PlanStatus = 'draft' | 'offered' | 'retired';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const PLAN_STATUSES: readonly PlanOption<PlanStatus>[] = [
-  { value: 'draft', label: 'Draft', tone: 'neutral' },
-  { value: 'offered', label: 'On offer', tone: 'success' },
-  { value: 'retired', label: 'No longer offered', tone: 'neutral' },
-];
+export const PLAN_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['offered', 'retired'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'offered',
+    label: 'On offer',
+    tone: 'success',
+    next: ['retired'],
+    step: 'Offer it',
+  },
+  {
+    value: 'retired',
+    label: 'No longer offered',
+    tone: 'neutral',
+    next: [],
+    step: 'Retire',
+  },
+] as const satisfies readonly KindStatus[];
 
-export type PlanPeriod = 'month' | 'quarter' | 'year';
+export type PlanStatus = ChoiceIn<typeof PLAN_STATUSES>;
 
-export const PLAN_PERIOD_OPTIONS: readonly PlanOption<PlanPeriod>[] = [
+export const PLAN_PERIOD_OPTIONS = [
   { value: 'month', label: 'Monthly', tone: 'neutral' },
   { value: 'quarter', label: 'Every three months', tone: 'neutral' },
   { value: 'year', label: 'Yearly', tone: 'neutral' },
-];
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `planOption(PLAN_STATUSES, plan.status)`. */
-export function planOption<Value extends string>(
-  options: readonly PlanOption<Value>[],
-  value: Value,
-): PlanOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type PlanPeriod = ChoiceIn<typeof PLAN_PERIOD_OPTIONS>;

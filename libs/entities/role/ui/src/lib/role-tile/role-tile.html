@@ -1,7 +1,0 @@
-<span class="mark icon"><ds-icon name="user" [size]="24" /></span>
-@if (link(); as path) {
-  <a dsCardLink [coreMarketLink]="path">{{ role() | roleTitle }}</a>
-} @else {
-  <span>{{ role() | roleTitle }}</span>
-}
-<span class="main">{{ role().memberIds.length | number }}</span>

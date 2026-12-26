@@ -1,0 +1,37 @@
+<button
+  type="button"
+  [attr.aria-pressed]="oldestFirst()"
+  (click)="oldestFirst.set(!oldestFirst())"
+>
+  {{ 'Oldest first' | text }}
+</button>
+@for (month of months(); track month.key) {
+  <section>
+    <h3>
+      {{ month.key | date: 'long' }}
+      <span class="muted">{{ month.all.length | number }}</span>
+    </h3>
+    <ol>
+      @for (entry of month.all; track entry.one.id) {
+        @let one = entry.one;
+        <li>
+          <time [attr.datetime]="entry.at">{{ entry.at | date }}</time>
+          <div>
+            <strong
+              ><core-kind-name [kind]="kind()" [one]="one" [link]="link()"
+            /></strong>
+            @for (field of facts(); track field.name) {
+              @if (one | kindValue: field; as value) {
+                <span class="muted">{{ field.label | text }}: {{ value }}</span>
+              }
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+} @empty {
+  <p class="muted">
+    {{ 'No {things} with a date' | text: { things: kind() | things } }}
+  </p>
+}

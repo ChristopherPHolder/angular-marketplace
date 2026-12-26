@@ -1,22 +1,65 @@
-import { Service, computed, inject } from '@angular/core';
-import { MarketStore } from '@marketplace/core/configuration/util';
+import { Service, computed, inject, signal } from '@angular/core';
+import { MarketStore, SentTexts } from '@marketplace/core/configuration/util';
 import { Money, formatMoney } from '@marketplace/toolkit/money';
 import { TextValues, fillIn } from './fill-in';
 import { Phrase } from './phrase';
+
+/** The texts of a market, by language. */
+type ByLanguage = Readonly<Record<string, Readonly<Record<string, string>>>>;
 
 /** Words, prices, dates and numbers the way this market writes them. */
 @Service()
 export class Texts {
   private readonly market = inject(MarketStore);
+  private readonly sent = inject(SentTexts);
+  private readonly later = signal<Readonly<Record<string, ByLanguage>>>({});
+  private readonly latecomers = computed(
+    () => this.later()[this.market.configuration().market],
+  );
 
   readonly language = computed(() => this.market.configuration().language);
 
   /** @param english the text in the code, which is also the key a market replaces it by */
   text(english: string, values?: TextValues): string {
-    return fillIn(
-      this.market.configuration().texts[english] ?? english,
-      values,
-    );
+    const said = this.forOne(english, values) ?? this.find(english) ?? english;
+    return fillIn(said, values);
+  }
+
+  /** `{count} days` is looked up as `1 days` when there is one, as only some texts differ then. */
+  private forOne(english: string, values: TextValues = {}): string | undefined {
+    const ones = Object.entries(values).filter(([, value]) => value === 1);
+    const written = fillIn(english, Object.fromEntries(ones));
+    return written === english ? undefined : this.find(written);
+  }
+
+  private find(english: string): string | undefined {
+    this.sent.use(english);
+    const { texts, language } = this.market.configuration();
+    return texts[english] ?? this.latecomers()?.[language]?.[english];
+  }
+
+  /** Adds what the server left out of a page. What a market says already stays. */
+  add(
+    market: string,
+    language: string,
+    texts: Readonly<Record<string, string>>,
+  ): void {
+    this.later.update((later) => ({
+      ...later,
+      [market]: { ...later[market], [language]: texts },
+    }));
+  }
+
+  /**
+   * What starts with a capital only because it stands alone, inside of a
+   * sentence: `Price lists` → `price lists`. German nouns keep it, and so do
+   * names such as `API keys`.
+   */
+  inSentence(english: string): string {
+    const text = this.text(english);
+    return this.language().startsWith('de') || /^\p{Lu}{2}/u.test(text)
+      ? text
+      : text.slice(0, 1).toLowerCase() + text.slice(1);
   }
 
   /** Also translates the texts it is filled in with. */
@@ -79,6 +122,8 @@ export class Texts {
     if (unit === '%') {
       return this.number(value, { style: 'unit', unit: 'percent' });
     }
+    const one = value === 1 && unit ? this.find(`1 ${unit}`) : undefined;
+    if (one) return one;
     const written = this.number(value);
     return unit ? `${written} ${this.text(unit)}` : written;
   }

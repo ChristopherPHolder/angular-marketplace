@@ -1,80 +1,91 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { CONTRACT_VIEWS } from '@marketplace/entities/contract/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/contract-pricing/home/data-access';
+import { PRICE_LIST_VIEWS } from '@marketplace/entities/price-list/ui';
 
-/**
- * Price lists and the agreements behind them.
- * Only for people with `contract-pricing.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Price lists and the agreements behind them. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('contract-pricing/home'),
-      permissionGuard('contract-pricing.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Price lists',
-        resolve: { page: pageLayout('contract-pricing/home/price-lists') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/home/feature-price-lists'
-            )
-          ).PriceListsPage,
-      },
-      {
-        path: 'price-list/:id',
-        title: 'Price list',
-        resolve: { page: pageLayout('contract-pricing/home/price-list') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/home/feature-price-list'
-            )
-          ).PriceListPage,
-      },
-      {
-        path: 'create-a-price-list',
-        title: 'Create a price list',
-        resolve: {
-          page: pageLayout('contract-pricing/home/create-a-price-list'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/home/feature-create-a-price-list'
-            )
-          ).CreateAPriceListPage,
-      },
-      {
-        path: 'pricing-overview',
-        title: 'Pricing overview',
-        resolve: { page: pageLayout('contract-pricing/home/pricing-overview') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/home/feature-pricing-overview'
-            )
-          ).PricingOverviewPage,
-      },
-      {
-        path: 'copy-a-price-list',
-        title: 'Copy a price list',
-        resolve: {
-          page: pageLayout('contract-pricing/home/copy-a-price-list'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/home/feature-copy-a-price-list'
-            )
-          ).CopyAPriceListPage,
-      },
-    ],
+    domain: 'contract-pricing/home',
+    access: 'permission',
+    store: HomeStore,
+    views: PRICE_LIST_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'price-lists',
+      title: 'Price lists',
+      intro: 'Every list, who it applies to and when it is valid.',
+    },
+    {
+      page: 'detail',
+      name: 'price-list',
+      title: 'Price list',
+    },
+    {
+      page: 'create',
+      name: 'create-a-price-list',
+      title: 'Create a price list',
+      intro: 'Start a new set of prices for some buyers.',
+      submit: 'Create it',
+      done: 'The list is created. Add prices next.',
+    },
+    {
+      page: 'overview',
+      name: 'pricing-overview',
+      title: 'Pricing overview',
+      intro: 'Lists going live, running out and contracts behind them.',
+      views: CONTRACT_VIEWS,
+      all: 'contracts',
+      notes: [
+        {
+          heading: 'Name lists well',
+          text: 'A clear name saves mistakes when assigning them.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'copy-a-price-list',
+      title: 'Copy a price list',
+      intro: 'Start from a list that already works.',
+      submit: 'Copy it',
+      done: 'The copy is ready to adjust.',
+      steps: [
+        {
+          name: 'Copy',
+          schema: {
+            fields: [
+              {
+                name: 'listCopy',
+                label: 'List to copy',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newName',
+                label: 'New name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'changeAllPrices',
+                label: 'Change all prices by percent',
+                type: 'number',
+                min: -50,
+                max: 100,
+              },
+              {
+                name: 'validFrom',
+                label: 'Valid from',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

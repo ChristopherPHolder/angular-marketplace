@@ -1,27 +1,22 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-import { ApiError } from '@marketplace/core/api/util';
+import {
+  Bid,
+  BID_KIND,
+  BidDraft,
+  highestBid,
+} from '@marketplace/entities/bid/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { BidSource } from '@marketplace/entities/bid/contract';
-import {
-  Bid,
-  BidDraft,
-  canBidBecome,
-  bidTitle,
-  selectBids,
-  highestBid,
-  isBidOpen,
-} from '@marketplace/entities/bid/model';
-
 import { BidRecord, makeBids } from './make-bids';
 
 /** Bids that live in memory. What people change stays until the server stops. */
 export function createDemoBidSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): BidSource {
+): DataSource<Bid, BidDraft> {
   const demo = connection.market(market);
 
   const settle = (item: BidRecord): Bid => ({
@@ -29,37 +24,31 @@ export function createDemoBidSource(
     listingName: demo.nameOf('listing', item.listingId),
     bidderName: demo.nameOf('user', item.bidderId),
   });
-  const table = demo.table<Bid>('bid', bidTitle, (start, chance) =>
-    makeBids(start, chance).map(settle),
-  );
+  const table = demo.tableOf(BID_KIND, makeBids, settle);
   /** The other bids for the same thing. */
   const on = (listingId: string) =>
     table.all().filter((bid) => bid.listingId === listingId);
 
   return demoSource<Bid, BidDraft, BidRecord>({
-    label: 'bid',
+    kind: BID_KIND,
     table,
-    select: selectBids,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'leading',
       automatic: false,
       position: 1,
-      placedAt: demo.at(0),
+      placedAt: now,
       endsAt:
-        on(draft.listingId)[0]?.endsAt ?? demo.auctionEnd(draft.listingId),
+        on(draft.listingId)[0]?.endsAt ?? demo.auctionEnd(draft.listingId, now),
       ...draft,
       id,
     }),
     settle,
-
     check: (draft) => {
-      const highest = highestBid(on(draft.listingId).filter(isBidOpen));
-      if (highest && draft.amount.amount <= highest.amount.amount) {
-        throw new ApiError(409, 'Somebody already bids more than that');
-      }
+      const highest = highestBid(on(draft.listingId).filter(BID_KIND.isOpen));
+      return highest && draft.amount.amount <= highest.amount.amount
+        ? 'Somebody already bids more than that'
+        : undefined;
     },
-    canBecome: canBidBecome,
-
     made: (bid) => {
       for (const other of on(bid.listingId)) {
         if (other.id === bid.id || other.status === 'withdrawn') continue;

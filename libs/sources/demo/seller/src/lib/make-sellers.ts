@@ -3,18 +3,14 @@ import {
   type Chance,
   draw,
   drawLogo,
+  introductionIn,
+  strengthsIn,
 } from '@marketplace/sources/made-up/world';
 import type { Seller } from '@marketplace/entities/seller/model';
 
 /** Without what is worked out each time: names that follow from the rest. */
 export type SellerRecord = Omit<Seller, 'userName' | 'addressName'>;
 
-const ABOUT = [
-  'A family business since 1987. Everything is checked before it leaves.',
-  'Small, careful and quick to answer.',
-  'We only sell what we would keep ourselves.',
-  'Come by on Saturdays, the coffee is on us.',
-];
 const businessOf = (name: string, index: number) => ({
   legalName: `${name} Ltd`,
   registrationNumber: `HR ${20_400 + index * 7}`,
@@ -56,17 +52,8 @@ export function makeSellers(
           view: index % 2,
           alt: `Where ${name} works`,
         }),
-        about: chance.pick(ABOUT),
-        specialties: chance.some(
-          [
-            'Fast answers',
-            'Careful packing',
-            'Rare pieces',
-            'Repairs',
-            'Home delivery',
-          ],
-          2,
-        ),
+        about: introductionIn(demo.world.language, chance),
+        specialties: strengthsIn(demo.world.language, chance),
         featuredIds: demo.world.listings
           .filter(
             (listing) => listing.sellerId === id && listing.status === 'live',

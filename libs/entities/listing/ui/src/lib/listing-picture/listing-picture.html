@@ -1,6 +1,6 @@
 <div
   class="frame"
-  [interactionSharedPicture]="listing().id"
+  [interactionSharedPicture]="'listing/' + listing().id"
   [style.background]="backdrop()"
 >
   <ds-image
@@ -11,18 +11,6 @@
     [alt]="first()?.alt ?? ''"
     [fit]="first()?.isCutOut ? 'contain' : 'cover'"
   />
-  @if (second(); as other) {
-    <ds-image
-      class="second"
-      alt=""
-      [class.shown]="turned()"
-      [style.background]="backdrop()"
-      [src]="other.src"
-      [srcset]="srcsetOf(other)"
-      [sizes]="sizes()"
-      [fit]="other.isCutOut ? 'contain' : 'cover'"
-    />
-  }
 </div>
 @if (!plain()) {
   <span class="notes">
@@ -30,7 +18,7 @@
       <ds-badge size="small">{{ 'Sponsored' | text }}</ds-badge>
     }
     @if (listing().status !== 'live') {
-      <entity-listing-label [listing]="listing()" />
+      <core-kind-label [kind]="listingKind" [one]="listing()" />
     }
   </span>
 }

@@ -1,4 +1,8 @@
-import type { Book } from './book';
+import type { Book } from '@marketplace/sources/made-up/stand-in';
+import {
+  introductionIn,
+  strengthsIn,
+} from '@marketplace/sources/made-up/world';
 
 import { toMillis } from './formats';
 
@@ -44,21 +48,9 @@ export function firstShops({
       logoUrl: null,
       coverUrl: null,
       story: chance.happens(0.6)
-        ? chance.pick([
-            'A family business since 1987. Everything is checked before it leaves.',
-            'Small, careful and quick to answer.',
-          ])
+        ? introductionIn(world.language, chance)
         : null,
-      strengths: chance.some(
-        [
-          'Fast answers',
-          'Careful packing',
-          'Rare pieces',
-          'Repairs',
-          'Home delivery',
-        ],
-        2,
-      ),
+      strengths: strengthsIn(world.language, chance),
       addressRef: addressId ? addressId : null,
       addressText: addressId
         ? (world.nameOf('address', addressId) ?? '')

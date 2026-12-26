@@ -27,7 +27,7 @@ describe(injectGuideWords, () => {
       ],
     });
     const status = 'published';
-    TestBed.inject(GuideRepositoryFake).setGuides([
+    TestBed.inject(GuideRepositoryFake).set([
       guideMother.build({ id: 'demo:1', status, tags: ['sail', 'motor'] }),
       guideMother.build({ id: 'demo:2', status, tags: ['motor'] }),
       guideMother.build({ id: 'demo:3', status: 'draft', tags: ['oars'] }),

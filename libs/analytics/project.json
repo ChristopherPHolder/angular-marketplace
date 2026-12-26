@@ -4,22 +4,5 @@
   "sourceRoot": "libs/analytics",
   "prefix": "analytics",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:analytics"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/analytics/ng-package.json",
-        "tsConfig": "libs/analytics/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/analytics/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:area", "type:domain", "scope:analytics"]
 }

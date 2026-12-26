@@ -3,16 +3,20 @@ import { Words } from '../words';
 /** What the area `warehouse` says, in Spanish. */
 export const warehouse: Words = {
   'Bike Courier': 'Mensajero en bici',
+  'Column on the plan: highest first': 'Columna del plano: de mayor a menor',
   'Count the parcels together with the driver.':
     'Cuenta los paquetes junto con el conductor.',
   'Driver’s name': 'Nombre del conductor',
   'Hand over to a carrier': 'Entregar a un transportista',
   'Handed over. Buyers can follow their parcels now.':
     'Entregado. Los compradores ya pueden seguir sus paquetes.',
+  'Holds: highest first': 'Capacidad: de mayor a menor',
+  'In it: highest first': 'Ocupado: de mayor a menor',
   'Loading dock': 'Muelle de carga',
   'Next pickups': 'Próximas recogidas',
   'Nothing is waiting for a carrier': 'Nada espera a un transportista',
   'Our own van': 'Nuestra propia furgoneta',
+  'Row on the plan: highest first': 'Fila del plano: de mayor a menor',
   'Signed by the driver': 'Firmado por el conductor',
   'Swift Parcel': 'Swift Parcel',
   'What stands ready, which carrier comes next, and what is late.':
@@ -24,8 +28,6 @@ export const warehouse: Words = {
   'Keep it cool': 'Mantener en frío',
   'Make room': 'Hacer sitio',
   'Move goods': 'Mover mercancía',
-  'New stock movements show up here by themselves.':
-    'Los movimientos de stock nuevos aparecen aquí solos.',
   'Noted. The stock shows the new place.':
     'Anotado. El stock muestra la nueva ubicación.',
   'Restock the shop': 'Reponer la tienda',
@@ -49,8 +51,6 @@ export const warehouse: Words = {
   'Paid and waiting for a box.': 'Pagado y a la espera de una caja.',
   'Everything is picked': 'Todo está recogido',
   'Finish the list': 'Terminar la lista',
-  'New tasks show up here by themselves.':
-    'Las tareas nuevas aparecen aquí solas.',
   'Number of the list': 'Número de la lista',
   'Pick a list': 'Preparar una lista',
   'Pick lists': 'Listas de recogida',
@@ -64,29 +64,19 @@ export const warehouse: Words = {
     'Lo que espera recogida, lo más urgente primero.',
   'What was missing': 'Qué faltaba',
   'Your box or trolley': 'Tu caja o carro',
-  'Column on the plan: highest first': 'Columna del plano: de mayor a menor',
   'Every shelf, bay and locked cabinet, and how full it is.':
     'Cada estantería, hueco y armario cerrado, y lo lleno que está.',
   'Free in this place': 'Libre en esta ubicación',
   'Free space': 'Espacio libre',
   'Full places come first. A blocked place keeps its goods, but takes nothing new.':
     'Las ubicaciones llenas van primero. Una bloqueada conserva su mercancía, pero no admite nada nuevo.',
-  'Holds: highest first': 'Capacidad: de mayor a menor',
-  'In it: highest first': 'Ocupado: de mayor a menor',
   'It is getting tight': 'Se está quedando justo',
-  'More storage places': 'Más ubicaciones',
-  'New storage places show up here by themselves.':
-    'Las ubicaciones nuevas aparecen aquí solas.',
   'No storage places are set up yet': 'Aún no hay ubicaciones configuradas',
-  'No storage places yet': 'Aún no hay ubicaciones',
   'Reading the plan': 'Cómo leer el plano',
-  'Row on the plan: highest first': 'Fila del plano: de mayor a menor',
   'There is plenty of room': 'Hay mucho espacio',
   'There is room for some more': 'Cabe algo más',
   'Warehouse plan': 'Plano del almacén',
   'We couldn’t load the storage places': 'No pudimos cargar las ubicaciones',
-  'What lies here, how much room is left, and what to watch out for.':
-    'Qué hay aquí, cuánto espacio queda y qué hay que vigilar.',
   'Zone by zone, where there is room and where it is getting tight.':
     'Zona por zona: dónde hay sitio y dónde se está quedando justo.',
   'All fine': 'Todo bien',
@@ -95,8 +85,6 @@ export const warehouse: Words = {
   'Count what arrived before you sign for it.':
     'Cuenta lo que llegó antes de firmar.',
   'Expected deliveries': 'Entregas previstas',
-  'New purchase orders show up here by themselves.':
-    'Los pedidos de compra nuevos aparecen aquí solos.',
   'No deliveries are expected': 'No se esperan entregas',
   'Number on the delivery note': 'Número del albarán',
   'Parcels counted': 'Paquetes contados',
@@ -140,8 +128,6 @@ export const warehouse: Words = {
   'Finish the check': 'Terminar la revisión',
   'Look at it before you decide where it goes.':
     'Míralo antes de decidir adónde va.',
-  'New claims show up here by themselves.':
-    'Las reclamaciones nuevas aparecen aquí solas.',
   'Returned parcels': 'Paquetes devueltos',
   'Returns to check': 'Devoluciones por revisar',
   'What buyers sent back, waiting to be opened.':
@@ -158,8 +144,6 @@ export const warehouse: Words = {
   'Only for what you have counted yourself.':
     'Solo para lo que hayas contado tú.',
   'The count': 'El recuento',
-  'Where it lies, how many are free, and when it was last counted.':
-    'Dónde está, cuántos hay libres y cuándo se contó por última vez.',
   'Anything unusual': 'Algo inusual',
   'Count a place': 'Contar una ubicación',
   'Count differences': 'Diferencias de recuento',

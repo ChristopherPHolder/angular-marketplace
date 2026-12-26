@@ -10,6 +10,7 @@ export * from './lib/rules/audience';
 export * from './lib/rules/market-test';
 export * from './lib/merge-configuration';
 export * from './lib/market-store';
+export * from './lib/sent-texts';
 export * from './lib/options/define-options';
 export * from './lib/options/option-fields';
 export * from './lib/read-rules';

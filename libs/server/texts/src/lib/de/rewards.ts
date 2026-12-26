@@ -15,24 +15,28 @@ export const rewards: Words = {
   'Hundredth sale': 'Hundertster Verkauf',
   'It will be sent when the day comes.':
     'Es wird gesendet, wenn der Tag kommt.',
+  'Left: highest first': 'Übrig: höchste zuerst',
   'Milestone reward': 'Meilensteinprämie',
   'Milestone rewards': 'Meilensteinprämien',
   'Milestone uptake': 'Annahme der Meilensteine',
-  'New campaigns show up here by themselves.':
-    'Neue Kampagnen erscheinen hier von selbst.',
   'Nobody celebrates today': 'Heute feiert niemand',
   'Nothing was spent': 'Nichts wurde ausgegeben',
+  'Open the challenge': 'Aufgabe öffnen',
+  'Open the gift': 'Geschenk öffnen',
+  'Points needed: highest first': 'Benötigte Punkte: höchste zuerst',
+  'Points needed: lowest first': 'Benötigte Punkte: niedrigste zuerst',
   Present: 'Geschenk',
   'Presents for birthdays and anniversaries.':
     'Geschenke zu Geburtstagen und Jubiläen.',
+  'Read the terms': 'Bedingungen lesen',
+  'Redeemed: highest first': 'Eingelöst: höchste zuerst',
   'Some people would rather not be reminded.':
     'Manche möchten lieber nicht daran erinnert werden.',
+  'still open': 'noch offen',
   'Tenth order': 'Zehnte Bestellung',
   'They get no more milestone messages.':
     'Sie erhalten keine Meilensteinnachrichten mehr.',
   'Voucher value': 'Gutscheinwert',
-  'When it goes out, what it holds and how often it is used.':
-    'Wann es rausgeht, was drin ist und wie oft es genutzt wird.',
   'Which occasion': 'Welcher Anlass',
   'Add a reward': 'Prämie hinzufügen',
   'Add stock': 'Bestand hinzufügen',
@@ -43,26 +47,18 @@ export const rewards: Words = {
   'Fill up a reward that ran out.': 'Eine vergriffene Prämie auffüllen.',
   'How many available': 'Wie viele verfügbar',
   'How many more': 'Wie viele zusätzlich',
-  'Left: highest first': 'Übrig: höchste zuerst',
   'More are available now.': 'Jetzt sind mehr verfügbar.',
-  'More rewards': 'Mehr Prämien',
   'Most wanted': 'Am begehrtesten',
   'New rewards': 'Neue Prämien',
-  'New rewards show up here by themselves.':
-    'Neue Prämien erscheinen hier von selbst.',
   'No new rewards': 'Keine neuen Prämien',
   'No rewards yet': 'Noch keine Prämien',
-  'Points needed: highest first': 'Benötigte Punkte: höchste zuerst',
-  'Points needed: lowest first': 'Benötigte Punkte: niedrigste zuerst',
   'Put something new within reach of members.':
     'Bringen Sie Neues für Mitglieder in Reichweite.',
-  'Redeemed: highest first': 'Eingelöst: höchste zuerst',
   'Restock a reward': 'Prämie auffüllen',
   'Reward detail': 'Prämiendetails',
   'Reward popularity': 'Beliebtheit der Prämien',
   'Reward title': 'Titel der Prämie',
   'The reward waits for approval.': 'Die Prämie wartet auf Freigabe.',
-  'We couldn’t load the rewards': 'Die Prämien konnten nicht geladen werden',
   'What members want, and what nobody touches.':
     'Was Mitglieder wollen und was niemand anrührt.',
   'A few words for them': 'Ein paar Worte an die Person',
@@ -92,8 +88,6 @@ export const rewards: Words = {
   'The badge shows on their profile.': 'Das Abzeichen erscheint im Profil.',
   'The challenge starts on its first day.':
     'Die Challenge beginnt an ihrem ersten Tag.',
-  'The goal, the prize and how many are on their way.':
-    'Das Ziel, der Preis und wie viele unterwegs sind.',
   'Try a new category': 'Neue Kategorie ausprobieren',
   'Visit five days': 'Fünf Tage vorbeischauen',
   'What members can try for right now.':
@@ -128,8 +122,6 @@ export const rewards: Words = {
   'Run a double points day': 'Doppelpunkte-Tag veranstalten',
   'Strongest way to earn': 'Stärkster Sammelweg',
   'The ways members collect.': 'Wie Mitglieder sammeln.',
-  'What counts, at what rate and until when.':
-    'Was zählt, zu welchem Satz und bis wann.',
   'Amount per person': 'Betrag pro Person',
   'Companies with a budget for rewarding others.':
     'Unternehmen mit Budget, um andere zu belohnen.',
@@ -377,8 +369,6 @@ export const rewards: Words = {
   'Keep this account': 'Dieses Konto behalten',
   'Merge balances': 'Guthaben zusammenführen',
   'Move from this account': 'Von diesem Konto verschieben',
-  'New entries show up here by themselves.':
-    'Neue Buchungen erscheinen hier von selbst.',
   'No credit is open': 'Kein Guthaben ist offen',
   'No credit was issued': 'Kein Guthaben wurde ausgestellt',
   'The balances are on one account.': 'Die Guthaben liegen auf einem Konto.',

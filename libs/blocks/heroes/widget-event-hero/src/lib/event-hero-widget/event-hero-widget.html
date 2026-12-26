@@ -1,10 +1,12 @@
-@if (guides.hasValue()) {
-  @if (!coming().length) {
-    <ds-empty-state
-      [heading]="'Nothing planned right now' | text"
-      [level]="3"
-    />
-  } @else {
+<core-widget-frame
+  [of]="guides"
+  [isEmpty]="!coming().length"
+  empty="Nothing planned right now"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the guides"
+  like="picture"
+>
+  <ng-template>
     @let one = coming()[0];
     <a class="poster" [coreMarketLink]="'discovery/guides/guide/' + one.id">
       <time [attr.datetime]="one.startsAt">
@@ -21,6 +23,7 @@
       <span class="picture">
         @if (one.cover; as picture) {
           <core-media-image
+            priority
             ratio="auto"
             [picture]="picture"
             [sizes]="{ phone: '100vw', desktop: '45vw' }"
@@ -28,7 +31,7 @@
         }
       </span>
       <div class="words">
-        <h1>{{ one | guideTitle }}</h1>
+        <h1>{{ one.title }}</h1>
         <span class="facts"
           >{{
             one.startsAt | heroesDay: { hour: 'numeric', minute: '2-digit' }
@@ -44,12 +47,5 @@
         /></span>
       </div>
     </a>
-  }
-} @else if (guides.error()) {
-  <core-error-message
-    message="We couldn’t load the guides"
-    (retry)="guides.reload()"
-  />
-} @else {
-  <ds-loading-state like="picture" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

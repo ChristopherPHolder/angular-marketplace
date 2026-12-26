@@ -1,92 +1,16 @@
-import { Service, inject } from '@angular/core';
-import {
-  ApiClient,
-  ApiError,
-  ListRequest,
-  Page,
-  toQueryParams,
-  withEmptied,
-} from '@marketplace/core/api/util';
-import { MarketStore } from '@marketplace/core/configuration/util';
-import type { ConsignmentSource } from '@marketplace/entities/consignment/contract';
+import { Service } from '@angular/core';
+import { KindRepository } from '@marketplace/core/kinds/data-access';
 import {
   Consignment,
   ConsignmentDraft,
-  readConsignment,
+  CONSIGNMENT_KIND,
 } from '@marketplace/entities/consignment/model';
-
-/** So many ids still fit in one address. */
-const IDS_AT_ONCE = 50;
 
 /** The consignments of the current market, from our own backend. */
 @Service()
-export class ConsignmentRepository implements ConsignmentSource {
-  private readonly api = inject(ApiClient);
-  private readonly market = inject(MarketStore);
-
-  async list(request: ListRequest = {}): Promise<Page<Consignment>> {
-    const page = await this.api.get<Page<unknown>>(
-      this.path(),
-      toQueryParams(request),
-    );
-    return { ...page, items: readAll(page.items) };
-  }
-
-  async find(ids: readonly string[]): Promise<readonly Consignment[]> {
-    const wanted = [...new Set(ids)];
-    const parts = Array.from(
-      { length: Math.ceil(wanted.length / IDS_AT_ONCE) },
-      (_, index) =>
-        wanted.slice(index * IDS_AT_ONCE, (index + 1) * IDS_AT_ONCE),
-    );
-    const answers = await Promise.all(
-      parts.map((part) =>
-        this.api.get<Page<unknown>>(this.path(), { ids: part.join() }),
-      ),
-    );
-    const found = new Map(
-      answers
-        .flatMap(({ items }) => readAll(items))
-        .map((one) => [one.id, one]),
-    );
-    return ids.map((id) => found.get(id)).filter((one) => one !== undefined);
-  }
-
-  /** The one with this id. Rejects when there is none. */
-  async get(id: string): Promise<Consignment> {
-    return readOne(await this.api.get<unknown>(this.path(id)));
-  }
-
-  async create(draft: ConsignmentDraft): Promise<Consignment> {
-    return readOne(await this.api.post<unknown>(this.path(), draft));
-  }
-
-  async change(
-    id: string,
-    changes: Partial<ConsignmentDraft>,
-  ): Promise<Consignment> {
-    return readOne(
-      await this.api.put<unknown>(this.path(id), withEmptied(changes)),
-    );
-  }
-
-  remove(id: string): Promise<void> {
-    return this.api.delete(this.path(id));
-  }
-
-  private path(id?: string): string {
-    const all = `markets/${this.market.configuration().market}/consignments`;
-    return id === undefined ? all : `${all}/${encodeURIComponent(id)}`;
-  }
-}
-
-/** What isn't complete is left out, so one broken entry doesn't take the list with it. */
-function readAll(items: readonly unknown[]): readonly Consignment[] {
-  return items.map(readConsignment).filter((one) => one !== undefined);
-}
-
-function readOne(value: unknown): Consignment {
-  const consignment = readConsignment(value);
-  if (!consignment) throw new ApiError(502, 'The answer made no sense');
-  return consignment;
+export class ConsignmentRepository extends KindRepository<
+  Consignment,
+  ConsignmentDraft
+> {
+  readonly kind = CONSIGNMENT_KIND;
 }

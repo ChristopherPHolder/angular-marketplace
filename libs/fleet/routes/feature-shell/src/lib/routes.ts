@@ -1,43 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RoutesStore } from '@marketplace/fleet/routes/data-access';
+import { ROUTE_VIEWS } from '@marketplace/entities/route/ui';
 
-/**
- * Planning who drives where.
- * Only for people with `fleet.routes.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Planning who drives where. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('fleet/routes'),
-      permissionGuard('fleet.routes.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Routes',
-        resolve: { page: pageLayout('fleet/routes/routes') },
-        loadComponent: async () =>
-          (await import('@marketplace/fleet/routes/feature-routes')).RoutesPage,
-      },
-      {
-        path: 'route/:id',
-        title: 'Route',
-        resolve: { page: pageLayout('fleet/routes/route') },
-        loadComponent: async () =>
-          (await import('@marketplace/fleet/routes/feature-route')).RoutePage,
-      },
-      {
-        path: 'plan-a-route',
-        title: 'Plan a route',
-        resolve: { page: pageLayout('fleet/routes/plan-a-route') },
-        loadComponent: async () =>
-          (await import('@marketplace/fleet/routes/feature-plan-a-route'))
-            .PlanARoutePage,
-      },
-    ],
+    domain: 'fleet/routes',
+    access: 'permission',
+    store: RoutesStore,
+    views: ROUTE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'routes',
+      title: 'Routes',
+      intro: 'Every round, with its driver, vehicle and stops.',
+    },
+    {
+      page: 'detail',
+      name: 'route',
+      title: 'Route',
+    },
+    {
+      page: 'create',
+      name: 'plan-a-route',
+      title: 'Plan a route',
+      intro: 'A short name helps everybody find it.',
+      submit: 'Plan the round',
+      done: 'Planned. The driver sees it on their phone.',
+    },
+  ],
+);

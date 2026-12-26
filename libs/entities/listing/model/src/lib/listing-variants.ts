@@ -100,6 +100,34 @@ export function asVariant(
   };
 }
 
+/**
+ * How many there are after somebody took some, or with a number below zero after
+ * they came back. A listing with versions has as many as all of them together.
+ */
+export function afterTaking(
+  {
+    attributes,
+    price,
+    quantity,
+  }: Pick<Listing, 'attributes' | 'price' | 'quantity'>,
+  taken: number,
+  variant?: string,
+): Pick<Listing, 'quantity'> & Partial<Pick<Listing, 'attributes'>> {
+  const variants = listingVariants({ attributes, price });
+  const at = variants.findIndex(({ id }) => id === variant);
+  if (at < 0) return { quantity: Math.max(0, quantity - taken) };
+  const left = variants.map((one, index) =>
+    index === at ? Math.max(0, one.left - taken) : one.left,
+  );
+  const rows = rowsIn(attributes['variants']).map(([told, , ...rest], index) =>
+    [told, left[index], ...rest].join(' | '),
+  );
+  return {
+    quantity: left.reduce((sum, one) => sum + one, 0),
+    attributes: { ...attributes, variants: rows },
+  };
+}
+
 /** From its picture up to the one another version starts with. */
 function picturesOf(listing: Listing, image: number) {
   const starts = listingVariants(listing).map((one) => one.image ?? 0);

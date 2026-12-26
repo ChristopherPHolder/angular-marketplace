@@ -1,20 +1,20 @@
+import { Effect } from 'effect';
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-import type { VenueEventSource } from '@marketplace/entities/venue-event/contract';
 import {
+  activeHolds,
+  isPlaceTaken,
   PlaceBooking,
+  placesTaken,
+  VENUE_EVENT_KIND,
   VenueEvent,
   VenueEventDraft,
-  activeHolds,
-  canVenueEventBecome,
-  isPlaceTaken,
-  placesTaken,
-  selectVenueEvents,
   venueEventProblem,
-  venueEventTitle,
 } from '@marketplace/entities/venue-event/model';
 import {
   DemoConnection,
   demoSource,
+  rightNow,
 } from '@marketplace/sources/demo/connection';
 import { groupBy } from '@marketplace/toolkit/collections';
 import {
@@ -39,7 +39,7 @@ interface Sale extends PlaceBooking {
 export function createDemoVenueEventSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): VenueEventSource {
+): DataSource<VenueEvent, VenueEventDraft> {
   const demo = connection.market(market);
 
   const planOf = (venueId: string): HallPlan =>
@@ -47,11 +47,11 @@ export function createDemoVenueEventSource(
     demo.world.venues.venues.find(({ id }) => id === venueId)?.plan ??
     EMPTY_HALL;
   /** Those that count right now. One that has ended holds nothing. */
-  const placesHeld = (event: VenueEvent) =>
+  const placesHeld = (event: VenueEvent, now: Date) =>
     new Set(
       placesBehind(
         planOf(event.venueId),
-        activeHolds(event, demo.now()).flatMap(({ places }) => places),
+        activeHolds(event, now).flatMap(({ places }) => places),
       ),
     );
   const salesByEvent = () => {
@@ -59,8 +59,11 @@ export function createDemoVenueEventSource(
       demo.opened<Sale>('ticket')?.all() ?? demo.world.venues.tickets;
     return groupBy(sales, ({ eventId }) => eventId);
   };
-  const count = (event: VenueEvent, sales: readonly Sale[]): VenueEvent => {
-    const now = demo.now();
+  const count = (
+    event: VenueEvent,
+    sales: readonly Sale[],
+    now: Date,
+  ): VenueEvent => {
     const counted = sales.filter(
       (sale) => sale.status !== 'reserved' && isPlaceTaken(sale, now),
     );
@@ -87,52 +90,53 @@ export function createDemoVenueEventSource(
       ? demo.nameOf('user', item.managerId)
       : undefined,
   });
-  const table = demo.table<VenueEvent>(
-    'venue-event',
-    venueEventTitle,
-    (start) => makeVenueEvents(start).map(settle),
-  );
+  const table = demo.tableOf(VENUE_EVENT_KIND, makeVenueEvents, settle);
   const source = demoSource<VenueEvent, VenueEventDraft, VenueEventRecord>({
-    label: 'event',
+    kind: VENUE_EVENT_KIND,
     table,
     // Counted before anything is sorted, so that the fullest one can come first.
-    select: (events, request) => {
+    select: (events, request, now) => {
       const sales = salesByEvent();
-      return selectVenueEvents(
-        events.map((event) => count(event, sales.get(event.id) ?? [])),
+      const time = new Date(now);
+      return VENUE_EVENT_KIND.select(
+        events.map((event) => count(event, sales.get(event.id) ?? [], time)),
         request,
       );
     },
     begin: (draft, id) => ({ status: 'draft', ...draft, id }),
     settle,
-    canBecome: canVenueEventBecome,
-    problem: (after, before) => {
+    problem: (after, before, now) => {
+      const time = new Date(now);
       const sales = salesByEvent().get(after.id) ?? [];
-      const taken = sales.filter((sale) => isPlaceTaken(sale, demo.now()));
+      const taken = sales.filter((sale) => isPlaceTaken(sale, time));
       if (before && before.venueId !== after.venueId && taken.length)
         return 'There are tickets for the other hall';
       // Somebody may have been quicker, or has it in their basket.
-      const held = placesHeld(after);
+      const held = placesHeld(after, time);
       if (before && after.holds !== before.holds) {
-        for (const place of placesHeld(before)) held.delete(place);
+        for (const place of placesHeld(before, time)) held.delete(place);
         if (taken.some(({ placeId }) => held.has(placeId)))
           return 'One of these places is sold or in somebody’s basket';
       }
       return venueEventProblem(after);
     },
   });
+  const countAll = (events: readonly VenueEvent[]) =>
+    Effect.map(rightNow, (now) => {
+      const sales = salesByEvent();
+      const time = new Date(now);
+      return events.map((event) =>
+        count(event, sales.get(event.id) ?? [], time),
+      );
+    });
   const countOne = (event: VenueEvent) =>
-    count(event, salesByEvent().get(event.id) ?? []);
+    Effect.map(countAll([event]), ([counted]) => counted);
 
   return {
     ...source,
-    find: async (ids) => {
-      const sales = salesByEvent();
-      return (await source.find(ids)).map((event) =>
-        count(event, sales.get(event.id) ?? []),
-      );
-    },
-    create: async (draft) => countOne(await source.create(draft)),
-    change: async (id, changes) => countOne(await source.change(id, changes)),
+    find: (ids) => Effect.flatMap(source.find(ids), countAll),
+    create: (draft) => Effect.flatMap(source.create(draft), countOne),
+    change: (id, changes) =>
+      Effect.flatMap(source.change(id, changes), countOne),
   };
 }

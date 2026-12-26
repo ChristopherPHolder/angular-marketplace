@@ -45,15 +45,11 @@ export function provideShowcasesFakes(
     provideCategoryRepositoryFake(),
     provideSellerRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(ListingRepositoryFake).setListings(
-        seed.listings ?? listingMother.list(5),
-      );
-      inject(CategoryRepositoryFake).setCategories(
+      inject(ListingRepositoryFake).set(seed.listings ?? listingMother.list(5));
+      inject(CategoryRepositoryFake).set(
         seed.categories ?? categoryMother.list(5),
       );
-      inject(SellerRepositoryFake).setSellers(
-        seed.sellers ?? sellerMother.list(5),
-      );
+      inject(SellerRepositoryFake).set(seed.sellers ?? sellerMother.list(5));
     }),
   ]);
 }

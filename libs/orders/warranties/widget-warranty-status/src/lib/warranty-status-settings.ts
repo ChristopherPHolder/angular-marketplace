@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readWarrantyStatusOptions } from './warranty-status-options';
 
 /** What the studio asks about “Warranty status”. */
-export const warrantystatusSettings = widgetSettings(
+export const warrantyStatusSettings = widgetSettings(
   readWarrantyStatusOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

@@ -79,9 +79,9 @@ export function provideModerationFakes({
     provideAbuseReportRepositoryFake(),
     provideSellerRepositoryFake(),
     provideEnvironmentInitializer(() => {
-      inject(ListingRepositoryFake).setListings(listings);
-      inject(AbuseReportRepositoryFake).setAbuseReports(reports);
-      inject(SellerRepositoryFake).setSellers(
+      inject(ListingRepositoryFake).set(listings);
+      inject(AbuseReportRepositoryFake).set(reports);
+      inject(SellerRepositoryFake).set(
         [...new Set(listings.map(({ sellerId }) => sellerId))].map((id) =>
           sellerMother.build({ id }),
         ),

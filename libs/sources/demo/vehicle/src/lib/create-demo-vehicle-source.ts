@@ -1,41 +1,32 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Vehicle,
+  VEHICLE_KIND,
+  VehicleDraft,
+  vehicleProblem,
+} from '@marketplace/entities/vehicle/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { VehicleSource } from '@marketplace/entities/vehicle/contract';
-import {
-  Vehicle,
-  VehicleDraft,
-  canVehicleBecome,
-  vehicleTitle,
-  selectVehicles,
-  vehicleProblem,
-} from '@marketplace/entities/vehicle/model';
-
 import { makeVehicles } from './make-vehicles';
 
 /** Vehicles that live in memory. What people change stays until the server stops. */
 export function createDemoVehicleSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): VehicleSource {
+): DataSource<Vehicle, VehicleDraft> {
   const demo = connection.market(market);
 
   const settle = (item: Vehicle): Vehicle => item;
-  const table = demo.table<Vehicle>('vehicle', vehicleTitle, (start, chance) =>
-    makeVehicles(start, chance).map(settle),
-  );
+  const table = demo.tableOf(VEHICLE_KIND, makeVehicles, settle);
 
   return demoSource<Vehicle, VehicleDraft, Vehicle>({
-    label: 'vehicle',
+    kind: VEHICLE_KIND,
     table,
-    select: selectVehicles,
     begin: (draft, id) => ({ status: 'ready', ...draft, id }),
     settle,
-
-    canBecome: canVehicleBecome,
     problem: (after) => vehicleProblem(after),
   });
 }

@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindCard } from '@marketplace/core/kinds/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Modules } from '@marketplace/core/modules/util';
@@ -13,7 +14,7 @@ import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { OrderCard } from '@marketplace/entities/order/ui';
+import { ORDER_VIEWS } from '@marketplace/entities/order/ui';
 import { OverviewStore } from '@marketplace/orders/overview/data-access';
 import { WaitingList } from '@marketplace/orders/overview/ui';
 import {
@@ -65,10 +66,10 @@ const LINKS: readonly (PageLink & { readonly module: string })[] = [
     Button,
     EmptyState,
     ErrorMessage,
+    KindCard,
     Link,
     LoadingState,
     MarketLink,
-    OrderCard,
     PageHeading,
     PageLayout,
     PageLinks,
@@ -99,7 +100,9 @@ const LINKS: readonly (PageLink & { readonly module: string })[] = [
   `,
 })
 export class MyPurchasesPage {
+  protected readonly orderViews = ORDER_VIEWS;
   private readonly store = inject(OverviewStore);
+  private readonly modules = inject(Modules);
 
   protected readonly orders = this.store.list(() => ({
     sort: '-placedAt',
@@ -108,6 +111,16 @@ export class MyPurchasesPage {
   private readonly claims = this.store.claims(() => ({
     filters: { status: 'waiting-for-buyer' },
   }));
+  /** Nobody asks for bids where there are no auctions. */
+  private readonly wonBids = this.store.bids(() =>
+    this.modules.isOn('purchase/auctions')
+      ? { filters: { status: 'won' } }
+      : undefined,
+  );
+  private readonly wonLots = this.store.listings.some(() => {
+    const won = this.wonBids.hasValue() ? this.wonBids.value()?.items : [];
+    return won?.length ? won.map(({ listingId }) => listingId) : undefined;
+  });
   private readonly shipments = this.store.shipments(() => ({
     filters: { status: 'sent,delayed,out-for-delivery' },
     pageSize: 50,
@@ -115,10 +128,12 @@ export class MyPurchasesPage {
 
   /** Without the claims or the parcels, the rest still helps. */
   protected readonly tasks = computed(() =>
-    waitingForYou(
-      this.orders.hasValue() ? this.orders.value().items : [],
-      this.claims.hasValue() ? this.claims.value().items : [],
-    ),
+    waitingForYou({
+      orders: this.orders.hasValue() ? this.orders.value().items : [],
+      claims: this.claims.hasValue() ? this.claims.value().items : [],
+      bids: this.wonBids.hasValue() ? this.wonBids.value()?.items : [],
+      lots: this.wonLots.hasValue() ? this.wonLots.value() : [],
+    }),
   );
   protected readonly parcels = computed(() =>
     this.shipments.hasValue() ? this.shipments.value().items : [],
@@ -129,7 +144,6 @@ export class MyPurchasesPage {
   protected readonly latest = computed(() =>
     this.orders.hasValue() ? this.orders.value().items.slice(0, LATEST) : [],
   );
-  private readonly modules = inject(Modules);
   protected readonly links = computed(() =>
     LINKS.filter(({ module }) => this.modules.isOn(module)),
   );

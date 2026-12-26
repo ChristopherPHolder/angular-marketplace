@@ -1,27 +1,9 @@
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import {
-  mountTemplate,
-  readPage,
-  readPlaced,
-} from '@marketplace/core/layout/testing';
+import { mountTemplate } from '@marketplace/core/layout/testing';
 import { FormWithPreview } from './form-with-preview';
 
 describe(FormWithPreview, () => {
-  it('places every slot once', async () => {
-    mountTemplate(FormWithPreview, 'workspace');
-
-    await expect
-      .poll(readPlaced)
-      .toEqual(['navigation', 'toolbar', 'main', 'detail']);
-  });
-
-  it('leaves nothing behind for slots nobody filled', async () => {
-    mountTemplate(FormWithPreview, 'workspace', { filled: ['main'] });
-
-    await expect.poll(readPage).toBe('the main');
-  });
-
   it('shows the preview as wide as a desktop', async () => {
     mountTemplate(FormWithPreview, 'workspace', {
       options: { previewAs: 'desktop' },

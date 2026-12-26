@@ -1,15 +1,14 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!rows().length) {
-    <ds-empty-state
-      [heading]="'No expert has looked at it' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="listing"
+  [heading]="label ? '' : options.title"
+  [isMissing]="!listingId"
+  [isEmpty]="!rows().length"
+  empty="No expert has looked at it"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="table"
+>
+  <ng-template>
     <ds-table-container [label]="options.title | text">
       <table dsTable stacked>
         <thead>
@@ -32,12 +31,5 @@
         </tbody>
       </table>
     </ds-table-container>
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="table" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

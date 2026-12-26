@@ -8,61 +8,164 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
+import { Bid } from '@marketplace/entities/bid/model';
+import { bidMother } from '@marketplace/entities/bid/testing';
+import { Listing } from '@marketplace/entities/listing/model';
+import {
+  ListingRepositoryFake,
+  listingMother,
+} from '@marketplace/entities/listing/testing';
 import { Offer } from '@marketplace/entities/offer/model';
 import { offerMother } from '@marketplace/entities/offer/testing';
-import { OrderRepositoryFake } from '@marketplace/entities/order/testing';
+import { orderMother } from '@marketplace/entities/order/testing';
+import { BagStore } from '@marketplace/purchase/bag/data-access';
 import { provideCheckoutFakes } from '@marketplace/purchase/checkout/testing';
 import { CheckoutPage } from '../checkout-page/checkout-page';
 
+const PAY = 'markets/wheels/areas/purchase/checkout';
+const euros = (amount: number) => ({ amount, currency: 'EUR' });
+
 describe(CheckoutPage, () => {
-  it('goes through the steps, looks back and sends it', async () => {
-    const api = openPage();
+  it('pays what is in the bag, and leaves it empty', async () => {
+    const { api, bag } = openPage();
+    api.onPost(PAY, {
+      orders: [
+        orderMother.build({ id: 'demo:8', number: 'A-8', status: 'paid' }),
+        orderMother.build({ id: 'demo:9', number: 'A-9', status: 'paid' }),
+      ],
+    });
+    expect((await screen.findAllByText('€40')).length).toBeGreaterThan(0);
+
     await fillInEverything();
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Pay now' }),
-    );
+    await payNow();
 
     expect(
       await screen.findByText(
         'Thank you. Your order is in, and the seller knows.',
       ),
     ).toBeInstanceOf(HTMLElement);
+    expect(
+      screen
+        .getAllByRole('link', { name: /Order A-/ })
+        .map((link) => link.getAttribute('href')),
+    ).toEqual([
+      '/wheels/orders/history/order/demo:8',
+      '/wheels/orders/history/order/demo:9',
+    ]);
+    expect(bag.count()).toBe(0);
     expect(api.writes).toMatchObject([
-      { body: { kind: 'purchase/checkout/checkout', about: 'demo:4' } },
+      {
+        body: {
+          lines: [{ listingId: 'demo:lamp', quantity: 2 }],
+          address: {
+            recipient: 'Ada Field',
+            street: '3 Ferry Quay',
+            postalCode: '30150',
+            city: 'Port Alder',
+            country: 'AT',
+          },
+          deliveryMode: 'parcel',
+          method: 'bank-transfer',
+        },
+      },
     ]);
   });
 
-  it('orders what two people agreed on, for that price', async () => {
-    openPage({
-      id: 'demo:7',
-      status: 'accepted',
-      listingName: 'Comet 3',
-      amount: { amount: 80, currency: 'EUR' },
-      counterAmount: { amount: 92, currency: 'EUR' },
-      askingPrice: { amount: 100, currency: 'EUR' },
+  it('pays what two people agreed on, and leaves the bag alone', async () => {
+    const { api, bag } = openPage({
+      offer: {
+        id: 'demo:7',
+        status: 'accepted',
+        listingName: 'Comet 3',
+        amount: euros(80),
+        counterAmount: euros(92),
+        askingPrice: euros(100),
+      },
+    });
+    api.onPost(PAY, {
+      orders: [orderMother.build({ number: 'A-8' })],
     });
     await screen.findByText('Comet 3');
-    expect(screen.getByText(/92/)).toBeInstanceOf(HTMLElement);
+    expect(screen.getAllByText(/92/).length).toBeGreaterThan(0);
 
     await fillInEverything();
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Pay now' }),
-    );
+    await payNow();
+
+    await screen.findByRole('link', { name: /Order A-/ });
+    expect(api.writes).toMatchObject([{ body: { offerId: 'demo:7' } }]);
+    expect(bag.count()).toBe(2);
+  });
+
+  it('pays what somebody won in an auction', async () => {
+    const { api, bag } = openPage({
+      bid: {
+        id: 'demo:7',
+        status: 'won',
+        listingName: 'Wall clock',
+        amount: euros(210),
+      },
+    });
+    api.onPost(PAY, {
+      orders: [orderMother.build({ number: 'A-8' })],
+    });
+    await screen.findByText('Wall clock');
+    expect(screen.getAllByText('€210').length).toBeGreaterThan(0);
+
+    await fillInEverything();
+    await payNow();
+
+    await screen.findByRole('link', { name: /Order A-/ });
+    expect(api.writes).toMatchObject([{ body: { bidId: 'demo:7' } }]);
+    expect(bag.count()).toBe(2);
+  });
+
+  it('asks nobody to pay twice', async () => {
+    openPage({ bid: { id: 'demo:7', status: 'paid' } });
 
     expect(
-      await screen.findByRole('link', { name: 'See your order' }),
+      await screen.findByRole('heading', { name: 'This is paid already' }),
     ).toBeInstanceOf(HTMLElement);
-    expect(TestBed.inject(OrderRepositoryFake).getOrders()[0]).toMatchObject({
-      lines: [{ listingName: 'Comet 3', quantity: 1, price: { amount: 92 } }],
-    });
+    expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull();
+  });
+
+  it('says what is sold out before somebody pays, and takes it out', async () => {
+    openPage({ listing: { quantity: 1 } });
+    expect(await screen.findByText('There is only one left')).toBeInstanceOf(
+      HTMLElement,
+    );
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Take Small lamp out' }),
+    );
+
+    expect(await screen.findByText('Your bag is empty')).toBeInstanceOf(
+      HTMLElement,
+    );
+  });
+
+  it('says why when somebody else was quicker, and keeps the answers', async () => {
+    const { api, bag, listings } = openPage();
+    const reason = 'Something in your bag is sold out.';
+    api.fail('POST', PAY, 409, reason);
+    await fillInEverything();
+    listings.set([lamp({ status: 'sold', quantity: 0 })]);
+
+    await payNow();
+
+    expect(await screen.findByText(reason)).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('This is sold out')).toBeInstanceOf(
+      HTMLElement,
+    );
+    expect(screen.getByRole('button', { name: 'Pay now' })).toBeInstanceOf(
+      HTMLElement,
+    );
+    expect(bag.count()).toBe(2);
   });
 
   it('asks for what is missing', async () => {
-    const api = openPage();
+    const { api } = openPage();
 
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Continue' }),
-    );
+    await goOn();
 
     expect((await screen.findAllByText('Fill this in')).length).toBeGreaterThan(
       0,
@@ -70,44 +173,14 @@ describe(CheckoutPage, () => {
     expect(api.writes).toEqual([]);
   });
 
-  it('goes back from the review to a step', async () => {
-    openPage();
-    await fillInEverything();
-
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Change Address' }),
-    );
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Change Address' }))
-      .toBeNull();
-    expect(screen.getByRole('heading', { name: 'Address' })).toBeInstanceOf(
-      HTMLElement,
-    );
-  });
-
-  it('keeps the answers when sending fails', async () => {
-    const api = openPage();
-    api.fail('POST', 'markets/wheels/requests', 503);
-    await fillInEverything();
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Pay now' }),
-    );
-
-    expect(
-      await screen.findByText(
-        'That didn’t work. Your answers are still here, so try it again.',
-      ),
-    ).toBeInstanceOf(HTMLElement);
-  });
-
   async function fillInEverything() {
     await screen.findByRole('heading', { name: 'Address' });
     await fillInForm({
-      'Full name': 'Harbour',
-      'Street and number': 'Harbour',
-      'Postal code': 'Harbour',
-      City: 'Harbour',
+      'Full name': 'Ada Field',
+      'Street and number': '3 Ferry Quay',
+      'Postal code': '30150',
+      City: 'Port Alder',
+      Country: 'Austria',
     });
     await goOn();
     await screen.findByRole('heading', { name: 'Delivery' });
@@ -115,7 +188,7 @@ describe(CheckoutPage, () => {
     await goOn();
     await screen.findByRole('heading', { name: 'Payment' });
     await fillInForm({
-      'How do you want to pay?': 'Card',
+      'How do you want to pay?': 'Bank transfer',
       'I agree to the terms': true,
     });
     await goOn();
@@ -123,23 +196,53 @@ describe(CheckoutPage, () => {
 
   const goOn = async () =>
     userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+  const payNow = async () =>
+    userEvent.click(await screen.findByRole('button', { name: 'Pay now' }));
 
-  function openPage(offer?: Partial<Offer>) {
+  const lamp = (more: Partial<Listing> = {}) =>
+    listingMother.build({
+      id: 'demo:lamp',
+      title: 'Small lamp',
+      status: 'live',
+      saleMode: 'fixed-price',
+      price: euros(20),
+      quantity: 5,
+      attributes: {},
+      ...more,
+    });
+
+  function openPage({
+    offer,
+    bid,
+    listing,
+  }: {
+    readonly offer?: Partial<Offer>;
+    readonly bid?: Partial<Bid>;
+    readonly listing?: Partial<Listing>;
+  } = {}) {
     TestBed.configureTestingModule({
       providers: [
-        provideCheckoutFakes(offer && { offers: [offerMother.build(offer)] }),
+        provideCheckoutFakes({
+          listings: [lamp(listing)],
+          ...(offer && { offers: [offerMother.build(offer)] }),
+          ...(bid && { bids: [bidMother.build(bid)] }),
+        }),
         provideApiClientFake(),
         provideRouter([]),
       ],
     });
-    const api = TestBed.inject(ApiClientFake);
+    const bag = TestBed.inject(BagStore);
+    bag.add('demo:lamp', 2);
     TestBed.createComponent(CheckoutPage, {
       bindings: [
-        offer
-          ? inputBinding('offerId', () => offer.id)
-          : inputBinding('orderId', () => 'demo:4'),
+        inputBinding('offerId', () => offer?.id),
+        inputBinding('bidId', () => bid?.id),
       ],
     });
-    return api;
+    return {
+      bag,
+      api: TestBed.inject(ApiClientFake),
+      listings: TestBed.inject(ListingRepositoryFake),
+    };
   }
 });

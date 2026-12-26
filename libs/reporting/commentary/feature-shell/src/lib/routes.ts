@@ -1,80 +1,92 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CommentaryStore } from '@marketplace/reporting/commentary/data-access';
+import { REPORT_VIEWS } from '@marketplace/entities/report/ui';
 
-/**
- * What people say about the figures.
- * Only for people with `reporting.commentary.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What people say about the figures. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('reporting/commentary'),
-      permissionGuard('reporting.commentary.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Report notes',
-        resolve: { page: pageLayout('reporting/commentary/report-notes') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/commentary/feature-report-notes'
-            )
-          ).ReportNotesPage,
-      },
-      {
-        path: 'report-note/:id',
-        title: 'Report note',
-        resolve: { page: pageLayout('reporting/commentary/report-note') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/commentary/feature-report-note'
-            )
-          ).ReportNotePage,
-      },
-      {
-        path: 'annotate-a-report',
-        title: 'Annotate a report',
-        resolve: { page: pageLayout('reporting/commentary/annotate-a-report') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/commentary/feature-annotate-a-report'
-            )
-          ).AnnotateAReportPage,
-      },
-      {
-        path: 'discussion-activity',
-        title: 'Discussion activity',
-        resolve: {
-          page: pageLayout('reporting/commentary/discussion-activity'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/commentary/feature-discussion-activity'
-            )
-          ).DiscussionActivityPage,
-      },
-      {
-        path: 'ask-about-a-figure',
-        title: 'Ask about a figure',
-        resolve: {
-          page: pageLayout('reporting/commentary/ask-about-a-figure'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/commentary/feature-ask-about-a-figure'
-            )
-          ).AskAboutAFigurePage,
-      },
-    ],
+    domain: 'reporting/commentary',
+    access: 'permission',
+    store: CommentaryStore,
+    views: REPORT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'report-notes',
+      title: 'Report notes',
+      intro: 'Reports with notes on them.',
+    },
+    {
+      page: 'detail',
+      name: 'report-note',
+      title: 'Report note',
+    },
+    {
+      page: 'ask',
+      name: 'annotate-a-report',
+      title: 'Annotate a report',
+      intro: 'Explain a spike before someone asks.',
+      submit: 'Add the note',
+      done: 'Your note is attached.',
+      steps: [
+        {
+          name: 'Note',
+          schema: {
+            fields: [
+              {
+                name: 'reportName',
+                label: 'Report name',
+                type: 'text',
+                required: true,
+              },
+              { name: 'dateRefers', label: 'Date it refers to', type: 'date' },
+              {
+                name: 'note',
+                label: 'Your note',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'discussion-activity',
+      title: 'Discussion activity',
+      intro: 'Where questions come up most.',
+    },
+    {
+      page: 'ask',
+      name: 'ask-about-a-figure',
+      title: 'Ask about a figure',
+      intro: 'Ask next to the number, not in a side channel.',
+      submit: 'Ask',
+      done: 'The owner of the figure is told of your question.',
+      steps: [
+        {
+          name: 'Question',
+          schema: {
+            fields: [
+              {
+                name: 'reportName',
+                label: 'Report name',
+                type: 'text',
+                required: true,
+              },
+              { name: 'figure', label: 'Figure', type: 'text', required: true },
+              {
+                name: 'wantKnow',
+                label: 'What you want to know',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -52,9 +52,22 @@ export const learnwright: MarketDefinition = {
       'purchase/subscriptions',
       'purchase/gift-cards',
     ],
+    // Nothing is sent, so nobody asks for a street.
+    selling: {
+      checkout: {
+        steps: [
+          { name: 'You', asks: [{ name: 'fullName' }] },
+          {
+            name: 'Payment',
+            asks: [{ name: 'wantPay' }, { name: 'iAgreeTerms' }],
+          },
+        ],
+      },
+    },
     catalog: {
       course: {
         label: 'Course',
+        endless: true,
         attributes: [
           attribute('subject', 'Subject', 'single-choice', {
             options: [

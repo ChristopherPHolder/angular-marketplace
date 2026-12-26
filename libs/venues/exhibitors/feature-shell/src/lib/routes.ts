@@ -1,45 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ExhibitorsStore } from '@marketplace/venues/exhibitors/data-access';
+import { COMPANY_VIEWS } from '@marketplace/entities/company/ui';
 
-/**
- * Companies with a stand.
- * Only for people with `venues.exhibitors.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Companies with a stand. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('venues/exhibitors'),
-      permissionGuard('venues.exhibitors.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Exhibitors',
-        resolve: { page: pageLayout('venues/exhibitors/exhibitors') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/exhibitors/feature-exhibitors'))
-            .ExhibitorsPage,
-      },
-      {
-        path: 'exhibitor/:id',
-        title: 'Exhibitor',
-        resolve: { page: pageLayout('venues/exhibitors/exhibitor') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/exhibitors/feature-exhibitor'))
-            .ExhibitorPage,
-      },
-      {
-        path: 'stand-planner/:id',
-        title: 'Stand planner',
-        resolve: { page: pageLayout('venues/exhibitors/stand-planner') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/exhibitors/feature-stand-planner'))
-            .StandPlannerPage,
-      },
-    ],
+    domain: 'venues/exhibitors',
+    access: 'permission',
+    store: ExhibitorsStore,
+    views: COMPANY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'exhibitors',
+      title: 'Exhibitors',
+      intro: 'Who has a stand, what they ordered, and what they still owe.',
+    },
+    {
+      page: 'detail',
+      name: 'exhibitor',
+      title: 'Exhibitor',
+    },
+    {
+      page: 'change',
+      name: 'stand-planner',
+      title: 'Stand planner',
+      intro: 'Put stands on the floor and give them to companies.',
+      submit: 'Save',
+      done: 'The floor plan is saved.',
+    },
+  ],
+);

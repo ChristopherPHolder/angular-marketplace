@@ -14,7 +14,7 @@ import {
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
-import { Listing, listingTitle } from '@marketplace/entities/listing/model';
+import { Listing } from '@marketplace/entities/listing/model';
 import { shareTargets } from '@marketplace/interactions/sharing';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
 import { WayBackOptions, readWayBackOptions } from '../way-back-options';
@@ -45,12 +45,12 @@ export class WayBackWidget {
     ];
     const listing = this.listing.hasValue() ? this.listing.value() : undefined;
     return listing
-      ? [...start, ...this.stepsTo(listing), { label: listingTitle(listing) }]
+      ? [...start, ...this.stepsTo(listing), { label: listing.title }]
       : start;
   });
   protected readonly targets = computed(() => {
     const listing = this.listing.hasValue() ? this.listing.value() : undefined;
-    const title = listing ? listingTitle(listing) : '';
+    const title = listing?.title ?? '';
     const all = shareTargets({ title, url: this.document.location.href });
     return this.options.share.flatMap((name) =>
       all

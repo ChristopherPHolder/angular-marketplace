@@ -1,28 +1,31 @@
-@if (categories.hasValue()) {
-  @if (!categories.value().items.length) {
-    <ds-empty-state
-      [heading]="'It is quiet at the moment' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="categories"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="categories.hasValue() && !categories.value().items.length"
+  empty="It is quiet at the moment"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the categories"
+  like="tile"
+  [count]="4"
+>
+  <ng-template>
     @switch (design) {
       @case ('carousel') {
         <core-arrangement like="carousel" [label]="options.title | text">
-          <entity-category-card
+          <core-kind-card
+            [views]="categoryViews"
             *coreEach="let category of shown()"
-            [category]="category"
+            [one]="category"
             [link]="'discovery/categories/category/' + category.id"
           />
         </core-arrangement>
       }
       @default {
         <core-arrangement like="rows" [label]="options.title | text">
-          <entity-category-row
+          <core-kind-row
+            [kind]="categoryKind"
             *coreEach="let category of shown()"
-            [category]="category"
+            [one]="category"
             [link]="'discovery/categories/category/' + category.id"
           />
         </core-arrangement>
@@ -31,12 +34,5 @@
     <a dsLink look="standalone" coreMarketLink="discovery/trends/trends">{{
       'All trends' | text
     }}</a>
-  }
-} @else if (categories.error()) {
-  <core-error-message
-    message="We couldn’t load the categories"
-    (retry)="categories.reload()"
-  />
-} @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

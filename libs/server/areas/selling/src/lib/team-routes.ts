@@ -1,284 +1,258 @@
-import { FastifyInstance, FastifyRequest } from 'fastify';
+import { Effect, Layer, Schema } from 'effect';
 import {
-  CompanyInvitation,
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import {
   CompanyMember,
   CompanyRole,
   CompanyTeam,
 } from '@marketplace/core/session/util';
-import { HttpError, anyObject, nothing } from '@marketplace/server/http';
+import {
+  Conflict,
+  NotFound,
+  NotPossible,
+  answerOf,
+  refusals,
+  textUpTo,
+} from '@marketplace/server/http';
 import {
   AreaMarket,
-  AreaPluginOptions,
-  TeamSource,
+  CurrentAreaMarket,
+  InAreaMarket,
+  areaPath,
+  inMarket,
 } from '@marketplace/server/plugins';
 import {
-  requirePermission,
-  requireSignedIn,
+  Access,
+  CurrentVisitor,
+  FromVisitor,
+  onlyWith,
+  signedIn,
 } from '@marketplace/server/session';
+import {
+  checkMayChange,
+  checkMayEdit,
+  checkMayGive,
+  checkName,
+  memberOf,
+  roleOf,
+  withRole,
+} from './team-rules';
 
 const MOST_MEMBERS = 200;
 const MOST_ROLES = 20;
 
-const id = { type: 'string', maxLength: 200 } as const;
-const words = { type: 'string', minLength: 1, maxLength: 80 } as const;
-const bodyOf = (properties: Readonly<Record<string, object>>) => ({
-  type: 'object',
-  required: Object.keys(properties),
-  properties,
-  additionalProperties: false,
+const id = textUpTo(200);
+const words = textUpTo(80, 1);
+const email = textUpTo(254).check(
+  Schema.isPattern(
+    /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i,
+  ),
+);
+const RoleBody = Schema.Struct({
+  name: words,
+  permissions: Schema.Array(id).check(Schema.isMaxLength(200)),
 });
 
-interface Shop {
-  readonly market: AreaMarket;
-  readonly shopId: string;
-  readonly teams: TeamSource;
-  readonly team: CompanyTeam;
-}
+const one = { ...inMarket, id: Schema.String };
+const member = answerOf<CompanyMember>();
+const role = answerOf<CompanyRole>();
 
-/**
- * `/team`: who works in the shop of whoever asks, and what they may do there.
- * Nobody gives more than they have, and nobody changes what they do themselves.
- */
-export function teamRoutes(
-  app: FastifyInstance,
-  { marketOf }: Pick<AreaPluginOptions, 'marketOf'>,
-): void {
-  const onRequest = {
-    look: async ({ visitor }: FastifyRequest) =>
-      requirePermission(visitor, 'selling.team.view'),
-    change: async ({ visitor }: FastifyRequest) =>
-      requirePermission(visitor, 'selling.team.manage'),
-  };
+const TeamApi = HttpApi.make('team').add(
+  HttpApiGroup.make('team')
+    .add(
+      HttpApiEndpoint.post('invite', '/members', {
+        params: inMarket,
+        payload: Schema.Struct({ name: words, email, roleId: id }),
+        success: member.pipe(HttpApiSchema.status(201)),
+        error: refusals,
+      }),
+      HttpApiEndpoint.put('giveRole', '/members/:id', {
+        params: one,
+        payload: Schema.Struct({ roleId: id }),
+        success: member,
+        error: refusals,
+      }),
+      HttpApiEndpoint.delete('removeMember', '/members/:id', {
+        params: one,
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }),
+      HttpApiEndpoint.post('addRole', '/roles', {
+        params: inMarket,
+        payload: RoleBody,
+        success: role.pipe(HttpApiSchema.status(201)),
+        error: refusals,
+      }),
+      HttpApiEndpoint.put('changeRole', '/roles/:id', {
+        params: one,
+        payload: RoleBody,
+        success: role,
+        error: refusals,
+      }),
+      HttpApiEndpoint.delete('removeRole', '/roles/:id', {
+        params: one,
+        success: HttpApiSchema.NoContent,
+        error: refusals,
+      }),
+    )
+    .annotateEndpoints(Access, onlyWith('selling.team.manage'))
+    .add(
+      HttpApiEndpoint.get('look', '/', {
+        params: inMarket,
+        success: answerOf<CompanyTeam>(),
+        error: refusals,
+      }).annotate(Access, onlyWith('selling.team.view')),
+    )
+    .prefix(`${areaPath('selling')}/team`)
+    .middleware(InAreaMarket)
+    .middleware(FromVisitor),
+);
 
-  async function shopOf(request: FastifyRequest): Promise<Shop> {
-    const market = marketOf(request);
-    const { sellerId: shopId } = request.visitor;
-    const { teams } = market.people.companies ?? {};
-    if (!teams) throw new HttpError(405, 'Somebody else keeps the teams here');
-    const team = shopId ? await teams.find(shopId) : undefined;
-    if (!shopId || !team) throw new HttpError(404, 'You act for no shop');
-    return { market, shopId, teams, team };
-  }
-
-  app.get(
-    '/team',
-    { onRequest: onRequest.look, schema: { response: { 200: anyObject } } },
-    async (request) => (await shopOf(request)).team,
-  );
-
-  app.post<{ Body: CompanyInvitation }>(
-    '/team/members',
-    {
-      onRequest: onRequest.change,
-      schema: {
-        body: bodyOf({
-          name: words,
-          email: { type: 'string', format: 'email', maxLength: 254 },
-          roleId: id,
-        }),
-        response: { 201: anyObject },
-      },
-    },
-    async (request, reply) => {
-      const { market, shopId, teams, team } = await shopOf(request);
-      checkMayGive(request, roleOf(team, request.body.roleId));
-      const email = request.body.email.trim().toLowerCase();
-      if (team.members.some((one) => one.email === email)) {
-        throw new HttpError(409, 'They work here already');
-      }
-      if (team.members.length >= MOST_MEMBERS) {
-        throw new HttpError(409, 'There is no place for more people');
-      }
-      const member = await teams.invite(shopId, { ...request.body, email });
-      if (member.personId) {
-        const { user } = requireSignedIn(request.visitor);
-        await market.people.tell(member.personId, {
-          topic: 'team.invited',
-          text: '{name} asked you to work for {shop}. Choose it under “Who do you act for?”',
-          values: { name: user.name, shop: user.organization ?? '' },
+const handlers = HttpApiBuilder.group(TeamApi, 'team', (all) =>
+  all
+    .handle('look', () => Effect.map(ownShop, ({ team }) => team))
+    .handle(
+      'invite',
+      Effect.fnUntraced(function* ({ payload }) {
+        const { market, shopId, teams, team } = yield* ownShop;
+        yield* checkMayGive(yield* roleOf(team, payload.roleId));
+        const email = payload.email.trim().toLowerCase();
+        if (team.members.some((one) => one.email === email)) {
+          return yield* new Conflict({ message: 'They work here already' });
+        }
+        if (team.members.length >= MOST_MEMBERS) {
+          return yield* new Conflict({
+            message: 'There is no place for more people',
+          });
+        }
+        const member = yield* teams.invite(shopId, { ...payload, email });
+        if (member.personId) {
+          const { user } = yield* signedIn;
+          yield* market.people.tell(member.personId, {
+            topic: 'team.invited',
+            text: '{name} asked you to work for {shop}. Choose it under “Who do you act for?”',
+            values: { name: user.name, shop: user.organization ?? '' },
+          });
+        }
+        return member;
+      }),
+    )
+    .handle(
+      'giveRole',
+      Effect.fnUntraced(function* ({ params, payload: { roleId } }) {
+        const { market, shopId, teams, team } = yield* ownShop;
+        const member = yield* memberOf(team, params.id);
+        yield* checkMayChange(team, member);
+        yield* checkMayGive(yield* roleOf(team, roleId));
+        yield* teams.giveRole(shopId, member.id, roleId);
+        yield* signOut(market, shopId, [member]);
+        return { ...member, roleId };
+      }),
+    )
+    .handle(
+      'removeMember',
+      Effect.fnUntraced(function* ({ params }) {
+        const { market, shopId, teams, team } = yield* ownShop;
+        const member = yield* memberOf(team, params.id);
+        yield* checkMayChange(team, member);
+        yield* teams.remove(shopId, member.id);
+        yield* signOut(market, shopId, [member]);
+      }),
+    )
+    .handle(
+      'addRole',
+      Effect.fnUntraced(function* ({ payload: { name, ...asked } }) {
+        const { shopId, teams, team } = yield* ownShop;
+        if (team.roles.length >= MOST_ROLES) {
+          return yield* new Conflict({ message: 'There are too many roles' });
+        }
+        const permissions = complete(asked.permissions);
+        yield* checkMayGive({ permissions });
+        yield* checkName(team, name);
+        return yield* teams.saveRole(shopId, { name, permissions });
+      }),
+    )
+    .handle(
+      'changeRole',
+      Effect.fnUntraced(function* ({ params, payload: { name, ...asked } }) {
+        const { market, shopId, teams, team } = yield* ownShop;
+        const before = yield* roleOf(team, params.id);
+        const permissions = complete(asked.permissions);
+        yield* checkMayEdit(team, before);
+        yield* checkMayGive({ permissions });
+        yield* checkName(team, name, before.id);
+        const after = yield* teams.saveRole(shopId, {
+          id: before.id,
+          name,
+          permissions,
         });
-      }
-      reply.code(201);
-      return member;
-    },
-  );
+        if (permissions.join() !== before.permissions.join()) {
+          yield* signOut(market, shopId, withRole(team, before.id));
+        }
+        return after;
+      }),
+    )
+    .handle(
+      'removeRole',
+      Effect.fnUntraced(function* ({ params }) {
+        const { shopId, teams, team } = yield* ownShop;
+        const before = yield* roleOf(team, params.id);
+        yield* checkMayEdit(team, before);
+        if (withRole(team, before.id).length) {
+          return yield* new Conflict({
+            message: 'Give its people another role first',
+          });
+        }
+        yield* teams.removeRole(shopId, before.id);
+      }),
+    ),
+);
 
-  app.put<{ Params: { id: string }; Body: { roleId: string } }>(
-    '/team/members/:id',
-    {
-      onRequest: onRequest.change,
-      schema: { body: bodyOf({ roleId: id }), response: { 200: anyObject } },
-    },
-    async (request) => {
-      const { market, shopId, teams, team } = await shopOf(request);
-      const member = memberOf(team, request.params.id);
-      const { roleId } = request.body;
-      checkMayChange(request, team, member);
-      checkMayGive(request, roleOf(team, roleId));
-      await teams.giveRole(shopId, member.id, roleId);
-      signOut(market, shopId, [member]);
-      return { ...member, roleId };
-    },
-  );
+/** `/team`: who works in the shop of whoever asks, and what they may do there. */
+export const teamRoutes = HttpApiBuilder.layer(TeamApi).pipe(
+  Layer.provide(handlers),
+);
 
-  app.delete<{ Params: { id: string } }>(
-    '/team/members/:id',
-    { onRequest: onRequest.change, schema: { response: { 204: nothing } } },
-    async (request, reply) => {
-      const { market, shopId, teams, team } = await shopOf(request);
-      const member = memberOf(team, request.params.id);
-      checkMayChange(request, team, member);
-      await teams.remove(shopId, member.id);
-      signOut(market, shopId, [member]);
-      reply.code(204);
-    },
-  );
-
-  const role = bodyOf({
-    name: words,
-    permissions: { type: 'array', maxItems: 200, items: id },
-  });
-  type RoleBody = Pick<CompanyRole, 'name' | 'permissions'>;
-
-  app.post<{ Body: RoleBody }>(
-    '/team/roles',
-    {
-      onRequest: onRequest.change,
-      schema: { body: role, response: { 201: anyObject } },
-    },
-    async (request, reply) => {
-      const { shopId, teams, team } = await shopOf(request);
-      if (team.roles.length >= MOST_ROLES) {
-        throw new HttpError(409, 'There are too many roles');
-      }
-      const permissions = complete(request.body.permissions);
-      checkMayGive(request, { permissions });
-      checkName(team, request.body.name);
-      reply.code(201);
-      return teams.saveRole(shopId, { name: request.body.name, permissions });
-    },
-  );
-
-  app.put<{ Params: { id: string }; Body: RoleBody }>(
-    '/team/roles/:id',
-    {
-      onRequest: onRequest.change,
-      schema: { body: role, response: { 200: anyObject } },
-    },
-    async (request) => {
-      const { market, shopId, teams, team } = await shopOf(request);
-      const before = roleOf(team, request.params.id);
-      const { name } = request.body;
-      const permissions = complete(request.body.permissions);
-      checkMayEdit(request, team, before);
-      checkMayGive(request, { permissions });
-      checkName(team, name, before.id);
-      const after = await teams.saveRole(shopId, {
-        id: before.id,
-        name,
-        permissions,
-      });
-      if (permissions.join() !== before.permissions.join()) {
-        signOut(market, shopId, withRole(team, before.id));
-      }
-      return after;
-    },
-  );
-
-  app.delete<{ Params: { id: string } }>(
-    '/team/roles/:id',
-    { onRequest: onRequest.change, schema: { response: { 204: nothing } } },
-    async (request, reply) => {
-      const { shopId, teams, team } = await shopOf(request);
-      const before = roleOf(team, request.params.id);
-      checkMayEdit(request, team, before);
-      if (withRole(team, before.id).length) {
-        throw new HttpError(409, 'Give its people another role first');
-      }
-      await teams.removeRole(shopId, before.id);
-      reply.code(204);
-    },
-  );
-}
+const ownShop = Effect.gen(function* () {
+  const market = yield* CurrentAreaMarket;
+  const { sellerId: shopId } = yield* CurrentVisitor;
+  const { teams } = market.people.companies ?? {};
+  if (!teams) {
+    return yield* new NotPossible({
+      message: 'Somebody else keeps the teams here',
+    });
+  }
+  const team = shopId ? yield* teams.find(shopId) : undefined;
+  if (!shopId || !team) {
+    return yield* new NotFound({ message: 'You act for no shop' });
+  }
+  return { market, shopId, teams, team };
+});
 
 /** What they may no longer do doesn't stay open. */
-function signOut(
-  market: AreaMarket,
+const signOut = (
+  { people }: AreaMarket,
   shopId: string,
   members: readonly CompanyMember[],
-): void {
-  for (const { personId } of members) {
-    if (personId) market.people.signOut(personId, shopId);
-  }
-}
-
-function checkMayGive(
-  { visitor }: FastifyRequest,
-  { permissions }: Pick<CompanyRole, 'permissions'>,
-): void {
-  const { user } = requireSignedIn(visitor);
-  if (!permissions.every((one) => user.permissions.includes(one))) {
-    throw new HttpError(403, 'You can’t give more than you may do yourself');
-  }
-}
-
-function checkMayChange(
-  request: FastifyRequest,
-  team: CompanyTeam,
-  member: CompanyMember,
-): void {
-  const { user } = requireSignedIn(request.visitor);
-  // A shop always keeps somebody who may do everything: whoever is asking.
-  if (member.personId === user.id) {
-    throw new HttpError(403, 'Somebody else has to change what you do');
-  }
-  checkMayGive(request, roleOf(team, member.roleId));
-}
-
-function checkMayEdit(
-  request: FastifyRequest,
-  team: CompanyTeam,
-  role: CompanyRole,
-): void {
-  if (role.isOwner) throw new HttpError(403, 'Owners may do everything');
-  const { user } = requireSignedIn(request.visitor);
-  if (withRole(team, role.id).some(({ personId }) => personId === user.id)) {
-    throw new HttpError(403, 'Somebody else has to change what you do');
-  }
-  checkMayGive(request, role);
-}
-
-function checkName(team: CompanyTeam, name: string, except?: string): void {
-  const same = (one: string) => one.trim().toLowerCase();
-  if (
-    team.roles.some((one) => one.id !== except && same(one.name) === same(name))
-  ) {
-    throw new HttpError(409, 'There is a role with this name');
-  }
-}
-
-const withRole = (team: CompanyTeam, roleId: string) =>
-  team.members.filter((one) => one.roleId === roleId);
-
-function memberOf(team: CompanyTeam, memberId: string): CompanyMember {
-  const found = team.members.find((one) => one.id === memberId);
-  if (!found) throw new HttpError(404, 'They don’t work here');
-  return found;
-}
-
-function roleOf(team: CompanyTeam, roleId: string): CompanyRole {
-  const found = team.roles.find((one) => one.id === roleId);
-  if (!found) throw new HttpError(404, 'This role doesn’t exist');
-  return found;
-}
+) =>
+  Effect.forEach(
+    members,
+    ({ personId }) =>
+      personId ? people.signOut(personId, shopId) : Effect.void,
+    { discard: true },
+  );
 
 /** Whoever changes something also sees it. */
-function complete(permissions: readonly string[]): readonly string[] {
-  return [
+const complete = (permissions: readonly string[]): readonly string[] =>
+  [
     ...new Set(
       permissions.flatMap((one) =>
         one.endsWith('.manage') ? [one.replace(/manage$/, 'view'), one] : [one],
       ),
     ),
   ].sort();
-}

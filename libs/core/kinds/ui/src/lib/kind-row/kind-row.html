@@ -1,0 +1,36 @@
+<core-kind-mark
+  [interactionSharedPicture]="shared()"
+  [kind]="kind()"
+  [one]="one()"
+/>
+<div class="names">
+  @if (link(); as path) {
+    <a dsCardLink [coreMarketLink]="path" [interactionSharedTitle]="shared()">{{
+      kind().titleOf(one())
+    }}</a>
+  } @else {
+    <span>{{ kind().titleOf(one()) }}</span>
+  }
+  @if (subtitle(); as field) {
+    <span class="subtitle">{{ one() | kindValue: field }}</span>
+  }
+</div>
+@if (!brief()) {
+  <dl>
+    @for (field of facts(); track field.name) {
+      <div>
+        <dt>{{ field.label | text }}</dt>
+        <dd><core-kind-value [one]="one()" [field]="field" unit="short" /></dd>
+      </div>
+    }
+  </dl>
+}
+<div class="end">
+  @if (amount(); as field) {
+    <strong>{{ one() | kindValue: field }}</strong>
+  }
+  @if (kind().statuses && one().status !== kind().look.usual) {
+    <core-kind-label [kind]="kind()" [one]="one()" />
+  }
+</div>
+<ng-content select="[slot=actions]" />

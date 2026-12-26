@@ -1,10 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
 import { readFromPage } from '@marketplace/core/page-state/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   CHOSEN_VARIANT,
   asVariant,
@@ -24,29 +21,13 @@ const TONES = ['danger', 'warning', 'success'] as const;
 /** How many are left, without rushing anybody. */
 @Component({
   selector: 'listing-stock-level-widget',
-  imports: [
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    StockLevelDial,
-    StockLevelSteps,
-    TextPipe,
-  ],
+  imports: [StockLevelDial, StockLevelSteps, WidgetFrame],
   templateUrl: './stock-level-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !standing()))`,
-  },
 })
 export class StockLevelWidget {
   private readonly widget = injectWidget<StockLevelOptions>();

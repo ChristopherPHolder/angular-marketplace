@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readImpressionsChartOptions } from './impressions-chart-options';
 
 /** What the studio asks about “Impressions chart”. */
-export const impressionschartSettings = widgetSettings(
+export const impressionsChartSettings = widgetSettings(
   readImpressionsChartOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

@@ -1,48 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SeasonsStore } from '@marketplace/venues/seasons/data-access';
+import { SEASON_VIEWS } from '@marketplace/entities/season/ui';
 
-/**
- * One ticket for many evenings.
- * Only for people with `venues.seasons.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** One ticket for many evenings. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('venues/seasons'),
-      permissionGuard('venues.seasons.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Season tickets',
-        resolve: { page: pageLayout('venues/seasons/season-tickets') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/seasons/feature-season-tickets'))
-            .SeasonTicketsPage,
-      },
-      {
-        path: 'season-ticket/:id',
-        title: 'Season ticket',
-        resolve: { page: pageLayout('venues/seasons/season-ticket') },
-        loadComponent: async () =>
-          (await import('@marketplace/venues/seasons/feature-season-ticket'))
-            .SeasonTicketPage,
-      },
-      {
-        path: 'set-up-a-season-ticket',
-        title: 'Set up a season ticket',
-        resolve: { page: pageLayout('venues/seasons/set-up-a-season-ticket') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/venues/seasons/feature-set-up-a-season-ticket'
-            )
-          ).SetUpASeasonTicketPage,
-      },
-    ],
+    domain: 'venues/seasons',
+    access: 'permission',
+    store: SeasonsStore,
+    views: SEASON_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'season-tickets',
+      title: 'Season tickets',
+      intro: 'What is on sale for the whole season, and who renewed.',
+    },
+    {
+      page: 'detail',
+      name: 'season-ticket',
+      title: 'Season ticket',
+    },
+    {
+      page: 'ask',
+      name: 'set-up-a-season-ticket',
+      title: 'Set up a season ticket',
+      intro: 'Choose the evenings, and what somebody saves.',
+      submit: 'Put it on sale',
+      done: 'It is on sale.',
+    },
+  ],
+);

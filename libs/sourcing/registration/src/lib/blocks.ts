@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'sourcing',
       about: 'Events where suppliers compete for business.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sourcing/requests-for-information',
       label: 'Requests for information',
       area: 'sourcing',
       about: 'Asking the market what it can do, before asking what it costs.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sourcing/requests-for-proposal',
       label: 'Requests for proposal',
       area: 'sourcing',
       about: 'Formal proposals with price and terms.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sourcing/reverse-auctions',
       label: 'Reverse auctions',
       area: 'sourcing',
       about: 'Auctions in which suppliers bid the price down.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sourcing/supplier-discovery',
       label: 'Supplier discovery',
       area: 'sourcing',
       about: 'Finding companies you do not buy from yet.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sourcing/qualification',
       label: 'Qualification',
       area: 'sourcing',
       about: 'Checking suppliers before money goes to them.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sourcing/scorecards',
       label: 'Scorecards',
       area: 'sourcing',
       about: 'How well suppliers keep their promises.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sourcing/awards',
       label: 'Awards',
       area: 'sourcing',
       about: 'Deciding who gets the business.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sourcing/category-plans',
       label: 'Category plans',
       area: 'sourcing',
       about: 'How each kind of spend should be bought.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sourcing/supplier-portal',
       label: 'Supplier portal',
       area: 'sourcing',
       about: 'What a supplier sees about its buyers.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sourcing/supplier-changes',
       label: 'Supplier changes',
       area: 'sourcing',
       about: 'Changes to supplier records that need checking.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'sourcing/spend-analysis',
       label: 'Spend analysis',
       area: 'sourcing',
       about: 'Understanding where company money goes.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/home',
       path: 'sourcing/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sourcing/home/sourcing-event',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'sourcing/home/sourcing-event',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sourcing/home/start-a-sourcing-event',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/home',
       path: 'sourcing/home/start-a-sourcing-event',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/home/sourcing-overview',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/home',
       path: 'sourcing/home/sourcing-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sourcing/home/clone-a-sourcing-event',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/home',
       path: 'sourcing/home/clone-a-sourcing-event',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/requests-for-information/information-requests',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/requests-for-information',
       path: 'sourcing/requests-for-information',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sourcing/requests-for-information/information-request',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'sourcing/requests-for-information/information-request',
       about: 'forms',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sourcing/requests-for-information/write-an-information-request',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/requests-for-information',
       path: 'sourcing/requests-for-information/write-an-information-request',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/requests-for-information/response-rate',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/requests-for-information',
       path: 'sourcing/requests-for-information/response-rate',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sourcing/requests-for-information/score-the-answers',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/requests-for-information',
       path: 'sourcing/requests-for-information/score-the-answers',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/requests-for-proposal/proposal-requests',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/requests-for-proposal',
       path: 'sourcing/requests-for-proposal',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sourcing/requests-for-proposal/proposal-request',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'sourcing/requests-for-proposal/proposal-request',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sourcing/requests-for-proposal/write-a-proposal-request',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/requests-for-proposal',
       path: 'sourcing/requests-for-proposal/write-a-proposal-request',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/requests-for-proposal/proposal-comparison',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/requests-for-proposal',
       path: 'sourcing/requests-for-proposal/proposal-comparison',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sourcing/requests-for-proposal/evaluate-a-proposal',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/requests-for-proposal',
       path: 'sourcing/requests-for-proposal/evaluate-a-proposal',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/reverse-auctions/reverse-auctions',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/reverse-auctions',
       path: 'sourcing/reverse-auctions',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sourcing/reverse-auctions/reverse-auction',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'sourcing/reverse-auctions/reverse-auction',
       about: 'auction-sales',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sourcing/reverse-auctions/set-up-a-reverse-auction',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/reverse-auctions',
       path: 'sourcing/reverse-auctions/set-up-a-reverse-auction',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/reverse-auctions/auction-savings',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/reverse-auctions',
       path: 'sourcing/reverse-auctions/auction-savings',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sourcing/reverse-auctions/invite-bidders-to-compete',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/reverse-auctions',
       path: 'sourcing/reverse-auctions/invite-bidders-to-compete',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-discovery/supplier-search-results',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/supplier-discovery',
       path: 'sourcing/supplier-discovery',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-discovery/supplier-candidate',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'sourcing/supplier-discovery/supplier-candidate',
       about: 'suppliers',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-discovery/describe-what-you-need',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/supplier-discovery',
       path: 'sourcing/supplier-discovery/describe-what-you-need',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-discovery/market-coverage',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/supplier-discovery',
       path: 'sourcing/supplier-discovery/market-coverage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-discovery/invite-a-candidate',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/supplier-discovery',
       path: 'sourcing/supplier-discovery/invite-a-candidate',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/qualification/qualification-queue',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/qualification',
       path: 'sourcing/qualification',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sourcing/qualification/qualification-file',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'sourcing/qualification/qualification-file',
       about: 'suppliers',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sourcing/qualification/send-a-qualification-questionnaire',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/qualification',
       path: 'sourcing/qualification/send-a-qualification-questionnaire',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/qualification/qualification-status',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/qualification',
       path: 'sourcing/qualification/qualification-status',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sourcing/qualification/approve-a-supplier-for-spend',
@@ -345,7 +292,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/qualification',
       path: 'sourcing/qualification/approve-a-supplier-for-spend',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/scorecards/supplier-scorecards',
@@ -353,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/scorecards',
       path: 'sourcing/scorecards',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sourcing/scorecards/supplier-scorecard',
@@ -362,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'sourcing/scorecards/supplier-scorecard',
       about: 'suppliers',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sourcing/scorecards/rate-a-supplier',
@@ -370,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/scorecards',
       path: 'sourcing/scorecards/rate-a-supplier',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/scorecards/scorecard-trends',
@@ -378,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/scorecards',
       path: 'sourcing/scorecards/scorecard-trends',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sourcing/scorecards/plan-an-improvement',
@@ -386,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/scorecards',
       path: 'sourcing/scorecards/plan-an-improvement',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/awards/award-decisions',
@@ -394,7 +335,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/awards',
       path: 'sourcing/awards',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sourcing/awards/award-decision',
@@ -403,7 +343,6 @@ export const blocks: AreaBlocks = {
       path: 'sourcing/awards/award-decision',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sourcing/awards/propose-an-award',
@@ -411,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/awards',
       path: 'sourcing/awards/propose-an-award',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/awards/award-savings',
@@ -419,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/awards',
       path: 'sourcing/awards/award-savings',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sourcing/awards/split-an-award',
@@ -427,7 +364,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/awards',
       path: 'sourcing/awards/split-an-award',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/category-plans/category-plans',
@@ -435,7 +371,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/category-plans',
       path: 'sourcing/category-plans',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sourcing/category-plans/category-plan',
@@ -444,7 +379,6 @@ export const blocks: AreaBlocks = {
       path: 'sourcing/category-plans/category-plan',
       about: 'categories',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sourcing/category-plans/draft-a-category-plan',
@@ -452,7 +386,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/category-plans',
       path: 'sourcing/category-plans/draft-a-category-plan',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/category-plans/spend-by-category',
@@ -460,7 +393,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/category-plans',
       path: 'sourcing/category-plans/spend-by-category',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sourcing/category-plans/review-a-category-plan',
@@ -468,7 +400,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/category-plans',
       path: 'sourcing/category-plans/review-a-category-plan',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-portal/orders-from-buyers',
@@ -476,7 +407,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/supplier-portal',
       path: 'sourcing/supplier-portal',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-portal/buyer-order',
@@ -485,7 +415,6 @@ export const blocks: AreaBlocks = {
       path: 'sourcing/supplier-portal/buyer-order',
       about: 'purchase-orders',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-portal/confirm-a-buyer-order',
@@ -493,7 +422,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/supplier-portal',
       path: 'sourcing/supplier-portal/confirm-a-buyer-order',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-portal/supplier-overview',
@@ -501,7 +429,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/supplier-portal',
       path: 'sourcing/supplier-portal/supplier-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-portal/announce-a-shipment',
@@ -509,7 +436,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/supplier-portal',
       path: 'sourcing/supplier-portal/announce-a-shipment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-changes/change-requests',
@@ -517,7 +443,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/supplier-changes',
       path: 'sourcing/supplier-changes',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-changes/change-request',
@@ -526,7 +451,6 @@ export const blocks: AreaBlocks = {
       path: 'sourcing/supplier-changes/change-request',
       about: 'tasks',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-changes/request-a-data-change',
@@ -534,7 +458,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/supplier-changes',
       path: 'sourcing/supplier-changes/request-a-data-change',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-changes/change-volume',
@@ -542,7 +465,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/supplier-changes',
       path: 'sourcing/supplier-changes/change-volume',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sourcing/supplier-changes/verify-a-bank-change',
@@ -550,7 +472,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/supplier-changes',
       path: 'sourcing/supplier-changes/verify-a-bank-change',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/spend-analysis/spend-records',
@@ -558,7 +479,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/spend-analysis',
       path: 'sourcing/spend-analysis',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'sourcing/spend-analysis/spend-breakdown',
@@ -567,7 +487,6 @@ export const blocks: AreaBlocks = {
       path: 'sourcing/spend-analysis/spend-breakdown',
       about: 'metrics',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'sourcing/spend-analysis/upload-spend-data',
@@ -575,7 +494,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/spend-analysis',
       path: 'sourcing/spend-analysis/upload-spend-data',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'sourcing/spend-analysis/spend-cube',
@@ -583,7 +501,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/spend-analysis',
       path: 'sourcing/spend-analysis/spend-cube',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'sourcing/spend-analysis/classify-spend',
@@ -591,7 +508,6 @@ export const blocks: AreaBlocks = {
       module: 'sourcing/spend-analysis',
       path: 'sourcing/spend-analysis/classify-spend',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -599,273 +515,222 @@ export const blocks: AreaBlocks = {
       name: 'sourcing/home/events-closing-soon',
       label: 'Events closing soon',
       module: 'sourcing/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'sourcing/home/unanswered-suppliers',
       label: 'Unanswered suppliers',
       module: 'sourcing/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/home/my-events',
       label: 'My events',
       module: 'sourcing/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/requests-for-information/answers-pending',
       label: 'Answers pending',
       module: 'sourcing/requests-for-information',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/requests-for-information/top-respondents',
       label: 'Top respondents',
       module: 'sourcing/requests-for-information',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/requests-for-information/closing-date',
       label: 'Closing date',
       module: 'sourcing/requests-for-information',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'sourcing/requests-for-proposal/weighted-ranking',
       label: 'Weighted ranking',
       module: 'sourcing/requests-for-proposal',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/text-table',
     },
     {
       name: 'sourcing/requests-for-proposal/evaluator-progress',
       label: 'Evaluator progress',
       module: 'sourcing/requests-for-proposal',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'sourcing/requests-for-proposal/clarification-queue',
       label: 'Clarification queue',
       module: 'sourcing/requests-for-proposal',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/reverse-auctions/live-lowest-bid',
       label: 'Live lowest bid',
       module: 'sourcing/reverse-auctions',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/reverse-auctions/auction-clock',
       label: 'Auction clock',
       module: 'sourcing/reverse-auctions',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'sourcing/reverse-auctions/participants-online',
       label: 'Participants online',
       module: 'sourcing/reverse-auctions',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sourcing/supplier-discovery/new-candidates',
       label: 'New candidates',
       module: 'sourcing/supplier-discovery',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/supplier-discovery/shortlist-size',
       label: 'Shortlist size',
       module: 'sourcing/supplier-discovery',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'sourcing/supplier-discovery/regional-spread',
       label: 'Regional spread',
       module: 'sourcing/supplier-discovery',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sourcing/qualification/expiring-certificates',
       label: 'Expiring certificates',
       module: 'sourcing/qualification',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/qualification/files-to-review',
       label: 'Files to review',
       module: 'sourcing/qualification',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/qualification/approved-share',
       label: 'Approved share',
       module: 'sourcing/qualification',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'sourcing/scorecards/lowest-scores',
       label: 'Lowest scores',
       module: 'sourcing/scorecards',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/scorecards/score-movement',
       label: 'Score movement',
       module: 'sourcing/scorecards',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sourcing/scorecards/reviews-due',
       label: 'Reviews due',
       module: 'sourcing/scorecards',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/awards/awaiting-sign-off',
       label: 'Awaiting sign off',
       module: 'sourcing/awards',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/awards/awarded-value',
       label: 'Awarded value',
       module: 'sourcing/awards',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'sourcing/awards/unsuccessful-bidders',
       label: 'Unsuccessful bidders',
       module: 'sourcing/awards',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/category-plans/plans-due',
       label: 'Plans due',
       module: 'sourcing/category-plans',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'sourcing/category-plans/category-spend',
       label: 'Category spend',
       module: 'sourcing/category-plans',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sourcing/category-plans/supplier-concentration',
       label: 'Supplier concentration',
       module: 'sourcing/category-plans',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/steps',
     },
     {
       name: 'sourcing/supplier-portal/unconfirmed-orders',
       label: 'Unconfirmed orders',
       module: 'sourcing/supplier-portal',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/supplier-portal/payment-status',
       label: 'Payment status',
       module: 'sourcing/supplier-portal',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'sourcing/supplier-portal/document-requests',
       label: 'Document requests',
       module: 'sourcing/supplier-portal',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/checklist',
     },
     {
       name: 'sourcing/supplier-changes/risky-changes',
       label: 'Risky changes',
       module: 'sourcing/supplier-changes',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/notices/notice',
     },
     {
       name: 'sourcing/supplier-changes/pending-verification',
       label: 'Pending verification',
       module: 'sourcing/supplier-changes',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/supplier-changes/turnaround-time',
       label: 'Turnaround time',
       module: 'sourcing/supplier-changes',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'sourcing/spend-analysis/maverick-spend',
       label: 'Maverick spend',
       module: 'sourcing/spend-analysis',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'sourcing/spend-analysis/top-suppliers',
       label: 'Top suppliers',
       module: 'sourcing/spend-analysis',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'sourcing/spend-analysis/classified-share',
       label: 'Classified share',
       module: 'sourcing/spend-analysis',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'sourcing/supplier-changes/turnaround-time': () =>
+      import(
+        '@marketplace/sourcing/supplier-changes/widget-turnaround-time'
+      ).then((m) => m.turnaroundTimeSettings),
+  },
 };

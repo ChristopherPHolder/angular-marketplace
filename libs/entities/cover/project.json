@@ -4,22 +4,5 @@
   "sourceRoot": "libs/entities/cover",
   "prefix": "entity",
   "projectType": "library",
-  "tags": ["layer:entities", "type:domain"],
-  "targets": {
-    "build": {
-      "executor": "@nx/angular:ng-packagr-lite",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
-      "defaultConfiguration": "production",
-      "options": {
-        "project": "libs/entities/cover/ng-package.json",
-        "tsConfig": "libs/entities/cover/tsconfig.lib.json"
-      },
-      "configurations": {
-        "production": {
-          "tsConfig": "libs/entities/cover/tsconfig.lib.prod.json"
-        },
-        "development": {}
-      }
-    }
-  }
+  "tags": ["layer:entities", "type:domain"]
 }

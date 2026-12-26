@@ -8,7 +8,6 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Image } from '@marketplace/design-system/image';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { GuidesStore } from '@marketplace/discovery/guides/data-access';
-import { GuideTitlePipe } from '@marketplace/entities/guide/ui';
 import {
   GuideTeaserOptions,
   readGuideTeaserOptions,
@@ -21,7 +20,6 @@ import {
     Button,
     EmptyState,
     ErrorMessage,
-    GuideTitlePipe,
     Image,
     LoadingState,
     MarketLink,

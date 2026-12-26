@@ -1,45 +1,48 @@
-@if (!label) {
-  <h2>{{ options.title | text }}</h2>
-}
-<div class="both">
-  <div>
-    @for (group of groups(); track group.name) {
-      <ds-radio
-        appearance="card"
-        orientation="horizontal"
-        [label]="group.name | text"
-        [value]="group.chosen.name"
-        (valueChange)="pick({ group: group.name, name: $event })"
-      >
-        <h3>{{ group.name | text }}</h3>
-        @for (part of group.parts; track part.name) {
-          <ds-radio-option [value]="part.name"
-            >{{ part.name | text }}
-            <small>{{ part.price | amount: 'money' }}</small></ds-radio-option
+<core-widget-frame [heading]="label ? '' : options.title"
+  ><ng-template
+    ><div class="both">
+      <div>
+        @for (group of groups(); track group.name) {
+          <ds-radio
+            appearance="card"
+            orientation="horizontal"
+            [label]="group.name | text"
+            [value]="group.chosen.name"
+            (valueChange)="pick({ group: group.name, name: $event })"
           >
+            <h3>{{ group.name | text }}</h3>
+            @for (part of group.parts; track part.name) {
+              <ds-radio-option [value]="part.name"
+                >{{ part.name | text }}
+                <small>{{
+                  part.price | amount: 'money'
+                }}</small></ds-radio-option
+              >
+            }
+          </ds-radio>
         }
-      </ds-radio>
+      </div>
+      <aside>
+        <span>{{ 'Together' | text }}</span>
+        <strong class="total" aria-live="polite">{{
+          total() | amount: 'money'
+        }}</strong>
+        <button
+          type="button"
+          dsButton
+          [loading]="sending.isBusy()"
+          (click)="order()"
+        >
+          {{ 'Ask for this one' | text }}
+        </button>
+      </aside>
+    </div>
+    @if (isSent()) {
+      <ds-alert tone="success">{{
+        'The seller has your choice, and answers with a date.' | text
+      }}</ds-alert>
+    } @else if (sending.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
     }
-  </div>
-  <aside>
-    <span>{{ 'Together' | text }}</span>
-    <strong class="total" aria-live="polite">{{
-      total() | amount: 'money'
-    }}</strong>
-    <button
-      type="button"
-      dsButton
-      [loading]="sending.isBusy()"
-      (click)="order()"
-    >
-      {{ 'Ask for this one' | text }}
-    </button>
-  </aside>
-</div>
-@if (isSent()) {
-  <ds-alert tone="success">{{
-    'The seller has your choice, and answers with a date.' | text
-  }}</ds-alert>
-} @else if (sending.problem(); as problem) {
-  <ds-alert tone="danger">{{ problem | text }}</ds-alert>
-}
+  </ng-template></core-widget-frame
+>

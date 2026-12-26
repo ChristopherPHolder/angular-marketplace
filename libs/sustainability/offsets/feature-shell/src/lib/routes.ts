@@ -1,78 +1,117 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { OffsetsStore } from '@marketplace/sustainability/offsets/data-access';
+import { PAYMENT_VIEWS } from '@marketplace/entities/payment/ui';
 
-/**
- * Paying for reductions elsewhere, after our own.
- * Only for people with `sustainability.offsets.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Paying for reductions elsewhere, after our own. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('sustainability/offsets'),
-      permissionGuard('sustainability.offsets.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Offset purchases',
-        resolve: {
-          page: pageLayout('sustainability/offsets/offset-purchases'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/offsets/feature-offset-purchases'
-            )
-          ).OffsetPurchasesPage,
-      },
-      {
-        path: 'offset-purchase/:id',
-        title: 'Offset purchase',
-        resolve: { page: pageLayout('sustainability/offsets/offset-purchase') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/offsets/feature-offset-purchase'
-            )
-          ).OffsetPurchasePage,
-      },
-      {
-        path: 'buy-offsets',
-        title: 'Buy offsets',
-        resolve: { page: pageLayout('sustainability/offsets/buy-offsets') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/offsets/feature-buy-offsets'
-            )
-          ).BuyOffsetsPage,
-      },
-      {
-        path: 'offset-balance',
-        title: 'Offset balance',
-        resolve: { page: pageLayout('sustainability/offsets/offset-balance') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/offsets/feature-offset-balance'
-            )
-          ).OffsetBalancePage,
-      },
-      {
-        path: 'retire-offsets',
-        title: 'Retire offsets',
-        resolve: { page: pageLayout('sustainability/offsets/retire-offsets') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/sustainability/offsets/feature-retire-offsets'
-            )
-          ).RetireOffsetsPage,
-      },
-    ],
+    domain: 'sustainability/offsets',
+    access: 'permission',
+    store: OffsetsStore,
+    views: PAYMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'offset-purchases',
+      title: 'Offset purchases',
+      intro: 'Offsets bought.',
+    },
+    {
+      page: 'detail',
+      name: 'offset-purchase',
+      title: 'Offset purchase',
+    },
+    {
+      page: 'ask',
+      name: 'buy-offsets',
+      title: 'Buy offsets',
+      intro: 'Buy certificates for what we could not avoid.',
+      submit: 'Order offsets',
+      done: 'The order is placed.',
+      steps: [
+        {
+          name: 'Purchase',
+          schema: {
+            fields: [
+              {
+                name: 'tonnesCo2',
+                label: 'Tonnes of CO2',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 1000000,
+              },
+              {
+                name: 'kindProject',
+                label: 'Kind of project',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Forest', 'Renewables', 'Soil', 'Removal']),
+              },
+              {
+                name: 'highestPricePer',
+                label: 'Highest price per tonne',
+                type: 'number',
+                min: 1,
+                max: 1000,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'offset-balance',
+      title: 'Offset balance',
+      intro: 'Bought, retired and still held.',
+      notes: [
+        {
+          heading: 'Cut first',
+          text: 'An offset does not undo a habit. Reduce, then balance the rest.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'retire-offsets',
+      title: 'Retire offsets',
+      intro: 'Count certificates against a year, once and for good.',
+      submit: 'Retire them',
+      done: 'They are retired and cannot be used again.',
+      steps: [
+        {
+          name: 'Retirement',
+          schema: {
+            fields: [
+              {
+                name: 'certificateSerial',
+                label: 'Certificate serial',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'tonnesRetired',
+                label: 'Tonnes retired',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 1000000,
+              },
+              {
+                name: 'againstWhichYear',
+                label: 'Against which year',
+                type: 'number',
+                required: true,
+                min: 2000,
+                max: 2100,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

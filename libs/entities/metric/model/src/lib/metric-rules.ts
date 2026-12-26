@@ -1,10 +1,5 @@
 import type { Metric } from './metric';
 
-/** What to call one, in a list or a page title. */
-export function metricTitle(metric: Metric): string {
-  return metric.label;
-}
-
 /** In percent since before, or `undefined` when there is nothing to compare with. */
 export function metricChange({ value, before }: Metric): number | undefined {
   return before

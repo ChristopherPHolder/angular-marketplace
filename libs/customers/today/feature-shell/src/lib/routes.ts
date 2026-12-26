@@ -1,29 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TodayStore } from '@marketplace/customers/today/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * What to do for customers today.
- * Only for people with `customers.today.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What to do for customers today. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('customers/today'),
-      permissionGuard('customers.today.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Customers today',
-        resolve: { page: pageLayout('customers/today/customers-today') },
-        loadComponent: async () =>
-          (await import('@marketplace/customers/today/feature-customers-today'))
-            .CustomersTodayPage,
-      },
-    ],
+    domain: 'customers/today',
+    access: 'permission',
+    store: TodayStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'customers-today',
+      title: 'Customers today',
+      intro: 'Follow-ups that are due, calls to make and who is new.',
+    },
+  ],
+);

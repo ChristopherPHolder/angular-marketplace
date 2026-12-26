@@ -1,0 +1,66 @@
+<ds-table-container [label]="label()">
+  <table dsTable stacked [(coreSortedBy)]="sort">
+    <thead>
+      <tr>
+        @if (selectable()) {
+          <th scope="col">
+            <ds-checkbox
+              [checked]="state() === 'all'"
+              [indeterminate]="state() === 'some'"
+              [label]="'Choose all on this page' | text"
+              (checkedChange)="chooseAll()"
+            />
+          </th>
+        }
+        <th scope="col">{{ kind().label | text }}</th>
+        @for (column of columns(); track column.field.name) {
+          @if (column.isSortable) {
+            <th
+              [dsSortHeader]="column.field.name"
+              [attr.data-numeric]="column.isNumeric ? '' : null"
+            >
+              {{ column.field.label | text }}
+            </th>
+          } @else {
+            <th scope="col">{{ column.field.label | text }}</th>
+          }
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (one of all(); track one.id) {
+        <tr>
+          @if (selectable()) {
+            <td>
+              <ds-checkbox
+                [checked]="chosen().has(one.id)"
+                [label]="kind().titleOf(one)"
+                (checkedChange)="choose(one.id)"
+              />
+            </td>
+          }
+          <th scope="row">
+            <core-kind-item
+              [kind]="kind()"
+              [one]="one"
+              [link]="link()"
+              [isMine]="isMine()"
+            />
+          </th>
+          @for (column of columns(); track column.field.name) {
+            <td
+              [attr.data-label]="column.field.label | text"
+              [attr.data-numeric]="column.isNumeric ? '' : null"
+            >
+              <core-kind-cell
+                [kind]="kind()"
+                [one]="one"
+                [field]="column.field"
+              />
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</ds-table-container>

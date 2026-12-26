@@ -46,7 +46,7 @@ describe(StartAReturnPage, () => {
     await userEvent.click(getLabel());
 
     await expect
-      .poll(() => TestBed.inject(ClaimRepositoryFake).getClaims())
+      .poll(() => TestBed.inject(ClaimRepositoryFake).all())
       .toMatchObject([
         {
           orderId: 'demo:4',
@@ -85,7 +85,7 @@ describe(StartAReturnPage, () => {
     await userEvent.click(getLabel());
 
     await expect
-      .poll(() => TestBed.inject(ClaimRepositoryFake).getClaims())
+      .poll(() => TestBed.inject(ClaimRepositoryFake).all())
       .toMatchObject([{ reason: 'damaged', evidence: [UPLOADED] }]);
   });
 

@@ -11,12 +11,11 @@ import {
   clickRate,
 } from '@marketplace/entities/campaign/model';
 
-/** What people look for in a campaign. Every larger view has it in it. */
+/** What people look for in a campaign. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-campaign-highlight',
   imports: [MoneyPipe, NumberPipe, Progress, TextPipe],
   templateUrl: './campaign-highlight.html',
-  styleUrl: './campaign-highlight.scss',
 })
 export class CampaignHighlight {
   readonly campaign = input.required<Campaign>();

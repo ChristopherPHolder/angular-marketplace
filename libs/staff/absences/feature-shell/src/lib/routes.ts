@@ -1,45 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AbsencesStore } from '@marketplace/staff/absences/data-access';
+import { ABSENCE_VIEWS } from '@marketplace/entities/absence/ui';
 
-/**
- * Days somebody is away.
- * Only for people with `staff.absences.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Days somebody is away. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('staff/absences'),
-      permissionGuard('staff.absences.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Absences',
-        resolve: { page: pageLayout('staff/absences/absences') },
-        loadComponent: async () =>
-          (await import('@marketplace/staff/absences/feature-absences'))
-            .AbsencesPage,
-      },
-      {
-        path: 'absence/:id',
-        title: 'Absence',
-        resolve: { page: pageLayout('staff/absences/absence') },
-        loadComponent: async () =>
-          (await import('@marketplace/staff/absences/feature-absence'))
-            .AbsencePage,
-      },
-      {
-        path: 'ask-for-time-off',
-        title: 'Ask for time off',
-        resolve: { page: pageLayout('staff/absences/ask-for-time-off') },
-        loadComponent: async () =>
-          (await import('@marketplace/staff/absences/feature-ask-for-time-off'))
-            .AskForTimeOffPage,
-      },
-    ],
+    domain: 'staff/absences',
+    access: 'permission',
+    store: AbsencesStore,
+    views: ABSENCE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'absences',
+      title: 'Absences',
+      intro: 'Who is away, and who still waits for an answer.',
+    },
+    {
+      page: 'detail',
+      name: 'absence',
+      title: 'Absence',
+    },
+    {
+      page: 'create',
+      name: 'ask-for-time-off',
+      title: 'Ask for time off',
+      intro: 'Pick the days, and who stands in for you.',
+      submit: 'Ask for it',
+      done: 'Your lead answers soon.',
+    },
+  ],
+);

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readFinishPickerOptions } from './finish-picker-options';
 
 /** What the studio asks about “Finish picker”. */
-export const finishpickerSettings = widgetSettings(readFinishPickerOptions, [
+export const finishPickerSettings = widgetSettings(readFinishPickerOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

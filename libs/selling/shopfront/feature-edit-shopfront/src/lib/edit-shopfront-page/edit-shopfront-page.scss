@@ -45,7 +45,7 @@ ul {
   // The button stays within reach, however long the form gets.
   .save {
     position: sticky;
-    inset-block-end: 0;
+    inset-block-end: var(--frame-bottom, 0px);
     padding-block: calc(var(--space) * 3);
     background: var(--color-background);
   }

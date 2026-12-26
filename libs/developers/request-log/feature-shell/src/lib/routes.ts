@@ -1,40 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RequestLogStore } from '@marketplace/developers/request-log/data-access';
+import { API_REQUEST_VIEWS } from '@marketplace/entities/api-request/ui';
 
-/**
- * What programs asked for, and what they got.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What programs asked for, and what they got. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('developers/request-log'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Request log',
-        resolve: { page: pageLayout('developers/request-log/request-log') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/developers/request-log/feature-request-log'
-            )
-          ).RequestLogPage,
-      },
-      {
-        path: 'request-details/:id',
-        title: 'Request details',
-        resolve: { page: pageLayout('developers/request-log/request-details') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/developers/request-log/feature-request-details'
-            )
-          ).RequestDetailsPage,
-      },
-    ],
+    domain: 'developers/request-log',
+    access: 'signed-in',
+    store: RequestLogStore,
+    views: API_REQUEST_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'request-log',
+      title: 'Request log',
+      intro:
+        'Every call of the last days, with its answer and how long it took.',
+    },
+    {
+      page: 'detail',
+      name: 'request-details',
+      title: 'Request details',
+    },
+  ],
+);

@@ -60,7 +60,7 @@ describe(SalesPage, () => {
     );
 
     await expect
-      .poll(() => fake.getOrders().map(({ status }) => status))
+      .poll(() => fake.all().map(({ status }) => status))
       .toEqual(['preparing', 'preparing']);
   });
 

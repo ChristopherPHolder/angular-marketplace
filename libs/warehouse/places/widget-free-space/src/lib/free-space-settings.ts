@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readFreeSpaceOptions } from './free-space-options';
 
 /** What the studio asks about “Free space”. */
-export const freespaceSettings = widgetSettings(readFreeSpaceOptions, [
+export const freeSpaceSettings = widgetSettings(readFreeSpaceOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'whenEmpty',

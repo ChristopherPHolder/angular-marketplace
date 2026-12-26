@@ -128,8 +128,8 @@ describe('disputeRoutes', () => {
       server,
       decide: (decision: Readonly<Record<string, unknown>>) =>
         dora.post(URL, decision),
-      claim: () => server.data.findOne('claim', 'demo:1'),
-      payment: () => server.data.findOne('payment', 'demo:1'),
+      claim: () => server.run(server.data.findOne('claim', 'demo:1')),
+      payment: () => server.run(server.data.findOne('payment', 'demo:1')),
     };
   }
 });

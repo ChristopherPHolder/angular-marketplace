@@ -1,34 +1,71 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ScanningStore } from '@marketplace/documents/scanning/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * Turning paper into files.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Turning paper into files. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('documents/scanning'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Scan papers',
-        resolve: { page: pageLayout('documents/scanning/scan-papers') },
-        loadComponent: async () =>
-          (await import('@marketplace/documents/scanning/feature-scan-papers'))
-            .ScanPapersPage,
-      },
-      {
-        path: 'sort-papers',
-        title: 'Sort papers',
-        resolve: { page: pageLayout('documents/scanning/sort-papers') },
-        loadComponent: async () =>
-          (await import('@marketplace/documents/scanning/feature-sort-papers'))
-            .SortPapersPage,
-      },
-    ],
+    domain: 'documents/scanning',
+    access: 'signed-in',
+    store: ScanningStore,
+    views: DOCUMENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'ask',
+      name: 'scan-papers',
+      title: 'Scan papers',
+      intro: 'Take a picture or send a file, several at once is fine.',
+      submit: 'Upload',
+      done: 'They are uploaded. We read them and sort what we can.',
+      steps: [
+        {
+          name: 'Files',
+          schema: {
+            fields: [
+              {
+                name: 'linkScans',
+                label: 'Link to the scans',
+                type: 'link',
+                required: true,
+              },
+              {
+                name: 'manyPages',
+                label: 'How many pages',
+                type: 'number',
+                min: 1,
+                max: 500,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Help us sort',
+          schema: {
+            fields: [
+              {
+                name: 'areThey',
+                label: 'What are they?',
+                type: 'choice',
+                options: toOptions([
+                  'Invoices',
+                  'Contracts',
+                  'Letters',
+                  'A mix',
+                ]),
+              },
+              { name: 'dateThem', label: 'Date on them', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'sort-papers',
+      title: 'Sort papers',
+      intro: 'What was scanned and still needs a kind and a name.',
+    },
+  ],
+);

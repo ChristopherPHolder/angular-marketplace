@@ -8,16 +8,12 @@ export const blocks: AreaBlocks = {
       label: 'Today',
       area: 'purchasing',
       about: 'What buyers have to do today.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'purchasing/suppliers',
       label: 'Suppliers',
       area: 'purchasing',
       about: 'Who you buy from.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'purchasing/supplier-prices',
@@ -25,7 +21,6 @@ export const blocks: AreaBlocks = {
       area: 'purchasing',
       about: 'What suppliers ask.',
       uses: ['purchasing/suppliers'],
-      isAlwaysOn: false,
     },
     {
       name: 'purchasing/purchase-orders',
@@ -33,7 +28,6 @@ export const blocks: AreaBlocks = {
       area: 'purchasing',
       about: 'What has been ordered.',
       uses: ['purchasing/suppliers'],
-      isAlwaysOn: false,
     },
     {
       name: 'purchasing/reordering',
@@ -41,7 +35,6 @@ export const blocks: AreaBlocks = {
       area: 'purchasing',
       about: 'Ordering before the shelf is empty.',
       uses: ['purchasing/purchase-orders'],
-      isAlwaysOn: false,
     },
     {
       name: 'purchasing/approvals',
@@ -49,7 +42,6 @@ export const blocks: AreaBlocks = {
       area: 'purchasing',
       about: 'Orders that need a second pair of eyes.',
       uses: ['purchasing/purchase-orders'],
-      isAlwaysOn: false,
     },
     {
       name: 'purchasing/supplier-bills',
@@ -57,7 +49,6 @@ export const blocks: AreaBlocks = {
       area: 'purchasing',
       about: 'What suppliers charge.',
       uses: ['purchasing/purchase-orders'],
-      isAlwaysOn: false,
     },
     {
       name: 'purchasing/complaints',
@@ -65,7 +56,6 @@ export const blocks: AreaBlocks = {
       area: 'purchasing',
       about: 'When a supplier lets you down.',
       uses: ['purchasing/suppliers'],
-      isAlwaysOn: false,
     },
     {
       name: 'purchasing/agreements',
@@ -73,7 +63,6 @@ export const blocks: AreaBlocks = {
       area: 'purchasing',
       about: 'Contracts with suppliers.',
       uses: ['purchasing/suppliers'],
-      isAlwaysOn: false,
     },
     {
       name: 'purchasing/supplier-quality',
@@ -81,7 +70,6 @@ export const blocks: AreaBlocks = {
       area: 'purchasing',
       about: 'How good suppliers are.',
       uses: ['purchasing/suppliers'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +79,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/today',
       path: 'purchasing/today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'purchasing/suppliers/suppliers',
@@ -99,7 +86,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/suppliers',
       path: 'purchasing/suppliers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'purchasing/suppliers/supplier',
@@ -108,7 +94,6 @@ export const blocks: AreaBlocks = {
       path: 'purchasing/suppliers/supplier',
       about: 'suppliers',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'purchasing/suppliers/add-a-supplier',
@@ -116,7 +101,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/suppliers',
       path: 'purchasing/suppliers/add-a-supplier',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'purchasing/supplier-prices/supplier-prices',
@@ -124,7 +108,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/supplier-prices',
       path: 'purchasing/supplier-prices',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'purchasing/supplier-prices/compare-suppliers',
@@ -132,7 +115,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/supplier-prices',
       path: 'purchasing/supplier-prices/compare-suppliers',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'purchasing/purchase-orders/purchase-orders',
@@ -140,7 +122,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/purchase-orders',
       path: 'purchasing/purchase-orders',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'purchasing/purchase-orders/purchase-order',
@@ -149,7 +130,6 @@ export const blocks: AreaBlocks = {
       path: 'purchasing/purchase-orders/purchase-order',
       about: 'purchase-orders',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'purchasing/purchase-orders/order-goods',
@@ -157,7 +137,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/purchase-orders',
       path: 'purchasing/purchase-orders/order-goods',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'purchasing/reordering/what-to-reorder',
@@ -165,7 +144,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/reordering',
       path: 'purchasing/reordering',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'purchasing/reordering/reorder-rules',
@@ -173,7 +151,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/reordering',
       path: 'purchasing/reordering/reorder-rules',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'purchasing/approvals/purchases-to-approve',
@@ -181,7 +158,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/approvals',
       path: 'purchasing/approvals',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'purchasing/approvals/approve-a-purchase',
@@ -190,7 +166,6 @@ export const blocks: AreaBlocks = {
       path: 'purchasing/approvals/approve-a-purchase',
       about: 'purchase-orders',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'purchasing/supplier-bills/supplier-bills',
@@ -198,7 +173,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/supplier-bills',
       path: 'purchasing/supplier-bills',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'purchasing/supplier-bills/check-a-supplier-bill',
@@ -206,7 +180,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/supplier-bills',
       path: 'purchasing/supplier-bills/check-a-supplier-bill',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'purchasing/complaints/complaints-to-suppliers',
@@ -214,7 +187,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/complaints',
       path: 'purchasing/complaints',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'purchasing/complaints/complaint',
@@ -223,7 +195,6 @@ export const blocks: AreaBlocks = {
       path: 'purchasing/complaints/complaint',
       about: 'cases',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'purchasing/complaints/file-a-complaint',
@@ -231,7 +202,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/complaints',
       path: 'purchasing/complaints/file-a-complaint',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'purchasing/agreements/supply-agreements',
@@ -239,7 +209,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/agreements',
       path: 'purchasing/agreements',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'purchasing/agreements/supply-agreement',
@@ -248,7 +217,6 @@ export const blocks: AreaBlocks = {
       path: 'purchasing/agreements/supply-agreement',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'purchasing/agreements/add-an-agreement',
@@ -256,7 +224,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/agreements',
       path: 'purchasing/agreements/add-an-agreement',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'purchasing/supplier-quality/supplier-quality',
@@ -264,7 +231,6 @@ export const blocks: AreaBlocks = {
       module: 'purchasing/supplier-quality',
       path: 'purchasing/supplier-quality',
       kind: 'landing',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -272,66 +238,55 @@ export const blocks: AreaBlocks = {
       name: 'purchasing/today/open-purchase-orders',
       label: 'Open purchase orders',
       module: 'purchasing/today',
-      designs: ['table', 'detailed-rows'],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'purchasing/suppliers/supplier-card',
       label: 'Supplier card',
       module: 'purchasing/suppliers',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'purchasing/supplier-prices/price-changes',
       label: 'Price changes',
       module: 'purchasing/supplier-prices',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'purchasing/purchase-orders/late-deliveries',
       label: 'Late deliveries',
       module: 'purchasing/purchase-orders',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'purchasing/reordering/reorder-suggestions',
       label: 'Reorder suggestions',
       module: 'purchasing/reordering',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'purchasing/approvals/purchases-to-approve',
       label: 'Purchases to approve',
       module: 'purchasing/approvals',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'purchasing/supplier-bills/bills-to-check',
       label: 'Bills to check',
       module: 'purchasing/supplier-bills',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'purchasing/agreements/agreements-that-end-soon',
       label: 'Agreements that end soon',
       module: 'purchasing/agreements',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'purchasing/supplier-quality/supplier-score',
       label: 'Supplier score',
       module: 'purchasing/supplier-quality',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
   ],
   widgetSettings: {},

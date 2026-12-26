@@ -1,0 +1,38 @@
+@use '../view';
+
+.layout {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+@container (width > 48rem) {
+  .layout {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+svg {
+  inline-size: 100%;
+}
+rect {
+  fill: var(--color-surface);
+  stroke: var(--color-border);
+  stroke-width: 0.5;
+}
+circle {
+  cursor: pointer;
+  fill: var(--color-primary);
+}
+circle.chosen {
+  fill: var(--color-danger);
+}
+ol {
+  display: grid;
+  gap: var(--space);
+  max-block-size: 24rem;
+  overflow: auto;
+}
+ol li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+}

@@ -1,10 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ListingsStore } from '@marketplace/blocks/listings/data-access';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ListingGridEven } from '../listing-grid-even/listing-grid-even';
 import { ListingGridFeaturedFirst } from '../listing-grid-featured-first/listing-grid-featured-first';
 import { ListingGridMasonry } from '../listing-grid-masonry/listing-grid-masonry';
@@ -28,25 +25,18 @@ const SORT = {
 @Component({
   selector: 'blocks-listing-grid-widget',
   imports: [
-    EmptyState,
-    ErrorMessage,
     ListingGridEven,
     ListingGridFeaturedFirst,
     ListingGridMasonry,
     ListingGridSmallRows,
-    LoadingState,
-    TextPipe,
+    WidgetFrame,
   ],
   templateUrl: './listing-grid-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && ((listings.hasValue() && !listings.value().items.length))`,
-  },
 })
 export class ListingGridWidget {
   private readonly widget = injectWidget<ListingGridOptions>();

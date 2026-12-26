@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPriceAdviceOptions } from './price-advice-options';
 
 /** What the studio asks about “Price advice”. */
-export const priceadviceSettings = widgetSettings(readPriceAdviceOptions, [
+export const priceAdviceSettings = widgetSettings(readPriceAdviceOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'price',

@@ -1,45 +1,83 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BankMatchingStore } from '@marketplace/finance/bank-matching/data-access';
+import { BANK_TRANSACTION_VIEWS } from '@marketplace/entities/bank-transaction/ui';
 
-/**
- * Saying which payment belongs to which invoice.
- * Only for people with `finance.bank-matching.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Saying which payment belongs to which invoice. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('finance/bank-matching'),
-      permissionGuard('finance.bank-matching.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Bank transactions',
-        resolve: {
-          page: pageLayout('finance/bank-matching/bank-transactions'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/finance/bank-matching/feature-bank-transactions'
-            )
-          ).BankTransactionsPage,
-      },
-      {
-        path: 'match-a-payment',
-        title: 'Match a payment',
-        resolve: { page: pageLayout('finance/bank-matching/match-a-payment') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/finance/bank-matching/feature-match-a-payment'
-            )
-          ).MatchAPaymentPage,
-      },
-    ],
+    domain: 'finance/bank-matching',
+    access: 'permission',
+    store: BankMatchingStore,
+    views: BANK_TRANSACTION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'bank-transactions',
+      title: 'Bank transactions',
+      intro: 'What the bank sent that nothing is matched to yet.',
+      always: { status: 'new' },
+    },
+    {
+      page: 'ask',
+      name: 'match-a-payment',
+      title: 'Match a payment',
+      intro: 'Name the invoice a payment belongs to.',
+      submit: 'Match it',
+      done: 'Matched. The invoice is marked as paid.',
+      steps: [
+        {
+          name: 'Payment',
+          schema: {
+            fields: [
+              {
+                name: 'whoPaid',
+                label: 'Who paid?',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'amount',
+                label: 'Amount',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 10000000,
+              },
+              {
+                name: 'dayArrived',
+                label: 'Day it arrived',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Invoice',
+          schema: {
+            fields: [
+              {
+                name: 'invoiceNumber',
+                label: 'Invoice number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'ifNotFull',
+                label: 'What if it is not the full amount?',
+                type: 'choice',
+                options: toOptions([
+                  'Keep the rest open',
+                  'Write off the rest',
+                  'Ask the customer',
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

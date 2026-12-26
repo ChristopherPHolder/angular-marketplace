@@ -2,11 +2,11 @@
   <div class="who">
     <ds-avatar
       size="large"
-      [name]="seller() | sellerTitle"
+      [name]="seller().name"
       [image]="seller().logo?.src ?? ''"
     />
     <div>
-      <strong>{{ seller() | sellerTitle }}</strong>
+      <strong>{{ seller().name }}</strong>
       <span>{{
         'Member for {time}' | text: { time: (seller().joinedAt | timeSince) }
       }}</span>

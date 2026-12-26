@@ -4,12 +4,11 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
 import { Guide } from '@marketplace/entities/guide/model';
-import { GuideTitlePipe } from '@marketplace/entities/guide/ui';
 
 /** A framed list for the side of a page: a small picture, the title and the day. */
 @Component({
   selector: 'discovery-related-guides-panel',
-  imports: [CardLink, DatePipe, GuideTitlePipe, Image, MarketLink],
+  imports: [CardLink, DatePipe, Image, MarketLink],
   template: `<ul [attr.aria-label]="label()">
     @for (guide of guides(); track guide.id) {
       <li>
@@ -18,7 +17,7 @@ import { GuideTitlePipe } from '@marketplace/entities/guide/ui';
           <a
             dsCardLink
             [coreMarketLink]="'discovery/guides/guide/' + guide.id"
-            >{{ guide | guideTitle }}</a
+            >{{ guide.title }}</a
           >
           @if (guide.publishedAt; as day) {
             <time [attr.datetime]="day">{{ day | date }}</time>

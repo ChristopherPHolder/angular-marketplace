@@ -1,11 +1,6 @@
 import type { Money } from '@marketplace/toolkit/money';
 import type { Price } from './price';
 
-/** What to call one, in a list or a page title. */
-export function priceTitle(price: Price): string {
-  return price.note;
-}
-
 /** In percent, or `undefined` when it never cost more. */
 export function discountOf({
   amount,

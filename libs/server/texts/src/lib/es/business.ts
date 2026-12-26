@@ -4,10 +4,13 @@ import { Words } from '../words';
 export const business: Words = {
   'Agreed prices': 'Precios acordados',
   'Agreed until': 'Acordado hasta',
+  Amounts: 'Importes',
   'From pieces': 'Desde unidades',
+  'How many: highest first': 'Cantidad: de mayor a menor',
   'Normal price': 'Precio normal',
   'Price each': 'Precio por unidad',
   'There is no agreed price for this': 'No hay un precio acordado para esto',
+  'Warn at: highest first': 'Avisar en: de mayor a menor',
   'What your company pays, next to what others pay.':
     'Lo que paga tu empresa, junto a lo que pagan otros.',
   'Your agreed price': 'Tu precio acordado',
@@ -16,9 +19,7 @@ export const business: Words = {
   'Asked on': 'Solicitado el',
   'Cost center owner': 'Responsable del centro de coste',
   'First approver': 'Primer aprobador',
-  'How many: highest first': 'Cantidad: de mayor a menor',
   'No approval below': 'Sin aprobación por debajo de',
-  'No requisitions yet': 'Aún no hay solicitudes de compra',
   'Nobody approves their own request': 'Nadie aprueba su propia solicitud',
   'Nothing waits for your approval': 'No hay nada pendiente de tu aprobación',
   'Price of one': 'Precio de uno',
@@ -32,8 +33,6 @@ export const business: Words = {
   'Team lead': 'Responsable de equipo',
   'Two people above': 'Dos personas a partir de',
   'Waiting for your approval': 'Pendiente de tu aprobación',
-  'We couldn’t load the requisitions':
-    'No hemos podido cargar las solicitudes de compra',
   'What waits for your yes.': 'Lo que espera tu sí.',
   'Who has to agree, and above which amount.':
     'Quién tiene que estar de acuerdo y a partir de qué importe.',
@@ -103,8 +102,6 @@ export const business: Words = {
     'Cuánto ha gastado cada equipo y en qué.',
   'Budget left': 'Presupuesto restante',
   'Make active': 'Activar',
-  'More budgets': 'Más presupuestos',
-  'No budgets yet': 'Aún no hay presupuestos',
   'One team, one amount, one period.': 'Un equipo, un importe, un periodo.',
   'Set a team budget': 'Fijar un presupuesto de equipo',
   'Set the budget': 'Fijar el presupuesto',
@@ -115,10 +112,6 @@ export const business: Words = {
   'The team sees it from now on.': 'El equipo lo ve a partir de ahora.',
   'There are no budgets yet': 'Todavía no hay presupuestos',
   'Warn at': 'Avisar en',
-  'Warn at: highest first': 'Avisar en: de mayor a menor',
-  'We couldn’t load the budgets': 'No hemos podido cargar los presupuestos',
-  'What is spent, what is left, and when it warns.':
-    'Cuánto se ha gastado, cuánto queda y cuándo avisa.',
   'Company purchasing': 'Compras de la empresa',
   'Company spending': 'Gastos de la empresa',
   'Nothing has been ordered yet': 'Aún no se ha pedido nada',

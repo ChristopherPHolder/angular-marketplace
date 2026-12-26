@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readNearbyListingsOptions } from './nearby-listings-options';
 
 /** What the studio asks about “Nearby listings”. */
-export const nearbylistingsSettings = widgetSettings(
+export const nearbyListingsSettings = widgetSettings(
   readNearbyListingsOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

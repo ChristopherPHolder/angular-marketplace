@@ -1,18 +1,20 @@
 import { join, resolve } from 'node:path';
 import { ngp } from '@push-based/vite-plugin-ngp';
-import { defineConfig } from 'vite';
+import { type Plugin, defineConfig } from 'vite';
 
 const app = import.meta.dirname;
 const workspace = resolve(app, '../..');
 const out = join(workspace, 'dist/apps/marketplace');
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   root: app,
   cacheDir: join(workspace, 'node_modules/.vite/marketplace'),
   build: { outDir: out, emptyOutDir: true },
-  // Where `server.ts` and the Angular CLI have it. The plugin says `client`.
+  // Where `server.ts` looks for it. The plugin says `client`.
   environments: {
     client: { build: { outDir: join(out, 'browser') } },
+    // The image has no packages, so the built server brings its own.
+    ...(command === 'build' && { ssr: { resolve: { noExternal: true } } }),
   },
   resolve: { tsconfigPaths: true },
   server: { port: 4200, strictPort: true },
@@ -30,5 +32,26 @@ export default defineConfig({
         },
       ],
     }),
+    picturesBeforeScripts(),
   ],
-});
+}));
+
+/**
+ * The server sends a page that is ready to look at, so its first picture comes
+ * before the scripts that make it work. Browsers would load all scripts first,
+ * because they are further up in the page.
+ */
+function picturesBeforeScripts(): Plugin {
+  return {
+    name: 'marketplace:pictures-before-scripts',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html) =>
+        html.replace(
+          /<(link rel="modulepreload"|script type="module") /g,
+          '<$1 fetchpriority="low" ',
+        ),
+    },
+  };
+}

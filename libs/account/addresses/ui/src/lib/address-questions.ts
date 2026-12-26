@@ -1,19 +1,6 @@
+import { COUNTRIES } from '@marketplace/core/localization/util';
 import { FormSchema } from '@marketplace/core/forms/util';
 import { ADDRESS_USE_OPTIONS } from '@marketplace/entities/address/model';
-
-/** Where parcels can go. The code is what every source understands. */
-const COUNTRIES = [
-  { value: 'AT', label: 'Austria' },
-  { value: 'BE', label: 'Belgium' },
-  { value: 'CH', label: 'Switzerland' },
-  { value: 'DE', label: 'Germany' },
-  { value: 'ES', label: 'Spain' },
-  { value: 'FR', label: 'France' },
-  { value: 'GB', label: 'United Kingdom' },
-  { value: 'IT', label: 'Italy' },
-  { value: 'NL', label: 'Netherlands' },
-  { value: 'PT', label: 'Portugal' },
-];
 
 /** What an address needs, in the order people write it. */
 export const ADDRESS_QUESTIONS: FormSchema = {

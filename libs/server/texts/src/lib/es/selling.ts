@@ -4,19 +4,25 @@ import { Words } from '../words';
 export const selling: Words = {
   'At least {limit}': 'Como mínimo {limit}',
   'At most {limit}': 'Como máximo {limit}',
+  'Help for sellers': 'Ayuda para vendedores',
+  'How it is going': 'Cómo va',
   'It takes at least {limit} pictures': 'Hacen falta al menos {limit} imágenes',
+  'My shop': 'Mi tienda',
   'Not possible in this market': 'No es posible en este mercado',
   Computer: 'Ordenador',
   'Late since {day}': 'Con retraso desde el {day}',
-  'Open my shop': 'Abrir mi tienda',
-  'Somebody else keeps the companies here':
-    'Las empresas se gestionan en otro sitio',
-  'Somebody looks at every new shop here': 'Aquí se revisa cada tienda nueva',
-  'This shop isn’t open': 'Esta tienda no está abierta',
-  'Three answers are enough, and your shop is open.':
-    'Bastan tres respuestas y tu tienda está abierta.',
+  'Picture at the top': 'Imagen de la parte superior',
+  'Search by item or buyer': 'Buscar por artículo o comprador',
+  'Search by number, buyer or item': 'Buscar por número, comprador o artículo',
+  'Search by order, buyer or words': 'Buscar por pedido, comprador o palabras',
+  'Search in the archive': 'Buscar en el archivo',
+  'Search in your listings': 'Buscar en tus anuncios',
+  'Sell more': 'Vender más',
+  'Square, such as your logo or you at work':
+    'Cuadrada, como tu logotipo o tú trabajando',
+  'Wide, such as your shop or your best things':
+    'Ancha, como tu tienda o tus mejores artículos',
   'Within a day': 'En un día',
-  'You have a shop already': 'Ya tienes una tienda',
   '{count} of {most} chosen': '{count} de {most} elegidos',
   'Find a listing': 'Buscar un anuncio',
   'Look at it on': 'Verlo en',
@@ -979,4 +985,12 @@ export const selling: Words = {
     'El primer número de días tiene que ser el menor',
   'Too heavy for one parcel. Make two of it.':
     'Pesa demasiado para un paquete. Haz dos.',
+  'Open my shop': 'Abrir mi tienda',
+  'Somebody else keeps the companies here':
+    'Las empresas se gestionan en otro sitio',
+  'Somebody looks at every new shop here': 'Aquí se revisa cada tienda nueva',
+  'This shop isn’t open': 'Esta tienda no está abierta',
+  'Three answers are enough, and your shop is open.':
+    'Bastan tres respuestas y tu tienda está abierta.',
+  'You have a shop already': 'Ya tienes una tienda',
 };

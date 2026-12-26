@@ -1,12 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { Picture } from '@marketplace/core/media/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { MediaStore } from '@marketplace/listing/media/data-access';
 import { View360Options, readView360Options } from '../view360-options';
 import { View360Turning } from '../view360-turning';
@@ -14,25 +12,11 @@ import { View360Turning } from '../view360-turning';
 /** Turns the thing around, picture by picture. */
 @Component({
   selector: 'listing-view360-widget',
-  imports: [
-    Button,
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    MediaImage,
-    TextPipe,
-    View360Turning,
-  ],
+  imports: [Button, MediaImage, TextPipe, View360Turning, WidgetFrame],
   templateUrl: './view360-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .frame {
       overflow: hidden;
@@ -52,9 +36,6 @@ import { View360Turning } from '../view360-turning';
       color: var(--color-text-muted);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !pictures().length))`,
-  },
 })
 export class View360Widget {
   private readonly widget = injectWidget<View360Options>();

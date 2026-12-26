@@ -1,20 +1,24 @@
-import type { DataSource } from '@marketplace/core/api/util';
+import { Cause, Effect } from 'effect';
 import {
   SAVED,
   type Subjects,
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
+import type { DataSource } from '@marketplace/core/sources/util';
 import {
+  type Seed,
   type SeedRecord,
   type Seeds,
   createDemoConnection,
 } from '@marketplace/sources/demo/connection';
-import { readers } from '../registry/readers';
+import { kinds } from '../registry/kinds';
 import type { ChosenMarket } from './own-markets';
 import { plannedSources } from './planned-sources';
+import { WrongMarket } from './wrong-market';
 
 type Item = SeedRecord & Readonly<Record<string, unknown>>;
 type Source = Pick<DataSource<Item, unknown>, 'find' | 'list'>;
+type SourceOf = (kind: string) => Source;
 
 /** So many of one kind are enough to see what is wrong. */
 const MOST_NAMED = 5;
@@ -24,99 +28,105 @@ const MOST_NAMED = 5;
  * one that names something nobody has. It opens everything the market chose,
  * apart from what people changed since.
  */
-export async function checkSeeds(
+export const checkSeeds = Effect.fn('checkSeeds')(function* (
   markets: readonly ChosenMarket[],
-): Promise<void> {
+) {
   for (const { preset, configuration, seeds, personal } of markets) {
-    const { market } = configuration;
     if (!seeds) continue;
     const merged = mergeConfiguration(preset.configuration, configuration);
-    const sourceOf = (kind: string, own?: Seeds) => {
+    const sourcesWith = (own?: Seeds): SourceOf => {
       const connection = createDemoConnection({ seedsOf: () => own });
-      return plannedSources(
-        {},
-        connection,
-      )(merged)
-        .find((one) => one.source === 'demo' && one.kind === kind)
-        ?.create() as Source;
+      const all = plannedSources({}, connection)(merged);
+      return (kind) =>
+        all
+          .find((one) => one.source === 'demo' && one.kind === kind)
+          ?.create() as Source;
     };
-    const problems: string[] = [];
-    for (const [kind, seed] of Object.entries(seeds.kinds)) {
-      try {
-        const source = sourceOf(kind, seeds);
-        if (typeof seed === 'string') continue;
-        problems.push(
-          ...namesTwice(seed),
-          ...(await wrongIn(kind, seed as readonly Item[], source, () =>
-            sourceOf(kind),
-          )),
-          ...(kind === 'listing' ? withoutType(seed, merged.catalog) : []),
-        );
-      } catch (error) {
-        problems.push(`${kind}: ${(error as Error).message}`);
-      }
-    }
-    problems.push(
-      ...(await lostFavourites(personal, (kind) => sourceOf(kind, seeds))),
-    );
-    if (problems.length) {
-      throw new Error(
-        [`${market} can't start with its seeds:`, ...new Set(problems)].join(
-          '\n  ',
+    const own = sourcesWith(seeds);
+    const problems = yield* Effect.forEach(
+      Object.entries(seeds.kinds),
+      ([kind, seed]) =>
+        wrongIn(kind, seed, own, sourcesWith()).pipe(
+          Effect.map((wrong) => [
+            ...wrong,
+            ...(kind === 'listing' ? withoutType(seed, merged.catalog) : []),
+          ]),
+          // What can't be made up breaks while it is.
+          Effect.catchCause((cause) =>
+            Effect.succeed([
+              `${kind}: ${Cause.prettyErrors(cause)[0]?.message}`,
+            ]),
+          ),
         ),
-      );
+    );
+    const all = [...problems.flat(), ...(yield* lostFavourites(personal, own))];
+    if (all.length) {
+      return yield* new WrongMarket({
+        message: [
+          `${configuration.market} can't start with its seeds:`,
+          ...new Set(all),
+        ].join('\n  '),
+      });
     }
   }
-}
+});
 
-async function wrongIn(
+const wrongIn = Effect.fnUntraced(function* (
   kind: string,
-  seed: readonly Item[],
-  source: Source,
-  madeUp: () => Source,
-): Promise<readonly string[]> {
-  const read = readers[kind];
-  const items = await source.find(seed.map(({ id }) => id));
-  const half = items.filter((item) => !read(item)).slice(0, MOST_NAMED);
+  seed: Seed,
+  own: SourceOf,
+  madeUp: SourceOf,
+) {
+  // Opening it makes up what it should.
+  const source = own(kind);
+  if (typeof seed === 'string') return [];
+  const items = yield* source.find(seed.map(({ id }) => id));
+  const half = items
+    .filter((item) => !kinds[kind].read(item))
+    .slice(0, MOST_NAMED);
   // Those that are made up are whole, so they show what is missing.
   const [whole] = half.length
-    ? (await madeUp().list({ pageSize: 1 })).items
+    ? (yield* madeUp(kind).list({ pageSize: 1 })).items
     : [];
   return [
+    ...namesTwice(seed),
     ...half.map((item) => {
       const wrong = differences(kind, item, whole);
       return `${kind} ${item.id} isn't complete${wrong ? `: look at ${wrong}` : ''}`;
     }),
     ...items.flatMap((item) => dangling(kind, item)).slice(0, MOST_NAMED),
   ];
-}
+});
 
 /** What a whole one can't take over from this one. */
 const differences = (kind: string, item: Item, whole: Item | undefined) =>
   Object.keys(whole ?? {})
-    .filter((name) => !readers[kind]({ ...whole, [name]: item[name] }))
+    .filter((name) => !kinds[kind].read({ ...whole, [name]: item[name] }))
     .join(', ');
 
 /** Whose they are and what they saved has to be there as well. */
-async function lostFavourites(
+const lostFavourites = Effect.fnUntraced(function* (
   personal: ReadonlyMap<string, Subjects> = new Map(),
-  sourceOf: (kind: string) => Source,
-): Promise<readonly string[]> {
+  own: SourceOf,
+) {
   const saved = [...personal.values()].map((subjects) => subjects[SAVED]);
   const named = {
     user: [...personal.keys()],
     listing: saved.flatMap(({ listings }) => listings as string[]),
     seller: saved.flatMap(({ sellers }) => sellers as string[]),
   };
-  const lost = Object.entries(named).map(async ([kind, ids]) => {
-    if (!ids.length) return [];
-    const there = new Set((await sourceOf(kind).find(ids)).map(({ id }) => id));
-    return ids
-      .filter((id) => !there.has(id))
-      .map((id) => `favourites name the ${kind} ${id}, who isn't there`);
-  });
-  return (await Promise.all(lost)).flat().slice(0, MOST_NAMED);
-}
+  const lost = yield* Effect.forEach(
+    Object.entries(named).filter(([, ids]) => ids.length),
+    ([kind, ids]) =>
+      Effect.map(own(kind).find(ids), (found) => {
+        const there = new Set(found.map(({ id }) => id));
+        return ids
+          .filter((id) => !there.has(id))
+          .map((id) => `favourites name the ${kind} ${id}, who isn't there`);
+      }),
+  );
+  return lost.flat().slice(0, MOST_NAMED);
+});
 
 /** Whoever isn't there is called by their id. */
 const dangling = (kind: string, item: Item): readonly string[] =>
@@ -138,10 +148,14 @@ function namesTwice(seed: readonly SeedRecord[]): readonly string[] {
 }
 
 const withoutType = (
-  seed: readonly SeedRecord[],
+  seed: Seed,
   catalog: Readonly<Record<string, unknown>>,
 ): readonly string[] =>
-  (seed as readonly Item[])
-    .filter(({ type }) => !Object.hasOwn(catalog, String(type)))
-    .slice(0, MOST_NAMED)
-    .map(({ id, type }) => `listing ${id} is a "${type}", not in the catalog`);
+  typeof seed === 'string'
+    ? []
+    : (seed as readonly Item[])
+        .filter(({ type }) => !Object.hasOwn(catalog, String(type)))
+        .slice(0, MOST_NAMED)
+        .map(
+          ({ id, type }) => `listing ${id} is a "${type}", not in the catalog`,
+        );

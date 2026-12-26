@@ -1,6 +1,7 @@
 export * from './lib/changing-page';
 export * from './lib/page-transitions/page-transitions';
 export {
+  SharedParts,
   SharedPicture,
-  SharedPictures,
-} from './lib/shared-picture/shared-picture';
+  SharedTitle,
+} from './lib/shared-parts/shared-parts';

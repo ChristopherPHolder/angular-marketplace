@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { NumberPipe } from '@marketplace/core/localization/ui';
 import { TeamListRecord } from '../team-list-record';
 
-/** One below the other. */
+/** One below the other, or beside each other and going on to the side. */
 @Component({
   selector: 'product-team-list-rows',
   imports: [NumberPipe],
@@ -34,8 +34,20 @@ import { TeamListRecord } from '../team-list-record';
     span {
       color: var(--color-text-muted);
     }
+    :host(.carousel) ul {
+      grid-auto-flow: column;
+      grid-auto-columns: min(75%, 16rem);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-block-end: calc(var(--space) * 2);
+    }
+    :host(.carousel) li {
+      scroll-snap-align: start;
+    }
   `,
+  host: { '[class.carousel]': 'isCarousel()' },
 })
 export class TeamListRows {
   readonly rows = input.required<readonly TeamListRecord[]>();
+  readonly isCarousel = input(false);
 }

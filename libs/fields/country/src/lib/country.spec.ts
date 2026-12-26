@@ -1,5 +1,3 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
@@ -9,14 +7,17 @@ import { CountryCardLabel } from './country-card-label/country-card-label';
 import { CountryFilter } from './country-filter/country-filter';
 import { CountryFormInput } from './country-form-input/country-form-input';
 import { CountryComparisonCell } from './country-comparison-cell/country-comparison-cell';
-import { CountryTableCell } from './country-table-cell/country-table-cell';
 import { CountrySettings } from './country-settings/country-settings';
+import { drawField } from '@marketplace/fields/testing';
+import { CountryComparisonCell as CountryTableCell } from './country-comparison-cell/country-comparison-cell';
 
 const attribute: AttributeDefinition = {
   name: 'country',
   label: 'Country',
   type: 'country',
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/country', () => {
   it.each([
@@ -103,44 +104,4 @@ describe('fields/country', () => {
 
     expect(changed).toHaveBeenLastCalledWith({ ...attribute, options: ['AT'] });
   });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

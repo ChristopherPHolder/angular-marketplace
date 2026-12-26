@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readRatingSummaryOptions } from './rating-summary-options';
 
 /** What the studio asks about “Rating summary”. */
-export const ratingsummarySettings = widgetSettings(readRatingSummaryOptions, [
+export const ratingSummarySettings = widgetSettings(readRatingSummaryOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'whenEmpty',

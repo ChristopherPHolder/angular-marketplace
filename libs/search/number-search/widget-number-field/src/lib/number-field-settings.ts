@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readNumberFieldOptions } from './number-field-options';
 
 /** What the studio asks about “Number field”. */
-export const numberfieldSettings = widgetSettings(readNumberFieldOptions, [
+export const numberFieldSettings = widgetSettings(readNumberFieldOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'question', label: 'What it asks', type: 'text' },
   {

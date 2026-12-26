@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readWhatItSavesOptions } from './what-it-saves-options';
 
 /** What the studio asks about “What it saves”. */
-export const whatitsavesSettings = widgetSettings(readWhatItSavesOptions, [
+export const whatItSavesSettings = widgetSettings(readWhatItSavesOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'saved',

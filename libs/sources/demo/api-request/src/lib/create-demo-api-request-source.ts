@@ -1,24 +1,21 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  API_REQUEST_KIND,
+  ApiRequest,
+  ApiRequestDraft,
+} from '@marketplace/entities/api-request/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { ApiRequestSource } from '@marketplace/entities/api-request/contract';
-import {
-  ApiRequest,
-  ApiRequestDraft,
-  apiRequestTitle,
-  selectApiRequests,
-} from '@marketplace/entities/api-request/model';
-
 import { ApiRequestRecord, makeApiRequests } from './make-api-requests';
 
 /** Requests that live in memory. What people change stays until the server stops. */
 export function createDemoApiRequestSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): ApiRequestSource {
+): DataSource<ApiRequest, ApiRequestDraft> {
   const demo = connection.market(market);
 
   const settle = (item: ApiRequestRecord): ApiRequest => ({
@@ -26,16 +23,11 @@ export function createDemoApiRequestSource(
     keyName: demo.nameOf('api-key', item.keyId),
     ownerName: demo.nameOf('user', item.ownerId),
   });
-  const table = demo.table<ApiRequest>(
-    'api-request',
-    apiRequestTitle,
-    (start, chance) => makeApiRequests(start, chance).map(settle),
-  );
+  const table = demo.tableOf(API_REQUEST_KIND, makeApiRequests, settle);
 
   return demoSource<ApiRequest, ApiRequestDraft, ApiRequestRecord>({
-    label: 'request',
+    kind: API_REQUEST_KIND,
     table,
-    select: selectApiRequests,
     begin: (draft, id) => ({ ...draft, id }),
     settle,
   });

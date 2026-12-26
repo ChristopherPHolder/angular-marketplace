@@ -7,9 +7,7 @@ import { Icon } from '@marketplace/design-system/icon';
 import {
   SELLER_KIND_OPTIONS,
   Seller,
-  sellerOption,
 } from '@marketplace/entities/seller/model';
-import { SellerTitlePipe } from '@marketplace/entities/seller/ui';
 import { SellerCardOptions } from '../seller-card-options';
 import { SellerCardLetter } from '../seller-card-letter/seller-card-letter';
 import { injectContact } from '../seller-contact';
@@ -23,7 +21,6 @@ import { injectContact } from '../seller-contact';
     Icon,
     MarketLink,
     SellerCardLetter,
-    SellerTitlePipe,
     TextPipe,
     TimeSincePipe,
   ],
@@ -41,7 +38,9 @@ export class SellerCardContactBox {
 
   protected readonly isShown = signal(false);
   protected readonly kind = computed(
-    () => sellerOption(SELLER_KIND_OPTIONS, this.seller().kind).label,
+    () =>
+      SELLER_KIND_OPTIONS.find(({ value }) => value === this.seller().kind)
+        ?.label ?? '',
   );
   protected readonly phone = computed(() =>
     this.options().contact === 'message'

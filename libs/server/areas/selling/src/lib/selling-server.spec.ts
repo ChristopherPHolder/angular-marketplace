@@ -1,13 +1,11 @@
 // @vitest-environment node
+import { Effect } from 'effect';
 import { NewCompany, TeamSource } from '@marketplace/server/plugins';
 import { CompanyMember, CompanyRole } from '@marketplace/core/session/util';
 import { sellerMother } from '@marketplace/entities/seller/testing';
-import {
-  Client,
-  createPluginServer,
-  people,
-} from '@marketplace/server/testing';
-import { visitorOf, SessionStore } from '@marketplace/server/session';
+import { Client } from '@marketplace/server/http/testing';
+import { createPluginServer, people } from '@marketplace/server/testing';
+import { Sessions, visitorOf } from '@marketplace/server/session';
 import { sellingServer } from './selling-server';
 
 const SALES = ['selling.sales.manage', 'selling.sales.view'];
@@ -148,15 +146,12 @@ describe('a new shop', () => {
     userId: 'demo:ada',
     status: 'pending',
   });
-  const dora = visitorOf(new SessionStore().open(people.dora, 'sneakers'));
-  const ada = visitorOf(new SessionStore().open(people.ada, 'sneakers'));
-
   it('belongs to whoever asked for it, once the market lets it in', async () => {
-    const { data, told, opened } = await setup([asked]);
+    const { change, told, opened } = await setup([asked]);
 
-    await data.change('seller', asked.id, { status: 'active' }, dora);
-    await data.change('seller', asked.id, { status: 'away' }, ada);
-    await data.change('seller', asked.id, { status: 'active' }, ada);
+    await change(asked.id, { status: 'active' }, 'dora');
+    await change(asked.id, { status: 'away' }, 'ada');
+    await change(asked.id, { status: 'active' }, 'ada');
 
     await expect
       .poll(() => told)
@@ -168,14 +163,14 @@ describe('a new shop', () => {
 
   it('is checked again when the business has another name', async () => {
     const shop = { ...asked, status: 'active', verified: true } as const;
-    const { data } = await setup([shop]);
+    const { data, run, change } = await setup([shop]);
     const isVerified = async () =>
-      (await data.findOne('seller', shop.id))['verified'];
+      (await run(data.findOne('seller', shop.id)))['verified'];
 
-    await data.change('seller', shop.id, { about: 'New here' }, ada);
-    await data.change('seller', shop.id, { legalName: 'Pier Ltd' }, dora);
+    await change(shop.id, { about: 'New here' }, 'ada');
+    await change(shop.id, { legalName: 'Pier Ltd' }, 'dora');
     expect(await isVerified()).toBe(true);
-    await data.change('seller', shop.id, { legalName: 'Other Ltd' }, ada);
+    await change(shop.id, { legalName: 'Other Ltd' }, 'ada');
 
     await expect.poll(isVerified).toBe(false);
   });
@@ -185,14 +180,14 @@ describe('/shops', () => {
   const pier = { name: ' Pier 9 ', kind: 'private', contactPhone: '555 0100' };
 
   it('opens one at once where nobody looks at it first', async () => {
-    const { signedIn, data, opened } = await setup([], { review: false });
+    const { signedIn, data, run, opened } = await setup([], { review: false });
 
     const answer = await signedIn('ada').post('/shops', pier);
     const again = await signedIn('ada').post('/shops', pier);
 
     expect(answer.statusCode).toBe(201);
     const { id } = answer.json();
-    expect(await data.findOne('seller', id)).toMatchObject({
+    expect(await run(data.findOne('seller', id))).toMatchObject({
       name: 'Pier 9',
       contactPhone: '555 0100',
       userId: 'demo:ada',
@@ -231,18 +226,19 @@ describe('/shops/:id/letters', () => {
     return client;
   };
 
-  it('brings what a guest writes to the seller', async () => {
-    const { visitor, data } = await setup([shop]);
+  it('brings what a guest writes to the seller, who hasn’t read it yet', async () => {
+    const { visitor, data, run } = await setup([shop]);
 
     const answer = await guest(visitor()).post('/shops/demo:9/letters', letter);
 
     expect(answer.statusCode).toBe(204);
-    expect(await data.all('conversation')).toMatchObject([
+    expect(await run(data.all('conversation'))).toMatchObject([
       {
         withId: 'demo:ben',
         startedById: '',
         guest: { name: 'Rune', email: 'rune@mail.invalid', phone: '555 0100' },
         messages: [{ text: 'Is it still there?' }],
+        unread: 1,
       },
     ]);
   });
@@ -281,40 +277,57 @@ async function setup(
   };
   const opened: NewCompany[] = [];
   const teams: TeamSource = {
-    find: async (id) =>
-      id === 'demo:kicks' ? structuredClone(team) : undefined,
-    async invite(_id, { name, email, roleId }) {
-      const one = { ...member(`m-${name}`, name, roleId), email };
-      team.members.push(one);
-      return one;
-    },
-    async giveRole(_id, memberId, roleId) {
-      team.members = team.members.map((one) =>
-        one.id === memberId ? { ...one, roleId } : one,
-      );
-    },
-    async remove(_id, memberId) {
-      team.members = team.members.filter(({ id }) => id !== memberId);
-    },
-    async saveRole(_id, { id = 'new', name, permissions }) {
-      const one = { ...role(id, permissions), name };
-      team.roles = [...team.roles.filter((other) => other.id !== id), one];
-      return one;
-    },
-    async removeRole(_id, roleId) {
-      team.roles = team.roles.filter(({ id }) => id !== roleId);
-    },
+    find: (id) =>
+      Effect.sync(() =>
+        id === 'demo:kicks' ? structuredClone(team) : undefined,
+      ),
+    invite: (_id, { name, email, roleId }) =>
+      Effect.sync(() => {
+        const one = { ...member(`m-${name}`, name, roleId), email };
+        team.members.push(one);
+        return one;
+      }),
+    giveRole: (_id, memberId, roleId) =>
+      Effect.sync(() => {
+        team.members = team.members.map((one) =>
+          one.id === memberId ? { ...one, roleId } : one,
+        );
+      }),
+    remove: (_id, memberId) =>
+      Effect.sync(() => {
+        team.members = team.members.filter(({ id }) => id !== memberId);
+      }),
+    saveRole: (_id, { id = 'new', name, permissions }) =>
+      Effect.sync(() => {
+        const one = { ...role(id, permissions), name };
+        team.roles = [...team.roles.filter((other) => other.id !== id), one];
+        return one;
+      }),
+    removeRole: (_id, roleId) =>
+      Effect.sync(() => {
+        team.roles = team.roles.filter(({ id }) => id !== roleId);
+      }),
   };
   const companies = {
     teams,
-    open: async (company: NewCompany) => void opened.push(company),
+    open: (company: NewCompany) => Effect.sync(() => void opened.push(company)),
   };
   const server = await createPluginServer(sellingServer, {
     items: { seller, conversation: [] },
     companies,
     configuration: shops && { selling: { shops } },
   });
-  return { ...server, team, opened };
+  /** Changes the shop as one of them, like a page does. */
+  const change = (id: string, changes: object, by: 'ada' | 'dora') =>
+    server.run(
+      Effect.gen(function* () {
+        const sessions = yield* Sessions;
+        const { session } = yield* sessions.open(people[by], 'sneakers');
+        const visitor = visitorOf(session);
+        yield* server.data.change('seller', id, { ...changes }, visitor);
+      }),
+    );
+  return { ...server, team, opened, change };
 }
 
 function member(id: string, name: string, roleId: string): CompanyMember {

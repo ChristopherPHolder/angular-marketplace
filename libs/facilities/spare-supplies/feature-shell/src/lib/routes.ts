@@ -1,84 +1,84 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SpareSuppliesStore } from '@marketplace/facilities/spare-supplies/data-access';
+import { REQUISITION_VIEWS } from '@marketplace/entities/requisition/ui';
 
-/**
- * Bulbs, soap and spare parts.
- * Only for people with `facilities.spare-supplies.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Bulbs, soap and spare parts. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('facilities/spare-supplies'),
-      permissionGuard('facilities.spare-supplies.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Facility supplies',
-        resolve: {
-          page: pageLayout('facilities/spare-supplies/facility-supplies'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/spare-supplies/feature-facility-supplies'
-            )
-          ).FacilitySuppliesPage,
-      },
-      {
-        path: 'supply-item/:id',
-        title: 'Supply item',
-        resolve: { page: pageLayout('facilities/spare-supplies/supply-item') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/spare-supplies/feature-supply-item'
-            )
-          ).SupplyItemPage,
-      },
-      {
-        path: 'request-supplies',
-        title: 'Request supplies',
-        resolve: {
-          page: pageLayout('facilities/spare-supplies/request-supplies'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/spare-supplies/feature-request-supplies'
-            )
-          ).RequestSuppliesPage,
-      },
-      {
-        path: 'supply-consumption',
-        title: 'Supply consumption',
-        resolve: {
-          page: pageLayout('facilities/spare-supplies/supply-consumption'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/spare-supplies/feature-supply-consumption'
-            )
-          ).SupplyConsumptionPage,
-      },
-      {
-        path: 'reorder-supplies',
-        title: 'Reorder supplies',
-        resolve: {
-          page: pageLayout('facilities/spare-supplies/reorder-supplies'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/facilities/spare-supplies/feature-reorder-supplies'
-            )
-          ).ReorderSuppliesPage,
-      },
-    ],
+    domain: 'facilities/spare-supplies',
+    access: 'permission',
+    store: SpareSuppliesStore,
+    views: REQUISITION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'facility-supplies',
+      title: 'Facility supplies',
+      intro: 'Requests for supplies and their state.',
+    },
+    {
+      page: 'detail',
+      name: 'supply-item',
+      title: 'Supply item',
+    },
+    {
+      page: 'create',
+      name: 'request-supplies',
+      title: 'Request supplies',
+      intro: 'Ask for what the cupboard lacks.',
+      submit: 'Send the request',
+      done: 'Your request is with the approver.',
+      about: 'listing',
+    },
+    {
+      page: 'overview',
+      name: 'supply-consumption',
+      title: 'Supply consumption',
+      intro: 'What gets used up, and how fast.',
+      notes: [
+        {
+          heading: 'Two weeks',
+          text: 'Keep a fortnight of the common things. More only gathers dust.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'reorder-supplies',
+      title: 'Reorder supplies',
+      intro: 'Top up what runs low.',
+      submit: 'Reorder',
+      done: 'The order is prepared.',
+      steps: [
+        {
+          name: 'Reorder',
+          schema: {
+            fields: [
+              {
+                name: 'article',
+                label: 'Article',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'quantity',
+                label: 'Quantity',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 10000,
+              },
+              {
+                name: 'deliver',
+                label: 'Deliver to',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

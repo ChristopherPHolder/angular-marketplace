@@ -1,4 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   MoneyPipe,
   NumberPipe,
@@ -9,8 +10,10 @@ import { Texts } from '@marketplace/core/localization/util';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Icon } from '@marketplace/design-system/icon';
-import { VenueEvent } from '@marketplace/entities/venue-event/model';
-import { VenueEventLabel } from '@marketplace/entities/venue-event/ui';
+import {
+  VENUE_EVENT_KIND,
+  VenueEvent,
+} from '@marketplace/entities/venue-event/model';
 import { HallPlan } from '@marketplace/toolkit/hall-plan';
 import {
   placesWithoutPrice,
@@ -24,12 +27,12 @@ import {
   imports: [
     CardLink,
     Icon,
+    KindLabel,
     MarketLink,
     MoneyPipe,
     NumberPipe,
     TextPipe,
     TimePipe,
-    VenueEventLabel,
   ],
   template: `
     <div class="what">
@@ -43,7 +46,7 @@ import {
         {{ event().venueName }}</span
       >
     </div>
-    <entity-venue-event-label [venueEvent]="event()" />
+    <core-kind-label [kind]="venueEventKind" [one]="event()" />
     @if (range(); as range) {
       <div class="shares" aria-hidden="true">
         @for (zone of zones(); track zone.zone.id) {
@@ -70,6 +73,7 @@ import {
   styleUrl: './price-line.scss',
 })
 export class PriceLine {
+  protected readonly venueEventKind = VENUE_EVENT_KIND;
   readonly event = input.required<VenueEvent>();
   /** Without it, nobody knows how many places there are. */
   readonly plan = input<HallPlan>();

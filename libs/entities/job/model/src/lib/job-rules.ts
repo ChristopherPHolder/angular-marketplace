@@ -1,40 +1,4 @@
 import type { Job } from './job';
-import type { JobStatus } from './job-options';
-
-/** What to call one, in a list or a page title. */
-export function jobTitle(job: Job): string {
-  return job.title;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<JobStatus, readonly JobStatus[]>> = {
-  draft: ['open'],
-  open: ['paused', 'filled', 'closed'],
-  paused: ['open', 'closed'],
-  filled: ['open'],
-  closed: ['open'],
-};
-
-const OPEN: readonly JobStatus[] = ['draft', 'open', 'paused'];
-
-export function nextJobStatuses({
-  status,
-}: Pick<Job, 'status'>): readonly JobStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canJobBecome(
-  { status }: Pick<Job, 'status'>,
-  next: JobStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isJobOpen({ status }: Pick<Job, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 const DAY = 86_400_000;
 

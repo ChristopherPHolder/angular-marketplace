@@ -3,12 +3,11 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { Rating } from '@marketplace/design-system/rating';
 import { Review } from '@marketplace/entities/review/model';
-import { ReviewTitlePipe } from '@marketplace/entities/review/ui';
 
 /** What buyers photographed, large beside what they write. */
 @Component({
   selector: 'listing-review-list-with-photos',
-  imports: [MediaImage, Rating, ReviewTitlePipe, TextPipe],
+  imports: [MediaImage, Rating, TextPipe],
   templateUrl: './review-list-with-photos.html',
   styles: `
     ul {

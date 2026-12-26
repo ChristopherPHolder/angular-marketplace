@@ -8,7 +8,7 @@ import { Alert } from '@marketplace/design-system/alert';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { isClaimOpen } from '@marketplace/entities/claim/model';
+import { CLAIM_KIND } from '@marketplace/entities/claim/model';
 import { ClaimsStore } from '@marketplace/orders/claims/data-access';
 import { problemsWith } from '@marketplace/orders/claims/util';
 import { ClaimForm } from '../claim-form/claim-form';
@@ -51,7 +51,9 @@ export class OpenAClaimPage {
   });
   /** Nobody should ask twice for the same thing without knowing. */
   protected readonly running = computed(() =>
-    (this.others.hasValue() ? this.others.value().items : []).find(isClaimOpen),
+    (this.others.hasValue() ? this.others.value().items : []).find(
+      CLAIM_KIND.isOpen,
+    ),
   );
 
   constructor() {

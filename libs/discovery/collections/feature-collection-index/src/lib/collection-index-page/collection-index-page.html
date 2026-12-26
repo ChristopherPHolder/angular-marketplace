@@ -22,9 +22,10 @@
       @let found = list.value();
       @if (found.items.length) {
         <core-arrangement small [label]="'Collections' | text">
-          <entity-collection-tile
+          <core-kind-tile
+            [kind]="collectionKind"
             *coreEach="let collection of found.items"
-            [collection]="collection"
+            [one]="collection"
             [link]="'discovery/collections/collection/' + collection.id"
           />
         </core-arrangement>

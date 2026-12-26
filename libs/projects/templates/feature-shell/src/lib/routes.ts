@@ -1,80 +1,107 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TemplatesStore } from '@marketplace/projects/templates/data-access';
+import { PROJECT_VIEWS } from '@marketplace/entities/project/ui';
 
-/**
- * Proven starting points for new work.
- * Only for people with `projects.templates.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Proven starting points for new work. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('projects/templates'),
-      permissionGuard('projects.templates.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Project templates',
-        resolve: { page: pageLayout('projects/templates/project-templates') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/templates/feature-project-templates'
-            )
-          ).ProjectTemplatesPage,
-      },
-      {
-        path: 'project-template/:id',
-        title: 'Project template',
-        resolve: { page: pageLayout('projects/templates/project-template') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/templates/feature-project-template'
-            )
-          ).ProjectTemplatePage,
-      },
-      {
-        path: 'make-a-project-template',
-        title: 'Make a project template',
-        resolve: {
-          page: pageLayout('projects/templates/make-a-project-template'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/templates/feature-make-a-project-template'
-            )
-          ).MakeAProjectTemplatePage,
-      },
-      {
-        path: 'template-results',
-        title: 'Template results',
-        resolve: { page: pageLayout('projects/templates/template-results') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/templates/feature-template-results'
-            )
-          ).TemplateResultsPage,
-      },
-      {
-        path: 'start-from-a-template',
-        title: 'Start from a template',
-        resolve: {
-          page: pageLayout('projects/templates/start-from-a-template'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/templates/feature-start-from-a-template'
-            )
-          ).StartFromATemplatePage,
-      },
-    ],
+    domain: 'projects/templates',
+    access: 'permission',
+    store: TemplatesStore,
+    views: PROJECT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'project-templates',
+      title: 'Project templates',
+      intro: 'Projects ready to be copied.',
+    },
+    {
+      page: 'detail',
+      name: 'project-template',
+      title: 'Project template',
+    },
+    {
+      page: 'ask',
+      name: 'make-a-project-template',
+      title: 'Make a project template',
+      intro: 'Turn a project that went well into a pattern.',
+      submit: 'Make the template',
+      done: 'The template is saved.',
+      steps: [
+        {
+          name: 'Template',
+          schema: {
+            fields: [
+              {
+                name: 'sourceProject',
+                label: 'Source project',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'templateName',
+                label: 'Template name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'includeTaskOwners',
+                label: 'Include task owners',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'template-results',
+      title: 'Template results',
+      intro: 'Whether projects from templates finish better.',
+      notes: [
+        {
+          heading: 'Prune it',
+          text: 'Delete the steps every team skips. A short template gets followed.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'start-from-a-template',
+      title: 'Start from a template',
+      intro: 'Get a whole plan in one step.',
+      submit: 'Start',
+      done: 'The project is created from the template.',
+      steps: [
+        {
+          name: 'Start',
+          schema: {
+            fields: [
+              {
+                name: 'templateUse',
+                label: 'Template to use',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newProjectName',
+                label: 'New project name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'startDate',
+                label: 'Start date',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

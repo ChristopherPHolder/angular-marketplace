@@ -1,7 +1,8 @@
 /**
  * Runs in the page. Says which headings and controls somebody can't see whole:
  * cut off at a side, or under something else once they are scrolled to. And which
- * widgets have no width, because they are a size container in a row.
+ * widgets have no width, because they are a size container in a row, or still show
+ * although they have nothing to say.
  */
 export function findProblems() {
   const problems = [];
@@ -23,6 +24,15 @@ export function findProblems() {
     if (widget.getBoundingClientRect().width < 1)
       problems.push(`${widget.localName} has no width`);
   }
+  for (const card of document.querySelectorAll('ds-card, core-kind-card')) {
+    if (!card.textContent.trim() || !card.checkVisibility()) continue;
+    if (card.getBoundingClientRect().width < 1)
+      problems.push(`${placeOf(card)} has no width`);
+  }
+  // A style of its own wins over `hidden`.
+  for (const nothing of document.querySelectorAll('core-widget-host [hidden]'))
+    if (nothing.checkVisibility())
+      problems.push(`${placeOf(nothing)} is hidden and still there`);
   return [...new Set(problems)];
 
   function isShown(element) {
@@ -33,11 +43,22 @@ export function findProblems() {
       // Links to skip something wait above the page until somebody needs them.
       bottom + scrollY > 0 &&
       !element.closest('[inert], [aria-hidden="true"]') &&
+      !parentsOf(element).some(isOnlyRead) &&
       element.checkVisibility({
         opacityProperty: true,
         visibilityProperty: true,
       }) &&
       getComputedStyle(element).pointerEvents !== 'none'
+    );
+  }
+
+  /** There for screen readers, in a pixel nobody sees. */
+  function isOnlyRead(parent) {
+    const { width, height } = parent.getBoundingClientRect();
+    return (
+      width <= 1 &&
+      height <= 1 &&
+      getComputedStyle(parent).overflow !== 'visible'
     );
   }
 
@@ -70,6 +91,16 @@ export function findProblems() {
   }
 
   function coveredBy(element) {
+    // What sticks may let the rest of the page slide over it, once that starts.
+    if (parentsOf(element).some(isSticky)) {
+      scrollTo({ top: 0, behavior: 'instant' });
+      const [{ left, top, width, height }] = element.getClientRects();
+      const found = document.elementFromPoint(
+        left + width / 2,
+        top + height / 2,
+      );
+      if (found && isPartOf(element, found)) return undefined;
+    }
     // The middle is not enough: half of a button may be under something. Each
     // point is looked at in the middle of the window, away from its bars.
     for (const share of [0.5, 0.1, 0.9]) {
@@ -87,6 +118,10 @@ export function findProblems() {
       if (!isPartOf(element, found)) return found;
     }
     return undefined;
+  }
+
+  function isSticky(parent) {
+    return getComputedStyle(parent).position === 'sticky';
   }
 
   /** A link may lie around or over a whole card, so its card counts too. */

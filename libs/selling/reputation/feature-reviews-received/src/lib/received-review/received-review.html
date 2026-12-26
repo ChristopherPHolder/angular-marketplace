@@ -1,10 +1,10 @@
-<entity-review-card [review]="review()">
+<core-kind-card [views]="reviewViews" [one]="review()">
   <a
     slot="actions"
     [coreMarketLink]="'listing/details/listing-details/' + review().listingId"
     >{{ review().listingName }}</a
   >
-</entity-review-card>
+</core-kind-card>
 @if (canManage()) {
   @if (isWriting()) {
     <form (submit)="$event.preventDefault(); send()">

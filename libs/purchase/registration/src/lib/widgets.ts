@@ -1,7 +1,10 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { loadsOf } from '@marketplace/core/widgets/util';
+import { presets } from './presets';
 
 export const loads: WidgetLoads = {
+  ...loadsOf(presets),
   'bag/buy-box': () =>
     import('@marketplace/purchase/bag/widget-buy-box').then(
       (m) => m.BuyBoxWidget,
@@ -58,10 +61,6 @@ export const loads: WidgetLoads = {
     import('@marketplace/purchase/vouchers/widget-voucher-field').then(
       (m) => m.VoucherFieldWidget,
     ),
-  'vouchers/voucher-banner': () =>
-    import('@marketplace/purchase/vouchers/widget-voucher-banner').then(
-      (m) => m.VoucherBannerWidget,
-    ),
   'gift-cards/gift-card-balance': () =>
     import('@marketplace/purchase/gift-cards/widget-gift-card-balance').then(
       (m) => m.GiftCardBalanceWidget,
@@ -74,10 +73,6 @@ export const loads: WidgetLoads = {
     import(
       '@marketplace/purchase/subscriptions/widget-subscribe-and-save'
     ).then((m) => m.SubscribeAndSaveWidget),
-  'escrow/escrow-explainer': () =>
-    import('@marketplace/purchase/escrow/widget-escrow-explainer').then(
-      (m) => m.EscrowExplainerWidget,
-    ),
   'contracts/contract-status': () =>
     import('@marketplace/purchase/contracts/widget-contract-status').then(
       (m) => m.ContractStatusWidget,

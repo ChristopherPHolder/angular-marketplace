@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readDashboardCardOptions } from './dashboard-card-options';
 
 /** What the studio asks about “Dashboard card”. */
-export const dashboardcardSettings = widgetSettings(readDashboardCardOptions, [
+export const dashboardCardSettings = widgetSettings(readDashboardCardOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'period',

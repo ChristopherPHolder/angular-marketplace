@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import {
   Seeds,
@@ -12,34 +14,43 @@ const market = mergeConfiguration({
 });
 
 describe(createDemoCategorySource, () => {
-  it('describes those it makes up', async () => {
-    const { items } = await setup().list();
+  it.effect('describes those it makes up', () =>
+    Effect.gen(function* () {
+      const { items } = yield* setup().list();
 
-    expect(items[0].description).toBeTruthy();
-  });
+      expect(items[0].description).toBeTruthy();
+    }),
+  );
 
-  it('shows all that the market brought, and invents no words about them', async () => {
-    const category = Array.from({ length: 15 }, (_, index) => ({
-      id: `demo:${index + 1}`,
-      name: `Boats ${index + 1}`,
-      type: 'boat',
-    }));
+  it.effect(
+    'shows all that the market brought, and invents no words about them',
+    () =>
+      Effect.gen(function* () {
+        const category = Array.from({ length: 15 }, (_, index) => ({
+          id: `demo:${index + 1}`,
+          name: `Boats ${index + 1}`,
+          type: 'boat',
+        }));
 
-    const { items } = await setup({ kinds: { category } }).list();
+        const { items } = yield* setup({ kinds: { category } }).list();
 
-    expect(items.map(({ name }) => name)).toEqual(
-      category.map(({ name }) => name),
-    );
-    expect(new Set(items.map(({ status }) => status))).toEqual(
-      new Set(['visible']),
-    );
-    expect(items.some(({ description }) => description)).toBe(false);
-  });
+        expect(items.map(({ name }) => name)).toEqual(
+          category.map(({ name }) => name),
+        );
+        expect(new Set(items.map(({ status }) => status))).toEqual(
+          new Set(['visible']),
+        );
+        expect(items.some(({ description }) => description)).toBe(false);
+      }),
+  );
 });
 
 function setup(seeds?: Seeds) {
   return createDemoCategorySource(
     market,
-    createDemoConnection({ now: fixedClock().now, seedsOf: () => seeds }),
+    createDemoConnection({
+      firstDay: fixedClock().now(),
+      seedsOf: () => seeds,
+    }),
   );
 }

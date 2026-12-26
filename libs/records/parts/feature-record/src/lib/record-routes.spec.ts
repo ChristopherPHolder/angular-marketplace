@@ -1,19 +1,19 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { screen, within } from '@testing-library/dom';
-import userEvent from '@testing-library/user-event';
 import { provideErrorReporting } from '@marketplace/core/errors/data-access';
 import { provideLayouts } from '@marketplace/core/layout/data-access';
 import { providePermissionsFake } from '@marketplace/core/permissions/testing';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
-import { orderTitle } from '@marketplace/entities/order/model';
+import { ORDER_KIND } from '@marketplace/entities/order/model';
 import {
   OrderRepositoryFake,
   orderMother,
   provideOrderRepositoryFake,
 } from '@marketplace/entities/order/testing';
 import { RecordGroup } from '@marketplace/records/parts/util';
+import { screen, within } from '@testing-library/dom';
+import userEvent from '@testing-library/user-event';
 import { recordRoutes } from './record-routes';
 
 describe(recordRoutes, () => {
@@ -35,7 +35,7 @@ describe(recordRoutes, () => {
   it('shows the list again after another way of looking at it', async () => {
     const { harness, order } = await openMarket();
     await harness.navigateByUrl('/orders');
-    const link = { name: new RegExp(orderTitle(order)) };
+    const link = { name: new RegExp(ORDER_KIND.titleOf(order)) };
     await screen.findByRole('link', link);
 
     await userEvent.click(screen.getByRole('tab', { name: 'Many at once' }));
@@ -67,7 +67,7 @@ describe(recordRoutes, () => {
     await userEvent.click(
       await screen.findByRole('tab', { name: 'Quick edit' }),
     );
-    const note = screen.getByRole('textbox', { name: 'Note' });
+    const note = await screen.findByRole('textbox', { name: 'Note' });
     await userEvent.clear(note);
     await userEvent.type(note, 'Ring twice');
     await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
@@ -82,7 +82,10 @@ describe(recordRoutes, () => {
 
     await harness.navigateByUrl(`/orders/${order.id}`);
 
-    await screen.findByRole('heading', { level: 1, name: orderTitle(order) });
+    await screen.findByRole('heading', {
+      level: 1,
+      name: ORDER_KIND.titleOf(order),
+    });
     expect(screen.queryByRole('tab', { name: 'Quick edit' })).toBeNull();
   });
 
@@ -96,7 +99,9 @@ describe(recordRoutes, () => {
     await userEvent.click(again);
 
     expect(
-      await screen.findByRole('link', { name: new RegExp(orderTitle(order)) }),
+      await screen.findByRole('link', {
+        name: new RegExp(ORDER_KIND.titleOf(order)),
+      }),
     ).toBeInstanceOf(HTMLElement);
   });
 
@@ -113,7 +118,7 @@ describe(recordRoutes, () => {
     });
     const order = orderMother.build({ status: 'placed' });
     const repository = TestBed.inject(OrderRepositoryFake);
-    repository.setOrders([order]);
+    repository.set([order]);
     return { harness: await RouterTestingHarness.create(), repository, order };
   }
 });

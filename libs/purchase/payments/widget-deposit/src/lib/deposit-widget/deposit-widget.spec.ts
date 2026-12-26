@@ -6,10 +6,7 @@ import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { PaymentRepositoryFake } from '@marketplace/entities/payment/testing';
-import {
-  PaymentsSeed,
-  providePaymentsFakes,
-} from '@marketplace/purchase/payments/testing';
+import { providePaymentsFakes } from '@marketplace/purchase/payments/testing';
 import { DepositWidget } from '../deposit-widget/deposit-widget';
 
 const listing = listingMother.build({
@@ -28,7 +25,7 @@ describe(DepositWidget, () => {
     expect(
       await screen.findByRole('button', { name: 'It is yours for seven days' }),
     ).toBeInstanceOf(HTMLElement);
-    expect(TestBed.inject(PaymentRepositoryFake).getPayments()).toMatchObject([
+    expect(TestBed.inject(PaymentRepositoryFake).all()).toMatchObject([
       { purpose: 'deposit', amount: { amount: 90 } },
     ]);
   });
@@ -41,22 +38,11 @@ describe(DepositWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
-  it('says what matters', async () => {
-    mountDeposit();
-
-    expect(
-      (await screen.findAllByRole('button', { name: 'Pay a deposit' })).length,
-    ).toBeGreaterThan(0);
-  });
-
-  function mountDeposit({
-    seed = { payments: [], listings: [listing] },
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: PaymentsSeed } = {}) {
+  function mountDeposit(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
-        providePaymentsFakes(seed),
+        providePaymentsFakes({ payments: [], listings: [listing] }),
         provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
       ],

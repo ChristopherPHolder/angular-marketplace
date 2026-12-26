@@ -1,40 +1,70 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PriceTagsStore } from '@marketplace/stores/price-tags/data-access';
 
-/**
- * Labels on the shelves.
- * Only for people with `stores.price-tags.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [
-      moduleGuard('stores/price-tags'),
-      permissionGuard('stores.price-tags.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Price tags',
-        resolve: { page: pageLayout('stores/price-tags/price-tags') },
-        loadComponent: async () =>
-          (await import('@marketplace/stores/price-tags/feature-price-tags'))
-            .PriceTagsPage,
-      },
-      {
-        path: 'print-price-tags',
-        title: 'Print price tags',
-        resolve: { page: pageLayout('stores/price-tags/print-price-tags') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/stores/price-tags/feature-print-price-tags'
-            )
-          ).PrintPriceTagsPage,
-      },
-    ],
-  },
-];
+/** Labels on the shelves. */
+export const routes = pagesOf(
+  { domain: 'stores/price-tags', access: 'permission', store: PriceTagsStore },
+  [
+    {
+      page: 'own-list',
+      name: 'price-tags',
+      title: 'Price tags',
+      intro: 'Which labels need printing after a price change.',
+      columns: [
+        { name: 'item', label: 'Item', type: 'text' },
+        { name: 'price', label: 'Price', type: 'number' },
+        { name: 'unit', label: 'Unit', type: 'text' },
+        { name: 'changed', label: 'Changed', type: 'date' },
+        { name: 'printed', label: 'Printed', type: 'yes' },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'print-price-tags',
+      title: 'Print price tags',
+      intro: 'Print only what changed, unless a shelf has lost its labels.',
+      submit: 'Print them',
+      done: 'Sent to the printer.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Which',
+          schema: {
+            fields: [
+              {
+                name: 'whichTags',
+                label: 'Which tags?',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Changed only', 'One item', 'Whole shelf']),
+              },
+              { name: 'itemShelf', label: 'Item or shelf', type: 'text' },
+            ],
+          },
+        },
+        {
+          name: 'Paper',
+          schema: {
+            fields: [
+              {
+                name: 'size',
+                label: 'Size',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Small', 'Shelf strip', 'Poster']),
+              },
+              {
+                name: 'copies',
+                label: 'Copies',
+                type: 'number',
+                min: 1,
+                max: 20,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

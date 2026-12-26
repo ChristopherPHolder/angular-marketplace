@@ -1,12 +1,9 @@
-<div class="highlight">
-  <strong class="figure">{{ requisition().total | money }}</strong>
+<strong class="figure">{{ requisition().total | money }}</strong>
+<span class="line muted"
+  >{{ requisition().quantity }} × {{ requisition().unitPrice | money }}</span
+>
+@if (requisition().approverName) {
   <span class="line muted"
-    >{{ requisition().quantity }} × {{ requisition().unitPrice | money }}</span
+    ><ds-icon name="user" [size]="16" /> {{ requisition().approverName }}</span
   >
-  @if (requisition().approverName) {
-    <span class="line muted"
-      ><ds-icon name="user" [size]="16" />
-      {{ requisition().approverName }}</span
-    >
-  }
-</div>
+}

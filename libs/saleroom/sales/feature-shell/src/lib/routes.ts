@@ -1,45 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SalesStore } from '@marketplace/saleroom/sales/data-access';
+import { AUCTION_SALE_VIEWS } from '@marketplace/entities/auction-sale/ui';
 
-/**
- * Sales by auction.
- * Only for people with `saleroom.sales.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Sales by auction. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('saleroom/sales'),
-      permissionGuard('saleroom.sales.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Auction sales',
-        resolve: { page: pageLayout('saleroom/sales/auction-sales') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/sales/feature-auction-sales'))
-            .AuctionSalesPage,
-      },
-      {
-        path: 'auction-sale/:id',
-        title: 'Auction sale',
-        resolve: { page: pageLayout('saleroom/sales/auction-sale') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/sales/feature-auction-sale'))
-            .AuctionSalePage,
-      },
-      {
-        path: 'plan-a-sale',
-        title: 'Plan a sale',
-        resolve: { page: pageLayout('saleroom/sales/plan-a-sale') },
-        loadComponent: async () =>
-          (await import('@marketplace/saleroom/sales/feature-plan-a-sale'))
-            .PlanASalePage,
-      },
-    ],
+    domain: 'saleroom/sales',
+    access: 'permission',
+    store: SalesStore,
+    views: AUCTION_SALE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'auction-sales',
+      title: 'Auction sales',
+      intro: 'Every sale, with its dates and what it brought.',
+    },
+    {
+      page: 'detail',
+      name: 'auction-sale',
+      title: 'Auction sale',
+    },
+    {
+      page: 'create',
+      name: 'plan-a-sale',
+      title: 'Plan a sale',
+      intro: 'A name, a date, and what buyers pay on top.',
+      submit: 'Plan the sale',
+      done: 'It is planned. Add the lots next.',
+    },
+  ],
+);

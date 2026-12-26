@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import {
   UploadState,
@@ -24,83 +26,101 @@ const stored: UploadState = {
 };
 
 describe(createMediaHostMediaSource, () => {
-  it('sends the browser straight to the host, and turns what arrived into a picture', async () => {
-    const { source } = setup(stored);
+  it.effect(
+    'sends the browser straight to the host, and turns what arrived into a picture',
+    () =>
+      Effect.gen(function* () {
+        const { source } = setup(stored);
 
-    const { id, url } = await source.prepareUpload(pier);
+        const { id, url } = yield* source.prepareUpload(pier);
 
-    expect(url).toBe('https://media.invalid/in/harbour/up-1');
-    expect(await source.finishUpload(id)).toEqual({
-      src: 'https://media.invalid/pier.jpg',
-      alt: '',
-      width: 800,
-      height: 600,
-    });
-  });
+        expect(url).toBe('https://media.invalid/in/harbour/up-1');
+        expect(yield* source.finishUpload(id)).toEqual({
+          src: 'https://media.invalid/pier.jpg',
+          alt: '',
+          width: 800,
+          height: 600,
+        });
+      }),
+  );
 
-  it('asks nobody about a kind of file we can’t use', async () => {
-    const { source, asked } = setup(stored);
-    const program = {
-      ...pier,
-      name: 'pier.exe',
-      type: 'application/x-msdownload',
-    };
+  it.effect('asks nobody about a kind of file we can’t use', () =>
+    Effect.gen(function* () {
+      const { source, asked } = setup(stored);
+      const program = {
+        ...pier,
+        name: 'pier.exe',
+        type: 'application/x-msdownload',
+      };
 
-    await expect(source.prepareUpload(program)).rejects.toMatchObject({
-      status: 422,
-      message: 'pier.exe is not a kind of file we can use',
-    });
-    await expect(
-      source.prepareUpload({ ...pier, size: 30_000_000 }),
-    ).rejects.toMatchObject({
-      message: 'pier.jpg is larger than 20 MB',
-    });
-    expect(asked).toEqual([]);
-  });
+      expect(yield* Effect.flip(source.prepareUpload(program))).toMatchObject({
+        _tag: 'Invalid',
+        message: 'pier.exe is not a kind of file we can use',
+      });
+      expect(
+        yield* Effect.flip(source.prepareUpload({ ...pier, size: 30_000_000 })),
+      ).toMatchObject({
+        message: 'pier.jpg is larger than 20 MB',
+      });
+      expect(asked).toEqual([]);
+    }),
+  );
 
-  it('says so while the file is on its way', async () => {
-    const { source } = setup({ state: 'waiting' });
-    const { id } = await source.prepareUpload(pier);
+  it.effect('says so while the file is on its way', () =>
+    Effect.gen(function* () {
+      const { source } = setup({ state: 'waiting' });
+      const { id } = yield* source.prepareUpload(pier);
 
-    await expect(source.finishUpload(id)).rejects.toMatchObject({
-      status: 409,
-    });
-  });
+      expect(yield* Effect.flip(source.finishUpload(id))).toMatchObject({
+        _tag: 'Conflict',
+      });
+    }),
+  );
 
-  it('refuses something else than what was announced, and has it deleted', async () => {
-    const { source, asked } = setup({ ...stored, bytes: 900_000 });
-    const { id } = await source.prepareUpload(pier);
+  it.effect(
+    'refuses something else than what was announced, and has it deleted',
+    () =>
+      Effect.gen(function* () {
+        const { source, asked } = setup({ ...stored, bytes: 900_000 });
+        const { id } = yield* source.prepareUpload(pier);
 
-    await expect(source.finishUpload(id)).rejects.toMatchObject({
-      status: 422,
-    });
+        expect(yield* Effect.flip(source.finishUpload(id))).toMatchObject({
+          _tag: 'Invalid',
+        });
 
-    expect(asked).toEqual([
-      'POST /api/v1/harbour/uploads',
-      'GET /api/v1/harbour/uploads/up-1',
-      'DELETE /api/v1/harbour/uploads/up-1',
-    ]);
-  });
+        expect(asked).toEqual([
+          'POST /api/v1/harbour/uploads',
+          'GET /api/v1/harbour/uploads/up-1',
+          'DELETE /api/v1/harbour/uploads/up-1',
+        ]);
+      }),
+  );
 
-  it('shows a picture of the demo as long as there is no real host', async () => {
-    const source = createMediaHostMediaSource(
-      harbour,
-      createMediaHostConnection(),
-    );
+  it.effect(
+    'shows a picture of the demo as long as there is no real host',
+    () =>
+      Effect.gen(function* () {
+        const source = createMediaHostMediaSource(
+          harbour,
+          createMediaHostConnection(),
+        );
 
-    const { id } = await source.prepareUpload(pier);
+        const { id } = yield* source.prepareUpload(pier);
 
-    expect(await source.finishUpload(id)).toMatchObject({
-      src: expect.stringMatching(/^\/demo\/.+\.avif$/),
-      width: 1200,
-    });
-  });
+        expect(yield* source.finishUpload(id)).toMatchObject({
+          src: expect.stringMatching(/^\/demo\/.+\.avif$/),
+          width: 1200,
+        });
+      }),
+  );
 
-  it('doesn’t know an upload nobody announced', async () => {
-    await expect(
-      setup(stored).source.finishUpload('up-9'),
-    ).rejects.toMatchObject({ status: 404 });
-  });
+  it.effect('doesn’t know an upload nobody announced', () =>
+    Effect.gen(function* () {
+      expect(
+        yield* Effect.flip(setup(stored).source.finishUpload('up-9')),
+      ).toMatchObject({ _tag: 'NotFound' });
+    }),
+  );
 });
 
 /** A host where every file looks like this once it arrived. */

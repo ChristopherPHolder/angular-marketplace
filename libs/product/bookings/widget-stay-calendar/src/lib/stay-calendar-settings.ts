@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readStayCalendarOptions } from './stay-calendar-options';
 
 /** What the studio asks about “Stay calendar”. */
-export const staycalendarSettings = widgetSettings(readStayCalendarOptions, [
+export const stayCalendarSettings = widgetSettings(readStayCalendarOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'attribute',

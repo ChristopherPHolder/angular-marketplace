@@ -54,9 +54,7 @@ describe(DisputePage, () => {
       screen.getByRole('button', { name: 'Ask the buyer' }),
     );
 
-    await expect
-      .poll(() => claims.getClaims()[0].status)
-      .toBe('waiting-for-buyer');
+    await expect.poll(() => claims.all()[0].status).toBe('waiting-for-buyer');
     await expect(
       screen.findAllByText(/Please add pictures/),
     ).resolves.not.toHaveLength(0);

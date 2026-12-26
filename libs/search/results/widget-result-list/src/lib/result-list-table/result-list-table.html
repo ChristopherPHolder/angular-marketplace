@@ -13,10 +13,10 @@
         <tr>
           <th scope="row">
             <a dsLink [coreMarketLink]="'listing/details/' + item.id">{{
-              item | listingTitle
+              item.title
             }}</a>
           </th>
-          <td><entity-listing-label [listing]="item" /></td>
+          <td><core-kind-label [kind]="listingKind" [one]="item" /></td>
           <td>{{ item.price | money }}</td>
           <td>{{ item.per | choice: perOptions }}</td>
         </tr>

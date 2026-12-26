@@ -1,25 +1,21 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  ABUSE_REPORT_KIND,
+  AbuseReport,
+  AbuseReportDraft,
+} from '@marketplace/entities/abuse-report/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { AbuseReportSource } from '@marketplace/entities/abuse-report/contract';
-import {
-  AbuseReport,
-  AbuseReportDraft,
-  canAbuseReportBecome,
-  abuseReportTitle,
-  selectAbuseReports,
-} from '@marketplace/entities/abuse-report/model';
-
 import { AbuseReportRecord, makeAbuseReports } from './make-abuse-reports';
 
 /** Reports that live in memory. What people change stays until the server stops. */
 export function createDemoAbuseReportSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): AbuseReportSource {
+): DataSource<AbuseReport, AbuseReportDraft> {
   const demo = connection.market(market);
 
   const settle = (item: AbuseReportRecord): AbuseReport => ({
@@ -35,24 +31,17 @@ export function createDemoAbuseReportSource(
       ? demo.nameOf('user', item.handledById)
       : undefined,
   });
-  const table = demo.table<AbuseReport>(
-    'abuse-report',
-    abuseReportTitle,
-    (start, chance) => makeAbuseReports(start, chance).map(settle),
-  );
+  const table = demo.tableOf(ABUSE_REPORT_KIND, makeAbuseReports, settle);
 
   return demoSource<AbuseReport, AbuseReportDraft, AbuseReportRecord>({
-    label: 'report',
+    kind: ABUSE_REPORT_KIND,
     table,
-    select: selectAbuseReports,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'open',
-      reportedAt: demo.at(0),
+      reportedAt: now,
       ...draft,
       id,
     }),
     settle,
-
-    canBecome: canAbuseReportBecome,
   });
 }

@@ -36,7 +36,7 @@
               </p>
               <studio-placement-form
                 [placement]="place.use.placement"
-                [designs]="block.designs"
+                [designs]="block.designs ?? []"
                 [settings]="settings()"
                 (changed)="store.change(place.use, $event)"
               />

@@ -5,9 +5,11 @@ export const community: Words = {
   'An expert answers': 'Ein Experte antwortet',
   'An expert answers within two days.':
     'Ein Experte antwortet innerhalb von zwei Tagen.',
+  'Ask your own': 'Eigene Frage stellen',
   Expert: 'Experte',
-  'More questions': 'Weitere Fragen',
   'No question has been answered yet': 'Noch wurde keine Frage beantwortet',
+  'See all groups': 'Alle Gruppen ansehen',
+  'See the profile': 'Profil ansehen',
   'Somebody who does this for a living answers you.':
     'Jemand, der das beruflich macht, antwortet Ihnen.',
   'Ask, show and argue, in a friendly way.':
@@ -19,13 +21,11 @@ export const community: Words = {
   'Look first whether somebody asked it before.':
     'Schauen Sie zuerst, ob schon jemand gefragt hat.',
   'Nobody has started a thread yet': 'Noch hat niemand ein Thema begonnen',
-  'Read along, or say something.': 'Lesen Sie mit oder sagen Sie etwas.',
   'Start a thread': 'Thema starten',
   Thread: 'Thema',
   'Find the people who care about the same things.':
     'Finden Sie Menschen, denen dieselben Dinge wichtig sind.',
   Groups: 'Gruppen',
-  'More people': 'Weitere Personen',
   'New in the group': 'Neu in der Gruppe',
   'Nobody has joined yet': 'Noch ist niemand beigetreten',
   'Everyone who said hello.': 'Alle, die Hallo gesagt haben.',

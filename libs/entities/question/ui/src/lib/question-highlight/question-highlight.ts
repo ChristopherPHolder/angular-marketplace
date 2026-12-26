@@ -3,7 +3,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { Icon } from '@marketplace/design-system/icon';
 import { Question } from '@marketplace/entities/question/model';
 
-/** What people look for in a question. Every larger view has it in it. */
+/** What people look for in a question. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-question-highlight',
   imports: [Icon, TextPipe],

@@ -1,17 +1,17 @@
 import { Component, computed, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindCard, KindRow } from '@marketplace/core/kinds/ui';
 import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Link } from '@marketplace/design-system/link';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
   GuidesStore,
   injectGuideAddress,
 } from '@marketplace/discovery/guides/data-access';
-import { GuideCard, GuideRow } from '@marketplace/entities/guide/ui';
+import { GUIDE_KIND } from '@marketplace/entities/guide/model';
+import { GUIDE_VIEWS } from '@marketplace/entities/guide/ui';
 import { RelatedGuidesMagazine } from '../related-guides-magazine/related-guides-magazine';
 import {
   RelatedGuidesOptions,
@@ -25,27 +25,19 @@ import { RelatedGuidesPanel } from '../related-guides-panel/related-guides-panel
   imports: [
     Arrangement,
     Each,
-    EmptyState,
-    ErrorMessage,
-    GuideCard,
-    GuideRow,
+    KindCard,
+    KindRow,
     Link,
-    LoadingState,
     MarketLink,
     RelatedGuidesMagazine,
     RelatedGuidesPanel,
     TextPipe,
+    WidgetFrame,
   ],
   templateUrl: './related-guides-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     :host(.framed) {
       padding: calc(var(--space) * 5) calc(var(--space) * 6);
@@ -62,12 +54,11 @@ import { RelatedGuidesPanel } from '../related-guides-panel/related-guides-panel
       margin-block-start: calc(var(--space) * 4);
     }
   `,
-  host: {
-    '[hidden]': 'isHidden()',
-    '[class.framed]': "design === 'panel'",
-  },
+  host: { '[class.framed]': "design === 'panel'" },
 })
 export class RelatedGuidesWidget {
+  protected readonly guideViews = GUIDE_VIEWS;
+  protected readonly guideKind = GUIDE_KIND;
   private readonly widget = injectWidget<RelatedGuidesOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(GuidesStore);
@@ -89,11 +80,7 @@ export class RelatedGuidesWidget {
       .slice(0, this.options.count),
   );
   /** Who looked for something hears that there is nothing. */
-  protected readonly isHidden = computed(
-    () =>
-      this.options.whenEmpty === 'hide' &&
-      !(this.options.found && this.address.isNarrowed()) &&
-      this.guides.hasValue() &&
-      !this.others().length,
+  protected readonly isSearch = computed(
+    () => this.options.found && this.address.isNarrowed(),
   );
 }

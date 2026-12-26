@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Proposal,
   ProposalInput,
   fromOwnId,
-  ourWord,
   fromDecimal,
   toDecimal,
   fromFraction,

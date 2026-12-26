@@ -39,7 +39,7 @@ describe(DisputesStore, () => {
 
     await store.ask(CLAIM, 'buyer', 'Can you send a picture?');
 
-    const [asked] = claims.getClaims();
+    const [asked] = claims.all();
     expect(asked.status).toBe('waiting-for-buyer');
     expect(Date.parse(asked.answerBy)).toBeGreaterThan(Date.now());
     await expect(
@@ -52,7 +52,7 @@ describe(DisputesStore, () => {
 
     await store.decide(CLAIM, { outcome: 'buyer', words: 'All of it.' });
 
-    expect(claims.getClaims()).toMatchObject([
+    expect(claims.all()).toMatchObject([
       { status: 'decided', decision: 'All of it.' },
     ]);
   });

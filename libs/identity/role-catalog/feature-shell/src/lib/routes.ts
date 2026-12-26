@@ -1,82 +1,74 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RoleCatalogStore } from '@marketplace/identity/role-catalog/data-access';
+import { ROLE_VIEWS } from '@marketplace/entities/role/ui';
 
-/**
- * The roles and what they allow.
- * Only for people with `identity.role-catalog.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The roles and what they allow. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('identity/role-catalog'),
-      permissionGuard('identity.role-catalog.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Platform roles',
-        resolve: { page: pageLayout('identity/role-catalog/platform-roles') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/role-catalog/feature-platform-roles'
-            )
-          ).PlatformRolesPage,
-      },
-      {
-        path: 'platform-role/:id',
-        title: 'Platform role',
-        resolve: { page: pageLayout('identity/role-catalog/platform-role') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/role-catalog/feature-platform-role'
-            )
-          ).PlatformRolePage,
-      },
-      {
-        path: 'create-a-platform-role',
-        title: 'Create a platform role',
-        resolve: {
-          page: pageLayout('identity/role-catalog/create-a-platform-role'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/role-catalog/feature-create-a-platform-role'
-            )
-          ).CreateAPlatformRolePage,
-      },
-      {
-        path: 'permission-matrix',
-        title: 'Permission matrix',
-        resolve: {
-          page: pageLayout('identity/role-catalog/permission-matrix'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/role-catalog/feature-permission-matrix'
-            )
-          ).PermissionMatrixPage,
-      },
-      {
-        path: 'compare-two-roles',
-        title: 'Compare two roles',
-        resolve: {
-          page: pageLayout('identity/role-catalog/compare-two-roles'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/role-catalog/feature-compare-two-roles'
-            )
-          ).CompareTwoRolesPage,
-      },
-    ],
+    domain: 'identity/role-catalog',
+    access: 'permission',
+    store: RoleCatalogStore,
+    views: ROLE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'platform-roles',
+      title: 'Platform roles',
+      intro: 'Every role and who holds it.',
+    },
+    {
+      page: 'detail',
+      name: 'platform-role',
+      title: 'Platform role',
+    },
+    {
+      page: 'create',
+      name: 'create-a-platform-role',
+      title: 'Create a platform role',
+      intro: 'Give a job just what it needs.',
+      submit: 'Create the role',
+      done: 'The role is saved. Assign it when you have checked it.',
+    },
+    {
+      page: 'overview',
+      name: 'permission-matrix',
+      title: 'Permission matrix',
+      intro: 'Roles against permissions, side by side.',
+    },
+    {
+      page: 'ask',
+      name: 'compare-two-roles',
+      title: 'Compare two roles',
+      intro: 'See what differs before you merge or delete.',
+      submit: 'Compare',
+      done: 'The comparison is being prepared and will reach you.',
+      steps: [
+        {
+          name: 'Roles',
+          schema: {
+            fields: [
+              {
+                name: 'firstRole',
+                label: 'First role',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'secondRole',
+                label: 'Second role',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'onlyShowDifferences',
+                label: 'Only show differences',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

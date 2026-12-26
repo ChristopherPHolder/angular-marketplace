@@ -1,73 +1,128 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HandoversStore } from '@marketplace/rentals/handovers/data-access';
+import { RENTAL_VIEWS } from '@marketplace/entities/rental/ui';
 
-/**
- * The moment something changes hands.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The moment something changes hands. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('rentals/handovers'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Handovers today',
-        resolve: { page: pageLayout('rentals/handovers/handovers-today') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/handovers/feature-handovers-today'
-            )
-          ).HandoversTodayPage,
-      },
-      {
-        path: 'handover-record/:id',
-        title: 'Handover record',
-        resolve: { page: pageLayout('rentals/handovers/handover-record') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/handovers/feature-handover-record'
-            )
-          ).HandoverRecordPage,
-      },
-      {
-        path: 'record-a-handover',
-        title: 'Record a handover',
-        resolve: { page: pageLayout('rentals/handovers/record-a-handover') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/handovers/feature-record-a-handover'
-            )
-          ).RecordAHandoverPage,
-      },
-      {
-        path: 'handover-punctuality',
-        title: 'Handover punctuality',
-        resolve: { page: pageLayout('rentals/handovers/handover-punctuality') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/handovers/feature-handover-punctuality'
-            )
-          ).HandoverPunctualityPage,
-      },
-      {
-        path: 'report-missing-parts',
-        title: 'Report missing parts',
-        resolve: { page: pageLayout('rentals/handovers/report-missing-parts') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/rentals/handovers/feature-report-missing-parts'
-            )
-          ).ReportMissingPartsPage,
-      },
-    ],
+    domain: 'rentals/handovers',
+    access: 'signed-in',
+    store: HandoversStore,
+    views: RENTAL_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'handovers-today',
+      title: 'Handovers today',
+      intro: 'Who picks up today, and what has to be ready.',
+    },
+    {
+      page: 'detail',
+      name: 'handover-record',
+      title: 'Handover record',
+    },
+    {
+      page: 'ask',
+      name: 'record-a-handover',
+      title: 'Record a handover',
+      intro: 'Note the condition while the renter stands next to you.',
+      submit: 'Save the handover',
+      done: 'The handover is on record.',
+      steps: [
+        {
+          name: 'Handover',
+          schema: {
+            fields: [
+              {
+                name: 'rentalNumber',
+                label: 'Rental number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'meterReading',
+                label: 'Meter reading',
+                type: 'number',
+                min: 0,
+                max: 1000000,
+              },
+              {
+                name: 'fuelCharge',
+                label: 'Fuel or charge',
+                type: 'choice',
+                options: toOptions(['Full', 'Three quarters', 'Half', 'Low']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Condition',
+          schema: {
+            fields: [
+              {
+                name: 'visibleDamage',
+                label: 'Visible damage',
+                type: 'long-text',
+              },
+              {
+                name: 'renterHasChecked',
+                label: 'Renter has checked it with you',
+                type: 'yes-no',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'handover-punctuality',
+      title: 'Handover punctuality',
+      intro: 'Whether people pick up and bring back on time.',
+      notes: [
+        {
+          heading: 'Peak hour',
+          text: 'Most waiting happens early in the morning. Spread pickups over the first three hours.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'report-missing-parts',
+      title: 'Report missing parts',
+      intro: 'A key, a cable or a whole attachment did not come back.',
+      submit: 'Report it',
+      done: 'Noted. We hold it against the rental.',
+      steps: [
+        {
+          name: 'Missing',
+          schema: {
+            fields: [
+              {
+                name: 'rentalNumberPart',
+                label: 'Rental number for the part',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'missing',
+                label: 'What is missing?',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'canAssetStill',
+                label: 'Can the asset still be rented?',
+                type: 'choice',
+                options: toOptions(['Yes', 'No', 'Only partly']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

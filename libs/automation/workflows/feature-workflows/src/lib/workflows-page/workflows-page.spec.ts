@@ -95,8 +95,7 @@ async function mountWorkflows(seed: WorkflowsSeed = {}) {
   await screen.findByRole('link', { name: 'Check large orders' });
   return {
     router: TestBed.inject(Router),
-    getWorkflows: () => repository.getWorkflows(),
-    getWorkflow: (id: string) =>
-      repository.getWorkflows().find((one) => one.id === id),
+    getWorkflows: () => repository.all(),
+    getWorkflow: (id: string) => repository.all().find((one) => one.id === id),
   };
 }

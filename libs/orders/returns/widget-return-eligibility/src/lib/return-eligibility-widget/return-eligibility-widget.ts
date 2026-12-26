@@ -1,11 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { AmountPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Scale } from '@marketplace/design-system/scale';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Order } from '@marketplace/entities/order/model';
 import { ReturnsStore } from '@marketplace/orders/returns/data-access';
 import {
@@ -30,24 +28,11 @@ const TONES = ['danger', 'warning', 'success'] as const;
 /** Whether somebody can still send an order back, and for how long. */
 @Component({
   selector: 'orders-return-eligibility-widget',
-  imports: [
-    AmountPipe,
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    Scale,
-    TextPipe,
-  ],
+  imports: [AmountPipe, Scale, TextPipe, WidgetFrame],
   templateUrl: './return-eligibility-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
     .value {
       margin: 0 0 calc(var(--space) * 2);
@@ -59,9 +44,6 @@ const TONES = ['danger', 'warning', 'success'] as const;
       color: var(--color-text-muted);
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!orderId || (order.hasValue() && !standing()))`,
-  },
 })
 export class ReturnEligibilityWidget {
   private readonly widget = injectWidget<ReturnEligibilityOptions>();

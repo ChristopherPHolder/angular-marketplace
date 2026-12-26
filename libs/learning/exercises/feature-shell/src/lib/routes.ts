@@ -1,37 +1,52 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ExercisesStore } from '@marketplace/learning/exercises/data-access';
+import { COURSE_PROGRESS_VIEWS } from '@marketplace/entities/course-progress/ui';
 
-/**
- * Trying what you just learned.
- * Visitors sign in first. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Trying what you just learned. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('learning/exercises'), signedInGuard],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Exercise',
-        resolve: { page: pageLayout('learning/exercises/exercise') },
-        loadComponent: async () =>
-          (await import('@marketplace/learning/exercises/feature-exercise'))
-            .ExercisePage,
-      },
-      {
-        path: 'exercise-result/:id',
-        title: 'Exercise result',
-        resolve: { page: pageLayout('learning/exercises/exercise-result') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/learning/exercises/feature-exercise-result'
-            )
-          ).ExerciseResultPage,
-      },
-    ],
+    domain: 'learning/exercises',
+    access: 'signed-in',
+    store: ExercisesStore,
+    views: COURSE_PROGRESS_VIEWS,
   },
-];
+  [
+    {
+      page: 'ask',
+      name: 'exercise',
+      title: 'Exercise',
+      intro:
+        'A few questions on the lesson. Wrong answers don’t count against you.',
+      submit: 'Check my answers',
+      done: 'Your answers are checked. The result is below.',
+      steps: [
+        {
+          name: 'Questions',
+          schema: {
+            fields: [
+              {
+                name: 'comesFirstWhen',
+                label: 'What comes first when you sell something?',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Pictures', 'A price', 'A description']),
+              },
+              {
+                name: 'explainOwnWords',
+                label: 'Explain in your own words why',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'detail',
+      name: 'exercise-result',
+      title: 'Exercise result',
+    },
+  ],
+);

@@ -25,35 +25,32 @@ describe(OldAddresses, () => {
     ['/boats/ad/a%C3%B1o', '/boats/listing/details/demo:7'],
     ['/boats/search/results', undefined],
     ['/boats', undefined],
+    ['/boats/old/a%C3%B1o', '/boats/search/results?q=a%C3%B1o%26'],
     ['/shoes/brokers', undefined],
     ['/brokers', undefined],
     ['/%E0%A4%A', undefined],
   ])('leads %s to %s', (from, to) => {
-    expect(createOldAddresses().find(from)).toBe(to);
+    expect(find(from)).toBe(to);
   });
 
   it('knows whose address it is by the domain', () => {
-    const old = createOldAddresses();
-
-    expect(old.find('/brokers/', 'boats.example:443')).toBe(
+    expect(find('/brokers/', 'boats.example:443')).toBe(
       '/boats/listing/sellers/seller-directory',
     );
-    expect(old.find('/brokers/', 'other.example')).toBeUndefined();
+    expect(find('/brokers/', 'other.example')).toBeUndefined();
   });
 
   it('needs no domain where there is only one market', () => {
-    expect(createOldAddresses([boats]).find('/brokers/')).toBe(
+    expect(new OldAddresses().find([boats], '/brokers/')).toBe(
       '/boats/listing/sellers/seller-directory',
     );
   });
 
-  function createOldAddresses(all = [boats, shoes]) {
-    return new OldAddresses({
-      configurations: () => all,
-      copied: (market) =>
-        market === 'boats'
-          ? [{ from: 'ad/año', to: 'listing/details/demo:7' }]
-          : [],
-    });
-  }
+  const copied = [
+    { from: 'ad/año', to: 'listing/details/demo:7' },
+    { from: 'old/año', to: 'search/results?q=año%26' },
+  ];
+  const old = new OldAddresses(new Map([['boats', copied]]));
+  const find = (url: string, host?: string) =>
+    old.find([boats, shoes], url, host);
 });

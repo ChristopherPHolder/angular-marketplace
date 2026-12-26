@@ -2,16 +2,13 @@ import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Listing } from '@marketplace/entities/listing/model';
-import {
-  ListingPricePipe,
-  ListingTitlePipe,
-} from '@marketplace/entities/listing/ui';
+import { ListingPricePipe } from '@marketplace/entities/listing/ui';
 import { ListingGridOptions } from '../listing-grid-options';
 
 /** A small picture, the name and the price below each other. Where there is little room, such as in a footer. */
 @Component({
   selector: 'blocks-listing-grid-small-rows',
-  imports: [ListingPricePipe, ListingTitlePipe, MarketLink, TextPipe],
+  imports: [ListingPricePipe, MarketLink, TextPipe],
   template: `@if (options().title; as title) {
       <h2>{{ title | text }}</h2>
     }
@@ -23,7 +20,7 @@ import { ListingGridOptions } from '../listing-grid-options';
               <img alt="" loading="lazy" [src]="picture.src" />
             }
             <span>
-              {{ listing | listingTitle }}
+              {{ listing.title }}
               <strong>{{ listing | listingPrice }}</strong>
             </span>
           </a>

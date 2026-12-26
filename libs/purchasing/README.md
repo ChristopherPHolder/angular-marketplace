@@ -1,64 +1,25 @@
 # purchasing
 
-One library with these parts. Import each by its own path, such as `@marketplace/purchasing/today/feature-shell`.
+One library with these parts. Import each by its own path, such as `@marketplace/purchasing/agreements/data-access`.
 
-- [today/feature-shell](today/feature-shell/README.md): Buy what gets sold (today). The routes.
-- [today/feature-purchasing-today](today/feature-purchasing-today/README.md): Buy what gets sold (today). The "purchasing today" page.
-- [today/widget-open-purchase-orders](today/widget-open-purchase-orders/README.md): Buy what gets sold (today). The "open purchase orders" widget.
-- [today/data-access](today/data-access/README.md): Buy what gets sold (today). Loads, keeps and changes it.
-- [today/testing](today/testing/README.md): Buy what gets sold (today). Fakes and sample data for tests.
-- [suppliers/feature-shell](suppliers/feature-shell/README.md): Buy what gets sold (suppliers). The routes.
-- [suppliers/feature-suppliers](suppliers/feature-suppliers/README.md): Buy what gets sold (suppliers). The "suppliers" page.
-- [suppliers/feature-supplier](suppliers/feature-supplier/README.md): Buy what gets sold (suppliers). The "supplier" page.
-- [suppliers/feature-add-a-supplier](suppliers/feature-add-a-supplier/README.md): Buy what gets sold (suppliers). The "add a supplier" page.
-- [suppliers/widget-supplier-card](suppliers/widget-supplier-card/README.md): Buy what gets sold (suppliers). The "supplier card" widget.
-- [suppliers/data-access](suppliers/data-access/README.md): Buy what gets sold (suppliers). Loads, keeps and changes it.
-- [suppliers/testing](suppliers/testing/README.md): Buy what gets sold (suppliers). Fakes and sample data for tests.
-- [supplier-prices/feature-shell](supplier-prices/feature-shell/README.md): Buy what gets sold (supplier prices). The routes.
-- [supplier-prices/feature-supplier-prices](supplier-prices/feature-supplier-prices/README.md): Buy what gets sold (supplier prices). The "supplier prices" page.
-- [supplier-prices/feature-compare-suppliers](supplier-prices/feature-compare-suppliers/README.md): Buy what gets sold (supplier prices). The "compare suppliers" page.
-- [supplier-prices/widget-price-changes](supplier-prices/widget-price-changes/README.md): Buy what gets sold (supplier prices). The "price changes" widget.
-- [supplier-prices/data-access](supplier-prices/data-access/README.md): Buy what gets sold (supplier prices). Loads, keeps and changes it.
-- [supplier-prices/testing](supplier-prices/testing/README.md): Buy what gets sold (supplier prices). Fakes and sample data for tests.
-- [purchase-orders/feature-shell](purchase-orders/feature-shell/README.md): Buy what gets sold (purchase orders). The routes.
-- [purchase-orders/feature-purchase-orders](purchase-orders/feature-purchase-orders/README.md): Buy what gets sold (purchase orders). The "purchase orders" page.
-- [purchase-orders/feature-purchase-order](purchase-orders/feature-purchase-order/README.md): Buy what gets sold (purchase orders). The "purchase order" page.
-- [purchase-orders/feature-order-goods](purchase-orders/feature-order-goods/README.md): Buy what gets sold (purchase orders). The "order goods" page.
-- [purchase-orders/widget-late-deliveries](purchase-orders/widget-late-deliveries/README.md): Buy what gets sold (purchase orders). The "late deliveries" widget.
-- [purchase-orders/data-access](purchase-orders/data-access/README.md): Buy what gets sold (purchase orders). Loads, keeps and changes it.
-- [purchase-orders/testing](purchase-orders/testing/README.md): Buy what gets sold (purchase orders). Fakes and sample data for tests.
-- [reordering/feature-shell](reordering/feature-shell/README.md): Buy what gets sold (reordering). The routes.
-- [reordering/feature-what-to-reorder](reordering/feature-what-to-reorder/README.md): Buy what gets sold (reordering). The "what to reorder" page.
-- [reordering/feature-reorder-rules](reordering/feature-reorder-rules/README.md): Buy what gets sold (reordering). The "reorder rules" page.
-- [reordering/widget-reorder-suggestions](reordering/widget-reorder-suggestions/README.md): Buy what gets sold (reordering). The "reorder suggestions" widget.
-- [reordering/data-access](reordering/data-access/README.md): Buy what gets sold (reordering). Loads, keeps and changes it.
-- [reordering/testing](reordering/testing/README.md): Buy what gets sold (reordering). Fakes and sample data for tests.
-- [approvals/feature-shell](approvals/feature-shell/README.md): Buy what gets sold (approvals). The routes.
-- [approvals/feature-purchases-to-approve](approvals/feature-purchases-to-approve/README.md): Buy what gets sold (approvals). The "purchases to approve" page.
-- [approvals/feature-approve-a-purchase](approvals/feature-approve-a-purchase/README.md): Buy what gets sold (approvals). The "approve a purchase" page.
-- [approvals/widget-purchases-to-approve](approvals/widget-purchases-to-approve/README.md): Buy what gets sold (approvals). The "purchases to approve" widget.
-- [approvals/data-access](approvals/data-access/README.md): Buy what gets sold (approvals). Loads, keeps and changes it.
-- [approvals/testing](approvals/testing/README.md): Buy what gets sold (approvals). Fakes and sample data for tests.
-- [supplier-bills/feature-shell](supplier-bills/feature-shell/README.md): Buy what gets sold (supplier bills). The routes.
-- [supplier-bills/feature-supplier-bills](supplier-bills/feature-supplier-bills/README.md): Buy what gets sold (supplier bills). The "supplier bills" page.
-- [supplier-bills/feature-check-a-supplier-bill](supplier-bills/feature-check-a-supplier-bill/README.md): Buy what gets sold (supplier bills). The "check a supplier bill" page.
-- [supplier-bills/data-access](supplier-bills/data-access/README.md): Buy what gets sold (supplier bills). Loads, keeps and changes it.
-- [supplier-bills/testing](supplier-bills/testing/README.md): Buy what gets sold (supplier bills). Fakes and sample data for tests.
-- [complaints/feature-shell](complaints/feature-shell/README.md): Buy what gets sold (complaints). The routes.
-- [complaints/feature-complaints-to-suppliers](complaints/feature-complaints-to-suppliers/README.md): Buy what gets sold (complaints). The "complaints to suppliers" page.
-- [complaints/feature-complaint](complaints/feature-complaint/README.md): Buy what gets sold (complaints). The "complaint" page.
-- [complaints/feature-file-a-complaint](complaints/feature-file-a-complaint/README.md): Buy what gets sold (complaints). The "file a complaint" page.
-- [complaints/data-access](complaints/data-access/README.md): Buy what gets sold (complaints). Loads, keeps and changes it.
-- [complaints/testing](complaints/testing/README.md): Buy what gets sold (complaints). Fakes and sample data for tests.
-- [agreements/feature-shell](agreements/feature-shell/README.md): Buy what gets sold (agreements). The routes.
-- [agreements/feature-supply-agreements](agreements/feature-supply-agreements/README.md): Buy what gets sold (agreements). The "supply agreements" page.
-- [agreements/feature-supply-agreement](agreements/feature-supply-agreement/README.md): Buy what gets sold (agreements). The "supply agreement" page.
-- [agreements/feature-add-an-agreement](agreements/feature-add-an-agreement/README.md): Buy what gets sold (agreements). The "add an agreement" page.
-- [agreements/data-access](agreements/data-access/README.md): Buy what gets sold (agreements). Loads, keeps and changes it.
-- [agreements/testing](agreements/testing/README.md): Buy what gets sold (agreements). Fakes and sample data for tests.
-- [supplier-quality/feature-shell](supplier-quality/feature-shell/README.md): Buy what gets sold (supplier quality). The routes.
-- [supplier-quality/feature-supplier-quality](supplier-quality/feature-supplier-quality/README.md): Buy what gets sold (supplier quality). The "supplier quality" page.
-- [supplier-quality/widget-supplier-score](supplier-quality/widget-supplier-score/README.md): Buy what gets sold (supplier quality). The "supplier score" widget.
-- [supplier-quality/data-access](supplier-quality/data-access/README.md): Buy what gets sold (supplier quality). Loads, keeps and changes it.
-- [supplier-quality/testing](supplier-quality/testing/README.md): Buy what gets sold (supplier quality). Fakes and sample data for tests.
-- [registration](registration/README.md): The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`.
+- `agreements/data-access`: Buy what gets sold (agreements). Loads, keeps and changes it.
+- `agreements/feature-shell`: Buy what gets sold (agreements). The routes.
+- `approvals/data-access`: Buy what gets sold (approvals). Loads, keeps and changes it.
+- `approvals/feature-shell`: Buy what gets sold (approvals). The routes.
+- `complaints/data-access`: Buy what gets sold (complaints). Loads, keeps and changes it.
+- `complaints/feature-shell`: Buy what gets sold (complaints). The routes.
+- `purchase-orders/data-access`: Buy what gets sold (purchase orders). Loads, keeps and changes it.
+- `purchase-orders/feature-shell`: Buy what gets sold (purchase orders). The routes.
+- `registration`: The pages, widgets and actions of this area, by the names a configuration uses. Written by `npm run libraries`, apart from `presets.ts`.
+- `reordering/data-access`: Buy what gets sold (reordering). Loads, keeps and changes it.
+- `reordering/feature-shell`: Buy what gets sold (reordering). The routes.
+- `supplier-bills/data-access`: Buy what gets sold (supplier bills). Loads, keeps and changes it.
+- `supplier-bills/feature-shell`: Buy what gets sold (supplier bills). The routes.
+- `supplier-prices/data-access`: Buy what gets sold (supplier prices). Loads, keeps and changes it.
+- `supplier-prices/feature-shell`: Buy what gets sold (supplier prices). The routes.
+- `supplier-quality/data-access`: Buy what gets sold (supplier quality). Loads, keeps and changes it.
+- `supplier-quality/feature-shell`: Buy what gets sold (supplier quality). The routes.
+- `suppliers/data-access`: Buy what gets sold (suppliers). Loads, keeps and changes it.
+- `suppliers/feature-shell`: Buy what gets sold (suppliers). The routes.
+- `today/data-access`: Buy what gets sold (today). Loads, keeps and changes it.
+- `today/feature-shell`: Buy what gets sold (today). The routes.

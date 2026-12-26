@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'catalog-ops',
       about: 'Loading many products and keeping them healthy.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'catalog-ops/feeds',
       label: 'Feeds',
       area: 'catalog-ops',
       about: 'Automatic product data from suppliers.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'catalog-ops/matching',
       label: 'Matching',
       area: 'catalog-ops',
       about: 'Deciding whether two offers are the same product.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'catalog-ops/offers',
       label: 'Offers',
       area: 'catalog-ops',
       about: 'What sellers offer for a product.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'catalog-ops/variants',
       label: 'Variants',
       area: 'catalog-ops',
       about: 'Sizes and colours of one product.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'catalog-ops/attribute-mapping',
       label: 'Attribute mapping',
       area: 'catalog-ops',
       about: "Turning suppliers' words into ours.",
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'catalog-ops/media-intake',
       label: 'Media intake',
       area: 'catalog-ops',
       about: 'Pictures coming in for products.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'catalog-ops/content-enrichment',
       label: 'Content enrichment',
       area: 'catalog-ops',
       about: 'Improving product texts.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'catalog-ops/identifiers',
       label: 'Identifiers',
       area: 'catalog-ops',
       about: 'Barcodes and numbers that name products.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'catalog-ops/brand-registry',
       label: 'Brand registry',
       area: 'catalog-ops',
       about: 'Protecting brands from misuse.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'catalog-ops/lifecycle',
       label: 'Lifecycle',
       area: 'catalog-ops',
       about: 'From launch to the last sale.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'catalog-ops/validation-rules',
       label: 'Validation rules',
       area: 'catalog-ops',
       about: 'Checks that stop bad product data.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/home',
       path: 'catalog-ops/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/home/catalog-batch',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'catalog-ops/home/catalog-batch',
       about: 'items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/home/upload-products',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/home',
       path: 'catalog-ops/home/upload-products',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/home/catalog-health',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/home',
       path: 'catalog-ops/home/catalog-health',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/home/retry-a-batch',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/home',
       path: 'catalog-ops/home/retry-a-batch',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/feeds/product-feeds',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/feeds',
       path: 'catalog-ops/feeds',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/feeds/product-feed',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'catalog-ops/feeds/product-feed',
       about: 'sync-runs',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/feeds/add-a-product-feed',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/feeds',
       path: 'catalog-ops/feeds/add-a-product-feed',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/feeds/feed-freshness',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/feeds',
       path: 'catalog-ops/feeds/feed-freshness',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/feeds/map-feed-fields',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/feeds',
       path: 'catalog-ops/feeds/map-feed-fields',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/matching/match-candidates',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/matching',
       path: 'catalog-ops/matching',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/matching/match-candidate',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'catalog-ops/matching/match-candidate',
       about: 'items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/matching/confirm-a-match',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/matching',
       path: 'catalog-ops/matching/confirm-a-match',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/matching/match-rate',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/matching',
       path: 'catalog-ops/matching/match-rate',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/matching/propose-a-new-product',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/matching',
       path: 'catalog-ops/matching/propose-a-new-product',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/offers/offers',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/offers',
       path: 'catalog-ops/offers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/offers/offer',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'catalog-ops/offers/offer',
       about: 'listings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/offers/add-an-offer',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/offers',
       path: 'catalog-ops/offers/add-an-offer',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/offers/offer-competitiveness',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/offers',
       path: 'catalog-ops/offers/offer-competitiveness',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/offers/update-offers-in-bulk',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/offers',
       path: 'catalog-ops/offers/update-offers-in-bulk',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/variants/variant-families',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/variants',
       path: 'catalog-ops/variants',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/variants/variant-family',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'catalog-ops/variants/variant-family',
       about: 'items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/variants/group-variants',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/variants',
       path: 'catalog-ops/variants/group-variants',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/variants/family-completeness',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/variants',
       path: 'catalog-ops/variants/family-completeness',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/variants/split-a-family',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/variants',
       path: 'catalog-ops/variants/split-a-family',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/attribute-mapping/attribute-maps',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/attribute-mapping',
       path: 'catalog-ops/attribute-mapping',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/attribute-mapping/attribute-map',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'catalog-ops/attribute-mapping/attribute-map',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/attribute-mapping/map-an-attribute',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/attribute-mapping',
       path: 'catalog-ops/attribute-mapping/map-an-attribute',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/attribute-mapping/mapping-coverage',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/attribute-mapping',
       path: 'catalog-ops/attribute-mapping/mapping-coverage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/attribute-mapping/test-a-mapping',
@@ -345,7 +292,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/attribute-mapping',
       path: 'catalog-ops/attribute-mapping/test-a-mapping',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/media-intake/image-batches',
@@ -353,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/media-intake',
       path: 'catalog-ops/media-intake',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/media-intake/image-review',
@@ -362,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'catalog-ops/media-intake/image-review',
       about: 'media-assets',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/media-intake/upload-product-images',
@@ -370,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/media-intake',
       path: 'catalog-ops/media-intake/upload-product-images',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/media-intake/image-coverage',
@@ -378,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/media-intake',
       path: 'catalog-ops/media-intake/image-coverage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/media-intake/crop-and-tag-images',
@@ -386,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/media-intake',
       path: 'catalog-ops/media-intake/crop-and-tag-images',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/content-enrichment/enrichment-jobs',
@@ -394,7 +335,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/content-enrichment',
       path: 'catalog-ops/content-enrichment',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/content-enrichment/enrichment-job',
@@ -403,7 +343,6 @@ export const blocks: AreaBlocks = {
       path: 'catalog-ops/content-enrichment/enrichment-job',
       about: 'tasks',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/content-enrichment/request-better-content',
@@ -411,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/content-enrichment',
       path: 'catalog-ops/content-enrichment/request-better-content',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/content-enrichment/content-lift',
@@ -419,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/content-enrichment',
       path: 'catalog-ops/content-enrichment/content-lift',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/content-enrichment/review-suggested-text',
@@ -427,7 +364,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/content-enrichment',
       path: 'catalog-ops/content-enrichment/review-suggested-text',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/identifiers/product-identifiers',
@@ -435,7 +371,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/identifiers',
       path: 'catalog-ops/identifiers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/identifiers/identifier-record',
@@ -444,7 +379,6 @@ export const blocks: AreaBlocks = {
       path: 'catalog-ops/identifiers/identifier-record',
       about: 'items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/identifiers/claim-an-identifier-range',
@@ -452,7 +386,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/identifiers',
       path: 'catalog-ops/identifiers/claim-an-identifier-range',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/identifiers/identifier-conflicts',
@@ -460,7 +393,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/identifiers',
       path: 'catalog-ops/identifiers/identifier-conflicts',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/identifiers/request-an-exemption',
@@ -468,7 +400,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/identifiers',
       path: 'catalog-ops/identifiers/request-an-exemption',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/brand-registry/registered-brands',
@@ -476,7 +407,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/brand-registry',
       path: 'catalog-ops/brand-registry',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/brand-registry/registered-brand',
@@ -485,7 +415,6 @@ export const blocks: AreaBlocks = {
       path: 'catalog-ops/brand-registry/registered-brand',
       about: 'companies',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/brand-registry/register-a-brand',
@@ -493,7 +422,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/brand-registry',
       path: 'catalog-ops/brand-registry/register-a-brand',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/brand-registry/brand-usage',
@@ -501,7 +429,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/brand-registry',
       path: 'catalog-ops/brand-registry/brand-usage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/brand-registry/report-a-brand-misuse',
@@ -509,7 +436,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/brand-registry',
       path: 'catalog-ops/brand-registry/report-a-brand-misuse',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/lifecycle/product-lifecycle',
@@ -517,7 +443,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/lifecycle',
       path: 'catalog-ops/lifecycle',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/lifecycle/product-record',
@@ -526,7 +451,6 @@ export const blocks: AreaBlocks = {
       path: 'catalog-ops/lifecycle/product-record',
       about: 'items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/lifecycle/retire-a-product',
@@ -534,7 +458,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/lifecycle',
       path: 'catalog-ops/lifecycle/retire-a-product',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/lifecycle/lifecycle-stages',
@@ -542,7 +465,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/lifecycle',
       path: 'catalog-ops/lifecycle/lifecycle-stages',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/lifecycle/announce-a-successor',
@@ -550,7 +472,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/lifecycle',
       path: 'catalog-ops/lifecycle/announce-a-successor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/validation-rules/validation-rules',
@@ -558,7 +479,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/validation-rules',
       path: 'catalog-ops/validation-rules',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/validation-rules/validation-rule',
@@ -567,7 +487,6 @@ export const blocks: AreaBlocks = {
       path: 'catalog-ops/validation-rules/validation-rule',
       about: 'business-rules',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/validation-rules/write-a-validation-rule',
@@ -575,7 +494,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/validation-rules',
       path: 'catalog-ops/validation-rules/write-a-validation-rule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/validation-rules/rule-hit-rate',
@@ -583,7 +501,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/validation-rules',
       path: 'catalog-ops/validation-rules/rule-hit-rate',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/validation-rules/try-a-rule-on-samples',
@@ -591,7 +508,6 @@ export const blocks: AreaBlocks = {
       module: 'catalog-ops/validation-rules',
       path: 'catalog-ops/validation-rules/try-a-rule-on-samples',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -599,272 +515,225 @@ export const blocks: AreaBlocks = {
       name: 'catalog-ops/home/batches-running',
       label: 'Batches running',
       module: 'catalog-ops/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/home/error-rate',
       label: 'Error rate',
       module: 'catalog-ops/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'catalog-ops/home/products-live',
       label: 'Products live',
       module: 'catalog-ops/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-breakdown',
     },
     {
       name: 'catalog-ops/feeds/stale-feeds',
       label: 'Stale feeds',
       module: 'catalog-ops/feeds',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/feeds/last-import',
       label: 'Last import',
       module: 'catalog-ops/feeds',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/feeds/rows-rejected',
       label: 'Rows rejected',
       module: 'catalog-ops/feeds',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'catalog-ops/matching/to-review',
       label: 'To review',
       module: 'catalog-ops/matching',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/matching/confident-matches',
       label: 'Confident matches',
       module: 'catalog-ops/matching',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'catalog-ops/matching/unmatched-offers',
       label: 'Unmatched offers',
       module: 'catalog-ops/matching',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/offers/winning-offers',
       label: 'Winning offers',
       module: 'catalog-ops/offers',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/offers/out-of-stock-offers',
       label: 'Out of stock offers',
       module: 'catalog-ops/offers',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/offers/price-gaps',
       label: 'Price gaps',
       module: 'catalog-ops/offers',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/variants/broken-families',
       label: 'Broken families',
       module: 'catalog-ops/variants',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/variants/missing-sizes',
       label: 'Missing sizes',
       module: 'catalog-ops/variants',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'catalog-ops/variants/merge-suggestions',
       label: 'Merge suggestions',
       module: 'catalog-ops/variants',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/steps',
     },
     {
       name: 'catalog-ops/attribute-mapping/unmapped-count',
       label: 'Unmapped count',
       module: 'catalog-ops/attribute-mapping',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'catalog-ops/attribute-mapping/new-source-values',
       label: 'New source values',
       module: 'catalog-ops/attribute-mapping',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/attribute-mapping/auto-mapped',
       label: 'Auto mapped',
       module: 'catalog-ops/attribute-mapping',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/media-intake/missing-images',
       label: 'Missing images',
       module: 'catalog-ops/media-intake',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/media-intake/low-resolution',
       label: 'Low resolution',
       module: 'catalog-ops/media-intake',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/media-intake/background-problems',
       label: 'Background problems',
       module: 'catalog-ops/media-intake',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/checklist',
     },
     {
       name: 'catalog-ops/content-enrichment/drafts-to-check',
       label: 'Drafts to check',
       module: 'catalog-ops/content-enrichment',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/content-enrichment/language-gaps',
       label: 'Language gaps',
       module: 'catalog-ops/content-enrichment',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'catalog-ops/content-enrichment/lift-estimate',
       label: 'Lift estimate',
       module: 'catalog-ops/content-enrichment',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'catalog-ops/identifiers/duplicates-found',
       label: 'Duplicates found',
       module: 'catalog-ops/identifiers',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/identifiers/invalid-codes',
       label: 'Invalid codes',
       module: 'catalog-ops/identifiers',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/notices/notice',
     },
     {
       name: 'catalog-ops/identifiers/free-numbers',
       label: 'Free numbers',
       module: 'catalog-ops/identifiers',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/brand-registry/my-brands',
       label: 'My brands',
       module: 'catalog-ops/brand-registry',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/brand-registry/unauthorised-sellers',
       label: 'Unauthorised sellers',
       module: 'catalog-ops/brand-registry',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/brand-registry/claim-status',
       label: 'Claim status',
       module: 'catalog-ops/brand-registry',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/steps',
     },
     {
       name: 'catalog-ops/lifecycle/ending-soon',
       label: 'Ending soon',
       module: 'catalog-ops/lifecycle',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/lifecycle/stock-of-retiring',
       label: 'Stock of retiring',
       module: 'catalog-ops/lifecycle',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/lifecycle/successor-gaps',
       label: 'Successor gaps',
       module: 'catalog-ops/lifecycle',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/checklist',
     },
     {
       name: 'catalog-ops/validation-rules/noisiest-rule',
       label: 'Noisiest rule',
       module: 'catalog-ops/validation-rules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'catalog-ops/validation-rules/blocked-rows',
       label: 'Blocked rows',
       module: 'catalog-ops/validation-rules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'catalog-ops/validation-rules/draft-rules',
       label: 'Draft rules',
       module: 'catalog-ops/validation-rules',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'catalog-ops/offers/price-gaps': () =>
+      import('@marketplace/catalog-ops/offers/widget-price-gaps').then(
+        (m) => m.priceGapsSettings,
+      ),
+    'catalog-ops/content-enrichment/lift-estimate': () =>
+      import(
+        '@marketplace/catalog-ops/content-enrichment/widget-lift-estimate'
+      ).then((m) => m.liftEstimateSettings),
+  },
 };

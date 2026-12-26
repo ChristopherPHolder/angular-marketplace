@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { Layer } from 'effect';
 import { onTestFinished } from 'vitest';
 import {
   DEMO_PASSWORD,
@@ -6,10 +7,10 @@ import {
 } from '@marketplace/sources/demo/authentication';
 import { markets } from '@marketplace/server/markets';
 import { Storage } from '@marketplace/toolkit/storage';
-import { sqliteStorage } from '@marketplace/server/storage';
-import { Client } from '@marketplace/server/testing';
-import { createServer } from './create-server';
+import { KeptData, sqliteStorage } from '@marketplace/server/storage';
+import { Client } from '@marketplace/server/http/testing';
 import { plannedSources } from './markets/planned-sources';
+import { startServer } from './testing/start-server';
 
 describe('a restart, with storage', () => {
   it('keeps who is signed in and the markets they opened', async () => {
@@ -45,13 +46,9 @@ describe('a restart, with storage', () => {
   });
 });
 
-async function start(storage: Storage) {
-  const app = createServer({
-    markets,
-    sourcesFor: plannedSources({ storage }),
-    storage,
-  });
-  onTestFinished(() => app.close());
-  await app.ready();
-  return app;
-}
+/** The storage stays open, for the next one. */
+const start = (storage: Storage) =>
+  startServer(
+    { markets, sourcesFor: plannedSources({ storage }) },
+    Layer.succeed(KeptData, storage),
+  );

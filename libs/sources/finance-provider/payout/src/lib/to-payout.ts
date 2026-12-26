@@ -1,7 +1,7 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Advance,
   fromOwnId,
-  ourWord,
   fromDecimal,
   fromDay,
 } from '@marketplace/sources/finance-provider/connection';

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSellerBadgesOptions } from './seller-badges-options';
 
 /** What the studio asks about “Seller badges”. */
-export const sellerbadgesSettings = widgetSettings(readSellerBadgesOptions, [
+export const sellerBadgesSettings = widgetSettings(readSellerBadgesOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'whenEmpty',

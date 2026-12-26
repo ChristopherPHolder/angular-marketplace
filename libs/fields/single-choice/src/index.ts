@@ -1,7 +1,7 @@
 export * from './lib/single-choice-display/single-choice-display';
-export * from './lib/single-choice-card-label/single-choice-card-label';
-export * from './lib/single-choice-filter/single-choice-filter';
+export { SingleChoiceDisplay as SingleChoiceCardLabel } from './lib/single-choice-display/single-choice-display';
+export { ChoicesFilter as SingleChoiceFilter } from '@marketplace/fields/shared';
 export * from './lib/single-choice-form-input/single-choice-form-input';
-export * from './lib/single-choice-comparison-cell/single-choice-comparison-cell';
-export * from './lib/single-choice-table-cell/single-choice-table-cell';
-export * from './lib/single-choice-settings/single-choice-settings';
+export { SingleChoiceDisplay as SingleChoiceComparisonCell } from './lib/single-choice-display/single-choice-display';
+export { SingleChoiceDisplay as SingleChoiceTableCell } from './lib/single-choice-display/single-choice-display';
+export { PlainSettings as SingleChoiceSettings } from '@marketplace/fields/shared';

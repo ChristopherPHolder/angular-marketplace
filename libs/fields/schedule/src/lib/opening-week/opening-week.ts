@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Table } from '@marketplace/design-system/table';
-import { ClockPipe } from '../clock-pipe';
+import { ClockPipe } from '@marketplace/fields/shared';
 import { ScheduleEntry, weekOf } from '../schedule';
 import { WeekdayPipe } from '../weekday-pipe';
 

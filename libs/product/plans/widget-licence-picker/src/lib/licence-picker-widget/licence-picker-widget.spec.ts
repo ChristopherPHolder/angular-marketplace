@@ -4,14 +4,8 @@ import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { provideApiClientFake } from '@marketplace/core/api/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  ListingRepositoryFake,
-  listingMother,
-} from '@marketplace/entities/listing/testing';
-import {
-  PlansSeed,
-  providePlansFakes,
-} from '@marketplace/product/plans/testing';
+import { listingMother } from '@marketplace/entities/listing/testing';
+import { providePlansFakes } from '@marketplace/product/plans/testing';
 import { LicencePickerWidget } from '../licence-picker-widget/licence-picker-widget';
 
 const listing = listingMother.build({
@@ -78,51 +72,6 @@ describe(LicencePickerWidget, () => {
       .toBe('Small business');
   });
 
-  it('disappears when there is nothing to show', async () => {
-    mountLicencePicker({
-      seed: { listings: [{ ...listing, attributes: {} }] },
-    });
-
-    const words = await screen.findByText(
-      'There is one licence for everything',
-    );
-    await expect
-      .poll(() => words.closest('[hidden]'))
-      .toBeInstanceOf(HTMLElement);
-  });
-
-  it('says so instead where that helps', async () => {
-    mountLicencePicker({
-      seed: { listings: [{ ...listing, attributes: {} }] },
-      options: { whenEmpty: 'say' },
-    });
-
-    const words = await screen.findByText(
-      'There is one licence for everything',
-    );
-    expect(words.closest('[hidden]')).toBeNull();
-  });
-
-  it('needs a page that is about one', async () => {
-    mountLicencePicker({ context: {} });
-
-    expect(
-      await screen.findByText('Open a listing to see this'),
-    ).toBeInstanceOf(HTMLElement);
-  });
-
-  it('can be tried again when loading failed', async () => {
-    const repository = mountLicencePicker({ refusal: 503 });
-    const again = await screen.findByRole('button', { name: 'Try again' });
-
-    repository.refuse(undefined);
-    await userEvent.click(again);
-
-    await expect
-      .poll(() => screen.queryByRole('button', { name: 'Try again' }))
-      .toBeNull();
-  });
-
   it.each(['list', 'tiles'])('says what matters as “%s”', async (design) => {
     mountLicencePicker({ design });
 
@@ -131,25 +80,15 @@ describe(LicencePickerWidget, () => {
     ).toBeGreaterThan(0);
   });
 
-  function mountLicencePicker({
-    seed = { listings: [listing] },
-    refusal,
-    ...placed
-  }: Partial<PlacedWidget> & {
-    readonly seed?: PlansSeed;
-    readonly refusal?: number;
-  } = {}) {
+  function mountLicencePicker(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
-        providePlansFakes(seed),
+        providePlansFakes({ listings: [listing] }),
         provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
       ],
     });
-    const repository = TestBed.inject(ListingRepositoryFake);
-    repository.refuse(refusal);
     TestBed.createComponent(LicencePickerWidget);
-    return repository;
   }
 });

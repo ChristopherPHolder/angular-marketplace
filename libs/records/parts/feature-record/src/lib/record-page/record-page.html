@@ -2,20 +2,22 @@
   <ng-template coreSlot="main">
     <a [coreMarketLink]="listLink">{{ entry.labelMany | text }}</a>
     @if (record.hasValue() && record.value(); as one) {
-      <core-page-heading [heading]="data.titleOf(one)" [intro]="entry.label" />
+      <core-page-heading [heading]="kind.titleOf(one)" [intro]="entry.label" />
       @if (work.problem(); as problem) {
         <ds-alert tone="danger">{{ problem | text }}</ds-alert>
       }
-      <records-view
-        [view]="views.inspector"
-        [values]="inspected()"
-        [handlers]="handlers"
+      <core-kind-inspector
+        [kind]="kind"
+        [one]="one"
+        [editable]="canChange()"
+        (saved)="save($event)"
       />
       <h2>{{ 'How it appears' | text }}</h2>
       <div>
-        @for (look of views.looks; track look) {
-          <records-view [view]="look" [values]="shown()" />
-        }
+        <core-kind-label [kind]="kind" [one]="one" />
+        <core-kind-highlight [views]="views" [one]="one" />
+        <core-kind-card [views]="views" [one]="one" />
+        <core-kind-tile [kind]="kind" [one]="one" />
       </div>
     } @else if (record.error()) {
       <core-error-message

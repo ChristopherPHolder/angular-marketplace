@@ -8,24 +8,18 @@ export const blocks: AreaBlocks = {
       label: 'Today',
       area: 'saleroom',
       about: 'The saleroom today.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'saleroom/sales',
       label: 'Sales',
       area: 'saleroom',
       about: 'Sales by auction.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'saleroom/consignments',
       label: 'Consignments',
       area: 'saleroom',
       about: 'Things people bring to be sold.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'saleroom/lots',
@@ -33,7 +27,6 @@ export const blocks: AreaBlocks = {
       area: 'saleroom',
       about: 'What goes under the hammer.',
       uses: ['saleroom/sales', 'saleroom/consignments'],
-      isAlwaysOn: false,
     },
     {
       name: 'saleroom/catalogs',
@@ -41,15 +34,12 @@ export const blocks: AreaBlocks = {
       area: 'saleroom',
       about: 'The catalog of each sale, for everyone.',
       uses: ['saleroom/sales'],
-      isAlwaysOn: false,
     },
     {
       name: 'saleroom/bidders',
       label: 'Bidders',
       area: 'saleroom',
       about: 'Who may bid.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'saleroom/live',
@@ -57,7 +47,6 @@ export const blocks: AreaBlocks = {
       area: 'saleroom',
       about: 'The sale while it runs.',
       uses: ['saleroom/lots', 'saleroom/bidders'],
-      isAlwaysOn: false,
     },
     {
       name: 'saleroom/absentee-bids',
@@ -65,7 +54,6 @@ export const blocks: AreaBlocks = {
       area: 'saleroom',
       about: 'Bids left in advance.',
       uses: ['saleroom/lots', 'saleroom/bidders'],
-      isAlwaysOn: false,
     },
     {
       name: 'saleroom/settlement',
@@ -73,7 +61,6 @@ export const blocks: AreaBlocks = {
       area: 'saleroom',
       about: 'After the hammer.',
       uses: ['saleroom/lots'],
-      isAlwaysOn: false,
     },
     {
       name: 'saleroom/unsold',
@@ -81,7 +68,6 @@ export const blocks: AreaBlocks = {
       area: 'saleroom',
       about: 'What did not sell.',
       uses: ['saleroom/lots'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +77,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/today',
       path: 'saleroom/today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'saleroom/sales/auction-sales',
@@ -99,7 +84,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/sales',
       path: 'saleroom/sales',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'saleroom/sales/auction-sale',
@@ -108,7 +92,6 @@ export const blocks: AreaBlocks = {
       path: 'saleroom/sales/auction-sale',
       about: 'auction-sales',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'saleroom/sales/plan-a-sale',
@@ -116,7 +99,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/sales',
       path: 'saleroom/sales/plan-a-sale',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'saleroom/consignments/consignments',
@@ -124,7 +106,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/consignments',
       path: 'saleroom/consignments',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'saleroom/consignments/consignment',
@@ -133,7 +114,6 @@ export const blocks: AreaBlocks = {
       path: 'saleroom/consignments/consignment',
       about: 'consignments',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'saleroom/consignments/take-in-a-consignment',
@@ -141,7 +121,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/consignments',
       path: 'saleroom/consignments/take-in-a-consignment',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'saleroom/lots/lots',
@@ -149,7 +128,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/lots',
       path: 'saleroom/lots',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'saleroom/lots/lot',
@@ -158,7 +136,6 @@ export const blocks: AreaBlocks = {
       path: 'saleroom/lots/lot',
       about: 'lots',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'saleroom/lots/describe-a-lot',
@@ -167,7 +144,6 @@ export const blocks: AreaBlocks = {
       path: 'saleroom/lots/describe-a-lot',
       about: 'lots',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'saleroom/catalogs/sale-catalogs',
@@ -175,7 +151,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/catalogs',
       path: 'saleroom/catalogs',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'saleroom/catalogs/sale-catalog',
@@ -184,7 +159,6 @@ export const blocks: AreaBlocks = {
       path: 'saleroom/catalogs/sale-catalog',
       about: 'auction-sales',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'saleroom/bidders/bidders',
@@ -192,7 +166,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/bidders',
       path: 'saleroom/bidders',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'saleroom/bidders/bidder',
@@ -201,7 +174,6 @@ export const blocks: AreaBlocks = {
       path: 'saleroom/bidders/bidder',
       about: 'bidders',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'saleroom/bidders/register-to-bid',
@@ -209,7 +181,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/bidders',
       path: 'saleroom/bidders/register-to-bid',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'saleroom/live/live-saleroom',
@@ -217,7 +188,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/live',
       path: 'saleroom/live',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'saleroom/live/auctioneer-desk',
@@ -225,7 +195,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/live',
       path: 'saleroom/live/auctioneer-desk',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'saleroom/absentee-bids/absentee-bids',
@@ -233,7 +202,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/absentee-bids',
       path: 'saleroom/absentee-bids',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'saleroom/absentee-bids/leave-a-bid',
@@ -241,7 +209,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/absentee-bids',
       path: 'saleroom/absentee-bids/leave-a-bid',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'saleroom/settlement/sale-results',
@@ -249,7 +216,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/settlement',
       path: 'saleroom/settlement',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'saleroom/settlement/settle-a-lot',
@@ -258,7 +224,6 @@ export const blocks: AreaBlocks = {
       path: 'saleroom/settlement/settle-a-lot',
       about: 'lots',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'saleroom/unsold/unsold-lots',
@@ -266,7 +231,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/unsold',
       path: 'saleroom/unsold',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'saleroom/unsold/offer-after-the-sale',
@@ -274,7 +238,6 @@ export const blocks: AreaBlocks = {
       module: 'saleroom/unsold',
       path: 'saleroom/unsold/offer-after-the-sale',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -282,60 +245,48 @@ export const blocks: AreaBlocks = {
       name: 'saleroom/today/next-sale',
       label: 'Next sale',
       module: 'saleroom/today',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'saleroom/sales/sale-countdown',
       label: 'Sale countdown',
       module: 'saleroom/sales',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'saleroom/consignments/consignments-to-answer',
       label: 'Consignments to answer',
       module: 'saleroom/consignments',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'saleroom/lots/lots-without-pictures',
       label: 'Lots without pictures',
       module: 'saleroom/lots',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'saleroom/catalogs/catalog-preview',
       label: 'Catalog preview',
       module: 'saleroom/catalogs',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'saleroom/bidders/bidders-to-approve',
       label: 'Bidders to approve',
       module: 'saleroom/bidders',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'saleroom/live/live-sale',
       label: 'Live sale',
       module: 'saleroom/live',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-spotlight',
     },
     {
       name: 'saleroom/settlement/sale-total',
       label: 'Sale total',
       module: 'saleroom/settlement',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
   ],

@@ -49,6 +49,20 @@ describe(GuideCommentsWidget, () => {
     await screen.findByText('First!');
   });
 
+  it('shows more than the server gives at once', async () => {
+    const many = Array.from({ length: 120 }, (_, n) => ({
+      ...comments[0],
+      id: `demo:${n}`,
+    }));
+    mountGuideComments({ options: { count: 80 }, comments: many });
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Show more' }),
+    );
+
+    await expect.poll(readComments).toHaveLength(120);
+  });
+
   it('asks people to sign in first, and brings them back', async () => {
     mountGuideComments();
 
@@ -68,9 +82,7 @@ describe(GuideCommentsWidget, () => {
 
     await screen.findByText('Your comment is published');
     await expect.poll(readComments).toHaveLength(3);
-    expect(
-      TestBed.inject(CommentRepositoryFake).getComments()[0],
-    ).toMatchObject({
+    expect(TestBed.inject(CommentRepositoryFake).all()[0]).toMatchObject({
       text: 'Very useful',
       authorId: 'demo:1',
       guideId: 'demo:7',
@@ -124,12 +136,16 @@ describe(GuideCommentsWidget, () => {
 
   function mountGuideComments({
     isSignedIn = false,
+    comments: written = comments,
     ...placed
-  }: Partial<PlacedWidget> & { readonly isSignedIn?: boolean } = {}) {
+  }: Partial<PlacedWidget> & {
+    readonly isSignedIn?: boolean;
+    readonly comments?: typeof comments;
+  } = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget({ context: { guideId: 'demo:7' }, ...placed }),
-        provideGuidesFakes({ comments }),
+        provideGuidesFakes({ comments: written }),
         provideRouter([{ path: '**', children: [] }]),
         isSignedIn ? provideSignedInUser(ada) : [],
       ],

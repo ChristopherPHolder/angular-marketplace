@@ -2,7 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Link } from '@marketplace/design-system/link';
-import { Shipment, isShipmentOpen } from '@marketplace/entities/shipment/model';
+import { Shipment, SHIPMENT_KIND } from '@marketplace/entities/shipment/model';
 import { DeliveryStore } from '@marketplace/orders/delivery/data-access';
 import {
   driverReads,
@@ -86,7 +86,7 @@ export class ParcelFacts {
   );
   /** Only while it can still change something. */
   protected readonly driver = computed(() =>
-    this.kept.hasValue() && isShipmentOpen(this.parcel())
+    this.kept.hasValue() && SHIPMENT_KIND.isOpen(this.parcel())
       ? driverReads(this.preferences())
       : undefined,
   );

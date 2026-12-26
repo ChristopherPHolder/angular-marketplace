@@ -1,51 +1,5 @@
 import type { ApplicationScore, JobApplication } from './job-application';
-import type { JobApplicationStatus } from './job-application-options';
-
-/** What to call one, in a list or a page title. */
-export function jobApplicationTitle(jobApplication: JobApplication): string {
-  return jobApplication.name;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<
-  Record<JobApplicationStatus, readonly JobApplicationStatus[]>
-> = {
-  new: ['screening', 'rejected', 'withdrawn'],
-  screening: ['interview', 'rejected', 'withdrawn'],
-  interview: ['offer', 'screening', 'rejected', 'withdrawn'],
-  offer: ['hired', 'interview', 'rejected', 'withdrawn'],
-  hired: [],
-  rejected: ['screening'],
-  withdrawn: [],
-};
-
-const OPEN: readonly JobApplicationStatus[] = [
-  'new',
-  'screening',
-  'interview',
-  'offer',
-];
-
-export function nextJobApplicationStatuses({
-  status,
-}: Pick<JobApplication, 'status'>): readonly JobApplicationStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canJobApplicationBecome(
-  { status }: Pick<JobApplication, 'status'>,
-  next: JobApplicationStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isJobApplicationOpen({
-  status,
-}: Pick<JobApplication, 'status'>): boolean {
-  return OPEN.includes(status);
-}
+import { JOB_APPLICATION_KIND } from './job-application-kind';
 
 const DAY = 86_400_000;
 /** Everybody gets an answer within so many days. */
@@ -58,7 +12,7 @@ export function daysWaiting(
   { status, updatedAt }: Waiting,
   now = new Date(),
 ): number | undefined {
-  if (!isJobApplicationOpen({ status })) return undefined;
+  if (!JOB_APPLICATION_KIND.isOpen({ status })) return undefined;
   return Math.max(0, Math.floor((now.getTime() - Date.parse(updatedAt)) / DAY));
 }
 

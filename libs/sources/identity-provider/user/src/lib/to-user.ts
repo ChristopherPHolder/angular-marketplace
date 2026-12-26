@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Account,
   AccountInput,
   fromOwnId,
-  ourWord,
   fromAddress,
   toAddress,
 } from '@marketplace/sources/identity-provider/connection';

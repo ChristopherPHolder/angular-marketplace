@@ -1,72 +1,104 @@
-import { FastifyInstance } from 'fastify';
-import { NewShop } from '@marketplace/core/session/util';
-import { HttpError } from '@marketplace/server/http';
-import { AreaPluginOptions } from '@marketplace/server/plugins';
-import { requireSignedIn } from '@marketplace/server/session';
+import { Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+  HttpApiSchema,
+} from 'effect/http-api';
+import type { NewShop } from '@marketplace/core/session/util';
+import {
+  Conflict,
+  Forbidden,
+  NotPossible,
+  oneOf,
+  refusals,
+  textUpTo,
+} from '@marketplace/server/http';
+import {
+  CurrentAreaMarket,
+  InAreaMarket,
+  areaPath,
+  inMarket,
+} from '@marketplace/server/plugins';
+import {
+  Access,
+  CurrentVisitor,
+  FromVisitor,
+  signedIn,
+  whenSignedIn,
+} from '@marketplace/server/session';
 
-const words = { type: 'string', maxLength: 60 } as const;
+const newShop: Schema.Codec<NewShop> = Schema.Struct({
+  name: textUpTo(60).check(Schema.isPattern(/\S/)),
+  kind: oneOf(['private', 'professional']),
+  city: Schema.optionalKey(textUpTo(60)),
+  contactPhone: Schema.optionalKey(textUpTo(30)),
+  contactByChat: Schema.optionalKey(Schema.Boolean),
+});
+
+const ShopApi = HttpApi.make('shops').add(
+  HttpApiGroup.make('shops')
+    .add(
+      HttpApiEndpoint.post('open', '/shops', {
+        params: inMarket,
+        payload: newShop,
+        success: Schema.Struct({ id: Schema.String }).pipe(
+          HttpApiSchema.status(201),
+        ),
+        error: refusals,
+      }).annotate(Access, whenSignedIn),
+    )
+    .prefix(areaPath('selling'))
+    .middleware(InAreaMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(ShopApi, 'shops', (all) =>
+  all.handle(
+    'open',
+    Effect.fnUntraced(function* ({ payload }) {
+      const { configuration, data, people } = yield* CurrentAreaMarket;
+      const { selling } = yield* configuration;
+      if (selling?.shops?.review !== false) {
+        return yield* new Forbidden({
+          message: 'Somebody looks at every new shop here',
+        });
+      }
+      const { companies } = people;
+      if (!companies?.open) {
+        return yield* new NotPossible({
+          message: 'Somebody else keeps the companies here',
+        });
+      }
+      const { user } = yield* signedIn;
+      const [own] = yield* data.all('seller', { filters: { userId: user.id } });
+      if (own) {
+        return yield* new Conflict({ message: 'You have a shop already' });
+      }
+      const name = payload.name.trim();
+      const { id } = yield* data.create(
+        'seller',
+        {
+          city: '',
+          ...payload,
+          name,
+          userId: user.id,
+          specialties: [],
+          status: 'active',
+        },
+        yield* CurrentVisitor,
+      );
+      yield* companies.open({ id, name, ownerId: user.id });
+      return { id };
+    }),
+  ),
+);
 
 /**
  * `/shops`: a shop that is open at once, where the market looks at nobody
  * first. Everywhere else somebody asks for one and waits.
  */
-export function shopRoutes(
-  app: FastifyInstance,
-  { marketOf }: Pick<AreaPluginOptions, 'marketOf'>,
-): void {
-  app.post<{ Body: NewShop }>(
-    '/shops',
-    {
-      onRequest: async ({ visitor }) => void requireSignedIn(visitor),
-      schema: {
-        body: {
-          type: 'object',
-          required: ['name', 'kind'],
-          additionalProperties: false,
-          properties: {
-            name: { ...words, minLength: 1, pattern: '\\S' },
-            kind: { type: 'string', enum: ['private', 'professional'] },
-            city: words,
-            contactPhone: { type: 'string', maxLength: 30 },
-            contactByChat: { type: 'boolean' },
-          },
-        },
-        response: {
-          201: { type: 'object', properties: { id: { type: 'string' } } },
-        },
-      },
-    },
-    async (request, reply) => {
-      const { configuration, data, people } = marketOf(request);
-      if (configuration.selling?.shops?.review !== false) {
-        throw new HttpError(403, 'Somebody looks at every new shop here');
-      }
-      const { companies } = people;
-      if (!companies?.open) {
-        throw new HttpError(405, 'Somebody else keeps the companies here');
-      }
-      const { visitor, body } = request;
-      const { user } = requireSignedIn(visitor);
-      const [own] = await data.all('seller', { filters: { userId: user.id } });
-      if (own) throw new HttpError(409, 'You have a shop already');
-      const shop = await data.create(
-        'seller',
-        {
-          city: '',
-          ...body,
-          name: body.name.trim(),
-          userId: user.id,
-          specialties: [],
-          status: 'active',
-        },
-        visitor,
-      );
-      await companies.open({
-        id: shop.id,
-        name: String(shop['name']),
-        ownerId: user.id,
-      });
-      return reply.code(201).send({ id: shop.id });
-    },
-  );
-}
+export const shopRoutes = HttpApiBuilder.layer(ShopApi).pipe(
+  Layer.provide(handlers),
+);

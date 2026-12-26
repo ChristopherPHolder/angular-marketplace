@@ -1,22 +1,24 @@
-@if (reviews.hasValue()) {
-  @if (!reviews.value().items.length) {
-    <ds-empty-state
-      [heading]="'Nobody has reviewed this yet' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="reviews"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="reviews.hasValue() && !reviews.value().items.length"
+  empty="Nobody has reviewed this yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the reviews"
+  like="tile"
+  [count]="4"
+>
+  <ng-template>
     @switch (design) {
       @case ('with-photos') {
-        <listing-review-list-with-photos [reviews]="reviews.value().items" />
+        <listing-review-list-with-photos [reviews]="reviews.value()!.items" />
       }
       @default {
         <core-arrangement even [label]="options.title | text">
-          <entity-review-card
-            *coreEach="let review of reviews.value().items"
-            [review]="review"
+          <core-kind-card
+            [views]="reviewViews"
+            *coreEach="let review of reviews.value()!.items"
+            [one]="review"
           />
         </core-arrangement>
       }
@@ -24,12 +26,5 @@
     <a dsLink look="standalone" coreMarketLink="listing/reviews">{{
       'Read all reviews' | text
     }}</a>
-  }
-} @else if (reviews.error()) {
-  <core-error-message
-    message="We couldn’t load the reviews"
-    (retry)="reviews.reload()"
-  />
-} @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

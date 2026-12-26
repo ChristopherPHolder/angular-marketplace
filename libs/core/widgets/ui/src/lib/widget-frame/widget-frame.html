@@ -1,0 +1,21 @@
+@if (isMissing()) {
+  <ds-empty-state [heading]="missing() | text" [level]="3" />
+} @else if (isLoaded()) {
+  @if (isEmpty()) {
+    <ds-empty-state [heading]="empty() | text" [level]="3" />
+  } @else {
+    @if (heading()) {
+      <h2>{{ heading() | text }}</h2>
+    }
+    <ng-container [ngTemplateOutlet]="content()" />
+  }
+} @else if (of()?.error()) {
+  <core-error-message [message]="failure()" (retry)="of()?.reload()" />
+} @else {
+  <ds-loading-state
+    [like]="like()"
+    [count]="count()"
+    [size]="size()"
+    [label]="'Loading' | text"
+  />
+}

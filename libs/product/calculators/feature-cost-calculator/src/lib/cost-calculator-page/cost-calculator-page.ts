@@ -19,7 +19,7 @@ import { Button } from '@marketplace/design-system/button';
 import { Link } from '@marketplace/design-system/link';
 import { Slider } from '@marketplace/design-system/slider';
 import { Stat, StatGroup } from '@marketplace/design-system/stat';
-import { listingTitle } from '@marketplace/entities/listing/model';
+import { LISTING_KIND } from '@marketplace/entities/listing/model';
 import { injectListingOfPage } from '@marketplace/product/basics/data-access';
 import { Frame } from '@marketplace/product/basics/ui';
 import { injectCalculation } from '@marketplace/product/calculators/data-access';
@@ -92,7 +92,7 @@ export class CostCalculatorPage {
 
   protected readonly title = computed(() => {
     const listing = this.listing.listing();
-    return listing && listingTitle(listing);
+    return listing && LISTING_KIND.titleOf(listing);
   });
   private readonly price = computed(
     () => this.listing.listing()?.price.amount ?? 0,

@@ -1,44 +1,35 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ClientsStore } from '@marketplace/platform/clients/data-access';
+import { CLIENT_VIEWS } from '@marketplace/entities/client/ui';
 
-/**
- * Who runs markets on the platform.
- * Only for people with `platform.clients.view`.
- */
-export const routes: Routes = [
+/** Who runs markets on the platform. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('platform.clients.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Clients',
-        resolve: { page: pageLayout('platform/clients/clients') },
-        loadComponent: async () =>
-          (await import('@marketplace/platform/clients/feature-clients'))
-            .ClientsPage,
-      },
-      {
-        path: 'client/:id',
-        title: 'Client',
-        resolve: { page: pageLayout('platform/clients/client') },
-        loadComponent: async () =>
-          (await import('@marketplace/platform/clients/feature-client'))
-            .ClientPage,
-      },
-      {
-        path: 'set-up-a-client',
-        title: 'Set up a client',
-        resolve: { page: pageLayout('platform/clients/set-up-a-client') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/platform/clients/feature-set-up-a-client'
-            )
-          ).SetUpAClientPage,
-      },
-    ],
+    domain: 'platform/clients',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: ClientsStore,
+    views: CLIENT_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'clients',
+      title: 'Clients',
+      intro: 'Everyone who runs a market with us.',
+    },
+    {
+      page: 'detail',
+      name: 'client',
+      title: 'Client',
+    },
+    {
+      page: 'create',
+      name: 'set-up-a-client',
+      title: 'Set up a client',
+      intro: 'A client can have as many markets as their package allows.',
+      submit: 'Create the client',
+      done: 'Created. They get an e-mail to choose a password.',
+    },
+  ],
+);

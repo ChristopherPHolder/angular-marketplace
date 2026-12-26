@@ -140,10 +140,15 @@ export const lotAndLinden: MarketDefinition = {
       [LANDING]: {
         slots: {
           main: [
-            section('stack', ['blocks/listings/listing-carousel']),
+            section('stack', [
+              widget('blocks/listings/listing-carousel', {
+                title: 'Next under the hammer',
+                show: 'ending-soon',
+              }),
+            ]),
             section('stack', [
               widget('purchase/auctions/bid-history', {
-                title: 'Under the hammer right now',
+                title: 'Latest bids',
                 show: 'latest',
                 count: 6,
               }),
@@ -179,6 +184,7 @@ export const lotAndLinden: MarketDefinition = {
     },
     notifications: [
       { topic: 'auction.outbid', show: 'banner' },
+      { topic: 'auction.won', show: 'banner' },
       { topic: 'message.received', show: 'toast' },
       { topic: 'order.shipped', show: 'toast' },
     ],

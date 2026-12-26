@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSellerCardOptions } from './seller-card-options';
 
 /** What the studio asks about “Seller card”. */
-export const sellercardSettings = widgetSettings(readSellerCardOptions, [
+export const sellerCardSettings = widgetSettings(readSellerCardOptions, [
   {
     name: 'contact',
     label: 'How to reach the seller',

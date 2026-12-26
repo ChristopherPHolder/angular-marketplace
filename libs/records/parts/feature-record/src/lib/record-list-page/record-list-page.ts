@@ -1,6 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import {
+  KindRow,
+  KindWays,
+  Moved,
+  ThingsPipe,
+} from '@marketplace/core/kinds/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectListAddress } from '@marketplace/core/navigation/data-access';
@@ -15,8 +22,6 @@ import {
 } from '@marketplace/core/tables/ui';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { RecordView, ViewHandlers } from '@marketplace/records/parts/ui';
-import { AnyRecord, RecordKeeper } from '@marketplace/records/parts/util';
 import { addressOf, injectRecordRoute } from '../record-route';
 
 const ABOUT = 'Every record of this kind.';
@@ -27,6 +32,8 @@ const ABOUT = 'Every record of this kind.';
   imports: [
     Alert,
     ErrorMessage,
+    KindRow,
+    KindWays,
     ListEmpty,
     ListFilters,
     ListPages,
@@ -35,9 +42,9 @@ const ABOUT = 'Every record of this kind.';
     MarketLink,
     PageHeading,
     PageLayout,
-    RecordView,
     Slot,
     TextPipe,
+    ThingsPipe,
   ],
   templateUrl: './record-list-page.html',
   styleUrl: './record-list-page.scss',
@@ -45,12 +52,9 @@ const ABOUT = 'Every record of this kind.';
 export class RecordListPage {
   private readonly route = injectRecordRoute();
   private readonly permissions = inject(Permissions);
-  private readonly repository = inject(
-    this.route.kind.data.repository,
-  ) as RecordKeeper<{ readonly id: string; readonly status?: string }>;
+  private readonly repository = inject(this.route.kind.repository);
 
-  protected readonly data = this.route.kind.data;
-  protected readonly views = this.route.kind.views;
+  protected readonly kind = this.route.kind.views.kind;
   protected readonly entry = this.route.entry;
   protected readonly page = addressOf(this.route.group, this.entry);
   protected readonly others = this.route.group.entries
@@ -62,16 +66,18 @@ export class RecordListPage {
 
   protected readonly about = ABOUT;
   protected readonly address = injectListAddress({
-    sort: this.data.sort,
-    filters: this.data.statuses ? ['status'] : [],
+    sort: this.kind.sort,
+    filters: this.kind.statuses ? ['status'] : [],
   });
-  protected readonly list = inject(this.data.loader).list(this.address.request);
-  protected readonly orders = [{ value: this.data.sort, label: 'Usual order' }];
-  protected readonly fields = this.data.statuses && [
+  protected readonly list = keepShowing(
+    inject(this.route.kind.loader).list(this.address.request),
+  );
+  protected readonly orders = [{ value: this.kind.sort, label: 'Usual order' }];
+  protected readonly fields = this.kind.statuses && [
     {
       name: 'status',
       label: 'Status',
-      options: this.data.statuses,
+      options: this.kind.statuses,
       isMain: true,
     },
   ];
@@ -79,24 +85,12 @@ export class RecordListPage {
     'That didn’t work for all of them. Try again in a moment.',
   );
 
-  /** What the ways of looking at them get. Without a status, nothing can be moved on. */
-  protected readonly values = computed(() => ({
-    [this.views.inputs]: this.list.hasValue()
-      ? (this.list.value()?.items ?? [])
-      : [],
-    link: this.page,
-    ...(this.data.statuses && {
-      editable: this.permissions.can(
-        `records.${this.route.group.domain}.manage`,
-      ),
-    }),
-  }));
-  protected readonly handlers: ViewHandlers = this.data.statuses
-    ? {
-        moved: ({ ids, status }: { ids: readonly string[]; status: string }) =>
-          this.move(ids, status),
-      }
-    : {};
+  /** Without a status, nothing can be moved on. */
+  protected readonly canMove = computed(
+    () =>
+      Boolean(this.kind.statuses) &&
+      this.permissions.can(`records.${this.route.group.domain}.manage`),
+  );
 
   constructor() {
     describePage(() => ({
@@ -106,11 +100,7 @@ export class RecordListPage {
     }));
   }
 
-  protected lineOf(one: AnyRecord): Readonly<Record<string, unknown>> {
-    return { [this.views.input]: one, link: `${this.page}/${one.id}` };
-  }
-
-  private async move(ids: readonly string[], status: string): Promise<void> {
+  protected async move({ ids, status }: Moved): Promise<void> {
     await this.work.run(() =>
       Promise.all(ids.map((id) => this.repository.change(id, { status }))),
     );

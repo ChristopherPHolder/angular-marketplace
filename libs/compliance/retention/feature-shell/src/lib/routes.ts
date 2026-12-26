@@ -1,45 +1,71 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RetentionStore } from '@marketplace/compliance/retention/data-access';
 
-/**
- * How long things are kept.
- * Only for people with `compliance.retention.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** How long things are kept. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('compliance/retention'),
-      permissionGuard('compliance.retention.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Retention rules',
-        resolve: { page: pageLayout('compliance/retention/retention-rules') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/compliance/retention/feature-retention-rules'
-            )
-          ).RetentionRulesPage,
-      },
-      {
-        path: 'edit-a-retention-rule',
-        title: 'Edit a retention rule',
-        resolve: {
-          page: pageLayout('compliance/retention/edit-a-retention-rule'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/compliance/retention/feature-edit-a-retention-rule'
-            )
-          ).EditARetentionRulePage,
-      },
-    ],
+    domain: 'compliance/retention',
+    access: 'permission',
+    store: RetentionStore,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'retention-rules',
+      title: 'Retention rules',
+      intro: 'How long each kind of record stays.',
+      columns: [
+        { name: 'what', label: 'What', type: 'text' },
+        { name: 'years', label: 'Years', type: 'number' },
+        { name: 'then', label: 'Then', type: 'text' },
+        { name: 'active', label: 'Active', type: 'yes' },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'edit-a-retention-rule',
+      title: 'Edit a retention rule',
+      intro: 'How long, and what happens then.',
+      submit: 'Save the rule',
+      done: 'Saved. It counts for new and old records.',
+      steps: [
+        {
+          name: 'Rule',
+          schema: {
+            fields: [
+              {
+                name: 'about',
+                label: 'What it is about',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'keepYears',
+                label: 'Keep for years',
+                type: 'number',
+                required: true,
+                min: 1,
+                max: 30,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Then',
+          schema: {
+            fields: [
+              {
+                name: 'afterThat',
+                label: 'After that',
+                type: 'choice',
+                options: toOptions(['Delete', 'Archive', 'Ask somebody']),
+              },
+              { name: 'tellMeBefore', label: 'Tell me before', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -4,7 +4,7 @@
     <div>
       <h2>{{ listing().title }}</h2>
       <p>
-        <entity-listing-label [listing]="listing()" />
+        <core-kind-label [kind]="listingKind" [one]="listing()" />
         {{ listing().price | money }}
       </p>
       <p class="how">

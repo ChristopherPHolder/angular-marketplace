@@ -1,132 +1,18 @@
-import {
-  ResourceRef,
-  Service,
-  Signal,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import {
-  ApiClient,
-  ListRequest,
-  Page,
-  reloadOn,
-} from '@marketplace/core/api/util';
-import { MarketStore } from '@marketplace/core/configuration/util';
-import { NextStep } from '@marketplace/core/processes/util';
-import { ClausesStore } from '@marketplace/documents/clauses/data-access';
+import { Service, inject } from '@angular/core';
+import { KindStore } from '@marketplace/core/kinds/data-access';
+import { Document, DocumentDraft } from '@marketplace/entities/document/model';
 import {
   DocumentLoader,
   DocumentRepository,
 } from '@marketplace/entities/document/data-access';
-import {
-  Document,
-  DocumentDraft,
-  DocumentStatus,
-  nextDocumentStatuses,
-} from '@marketplace/entities/document/model';
-
-/** What can be done here. Others may do more elsewhere. */
-const STEPS: readonly NextStep<DocumentStatus>[] = [
-  { value: 'final', label: 'Make final' },
-  { value: 'archived', label: 'Archive' },
-];
-
-/** What became of a form somebody sent. */
-export interface SentForm {
-  readonly id: string;
-  readonly kind: string;
-  readonly about?: string;
-  readonly answers: Readonly<Record<string, unknown>>;
-  readonly status: string;
-  readonly sentAt: string;
-}
+import { ClausesStore } from '@marketplace/documents/clauses/data-access';
 
 /** Papers to fill in. */
 @Service()
-export class TemplatesStore {
-  private readonly documentsLoader = inject(DocumentLoader);
-  private readonly repository = inject(DocumentRepository);
-  private readonly api = inject(ApiClient);
-  private readonly market = inject(MarketStore);
-  private readonly clauses = inject(ClausesStore);
-  private readonly version = signal(0);
-
-  /** Documents, a page at a time. Loads again when something changed here, and nothing while there is no request. */
-  list(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Document> | undefined> {
-    const found = this.documentsLoader.list(request);
-    return reloadOn(found, this.version);
-  }
-
-  one(id: () => string | undefined): ResourceRef<Document | undefined> {
-    return this.documentsLoader.one(id);
-  }
-
-  /** How many there are, such as `count({ status: 'draft' })`. */
-  count(
-    filters: Readonly<Record<string, string>> = {},
-  ): Signal<number | undefined> {
-    const page = this.list(() => ({ filters, pageSize: 1 }));
-    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
-  }
-
-  /** What can be done with this one now. */
-  steps(document: Document): readonly NextStep<DocumentStatus>[] {
-    const next = nextDocumentStatuses(document);
-    return STEPS.filter(({ value }) => next.includes(value));
-  }
-
-  async move(document: Document, status: DocumentStatus): Promise<Document> {
-    const moved = await this.repository.change(document.id, { status });
-    this.refresh();
-    return moved;
-  }
-
-  async add(draft: DocumentDraft): Promise<Document> {
-    const document = await this.repository.create(draft);
-    this.refresh();
-    return document;
-  }
-
-  async change(id: string, changes: Partial<DocumentDraft>): Promise<Document> {
-    const document = await this.repository.change(id, changes);
-    this.refresh();
-    return document;
-  }
-
-  async remove(ids: Iterable<string>): Promise<void> {
-    await Promise.all([...ids].map((id) => this.repository.remove(id)));
-    this.refresh();
-  }
-
-  /** Lists that are open load again, also where this one leaves traces. */
-  refresh(): void {
-    this.version.update((version) => version + 1);
-    this.clauses.refresh();
-  }
-
-  /**
-   * Sends what somebody filled in.
-   *
-   * @param what the form, such as `template-editor`
-   * @param about the id of what it is about, if anything
-   */
-  async send(
-    what: string,
-    answers: Readonly<Record<string, unknown>>,
-    about?: string,
-  ): Promise<SentForm> {
-    const sent = await this.api.post<SentForm>(
-      `markets/${this.market.configuration().market}/requests`,
-      {
-        kind: `documents/templates/${what}`,
-        about,
-        answers,
-      },
-    );
-    this.refresh();
-    return sent;
-  }
+export class TemplatesStore extends KindStore<Document, DocumentDraft> {
+  protected readonly domain = 'documents/templates';
+  protected readonly loader = inject(DocumentLoader);
+  protected readonly repository = inject(DocumentRepository);
+  protected override readonly moves = ['final', 'archived'] as const;
+  protected override readonly leavesTracesIn = [inject(ClausesStore)];
 }

@@ -1,17 +1,16 @@
 import { Component, booleanAttribute, input, output } from '@angular/core';
-
-import { Card, CardLink } from '@marketplace/design-system/card';
-import { Image } from '@marketplace/design-system/image';
-import { Listing } from '@marketplace/entities/listing/model';
+import { KindLabel } from '@marketplace/core/kinds/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
+import { Card, CardLink } from '@marketplace/design-system/card';
+import { Listing, LISTING_KIND } from '@marketplace/entities/listing/model';
 import {
   OpenedHere,
   Opening,
 } from '@marketplace/interactions/opening-a-listing';
-
+import { Pointing } from '@marketplace/interactions/pointing-at-a-card';
+import { Swiping } from '@marketplace/interactions/swiping-a-card';
+import { ListingCardPicture } from '../listing-card-picture/listing-card-picture';
 import { ListingHighlight } from '../listing-highlight/listing-highlight';
-import { ListingLabel } from '../listing-label/listing-label';
-import { ListingTitlePipe } from '../listing-title-pipe';
 
 /** Listing for a grid or a page. The slot `actions` is for buttons. */
 @Component({
@@ -19,17 +18,21 @@ import { ListingTitlePipe } from '../listing-title-pipe';
   imports: [
     Card,
     CardLink,
-    Image,
+    KindLabel,
+    ListingCardPicture,
     ListingHighlight,
-    ListingLabel,
-    ListingTitlePipe,
     MarketLink,
     Opening,
   ],
   templateUrl: './listing-card.html',
   styleUrl: './listing-card.scss',
+  hostDirectives: [
+    Pointing,
+    { directive: Swiping, inputs: ['interactionSwiping'] },
+  ],
 })
 export class ListingCard {
+  protected readonly listingKind = LISTING_KIND;
   readonly listing = input.required<Listing>();
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();

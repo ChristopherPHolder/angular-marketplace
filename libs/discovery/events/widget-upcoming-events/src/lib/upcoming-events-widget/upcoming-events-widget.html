@@ -1,28 +1,31 @@
-@if (guides.hasValue()) {
-  @if (!guides.value().items.length) {
-    <ds-empty-state
-      [heading]="'Nothing is planned at the moment' | text"
-      [level]="3"
-    />
-  } @else {
-    @if (!label) {
-      <h2>{{ options.title | text }}</h2>
-    }
+<core-widget-frame
+  [of]="guides"
+  [heading]="label ? '' : options.title"
+  [isEmpty]="guides.hasValue() && !guides.value().items.length"
+  empty="Nothing is planned at the moment"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load the guides"
+  like="tile"
+  [count]="4"
+>
+  <ng-template>
     @switch (design) {
       @case ('carousel') {
         <core-arrangement like="carousel" [label]="options.title | text">
-          <entity-guide-card
-            *coreEach="let guide of guides.value().items"
-            [guide]="guide"
+          <core-kind-card
+            [views]="guideViews"
+            *coreEach="let guide of guides.value()!.items"
+            [one]="guide"
             [link]="'discovery/events/event/' + guide.id"
           />
         </core-arrangement>
       }
       @default {
         <core-arrangement like="rows" [label]="options.title | text">
-          <entity-guide-row
-            *coreEach="let guide of guides.value().items"
-            [guide]="guide"
+          <core-kind-row
+            [kind]="guideKind"
+            *coreEach="let guide of guides.value()!.items"
+            [one]="guide"
             [link]="'discovery/events/event/' + guide.id"
           />
         </core-arrangement>
@@ -34,12 +37,5 @@
       coreMarketLink="discovery/events/event-calendar"
       >{{ 'The whole calendar' | text }}</a
     >
-  }
-} @else if (guides.error()) {
-  <core-error-message
-    message="We couldn’t load the guides"
-    (retry)="guides.reload()"
-  />
-} @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

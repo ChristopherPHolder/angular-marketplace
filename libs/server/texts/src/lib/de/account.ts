@@ -442,6 +442,7 @@ export const account: Words = {
   'Your data belongs to you': 'Ihre Daten gehören Ihnen',
   'Your first order brings your first points.':
     'Ihre erste Bestellung bringt die ersten Punkte.',
+  'Your friends': 'Ihre Freunde',
   'Your inbox still collects everything.':
     'Ihr Posteingang sammelt weiter alles.',
   'Your membership': 'Ihre Mitgliedschaft',

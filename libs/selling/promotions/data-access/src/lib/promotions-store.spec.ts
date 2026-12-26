@@ -25,11 +25,11 @@ describe(PromotionsStore, () => {
 
   it('lists again after something changed', async () => {
     const { store, fake } = createStore();
-    fake.setPromotions(promotionMother.list(3));
+    fake.set(promotionMother.list(3));
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(3);
 
-    await store.remove('demo:2');
+    await store.remove(['demo:2']);
 
     await expect.poll(() => page.value()?.total).toBe(2);
   });
@@ -40,12 +40,12 @@ describe(PromotionsStore, () => {
       status: 'planned',
       startsAt: '2026-03-20T00:00:00.000Z',
     });
-    fake.setPromotions([planned]);
+    fake.set([planned]);
     const now = new Date('2026-03-09T12:00:00.000Z');
 
     await store.move(planned, 'active', now);
 
-    expect(fake.getPromotions()).toMatchObject([
+    expect(fake.all()).toMatchObject([
       { status: 'active', startsAt: '2026-03-09T12:00:00.000Z' },
     ]);
   });
@@ -56,11 +56,11 @@ describe(PromotionsStore, () => {
       status: 'paused',
       startsAt: '2026-03-01T00:00:00.000Z',
     });
-    fake.setPromotions([paused]);
+    fake.set([paused]);
 
     await store.move(paused, 'active', new Date('2026-03-09T12:00:00.000Z'));
 
-    expect(fake.getPromotions()).toMatchObject([
+    expect(fake.all()).toMatchObject([
       { status: 'active', startsAt: '2026-03-01T00:00:00.000Z' },
     ]);
   });
@@ -70,12 +70,12 @@ describe(PromotionsStore, () => {
     const { id, name, kind, startsAt, endsAt } = promotionMother.build({
       code: 'SPRING10',
     });
-    fake.setPromotions([promotionMother.build({ id, code: 'SPRING10' })]);
+    fake.set([promotionMother.build({ id, code: 'SPRING10' })]);
 
     await store.replace(id, { name, kind, startsAt, endsAt, code: undefined });
 
-    expect(fake.getPromotions()).toHaveLength(1);
-    expect(fake.getPromotions()[0].code).toBeUndefined();
+    expect(fake.all()).toHaveLength(1);
+    expect(fake.all()[0].code).toBeUndefined();
   });
 
   function createStore() {

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readViewsChartOptions } from './views-chart-options';
 
 /** What the studio asks about “Views chart”. */
-export const viewschartSettings = widgetSettings(readViewsChartOptions, [
+export const viewsChartSettings = widgetSettings(readViewsChartOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'metric',

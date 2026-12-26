@@ -1,50 +1,39 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Notification,
+  NOTIFICATION_KIND,
+  NotificationDraft,
+} from '@marketplace/entities/notification/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { NotificationSource } from '@marketplace/entities/notification/contract';
-import {
-  Notification,
-  NotificationDraft,
-  canNotificationBecome,
-  notificationTitle,
-  selectNotifications,
-} from '@marketplace/entities/notification/model';
-
 import { NotificationRecord, makeNotifications } from './make-notifications';
 
 /** Notifications that live in memory. What people change stays until the server stops. */
 export function createDemoNotificationSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): NotificationSource {
+): DataSource<Notification, NotificationDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: NotificationRecord): Notification => ({
+  const settle = (item: NotificationRecord, now: string): Notification => ({
     ...item,
     recipientName: demo.nameOf('user', item.recipientId),
-    readAt: item.readAt ?? (item.status === 'read' ? demo.at(0) : undefined),
+    readAt: item.readAt ?? (item.status === 'read' ? now : undefined),
   });
-  const table = demo.table<Notification>(
-    'notification',
-    notificationTitle,
-    (start, chance) => makeNotifications(start, chance).map(settle),
-  );
+  const table = demo.tableOf(NOTIFICATION_KIND, makeNotifications, settle);
 
   return demoSource<Notification, NotificationDraft, NotificationRecord>({
-    label: 'notification',
+    kind: NOTIFICATION_KIND,
     table,
-    select: selectNotifications,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'unread',
-      sentAt: demo.at(0),
+      sentAt: now,
       ...draft,
       id,
     }),
     settle,
-
-    canBecome: canNotificationBecome,
   });
 }

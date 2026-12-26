@@ -4,14 +4,10 @@ import { Words } from '../words';
 export const staff: Words = {
   'Ask for time off': 'Freizeit beantragen',
   'Days off': 'Freie Tage',
-  'More absences': 'Mehr Abwesenheiten',
-  'New absences show up here by themselves.':
-    'Neue Abwesenheiten erscheinen hier von selbst.',
-  'No absences yet': 'Noch keine Abwesenheiten',
   'Pick the days, and who stands in for you.':
     'Wählen Sie die Tage und wer Sie vertritt.',
-  'We couldn’t load the absences':
-    'Die Abwesenheiten konnten nicht geladen werden',
+  'See the shift': 'Schicht ansehen',
+  'Valid for: highest first': 'Gültig für: höchste zuerst',
   'Who is away, and who still waits for an answer.':
     'Wer weg ist und wer noch auf eine Antwort wartet.',
   'You haven’t taken any days off yet':
@@ -21,7 +17,6 @@ export const staff: Words = {
   Colleagues: 'Team',
   'Everyone who works here.': 'Alle, die hier arbeiten.',
   'Nobody has a shift': 'Niemand hat Dienst',
-  'We couldn’t load the shifts': 'Die Schichten konnten nicht geladen werden',
   'Who is here': 'Wer da ist',
   'First days': 'Erste Tage',
   'First days plan': 'Plan für die ersten Tage',
@@ -51,7 +46,6 @@ export const staff: Words = {
   'Who works when.': 'Wer wann arbeitet.',
   'Your day at work.': 'Ihr Arbeitstag.',
   'Every shift has somebody': 'Jede Schicht ist besetzt',
-  'More shifts': 'Mehr Schichten',
   'Offer a shift, and it is yours until somebody else takes it.':
     'Bieten Sie eine Schicht an. Sie bleibt Ihre, bis jemand anderes sie übernimmt.',
   'Open shifts': 'Offene Schichten',
@@ -68,9 +62,6 @@ export const staff: Words = {
   'A word to your team': 'Ein paar Worte an Ihr Team',
   'Another shift': 'Eine andere Schicht',
   'In return': 'Im Gegenzug',
-  'New shifts show up here by themselves.':
-    'Neue Schichten erscheinen hier von selbst.',
-  'No shifts yet': 'Noch keine Schichten',
   'Offer a shift': 'Schicht anbieten',
   'Pick the shift and say what you would like instead.':
     'Wählen Sie die Schicht und sagen Sie, was Sie stattdessen möchten.',
@@ -95,8 +86,6 @@ export const staff: Words = {
   'Every entry, and whether it is approved.':
     'Jeder Eintrag und ob er genehmigt ist.',
   'My hours': 'Meine Stunden',
-  'New time entries show up here by themselves.':
-    'Neue Zeiteinträge erscheinen hier von selbst.',
   'Open my hours': 'Meine Stunden öffnen',
   'Really ended at': 'Tatsächliches Ende um',
   'Really started at': 'Tatsächlicher Beginn um',
@@ -117,16 +106,7 @@ export const staff: Words = {
   'Every course, with who has to take it and by when.':
     'Jeder Kurs, wer ihn machen muss und bis wann.',
   'Mark as passed': 'Als bestanden markieren',
-  'More trainings': 'Mehr Schulungen',
-  'New trainings show up here by themselves.':
-    'Neue Schulungen erscheinen hier von selbst.',
-  'No trainings yet': 'Noch keine Schulungen',
   'Training due': 'Schulung fällig',
-  'Valid for: highest first': 'Gültig für: höchste zuerst',
-  'We couldn’t load the trainings':
-    'Die Schulungen konnten nicht geladen werden',
-  'What it teaches, how long it takes and how long it counts.':
-    'Was er vermittelt, wie lange er dauert und wie lange er gilt.',
   'You are up to date with your training':
     'Ihre Schulungen sind auf dem neuesten Stand',
 };

@@ -1,13 +1,13 @@
 import { Component, computed, input } from '@angular/core';
 import { triggerOf } from '@marketplace/automation/workflows/util';
+import { choiceIn } from '@marketplace/core/kinds/util';
 import { TextPipe, TimePipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Badge } from '@marketplace/design-system/badge';
 import {
+  currentRunStep,
   WORKFLOW_RUN_STATUSES,
   WorkflowRun,
-  currentRunStep,
-  workflowRunOption,
 } from '@marketplace/entities/workflow-run/model';
 
 /** Runs, one below the other: what it was about, why it started, and where it is. */
@@ -23,7 +23,7 @@ export class RunList {
   protected readonly rows = computed(() =>
     this.runs().map((run) => ({
       run,
-      status: workflowRunOption(WORKFLOW_RUN_STATUSES, run.status),
+      status: choiceIn(WORKFLOW_RUN_STATUSES, run.status),
       startedBy: triggerOf(run.startedBy)?.label ?? run.startedBy,
       // Where it stopped is what somebody has to look at.
       at:

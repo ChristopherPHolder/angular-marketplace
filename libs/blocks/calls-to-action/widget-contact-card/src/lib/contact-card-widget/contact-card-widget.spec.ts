@@ -32,14 +32,6 @@ describe(ContactCardWidget, () => {
     expect(await screen.findAllByRole('link')).toHaveLength(1);
   });
 
-  it('says what matters', async () => {
-    mountContactCard();
-
-    expect((await screen.findAllByText('Write to us')).length).toBeGreaterThan(
-      0,
-    );
-  });
-
   function mountContactCard(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [

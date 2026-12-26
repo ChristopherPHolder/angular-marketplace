@@ -68,7 +68,7 @@ describe(InspectionPage, () => {
     expect(
       await screen.findByText(/This visit doesn’t take place/),
     ).toBeInstanceOf(HTMLElement);
-    expect(TestBed.inject(BookingRepositoryFake).getBookings()).toMatchObject([
+    expect(TestBed.inject(BookingRepositoryFake).all()).toMatchObject([
       { status: 'cancelled' },
     ]);
   });

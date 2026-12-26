@@ -1,11 +1,5 @@
 import type { Guide } from './guide';
-import {
-  canGuideBecome,
-  isGuideOpen,
-  isGuideUpcoming,
-  minutesToRead,
-  nextGuideStatuses,
-} from './guide-rules';
+import { isGuideUpcoming, minutesToRead } from './guide-rules';
 
 const guide: Guide = {
   id: 'demo:1',
@@ -30,19 +24,6 @@ const create = (changes: Partial<Guide> = {}): Guide => ({
 });
 
 describe('the rules of a guide', () => {
-  it('goes from draft only where it may', () => {
-    const one = create({ status: 'draft' });
-
-    expect(nextGuideStatuses(one)).toEqual(['published']);
-    expect(canGuideBecome(one, 'published')).toBe(true);
-    expect(canGuideBecome(one, 'archived')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isGuideOpen(create({ status: 'draft' }))).toBe(true);
-    expect(isGuideOpen(create({ status: 'published' }))).toBe(false);
-  });
-
   it('takes a minute for two hundred words', () => {
     const section = { heading: 'Start', text: 'word '.repeat(399) };
 

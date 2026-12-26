@@ -9,11 +9,7 @@ import {
   outputBinding,
 } from '@angular/core';
 import { ActionHandler } from '@marketplace/core/actions/util';
-import {
-  CHAT_TO_OPEN,
-  ChatDrawer,
-  ChatToOpen,
-} from './chat-drawer/chat-drawer';
+import { CHAT_TO_OPEN, ChatToOpen } from './chat-to-open';
 
 /** Answers `message.start`: a conversation about `listingId`, over the page. Says `text` right away, if there is some. */
 export const messageStart: ActionHandler = ({ text, ...subject }) =>
@@ -31,7 +27,9 @@ class ChatOpener {
   private readonly injector = inject(EnvironmentInjector);
   private closeOpenOne: (() => void) | undefined;
 
-  open(chat: ChatToOpen): void {
+  async open(chat: ChatToOpen): Promise<void> {
+    // The widget is on many pages, and few people write.
+    const { ChatDrawer } = await import('./chat-drawer/chat-drawer');
     this.closeOpenOne?.();
     const drawer = createComponent(ChatDrawer, {
       environmentInjector: this.injector,

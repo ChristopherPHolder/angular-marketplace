@@ -159,7 +159,7 @@ describe('any market', () => {
 
 describe('the clock', () => {
   beforeEach(() => {
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] });
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
     vi.setSystemTime('2026-03-01T07:59:00Z');
   });
   afterEach(() => vi.useRealTimers());
@@ -195,7 +195,9 @@ describe('the clock', () => {
 
     await expect
       .poll(async () =>
-        (await server.data.all('article')).map(({ status }) => status),
+        (await server.run(server.data.all('article'))).map(
+          ({ status }) => status,
+        ),
       )
       .toEqual(['draft', 'published']);
   });
@@ -219,6 +221,6 @@ async function setUp(
         .put('/pages/article/demo:1', changes);
       return answer.statusCode;
     },
-    saved: () => server.data.findOne('article', 'demo:1'),
+    saved: () => server.run(server.data.findOne('article', 'demo:1')),
   };
 }

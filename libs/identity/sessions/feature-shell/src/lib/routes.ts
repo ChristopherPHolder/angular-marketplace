@@ -1,73 +1,131 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SessionsStore } from '@marketplace/identity/sessions/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * Who is signed in right now.
- * Only for people with `identity.sessions.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Who is signed in right now. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('identity/sessions'),
-      permissionGuard('identity.sessions.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Active sessions',
-        resolve: { page: pageLayout('identity/sessions/active-sessions') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/sessions/feature-active-sessions'
-            )
-          ).ActiveSessionsPage,
-      },
-      {
-        path: 'session-detail/:id',
-        title: 'Session detail',
-        resolve: { page: pageLayout('identity/sessions/session-detail') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/sessions/feature-session-detail'
-            )
-          ).SessionDetailPage,
-      },
-      {
-        path: 'set-session-rules',
-        title: 'Set session rules',
-        resolve: { page: pageLayout('identity/sessions/set-session-rules') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/sessions/feature-set-session-rules'
-            )
-          ).SetSessionRulesPage,
-      },
-      {
-        path: 'session-map',
-        title: 'Session map',
-        resolve: { page: pageLayout('identity/sessions/session-map') },
-        loadComponent: async () =>
-          (await import('@marketplace/identity/sessions/feature-session-map'))
-            .SessionMapPage,
-      },
-      {
-        path: 'end-sessions-in-bulk',
-        title: 'End sessions in bulk',
-        resolve: { page: pageLayout('identity/sessions/end-sessions-in-bulk') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/identity/sessions/feature-end-sessions-in-bulk'
-            )
-          ).EndSessionsInBulkPage,
-      },
-    ],
+    domain: 'identity/sessions',
+    access: 'permission',
+    store: SessionsStore,
+    views: USER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'active-sessions',
+      title: 'Active sessions',
+      intro: 'Accounts with a session open.',
+    },
+    {
+      page: 'detail',
+      name: 'session-detail',
+      title: 'Session detail',
+    },
+    {
+      page: 'settings',
+      name: 'set-session-rules',
+      title: 'Set session rules',
+      intro: 'Balance comfort against a forgotten laptop.',
+      submit: 'Save the rules',
+      done: 'New sessions follow these rules.',
+      steps: [
+        {
+          name: 'Length',
+          schema: {
+            fields: [
+              {
+                name: 'signOutAfter',
+                label: 'Sign out after minutes idle',
+                type: 'number',
+                min: 5,
+                max: 1440,
+              },
+              {
+                name: 'longestSessionHours',
+                label: 'Longest session in hours',
+                type: 'number',
+                min: 1,
+                max: 720,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Limits',
+          schema: {
+            fields: [
+              {
+                name: 'devicesOnce',
+                label: 'Devices at once',
+                type: 'number',
+                min: 1,
+                max: 20,
+              },
+              {
+                name: 'askAgainPayments',
+                label: 'Ask again for payments',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'session-map',
+      title: 'Session map',
+      intro: 'Where people sign in from.',
+    },
+    {
+      page: 'ask',
+      name: 'end-sessions-in-bulk',
+      title: 'End sessions in bulk',
+      intro: 'After a leak, make everybody prove who they are.',
+      submit: 'End them',
+      done: 'The sessions are over. People sign in again.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Whose',
+          schema: {
+            fields: [
+              {
+                name: 'who',
+                label: 'Who',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Everyone',
+                  'Staff',
+                  'Sellers',
+                  'Listed accounts',
+                ]),
+              },
+              {
+                name: 'accountsIfListed',
+                label: 'Accounts if listed',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+        {
+          name: 'Why',
+          schema: {
+            fields: [
+              {
+                name: 'reason',
+                label: 'Reason',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

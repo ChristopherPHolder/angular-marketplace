@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface TaxEstimateNumbers {
   readonly price: number;
@@ -32,6 +32,13 @@ export const TAX_ESTIMATE_FIELDS: readonly PlayedNumber<
     max: 27,
     step: 1,
   },
+];
+
+export const TAX_ESTIMATE_OUTCOMES: readonly Outcome<
+  keyof TaxEstimateResult
+>[] = [
+  { name: 'tax', label: 'Tax in it', unit: 'money' },
+  { name: 'net', label: 'Price without tax', unit: 'money' },
 ];
 
 /** Works out what the numbers come to. */

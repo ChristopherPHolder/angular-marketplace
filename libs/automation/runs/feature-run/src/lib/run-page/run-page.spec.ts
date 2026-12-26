@@ -128,7 +128,7 @@ async function mountRun(seed: WorkflowsSeed = {}) {
       },
     ],
   });
-  TestBed.inject(WorkflowRunRepositoryFake).setWorkflowRuns([run]);
+  TestBed.inject(WorkflowRunRepositoryFake).set([run]);
   TestBed.createComponent(RunPage);
   return { retried };
 }

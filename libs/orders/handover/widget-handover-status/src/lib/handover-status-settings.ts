@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readHandoverStatusOptions } from './handover-status-options';
 
 /** What the studio asks about “Handover status”. */
-export const handoverstatusSettings = widgetSettings(
+export const handoverStatusSettings = widgetSettings(
   readHandoverStatusOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

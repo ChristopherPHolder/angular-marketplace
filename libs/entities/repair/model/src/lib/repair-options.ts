@@ -1,39 +1,54 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface RepairOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type RepairStatus =
-  | 'received'
-  | 'diagnosed'
-  | 'working'
-  | 'ready'
-  | 'returned'
-  | 'cancelled';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const REPAIR_STATUSES: readonly RepairOption<RepairStatus>[] = [
-  { value: 'received', label: 'Received', tone: 'neutral' },
-  { value: 'diagnosed', label: 'Waiting for a yes', tone: 'warning' },
-  { value: 'working', label: 'In work', tone: 'primary' },
-  { value: 'ready', label: 'Ready to collect', tone: 'success' },
-  { value: 'returned', label: 'Returned', tone: 'neutral' },
-  { value: 'cancelled', label: 'Cancelled', tone: 'neutral' },
-];
+export const REPAIR_STATUSES = [
+  {
+    value: 'received',
+    label: 'Received',
+    tone: 'neutral',
+    next: ['diagnosed', 'cancelled'],
+    isOpen: true,
+    step: 'Mark as received',
+  },
+  {
+    value: 'diagnosed',
+    label: 'Waiting for a yes',
+    tone: 'warning',
+    next: ['working', 'cancelled'],
+    isOpen: true,
+    step: 'Mark as diagnosed',
+  },
+  {
+    value: 'working',
+    label: 'In work',
+    tone: 'primary',
+    next: ['ready', 'cancelled'],
+    isOpen: true,
+    step: 'Start work',
+  },
+  {
+    value: 'ready',
+    label: 'Ready to collect',
+    tone: 'success',
+    next: ['returned'],
+    isOpen: true,
+    step: 'Ready for pickup',
+  },
+  {
+    value: 'returned',
+    label: 'Returned',
+    tone: 'neutral',
+    next: [],
+    step: 'Send it back',
+  },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'neutral',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `repairOption(REPAIR_STATUSES, repair.status)`. */
-export function repairOption<Value extends string>(
-  options: readonly RepairOption<Value>[],
-  value: Value,
-): RepairOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type RepairStatus = ChoiceIn<typeof REPAIR_STATUSES>;

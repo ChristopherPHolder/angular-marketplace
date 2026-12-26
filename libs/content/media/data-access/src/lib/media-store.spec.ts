@@ -72,7 +72,7 @@ describe(MediaStore, () => {
     });
 
     await expect.poll(shown).toHaveLength(3);
-    expect(fake.getMediaAssets()).toContainEqual(
+    expect(fake.all()).toContainEqual(
       expect.objectContaining({
         name: 'pier-square.webp',
         alt: 'The pier',
@@ -95,7 +95,7 @@ describe(MediaStore, () => {
   it('finds the articles a file is in', async () => {
     const { fake, store } = setup();
     const file = await fake.get('demo:1');
-    TestBed.inject(ArticleRepositoryFake).setArticles([
+    TestBed.inject(ArticleRepositoryFake).set([
       articleMother.build({
         id: 'demo:10',
         body: [{ kind: 'picture', picture: picture(file.address) }] as never,
@@ -136,7 +136,7 @@ describe(MediaStore, () => {
         original: undefined,
         uploadedAt: `2026-01-0${9 - number}T00:00:00.000Z`,
       });
-    fake.setMediaAssets([
+    fake.set([
       file(1, 'pier.svg', 'Products'),
       { ...file(2, 'boat.svg', 'Banners'), alt: 'A boat' },
       { ...file(3, 'old.svg', 'Products'), alt: 'A bench', status: 'archived' },

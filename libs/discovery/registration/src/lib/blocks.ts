@@ -8,7 +8,6 @@ export const blocks: AreaBlocks = {
       label: 'Landing',
       area: 'discovery',
       about: 'What people see first in a market.',
-      uses: [],
       isAlwaysOn: true,
     },
     {
@@ -16,56 +15,42 @@ export const blocks: AreaBlocks = {
       label: 'Categories',
       area: 'discovery',
       about: 'The way a market sorts what it has.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'discovery/collections',
       label: 'Collections',
       area: 'discovery',
       about: 'Listings somebody put together with care.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'discovery/recommendations',
       label: 'Recommendations',
       area: 'discovery',
       about: 'What might suit somebody, from what they looked at.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'discovery/guides',
       label: 'Guides',
       area: 'discovery',
       about: 'Advice that helps people choose.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'discovery/saved',
       label: 'Saved',
       area: 'discovery',
       about: 'What somebody wants to find again.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'discovery/compare',
       label: 'Compare',
       area: 'discovery',
       about: 'A few listings side by side.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'discovery/deals',
       label: 'Deals',
       area: 'discovery',
       about: 'What costs less than it did.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'discovery/trends',
@@ -73,15 +58,12 @@ export const blocks: AreaBlocks = {
       area: 'discovery',
       about: 'What people look for right now.',
       uses: ['discovery/categories'],
-      isAlwaysOn: false,
     },
     {
       name: 'discovery/events',
       label: 'Events',
       area: 'discovery',
       about: 'What happens where people meet.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +73,6 @@ export const blocks: AreaBlocks = {
       module: 'discovery/landing',
       path: '',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'discovery/categories/category-index',
@@ -99,7 +80,6 @@ export const blocks: AreaBlocks = {
       module: 'discovery/categories',
       path: 'discovery/categories',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'discovery/categories/category',
@@ -107,8 +87,7 @@ export const blocks: AreaBlocks = {
       module: 'discovery/categories',
       path: 'discovery/categories/category',
       about: 'categories',
-      kind: 'details',
-      isForStaff: false,
+      kind: 'results',
     },
     {
       name: 'discovery/collections/collection-index',
@@ -116,7 +95,6 @@ export const blocks: AreaBlocks = {
       module: 'discovery/collections',
       path: 'discovery/collections',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'discovery/collections/collection',
@@ -124,8 +102,7 @@ export const blocks: AreaBlocks = {
       module: 'discovery/collections',
       path: 'discovery/collections/collection',
       about: 'collections',
-      kind: 'details',
-      isForStaff: false,
+      kind: 'results',
     },
     {
       name: 'discovery/recommendations/picked-for-you',
@@ -133,7 +110,6 @@ export const blocks: AreaBlocks = {
       module: 'discovery/recommendations',
       path: 'discovery/recommendations',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'discovery/guides/guide-index',
@@ -141,7 +117,6 @@ export const blocks: AreaBlocks = {
       module: 'discovery/guides',
       path: 'discovery/guides',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'discovery/guides/guide',
@@ -150,7 +125,6 @@ export const blocks: AreaBlocks = {
       path: 'discovery/guides/guide',
       about: 'guides',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'discovery/guides/guide-topic',
@@ -159,7 +133,6 @@ export const blocks: AreaBlocks = {
       path: 'discovery/guides/guide-topic',
       about: 'guides',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'discovery/saved/favourites',
@@ -167,7 +140,6 @@ export const blocks: AreaBlocks = {
       module: 'discovery/saved',
       path: 'discovery/saved',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'discovery/saved/saved-sellers',
@@ -175,7 +147,6 @@ export const blocks: AreaBlocks = {
       module: 'discovery/saved',
       path: 'discovery/saved/saved-sellers',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'discovery/compare/compare',
@@ -183,7 +154,6 @@ export const blocks: AreaBlocks = {
       module: 'discovery/compare',
       path: 'discovery/compare',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'discovery/deals/deals',
@@ -191,7 +161,6 @@ export const blocks: AreaBlocks = {
       module: 'discovery/deals',
       path: 'discovery/deals',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'discovery/trends/trends',
@@ -199,7 +168,6 @@ export const blocks: AreaBlocks = {
       module: 'discovery/trends',
       path: 'discovery/trends',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'discovery/events/event-calendar',
@@ -207,7 +175,6 @@ export const blocks: AreaBlocks = {
       module: 'discovery/events',
       path: 'discovery/events',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'discovery/events/event',
@@ -216,7 +183,6 @@ export const blocks: AreaBlocks = {
       path: 'discovery/events/event',
       about: 'guides',
       kind: 'details',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -224,198 +190,193 @@ export const blocks: AreaBlocks = {
       name: 'discovery/landing/trust-strip',
       label: 'Trust strip',
       module: 'discovery/landing',
-      designs: ['accordion', 'boxes'],
-      isForStaff: false,
+      like: 'blocks/text/topics',
     },
     {
       name: 'discovery/landing/market-highlights',
       label: 'Market highlights',
       module: 'discovery/landing',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'discovery/landing/newsletter-signup',
       label: 'Newsletter signup',
       module: 'discovery/landing',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'discovery/categories/category-menu',
       label: 'Category menu',
       module: 'discovery/categories',
       designs: ['tree', 'tiles'],
-      isForStaff: false,
     },
     {
       name: 'discovery/categories/category-grid',
       label: 'Category grid',
       module: 'discovery/categories',
       designs: ['equal', 'circles'],
-      isForStaff: false,
     },
     {
       name: 'discovery/categories/breadcrumbs',
       label: 'Breadcrumbs',
       module: 'discovery/categories',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'discovery/collections/collection-carousel',
       label: 'Collection carousel',
       module: 'discovery/collections',
       designs: ['cards', 'covers'],
-      isForStaff: false,
     },
     {
       name: 'discovery/collections/collection-grid',
       label: 'Collection grid',
       module: 'discovery/collections',
       designs: ['covers', 'rows'],
-      isForStaff: false,
     },
     {
       name: 'discovery/recommendations/similar-listings',
       label: 'Similar listings',
       module: 'discovery/recommendations',
       designs: ['carousel', 'grid'],
-      isForStaff: false,
     },
     {
       name: 'discovery/recommendations/recently-viewed',
       label: 'Recently viewed',
       module: 'discovery/recommendations',
       designs: ['rows', 'carousel'],
-      isForStaff: false,
     },
     {
       name: 'discovery/recommendations/because-you-looked',
       label: 'Because you looked',
       module: 'discovery/recommendations',
       designs: ['carousel', 'grid'],
-      isForStaff: false,
     },
     {
       name: 'discovery/recommendations/picked-for-you',
       label: 'Picked for you',
       module: 'discovery/recommendations',
       designs: ['grid', 'carousel'],
-      isForStaff: false,
     },
     {
       name: 'discovery/recommendations/bought-together',
       label: 'Bought together',
       module: 'discovery/recommendations',
       designs: ['equation', 'list'],
-      isForStaff: false,
       onPage: { reads: ['CHOSEN_VARIANT'] },
     },
     {
       name: 'discovery/recommendations/picked-for-your-group',
       label: 'Picked for your group',
       module: 'discovery/recommendations',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'discovery/guides/guide-teaser',
       label: 'Guide teaser',
       module: 'discovery/guides',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'discovery/guides/related-guides',
       label: 'Related guides',
       module: 'discovery/guides',
       designs: ['rows', 'carousel', 'magazine', 'panel'],
-      isForStaff: false,
     },
     {
       name: 'discovery/guides/guide-finder',
       label: 'Guide finder',
       module: 'discovery/guides',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'discovery/guides/guide-article',
       label: 'Guide article',
       module: 'discovery/guides',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'discovery/guides/guide-comments',
       label: 'Guide comments',
       module: 'discovery/guides',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'discovery/guides/guide-tags',
       label: 'Guide tags',
       module: 'discovery/guides',
       designs: ['rows', 'carousel'],
-      isForStaff: false,
     },
     {
       name: 'discovery/saved/favourites-strip',
       label: 'Favourites strip',
       module: 'discovery/saved',
       designs: ['rows', 'carousel'],
-      isForStaff: false,
     },
     {
       name: 'discovery/compare/compare-tray',
       label: 'Compare tray',
       module: 'discovery/compare',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'discovery/deals/deal-of-the-day',
       label: 'Deal of the day',
       module: 'discovery/deals',
       designs: ['hero', 'tile'],
-      isForStaff: false,
     },
     {
       name: 'discovery/deals/deal-countdown',
       label: 'Deal countdown',
       module: 'discovery/deals',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'discovery/trends/trending-now',
       label: 'Trending now',
       module: 'discovery/trends',
       designs: ['rows', 'carousel'],
-      isForStaff: false,
     },
     {
       name: 'discovery/trends/price-index',
       label: 'Price index',
       module: 'discovery/trends',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/numbers/chart-block',
     },
     {
       name: 'discovery/events/upcoming-events',
       label: 'Upcoming events',
       module: 'discovery/events',
       designs: ['rows', 'carousel'],
-      isForStaff: false,
     },
   ],
   widgetSettings: {
+    'discovery/landing/market-highlights': () =>
+      import('@marketplace/discovery/landing/widget-market-highlights').then(
+        (m) => m.marketHighlightsSettings,
+      ),
+    'discovery/landing/newsletter-signup': () =>
+      import('@marketplace/discovery/landing/widget-newsletter-signup').then(
+        (m) => m.newsletterSignupSettings,
+      ),
+    'discovery/categories/category-menu': () =>
+      import('@marketplace/discovery/categories/widget-category-menu').then(
+        (m) => m.categoryMenuSettings,
+      ),
+    'discovery/categories/category-grid': () =>
+      import('@marketplace/discovery/categories/widget-category-grid').then(
+        (m) => m.categoryGridSettings,
+      ),
     'discovery/categories/breadcrumbs': () =>
       import('@marketplace/discovery/categories/widget-breadcrumbs').then(
         (m) => m.breadcrumbsSettings,
       ),
+    'discovery/collections/collection-carousel': () =>
+      import(
+        '@marketplace/discovery/collections/widget-collection-carousel'
+      ).then((m) => m.collectionCarouselSettings),
+    'discovery/collections/collection-grid': () =>
+      import('@marketplace/discovery/collections/widget-collection-grid').then(
+        (m) => m.collectionGridSettings,
+      ),
+    'discovery/recommendations/similar-listings': () =>
+      import(
+        '@marketplace/discovery/recommendations/widget-similar-listings'
+      ).then((m) => m.similarListingsSettings),
+    'discovery/recommendations/recently-viewed': () =>
+      import(
+        '@marketplace/discovery/recommendations/widget-recently-viewed'
+      ).then((m) => m.recentlyViewedSettings),
     'discovery/recommendations/because-you-looked': () =>
       import(
         '@marketplace/discovery/recommendations/widget-because-you-looked'
@@ -424,5 +385,45 @@ export const blocks: AreaBlocks = {
       import(
         '@marketplace/discovery/recommendations/widget-picked-for-you'
       ).then((m) => m.pickedForYouSettings),
+    'discovery/recommendations/bought-together': () =>
+      import(
+        '@marketplace/discovery/recommendations/widget-bought-together'
+      ).then((m) => m.boughtTogetherSettings),
+    'discovery/recommendations/picked-for-your-group': () =>
+      import(
+        '@marketplace/discovery/recommendations/widget-picked-for-your-group'
+      ).then((m) => m.pickedForYourGroupSettings),
+    'discovery/guides/guide-teaser': () =>
+      import('@marketplace/discovery/guides/widget-guide-teaser').then(
+        (m) => m.guideTeaserSettings,
+      ),
+    'discovery/guides/related-guides': () =>
+      import('@marketplace/discovery/guides/widget-related-guides').then(
+        (m) => m.relatedGuidesSettings,
+      ),
+    'discovery/saved/favourites-strip': () =>
+      import('@marketplace/discovery/saved/widget-favourites-strip').then(
+        (m) => m.favouritesStripSettings,
+      ),
+    'discovery/compare/compare-tray': () =>
+      import('@marketplace/discovery/compare/widget-compare-tray').then(
+        (m) => m.compareTraySettings,
+      ),
+    'discovery/deals/deal-of-the-day': () =>
+      import('@marketplace/discovery/deals/widget-deal-of-the-day').then(
+        (m) => m.dealOfTheDaySettings,
+      ),
+    'discovery/deals/deal-countdown': () =>
+      import('@marketplace/discovery/deals/widget-deal-countdown').then(
+        (m) => m.dealCountdownSettings,
+      ),
+    'discovery/trends/trending-now': () =>
+      import('@marketplace/discovery/trends/widget-trending-now').then(
+        (m) => m.trendingNowSettings,
+      ),
+    'discovery/events/upcoming-events': () =>
+      import('@marketplace/discovery/events/widget-upcoming-events').then(
+        (m) => m.upcomingEventsSettings,
+      ),
   },
 };

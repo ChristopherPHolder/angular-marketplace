@@ -1,53 +1,34 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ComplaintsStore } from '@marketplace/purchasing/complaints/data-access';
+import { CASE_VIEWS } from '@marketplace/entities/case/ui';
 
-/**
- * When a supplier lets you down.
- * Only for people with `purchasing.complaints.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** When a supplier lets you down. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('purchasing/complaints'),
-      permissionGuard('purchasing.complaints.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Complaints to suppliers',
-        resolve: {
-          page: pageLayout('purchasing/complaints/complaints-to-suppliers'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchasing/complaints/feature-complaints-to-suppliers'
-            )
-          ).ComplaintsToSuppliersPage,
-      },
-      {
-        path: 'complaint/:id',
-        title: 'Complaint',
-        resolve: { page: pageLayout('purchasing/complaints/complaint') },
-        loadComponent: async () =>
-          (await import('@marketplace/purchasing/complaints/feature-complaint'))
-            .ComplaintPage,
-      },
-      {
-        path: 'file-a-complaint',
-        title: 'File a complaint',
-        resolve: { page: pageLayout('purchasing/complaints/file-a-complaint') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/purchasing/complaints/feature-file-a-complaint'
-            )
-          ).FileAComplaintPage,
-      },
-    ],
+    domain: 'purchasing/complaints',
+    access: 'permission',
+    store: ComplaintsStore,
+    views: CASE_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'complaints-to-suppliers',
+      title: 'Complaints to suppliers',
+      intro: 'What you raised, and what is still unanswered.',
+    },
+    {
+      page: 'detail',
+      name: 'complaint',
+      title: 'Complaint',
+    },
+    {
+      page: 'create',
+      name: 'file-a-complaint',
+      title: 'File a complaint',
+      intro: 'Say what happened and what you expect.',
+      submit: 'Send the complaint',
+      done: 'Sent. We remind you if nobody answers.',
+    },
+  ],
+);

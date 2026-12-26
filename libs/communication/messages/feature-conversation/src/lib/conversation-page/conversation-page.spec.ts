@@ -4,20 +4,20 @@ import {
   convertToParamMap,
   provideRouter,
 } from '@angular/router';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
-import { of } from 'rxjs';
 import { provideMessagesFakes } from '@marketplace/communication/messages/testing';
 import { provideActionsFake } from '@marketplace/core/actions/testing';
 import {
+  CONVERSATION_KIND,
   ConversationGuest,
   ConversationStatus,
-  conversationTitle,
 } from '@marketplace/entities/conversation/model';
 import {
   ConversationRepositoryFake,
   conversationMother,
 } from '@marketplace/entities/conversation/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
+import { of } from 'rxjs';
 import { ConversationPage } from '../conversation-page/conversation-page';
 
 describe(ConversationPage, () => {
@@ -25,9 +25,11 @@ describe(ConversationPage, () => {
     openPage();
 
     expect(
-      (await screen.findAllByText(conversationTitle(ONE))).length,
+      (await screen.findAllByText(CONVERSATION_KIND.titleOf(ONE))).length,
     ).toBeGreaterThan(0);
-    await expect.poll(() => document.title).toContain(conversationTitle(ONE));
+    await expect
+      .poll(() => document.title)
+      .toContain(CONVERSATION_KIND.titleOf(ONE));
   });
 
   it('says so when it is gone', async () => {
@@ -46,14 +48,14 @@ describe(ConversationPage, () => {
     await userEvent.click(again);
 
     expect(
-      (await screen.findAllByText(conversationTitle(ONE))).length,
+      (await screen.findAllByText(CONVERSATION_KIND.titleOf(ONE))).length,
     ).toBeGreaterThan(0);
   });
 
   it('leaves the record of it to those who work with it', async () => {
     openPage();
 
-    await screen.findAllByText(conversationTitle(ONE));
+    await screen.findAllByText(CONVERSATION_KIND.titleOf(ONE));
     expect(screen.queryByText('Unread')).toBeNull();
   });
 
@@ -64,9 +66,7 @@ describe(ConversationPage, () => {
       await screen.findByRole('button', { name: 'Archive' }),
     );
 
-    await expect
-      .poll(() => fake.getConversations())
-      .toMatchObject([{ status: 'archived' }]);
+    await expect.poll(() => fake.all()).toMatchObject([{ status: 'archived' }]);
   });
 
   it('says how to answer somebody without an account', async () => {

@@ -6,11 +6,8 @@ import {
 } from '@marketplace/server/testing';
 import { reportRoutes } from './reports-routes';
 
-const createTestServer = (options: MarketServerOptions = {}) =>
-  createMarketServer((app) => app.register(reportRoutes), {
-    prefix: '/reports',
-    ...options,
-  });
+const createTestServer = (options?: MarketServerOptions) =>
+  createMarketServer(reportRoutes, options);
 
 const WEEK = 'from=2026-03-02&to=2026-03-08';
 

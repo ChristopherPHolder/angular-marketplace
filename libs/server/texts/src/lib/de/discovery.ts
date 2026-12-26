@@ -15,10 +15,13 @@ export const discovery: Words = {
   'Anyone who sells here can announce an event. We look at each before it appears.':
     'Wer hier verkauft, kann eine Veranstaltung ankündigen. Wir sehen uns jede an, bevor sie erscheint.',
   April: 'April',
+  'Because of what you looked at': 'Passend zu dem, was Sie angesehen haben',
   'Before you decide': 'Bevor Sie sich entscheiden',
   Categories: 'Kategorien',
   'Choose “Compare” on two things you like, and see them side by side.':
     'Wählen Sie bei zwei Dingen, die Ihnen gefallen, „Vergleichen“, und sehen Sie sie nebeneinander.',
+  'Chosen from what you looked at and saved. Hide what doesn’t fit, and it gets better.':
+    'Ausgewählt nach dem, was Sie angesehen und gemerkt haben. Blenden Sie aus, was nicht passt, dann wird es besser.',
   Collection: 'Sammlung',
   Collections: 'Sammlungen',
   'Collections people follow': 'Beliebte Sammlungen',
@@ -29,10 +32,12 @@ export const discovery: Words = {
   'Event calendar': 'Veranstaltungen',
   'Everybody who sells here has shown us who they are.':
     'Alle, die hier anbieten, haben sich ausgewiesen.',
+  'Everything in it is gone': 'Alles daraus ist weg',
   'Fairs, open days and workshops in the coming weeks.':
     'Messen, offene Tage und Werkstätten der nächsten Wochen.',
   February: 'Februar',
   'Followers: highest first': 'Meiste Folgende zuerst',
+  'Forget what I looked at': 'Vergessen, was ich angesehen habe',
   'Good to know before you buy': 'Gut zu wissen vor dem Kauf',
   Guide: 'Ratgeber',
   'Guide topic': 'Thema',
@@ -55,9 +60,11 @@ export const discovery: Words = {
   Landing: 'Startseite',
   'Let go': 'Loslassen',
   'Look around': 'Umsehen',
+  'Look at what others picked instead.':
+    'Schau dir an, was andere ausgewählt haben.',
   March: 'März',
   May: 'Mai',
-  'More categories': 'Weitere Kategorien',
+  'More collections': 'Weitere Sammlungen',
   'More guides': 'Weitere Ratgeber',
   'New collections show up here by themselves.':
     'Neue Sammlungen erscheinen hier von selbst.',
@@ -134,6 +141,10 @@ export const discovery: Words = {
   Topics: 'Themen',
   'Usual price': 'Üblicher Preis',
   'Views: highest first': 'Meistgesehen zuerst',
+  'We compare the last things you opened with everything else here: the kind, the price and the details. This happens in your browser, and the list stays there.':
+    'Wir vergleichen, was Sie zuletzt geöffnet haben, mit allem anderen hier: Art, Preis und Einzelheiten. Das passiert in Ihrem Browser, und die Liste bleibt dort.',
+  'We compare what you opened this month with what others liked. We never use your messages.':
+    'Wir vergleichen, was Sie diesen Monat geöffnet haben, mit dem, was anderen gefiel. Ihre Nachrichten verwenden wir nie.',
   'We couldn’t find the way back': 'Wir konnten den Weg zurück nicht finden',
   'We couldn’t load the collections': 'Die Sammlungen ließen sich nicht laden',
   'We couldn’t load what you compare': 'Ihr Vergleich ließ sich nicht laden',
@@ -158,7 +169,6 @@ export const discovery: Words = {
   collections: 'Sammlungen',
   guides: 'Ratgeber',
   '{count} minutes to read': '{count} Minuten zu lesen',
-  '{count} saved': '{count} gemerkt',
   '{count} side by side': '{count} im Vergleich',
   '{percent}% off': '{percent} % Rabatt',
   'A few listings side by side.': 'Ein paar Angebote nebeneinander.',
@@ -194,13 +204,9 @@ export const discovery: Words = {
   'What people see first in a market.':
     'Was man auf einem Marktplatz zuerst sieht.',
   'What somebody wants to find again.': 'Was jemand wiederfinden möchte.',
-  'Because of what you looked at': 'Passend zu dem, was Sie angesehen haben',
   'Because you looked at': 'Passend zu',
-  'Forget what I looked at': 'Vergessen, was ich angesehen habe',
   'Many people like these': 'Das mögen viele',
   'Chosen from what you looked at. The more you look around, the better it fits.':
     'Ausgewählt nach dem, was Sie angesehen haben. Je mehr Sie sich umsehen, desto besser passt es.',
-  'We compare the last things you opened with everything else here: the kind, the price and the details. This happens in your browser, and the list stays there.':
-    'Wir vergleichen, was Sie zuletzt geöffnet haben, mit allem anderen hier: Art, Preis und Einzelheiten. Das passiert in Ihrem Browser, und die Liste bleibt dort.',
   'Which categories': 'Welche Kategorien',
 };

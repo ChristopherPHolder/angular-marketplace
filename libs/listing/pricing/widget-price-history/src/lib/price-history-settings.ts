@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPriceHistoryOptions } from './price-history-options';
 
 /** What the studio asks about “Price history”. */
-export const pricehistorySettings = widgetSettings(readPriceHistoryOptions, [
+export const priceHistorySettings = widgetSettings(readPriceHistoryOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

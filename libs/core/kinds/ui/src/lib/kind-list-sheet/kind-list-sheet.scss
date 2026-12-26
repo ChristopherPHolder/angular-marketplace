@@ -1,0 +1,16 @@
+@use '../view';
+@use '../table';
+
+caption {
+  padding: calc(var(--space) * 2);
+  text-align: start;
+  font: 600 1.125rem / 1.3 var(--font-heading);
+}
+tfoot {
+  font-weight: 600;
+}
+@media print {
+  button {
+    display: none;
+  }
+}

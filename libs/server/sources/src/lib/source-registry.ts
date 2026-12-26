@@ -1,5 +1,6 @@
-import { ErrorReporter } from '@marketplace/core/errors/util';
+import { Duration, Effect } from 'effect';
 import {
+  SourceError,
   SourceFacts,
   SourceRoutes,
   chooseSource,
@@ -19,9 +20,8 @@ export interface SourceDefinition {
 }
 
 export interface SourceRegistryOptions {
-  /** In milliseconds, for each source. */
-  readonly timeout?: number;
-  readonly report?: ErrorReporter['report'];
+  /** For each source. */
+  readonly timeout?: Duration.Input;
 }
 
 export interface FoundSource<Contract> {
@@ -30,8 +30,9 @@ export interface FoundSource<Contract> {
 }
 
 /**
- * Knows every source on our server. A plain class without Angular, made once
- * when the server starts. Each request brings its own market's routes.
+ * Knows every source on our server, made once when the server starts. Each
+ * request brings its own market's routes. Asking for one that nobody configured
+ * is a mistake of ours, so it throws.
  */
 export class SourceRegistry {
   private readonly definitions: ReadonlyMap<string, SourceDefinition>;
@@ -70,20 +71,18 @@ export class SourceRegistry {
    * Loads things that can come from several sources, in the order asked for.
    * What a source didn't find is left out.
    */
-  async loadMany<Contract, T extends { readonly id: string }>(
+  loadMany<Contract, T extends { readonly id: string }>(
     kind: string,
     sourceIds: readonly string[],
     load: (
       implementation: Contract,
       ids: readonly string[],
-      signal: AbortSignal,
-    ) => Promise<readonly T[]>,
+    ) => Effect.Effect<readonly T[], SourceError>,
     lastKnown?: (sourceId: string) => T | undefined,
-  ): Promise<Combined<T>> {
+  ): Effect.Effect<Combined<T>> {
     const parts = [...groupBySource(sourceIds)].map(([source, ids]) => ({
       source,
-      load: async (signal: AbortSignal) =>
-        load(this.get<Contract>(kind, source), ids, signal),
+      load: Effect.suspend(() => load(this.get<Contract>(kind, source), ids)),
       lastKnown: () => {
         const known = ids
           .map((id) => lastKnown?.(`${source}:${id}`))
@@ -91,14 +90,15 @@ export class SourceRegistry {
         return known.length ? known : undefined;
       },
     }));
-    const combined = await combine(parts, { kind, ...this.options });
-    const byId = new Map(combined.items.map((item) => [item.id, item]));
-    return {
-      ...combined,
-      items: sourceIds
-        .map((id) => byId.get(id))
-        .filter((item) => item !== undefined),
-    };
+    return Effect.map(combine(parts, { kind, ...this.options }), (combined) => {
+      const byId = new Map(combined.items.map((item) => [item.id, item]));
+      return {
+        ...combined,
+        items: sourceIds
+          .map((id) => byId.get(id))
+          .filter((item) => item !== undefined),
+      };
+    });
   }
 
   private get<Contract>(kind: string, source: string): Contract {

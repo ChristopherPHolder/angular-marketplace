@@ -1,64 +1,80 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { HomeStore } from '@marketplace/planning/home/data-access';
+import { PLAN_VIEWS } from '@marketplace/entities/plan/ui';
 
-/**
- * The rounds in which demand, stock and money are agreed.
- * Only for people with `planning.home.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The rounds in which demand, stock and money are agreed. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('planning/home'),
-      permissionGuard('planning.home.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Planning cycles',
-        resolve: { page: pageLayout('planning/home/planning-cycles') },
-        loadComponent: async () =>
-          (await import('@marketplace/planning/home/feature-planning-cycles'))
-            .PlanningCyclesPage,
-      },
-      {
-        path: 'planning-cycle/:id',
-        title: 'Planning cycle',
-        resolve: { page: pageLayout('planning/home/planning-cycle') },
-        loadComponent: async () =>
-          (await import('@marketplace/planning/home/feature-planning-cycle'))
-            .PlanningCyclePage,
-      },
-      {
-        path: 'open-a-planning-cycle',
-        title: 'Open a planning cycle',
-        resolve: { page: pageLayout('planning/home/open-a-planning-cycle') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/planning/home/feature-open-a-planning-cycle'
-            )
-          ).OpenAPlanningCyclePage,
-      },
-      {
-        path: 'planning-overview',
-        title: 'Planning overview',
-        resolve: { page: pageLayout('planning/home/planning-overview') },
-        loadComponent: async () =>
-          (await import('@marketplace/planning/home/feature-planning-overview'))
-            .PlanningOverviewPage,
-      },
-      {
-        path: 'lock-a-cycle',
-        title: 'Lock a cycle',
-        resolve: { page: pageLayout('planning/home/lock-a-cycle') },
-        loadComponent: async () =>
-          (await import('@marketplace/planning/home/feature-lock-a-cycle'))
-            .LockACyclePage,
-      },
-    ],
+    domain: 'planning/home',
+    access: 'permission',
+    store: HomeStore,
+    views: PLAN_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'planning-cycles',
+      title: 'Planning cycles',
+      intro: 'Past and running cycles.',
+    },
+    {
+      page: 'detail',
+      name: 'planning-cycle',
+      title: 'Planning cycle',
+    },
+    {
+      page: 'create',
+      name: 'open-a-planning-cycle',
+      title: 'Open a planning cycle',
+      intro: 'Set the period and the dates for every step.',
+      submit: 'Open the cycle',
+      done: 'The cycle is open.',
+    },
+    {
+      page: 'overview',
+      name: 'planning-overview',
+      title: 'Planning overview',
+      intro: 'Where this cycle stands.',
+      notes: [
+        {
+          heading: 'Lock on time',
+          text: 'A plan changed every week is no plan. Agree a cut-off and keep it.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'lock-a-cycle',
+      title: 'Lock a cycle',
+      intro: 'Freeze the figures so buying can start.',
+      submit: 'Lock it',
+      done: 'The cycle is locked.',
+      steps: [
+        {
+          name: 'Lock',
+          schema: {
+            fields: [
+              {
+                name: 'cycleName',
+                label: 'Cycle name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'noteTeams',
+                label: 'Note to the teams',
+                type: 'long-text',
+              },
+              {
+                name: 'iHaveChecked',
+                label: 'I have checked the open points',
+                type: 'yes-no',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

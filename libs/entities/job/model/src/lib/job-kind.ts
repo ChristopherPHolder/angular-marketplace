@@ -1,0 +1,100 @@
+import { describeKind } from '@marketplace/core/kinds/util';
+
+import type { Job } from './job';
+import {
+  JOB_KIND_OPTIONS,
+  JOB_LEVEL_OPTIONS,
+  JOB_QUESTION_KIND_OPTIONS,
+  JOB_STATUSES,
+  JOB_TEAM_OPTIONS,
+  JOB_WORKPLACE_OPTIONS,
+} from './job-options';
+
+/** Everything the shared views, pages, stores and sources know about jobs. */
+export const JOB_KIND = describeKind<Job>({
+  name: 'job',
+  plural: 'jobs',
+  label: 'Job',
+  labelMany: 'Jobs',
+  icon: 'user',
+  title: 'title',
+  sort: '-publishedAt',
+  search: ['title', 'city', 'summary', 'skills'],
+  statuses: JOB_STATUSES,
+  way: ['draft', 'open', 'filled'],
+  look: {
+    subtitle: 'city',
+    facts: ['team', 'workplace', 'kind'],
+    text: 'summary',
+    moment: 'publishedAt',
+    highlighted: ['payFrom', 'payTo', 'hours'],
+  },
+  fields: [
+    { name: 'title', label: 'Title', kind: 'text' },
+    { name: 'team', label: 'Team', kind: 'choice', options: JOB_TEAM_OPTIONS },
+    { name: 'kind', label: 'Kind', kind: 'choice', options: JOB_KIND_OPTIONS },
+    {
+      name: 'workplace',
+      label: 'Where people work',
+      kind: 'choice',
+      options: JOB_WORKPLACE_OPTIONS,
+    },
+    {
+      name: 'level',
+      label: 'Experience',
+      kind: 'choice',
+      options: JOB_LEVEL_OPTIONS,
+    },
+    { name: 'city', label: 'City', kind: 'text' },
+    { name: 'country', label: 'Country', kind: 'text' },
+    { name: 'summary', label: 'In short', kind: 'long-text' },
+    { name: 'about', label: 'About the job', kind: 'long-text' },
+    { name: 'tasks', label: 'What you do', kind: 'list' },
+    { name: 'skills', label: 'What you bring', kind: 'list' },
+    { name: 'offers', label: 'What you get', kind: 'list' },
+    { name: 'payFrom', label: 'Pay from', kind: 'money' },
+    { name: 'payTo', label: 'Pay up to', kind: 'money' },
+    { name: 'hours', label: 'Hours a week', kind: 'number', unit: 'hour' },
+    {
+      name: 'questions',
+      label: 'What we ask',
+      kind: 'items',
+      fields: [
+        { name: 'id', label: 'Technical name', kind: 'text' },
+        { name: 'question', label: 'Question', kind: 'text' },
+        {
+          name: 'kind',
+          label: 'Answer',
+          kind: 'choice',
+          options: JOB_QUESTION_KIND_OPTIONS,
+        },
+        { name: 'required', label: 'Has to be answered', kind: 'flag' },
+      ],
+    },
+    {
+      name: 'managerId',
+      label: 'Who decides',
+      kind: 'reference',
+      to: 'user',
+      nameField: 'managerName',
+      isOwner: true,
+    },
+    { name: 'places', label: 'How many people', kind: 'number' },
+    {
+      name: 'applicants',
+      label: 'Applicants',
+      kind: 'number',
+      optional: true,
+      system: true,
+    },
+    { name: 'startsAt', label: 'Starts', kind: 'date', optional: true },
+    {
+      name: 'publishedAt',
+      label: 'Published',
+      kind: 'date',
+      optional: true,
+      system: true,
+    },
+    { name: 'closesAt', label: 'Apply until', kind: 'date', optional: true },
+  ],
+});

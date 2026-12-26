@@ -1,67 +1,83 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { MilestonesStore } from '@marketplace/projects/milestones/data-access';
+import { GOAL_VIEWS } from '@marketplace/entities/goal/ui';
 
-/**
- * The dates a project must hit.
- * Only for people with `projects.milestones.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** The dates a project must hit. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('projects/milestones'),
-      permissionGuard('projects.milestones.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Milestones',
-        resolve: { page: pageLayout('projects/milestones/milestones') },
-        loadComponent: async () =>
-          (await import('@marketplace/projects/milestones/feature-milestones'))
-            .MilestonesPage,
-      },
-      {
-        path: 'milestone/:id',
-        title: 'Milestone',
-        resolve: { page: pageLayout('projects/milestones/milestone') },
-        loadComponent: async () =>
-          (await import('@marketplace/projects/milestones/feature-milestone'))
-            .MilestonePage,
-      },
-      {
-        path: 'plan-a-milestone',
-        title: 'Plan a milestone',
-        resolve: { page: pageLayout('projects/milestones/plan-a-milestone') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/milestones/feature-plan-a-milestone'
-            )
-          ).PlanAMilestonePage,
-      },
-      {
-        path: 'roadmap',
-        title: 'Roadmap',
-        resolve: { page: pageLayout('projects/milestones/roadmap') },
-        loadComponent: async () =>
-          (await import('@marketplace/projects/milestones/feature-roadmap'))
-            .RoadmapPage,
-      },
-      {
-        path: 'move-a-milestone',
-        title: 'Move a milestone',
-        resolve: { page: pageLayout('projects/milestones/move-a-milestone') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/projects/milestones/feature-move-a-milestone'
-            )
-          ).MoveAMilestonePage,
-      },
-    ],
+    domain: 'projects/milestones',
+    access: 'permission',
+    store: MilestonesStore,
+    views: GOAL_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'milestones',
+      title: 'Milestones',
+      intro: 'Upcoming milestones, soonest first.',
+    },
+    {
+      page: 'detail',
+      name: 'milestone',
+      title: 'Milestone',
+    },
+    {
+      page: 'create',
+      name: 'plan-a-milestone',
+      title: 'Plan a milestone',
+      intro: 'Name a date and what will be finished by it.',
+      submit: 'Plan it',
+      done: 'The milestone is on the plan.',
+    },
+    {
+      page: 'overview',
+      name: 'roadmap',
+      title: 'Roadmap',
+      intro: 'The milestones of all projects on one line.',
+      notes: [
+        {
+          heading: 'Leave air',
+          text: 'Two releases in the same week share the same testers. Spread them.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'move-a-milestone',
+      title: 'Move a milestone',
+      intro: 'Change a date openly, and say why.',
+      submit: 'Move the date',
+      done: 'The new date is set and the team is told.',
+      steps: [
+        {
+          name: 'Move',
+          schema: {
+            fields: [
+              {
+                name: 'milestoneName',
+                label: 'Milestone name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newDate',
+                label: 'New date',
+                type: 'date',
+                required: true,
+              },
+              {
+                name: 'causedChange',
+                label: 'What caused the change?',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Scope', 'People', 'Supplier', 'Priority']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

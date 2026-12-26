@@ -1,31 +1,37 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface SupplierOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type SupplierStatus = 'proposed' | 'approved' | 'paused' | 'blocked';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const SUPPLIER_STATUSES: readonly SupplierOption<SupplierStatus>[] = [
-  { value: 'proposed', label: 'Proposed', tone: 'primary' },
-  { value: 'approved', label: 'Approved', tone: 'success' },
-  { value: 'paused', label: 'Paused', tone: 'warning' },
-  { value: 'blocked', label: 'Blocked', tone: 'danger' },
-];
+export const SUPPLIER_STATUSES = [
+  {
+    value: 'proposed',
+    label: 'Proposed',
+    tone: 'primary',
+    next: ['approved', 'blocked'],
+    isOpen: true,
+  },
+  {
+    value: 'approved',
+    label: 'Approved',
+    tone: 'success',
+    next: ['paused', 'blocked'],
+    step: 'Approve',
+  },
+  {
+    value: 'paused',
+    label: 'Paused',
+    tone: 'warning',
+    next: ['approved', 'blocked'],
+    isOpen: true,
+    step: 'Pause',
+  },
+  {
+    value: 'blocked',
+    label: 'Blocked',
+    tone: 'danger',
+    next: ['proposed'],
+    step: 'Block',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `supplierOption(SUPPLIER_STATUSES, supplier.status)`. */
-export function supplierOption<Value extends string>(
-  options: readonly SupplierOption<Value>[],
-  value: Value,
-): SupplierOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type SupplierStatus = ChoiceIn<typeof SUPPLIER_STATUSES>;

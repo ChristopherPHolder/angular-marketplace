@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createPluginServer } from '@marketplace/server/testing';
 import { createDemoConnection } from '@marketplace/sources/demo/connection';
@@ -163,14 +164,16 @@ async function sellOne(server: Server, seat: string): Promise<string> {
 
 /** With the demo's own desk, because who comes first is decided there. */
 async function openHouse({ ticketsEach = 8 } = {}) {
+  const firstDay = fixedClock().now();
+  vi.useFakeTimers({ toFake: ['Date'], now: firstDay });
+  onTestFinished(() => void vi.useRealTimers());
   const tickets = createDemoTicketSource(
     mergeConfiguration({ market: 'harbour', name: 'Harbour' }),
-    createDemoConnection({ now: fixedClock().now }),
+    createDemoConnection({ firstDay }),
   );
-  const { items } = await tickets.list({
-    filters: { eventId },
-    pageSize: 5000,
-  });
+  const { items } = await Effect.runPromise(
+    tickets.list({ filters: { eventId }, pageSize: 5000 }),
+  );
   const sold = new Set(items.map(({ placeId }) => placeId));
   const server = await createPluginServer(venuesServer, {
     items: { 'venue-event': [{ id: eventId, ticketsEach } as { id: string }] },

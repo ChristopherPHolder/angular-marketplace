@@ -87,11 +87,6 @@ export const cleanShop: Preset = {
         template: 'one-page',
         slots: {
           main: [section('stack', ['account/addresses/address-picker'])],
-          summary: [
-            section('stack', [
-              { widget: 'purchase/bag/bag-summary', options: { button: '' } },
-            ]),
-          ],
         },
       },
     },
@@ -104,7 +99,7 @@ export const cleanShop: Preset = {
       'adding-to-the-bag': 'message',
       'moving-a-carousel': 'arrows',
       'appearing-on-screen': 'fade',
-      'changing-page': 'fade',
+      'changing-page': 'picture-grows-into-the-next-page',
       searching: 'as-you-type',
       scrolling: 'shrinking-header',
       waiting: 'skeleton',

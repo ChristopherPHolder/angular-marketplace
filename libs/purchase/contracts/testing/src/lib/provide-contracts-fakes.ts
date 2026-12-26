@@ -38,7 +38,7 @@ export function provideContractsFakes(
     provideOrderRepositoryFake(),
     provideEnvironmentInitializer(() => {
       const api = inject(ApiClientFake);
-      inject(OrderRepositoryFake).setOrders(
+      inject(OrderRepositoryFake).set(
         contracts.map(({ id, number }) =>
           orderMother.build({ id, number, buyerId: 'demo:1' }),
         ),

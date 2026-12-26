@@ -1,141 +1,19 @@
-import {
-  ResourceRef,
-  Service,
-  Signal,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import {
-  ApiClient,
-  ListRequest,
-  Page,
-  reloadOn,
-} from '@marketplace/core/api/util';
-import { MarketStore } from '@marketplace/core/configuration/util';
-import { NextStep } from '@marketplace/core/processes/util';
+import { Service, inject } from '@angular/core';
+import { KindStore, moreOf, oneOf } from '@marketplace/core/kinds/data-access';
+import { Contract, ContractDraft } from '@marketplace/entities/contract/model';
 import {
   ContractLoader,
   ContractRepository,
 } from '@marketplace/entities/contract/data-access';
-import {
-  Contract,
-  ContractDraft,
-  ContractStatus,
-  nextContractStatuses,
-} from '@marketplace/entities/contract/model';
 import { PayoutLoader } from '@marketplace/entities/payout/data-access';
-import { Payout } from '@marketplace/entities/payout/model';
-
-/** What can be done here. Others may do more elsewhere. */
-const STEPS: readonly NextStep<ContractStatus>[] = [
-  { value: 'ended', label: 'End it', isFinal: true },
-];
-
-/** What became of a form somebody sent. */
-export interface SentForm {
-  readonly id: string;
-  readonly kind: string;
-  readonly about?: string;
-  readonly answers: Readonly<Record<string, unknown>>;
-  readonly status: string;
-  readonly sentAt: string;
-}
 
 /** Money paid back when targets are reached. */
 @Service()
-export class RebatesStore {
-  private readonly contractsLoader = inject(ContractLoader);
-  private readonly payoutsLoader = inject(PayoutLoader);
-  private readonly repository = inject(ContractRepository);
-  private readonly api = inject(ApiClient);
-  private readonly market = inject(MarketStore);
-  private readonly version = signal(0);
-
-  /** Contracts, a page at a time. Loads again when something changed here, and nothing while there is no request. */
-  list(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Contract> | undefined> {
-    const found = this.contractsLoader.list(request);
-    return reloadOn(found, this.version);
-  }
-
-  one(id: () => string | undefined): ResourceRef<Contract | undefined> {
-    return this.contractsLoader.one(id);
-  }
-
-  /** How many there are, such as `count({ status: 'draft' })`. */
-  count(
-    filters: Readonly<Record<string, string>> = {},
-  ): Signal<number | undefined> {
-    const page = this.list(() => ({ filters, pageSize: 1 }));
-    return computed(() => (page.hasValue() ? page.value()?.total : undefined));
-  }
-
-  /** What can be done with this one now. */
-  steps(contract: Contract): readonly NextStep<ContractStatus>[] {
-    const next = nextContractStatuses(contract);
-    return STEPS.filter(({ value }) => next.includes(value));
-  }
-
-  async move(contract: Contract, status: ContractStatus): Promise<Contract> {
-    const moved = await this.repository.change(contract.id, { status });
-    this.refresh();
-    return moved;
-  }
-
-  async add(draft: ContractDraft): Promise<Contract> {
-    const contract = await this.repository.create(draft);
-    this.refresh();
-    return contract;
-  }
-
-  async change(id: string, changes: Partial<ContractDraft>): Promise<Contract> {
-    const contract = await this.repository.change(id, changes);
-    this.refresh();
-    return contract;
-  }
-
-  async remove(ids: Iterable<string>): Promise<void> {
-    await Promise.all([...ids].map((id) => this.repository.remove(id)));
-    this.refresh();
-  }
-
-  /** Lists that are open load again. */
-  refresh(): void {
-    this.version.update((version) => version + 1);
-  }
-
-  payouts(
-    request: () => ListRequest | undefined = () => ({}),
-  ): ResourceRef<Page<Payout> | undefined> {
-    return this.payoutsLoader.list(request);
-  }
-
-  payout(id: () => string | undefined): ResourceRef<Payout | undefined> {
-    return this.payoutsLoader.one(id);
-  }
-
-  /**
-   * Sends what somebody filled in.
-   *
-   * @param what the form, such as `set-up-a-rebate`
-   * @param about the id of what it is about, if anything
-   */
-  async send(
-    what: string,
-    answers: Readonly<Record<string, unknown>>,
-    about?: string,
-  ): Promise<SentForm> {
-    const sent = await this.api.post<SentForm>(
-      `markets/${this.market.configuration().market}/requests`,
-      {
-        kind: `contract-pricing/rebates/${what}`,
-        about,
-        answers,
-      },
-    );
-    this.refresh();
-    return sent;
-  }
+export class RebatesStore extends KindStore<Contract, ContractDraft> {
+  protected readonly domain = 'contract-pricing/rebates';
+  protected readonly loader = inject(ContractLoader);
+  protected readonly repository = inject(ContractRepository);
+  protected override readonly moves = ['ended'] as const;
+  readonly payouts = moreOf(PayoutLoader);
+  readonly payout = oneOf(PayoutLoader);
 }

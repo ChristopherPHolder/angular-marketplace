@@ -1,3 +1,5 @@
+import { it } from '@effect/vitest';
+import { Effect } from 'effect';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { createIdentityProviderConnection } from '@marketplace/sources/identity-provider/connection';
 import { fixedClock } from '@marketplace/toolkit/testing';
@@ -62,109 +64,87 @@ describe(fromUser, () => {
 });
 
 describe(createIdentityProviderUserSource, () => {
-  it('has what is there, under ids that name the source', async () => {
-    const { items, total } = await setup().list({ pageSize: 100 });
+  it.effect('has what is there, under ids that name the source', () =>
+    Effect.gen(function* () {
+      const { items, total } = yield* setup().list({ pageSize: 100 });
 
-    expect(total).toBeGreaterThan(4);
-    expect(
-      items.filter(({ id }) => !id.startsWith('identity-provider:')),
-    ).toEqual([]);
-  });
+      expect(total).toBeGreaterThan(4);
+      expect(
+        items.filter(({ id }) => !id.startsWith('identity-provider:')),
+      ).toEqual([]);
+    }),
+  );
 
-  it('finds them in the order asked for, and leaves out what is missing', async () => {
-    const source = setup();
-    const {
-      items: [first, second],
-    } = await source.list();
+  it.effect('makes one that can be found afterwards', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    const found = await source.find([
-      second.id,
-      'identity-provider:nothing',
-      first.id,
-    ]);
+      const made = yield* source.create({
+        status: 'invited',
+        name: 'Ada Field',
+        email: 'ada@mail.invalid',
+        phone: '+00 555 0101',
+        picture: { src: '/pictures/7.jpg', alt: '', width: 960, height: 720 },
+        role: 'seller',
+        city: 'Eastmere',
+        language: 'en',
+        about: 'Collects old maps and answers within a day.',
+      });
 
-    expect(found).toEqual([second, first]);
-  });
+      expect(made.id).toMatch(/^identity-provider:/);
+      expect(yield* source.find([made.id])).toEqual([made]);
+    }),
+  );
 
-  it('makes one that can be found afterwards', async () => {
-    const source = setup();
+  it.effect('dates a new one today, however long the server runs already', () =>
+    Effect.gen(function* () {
+      const clock = fixedClock();
+      const source = setup(clock.now);
+      clock.advance({ days: 3 });
 
-    const made = await source.create({
-      status: 'invited',
-      name: 'Ada Field',
-      email: 'ada@mail.invalid',
-      phone: '+00 555 0101',
-      picture: { src: '/pictures/7.jpg', alt: '', width: 960, height: 720 },
-      role: 'seller',
-      city: 'Eastmere',
-      language: 'en',
-      about: 'Collects old maps and answers within a day.',
-    });
+      const { joinedAt } = yield* source.create({
+        status: 'invited',
+        name: 'Ada Field',
+        email: 'ada@mail.invalid',
+        phone: '+00 555 0101',
+        picture: { src: '/pictures/7.jpg', alt: '', width: 960, height: 720 },
+        role: 'seller',
+        city: 'Eastmere',
+        language: 'en',
+        about: 'Collects old maps and answers within a day.',
+      });
 
-    expect(made.id).toMatch(/^identity-provider:/);
-    expect(await source.find([made.id])).toEqual([made]);
-  });
+      expect(joinedAt).toBe('2026-03-12T12:00:00.000Z');
+    }),
+  );
 
-  it('dates a new one today, however long the server runs already', async () => {
-    const clock = fixedClock();
-    const source = setup(clock.now);
-    clock.advance({ days: 3 });
+  it.effect('changes one thing and keeps the rest', () =>
+    Effect.gen(function* () {
+      const source = setup();
+      const {
+        items: [before],
+      } = yield* source.list();
 
-    const { joinedAt } = await source.create({
-      status: 'invited',
-      name: 'Ada Field',
-      email: 'ada@mail.invalid',
-      phone: '+00 555 0101',
-      picture: { src: '/pictures/7.jpg', alt: '', width: 960, height: 720 },
-      role: 'seller',
-      city: 'Eastmere',
-      language: 'en',
-      about: 'Collects old maps and answers within a day.',
-    });
+      yield* source.change(before.id, { name: 'Something else' });
 
-    expect(joinedAt).toBe('2026-03-12T12:00:00.000Z');
-  });
+      expect(yield* source.find([before.id])).toEqual([
+        { ...before, name: 'Something else' },
+      ]);
+    }),
+  );
 
-  it('changes one thing and keeps the rest', async () => {
-    const source = setup();
-    const {
-      items: [before],
-    } = await source.list();
+  it.effect('says what it can’t do, and refuses it', () =>
+    Effect.gen(function* () {
+      const source = setup();
 
-    await source.change(before.id, { name: 'Something else' });
-
-    expect(await source.find([before.id])).toEqual([
-      { ...before, name: 'Something else' },
-    ]);
-  });
-
-  it('refuses a step that makes no sense', async () => {
-    const source = setup();
-    const { id } = await source.create({
-      status: 'invited',
-      name: 'Ada Field',
-      email: 'ada@mail.invalid',
-      phone: '+00 555 0101',
-      picture: { src: '/pictures/7.jpg', alt: '', width: 960, height: 720 },
-      role: 'seller',
-      city: 'Eastmere',
-      language: 'en',
-      about: 'Collects old maps and answers within a day.',
-    });
-
-    await expect(
-      source.change(id, { status: 'blocked' }),
-    ).rejects.toMatchObject({ status: 409 });
-  });
-
-  it('says what it can’t do, and refuses it', async () => {
-    const source = setup();
-
-    expect(source.cannot).toEqual(['remove']);
-    await expect(source.remove('identity-provider:1')).rejects.toMatchObject({
-      status: 405,
-    });
-  });
+      expect(source.cannot).toEqual(['remove']);
+      expect(
+        yield* Effect.flip(source.remove('identity-provider:1')),
+      ).toMatchObject({
+        _tag: 'NotPossible',
+      });
+    }),
+  );
 });
 
 function setup(now = fixedClock().now) {

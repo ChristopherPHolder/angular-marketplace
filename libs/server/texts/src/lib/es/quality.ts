@@ -14,12 +14,18 @@ export const quality: Words = {
   Defects: 'Defectos',
   'Every report is done': 'Todos los informes están listos',
   'Every supplier does well': 'Todos los proveedores van bien',
+  Guidelines: 'Pautas',
+  Investigation: 'Investigación',
   'Low scores': 'Puntuaciones bajas',
   'Next audit report': 'Próximo informe de auditoría',
+  'Open the photo guideline': 'Abrir la pauta de fotos',
+  'Open under the lens': 'Verlo de cerca',
   'Plan a supplier audit': 'Planificar una auditoría de proveedor',
   'Plan the audit': 'Planificar la auditoría',
   'Quality system': 'Sistema de calidad',
   'Record audit findings': 'Registrar hallazgos de auditoría',
+  Rejection: 'Rechazo',
+  Sampling: 'Muestreo',
   'Save the findings': 'Guardar los hallazgos',
   'Score out of 100': 'Puntuación sobre 100',
   'Scores across suppliers.': 'Puntuaciones de todos los proveedores.',
@@ -69,10 +75,8 @@ export const quality: Words = {
   'Give incoming goods a number you can follow.':
     'Asigna a la mercancía entrante un número que puedas seguir.',
   'Item it holds': 'Artículo que contiene',
-  'More stock movements': 'Más movimientos de stock',
   'Movements of batches in and out.': 'Entradas y salidas de lotes.',
   'No batch moves': 'No se mueve ningún lote',
-  'No stock movements yet': 'Aún no hay movimientos de stock',
   'Nothing is in quarantine': 'No hay nada en cuarentena',
   'Nothing was traced': 'No se ha rastreado nada',
   'Planned movements': 'Movimientos planificados',
@@ -91,8 +95,6 @@ export const quality: Words = {
   'Trace one batch a month, before you have to do it in a hurry.':
     'Rastrea un lote al mes, antes de tener que hacerlo con prisas.',
   'Units traced by kind': 'Unidades rastreadas por tipo',
-  'We couldn’t load the stock movements':
-    'No hemos podido cargar los movimientos de stock',
   'Which shops and buyers a batch reached.':
     'A qué tiendas y compradores llegó un lote.',
   'A sudden rise': 'Un aumento repentino',
@@ -197,8 +199,6 @@ export const quality: Words = {
   'The hold area is empty': 'La zona de retención está vacía',
   'The supplier will be told.': 'Se avisará al proveedor.',
   'Want replacement': 'Se quiere reposición',
-  'What came and what the checks showed.':
-    'Qué llegó y qué mostraron las revisiones.',
   'Categories to cover': 'Categorías por cubrir',
   'Children’s things and electrics first. Plain cloth can wait.':
     'Primero lo infantil y lo eléctrico. La tela lisa puede esperar.',
@@ -253,8 +253,6 @@ export const quality: Words = {
   'The lab has your request.': 'El laboratorio tiene tu solicitud.',
   'The result is added.': 'El resultado se ha añadido.',
   'Upload a test result': 'Subir un resultado de prueba',
-  'What was tested, against what, with which result.':
-    'Qué se analizó, frente a qué y con qué resultado.',
   'Cases of goods out of specification.':
     'Casos de mercancía fuera de especificación.',
   'Decide what to do with stock': 'Decidir qué hacer con el stock',
@@ -262,8 +260,6 @@ export const quality: Words = {
   'Defects by area': 'Defectos por área',
   'Fix the top three': 'Arregla los tres principales',
   'It is logged and held.': 'Queda registrado y retenido.',
-  'New incidents show up here by themselves.':
-    'Los nuevos incidentes aparecen aquí solos.',
   'No defect was found': 'No se ha detectado ningún defecto',
   Nonconformities: 'No conformidades',
   Nonconformity: 'No conformidad',
@@ -296,8 +292,6 @@ export const quality: Words = {
   'How many pictures meet the rules.': 'Cuántas fotos cumplen las normas.',
   'Listing or picture name': 'Nombre del anuncio o de la foto',
   'More sides': 'Más ángulos',
-  'New files show up here by themselves.':
-    'Los archivos nuevos aparecen aquí solos.',
   'No photo is waiting': 'No hay fotos en espera',
   'Photo compliance': 'Cumplimiento de las fotos',
   'Photo review': 'Revisión de foto',
@@ -312,8 +306,6 @@ export const quality: Words = {
   'Smallest width in pixels': 'Ancho mínimo en píxeles',
   'The guidelines are saved.': 'Las pautas están guardadas.',
   'The photo guideline': 'La pauta de fotos',
-  'The picture and what is wrong or right.':
-    'La foto y lo que está mal o bien.',
   'The seller is asked.': 'Se ha pedido al vendedor.',
   'There is no guideline': 'No hay ninguna pauta',
   'What a good product picture looks like here.':

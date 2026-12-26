@@ -9,22 +9,36 @@
       <entity-listing-pictures [listing]="shown" />
     </ng-template>
     <ng-template coreSlot="summary">
-      <core-record-heading [heading]="shown | listingTitle">
+      <core-record-heading [heading]="shown.title">
         @if (shown.status !== 'live') {
-          <entity-listing-label state [listing]="shown" />
+          <core-kind-label [kind]="listingKind" state [one]="shown" />
         }
         @if (price(); as price) {
           <entity-price-label summary class="amount" [price]="price" />
         }
 
-        <core-actions-menu [actions]="actions()" [params]="params()" />
+        <core-actions-menu [actions]="actions()" [params]="params()">
+          <core-action-toggle
+            name="saved.toggle"
+            icon="heart"
+            label="Save it for later"
+            [params]="params()"
+          />
+          <core-action-toggle
+            name="compare.toggle"
+            icon="compare"
+            label="Compare"
+            [params]="params()"
+          />
+        </core-actions-menu>
       </core-record-heading>
     </ng-template>
     <ng-template coreSlot="main" use="default">
       <entity-listing-story [listing]="shown" />
 
-      <entity-listing-inspector
-        [listing]="shown"
+      <core-kind-inspector
+        [kind]="listingKind"
+        [one]="shown"
         [editable]="true"
         (saved)="save($event)"
       />
@@ -42,7 +56,7 @@
           even
           [label]="'More listings' | text"
           link="listing/details"
-          [listings]="others()"
+          [all]="others()"
         />
       }
     </ng-template>

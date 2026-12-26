@@ -8,16 +8,12 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'documents',
       about: 'Papers that matter, and what waits for you.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'documents/library',
       label: 'Library',
       area: 'documents',
       about: 'Every paper in one place.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'documents/contracts',
@@ -25,15 +21,12 @@ export const blocks: AreaBlocks = {
       area: 'documents',
       about: 'Agreements with others.',
       uses: ['documents/library'],
-      isAlwaysOn: false,
     },
     {
       name: 'documents/clauses',
       label: 'Clauses',
       area: 'documents',
       about: 'Wordings that were checked once and can be used again.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'documents/templates',
@@ -41,7 +34,6 @@ export const blocks: AreaBlocks = {
       area: 'documents',
       about: 'Papers to fill in.',
       uses: ['documents/clauses'],
-      isAlwaysOn: false,
     },
     {
       name: 'documents/signing',
@@ -49,7 +41,6 @@ export const blocks: AreaBlocks = {
       area: 'documents',
       about: 'Getting signatures.',
       uses: ['documents/library'],
-      isAlwaysOn: false,
     },
     {
       name: 'documents/negotiation',
@@ -57,7 +48,6 @@ export const blocks: AreaBlocks = {
       area: 'documents',
       about: 'Agreeing on the wording together.',
       uses: ['documents/contracts'],
-      isAlwaysOn: false,
     },
     {
       name: 'documents/data-rooms',
@@ -65,7 +55,6 @@ export const blocks: AreaBlocks = {
       area: 'documents',
       about: 'Sharing many papers with a few people, carefully.',
       uses: ['documents/library'],
-      isAlwaysOn: false,
     },
     {
       name: 'documents/scanning',
@@ -73,15 +62,12 @@ export const blocks: AreaBlocks = {
       area: 'documents',
       about: 'Turning paper into files.',
       uses: ['documents/library'],
-      isAlwaysOn: false,
     },
     {
       name: 'documents/labels',
       label: 'Labels',
       area: 'documents',
       about: 'Sticking a name on boxes and folders.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +77,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/home',
       path: 'documents/home',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'documents/library/documents',
@@ -99,7 +84,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/library',
       path: 'documents/library',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'documents/library/document-viewer',
@@ -108,7 +92,6 @@ export const blocks: AreaBlocks = {
       path: 'documents/library/document-viewer',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'documents/library/compare-documents',
@@ -116,7 +99,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/library',
       path: 'documents/library/compare-documents',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'documents/contracts/contracts',
@@ -124,7 +106,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/contracts',
       path: 'documents/contracts',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'documents/contracts/contract',
@@ -133,7 +114,6 @@ export const blocks: AreaBlocks = {
       path: 'documents/contracts/contract',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'documents/contracts/contract-editor',
@@ -141,7 +121,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/contracts',
       path: 'documents/contracts/contract-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'documents/clauses/clauses',
@@ -149,7 +128,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/clauses',
       path: 'documents/clauses',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'documents/clauses/clause-editor',
@@ -157,7 +135,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/clauses',
       path: 'documents/clauses/clause-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'documents/templates/document-templates',
@@ -165,7 +142,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/templates',
       path: 'documents/templates',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'documents/templates/template-editor',
@@ -173,7 +149,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/templates',
       path: 'documents/templates/template-editor',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'documents/templates/fill-in-a-template',
@@ -181,7 +156,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/templates',
       path: 'documents/templates/fill-in-a-template',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'documents/signing/sign',
@@ -189,7 +163,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/signing',
       path: 'documents/signing',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'documents/signing/signing-order',
@@ -197,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/signing',
       path: 'documents/signing/signing-order',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'documents/signing/signing-status',
@@ -206,7 +178,6 @@ export const blocks: AreaBlocks = {
       path: 'documents/signing/signing-status',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'documents/negotiation/negotiation',
@@ -215,7 +186,6 @@ export const blocks: AreaBlocks = {
       path: 'documents/negotiation',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'documents/negotiation/suggest-a-change',
@@ -223,7 +193,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/negotiation',
       path: 'documents/negotiation/suggest-a-change',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'documents/data-rooms/data-rooms',
@@ -231,7 +200,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/data-rooms',
       path: 'documents/data-rooms',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'documents/data-rooms/data-room',
@@ -240,7 +208,6 @@ export const blocks: AreaBlocks = {
       path: 'documents/data-rooms/data-room',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'documents/data-rooms/set-up-a-data-room',
@@ -248,7 +215,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/data-rooms',
       path: 'documents/data-rooms/set-up-a-data-room',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'documents/scanning/scan-papers',
@@ -256,7 +222,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/scanning',
       path: 'documents/scanning',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'documents/scanning/sort-papers',
@@ -264,7 +229,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/scanning',
       path: 'documents/scanning/sort-papers',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'documents/labels/label-layouts',
@@ -272,7 +236,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/labels',
       path: 'documents/labels',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'documents/labels/label-designer',
@@ -280,7 +243,6 @@ export const blocks: AreaBlocks = {
       module: 'documents/labels',
       path: 'documents/labels/label-designer',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -288,23 +250,18 @@ export const blocks: AreaBlocks = {
       name: 'documents/home/papers-to-sign',
       label: 'Papers to sign',
       module: 'documents/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'documents/contracts/contracts-that-end-soon',
       label: 'Contracts that end soon',
       module: 'documents/contracts',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'documents/signing/waiting-for-signature',
       label: 'Waiting for signature',
       module: 'documents/signing',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
   ],

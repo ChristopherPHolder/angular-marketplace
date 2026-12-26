@@ -4,10 +4,10 @@ import { Words } from '../words';
 export const marketing: Words = {
   'Brand guidelines': 'Markenrichtlinien',
   'Brand kit': 'Marken-Kit',
-  'How one of the brand files is meant to be used.':
-    'Wie eine der Markendateien verwendet werden soll.',
+  Choice: 'Auswahl',
   'Never pull a logo from a website. Take it from here, so it is always the current one.':
     'Laden Sie nie ein Logo von einer Website. Nehmen Sie es von hier, dann ist es immer das aktuelle.',
+  'Open partner of the moment': 'Aktuellen Partner öffnen',
   'The files that are cleared for use.':
     'Die zur Nutzung freigegebenen Dateien.',
   'Use these': 'Diese verwenden',
@@ -15,18 +15,12 @@ export const marketing: Words = {
   'Create the campaign': 'Kampagne erstellen',
   'Every campaign, with what it spent and what it brought.':
     'Jede Kampagne mit dem, was sie gekostet und gebracht hat.',
-  'More marketing campaigns': 'Weitere Marketingkampagnen',
-  'New marketing campaigns show up here by themselves.':
-    'Neue Marketingkampagnen erscheinen hier von selbst.',
   'No campaign ran': 'Keine Kampagne lief',
-  'No marketing campaigns yet': 'Noch keine Marketingkampagnen',
   'Saved as a draft. Nothing is sent before you start it.':
     'Als Entwurf gespeichert. Es wird nichts gesendet, bevor Sie die Kampagne starten.',
   'Say what you want to happen, then how much it may cost.':
     'Sagen Sie, was passieren soll, und dann, wie viel es kosten darf.',
   'Spend by channel': 'Ausgaben je Kanal',
-  'We couldn’t load the marketing campaigns':
-    'Die Marketingkampagnen konnten nicht geladen werden',
   Contest: 'Gewinnspiel',
   'Contest ends in': 'Gewinnspiel endet in',
   Contests: 'Gewinnspiele',
@@ -102,8 +96,6 @@ export const marketing: Words = {
   'Save the newsletter': 'Newsletter speichern',
   'Saved. It is not sent before you say so.':
     'Gespeichert. Er wird erst gesendet, wenn Sie es sagen.',
-  'What it says, and how many opened it.':
-    'Was darin steht und wie viele ihn geöffnet haben.',
   'Write a newsletter': 'Newsletter schreiben',
   'Write to one person, even if thousands read it.':
     'Schreiben Sie an eine Person, auch wenn Tausende es lesen.',

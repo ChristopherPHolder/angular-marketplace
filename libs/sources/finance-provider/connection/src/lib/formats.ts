@@ -1,3 +1,4 @@
+import { ownIds } from '@marketplace/core/sources/util';
 import type { Money } from '@marketplace/toolkit/money';
 
 /** Only the day, such as `2026-03-09`. Nobody there knows the time. */
@@ -26,19 +27,4 @@ export const toFraction = (percentage: number): number =>
   Math.round(percentage * 100) / 10_000;
 
 /** Their `812` is `finance-provider:812` everywhere else. */
-export const fromOwnId = (id: string): string => `finance-provider:${id}`;
-/** Theirs again. Without the name of the source it already is. */
-export const toOwnId = (id: string): string =>
-  id.replace(/^finance-provider:/, '');
-
-/** Reads their word for something. What the finance provider invents later becomes `otherwise`. */
-export function ourWord<Ours extends string>(
-  theirs: Readonly<Record<Ours, string>>,
-  word: string,
-  otherwise: Ours,
-): Ours {
-  return (
-    (Object.keys(theirs) as Ours[]).find((ours) => theirs[ours] === word) ??
-    otherwise
-  );
-}
+export const { fromOwnId, toOwnId } = ownIds('finance-provider');

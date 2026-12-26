@@ -1,94 +1,116 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CompetitorWatchStore } from '@marketplace/contract-pricing/competitor-watch/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * What others charge for similar things.
- * Only for people with `contract-pricing.competitor-watch.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What others charge for similar things. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('contract-pricing/competitor-watch'),
-      permissionGuard('contract-pricing.competitor-watch.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Tracked competitor prices',
-        resolve: {
-          page: pageLayout(
-            'contract-pricing/competitor-watch/tracked-competitor-prices',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/competitor-watch/feature-tracked-competitor-prices'
-            )
-          ).TrackedCompetitorPricesPage,
-      },
-      {
-        path: 'competitor-offer/:id',
-        title: 'Competitor offer',
-        resolve: {
-          page: pageLayout(
-            'contract-pricing/competitor-watch/competitor-offer',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/competitor-watch/feature-competitor-offer'
-            )
-          ).CompetitorOfferPage,
-      },
-      {
-        path: 'track-a-competitor-price',
-        title: 'Track a competitor price',
-        resolve: {
-          page: pageLayout(
-            'contract-pricing/competitor-watch/track-a-competitor-price',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/competitor-watch/feature-track-a-competitor-price'
-            )
-          ).TrackACompetitorPricePage,
-      },
-      {
-        path: 'price-position',
-        title: 'Price position',
-        resolve: {
-          page: pageLayout('contract-pricing/competitor-watch/price-position'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/competitor-watch/feature-price-position'
-            )
-          ).PricePositionPage,
-      },
-      {
-        path: 'set-a-matching-rule',
-        title: 'Set a matching rule',
-        resolve: {
-          page: pageLayout(
-            'contract-pricing/competitor-watch/set-a-matching-rule',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/competitor-watch/feature-set-a-matching-rule'
-            )
-          ).SetAMatchingRulePage,
-      },
-    ],
+    domain: 'contract-pricing/competitor-watch',
+    access: 'permission',
+    store: CompetitorWatchStore,
+    views: LISTING_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'tracked-competitor-prices',
+      title: 'Tracked competitor prices',
+      intro: 'Offers elsewhere that you watch.',
+    },
+    {
+      page: 'detail',
+      name: 'competitor-offer',
+      title: 'Competitor offer',
+    },
+    {
+      page: 'ask',
+      name: 'track-a-competitor-price',
+      title: 'Track a competitor price',
+      intro: 'Point us at an offer you want to watch.',
+      submit: 'Start tracking',
+      done: 'Tracking. The first check is today.',
+      about: 'listing',
+      steps: [
+        {
+          name: 'Offer',
+          schema: {
+            fields: [
+              {
+                name: 'productNumber',
+                label: 'Your product number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'linkTheirOffer',
+                label: 'Link to their offer',
+                type: 'link',
+                required: true,
+              },
+              {
+                name: 'shopName',
+                label: 'Shop name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'check',
+                label: 'Check',
+                type: 'choice',
+                options: toOptions(['Daily', 'Weekly']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'price-position',
+      title: 'Price position',
+      intro: 'Where you are cheaper and where you are not.',
+      notes: [
+        {
+          heading: 'Compare like with like',
+          text: 'Delivery and warranty change what a price is worth.',
+        },
+      ],
+    },
+    {
+      page: 'settings',
+      name: 'set-a-matching-rule',
+      title: 'Set a matching rule',
+      intro: 'Say how to answer a cheaper offer.',
+      submit: 'Save the rule',
+      done: 'Saved. We suggest changes when it applies.',
+      steps: [
+        {
+          name: 'Rule',
+          schema: {
+            fields: [
+              {
+                name: 'stayWithinPercent',
+                label: 'Stay within percent of the lowest',
+                type: 'number',
+                min: 0,
+                max: 20,
+              },
+              {
+                name: 'neverGoBelow',
+                label: 'Never go below the floor',
+                type: 'yes-no',
+              },
+              {
+                name: 'act',
+                label: 'Act',
+                type: 'choice',
+                options: toOptions(['Suggest only', 'Change automatically']),
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

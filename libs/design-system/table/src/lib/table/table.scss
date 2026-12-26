@@ -111,6 +111,21 @@
     text-align: end;
   }
 
+  /* The box to choose one stands in the corner, and not in a row of its own. */
+  .ds-table-stacked tbody tr:has(> td:first-child > ds-checkbox) {
+    position: relative;
+  }
+
+  .ds-table-stacked tbody td:first-child:has(> ds-checkbox) {
+    position: absolute;
+    inset-block-start: calc(var(--space) * 2);
+    inset-inline-end: 0;
+
+    + :is(th, td) {
+      padding-inline-end: calc(var(--space) * 12);
+    }
+  }
+
   .ds-table-stacked [data-label]::before {
     /* The empty text after the slash keeps it from being read twice. */
     content: attr(data-label);

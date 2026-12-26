@@ -1,7 +1,10 @@
 // Written by `npm run libraries` from the plan. Changes are overwritten.
 import { WidgetLoads } from '@marketplace/core/areas/util';
+import { loadsOf } from '@marketplace/core/widgets/util';
+import { presets } from './presets';
 
 export const loads: WidgetLoads = {
+  ...loadsOf(presets),
   'results/result-list': () =>
     import('@marketplace/search/results/widget-result-list').then(
       (m) => m.ResultListWidget,
@@ -109,10 +112,6 @@ export const loads: WidgetLoads = {
   'saved-searches/save-this-search': () =>
     import('@marketplace/search/saved-searches/widget-save-this-search').then(
       (m) => m.SaveThisSearchWidget,
-    ),
-  'saved-searches/new-matches': () =>
-    import('@marketplace/search/saved-searches/widget-new-matches').then(
-      (m) => m.NewMatchesWidget,
     ),
   'wanted/wanted-card': () =>
     import('@marketplace/search/wanted/widget-wanted-card').then(

@@ -1,32 +1,23 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ReplaysStore } from '@marketplace/live/replays/data-access';
+import { LIVE_SHOW_VIEWS } from '@marketplace/entities/live-show/ui';
 
-/**
- * Shows you missed.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('live/replays')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Replays',
-        resolve: { page: pageLayout('live/replays/replays') },
-        loadComponent: async () =>
-          (await import('@marketplace/live/replays/feature-replays'))
-            .ReplaysPage,
-      },
-      {
-        path: 'replay/:id',
-        title: 'Replay',
-        resolve: { page: pageLayout('live/replays/replay') },
-        loadComponent: async () =>
-          (await import('@marketplace/live/replays/feature-replay')).ReplayPage,
-      },
-    ],
-  },
-];
+/** Shows you missed. */
+export const routes = pagesOf(
+  { domain: 'live/replays', store: ReplaysStore, views: LIVE_SHOW_VIEWS },
+  [
+    {
+      page: 'list',
+      name: 'replays',
+      title: 'Replays',
+      intro: 'Past shows, to watch whenever you like.',
+      always: { status: 'ended' },
+      asCards: true,
+    },
+    {
+      page: 'detail',
+      name: 'replay',
+      title: 'Replay',
+    },
+  ],
+);

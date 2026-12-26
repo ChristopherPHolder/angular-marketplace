@@ -47,11 +47,21 @@
 :host {
   grid-template-columns: minmax(96px, 32%) minmax(0, 1fr);
 }
-/* On a phone the name and the price have to be enough. */
+/* On a phone the name and the price have to be enough, and the heart. */
 .text {
   display: none;
 }
+entity-listing-card-picture {
+  --picture-extras: none;
+  --picture-dots: none;
+  --picture-notes: auto calc(var(--space) * 2);
+}
 @container (width > 30rem) {
+  entity-listing-card-picture {
+    --picture-extras: initial;
+    --picture-dots: initial;
+    --picture-notes: initial;
+  }
   .text {
     display: -webkit-box;
   }

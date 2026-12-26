@@ -31,6 +31,8 @@ Clients never see each other's data. The backend adds the client and market to e
 
 The English text in the code is the key of its translation. German and Spanish are in `libs/server/texts/src/lib`, with a file for each area and `shared.ts` for what more than one of them says. A test there names every text that buyers or sellers can read and that has no translation yet. The tools for running a market (`studio`, `operations`, `analytics` and `platform`), the settings of widgets and fields, and the list of demo markets stay English in this demo.
 
+A page carries only the texts it shows. The browser loads the rest of the language once the page works, and the next page waits for it.
+
 Settings are applied in layers, and a later one wins:
 
 ```mermaid
@@ -85,7 +87,7 @@ Switching one off removes its routes, menu links, widgets and actions together. 
 | `account`          | access, profile, security, privacy, preferences | addresses, loyalty, verification, organizations, referrals (needs loyalty)                                                                                                                                                                                                                                                                             |
 | `communication`    | inbox                                           | messages, announcements, help, cases (needs help), assistant (needs help, cases), abuse-reports, feedback                                                                                                                                                                                                                                              |
 | `community`        |                                                 | forums (needs members), groups (needs members), stories (needs members), members, experts (needs members)                                                                                                                                                                                                                                              |
-| `blocks`           |                                                 | each of the 15                                                                                                                                                                                                                                                                                                                                         |
+| `blocks`           |                                                 | banners, heroes, listings, showcases, ads, media, social-proof, text, calls-to-action, questionnaires, places, feeds, numbers, shopfronts, notices                                                                                                                                                                                                     |
 | `product`          |                                                 | facts, labels, records, scales, checklists, compatibility, sizes, calculators, advice, configurator, plans, bookings, requests, drawings, seating, previews, samples, places, measurements, proof, people, seasons, guidance, progress, sets                                                                                                           |
 | `warehouse`        |                                                 | today, receiving (needs stock), places, stock (needs places), movements (needs stock), picking (needs stock), packing, dispatch (needs packing), stocktaking (needs places, stock), returned-goods (needs stock)                                                                                                                                       |
 | `fleet`            |                                                 | today, routes (needs drivers, vehicles), my-tour, drivers, vehicles, maintenance (needs vehicles), delivery-areas, time-windows (needs delivery-areas), failed-deliveries (needs routes), costs                                                                                                                                                        |
@@ -168,7 +170,7 @@ flowchart LR
   contract["<b>entities/listing/contract</b>"] -. "both sides follow it" .- data & router
 ```
 
-Our server is a **backend for frontend**: the one backend the app knows. It is the same server that renders the pages, a [Fastify app](decisions/0020-fastify.md). Its parts are in `libs/server`, and the app puts them together.
+Our server is a **backend for frontend**: the one backend the app knows. It is the same server that renders the pages, written with [Effect](decisions/0033-effect.md). Its parts are in `libs/server`, and the app puts them together.
 
 | It does                                               | It doesn't                                                        |
 | ----------------------------------------------------- | ----------------------------------------------------------------- |
@@ -179,6 +181,8 @@ Our server is a **backend for frontend**: the one backend the app knows. It is t
 The systems behind it make the decisions. For whatever a client has no system for, such as offers or messages, that is a backend of our own. It plugs in as a source like any other, and in the demo the `demo` source plays that part.
 
 Sources run **on our server only**. They need secret keys, and a browser can't keep a secret. The browser always talks to one API: ours.
+
+Writing a source for an outside system takes little: `providerSource()` and `ProviderRecords` in `core/sources/util` do the paging, the retries and the ids. A source says how its things translate to ours and back. Each one answers from memory until it gets a key: its `StandIn`, from `sources/made-up/stand-in`, plays the system.
 
 A market says who answers for what. The first match wins:
 

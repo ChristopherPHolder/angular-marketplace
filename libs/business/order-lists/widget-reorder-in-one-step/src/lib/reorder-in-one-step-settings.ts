@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readReorderInOneStepOptions } from './reorder-in-one-step-options';
 
 /** What the studio asks about “Reorder in one step”. */
-export const reorderinonestepSettings = widgetSettings(
+export const reorderInOneStepSettings = widgetSettings(
   readReorderInOneStepOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

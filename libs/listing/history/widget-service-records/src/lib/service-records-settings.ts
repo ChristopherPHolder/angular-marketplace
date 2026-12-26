@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readServiceRecordsOptions } from './service-records-options';
 
 /** What the studio asks about “Service records”. */
-export const servicerecordsSettings = widgetSettings(
+export const serviceRecordsSettings = widgetSettings(
   readServiceRecordsOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

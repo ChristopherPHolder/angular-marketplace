@@ -1,8 +1,13 @@
-import { ApiError } from '@marketplace/core/api/util';
+import { Clock, Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { MediaSource } from '@marketplace/core/media/contract';
 import { UploadRequest, checkFile } from '@marketplace/core/media/util';
-import type { DemoConnection } from '@marketplace/sources/demo/connection';
+import {
+  Conflict,
+  Invalid,
+  NotFound,
+  SourceError,
+} from '@marketplace/core/sources/util';
 
 const MINUTES = 15;
 
@@ -19,7 +24,7 @@ export interface ArrivedFile {
 
 export interface DemoMediaSource extends MediaSource {
   /** Whoever answers at the address of a ticket says here what arrived. */
-  arrived(id: string, file: ArrivedFile): void;
+  arrived(id: string, file: ArrivedFile): Effect.Effect<void, SourceError>;
 }
 
 interface Expected {
@@ -31,57 +36,56 @@ interface Expected {
 /** Hands out places to upload to, and remembers what came. */
 export function createDemoMediaSource(
   market: MarketConfiguration,
-  connection: DemoConnection,
 ): DemoMediaSource {
-  const demo = connection.market(market);
   const uploads = new Map<string, Expected>();
   let last = 0;
 
-  const expected = (id: string): Expected => {
-    const upload = uploads.get(id);
-    if (!upload) throw new ApiError(404, `Nobody announced the upload ${id}`);
-    return upload;
-  };
+  const expected = (id: string) =>
+    Effect.suspend(() => {
+      const upload = uploads.get(id);
+      return upload
+        ? Effect.succeed(upload)
+        : new NotFound({ message: `Nobody announced the upload ${id}` });
+    });
 
   return {
-    async prepareUpload(request) {
+    prepareUpload: Effect.fnUntraced(function* (request) {
       const problem = checkFile(request);
       if (problem)
-        throw new ApiError(422, problem.text.replace('{name}', request.name));
+        return yield* new Invalid({
+          message: problem.text.replace('{name}', request.name),
+        });
+      const now = yield* Clock.currentTimeMillis;
       const id = `${market.market}-${++last}`;
-      uploads.set(id, {
-        request,
-        until: demo.now().getTime() + MINUTES * 60_000,
-      });
+      uploads.set(id, { request, until: now + MINUTES * 60_000 });
       return { id, url: `/api/media/uploads/${id}` };
-    },
-    arrived(id, file) {
-      const upload = expected(id);
-      if (demo.now().getTime() > upload.until) {
+    }),
+    arrived: Effect.fnUntraced(function* (id, file) {
+      const now = yield* Clock.currentTimeMillis;
+      const upload = yield* expected(id);
+      if (now > upload.until) {
         uploads.delete(id);
-        throw new ApiError(
-          410,
-          'This place to upload to was only open for a short time',
-        );
+        return yield* new Conflict({
+          message: 'This place to upload to was only open for a short time',
+        });
       }
       uploads.set(id, { ...upload, file });
-    },
-    async finishUpload(id) {
-      const { request, file } = expected(id);
-      if (!file) throw new ApiError(409, `${request.name} didn't arrive yet`);
+    }),
+    finishUpload: Effect.fnUntraced(function* (id) {
+      const { request, file } = yield* expected(id);
+      if (!file)
+        return yield* new Conflict({
+          message: `${request.name} didn't arrive yet`,
+        });
       if (file.type !== request.type || file.size !== request.size) {
         uploads.delete(id);
-        throw new ApiError(
-          422,
-          `What arrived isn't the ${request.name} that was announced`,
-        );
+        return yield* new Invalid({
+          message: `What arrived isn't the ${request.name} that was announced`,
+        });
       }
       const { src, width, height } = file;
       return { src, width, height, alt: '' };
-    },
-    async remove(id) {
-      expected(id);
-      uploads.delete(id);
-    },
+    }),
+    remove: (id) => Effect.map(expected(id), () => void uploads.delete(id)),
   };
 }

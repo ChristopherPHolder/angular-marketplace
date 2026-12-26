@@ -33,11 +33,11 @@ describe(ReturnsReceivedStore, () => {
 
   it('loads again when a buyer wants to send something back', async () => {
     const { store, claims } = createStore();
-    claims.setClaims([claimMother.build()]);
+    claims.set([claimMother.build()]);
     const page = TestBed.runInInjectionContext(() => store.list());
     await expect.poll(() => page.value()?.total).toBe(1);
 
-    claims.setClaims(claimMother.list(2));
+    claims.set(claimMother.list(2));
     TestBed.inject(Notifications).push({
       topic: 'return.requested',
       text: 'A buyer wants to send something back',

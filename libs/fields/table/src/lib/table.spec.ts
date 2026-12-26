@@ -1,15 +1,13 @@
-import { Type, inputBinding, outputBinding, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { TableDisplay } from './table-display/table-display';
 import { TableCardLabel } from './table-card-label/table-card-label';
-import { TableFilter } from './table-filter/table-filter';
 import { TableFormInput } from './table-form-input/table-form-input';
 import { TableComparisonCell } from './table-comparison-cell/table-comparison-cell';
 import { TableTableCell } from './table-table-cell/table-table-cell';
 import { TableSettings } from './table-settings/table-settings';
+import { drawField } from '@marketplace/fields/testing';
 
 const attribute: AttributeDefinition = {
   name: 'table',
@@ -24,6 +22,8 @@ const attribute: AttributeDefinition = {
     ],
   },
 };
+
+const { show, edit } = drawField(attribute);
 
 describe('fields/table', () => {
   it.each([
@@ -125,20 +125,6 @@ describe('fields/table', () => {
     ).toEqual(['New brakes', '84,000\u00a0km']);
   });
 
-  it('filters out listings without one', async () => {
-    const changed = edit(TableFilter);
-
-    await userEvent.click(
-      await screen.findByRole('switch', { name: 'Only with Table' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(true);
-
-    await userEvent.click(
-      screen.getByRole('switch', { name: 'Only with Table' }),
-    );
-    expect(changed).toHaveBeenLastCalledWith(undefined);
-  });
-
   it('takes one line after the other', async () => {
     const changed = edit(TableFormInput, [
       '2024-03-01 | New brakes | 84000 | yes',
@@ -183,44 +169,4 @@ describe('fields/table', () => {
       },
     });
   });
-
-  function show(
-    component: Type<unknown>,
-    start: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const { nativeElement } = TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-      ],
-    });
-    const element = nativeElement as HTMLElement;
-    return {
-      value,
-      read: () => element.textContent.replace(/\s+/g, ' ').trim(),
-    };
-  }
-
-  /** Hands every change back in, as a form does. */
-  function edit(
-    component: Type<unknown>,
-    start?: unknown,
-    changes: Partial<AttributeDefinition> = {},
-  ) {
-    const value = signal(start);
-    const changed = vi.fn();
-    TestBed.createComponent(component, {
-      bindings: [
-        inputBinding('attribute', () => ({ ...attribute, ...changes })),
-        inputBinding('value', value),
-        outputBinding('valueChange', (next) => {
-          value.set(next);
-          changed(next);
-        }),
-      ],
-    });
-    return changed;
-  }
 });

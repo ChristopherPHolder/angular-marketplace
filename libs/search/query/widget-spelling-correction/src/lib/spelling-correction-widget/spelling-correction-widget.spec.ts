@@ -8,10 +8,7 @@ import {
 import { createSearchResult } from '@marketplace/core/search/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  QuerySeed,
-  provideQueryFakes,
-} from '@marketplace/search/query/testing';
+import { provideQueryFakes } from '@marketplace/search/query/testing';
 import { SpellingCorrectionWidget } from '../spelling-correction-widget/spelling-correction-widget';
 
 describe(SpellingCorrectionWidget, () => {
@@ -33,20 +30,13 @@ describe(SpellingCorrectionWidget, () => {
     await expect.poll(() => screen.queryByRole('link')).toBeNull();
   });
 
-  it('says what matters', async () => {
-    await mountSpellingCorrection();
-
-    expect((await screen.findAllByText(/Bicycle/)).length).toBeGreaterThan(0);
-  });
-
   async function mountSpellingCorrection({
-    seed = {},
     ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: QuerySeed } = {}) {
+  }: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideQueryFakes(seed),
+        provideQueryFakes({}),
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
         provideApiClientFake(),

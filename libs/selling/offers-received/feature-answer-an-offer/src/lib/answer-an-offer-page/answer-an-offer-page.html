@@ -16,7 +16,7 @@
               | text: { buyer: shown.buyerName, amount: (shown.amount | money) }
           }}
         </h1>
-        <entity-offer-label [offer]="shown" />
+        <core-kind-label [kind]="offerKind" [one]="shown" />
         @if (canAnswer()) {
           <selling-due [at]="shown.expiresAt" />
         }

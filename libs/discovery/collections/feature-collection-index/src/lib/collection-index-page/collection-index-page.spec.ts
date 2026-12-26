@@ -5,17 +5,17 @@ import {
   withComponentInputBinding,
 } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   CollectionsSeed,
   provideCollectionsFakes,
 } from '@marketplace/discovery/collections/testing';
-import { collectionTitle } from '@marketplace/entities/collection/model';
+import { COLLECTION_KIND } from '@marketplace/entities/collection/model';
 import {
   CollectionRepositoryFake,
   collectionMother,
 } from '@marketplace/entities/collection/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { CollectionIndexPage } from '../collection-index-page/collection-index-page';
 
 describe(CollectionIndexPage, () => {
@@ -27,7 +27,8 @@ describe(CollectionIndexPage, () => {
       await screen.findByRole('heading', { level: 1, name: 'Collections' }),
     ).toBeInstanceOf(HTMLElement);
     expect(
-      (await screen.findAllByText(collectionTitle(collections[0]))).length,
+      (await screen.findAllByText(COLLECTION_KIND.titleOf(collections[0])))
+        .length,
     ).toBeGreaterThan(0);
   });
 
@@ -78,7 +79,8 @@ describe(CollectionIndexPage, () => {
     await userEvent.click(again);
 
     expect(
-      (await screen.findAllByText(collectionTitle(collections[0]))).length,
+      (await screen.findAllByText(COLLECTION_KIND.titleOf(collections[0])))
+        .length,
     ).toBeGreaterThan(0);
   });
 

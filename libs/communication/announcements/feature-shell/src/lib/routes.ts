@@ -1,30 +1,21 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AnnouncementsStore } from '@marketplace/communication/announcements/data-access';
+import { NOTIFICATION_VIEWS } from '@marketplace/entities/notification/ui';
 
-/**
- * News for everyone.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** News for everyone. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('communication/announcements')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Announcements',
-        resolve: {
-          page: pageLayout('communication/announcements/announcements'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/communication/announcements/feature-announcements'
-            )
-          ).AnnouncementsPage,
-      },
-    ],
+    domain: 'communication/announcements',
+    store: AnnouncementsStore,
+    views: NOTIFICATION_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'announcements',
+      title: 'Announcements',
+      intro: 'What is new on this market.',
+      always: { channel: 'inbox' },
+    },
+  ],
+);

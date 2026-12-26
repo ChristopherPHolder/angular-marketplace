@@ -1,10 +1,8 @@
+import { DateTime, Effect } from 'effect';
 import type { NewNotification } from '@marketplace/core/notifications/util';
-
-/** An order, a workflow or anything else, with its source in the id. */
-export interface Thing {
-  readonly id: string;
-  readonly [field: string]: unknown;
-}
+import type { SourceError } from '@marketplace/core/sources/util';
+import type { Item, Unavailable } from '@marketplace/server/http';
+import type { MarketChange } from '@marketplace/server/plugins';
 
 /** Somebody a workflow acts for, or tells something. */
 export interface Colleague {
@@ -16,11 +14,10 @@ export interface Colleague {
 }
 
 /** Something was made or changed. */
-export interface Change {
-  readonly kind: string;
-  readonly item: Thing;
-  readonly before?: Thing;
-}
+export type Change = Omit<MarketChange, 'by'>;
+
+/** A `Conflict` won't work the next time either, and has a reason people may read. */
+export type WorldError = SourceError | Unavailable;
 
 /** What a runner needs of the market it works in. The server has it, and a spec can. */
 export interface AutomationWorld {
@@ -28,24 +25,25 @@ export interface AutomationWorld {
     all(
       kind: string,
       request?: { readonly filters?: Readonly<Record<string, string>> },
-    ): Promise<readonly Thing[]>;
-    find(kind: string, ids: readonly string[]): Promise<readonly Thing[]>;
+    ): Effect.Effect<readonly Item[]>;
+    find(kind: string, ids: readonly string[]): Effect.Effect<readonly Item[]>;
     /** By a colleague, or by nobody for what the runner itself keeps. */
-    create(kind: string, draft: object, by?: Colleague): Promise<Thing>;
+    create(
+      kind: string,
+      draft: object,
+      by?: Colleague,
+    ): Effect.Effect<Item, WorldError>;
     change(
       kind: string,
       id: string,
       changes: object,
       by?: Colleague,
-    ): Promise<Thing>;
+    ): Effect.Effect<Item, WorldError>;
   };
   /** Also when they aren't here right now. Nothing, once they left. */
-  person(id: string): Promise<Colleague | undefined>;
-  tell(personId: string, message: NewNotification): Promise<void>;
-  readonly now: () => Date;
+  person(id: string): Effect.Effect<Colleague | undefined, WorldError>;
+  tell(personId: string, message: NewNotification): Effect.Effect<void>;
 }
 
-/** Something that won't work the next time either, with a reason people may read. */
-export class Refusal extends Error {
-  override readonly name = 'Refusal';
-}
+/** The moment it is, as everything here keeps it. */
+export const rightNow = Effect.map(DateTime.now, DateTime.formatIso);

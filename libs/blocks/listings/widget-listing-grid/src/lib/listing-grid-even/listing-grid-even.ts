@@ -5,7 +5,6 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Link } from '@marketplace/design-system/link';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
-  ListingButtons,
   ListingCard,
   ListingCollection,
   ListingMinimalCard,
@@ -18,7 +17,6 @@ import { ListingGridOptions } from '../listing-grid-options';
   imports: [
     BlockHeading,
     Link,
-    ListingButtons,
     ListingCard,
     ListingCollection,
     ListingMinimalCard,
@@ -42,7 +40,7 @@ import { ListingGridOptions } from '../listing-grid-options';
         quickView
         [columns]="options().columns"
         [label]="options().title || 'Listings' | text"
-        [listings]="listings()"
+        [all]="listings()"
       />
     } @else {
       <ul class="items">
@@ -50,9 +48,7 @@ import { ListingGridOptions } from '../listing-grid-options';
           <li>
             @let path = 'listing/details/' + one.id;
             @if (options().card === 'with-facts') {
-              <entity-listing-card [listing]="one" [link]="path">
-                <entity-listing-buttons slot="actions" [listing]="one" />
-              </entity-listing-card>
+              <entity-listing-card [listing]="one" [link]="path" />
             } @else {
               <entity-listing-minimal-card [listing]="one" [link]="path" />
             }

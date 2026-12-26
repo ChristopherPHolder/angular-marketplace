@@ -1,0 +1,15 @@
+@let look = kind().look;
+@if (look.avatar; as avatar) {
+  <ds-avatar
+    [name]="kind().titleOf(one())"
+    [image]="picture()?.src ?? ''"
+    [size]="size()"
+    [shape]="kind().name === 'user' ? 'round' : 'square'"
+  />
+} @else if (look.image) {
+  <ds-image ratio="1" alt="" [src]="picture()?.src" />
+} @else {
+  <span class="icon"
+    ><ds-icon [name]="$any(kind().icon)" [size]="size() === 'small' ? 18 : 24"
+  /></span>
+}

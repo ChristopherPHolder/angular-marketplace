@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readDemandChartOptions } from './demand-chart-options';
 
 /** What the studio asks about “Demand chart”. */
-export const demandchartSettings = widgetSettings(readDemandChartOptions, [
+export const demandChartSettings = widgetSettings(readDemandChartOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'metric',

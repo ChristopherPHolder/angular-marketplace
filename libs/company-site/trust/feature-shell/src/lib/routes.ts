@@ -1,36 +1,33 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TrustStore } from '@marketplace/company-site/trust/data-access';
+import { DOCUMENT_VIEWS } from '@marketplace/entities/document/ui';
 
-/**
- * How data and money are protected.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
-  {
-    path: '',
-    canMatch: [moduleGuard('company-site/trust')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Trust center',
-        resolve: { page: pageLayout('company-site/trust/trust-center') },
-        loadComponent: async () =>
-          (await import('@marketplace/company-site/trust/feature-trust-center'))
-            .TrustCenterPage,
-      },
-      {
-        path: 'security-questions',
-        title: 'Security questions',
-        resolve: { page: pageLayout('company-site/trust/security-questions') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/company-site/trust/feature-security-questions'
-            )
-          ).SecurityQuestionsPage,
-      },
-    ],
-  },
-];
+/** How data and money are protected. */
+export const routes = pagesOf(
+  { domain: 'company-site/trust', store: TrustStore, views: DOCUMENT_VIEWS },
+  [
+    {
+      page: 'overview',
+      name: 'trust-center',
+      title: 'Trust center',
+      intro: 'Our rules, certificates and reports, in one place.',
+      always: { kind: 'policy' },
+      notes: [
+        {
+          heading: 'Found a weakness',
+          text: 'Tell us before you tell others. We answer within two working days and never take you to court for looking.',
+        },
+      ],
+    },
+    {
+      page: 'own-list',
+      name: 'security-questions',
+      title: 'Security questions',
+      intro: 'What companies ask before they trust us with data.',
+      columns: [
+        { name: 'question', label: 'Question', type: 'text' },
+        { name: 'shortAnswer', label: 'Short answer', type: 'text' },
+      ],
+    },
+  ],
+);

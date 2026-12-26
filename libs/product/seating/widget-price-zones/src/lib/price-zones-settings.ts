@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readPriceZonesOptions } from './price-zones-options';
 
 /** What the studio asks about “Price zones”. */
-export const pricezonesSettings = widgetSettings(readPriceZonesOptions, [
+export const priceZonesSettings = widgetSettings(readPriceZonesOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'plans',

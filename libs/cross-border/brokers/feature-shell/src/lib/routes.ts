@@ -1,80 +1,113 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { CONTRACT_VIEWS } from '@marketplace/entities/contract/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { BrokersStore } from '@marketplace/cross-border/brokers/data-access';
+import { PARTNER_VIEWS } from '@marketplace/entities/partner/ui';
 
-/**
- * Agents who clear our goods at borders.
- * Only for people with `cross-border.brokers.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Agents who clear our goods at borders. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('cross-border/brokers'),
-      permissionGuard('cross-border.brokers.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Customs brokers',
-        resolve: { page: pageLayout('cross-border/brokers/customs-brokers') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/brokers/feature-customs-brokers'
-            )
-          ).CustomsBrokersPage,
-      },
-      {
-        path: 'customs-broker/:id',
-        title: 'Customs broker',
-        resolve: { page: pageLayout('cross-border/brokers/customs-broker') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/brokers/feature-customs-broker'
-            )
-          ).CustomsBrokerPage,
-      },
-      {
-        path: 'appoint-a-broker',
-        title: 'Appoint a broker',
-        resolve: { page: pageLayout('cross-border/brokers/appoint-a-broker') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/brokers/feature-appoint-a-broker'
-            )
-          ).AppointABrokerPage,
-      },
-      {
-        path: 'broker-performance',
-        title: 'Broker performance',
-        resolve: {
-          page: pageLayout('cross-border/brokers/broker-performance'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/brokers/feature-broker-performance'
-            )
-          ).BrokerPerformancePage,
-      },
-      {
-        path: 'send-broker-instructions',
-        title: 'Send broker instructions',
-        resolve: {
-          page: pageLayout('cross-border/brokers/send-broker-instructions'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/brokers/feature-send-broker-instructions'
-            )
-          ).SendBrokerInstructionsPage,
-      },
-    ],
+    domain: 'cross-border/brokers',
+    access: 'permission',
+    store: BrokersStore,
+    views: PARTNER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'customs-brokers',
+      title: 'Customs brokers',
+      intro: 'Who clears goods for us, where.',
+    },
+    {
+      page: 'detail',
+      name: 'customs-broker',
+      title: 'Customs broker',
+    },
+    {
+      page: 'ask',
+      name: 'appoint-a-broker',
+      title: 'Appoint a broker',
+      intro: 'Choose somebody who knows that border.',
+      submit: 'Send the appointment',
+      done: 'The broker gets our mandate to sign.',
+      steps: [
+        {
+          name: 'Broker',
+          schema: {
+            fields: [
+              {
+                name: 'firmName',
+                label: 'Firm name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'contactEMail',
+                label: 'Contact e-mail',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Scope',
+          schema: {
+            fields: [
+              {
+                name: 'countriesCovered',
+                label: 'Countries covered',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'start', label: 'Start', type: 'date' },
+              {
+                name: 'signMandate',
+                label: 'Sign the mandate',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'broker-performance',
+      title: 'Broker performance',
+      intro: 'Clearance times and errors, broker by broker.',
+      views: CONTRACT_VIEWS,
+      all: 'contracts',
+    },
+    {
+      page: 'ask',
+      name: 'send-broker-instructions',
+      title: 'Send broker instructions',
+      intro: 'Tell them before the truck arrives.',
+      submit: 'Send them',
+      done: 'The broker has your instructions.',
+      steps: [
+        {
+          name: 'Shipment',
+          schema: {
+            fields: [
+              {
+                name: 'trackingNumber',
+                label: 'Tracking number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'instruction',
+                label: 'Instruction',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'urgent', label: 'Urgent', type: 'yes-no' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

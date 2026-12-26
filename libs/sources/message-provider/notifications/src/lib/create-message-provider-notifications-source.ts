@@ -1,3 +1,4 @@
+import { Effect } from 'effect';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import type { NotificationSource } from '@marketplace/core/notifications/contract';
 import type { MessageProviderConnection } from '@marketplace/sources/message-provider/connection';
@@ -11,12 +12,14 @@ export function createMessageProviderNotificationsSource(
   const account = connection.account(market);
   return {
     channels: ['email', 'text-message', 'push'],
-    async deliver(delivery) {
+    deliver(delivery) {
       const { to, by, message } = delivery;
       // The same message can come twice, and nobody wants to read it twice.
-      await account.send(
-        toOutgoingMessage(delivery, market),
-        `${message.id}/${by}/${to}`,
+      return Effect.asVoid(
+        account.deliver(
+          toOutgoingMessage(delivery, market),
+          `${message.id}/${by}/${to}`,
+        ),
       );
     },
   };

@@ -25,8 +25,8 @@ describe(CreateAPromotionPage, () => {
     expect(check.parentElement?.textContent).toContain('€72');
     await press('Start now');
 
-    await expect.poll(() => fake.getPromotions()).toHaveLength(1);
-    expect(fake.getPromotions()[0]).toMatchObject({
+    await expect.poll(() => fake.all()).toHaveLength(1);
+    expect(fake.all()[0]).toMatchObject({
       name: 'Spring days',
       status: 'active',
       percentage: 10,
@@ -44,7 +44,7 @@ describe(CreateAPromotionPage, () => {
     expect(await screen.findByText('Give it a name')).toBeInstanceOf(
       HTMLElement,
     );
-    expect(fake.getPromotions()).toEqual([]);
+    expect(fake.all()).toEqual([]);
   });
 
   it('suggests a code, and warns about half price', async () => {
@@ -88,9 +88,9 @@ describe(CreateAPromotionPage, () => {
     await press('Plan the promotion');
 
     await expect
-      .poll(() => fake.getPromotions())
+      .poll(() => fake.all())
       .toMatchObject([{ name: 'Regulars', status: 'planned' }]);
-    expect(fake.getPromotions()[0].code).toBeUndefined();
+    expect(fake.all()[0].code).toBeUndefined();
   });
 
   it('does the same again, and says what else runs then', async () => {
@@ -118,10 +118,11 @@ describe(CreateAPromotionPage, () => {
     ).toBeInstanceOf(HTMLElement);
     await press('Save as a draft');
 
-    await expect.poll(() => fake.getPromotions()).toHaveLength(3);
-    expect(
-      fake.getPromotions().find(({ status }) => status === 'draft'),
-    ).toMatchObject({ name: 'Regulars', startsAt: on(0) });
+    await expect.poll(() => fake.all()).toHaveLength(3);
+    expect(fake.all().find(({ status }) => status === 'draft')).toMatchObject({
+      name: 'Regulars',
+      startsAt: on(0),
+    });
   });
 
   const press = async (name: string) =>

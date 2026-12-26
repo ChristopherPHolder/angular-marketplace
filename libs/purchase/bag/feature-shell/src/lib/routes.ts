@@ -1,24 +1,12 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
 
-/**
- * What somebody is about to buy.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What somebody is about to buy. */
+export const routes = pagesOf({ domain: 'purchase/bag' }, [
   {
-    path: '',
-    canMatch: [moduleGuard('purchase/bag')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Bag',
-        resolve: { page: pageLayout('purchase/bag/bag') },
-        loadComponent: async () =>
-          (await import('@marketplace/purchase/bag/feature-bag')).BagPage,
-      },
-    ],
+    page: 'own',
+    name: 'bag',
+    title: 'Bag',
+    load: async () =>
+      (await import('@marketplace/purchase/bag/feature-bag')).BagPage,
   },
-];
+]);

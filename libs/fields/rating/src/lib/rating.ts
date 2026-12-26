@@ -1,4 +1,5 @@
 import { AttributeDefinition } from '@marketplace/core/catalog/util';
+import { partsOf } from '@marketplace/fields/shared';
 
 export interface RatingValue {
   /** The number of stars, on average. */
@@ -26,11 +27,4 @@ export function readRating(value: unknown): RatingValue | undefined {
   return typeof count === 'number' && count >= 0
     ? { value: stars, count }
     : { value: stars };
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
 }

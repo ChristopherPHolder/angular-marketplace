@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readAnnouncementBarOptions } from './announcement-bar-options';
 
 /** What the studio asks about “Announcement bar”. */
-export const announcementbarSettings = widgetSettings(
+export const announcementBarSettings = widgetSettings(
   readAnnouncementBarOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

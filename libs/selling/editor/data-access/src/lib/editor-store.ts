@@ -1,14 +1,8 @@
-import {
-  ResourceRef,
-  Service,
-  computed,
-  inject,
-  resource,
-} from '@angular/core';
-import { ListRequest, Page, wholeList } from '@marketplace/core/api/util';
+import { ResourceRef, Service, computed, inject } from '@angular/core';
+import { ListRequest, Page } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Notifications } from '@marketplace/core/notifications/util';
-import { CategoryRepository } from '@marketplace/entities/category/data-access';
+import { CategoryLoader } from '@marketplace/entities/category/data-access';
 import { Category } from '@marketplace/entities/category/model';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
@@ -18,8 +12,6 @@ import {
 } from '@marketplace/selling/editor/util';
 import { InventoryStore } from '@marketplace/selling/inventory/data-access';
 
-/** More than anybody looks through. */
-const MOST_CATEGORIES = 500;
 /** So many at once, and a file with a thousand rows doesn't stop the server. */
 const AT_ONCE = 4;
 
@@ -27,7 +19,7 @@ const AT_ONCE = 4;
 @Service()
 export class EditorStore {
   private readonly inventory = inject(InventoryStore);
-  private readonly categoryRepository = inject(CategoryRepository);
+  private readonly categoryLoader = inject(CategoryLoader);
   private readonly market = inject(MarketStore);
   private readonly notifications = inject(Notifications);
 
@@ -37,17 +29,9 @@ export class EditorStore {
     currency: this.market.configuration().currency,
   }));
 
-  /** Everything there is to choose from. */
+  /** What somebody can choose from, so all of them. */
   categories(): ResourceRef<readonly Category[] | undefined> {
-    const { market } = this.market.configuration();
-    return resource({
-      id: `editor:categories:${market}`,
-      loader: () =>
-        wholeList(
-          (request) => this.categoryRepository.list(request),
-          MOST_CATEGORIES,
-        ),
-    });
+    return this.categoryLoader.all();
   }
 
   one(id: () => string | undefined): ResourceRef<Listing | undefined> {
@@ -67,7 +51,7 @@ export class EditorStore {
 
   /** Nobody sees it yet. */
   keep(values: EditorValues): Promise<Listing> {
-    return this.inventory.publish({
+    return this.inventory.add({
       ...toListingDraft(values, this.owner()),
       status: 'draft',
     });
@@ -75,7 +59,7 @@ export class EditorStore {
 
   /** We look at everything new before it goes live. */
   async publish(values: EditorValues): Promise<Listing> {
-    const listing = await this.inventory.publish({
+    const listing = await this.inventory.add({
       ...toListingDraft(values, this.owner()),
       status: 'review',
     });
@@ -106,7 +90,7 @@ export class EditorStore {
     return sent;
   }
 
-  remove(ids: Iterable<string>): Promise<void> {
+  remove(ids: readonly string[] | ReadonlySet<string>): Promise<void> {
     return this.inventory.remove(ids);
   }
 
@@ -124,7 +108,7 @@ export class EditorStore {
     for (let start = 0; start < rows.length; start += AT_ONCE) {
       const results = await Promise.allSettled(
         rows.slice(start, start + AT_ONCE).map((values) =>
-          this.inventory.publish({
+          this.inventory.add({
             ...toListingDraft(values, this.owner()),
             status,
           }),

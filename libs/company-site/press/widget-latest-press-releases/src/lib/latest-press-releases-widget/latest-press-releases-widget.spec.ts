@@ -54,7 +54,7 @@ describe(LatestPressReleasesWidget, () => {
     TestBed.configureTestingModule({
       providers: [providePressFakes(), provideWidget({ options })],
     });
-    TestBed.inject(ArticleRepositoryFake).setArticles(releases);
+    TestBed.inject(ArticleRepositoryFake).set(releases);
     TestBed.createComponent(LatestPressReleasesWidget);
   }
 });

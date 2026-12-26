@@ -41,15 +41,19 @@ describe(Swiping, () => {
     expect(clicked).toHaveBeenCalledOnce();
   });
 
-  it('follows the finger and jumps back', async () => {
+  it('says how far the finger is until it lets go', async () => {
     await mountCard('show-actions');
 
     touch('pointerdown', 200);
     touch('pointermove', 170);
-    await expect.poll(() => getCard().style.translate).toBe('-30px');
+    await expect
+      .poll(() => screen.queryByText('Moved by: -30'))
+      .toBeInstanceOf(HTMLElement);
 
     touch('pointercancel', 170);
-    await expect.poll(() => getCard().style.translate).toBe('');
+    await expect
+      .poll(() => screen.queryByText('Moved by: 0'))
+      .toBeInstanceOf(HTMLElement);
   });
 
   it('has buttons for everyone who can not swipe', async () => {
@@ -120,6 +124,7 @@ describe(Swiping, () => {
   >
     <a href="#oak-table" (click)="clicked.emit()">Oak table</a>
     <p>On swiping: {{ choice() }}</p>
+    <p>Moved by: {{ swiping.offset() }}</p>
     @for (action of swiping.buttons(); track action) {
       <button type="button" (click)="swiped.emit(action)">{{ action }}</button>
     }

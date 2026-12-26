@@ -1,19 +1,21 @@
 import { Component, input } from '@angular/core';
+import { KindCard } from '@marketplace/core/kinds/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Claim } from '@marketplace/entities/claim/model';
-import { ClaimCard } from '@marketplace/entities/claim/ui';
+import { CLAIM_VIEWS } from '@marketplace/entities/claim/ui';
 
 /** Claims that are in the same situation. Not there without any. */
 @Component({
   selector: 'orders-claims-group',
-  imports: [ClaimCard, TextPipe],
+  imports: [KindCard, TextPipe],
   template: `@if (claims().length) {
     <h2>{{ heading() | text }}</h2>
     <ul>
       @for (claim of claims(); track claim.id) {
         <li>
-          <entity-claim-card
-            [claim]="claim"
+          <core-kind-card
+            [views]="claimViews"
+            [one]="claim"
             [link]="'orders/claims/claim/' + claim.id"
           />
         </li>
@@ -36,6 +38,7 @@ import { ClaimCard } from '@marketplace/entities/claim/ui';
   `,
 })
 export class ClaimsGroup {
+  protected readonly claimViews = CLAIM_VIEWS;
   readonly heading = input.required<string>();
   readonly claims = input.required<readonly Claim[]>();
 }

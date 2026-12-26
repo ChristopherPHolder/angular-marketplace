@@ -9,12 +9,11 @@ import {
   isTopSeller,
 } from '@marketplace/entities/seller/model';
 
-/** What people look for in a seller. Every larger view has it in it. */
+/** What people look for in a seller. `<core-kind-highlight>` styles it. */
 @Component({
   selector: 'entity-seller-highlight',
   imports: [Badge, Icon, NumberPipe, Rating, TextPipe],
   templateUrl: './seller-highlight.html',
-  styleUrl: './seller-highlight.scss',
 })
 export class SellerHighlight {
   readonly seller = input.required<Seller>();

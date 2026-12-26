@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { createSignInServer } from '@marketplace/server/testing';
+import { ask } from '@marketplace/server/http/testing';
 import { sessionRoutes } from './session-routes';
 
 describe('sessionRoutes', () => {
@@ -26,50 +27,42 @@ describe('sessionRoutes', () => {
     expect(body).not.toContain('refresh-token');
   });
 
-  it('keeps somebody as long as they and the market want', async () => {
-    const server = await createSignInServer(sessionRoutes, {
-      'account/access': { rememberDays: 14 },
-    });
-    const ageFor = async (remember?: boolean) => {
+  it.each([
+    ['who wants to stay', 14, true, 14 * 24 * 60 * 60],
+    // Gone when the browser closes.
+    ['who doesn’t', 14, false, undefined],
+    ['nobody asked', 14, undefined, 12 * 60 * 60],
+    ['where the market doesn’t offer it', 0, true, 12 * 60 * 60],
+  ])(
+    'keeps somebody as long as they and the market want: %s',
+    async (_, rememberDays, remember, seconds) => {
+      const server = await createSignInServer(sessionRoutes, {
+        'account/access': { rememberDays },
+      });
       const client = server.visitor();
       await client.get('/api/session');
+
       const { cookies } = await client.post('/api/session', {
         email: 'ada@example.com',
         password: 'demo',
-        remember,
+        ...(remember !== undefined && { remember }),
       });
-      return cookies.find(({ name }) => name === 'session')?.maxAge;
-    };
 
-    expect(await ageFor(true)).toBe(14 * 24 * 60 * 60);
-    // Gone when the browser closes.
-    expect(await ageFor(false)).toBeUndefined();
-    expect(await ageFor()).toBe(12 * 60 * 60);
-  });
-
-  it('decides itself how long, whatever a browser asks for', async () => {
-    const client = (await createSignInServer(sessionRoutes)).visitor();
-    await client.get('/api/session');
-
-    const { cookies } = await client.post('/api/session', {
-      email: 'ada@example.com',
-      password: 'demo',
-      remember: true,
-    });
-
-    expect(cookies.find(({ name }) => name === 'session')?.maxAge).toBe(
-      12 * 60 * 60,
-    );
-  });
+      const session = cookies.find(({ name }) => name === 'session');
+      const [age] = session?.rules.match(/(?<=Max-Age=)\d+/) ?? [];
+      expect(age).toBe(seconds?.toString());
+    },
+  );
 
   it('gives a session that scripts and other sites get nothing out of', async () => {
     const client = (await createSignInServer(sessionRoutes)).visitor();
 
     const { cookies } = await client.signIn('ada@example.com');
 
-    expect(cookies).toMatchObject([
-      { name: 'session', httpOnly: true, sameSite: 'Lax', path: '/' },
-    ]);
+    expect(cookies.map(({ name }) => name)).toEqual(['session']);
+    expect(cookies[0].rules.split('; ')).toEqual(
+      expect.arrayContaining(['HttpOnly', 'SameSite=Lax', 'Path=/']),
+    );
   });
 
   it('starts a new session, even for somebody who has one', async () => {
@@ -86,38 +79,39 @@ describe('sessionRoutes', () => {
   });
 
   it('takes the first write of a visit with the token it just gave', async () => {
-    const { app } = await createSignInServer(sessionRoutes);
+    const server = await createSignInServer(sessionRoutes);
     const payload = { email: 'ada@example.com', password: 'demo' };
 
-    const without = await app.inject({
+    const without = await ask(server, {
       method: 'POST',
       url: '/api/session',
       payload,
     });
-    const visit = await app.inject({ url: '/api/session' });
+    const visit = await ask(server, { url: '/api/session' });
     const token = visit.cookies.find(({ name }) => name === 'XSRF-TOKEN');
-    const withToken = await app.inject({
+    const withToken = await ask(server, {
       method: 'POST',
       url: '/api/session',
-      cookies: { 'XSRF-TOKEN': token?.value ?? '' },
-      headers: { 'x-xsrf-token': token?.value },
+      headers: {
+        cookie: `XSRF-TOKEN=${token?.value}`,
+        'x-xsrf-token': token?.value ?? '',
+      },
       payload,
     });
 
     expect(without.statusCode).toBe(403);
     expect(withToken.statusCode).toBe(201);
     // The app has to be able to read it, or it can't send it back.
-    expect(token?.httpOnly).toBeFalsy();
+    expect(token?.rules).not.toContain('HttpOnly');
   });
 
   it('refuses a write from another site', async () => {
-    const { app } = await createSignInServer(sessionRoutes);
+    const server = await createSignInServer(sessionRoutes);
 
-    const answer = await app.inject({
+    const answer = await ask(server, {
       method: 'POST',
       url: '/api/session',
-      cookies: { 'XSRF-TOKEN': 'ours' },
-      headers: { 'x-xsrf-token': 'guessed' },
+      headers: { cookie: 'XSRF-TOKEN=ours', 'x-xsrf-token': 'guessed' },
       payload: { email: 'ada@example.com', password: 'demo' },
     });
 

@@ -4,7 +4,7 @@
       heading="Bag"
       intro="What you are about to buy. Prices can change until you pay."
     />
-    @if (listings.hasValue()) {
+    @if (store.isReady() && listings.hasValue()) {
       @if (items().length) {
         <div class="columns">
           <purchase-bag-page-main-section

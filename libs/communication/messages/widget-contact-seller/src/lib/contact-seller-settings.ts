@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readContactSellerOptions } from './contact-seller-options';
 
 /** What the studio asks about “Contact seller”. */
-export const contactsellerSettings = widgetSettings(readContactSellerOptions, [
+export const contactSellerSettings = widgetSettings(readContactSellerOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'text', label: 'What it says above the form', type: 'text' },
   { name: 'submit', label: 'Text of the button', type: 'text' },

@@ -1,4 +1,5 @@
 import {
+  ApplicationRef,
   DOCUMENT,
   EnvironmentProviders,
   effect,
@@ -6,7 +7,7 @@ import {
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
 } from '@angular/core';
-import { CanActivateFn } from '@angular/router';
+import { CanActivateChildFn, CanActivateFn, Router } from '@angular/router';
 import { TextSource } from '@marketplace/core/localization/contract';
 import { Texts } from '@marketplace/core/localization/util';
 import { LANGUAGES, Language, Languages, TEXT_SOURCE } from './languages';
@@ -38,3 +39,19 @@ export const restoreLanguage: CanActivateFn = () =>
   inject(Languages)
     .restore()
     .then(() => true);
+
+/**
+ * For the pages of a market. The first one has its texts with it, so all others
+ * can wait until it is there. The next page would show English without them.
+ */
+export const allTexts: CanActivateChildFn = async () => {
+  const languages = inject(Languages);
+  if (inject(Router).navigated) {
+    await languages.complete();
+  } else {
+    void inject(ApplicationRef)
+      .whenStable()
+      .then(() => languages.complete());
+  }
+  return true;
+};

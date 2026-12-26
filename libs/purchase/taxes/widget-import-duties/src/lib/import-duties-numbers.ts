@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface ImportDutiesNumbers {
   readonly value: number;
@@ -45,6 +45,14 @@ export const IMPORT_DUTIES_FIELDS: readonly PlayedNumber<
     max: 27,
     step: 1,
   },
+];
+
+export const IMPORT_DUTIES_OUTCOMES: readonly Outcome<
+  keyof ImportDutiesResult
+>[] = [
+  { name: 'total', label: 'All together', unit: 'money' },
+  { name: 'duties', label: 'Duties', unit: 'money' },
+  { name: 'tax', label: 'Tax at the border', unit: 'money' },
 ];
 
 /** Works out what the numbers come to. */

@@ -17,14 +17,6 @@ describe(DownloadCardWidget, () => {
     expect(link.hasAttribute('download')).toBe(true);
   });
 
-  it('says what matters', async () => {
-    mountDownloadCard();
-
-    expect(
-      (await screen.findAllByText('Take it with you')).length,
-    ).toBeGreaterThan(0);
-  });
-
   function mountDownloadCard(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [

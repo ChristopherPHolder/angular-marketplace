@@ -1,4 +1,4 @@
-import { PlayedNumber } from '@marketplace/core/forms/ui';
+import type { Outcome, PlayedNumber } from '@marketplace/core/forms/ui';
 
 export interface TurnaroundTimeNumbers {
   readonly waiting: number;
@@ -31,6 +31,10 @@ export const TURNAROUND_TIME_FIELDS: readonly PlayedNumber<
     step: 1,
   },
 ];
+
+export const TURNAROUND_TIME_OUTCOMES: readonly Outcome<
+  keyof TurnaroundTimeResult
+>[] = [{ name: 'days', label: 'Working days' }];
 
 /** Works out what the numbers come to. */
 export function workOutTurnaroundTime({

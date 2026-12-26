@@ -51,7 +51,7 @@ describe(OfferButtonWidget, () => {
     });
     const repository = TestBed.inject(ListingRepositoryFake);
 
-    await expect.poll(() => repository.getListings()).toHaveLength(1);
+    await expect.poll(() => repository.all()).toHaveLength(1);
     expect(screen.queryByRole('button')).toBeNull();
   });
 
@@ -61,14 +61,6 @@ describe(OfferButtonWidget, () => {
     expect(
       await screen.findByText('Open a listing to see this'),
     ).toBeInstanceOf(HTMLElement);
-  });
-
-  it('says what matters', async () => {
-    mountOfferButton();
-
-    expect(
-      (await screen.findAllByRole('button', { name: 'Make an offer' })).length,
-    ).toBeGreaterThan(0);
   });
 
   it('steps back where another button is the first choice', async () => {

@@ -1,25 +1,27 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { DrawingsStore } from '@marketplace/product/drawings/data-access';
+import { LISTING_VIEWS } from '@marketplace/entities/listing/ui';
 
-/**
- * Measurements and plans of a thing.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Measurements and plans of a thing. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('product/drawings')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Drawing viewer',
-        resolve: { page: pageLayout('product/drawings/drawing-viewer') },
-        loadComponent: async () =>
-          (await import('@marketplace/product/drawings/feature-drawing-viewer'))
-            .DrawingViewerPage,
-      },
-    ],
+    domain: 'product/drawings',
+    store: DrawingsStore,
+    views: LISTING_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'drawing-viewer',
+      title: 'Drawing viewer',
+      intro: 'Drawings with measurements, to check before you buy.',
+      notes: [
+        {
+          heading: 'Reading a drawing',
+          text: 'All lengths are in millimetres. A dashed line is something you can’t see from this side.',
+        },
+      ],
+    },
+  ],
+);

@@ -1,36 +1,55 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AudienceStore } from '@marketplace/live/audience/data-access';
+import { QUESTION_VIEWS } from '@marketplace/entities/question/ui';
 
-/**
- * What viewers want to know.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What viewers want to know. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('live/audience')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Audience questions',
-        resolve: { page: pageLayout('live/audience/audience-questions') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/live/audience/feature-audience-questions'
-            )
-          ).AudienceQuestionsPage,
-      },
-      {
-        path: 'audience-vote',
-        title: 'Audience vote',
-        resolve: { page: pageLayout('live/audience/audience-vote') },
-        loadComponent: async () =>
-          (await import('@marketplace/live/audience/feature-audience-vote'))
-            .AudienceVotePage,
-      },
-    ],
+    domain: 'live/audience',
+    store: AudienceStore,
+    views: QUESTION_VIEWS,
+    isOnShow: true,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'audience-questions',
+      title: 'Audience questions',
+      intro: 'Questions from viewers, the most wanted first.',
+    },
+    {
+      page: 'ask',
+      name: 'audience-vote',
+      title: 'Audience vote',
+      intro: 'Say what you want to see next.',
+      submit: 'Send my vote',
+      done: 'Your vote counts. The host shows the result soon.',
+      steps: [
+        {
+          name: 'Vote',
+          schema: {
+            fields: [
+              {
+                name: 'shouldComeNext',
+                label: 'What should come next?',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'A closer look',
+                  'The next offer',
+                  'Questions and answers',
+                ]),
+              },
+              {
+                name: 'tellHostSomething',
+                label: 'Tell the host something',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

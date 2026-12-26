@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readFigureRowOptions } from './figure-row-options';
 
 /** What the studio asks about “Figure row”. */
-export const figurerowSettings = widgetSettings(readFigureRowOptions, [
+export const figureRowSettings = widgetSettings(readFigureRowOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   {
     name: 'facts',

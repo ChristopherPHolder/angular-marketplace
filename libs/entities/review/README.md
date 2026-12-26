@@ -1,9 +1,8 @@
 # entities-review
 
-One library with these parts. Import each by its own path, such as `@marketplace/entities/review/model`.
+One library with these parts. Import each by its own path, such as `@marketplace/entities/review/data-access`.
 
-- [model](model/README.md): Review. What it is: types and the rules that only need its own data.
-- [contract](contract/README.md): Review. What the app asks of whoever provides it.
-- [data-access](data-access/README.md): Review. Loads, keeps and changes it.
-- [ui](ui/README.md): Review. How it looks.
-- [testing](testing/README.md): Review. Fakes and sample data for tests.
+- `data-access`: Review. Loads, keeps and changes it.
+- `model`: Review. What it is: types and the rules that only need its own data.
+- `testing`: Review. Fakes and sample data for tests.
+- `ui`: Review. How it looks.

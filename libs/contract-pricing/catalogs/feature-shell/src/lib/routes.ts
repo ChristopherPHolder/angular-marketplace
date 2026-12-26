@@ -1,90 +1,112 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { COMPANY_VIEWS } from '@marketplace/entities/company/ui';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { CatalogsStore } from '@marketplace/contract-pricing/catalogs/data-access';
+import { CATALOG_VIEWS } from '@marketplace/entities/catalog/ui';
 
-/**
- * Catalogs each account is allowed to see.
- * Only for people with `contract-pricing.catalogs.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Catalogs each account is allowed to see. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('contract-pricing/catalogs'),
-      permissionGuard('contract-pricing.catalogs.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Assigned catalogs',
-        resolve: {
-          page: pageLayout('contract-pricing/catalogs/assigned-catalogs'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/catalogs/feature-assigned-catalogs'
-            )
-          ).AssignedCatalogsPage,
-      },
-      {
-        path: 'assigned-catalog/:id',
-        title: 'Assigned catalog',
-        resolve: {
-          page: pageLayout('contract-pricing/catalogs/assigned-catalog'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/catalogs/feature-assigned-catalog'
-            )
-          ).AssignedCatalogPage,
-      },
-      {
-        path: 'build-an-assigned-catalog',
-        title: 'Build an assigned catalog',
-        resolve: {
-          page: pageLayout(
-            'contract-pricing/catalogs/build-an-assigned-catalog',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/catalogs/feature-build-an-assigned-catalog'
-            )
-          ).BuildAnAssignedCatalogPage,
-      },
-      {
-        path: 'catalog-visibility',
-        title: 'Catalog visibility',
-        resolve: {
-          page: pageLayout('contract-pricing/catalogs/catalog-visibility'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/catalogs/feature-catalog-visibility'
-            )
-          ).CatalogVisibilityPage,
-      },
-      {
-        path: 'assign-a-catalog-to-accounts',
-        title: 'Assign a catalog to accounts',
-        resolve: {
-          page: pageLayout(
-            'contract-pricing/catalogs/assign-a-catalog-to-accounts',
-          ),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/contract-pricing/catalogs/feature-assign-a-catalog-to-accounts'
-            )
-          ).AssignACatalogToAccountsPage,
-      },
-    ],
+    domain: 'contract-pricing/catalogs',
+    access: 'permission',
+    store: CatalogsStore,
+    views: CATALOG_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'assigned-catalogs',
+      title: 'Assigned catalogs',
+      intro: 'Catalogs and the accounts that get them.',
+    },
+    {
+      page: 'detail',
+      name: 'assigned-catalog',
+      title: 'Assigned catalog',
+    },
+    {
+      page: 'ask',
+      name: 'build-an-assigned-catalog',
+      title: 'Build an assigned catalog',
+      intro: 'Pick what a group of accounts may buy.',
+      submit: 'Build it',
+      done: 'The catalog is built. Assign it next.',
+      steps: [
+        {
+          name: 'Catalog',
+          schema: {
+            fields: [
+              {
+                name: 'name',
+                label: 'Name',
+                type: 'text',
+                required: true,
+                autocomplete: 'name',
+              },
+              {
+                name: 'startFrom',
+                label: 'Start from',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'All products',
+                  'A category',
+                  'A price list',
+                ]),
+              },
+              {
+                name: 'hideProductsWithout',
+                label: 'Hide products without stock',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'catalog-visibility',
+      title: 'Catalog visibility',
+      intro: 'Which accounts see what, and who has none.',
+      views: COMPANY_VIEWS,
+      all: 'companies',
+      notes: [
+        {
+          heading: 'Empty views',
+          text: 'An account without a catalog sees list prices.',
+        },
+      ],
+    },
+    {
+      page: 'ask',
+      name: 'assign-a-catalog-to-accounts',
+      title: 'Assign a catalog to accounts',
+      intro: 'Give accounts their range of products.',
+      submit: 'Assign it',
+      done: 'Assigned. They see it from the start date.',
+      steps: [
+        {
+          name: 'Assign',
+          schema: {
+            fields: [
+              {
+                name: 'catalogName',
+                label: 'Catalog name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'accountNamesOne',
+                label: 'Account names, one per line',
+                type: 'long-text',
+                required: true,
+              },
+              { name: 'from', label: 'From', type: 'date', required: true },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -1,86 +1,112 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ProfilesStore } from '@marketplace/personalization/profiles/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * What we know about one visitor.
- * Only for people with `personalization.profiles.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What we know about one visitor. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('personalization/profiles'),
-      permissionGuard('personalization.profiles.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Visitor profiles',
-        resolve: {
-          page: pageLayout('personalization/profiles/visitor-profiles'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/profiles/feature-visitor-profiles'
-            )
-          ).VisitorProfilesPage,
-      },
-      {
-        path: 'visitor-profile/:id',
-        title: 'Visitor profile',
-        resolve: {
-          page: pageLayout('personalization/profiles/visitor-profile'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/profiles/feature-visitor-profile'
-            )
-          ).VisitorProfilePage,
-      },
-      {
-        path: 'merge-two-profiles',
-        title: 'Merge two profiles',
-        resolve: {
-          page: pageLayout('personalization/profiles/merge-two-profiles'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/profiles/feature-merge-two-profiles'
-            )
-          ).MergeTwoProfilesPage,
-      },
-      {
-        path: 'identity-resolution',
-        title: 'Identity resolution',
-        resolve: {
-          page: pageLayout('personalization/profiles/identity-resolution'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/profiles/feature-identity-resolution'
-            )
-          ).IdentityResolutionPage,
-      },
-      {
-        path: 'forget-a-visitor',
-        title: 'Forget a visitor',
-        resolve: {
-          page: pageLayout('personalization/profiles/forget-a-visitor'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/personalization/profiles/feature-forget-a-visitor'
-            )
-          ).ForgetAVisitorPage,
-      },
-    ],
+    domain: 'personalization/profiles',
+    access: 'permission',
+    store: ProfilesStore,
+    views: USER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'visitor-profiles',
+      title: 'Visitor profiles',
+      intro: 'Known visitors.',
+    },
+    {
+      page: 'detail',
+      name: 'visitor-profile',
+      title: 'Visitor profile',
+    },
+    {
+      page: 'ask',
+      name: 'merge-two-profiles',
+      title: 'Merge two profiles',
+      intro: 'The same person on two devices, joined only when sure.',
+      submit: 'Merge',
+      done: 'The two profiles are one now.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Profiles',
+          schema: {
+            fields: [
+              {
+                name: 'keepProfileE',
+                label: 'Keep profile e-mail',
+                type: 'email',
+                required: true,
+              },
+              {
+                name: 'mergeEMail',
+                label: 'Merge in e-mail',
+                type: 'email',
+                required: true,
+              },
+              {
+                name: 'knowSamePerson',
+                label: 'How you know it is the same person',
+                type: 'long-text',
+                required: true,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'identity-resolution',
+      title: 'Identity resolution',
+      intro: 'How many visits we can connect to a person.',
+    },
+    {
+      page: 'ask',
+      name: 'forget-a-visitor',
+      title: 'Forget a visitor',
+      intro: 'The right to be forgotten, carried out in full.',
+      submit: 'Forget them',
+      done: 'Their profile is being erased. We confirm when it is done.',
+      about: 'user',
+      steps: [
+        {
+          name: 'Person',
+          schema: {
+            fields: [
+              {
+                name: 'eMail',
+                label: 'E-mail',
+                type: 'email',
+                required: true,
+                autocomplete: 'email',
+              },
+              {
+                name: 'asked',
+                label: 'Asked on',
+                type: 'date',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Scope',
+          schema: {
+            fields: [
+              {
+                name: 'alsoEraseOrder',
+                label: 'Also erase order history where the law allows',
+                type: 'yes-no',
+              },
+              { name: 'note', label: 'Note', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

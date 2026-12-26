@@ -1,5 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { LoadFailure } from '@marketplace/core/errors/ui';
+import { KindLabel } from '@marketplace/core/kinds/ui';
+import { choiceIn } from '@marketplace/core/kinds/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe, TimePipe } from '@marketplace/core/localization/ui';
 import { Modules } from '@marketplace/core/modules/util';
@@ -11,12 +13,11 @@ import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { Icon } from '@marketplace/design-system/icon';
 import { Skeleton } from '@marketplace/design-system/skeleton';
-import { VenueEventLabel } from '@marketplace/entities/venue-event/ui';
+import { VENUE_EVENT_KIND } from '@marketplace/entities/venue-event/model';
 import {
+  VENUE_KIND,
   VENUE_KIND_OPTIONS,
-  venueOption,
 } from '@marketplace/entities/venue/model';
-import { VenueLabel } from '@marketplace/entities/venue/ui';
 import { HallsStore } from '@marketplace/venues/halls/data-access';
 import { HallFacts } from '../hall-facts/hall-facts';
 import { HallLook } from '../hall-look/hall-look';
@@ -32,6 +33,7 @@ import { HallStatus } from '../hall-status/hall-status';
     HallLook,
     HallStatus,
     Icon,
+    KindLabel,
     LoadFailure,
     MarketLink,
     PageHeading,
@@ -40,13 +42,13 @@ import { HallStatus } from '../hall-status/hall-status';
     Slot,
     TextPipe,
     TimePipe,
-    VenueEventLabel,
-    VenueLabel,
   ],
   templateUrl: './hall-page.html',
   styleUrl: './hall-page.scss',
 })
 export class HallPage {
+  protected readonly venueEventKind = VENUE_EVENT_KIND;
+  protected readonly venueKind = VENUE_KIND;
   protected readonly id = injectRouteId();
   private readonly store = inject(HallsStore);
   private readonly permissions = inject(Permissions);
@@ -63,7 +65,7 @@ export class HallPage {
   );
   protected readonly kind = computed(() =>
     this.hall.hasValue()
-      ? venueOption(VENUE_KIND_OPTIONS, this.hall.value().kind).label
+      ? choiceIn(VENUE_KIND_OPTIONS, this.hall.value().kind).label
       : '',
   );
 

@@ -1,4 +1,5 @@
 import { openingHoursOverlap } from '@marketplace/toolkit/dates';
+import { partsOf, textIn } from '@marketplace/fields/shared';
 
 /** Something that takes place every week, such as a course, or when a shop is open. */
 export interface ScheduleEntry {
@@ -120,15 +121,4 @@ export function hasOverlap(entries: readonly ScheduleEntry[]): boolean {
   return hours.some((one, index) =>
     hours.slice(index + 1).some((other) => openingHoursOverlap(one, other)),
   );
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
 }

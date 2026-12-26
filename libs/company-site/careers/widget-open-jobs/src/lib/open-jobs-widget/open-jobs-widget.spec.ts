@@ -94,7 +94,7 @@ describe(OpenJobsWidget, () => {
     TestBed.configureTestingModule({
       providers: [provideCareersFakes(), provideWidget({})],
     });
-    TestBed.inject(JobRepositoryFake).setJobs(jobs);
+    TestBed.inject(JobRepositoryFake).set(jobs);
     TestBed.createComponent(OpenJobsWidget);
   }
 });

@@ -5,17 +5,17 @@ import {
   withComponentInputBinding,
 } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   MessagesSeed,
   provideMessagesFakes,
 } from '@marketplace/communication/messages/testing';
-import { conversationTitle } from '@marketplace/entities/conversation/model';
+import { CONVERSATION_KIND } from '@marketplace/entities/conversation/model';
 import {
   ConversationRepositoryFake,
   conversationMother,
 } from '@marketplace/entities/conversation/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { ConversationsPage } from '../conversations-page/conversations-page';
 
 describe(ConversationsPage, () => {
@@ -27,7 +27,8 @@ describe(ConversationsPage, () => {
       await screen.findByRole('heading', { level: 1, name: 'Conversations' }),
     ).toBeInstanceOf(HTMLElement);
     expect(
-      (await screen.findAllByText(conversationTitle(conversations[0]))).length,
+      (await screen.findAllByText(CONVERSATION_KIND.titleOf(conversations[0])))
+        .length,
     ).toBeGreaterThan(0);
   });
 
@@ -70,7 +71,8 @@ describe(ConversationsPage, () => {
     await userEvent.click(again);
 
     expect(
-      (await screen.findAllByText(conversationTitle(conversations[0]))).length,
+      (await screen.findAllByText(CONVERSATION_KIND.titleOf(conversations[0])))
+        .length,
     ).toBeGreaterThan(0);
   });
 
@@ -89,7 +91,7 @@ describe(ConversationsPage, () => {
     await expect
       .poll(() =>
         TestBed.inject(ConversationRepositoryFake)
-          .getConversations()
+          .all()
           .map(({ status }) => status),
       )
       .toEqual(['archived', 'archived']);
@@ -108,9 +110,9 @@ describe(ConversationsPage, () => {
     );
 
     expect(
-      (await screen.findAllByText(conversationTitle(second))).length,
+      (await screen.findAllByText(CONVERSATION_KIND.titleOf(second))).length,
     ).toBeGreaterThan(0);
-    expect(screen.queryAllByText(conversationTitle(first))).toEqual([]);
+    expect(screen.queryAllByText(CONVERSATION_KIND.titleOf(first))).toEqual([]);
   });
 
   async function openPage(seed: MessagesSeed, query = '', refusal?: number) {

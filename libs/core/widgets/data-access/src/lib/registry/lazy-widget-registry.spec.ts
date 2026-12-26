@@ -5,7 +5,7 @@ import {
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
 import { ErrorReporter } from '@marketplace/core/errors/util';
-import { WidgetRegistry, preset } from '@marketplace/core/widgets/util';
+import { WidgetRegistry } from '@marketplace/core/widgets/util';
 import { provideWidgets } from './provide-widgets';
 
 describe(provideWidgets, () => {
@@ -114,11 +114,14 @@ describe(provideWidgets, () => {
           {
             name: 'listing/details/buy-box',
             // Of a domain that is switched off.
-            load: preset('purchase/bag/buy-box', { count: 3 }),
+            load: async () => ({
+              like: 'purchase/bag/buy-box',
+              options: { count: 3 },
+            }),
           },
           {
             name: 'listing/details/orphan',
-            load: preset('listing/details/gone', {}),
+            load: async () => ({ like: 'listing/details/gone', options: {} }),
           },
           { name: 'purchase/bag/buy-box', load: async () => Gallery },
         ]),

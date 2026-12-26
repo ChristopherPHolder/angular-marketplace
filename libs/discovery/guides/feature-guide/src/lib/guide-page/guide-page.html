@@ -4,13 +4,14 @@
 
     <ng-template coreSlot="summary">
       <core-record-heading
-        [heading]="shown | guideTitle"
+        [heading]="shown.title"
         back="discovery/guides"
         backLabel="Guides and advice"
         [cover]="shown.cover"
+        [shared]="'guide/' + shown.id"
       >
         @if (shown.status !== 'published') {
-          <entity-guide-label state [guide]="shown" />
+          <core-kind-label [kind]="guideKind" state [one]="shown" />
         }
 
         <core-actions-menu [params]="{ guideId: shown.id }" />
@@ -26,9 +27,10 @@
       @if (others().length) {
         <h2>{{ 'More guides' | text }}</h2>
         <core-arrangement even [label]="'More guides' | text" small>
-          <entity-guide-tile
+          <core-kind-tile
+            [kind]="guideKind"
             *coreEach="let guide of others()"
-            [guide]="guide"
+            [one]="guide"
             [link]="'discovery/guides/guide/' + guide.id"
           />
         </core-arrangement>

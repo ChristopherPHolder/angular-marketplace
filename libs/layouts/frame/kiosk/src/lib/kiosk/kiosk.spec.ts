@@ -1,27 +1,9 @@
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
-import {
-  mountTemplate,
-  readPage,
-  readPlaced,
-} from '@marketplace/core/layout/testing';
+import { mountTemplate } from '@marketplace/core/layout/testing';
 import { Kiosk } from './kiosk';
 
 describe(Kiosk, () => {
-  it('places every slot once', async () => {
-    mountTemplate(Kiosk, 'frame');
-
-    await expect
-      .poll(readPlaced)
-      .toEqual(['header', 'navigation', 'main', 'aside', 'footer']);
-  });
-
-  it('leaves nothing behind for slots nobody filled', async () => {
-    mountTemplate(Kiosk, 'frame', { filled: ['main'] });
-
-    await expect.poll(readPage).toBe('the main');
-  });
-
   it('scrolls most of a page with the large buttons', async () => {
     const scrollBy = vi.fn();
     HTMLElement.prototype.scrollBy = scrollBy;

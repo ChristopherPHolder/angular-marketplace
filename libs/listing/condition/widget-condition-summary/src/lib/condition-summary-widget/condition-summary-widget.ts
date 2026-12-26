@@ -1,10 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { textIn } from '@marketplace/core/catalog/util';
-import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { TextPipe } from '@marketplace/core/localization/ui';
+import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { EmptyState } from '@marketplace/design-system/empty-state';
-import { LoadingState } from '@marketplace/design-system/skeleton';
 import { ConditionStore } from '@marketplace/listing/condition/data-access';
 import { ConditionSummaryDial } from '../condition-summary-dial/condition-summary-dial';
 import {
@@ -19,29 +16,13 @@ const TONES = ['danger', 'warning', 'success'] as const;
 /** How used it is, in the words of the market. */
 @Component({
   selector: 'listing-condition-summary-widget',
-  imports: [
-    ConditionSummaryDial,
-    ConditionSummarySteps,
-    EmptyState,
-    ErrorMessage,
-    LoadingState,
-    TextPipe,
-  ],
+  imports: [ConditionSummaryDial, ConditionSummarySteps, WidgetFrame],
   templateUrl: './condition-summary-widget.html',
   styles: `
     :host {
       display: block;
-      container-type: inline-size;
-    }
-    h2 {
-      margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
-      text-wrap: balance;
     }
   `,
-  host: {
-    '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && !standing()))`,
-  },
 })
 export class ConditionSummaryWidget {
   private readonly widget = injectWidget<ConditionSummaryOptions>();

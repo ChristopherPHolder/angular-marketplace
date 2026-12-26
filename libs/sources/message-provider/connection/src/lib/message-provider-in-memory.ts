@@ -1,8 +1,9 @@
+import type { ProviderStandIn } from '@marketplace/core/sources/util';
+import { DEMO_KEY } from '@marketplace/sources/made-up/stand-in';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { makeWorld } from '@marketplace/sources/made-up/world';
 import type { OutgoingMessage, SentMessage } from './messages';
 
-export const DEMO_KEY = 'demo-key';
 /** An outbox nobody empties must not grow forever. */
 const MOST = 200;
 
@@ -18,7 +19,8 @@ interface Outbox {
  * Stands in for the message provider as long as a client has none. Accepts messages in
  * the same way, and never sends any.
  */
-export class MessageProviderInMemory {
+export class MessageProviderInMemory implements ProviderStandIn {
+  readonly key = DEMO_KEY;
   private readonly outboxes = new Map<string, Outbox>();
 
   constructor(private readonly now: () => Date) {}

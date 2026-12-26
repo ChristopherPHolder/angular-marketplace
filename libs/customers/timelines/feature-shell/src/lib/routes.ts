@@ -1,40 +1,35 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { TimelinesStore } from '@marketplace/customers/timelines/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * Every contact with a customer.
- * Only for people with `customers.timelines.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Every contact with a customer. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('customers/timelines'),
-      permissionGuard('customers.timelines.view'),
-    ],
-    children: [
+    domain: 'customers/timelines',
+    access: 'permission',
+    store: TimelinesStore,
+    views: USER_VIEWS,
+    actions: [
       {
-        path: '',
-        pathMatch: 'full',
-        title: 'Customers',
-        resolve: { page: pageLayout('customers/timelines/customers') },
-        loadComponent: async () =>
-          (await import('@marketplace/customers/timelines/feature-customers'))
-            .CustomersPage,
-      },
-      {
-        path: 'customer-timeline/:id',
-        title: 'Customer timeline',
-        resolve: { page: pageLayout('customers/timelines/customer-timeline') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/customers/timelines/feature-customer-timeline'
-            )
-          ).CustomerTimelinePage,
+        name: 'message.start',
+        label: 'Write a message',
+        icon: 'message',
+        isMain: true,
       },
     ],
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'customers',
+      title: 'Customers',
+      intro: 'Everyone who bought or asked, and when they were last here.',
+      always: { role: 'member' },
+    },
+    {
+      page: 'detail',
+      name: 'customer-timeline',
+      title: 'Customer timeline',
+    },
+  ],
+);

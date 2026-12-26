@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readBoughtTogetherOptions } from './bought-together-options';
 
 /** What the studio asks about “Bought together”. */
-export const boughttogetherSettings = widgetSettings(
+export const boughtTogetherSettings = widgetSettings(
   readBoughtTogetherOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

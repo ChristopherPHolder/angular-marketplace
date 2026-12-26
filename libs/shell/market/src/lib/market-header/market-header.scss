@@ -115,6 +115,24 @@
   }
 }
 
+/* A name beside four buttons, on a usual phone. */
+@container market-header (max-width: 330px) {
+  .brand:has(~ .tools > :nth-child(4)) {
+    margin-inline-end: calc(var(--space) * -2);
+    font-size: 1.125rem;
+
+    ~ .tools {
+      gap: 0;
+    }
+  }
+}
+
+@container market-header (max-width: 300px) {
+  .brand:has(~ .tools > :nth-child(4)) {
+    font-size: 1rem;
+  }
+}
+
 /* On the narrowest phones the name and the buttons still share a row. */
 @container market-header (max-width: 250px) {
   .brand {

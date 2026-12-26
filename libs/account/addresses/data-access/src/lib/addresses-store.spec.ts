@@ -82,7 +82,7 @@ describe(AddressesStore, () => {
       label: string,
       preferred: boolean,
     ) => addressMother.build({ id, userId, label, preferred, use: 'delivery' });
-    fake.setAddresses([
+    fake.set([
       address('demo:1', 'demo:1', 'Home', false),
       address('demo:2', 'demo:1', 'Office', true),
       address('demo:3', 'demo:2', 'Somebody else’s', true),
@@ -93,7 +93,7 @@ describe(AddressesStore, () => {
       mine: TestBed.runInInjectionContext(() => store.mine()),
       preferred: () =>
         fake
-          .getAddresses()
+          .all()
           .filter((one) => one.preferred)
           .map(({ label }) => label),
     };

@@ -1,116 +1,173 @@
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,
   isMainModule,
-  writeResponseToNodeResponse,
 } from '@angular/ssr/node';
+import { NodeHttpServer, NodeRuntime } from '@effect/platform-node';
+import {
+  Cause,
+  Console,
+  Context,
+  Effect,
+  Exit,
+  Layer,
+  Logger,
+  ManagedRuntime,
+  Redacted,
+  References,
+  Runtime,
+} from 'effect';
+import { FetchHttpClient, HttpRouter } from 'effect/http';
+import { Otlp, OtlpSerialization } from 'effect/observability';
+import { markets } from '@marketplace/server/markets';
+import { KeptData } from '@marketplace/server/storage';
 import {
   DEMO_PASSWORD,
   DEMO_PEOPLE,
 } from '@marketplace/sources/demo/authentication';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { createServer } from './server/create-server';
-import { markets } from '@marketplace/server/markets';
-import { plannedSources } from './server/markets/planned-sources';
-import { chooseMarkets, withOwnAccounts } from './server/markets/own-markets';
-import { checkSeeds } from './server/markets/check-seeds';
-import { readEnvironment } from './server/environment';
-import { sqliteStorage } from '@marketplace/server/storage';
 import { bringsRecords } from '@marketplace/sources/demo/connection';
-import { memoryStorage } from '@marketplace/toolkit/storage';
+import { listen, marketplace, routerConfig } from './server/create-server';
+import { Environment, environment } from './server/environment';
+import { checkSeeds } from './server/markets/check-seeds';
+import { chooseMarkets, withOwnAccounts } from './server/markets/own-markets';
+import { plannedSources } from './server/markets/planned-sources';
+import type { PageContext } from './server/own-address';
 
 const angularApp = new AngularNodeAppEngine();
 
-const environment = readEnvironment(process.env);
-const storage = environment.dataFile
-  ? sqliteStorage(environment.dataFile)
-  : memoryStorage();
-const chosen = chooseMarkets({
-  builtIn: markets,
-  serve: environment.markets,
-  folder: environment.marketsFolder,
-});
+/** Everything this server answers, the way its environment wants it. */
+const app = ({ isDemo, admin, ownAddress, ...settings }: Environment) =>
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const storage = yield* KeptData;
+      const chosen = yield* chooseMarkets({
+        builtIn: markets,
+        serve: settings.markets,
+        folder: settings.marketsFolder,
+      });
+      yield* checkSeeds(chosen);
+      const chosenBy = new Map(
+        chosen.map((one) => [one.configuration.market, one]),
+      );
+      const seedsOf = (market: string) => chosenBy.get(market)?.seeds;
+      return marketplace({
+        markets: isDemo ? chosen : withOwnAccounts(chosen),
+        sourcesFor: plannedSources({
+          storage,
+          seedsOf,
+          signIn: {
+            isOpen: isDemo,
+            admin: admin && {
+              email: admin.email,
+              password: Redacted.value(admin.password),
+            },
+            // There is no e-mail yet: whoever runs the server can pass it on.
+            sendCode: (email, code) =>
+              Console.log(`Code for ${email}: ${code}`),
+          },
+        }),
+        personalOf: (market) => chosenBy.get(market)?.personal,
+        marketsFolder: settings.marketsFolder,
+        sessions: settings.sessions,
+        demoPeople: isDemo
+          ? DEMO_PEOPLE.map((person) => ({
+              ...person,
+              password: DEMO_PASSWORD,
+            }))
+          : [],
+        isLively: settings.isLively,
+        hasRealPeople: (market) => {
+          const seeds = seedsOf(market);
+          return seeds !== undefined && bringsRecords(seeds);
+        },
+        pages: {
+          files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),
+          draw: (request) =>
+            angularApp.handle(request, { ownAddress } satisfies PageContext),
+        },
+      });
+    }),
+  ).pipe(
+    Layer.provide(
+      settings.dataFile
+        ? KeptData.layerFile(settings.dataFile)
+        : KeptData.layerMemory,
+    ),
+  );
 
-await checkSeeds(chosen);
-const chosenBy = new Map(chosen.map((one) => [one.configuration.market, one]));
+/**
+ * What the server says about its work: a line of JSON for whatever goes wrong,
+ * and traces, metrics and logs for an OpenTelemetry collector if there is one.
+ */
+const telemetry = ({ logLevel }: Environment) =>
+  Otlp.layerFromConfig({ resource: { serviceName: 'marketplace' } }).pipe(
+    Layer.provide([OtlpSerialization.layerJson, FetchHttpClient.layer]),
+    Layer.provideMerge(
+      Layer.mergeAll(
+        Logger.layer([Logger.consoleJson]),
+        Layer.succeed(References.MinimumLogLevel, logLevel),
+      ),
+    ),
+  );
 
-const app = createServer({
-  markets: environment.isDemo ? chosen : withOwnAccounts(chosen),
-  sourcesFor: plannedSources({
-    storage,
-    seedsOf: (market) => chosenBy.get(market)?.seeds,
-    signIn: {
-      isOpen: environment.isDemo,
-      admin: environment.admin,
-      // There is no e-mail yet: whoever runs the server can pass it on.
-      sendCode: async (email, code) =>
-        console.log(`Code for ${email}: ${code}`),
-    },
+/** Answers on its port until somebody stops it. */
+const server = Layer.unwrap(
+  Effect.gen(function* () {
+    const settings = yield* environment;
+    const { port, host } = settings;
+    const self = ['0.0.0.0', '::'].includes(host) ? '127.0.0.1' : host;
+    const { ownAddress = `http://${self}:${port}` } = settings;
+    return Layer.effectDiscard(
+      Console.log(`Server listening on http://localhost:${port}`),
+    ).pipe(
+      Layer.provide(listen(app({ ...settings, ownAddress }), settings)),
+      Layer.provide(telemetry(settings)),
+    );
   }),
-  storage,
-  personalOf: (market) => chosenBy.get(market)?.personal,
-  marketsFolder: environment.marketsFolder,
-  sessions: environment.sessions,
-  trustProxy: environment.trustProxy,
-  demoPeople: environment.isDemo
-    ? DEMO_PEOPLE.map((person) => ({ ...person, password: DEMO_PASSWORD }))
-    : [],
-  isLively: environment.isLively,
-  hasRealPeople: (market) => {
-    const seeds = chosenBy.get(market)?.seeds;
-    return seeds !== undefined && bringsRecords(seeds);
-  },
-  logger: { level: environment.logLevel },
-  pages: {
-    files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),
-    draw: async (request, response) => {
-      const page = await angularApp.handle(request);
-      if (page) await writeResponseToNodeResponse(page, response);
-      return Boolean(page);
-    },
-  },
-});
+);
+
+/** Being asked to stop is no failure. */
+const teardown: Runtime.Teardown = (exit, onExit) =>
+  Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause)
+    ? onExit(0)
+    : Runtime.defaultTeardown(exit, onExit);
 
 /** Start the server if this module is the main entry point, or it is run by PM2. */
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
-  const { port, host } = environment;
-  for (const signal of ['SIGTERM', 'SIGINT'] as const) {
-    process.once(signal, () => {
-      // Lets requests finish, then nothing keeps the process alive.
-      void app.close().then(() => {
-        storage.close();
-        process.exit(0);
-      });
-    });
-  }
-  // Reachable from outside a container too, unless told otherwise.
-  // Where a page asks for its data while the server draws it.
-  const self = ['0.0.0.0', '::'].includes(host) ? '127.0.0.1' : host;
-  process.env['INTERNAL_ORIGIN'] ??= `http://${self}:${port}`;
-  await app.listen({ port, host });
-  console.log(`Server listening on http://localhost:${port}`);
-  await tellNx();
+  NodeRuntime.runMain(Layer.launch(server), { teardown });
 }
 
-/** Set when Nx waits for this server to be ready. */
-async function tellNx(): Promise<void> {
-  if (!process.env['NX_READY_SIGNAL_SOCKET']) return;
-  try {
-    // Function keeps TypeScript and bundlers from rewriting or bundling the import
-    const load = new Function('s', 'return import(s)') as (
-      s: string,
-    ) => Promise<{ emitReadySignal(server: unknown): boolean }>;
-    (await load('@nx/js/ready-signal')).emitReadySignal(app.server);
-  } catch {
-    // @nx/js isn't installed
-  }
+/** The same without a port, for a server that has one already. */
+class Answers extends Context.Service<
+  Answers,
+  (request: IncomingMessage, response: ServerResponse) => void
+>()('marketplace/Answers') {
+  static readonly layer = Layer.effect(
+    Answers,
+    Effect.gen(function* () {
+      const settings = yield* environment;
+      const scope = yield* Effect.scope;
+      return yield* HttpRouter.toHttpEffect(app(settings)).pipe(
+        Effect.provideService(HttpRouter.RouterConfig, routerConfig),
+        Effect.flatMap((answer) =>
+          NodeHttpServer.makeHandler(answer, { scope }),
+        ),
+        Effect.provide(telemetry(settings)),
+      );
+    }),
+  ).pipe(Layer.provide(NodeHttpServer.layerHttpServices));
 }
 
-/** For the Angular CLI: the dev server and the build ask the same app. */
+/** Starts with the first request, and is there until the process ends. */
+const withoutPort = ManagedRuntime.make(Answers.layer);
+
+/** What Vite's dev server passes requests on to. */
 export const reqHandler = createNodeRequestHandler(
   async (request, response) => {
-    await app.ready();
-    app.routing(request, response);
+    const answer = await withoutPort.runPromise(Answers);
+    answer(request, response);
   },
 );

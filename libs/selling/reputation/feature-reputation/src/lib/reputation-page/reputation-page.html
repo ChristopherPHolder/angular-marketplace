@@ -19,7 +19,7 @@
           <core-page-section name="waiting" heading="Waiting for your answer">
             <ul>
               @for (review of waiting.value().items; track review.id) {
-                <li><entity-review-row [review]="review" /></li>
+                <li><core-kind-row [kind]="reviewKind" [one]="review" /></li>
               }
             </ul>
             <a

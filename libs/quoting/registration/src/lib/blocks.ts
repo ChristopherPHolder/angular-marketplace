@@ -8,96 +8,72 @@ export const blocks: AreaBlocks = {
       label: 'Home',
       area: 'quoting',
       about: 'Offers to customers from draft to closed.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'quoting/configurator',
       label: 'Configurator',
       area: 'quoting',
       about: 'Products that are put together from options.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'quoting/templates',
       label: 'Templates',
       area: 'quoting',
       about: 'Reusable shapes for quote documents.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'quoting/negotiations',
       label: 'Negotiations',
       area: 'quoting',
       about: 'The back and forth until both agree.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'quoting/deal-desk',
       label: 'Deal desk',
       area: 'quoting',
       about: 'Unusual deals that need a second look.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'quoting/bundles',
       label: 'Bundles',
       area: 'quoting',
       about: 'Products sold together at one price.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'quoting/opportunities',
       label: 'Opportunities',
       area: 'quoting',
       about: 'Possible sales before there is a quote.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'quoting/territories',
       label: 'Territories',
       area: 'quoting',
       about: 'Who looks after which customers.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'quoting/quotas',
       label: 'Quotas',
       area: 'quoting',
       about: 'Targets for each seller.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'quoting/incentives',
       label: 'Incentives',
       area: 'quoting',
       about: 'What sellers earn for results.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'quoting/renewals',
       label: 'Renewals',
       area: 'quoting',
       about: 'Contracts that come up for renewal.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'quoting/order-conversion',
       label: 'Order conversion',
       area: 'quoting',
       about: 'Turning accepted offers into orders.',
-      uses: [],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -107,7 +83,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/home',
       path: 'quoting/home',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'quoting/home/quote-file',
@@ -116,7 +91,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/home/quote-file',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'quoting/home/start-a-quote',
@@ -124,7 +98,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/home',
       path: 'quoting/home/start-a-quote',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/home/quoting-overview',
@@ -132,7 +105,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/home',
       path: 'quoting/home/quoting-overview',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'quoting/home/duplicate-a-quote',
@@ -140,7 +112,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/home',
       path: 'quoting/home/duplicate-a-quote',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/configurator/configurable-offers',
@@ -148,7 +119,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/configurator',
       path: 'quoting/configurator',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'quoting/configurator/configurable-offer',
@@ -157,7 +127,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/configurator/configurable-offer',
       about: 'items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'quoting/configurator/model-a-configurable-offer',
@@ -165,7 +134,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/configurator',
       path: 'quoting/configurator/model-a-configurable-offer',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/configurator/option-popularity',
@@ -173,7 +141,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/configurator',
       path: 'quoting/configurator/option-popularity',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'quoting/configurator/add-a-compatibility-rule',
@@ -181,7 +148,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/configurator',
       path: 'quoting/configurator/add-a-compatibility-rule',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/templates/quote-templates',
@@ -189,7 +155,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/templates',
       path: 'quoting/templates',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'quoting/templates/quote-template',
@@ -198,7 +163,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/templates/quote-template',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'quoting/templates/design-a-quote-template',
@@ -206,7 +170,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/templates',
       path: 'quoting/templates/design-a-quote-template',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/templates/template-usage',
@@ -214,7 +177,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/templates',
       path: 'quoting/templates/template-usage',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'quoting/templates/add-a-legal-block',
@@ -222,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/templates',
       path: 'quoting/templates/add-a-legal-block',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/negotiations/negotiations',
@@ -230,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/negotiations',
       path: 'quoting/negotiations',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'quoting/negotiations/negotiation-thread',
@@ -239,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/negotiations/negotiation-thread',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'quoting/negotiations/send-a-counter-offer',
@@ -247,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/negotiations',
       path: 'quoting/negotiations/send-a-counter-offer',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/negotiations/negotiation-outcomes',
@@ -255,7 +213,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/negotiations',
       path: 'quoting/negotiations/negotiation-outcomes',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'quoting/negotiations/set-walk-away-terms',
@@ -263,7 +220,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/negotiations',
       path: 'quoting/negotiations/set-walk-away-terms',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/deal-desk/deal-requests',
@@ -271,7 +227,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/deal-desk',
       path: 'quoting/deal-desk',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'quoting/deal-desk/deal-request',
@@ -280,7 +235,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/deal-desk/deal-request',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'quoting/deal-desk/submit-a-deal',
@@ -288,7 +242,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/deal-desk',
       path: 'quoting/deal-desk/submit-a-deal',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/deal-desk/deal-desk-load',
@@ -296,7 +249,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/deal-desk',
       path: 'quoting/deal-desk/deal-desk-load',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'quoting/deal-desk/decide-on-a-deal',
@@ -304,7 +256,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/deal-desk',
       path: 'quoting/deal-desk/decide-on-a-deal',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/bundles/quote-bundles',
@@ -312,7 +263,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/bundles',
       path: 'quoting/bundles',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'quoting/bundles/quote-bundle',
@@ -321,7 +271,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/bundles/quote-bundle',
       about: 'items',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'quoting/bundles/compose-a-bundle',
@@ -329,7 +278,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/bundles',
       path: 'quoting/bundles/compose-a-bundle',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/bundles/bundle-margin',
@@ -337,7 +285,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/bundles',
       path: 'quoting/bundles/bundle-margin',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'quoting/bundles/retire-a-bundle',
@@ -345,7 +292,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/bundles',
       path: 'quoting/bundles/retire-a-bundle',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/opportunities/sales-opportunities',
@@ -353,7 +299,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/opportunities',
       path: 'quoting/opportunities',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'quoting/opportunities/sales-opportunity',
@@ -362,7 +307,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/opportunities/sales-opportunity',
       about: 'companies',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'quoting/opportunities/log-an-opportunity',
@@ -370,7 +314,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/opportunities',
       path: 'quoting/opportunities/log-an-opportunity',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/opportunities/sales-forecast',
@@ -378,7 +321,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/opportunities',
       path: 'quoting/opportunities/sales-forecast',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'quoting/opportunities/plan-next-steps',
@@ -386,7 +328,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/opportunities',
       path: 'quoting/opportunities/plan-next-steps',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/territories/sales-territories',
@@ -394,7 +335,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/territories',
       path: 'quoting/territories',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'quoting/territories/sales-territory',
@@ -403,7 +343,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/territories/sales-territory',
       about: 'users',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'quoting/territories/draw-a-territory',
@@ -411,7 +350,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/territories',
       path: 'quoting/territories/draw-a-territory',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/territories/territory-balance',
@@ -419,7 +357,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/territories',
       path: 'quoting/territories/territory-balance',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'quoting/territories/reassign-accounts',
@@ -427,7 +364,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/territories',
       path: 'quoting/territories/reassign-accounts',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/quotas/sales-quotas',
@@ -435,7 +371,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/quotas',
       path: 'quoting/quotas',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'quoting/quotas/sales-quota',
@@ -444,7 +379,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/quotas/sales-quota',
       about: 'goals',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'quoting/quotas/set-a-quota',
@@ -452,7 +386,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/quotas',
       path: 'quoting/quotas/set-a-quota',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/quotas/quota-attainment',
@@ -460,7 +393,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/quotas',
       path: 'quoting/quotas/quota-attainment',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'quoting/quotas/adjust-a-quota',
@@ -469,7 +401,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/quotas/adjust-a-quota',
       about: 'goals',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/incentives/sales-incentives',
@@ -477,7 +408,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/incentives',
       path: 'quoting/incentives',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'quoting/incentives/incentive-plan',
@@ -486,7 +416,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/incentives/incentive-plan',
       about: 'payouts',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'quoting/incentives/create-an-incentive-plan',
@@ -494,7 +423,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/incentives',
       path: 'quoting/incentives/create-an-incentive-plan',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/incentives/incentive-forecast',
@@ -502,7 +430,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/incentives',
       path: 'quoting/incentives/incentive-forecast',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'quoting/incentives/dispute-an-incentive',
@@ -510,7 +437,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/incentives',
       path: 'quoting/incentives/dispute-an-incentive',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/renewals/upcoming-renewals',
@@ -518,7 +444,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/renewals',
       path: 'quoting/renewals',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'quoting/renewals/renewal-file',
@@ -527,7 +452,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/renewals/renewal-file',
       about: 'contracts',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'quoting/renewals/prepare-a-renewal',
@@ -535,7 +459,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/renewals',
       path: 'quoting/renewals/prepare-a-renewal',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/renewals/renewal-rate',
@@ -543,7 +466,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/renewals',
       path: 'quoting/renewals/renewal-rate',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'quoting/renewals/record-a-churn-reason',
@@ -551,7 +473,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/renewals',
       path: 'quoting/renewals/record-a-churn-reason',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/order-conversion/accepted-quotes',
@@ -559,7 +480,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/order-conversion',
       path: 'quoting/order-conversion',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'quoting/order-conversion/conversion-check',
@@ -568,7 +488,6 @@ export const blocks: AreaBlocks = {
       path: 'quoting/order-conversion/conversion-check',
       about: 'quotes',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'quoting/order-conversion/convert-to-an-order',
@@ -576,7 +495,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/order-conversion',
       path: 'quoting/order-conversion/convert-to-an-order',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'quoting/order-conversion/conversion-funnel',
@@ -584,7 +502,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/order-conversion',
       path: 'quoting/order-conversion/conversion-funnel',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'quoting/order-conversion/fix-conversion-errors',
@@ -592,7 +509,6 @@ export const blocks: AreaBlocks = {
       module: 'quoting/order-conversion',
       path: 'quoting/order-conversion/fix-conversion-errors',
       kind: 'checkout',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -600,276 +516,225 @@ export const blocks: AreaBlocks = {
       name: 'quoting/home/quotes-expiring',
       label: 'Quotes expiring',
       module: 'quoting/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'quoting/home/my-quotes',
       label: 'My quotes',
       module: 'quoting/home',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/home/win-rate',
       label: 'Win rate',
       module: 'quoting/home',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'quoting/configurator/configuration-check',
       label: 'Configuration check',
       module: 'quoting/configurator',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/checklist',
     },
     {
       name: 'quoting/configurator/popular-options',
       label: 'Popular options',
       module: 'quoting/configurator',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/configurator/broken-rules',
       label: 'Broken rules',
       module: 'quoting/configurator',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/templates/default-template',
       label: 'Default template',
       module: 'quoting/templates',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/templates/outdated-clauses',
       label: 'Outdated clauses',
       module: 'quoting/templates',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/templates/top-templates',
       label: 'Top templates',
       module: 'quoting/templates',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/negotiations/awaiting-our-reply',
       label: 'Awaiting our reply',
       module: 'quoting/negotiations',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/negotiations/discount-asked',
       label: 'Discount asked',
       module: 'quoting/negotiations',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'quoting/negotiations/deal-temperature',
       label: 'Deal temperature',
       module: 'quoting/negotiations',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quoting/deal-desk/deals-waiting',
       label: 'Deals waiting',
       module: 'quoting/deal-desk',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/deal-desk/approval-time',
       label: 'Approval time',
       module: 'quoting/deal-desk',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/steps',
     },
     {
       name: 'quoting/deal-desk/largest-deals',
       label: 'Largest deals',
       module: 'quoting/deal-desk',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/bundles/best-bundle',
       label: 'Best bundle',
       module: 'quoting/bundles',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/bundles/bundle-savings',
       label: 'Bundle savings',
       module: 'quoting/bundles',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'quoting/bundles/missing-stock',
       label: 'Missing stock',
       module: 'quoting/bundles',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/opportunities/closing-this-month',
       label: 'Closing this month',
       module: 'quoting/opportunities',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/opportunities/stalled-opportunities',
       label: 'Stalled opportunities',
       module: 'quoting/opportunities',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/opportunities/forecast-value',
       label: 'Forecast value',
       module: 'quoting/opportunities',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quoting/territories/my-territory',
       label: 'My territory',
       module: 'quoting/territories',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/territories/coverage-gaps',
       label: 'Coverage gaps',
       module: 'quoting/territories',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/territories/account-count',
       label: 'Account count',
       module: 'quoting/territories',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quoting/quotas/my-attainment',
       label: 'My attainment',
       module: 'quoting/quotas',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'quoting/quotas/team-leaders',
       label: 'Team leaders',
       module: 'quoting/quotas',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/quotas/days-remaining',
       label: 'Days remaining',
       module: 'quoting/quotas',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'quoting/incentives/earned-so-far',
       label: 'Earned so far',
       module: 'quoting/incentives',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'quoting/incentives/next-threshold',
       label: 'Next threshold',
       module: 'quoting/incentives',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/text/text-table',
     },
     {
       name: 'quoting/incentives/open-disputes',
       label: 'Open disputes',
       module: 'quoting/incentives',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/renewals/renewals-at-risk',
       label: 'Renewals at risk',
       module: 'quoting/renewals',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/renewals/renewal-value',
       label: 'Renewal value',
       module: 'quoting/renewals',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quoting/renewals/owner-workload',
       label: 'Owner workload',
       module: 'quoting/renewals',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'quoting/order-conversion/ready-to-convert',
       label: 'Ready to convert',
       module: 'quoting/order-conversion',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'quoting/order-conversion/blocked-conversions',
       label: 'Blocked conversions',
       module: 'quoting/order-conversion',
-      designs: [],
-      isForStaff: false,
+      like: 'blocks/notices/notice',
     },
     {
       name: 'quoting/order-conversion/converted-today',
       label: 'Converted today',
       module: 'quoting/order-conversion',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'quoting/negotiations/discount-asked': () =>
+      import('@marketplace/quoting/negotiations/widget-discount-asked').then(
+        (m) => m.discountAskedSettings,
+      ),
+    'quoting/bundles/bundle-savings': () =>
+      import('@marketplace/quoting/bundles/widget-bundle-savings').then(
+        (m) => m.bundleSavingsSettings,
+      ),
+  },
 };

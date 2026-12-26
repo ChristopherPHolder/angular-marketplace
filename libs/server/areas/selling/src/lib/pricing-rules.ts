@@ -1,8 +1,14 @@
+import { Context, DateTime, Effect, Layer } from 'effect';
 import type { Listing } from '@marketplace/entities/listing/model';
-import type { AreaMarket } from '@marketplace/server/plugins';
-import type { Visitor } from '@marketplace/server/session';
+import { SourceError } from '@marketplace/core/sources/util';
+import { Unavailable } from '@marketplace/server/http';
 import {
-  MarketPrices,
+  AreaMarket,
+  forEachMarket,
+  lookAfterMarkets,
+} from '@marketplace/server/plugins';
+import { Visitor, can } from '@marketplace/server/session';
+import {
   PricingRule,
   marketPrices,
   priceByRules,
@@ -18,60 +24,91 @@ interface RulesOfShop {
 }
 
 /** In memory. A client keeps them where its sellers are. */
-export class PricingRules {
-  private readonly markets = new WeakMap<
-    AreaMarket,
-    Map<string, RulesOfShop>
-  >();
-
-  of(market: AreaMarket, sellerId: string): readonly PricingRule[] {
-    return this.markets.get(market)?.get(sellerId)?.rules ?? [];
+export class PricingRules extends Context.Service<
+  PricingRules,
+  {
+    readonly of: (
+      market: AreaMarket,
+      sellerId: string,
+    ) => Effect.Effect<readonly PricingRule[]>;
+    readonly keep: (
+      market: AreaMarket,
+      sellerId: string,
+      kept: RulesOfShop,
+    ) => Effect.Effect<void>;
+    /**
+     * What every shop of a market set up is done now, one shop after the other.
+     *
+     * @returns how many prices are different now
+     */
+    readonly applyAll: (
+      market: AreaMarket,
+    ) => Effect.Effect<number, SourceError | Unavailable>;
   }
-
-  keep(market: AreaMarket, sellerId: string, kept: RulesOfShop): void {
-    const shops = this.markets.get(market) ?? new Map<string, RulesOfShop>();
-    this.markets.set(market, shops.set(sellerId, kept));
-  }
-
-  /** What every shop of a market set up is done now, one shop after the other. */
-  async applyAll(market: AreaMarket, now = new Date()): Promise<number> {
-    let changed = 0;
-    for (const [sellerId, { rules, personId }] of this.markets.get(market) ??
-      []) {
-      if (!rules.some(({ active }) => active)) continue;
-      const person = await market.people.find(personId);
-      // They left, or somebody else decides about prices by now.
-      if (
-        person?.sellerId !== sellerId ||
-        !person.permissions?.includes(MANAGE_PRICES)
-      )
-        continue;
-      changed += await applyRules(
-        market,
-        rules,
-        { user: person, sellerId },
-        now,
+>()('marketplace/server/areas/selling/PricingRules') {
+  static readonly layer = Layer.effect(
+    PricingRules,
+    Effect.gen(function* () {
+      const shopsIn = yield* forEachMarket(() =>
+        Effect.sync(() => new Map<string, RulesOfShop>()),
       );
-    }
-    return changed;
-  }
+      return PricingRules.of({
+        of: (market, sellerId) =>
+          Effect.map(
+            shopsIn(market),
+            (shops) => shops.get(sellerId)?.rules ?? [],
+          ),
+        keep: (market, sellerId, kept) =>
+          Effect.map(
+            shopsIn(market),
+            (shops) => void shops.set(sellerId, kept),
+          ),
+        applyAll: Effect.fn('PricingRules.applyAll')(function* (market) {
+          let changed = 0;
+          for (const [sellerId, { rules, personId }] of yield* shopsIn(
+            market,
+          )) {
+            if (!rules.some(({ active }) => active)) continue;
+            const person = yield* market.people.find(personId);
+            // They left, or somebody else decides about prices by now.
+            if (
+              person?.sellerId !== sellerId ||
+              !can({ user: person }, MANAGE_PRICES)
+            )
+              continue;
+            const by = { user: person, sellerId };
+            changed += yield* applyRules(market, rules, by);
+          }
+          return changed;
+        }),
+      });
+    }),
+  );
 }
 
-async function applyRules(
+export const applyPricingRules = Layer.unwrap(
+  Effect.map(PricingRules, ({ applyAll }) =>
+    lookAfterMarkets({
+      every: '1 hour',
+      what: 'pricing rules',
+      look: applyAll,
+    }),
+  ),
+);
+
+const applyRules = Effect.fnUntraced(function* (
   market: AreaMarket,
   rules: readonly PricingRule[],
   by: Visitor & { readonly sellerId: string },
-  now: Date,
-): Promise<number> {
-  const listings = (await market.data.all('listing', {
-    filters: { sellerId: by.sellerId, status: 'live' },
-  })) as unknown as readonly Listing[];
-  const prices = await pricesOfOthers(market, listings, by.sellerId);
+) {
+  const listings = yield* liveListings(market, by.sellerId);
+  const prices = yield* pricesOfOthers(market, listings, by.sellerId);
+  const now = yield* DateTime.nowAsDate;
   let changed = 0;
   for (const listing of listings) {
     const next = priceByRules(rules, listing, prices, now);
     if (!next) continue;
-    await market.data.change(
+    yield* market.data.change(
       'listing',
       listing.id,
       { ...priceChange(listing, next.amount) },
@@ -80,19 +117,26 @@ async function applyRules(
     changed++;
   }
   return changed;
-}
+});
+
+export const liveListings = ({ data }: AreaMarket, sellerId: string) =>
+  Effect.map(
+    data.all('listing', { filters: { sellerId, status: 'live' } }),
+    (found) => found as unknown as readonly Listing[],
+  );
 
 /** For the categories somebody sells in, and no others. */
-export async function pricesOfOthers(
+export const pricesOfOthers = Effect.fnUntraced(function* (
   { data }: AreaMarket,
   mine: readonly Pick<Listing, 'categoryId'>[],
   sellerId: string,
-): Promise<MarketPrices> {
-  const categories = [...new Set(mine.map(({ categoryId }) => categoryId))];
-  const others = await Promise.all(
-    categories.map((categoryId) =>
+) {
+  const categories = new Set(mine.map(({ categoryId }) => categoryId));
+  const others = yield* Effect.forEach(
+    categories,
+    (categoryId) =>
       data.all('listing', { filters: { categoryId, status: 'live' } }),
-    ),
+    { concurrency: 'unbounded' },
   );
   return marketPrices(others.flat() as unknown as readonly Listing[], sellerId);
-}
+});

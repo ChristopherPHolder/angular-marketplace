@@ -1,43 +1,67 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PickupDeskStore } from '@marketplace/stores/pickup-desk/data-access';
+import { ORDER_VIEWS } from '@marketplace/entities/order/ui';
 
-/**
- * Orders waiting to be fetched.
- * Only for people with `stores.pickup-desk.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Orders waiting to be fetched. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('stores/pickup-desk'),
-      permissionGuard('stores.pickup-desk.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Orders to pick up',
-        resolve: { page: pageLayout('stores/pickup-desk/orders-to-pick-up') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/stores/pickup-desk/feature-orders-to-pick-up'
-            )
-          ).OrdersToPickUpPage,
-      },
-      {
-        path: 'hand-over-an-order',
-        title: 'Hand over an order',
-        resolve: { page: pageLayout('stores/pickup-desk/hand-over-an-order') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/stores/pickup-desk/feature-hand-over-an-order'
-            )
-          ).HandOverAnOrderPage,
-      },
-    ],
+    domain: 'stores/pickup-desk',
+    access: 'permission',
+    store: PickupDeskStore,
+    views: ORDER_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'orders-to-pick-up',
+      title: 'Orders to pick up',
+      intro: 'Packed and waiting at the desk.',
+      always: { status: 'ready' },
+    },
+    {
+      page: 'ask',
+      name: 'hand-over-an-order',
+      title: 'Hand over an order',
+      intro: 'Ask for the order number or the code from the message.',
+      submit: 'Hand it over',
+      done: 'Handed over. Enjoy the rest of your day.',
+      about: 'order',
+      steps: [
+        {
+          name: 'Check',
+          schema: {
+            fields: [
+              {
+                name: 'orderNumberCode',
+                label: 'Order number or code',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'theyProved',
+                label: 'How they proved it',
+                type: 'choice',
+                required: true,
+                options: toOptions(['Code', 'ID card', 'E-mail']),
+              },
+            ],
+          },
+        },
+        {
+          name: 'Result',
+          schema: {
+            fields: [
+              {
+                name: 'everythingThere',
+                label: 'Everything is there',
+                type: 'yes-no',
+              },
+              { name: 'note', label: 'A note', type: 'long-text' },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

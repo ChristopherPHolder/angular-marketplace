@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
+import { KindTile } from '@marketplace/core/kinds/ui';
 import {
   Arrangement,
   Each,
@@ -18,7 +20,7 @@ import {
 } from '@marketplace/core/tables/ui';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { TrendsStore } from '@marketplace/discovery/trends/data-access';
-import { CategoryTile } from '@marketplace/entities/category/ui';
+import { CATEGORY_KIND } from '@marketplace/entities/category/model';
 
 const ORDERS: readonly ListOrder[] = [
   { value: 'position', label: 'Position: lowest first' },
@@ -31,9 +33,9 @@ const ORDERS: readonly ListOrder[] = [
   selector: 'discovery-trends-page',
   imports: [
     Arrangement,
-    CategoryTile,
     Each,
     ErrorMessage,
+    KindTile,
     ListEmpty,
     ListPages,
     ListToolbar,
@@ -46,13 +48,14 @@ const ORDERS: readonly ListOrder[] = [
   templateUrl: './trends-page.html',
 })
 export class TrendsPage {
+  protected readonly categoryKind = CATEGORY_KIND;
   private readonly store = inject(TrendsStore);
 
   protected readonly address = injectListAddress({
     sort: 'position',
     pageSize: 24,
   });
-  protected readonly list = this.store.list(this.address.request);
+  protected readonly list = keepShowing(this.store.list(this.address.request));
   protected readonly orders = ORDERS;
 
   constructor() {

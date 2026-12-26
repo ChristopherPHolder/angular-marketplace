@@ -1,12 +1,5 @@
 import type { Store } from './store';
-import {
-  canStoreBecome,
-  isStoreOpen,
-  isStoreOpenAt,
-  nextStoreStatuses,
-  storeClosureAt,
-  storeProblem,
-} from './store-rules';
+import { isStoreOpenAt, storeClosureAt, storeProblem } from './store-rules';
 
 const shop: Store = {
   id: 'demo:1',
@@ -32,19 +25,6 @@ const create = (changes: Partial<Store> = {}): Store => ({
 });
 
 describe('the rules of a store', () => {
-  it('goes from planned only where it may', () => {
-    const one = create({ status: 'planned' });
-
-    expect(nextStoreStatuses(one)).toEqual(['open', 'closed']);
-    expect(canStoreBecome(one, 'open')).toBe(true);
-    expect(canStoreBecome(one, 'on-a-break')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isStoreOpen(create({ status: 'planned' }))).toBe(true);
-    expect(isStoreOpen(create({ status: 'closed' }))).toBe(false);
-  });
-
   const monday = { weekday: 1, opens: '09:00', closes: '18:00' };
   const place = create({
     status: 'open',

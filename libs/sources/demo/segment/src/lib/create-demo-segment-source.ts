@@ -1,52 +1,44 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  Segment,
+  SEGMENT_KIND,
+  SegmentDraft,
+  segmentProblem,
+} from '@marketplace/entities/segment/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { SegmentSource } from '@marketplace/entities/segment/contract';
-import {
-  Segment,
-  SegmentDraft,
-  canSegmentBecome,
-  segmentTitle,
-  selectSegments,
-  segmentProblem,
-} from '@marketplace/entities/segment/model';
-
 import { SegmentRecord, makeSegments, sizeOf } from './make-segments';
 
 /** Segments that live in memory. What people change stays until the server stops. */
 export function createDemoSegmentSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): SegmentSource {
+): DataSource<Segment, SegmentDraft> {
   const demo = connection.market(market);
 
-  const settle = (item: SegmentRecord): Segment => ({
+  const settle = (item: SegmentRecord, now: string): Segment => ({
     ...item,
     ownerName: demo.nameOf('user', item.ownerId),
     size: sizeOf(demo, item),
-    updatedAt: item.updatedAt ?? demo.at(0),
+    updatedAt: item.updatedAt ?? now,
   });
-  const table = demo.table<Segment>('segment', segmentTitle, (start, chance) =>
-    makeSegments(start, chance).map(settle),
-  );
+  const table = demo.tableOf(SEGMENT_KIND, makeSegments, settle);
 
   return demoSource<Segment, SegmentDraft, SegmentRecord>({
-    label: 'segment',
+    kind: SEGMENT_KIND,
     table,
-    select: selectSegments,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'draft',
-      updatedAt: demo.at(0),
+      updatedAt: now,
       ...draft,
       id,
     }),
     settle,
-    touch: (item) => ({ ...item, updatedAt: demo.at(0) }),
+    touch: (item, now) => ({ ...item, updatedAt: now }),
 
-    canBecome: canSegmentBecome,
     problem: (after) => segmentProblem(after),
   });
 }

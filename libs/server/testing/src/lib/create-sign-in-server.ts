@@ -1,36 +1,27 @@
-import { FastifyPluginAsync } from 'fastify';
-import { AuthenticationSource } from '@marketplace/core/authentication/contract';
+import { Layer } from 'effect';
 import { MarketConfiguration } from '@marketplace/core/configuration/util';
-import { SessionStore } from '@marketplace/server/session';
-import { Client } from './client';
-import { createMarketServer } from './create-market-server';
+import { MarketServices, createMarketServer } from './create-market-server';
 import { Name, createAccounts } from './people';
-
-interface SignInOptions {
-  readonly sessions: SessionStore;
-  readonly authentication: () => AuthenticationSource;
-  readonly onEnd: (sessionId: string) => void;
-}
+import { HttpServices } from '@marketplace/server/http/testing';
 
 /** The routes below `/session`, where people come in through the front door. */
 export async function createSignInServer(
-  routes: FastifyPluginAsync<SignInOptions>,
+  routes: Layer.Layer<never, never, MarketServices | HttpServices>,
   /** How the market does things, by domain. */
   rules?: MarketConfiguration['rules'],
 ) {
-  const accounts = createAccounts();
-  const { app } = await createMarketServer(
-    (api, { sessions }) =>
-      api.register(routes, {
-        sessions,
-        authentication: () => accounts,
-        onEnd: () => undefined,
-      }),
-    { prefix: '/session', rules },
-  );
-  const visitor = () => new Client(app, { 'x-market': 'sneakers' });
+  const server = await createMarketServer(routes, {
+    services: { authentication: createAccounts() },
+    rules,
+  });
+  /** Without the token of a page: signing in gets one. */
+  const visitor = () => {
+    const client = server.visitor();
+    delete client.cookies['XSRF-TOKEN'];
+    return client;
+  };
   return {
-    app,
+    ...server,
     visitor,
     signedIn: async (name: Name) => {
       const client = visitor();

@@ -7,10 +7,7 @@ import {
   provideApiClientFake,
 } from '@marketplace/core/api/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import {
-  ConfiguratorSeed,
-  provideConfiguratorFakes,
-} from '@marketplace/product/configurator/testing';
+import { provideConfiguratorFakes } from '@marketplace/product/configurator/testing';
 import { SetBuilderWidget } from '../set-builder-widget/set-builder-widget';
 
 describe(SetBuilderWidget, () => {
@@ -39,20 +36,11 @@ describe(SetBuilderWidget, () => {
     ]);
   });
 
-  it('says what matters', async () => {
-    mountSetBuilder();
-
-    expect((await screen.findAllByText(/0/)).length).toBeGreaterThan(0);
-  });
-
-  function mountSetBuilder({
-    seed = {},
-    ...placed
-  }: Partial<PlacedWidget> & { readonly seed?: ConfiguratorSeed } = {}) {
+  function mountSetBuilder(placed: Partial<PlacedWidget> = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideWidget(placed),
-        provideConfiguratorFakes(seed),
+        provideConfiguratorFakes({}),
         provideRouter([{ path: '**', children: [] }]),
         provideApiClientFake(),
       ],

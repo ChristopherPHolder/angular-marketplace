@@ -2,23 +2,22 @@ import { Words } from '../words';
 
 /** What the area `fleet` says, in Spanish. */
 export const fleet: Words = {
+  'Arrives after: highest first': 'Llega en: de mayor a menor',
+  'Carries: highest first': 'Carga: de mayor a menor',
   'Cost per delivery': 'Coste por entrega',
+  'Driven: highest first': 'Recorrido: de mayor a menor',
   'Fuel, wages and vehicles divided by what was delivered.':
     'Combustible, salarios y vehículos divididos entre lo entregado.',
   'Nothing was measured yet': 'Aún no se ha medido nada',
   'Only your own rounds. Parcel carriers are billed separately.':
     'Solo tus propias rutas. Las empresas de paquetería se facturan aparte.',
+  'Open my tour': 'Abrir mi ruta',
+  'Parcels: highest first': 'Paquetes: de mayor a menor',
+  'Weight: highest first': 'Peso: de mayor a menor',
   'What counts': 'Qué cuenta',
-  'Arrives after: highest first': 'Llega en: de mayor a menor',
   'Draw a delivery area': 'Dibujar una zona de entrega',
   'Each district, what delivery costs there, and how soon it arrives.':
     'Cada distrito, cuánto cuesta allí la entrega y cuánto tarda en llegar.',
-  'More delivery areas': 'Más zonas de entrega',
-  'New delivery areas show up here by themselves.':
-    'Las nuevas zonas de entrega aparecen aquí solas.',
-  'No delivery areas yet': 'Aún no hay zonas de entrega',
-  'Postal codes, fee, days and lead time of one area.':
-    'Códigos postales, tarifa, días y plazo de una zona.',
   'Save the area': 'Guardar la zona',
   'Saved. Buyers there can choose your own delivery.':
     'Guardado. Los compradores de allí pueden elegir tu propia entrega.',
@@ -34,8 +33,6 @@ export const fleet: Words = {
   'Every parcel found somebody': 'Todos los paquetes encontraron a alguien',
   'Failed deliveries': 'Entregas fallidas',
   'Message to the driver': 'Mensaje para el conductor',
-  'No deliveries yet': 'Aún no hay entregas',
-  'Parcels: highest first': 'Paquetes: de mayor a menor',
   'Plan another try': 'Planificar otro intento',
   'Planned. We tell the buyer the new day.':
     'Planificado. Avisamos al comprador del nuevo día.',
@@ -43,7 +40,6 @@ export const fleet: Words = {
   'Stops where nobody opened, or the address was wrong.':
     'Paradas en las que nadie abrió o la dirección era errónea.',
   'Time of day': 'Hora del día',
-  'Weight: highest first': 'Peso: de mayor a menor',
   'Where may we leave it?': '¿Dónde podemos dejarlo?',
   'Describe the defect': 'Describe el defecto',
   'Inspections and services, with the next one first.':
@@ -73,8 +69,6 @@ export const fleet: Words = {
     'Di quién lo recogió o dónde lo dejaste.',
   'Signature taken': 'Firma recogida',
   Stop: 'Parada',
-  'The address, what to hand over, and what the buyer asked for.':
-    'La dirección, qué entregar y lo que pidió el comprador.',
   'With a neighbour': 'Con un vecino',
   'You have no stops left': 'No te quedan paradas',
   'Your next stop': 'Tu próxima parada',
@@ -108,8 +102,6 @@ export const fleet: Words = {
     'Planificada. El conductor la ve en su móvil.',
   Route: 'Ruta',
   Routes: 'Rutas',
-  'The stops in order, and how far the round has come.':
-    'Las paradas en orden y cuánto ha avanzado la ruta.',
   'Deliveries per slot': 'Entregas por franja',
   'Edit time windows': 'Editar franjas horarias',
   'First slot starts': 'Inicio de la primera franja',
@@ -133,17 +125,10 @@ export const fleet: Words = {
   'Add a vehicle': 'Añadir un vehículo',
   'Added. You can put it on a round now.':
     'Añadido. Ya puedes asignarlo a una ruta.',
-  'Carries: highest first': 'Carga: de mayor a menor',
-  'Driven: highest first': 'Recorrido: de mayor a menor',
   'Everything with wheels, and when each has to be inspected.':
     'Todo lo que tiene ruedas y cuándo toca inspeccionar cada uno.',
-  'More vehicles': 'Más vehículos',
-  'New vehicles show up here by themselves.':
-    'Los vehículos nuevos aparecen aquí solos.',
-  'No vehicles yet': 'Aún no hay vehículos',
   'Take the figures from the registration papers.':
     'Toma los datos del permiso de circulación.',
   'There are no vehicles': 'No hay vehículos',
   'Vehicles to look after': 'Vehículos a tu cargo',
-  'We couldn’t load the vehicles': 'No pudimos cargar los vehículos',
 };

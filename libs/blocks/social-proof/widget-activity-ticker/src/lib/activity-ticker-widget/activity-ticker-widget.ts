@@ -5,7 +5,7 @@ import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Marquee } from '@marketplace/design-system/marquee';
-import { listingTitle } from '@marketplace/entities/listing/model';
+import { LISTING_KIND } from '@marketplace/entities/listing/model';
 import {
   ActivityTickerOptions,
   readActivityTickerOptions,
@@ -51,7 +51,7 @@ export class ActivityTickerWidget {
       (listing): News => ({
         id: 'new-' + listing.id,
         listingId: listing.id,
-        name: listingTitle(listing),
+        name: LISTING_KIND.titleOf(listing),
         picture: listing.pictures[0],
         city: listing.location.city,
       }),

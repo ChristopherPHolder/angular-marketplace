@@ -1,76 +1,72 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface VenueEventOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type VenueEventStatus =
-  | 'draft'
-  | 'announced'
-  | 'on-sale'
-  | 'paused'
-  | 'over'
-  | 'cancelled';
+import type {
+  ChoiceIn,
+  KindChoice,
+  KindStatus,
+} from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const VENUE_EVENT_STATUSES: readonly VenueEventOption<VenueEventStatus>[] =
-  [
-    { value: 'draft', label: 'Draft', tone: 'neutral' },
-    { value: 'announced', label: 'Announced', tone: 'primary' },
-    { value: 'on-sale', label: 'On sale', tone: 'success' },
-    { value: 'paused', label: 'Not on sale right now', tone: 'warning' },
-    { value: 'over', label: 'Over', tone: 'neutral' },
-    { value: 'cancelled', label: 'Cancelled', tone: 'danger' },
-  ];
+export const VENUE_EVENT_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['announced', 'on-sale', 'cancelled'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'announced',
+    label: 'Announced',
+    tone: 'primary',
+    next: ['on-sale', 'cancelled'],
+    isOpen: true,
+  },
+  {
+    value: 'on-sale',
+    label: 'On sale',
+    tone: 'success',
+    next: ['paused', 'over', 'cancelled'],
+    isOpen: true,
+  },
+  {
+    value: 'paused',
+    label: 'Not on sale right now',
+    tone: 'warning',
+    next: ['on-sale', 'over', 'cancelled'],
+    isOpen: true,
+    step: 'Pause',
+  },
+  { value: 'over', label: 'Over', tone: 'neutral', next: [] },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'danger',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-export type VenueEventKind =
-  | 'concert'
-  | 'theatre'
-  | 'conference'
-  | 'fair'
-  | 'sport'
-  | 'party';
+export type VenueEventStatus = ChoiceIn<typeof VENUE_EVENT_STATUSES>;
 
-export const VENUE_EVENT_KIND_OPTIONS: readonly VenueEventOption<VenueEventKind>[] =
-  [
-    { value: 'concert', label: 'Concert', tone: 'primary' },
-    { value: 'theatre', label: 'Theatre', tone: 'neutral' },
-    { value: 'conference', label: 'Conference', tone: 'warning' },
-    { value: 'fair', label: 'Fair', tone: 'success' },
-    { value: 'sport', label: 'Sport', tone: 'neutral' },
-    { value: 'party', label: 'Party', tone: 'neutral' },
-  ];
+export const VENUE_EVENT_KIND_OPTIONS = [
+  { value: 'concert', label: 'Concert', tone: 'primary' },
+  { value: 'theatre', label: 'Theatre', tone: 'neutral' },
+  { value: 'conference', label: 'Conference', tone: 'warning' },
+  { value: 'fair', label: 'Fair', tone: 'success' },
+  { value: 'sport', label: 'Sport', tone: 'neutral' },
+  { value: 'party', label: 'Party', tone: 'neutral' },
+] as const satisfies readonly KindChoice[];
 
-export type PlaceHoldReason =
-  | 'guests'
-  | 'press'
-  | 'technology'
-  | 'sponsor'
-  | 'sale'
-  | 'other';
+export type VenueEventKind = ChoiceIn<typeof VENUE_EVENT_KIND_OPTIONS>;
 
-export const PLACE_HOLD_REASON_OPTIONS: readonly VenueEventOption<PlaceHoldReason>[] =
-  [
-    { value: 'guests', label: 'Guests', tone: 'neutral' },
-    { value: 'press', label: 'Press', tone: 'neutral' },
-    { value: 'technology', label: 'Technology', tone: 'neutral' },
-    { value: 'sponsor', label: 'Sponsor', tone: 'neutral' },
-    { value: 'sale', label: 'Sold later', tone: 'neutral' },
-    { value: 'other', label: 'Another reason', tone: 'neutral' },
-  ];
+export const PLACE_HOLD_REASON_OPTIONS = [
+  { value: 'guests', label: 'Guests', tone: 'neutral' },
+  { value: 'press', label: 'Press', tone: 'neutral' },
+  { value: 'technology', label: 'Technology', tone: 'neutral' },
+  { value: 'sponsor', label: 'Sponsor', tone: 'neutral' },
+  { value: 'sale', label: 'Sold later', tone: 'neutral' },
+  { value: 'other', label: 'Another reason', tone: 'neutral' },
+] as const satisfies readonly KindChoice[];
 
-/** How to show an answer: `venueEventOption(VENUE_EVENT_STATUSES, venueEvent.status)`. */
-export function venueEventOption<Value extends string>(
-  options: readonly VenueEventOption<Value>[],
-  value: Value,
-): VenueEventOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type PlaceHoldReason = ChoiceIn<typeof PLACE_HOLD_REASON_OPTIONS>;

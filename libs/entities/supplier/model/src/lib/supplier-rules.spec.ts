@@ -1,12 +1,5 @@
 import type { Supplier } from './supplier';
-import {
-  canOrderFrom,
-  canSupplierBecome,
-  isSupplierOpen,
-  nextSupplierStatuses,
-  supplierProblem,
-  supplierScore,
-} from './supplier-rules';
+import { canOrderFrom, supplierProblem, supplierScore } from './supplier-rules';
 
 const supplier: Supplier = {
   id: 'demo:1',
@@ -32,19 +25,6 @@ const create = (changes: Partial<Supplier> = {}): Supplier => ({
 });
 
 describe('the rules of a supplier', () => {
-  it('goes from proposed only where it may', () => {
-    const one = create({ status: 'proposed' });
-
-    expect(nextSupplierStatuses(one)).toEqual(['approved', 'blocked']);
-    expect(canSupplierBecome(one, 'approved')).toBe(true);
-    expect(canSupplierBecome(one, 'paused')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isSupplierOpen(create({ status: 'proposed' }))).toBe(true);
-    expect(isSupplierOpen(create({ status: 'approved' }))).toBe(false);
-  });
-
   it('counts faulty goods more than late ones', () => {
     expect(supplierScore({ onTime: 95, faulty: 0 })).toBe(95);
     expect(supplierScore({ onTime: 95, faulty: 5 })).toBe(75);

@@ -29,7 +29,7 @@ import { provideExperiments } from '@marketplace/core/experiments/data-access';
 import { provideInteractions } from '@marketplace/core/interactions/data-access';
 import { provideLayouts } from '@marketplace/core/layout/data-access';
 import { provideLocalization } from '@marketplace/core/localization/data-access';
-import { provideAnchors } from '@marketplace/core/navigation/data-access';
+import { provideScrolling } from '@marketplace/core/navigation/data-access';
 import { provideNotifications } from '@marketplace/core/notifications/data-access';
 import { provideOffline } from '@marketplace/core/offline/data-access';
 import { providePageState } from '@marketplace/core/page-state/data-access';
@@ -54,6 +54,7 @@ import {
   fetchTokenBeforeWriting,
   sendMarket,
 } from '@marketplace/shell/backend';
+import { provideNextPages } from '@marketplace/shell/areas';
 import { providePreview } from '@marketplace/shell/preview';
 import { provideBuildingBlocks } from '@marketplace/studio/markets/data-access';
 import { appRoutes } from './app.routes';
@@ -72,7 +73,8 @@ export const appConfig: ApplicationConfig = {
       }),
       withPageTransitions(),
     ),
-    provideAnchors(),
+    provideScrolling(),
+    provideNextPages(areas),
     providePageState(),
     provideMarketTitles(),
 

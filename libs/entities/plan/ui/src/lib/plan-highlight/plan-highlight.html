@@ -1,8 +1,6 @@
-<div class="highlight">
-  <span class="line">
-    <strong class="figure">{{ plan().price | money }}</strong>
-    <span class="muted">{{
-      '{count} subscribers' | text: { count: plan().subscribers }
-    }}</span>
-  </span>
-</div>
+<span class="line">
+  <strong class="figure">{{ plan().price | money }}</strong>
+  <span class="muted">{{
+    '{count} subscribers' | text: { count: plan().subscribers }
+  }}</span>
+</span>

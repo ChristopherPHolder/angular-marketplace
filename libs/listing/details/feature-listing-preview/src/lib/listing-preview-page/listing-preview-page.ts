@@ -2,6 +2,7 @@ import { Component, computed, inject, viewChild } from '@angular/core';
 import { ActionsMenu } from '@marketplace/core/actions/ui';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
+import { KindInspector, KindLabel } from '@marketplace/core/kinds/ui';
 import { PageLayout, RecordHeading, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectRouteId } from '@marketplace/core/navigation/data-access';
@@ -9,21 +10,18 @@ import { describePage } from '@marketplace/core/seo/data-access';
 import { Alert } from '@marketplace/design-system/alert';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import {
-  CHOSEN_VARIANT,
-  Listing,
   asVariant,
+  CHOSEN_VARIANT,
   chosenVariant,
+  Listing,
+  LISTING_KIND,
   listingPrice,
-  listingTitle,
 } from '@marketplace/entities/listing/model';
 import {
   ListingCollection,
   ListingFacts,
-  ListingInspector,
-  ListingLabel,
   ListingPictures,
   ListingStory,
-  ListingTitlePipe,
 } from '@marketplace/entities/listing/ui';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { DetailsStore } from '@marketplace/listing/details/data-access';
@@ -34,13 +32,12 @@ import { DetailsStore } from '@marketplace/listing/details/data-access';
   imports: [
     ActionsMenu,
     Alert,
+    KindInspector,
+    KindLabel,
     ListingCollection,
     ListingFacts,
-    ListingInspector,
-    ListingLabel,
     ListingPictures,
     ListingStory,
-    ListingTitlePipe,
     LoadFailure,
     LoadingState,
     PageLayout,
@@ -62,6 +59,7 @@ import { DetailsStore } from '@marketplace/listing/details/data-access';
   `,
 })
 export class ListingPreviewPage {
+  protected readonly listingKind = LISTING_KIND;
   private readonly store = inject(DetailsStore);
 
   protected readonly saving = new Attempt();
@@ -93,7 +91,7 @@ export class ListingPreviewPage {
         ? this.listing.value()
         : undefined;
       return {
-        title: listing ? listingTitle(listing) : 'Listing preview',
+        title: listing ? LISTING_KIND.titleOf(listing) : 'Listing preview',
         description: listing?.description,
         image: listing?.pictures[0]?.src,
       };

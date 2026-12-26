@@ -1,39 +1,32 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AudienceRulesStore } from '@marketplace/studio/audience-rules/data-access';
+import { USER_VIEWS } from '@marketplace/entities/user/ui';
 
-/**
- * Groups of people.
- * Only for people with `studio.audience-rules.view`.
- */
-export const routes: Routes = [
+/** Groups of people. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [permissionGuard('studio.audience-rules.view')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Audience rules',
-        resolve: { page: pageLayout('studio/audience-rules/audience-rules') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/studio/audience-rules/feature-audience-rules'
-            )
-          ).AudienceRulesPage,
-      },
-      {
-        path: 'audience-rule/:id',
-        title: 'Audience rule',
-        resolve: { page: pageLayout('studio/audience-rules/audience-rule') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/studio/audience-rules/feature-audience-rule'
-            )
-          ).AudienceRulePage,
-      },
-    ],
+    domain: 'studio/audience-rules',
+    access: 'permission',
+    isAlwaysOn: true,
+    store: AudienceRulesStore,
+    views: USER_VIEWS,
   },
-];
+  [
+    {
+      page: 'own-list',
+      name: 'audience-rules',
+      title: 'Audience rules',
+      intro: 'Groups you can show something else to.',
+      columns: [
+        { name: 'group', label: 'Group', type: 'text' },
+        { name: 'who', label: 'Who', type: 'text' },
+        { name: 'people', label: 'People', type: 'number' },
+      ],
+    },
+    {
+      page: 'detail',
+      name: 'audience-rule',
+      title: 'Audience rule',
+    },
+  ],
+);

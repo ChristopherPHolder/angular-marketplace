@@ -1,17 +1,15 @@
-<div class="highlight">
-  <dl class="sum">
-    @for (line of invoice().lines; track $index) {
-      <dt>{{ line.quantity }} × {{ line.text }}</dt>
-      <dd>{{ line.price | money }}</dd>
-    }
-    <dt class="total">{{ 'Total' | text }}</dt>
-    <dd class="total">{{ invoice().total | money }}</dd>
-  </dl>
-  <span class="line muted">
-    @if (invoice().paidAt) {
-      {{ 'Paid on {day}' | text: { day: (invoice().paidAt | date) } }}
-    } @else {
-      {{ 'Due on {day}' | text: { day: (invoice().dueAt | date) } }}
-    }
-  </span>
-</div>
+<dl class="sum">
+  @for (line of invoice().lines; track $index) {
+    <dt>{{ line.quantity }} × {{ line.text }}</dt>
+    <dd>{{ line.price | money }}</dd>
+  }
+  <dt class="total">{{ 'Total' | text }}</dt>
+  <dd class="total">{{ invoice().total | money }}</dd>
+</dl>
+<span class="line muted">
+  @if (invoice().paidAt) {
+    {{ 'Paid on {day}' | text: { day: (invoice().paidAt | date) } }}
+  } @else {
+    {{ 'Due on {day}' | text: { day: (invoice().dueAt | date) } }}
+  }
+</span>

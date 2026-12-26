@@ -4,20 +4,11 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Card, CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
 import { Guide } from '@marketplace/entities/guide/model';
-import { GuideTitlePipe } from '@marketplace/entities/guide/ui';
 
 /** The front of a magazine: the first guide large, the others beside each other below. */
 @Component({
   selector: 'discovery-related-guides-magazine',
-  imports: [
-    Card,
-    CardLink,
-    DatePipe,
-    GuideTitlePipe,
-    Image,
-    MarketLink,
-    TextPipe,
-  ],
+  imports: [Card, CardLink, DatePipe, Image, MarketLink, TextPipe],
   template: `<ul [attr.aria-label]="label()">
     @for (guide of guides(); track guide.id) {
       <li>
@@ -34,7 +25,7 @@ import { GuideTitlePipe } from '@marketplace/entities/guide/ui';
               <a
                 dsCardLink
                 [coreMarketLink]="'discovery/guides/guide/' + guide.id"
-                >{{ guide | guideTitle }}</a
+                >{{ guide.title }}</a
               >
             </h3>
             <p class="facts">

@@ -5,17 +5,17 @@ import {
   withComponentInputBinding,
 } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { screen } from '@testing-library/dom';
-import { userEvent } from '@testing-library/user-event';
 import {
   CategoriesSeed,
   provideCategoriesFakes,
 } from '@marketplace/discovery/categories/testing';
-import { categoryTitle } from '@marketplace/entities/category/model';
+import { CATEGORY_KIND } from '@marketplace/entities/category/model';
 import {
   CategoryRepositoryFake,
   categoryMother,
 } from '@marketplace/entities/category/testing';
+import { screen } from '@testing-library/dom';
+import { userEvent } from '@testing-library/user-event';
 import { CategoryIndexPage } from '../category-index-page/category-index-page';
 
 describe(CategoryIndexPage, () => {
@@ -27,7 +27,7 @@ describe(CategoryIndexPage, () => {
       await screen.findByRole('heading', { level: 1, name: 'All categories' }),
     ).toBeInstanceOf(HTMLElement);
     expect(
-      (await screen.findAllByText(categoryTitle(categories[0]))).length,
+      (await screen.findAllByText(CATEGORY_KIND.titleOf(categories[0]))).length,
     ).toBeGreaterThan(0);
   });
 
@@ -67,7 +67,7 @@ describe(CategoryIndexPage, () => {
     await userEvent.click(again);
 
     expect(
-      (await screen.findAllByText(categoryTitle(categories[0]))).length,
+      (await screen.findAllByText(CATEGORY_KIND.titleOf(categories[0]))).length,
     ).toBeGreaterThan(0);
   });
 

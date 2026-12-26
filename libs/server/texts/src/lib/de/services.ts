@@ -33,6 +33,8 @@ export const services: Words = {
   'A visit or a video call': 'Ein Besuch oder ein Videoanruf',
   'A week': 'Eine Woche',
   'A weekend': 'Ein Wochenende',
+  'All-round cover': 'Rundum-Schutz',
+  'Basics cover': 'Grundschutz',
   'For a year': 'Für ein Jahr',
   'About what does it cost?': 'Was kostet es ungefähr?',
   'Accidents that were your own fault': 'Selbst verschuldete Unfälle',
@@ -46,7 +48,6 @@ export const services: Words = {
     'Danach bliebe fast nichts übrig. Eine Bank sagt wahrscheinlich nein.',
   'All my services': 'Alle meine Services',
   'All-round': 'Rundum',
-  'All-round cover': 'Rundum-Schutz',
   'Also for people who work for themselves': 'Auch für Selbstständige',
   'An example with made-up banks, not an offer.':
     'Ein Beispiel mit erfundenen Banken, kein Angebot.',
@@ -74,7 +75,6 @@ export const services: Words = {
   'Ask the bank for this': 'Bei der Bank anfragen',
   'Back to the listing': 'Zurück zum Angebot',
   Basics: 'Basis',
-  'Basics cover': 'Grundschutz',
   'Before the driver comes': 'Bevor der Fahrer kommt',
   'Before we send it': 'Bevor wir es abschicken',
   'Before you pay for something large': 'Bevor Sie etwas Großes bezahlen',
@@ -226,7 +226,6 @@ export const services: Words = {
   'Let us do it': 'Überlass es uns',
   'Little now, a lot at the end': 'Jetzt wenig, am Ende viel',
   'Loading and unloading': 'Auf- und Abladen',
-  'Loan over {months} months': 'Kredit über {months} Monate',
   'Look at it together when it goes and when it comes back, and both of you know where you stand.':
     'Seht es euch gemeinsam an, wenn es geht und wenn es zurückkommt. Dann wisst ihr beide, woran ihr seid.',
   'Marked at the start': 'Am Anfang vermerkt',
@@ -330,7 +329,6 @@ export const services: Words = {
   'See what each cover includes, and what it costs':
     'Sieh, was jeder Schutz enthält und was er kostet',
   'See what is covered': 'Ansehen, was versichert ist',
-  'See what you asked for': 'Ihre Anfrage ansehen',
   'See when it comes': 'Ansehen, wann es kommt',
   'Sell it here': 'Hier verkaufen',
   'Send it to the bank': 'An die Bank schicken',
@@ -375,8 +373,6 @@ export const services: Words = {
   'That day hasn’t come yet': 'Dieser Tag kommt erst noch',
   'The address it goes to': 'Die Zieladresse',
   'The bank has an answer for you.': 'Die Bank hat eine Antwort für Sie.',
-  'The bank has it. You hear from them within two days.':
-    'Die Bank hat Ihren Antrag. Sie hören innerhalb von zwei Tagen von ihr.',
   'The bank looks at your last three payslips before it pays.':
     'Die Bank sieht sich vor der Auszahlung Ihre letzten drei Gehaltsabrechnungen an.',
   'The bank may check what I wrote': 'Die Bank darf meine Angaben prüfen',
@@ -506,7 +502,6 @@ export const services: Words = {
   'What it costs': 'Was es kostet',
   'What it costs a month, who lends the money, and every payment until it is yours.':
     'Was es im Monat kostet, wer das Geld leiht und jede Rate, bis es Ihnen gehört.',
-  'What it costs on top': 'Was es zusätzlich kostet',
   'What it costs to borrow it': 'Was das Leihen kostet',
   'What it costs, what is covered, and who pays when something happens.':
     'Was es kostet, was versichert ist und wer zahlt, wenn etwas passiert.',
@@ -604,7 +599,6 @@ export const services: Words = {
   'You pay yourself each time': 'Davon zahlen Sie jedes Mal selbst',
   'You pick it up': 'Sie holen es ab',
   'You probably get': 'Sie bekommen wahrscheinlich',
-  'You said no to this one.': 'Dieses Angebot haben Sie abgelehnt.',
   'You said yes. {provider} takes it from here.':
     'Sie haben angenommen. {provider} macht jetzt weiter.',
   'Your address': 'Ihre Adresse',
@@ -632,8 +626,6 @@ export const services: Words = {
   '{provider} has your question. The answer appears here.':
     '{provider} hat Ihre Anfrage. Die Antwort erscheint hier.',
   '{total} a year': '{total} im Jahr',
-  '{total} now, paid back in {months} payments of {monthly}. That is {extra} on top.':
-    '{total} jetzt, zurückgezahlt in {months} Raten von {monthly}. Das sind {extra} zusätzlich.',
   'Affordable price': 'Erschwinglicher Preis',
   'Borrowing for money.': 'Geld leihen.',
   'Covering what somebody buys.': 'Absichern, was jemand kauft.',

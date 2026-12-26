@@ -20,9 +20,6 @@ env:
   # Four libraries at once is enough for four cores.
   VITEST_MAX_WORKERS: 1
 
-# Checks the app as we build it now, with Vite. The setup from before and how long
-# both take are for benchmarks.yml, which only starts by hand. Every job starts with
-# an empty cache on purpose: the demo shows what the tools take.
 jobs:
   check:
     name: ${{ matrix.name }}
@@ -58,6 +55,8 @@ jobs:
           - name: Plan and code agree
             run: npm run libraries
             then: git diff --exit-code
+          - name: Effect's own rules
+            run: npm run effect
     steps:
       # The build had up to 12.7 GB of the 16 GB, so this is room to grow.
       - name: More swap

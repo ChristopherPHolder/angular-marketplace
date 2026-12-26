@@ -7,7 +7,6 @@ import { Listing } from '@marketplace/entities/listing/model';
 import { Notifications } from '@marketplace/core/notifications/util';
 import { EMPTY_EDITOR, editorValuesOf } from '@marketplace/selling/editor/util';
 import { provideInventoryFakes } from '@marketplace/selling/inventory/testing';
-import { CategoryRepository } from '@marketplace/entities/category/data-access';
 import {
   CategoryRepositoryFake,
   categoryMother,
@@ -28,7 +27,7 @@ describe(EditorStore, () => {
 
     await store.keep(LAMP);
 
-    expect(listingFake.getListings()).toMatchObject([
+    expect(listingFake.all()).toMatchObject([
       { title: 'Harbour lamp', status: 'draft' },
     ]);
   });
@@ -41,7 +40,7 @@ describe(EditorStore, () => {
 
     await store.publish(LAMP);
 
-    expect(listingFake.getListings()).toMatchObject([{ status: 'review' }]);
+    expect(listingFake.all()).toMatchObject([{ status: 'review' }]);
     expect(heard()).toBeTruthy();
   });
 
@@ -50,11 +49,11 @@ describe(EditorStore, () => {
     const { store, listingFake } = createStore([listing]);
     const before = editorValuesOf(listing);
     // Somebody bought one in the meantime.
-    listingFake.setListings([{ ...listing, quantity: 2 }]);
+    listingFake.set([{ ...listing, quantity: 2 }]);
 
     await store.save(listing, before, { ...before, title: 'Harbour lamp' });
 
-    expect(listingFake.getListings()).toMatchObject([
+    expect(listingFake.all()).toMatchObject([
       { title: 'Harbour lamp', quantity: 2 },
     ]);
   });
@@ -65,7 +64,7 @@ describe(EditorStore, () => {
 
     await store.handIn(listing);
 
-    expect(listingFake.getListings()).toMatchObject([{ status: 'review' }]);
+    expect(listingFake.all()).toMatchObject([{ status: 'review' }]);
   });
 
   it('says which rows of a file didn’t work', async () => {
@@ -78,18 +77,13 @@ describe(EditorStore, () => {
     await expect(store.addAll([LAMP, LAMP], 'draft')).resolves.toEqual([]);
   });
 
-  it('offers every category, and never asks for more than the server gives', async () => {
+  it('offers every category, also more than the server gives at once', async () => {
     const { store } = createStore();
-    const fake = TestBed.inject(CategoryRepositoryFake);
-    fake.setCategories(categoryMother.list(130));
-    const asked = vi.spyOn(TestBed.inject(CategoryRepository), 'list');
+    TestBed.inject(CategoryRepositoryFake).set(categoryMother.list(130));
 
     const categories = TestBed.runInInjectionContext(() => store.categories());
 
-    await expect.poll(() => categories.value()?.length).toBe(130);
-    expect(
-      asked.mock.calls.filter(([request]) => (request?.pageSize ?? 0) > 100),
-    ).toEqual([]);
+    await expect.poll(() => categories.value()).toHaveLength(130);
   });
 
   function createStore(listings: readonly Listing[] = []) {

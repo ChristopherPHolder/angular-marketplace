@@ -1,7 +1,7 @@
 /** What a market can choose about this widget. */
 export interface ListingCarouselOptions {
   readonly title: string;
-  readonly show: 'newest' | 'most-wanted' | 'cheapest';
+  readonly show: 'newest' | 'most-wanted' | 'cheapest' | 'ending-soon';
   readonly category: string;
   readonly count: number;
   readonly link: string;

@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readTurnaroundTimeOptions } from './turnaround-time-options';
 
 /** What the studio asks about “Turnaround time”. */
-export const turnaroundtimeSettings = widgetSettings(
+export const turnaroundTimeSettings = widgetSettings(
   readTurnaroundTimeOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

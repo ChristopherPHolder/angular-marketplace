@@ -1,26 +1,22 @@
+import type { DataSource } from '@marketplace/core/sources/util';
 import type { MarketConfiguration } from '@marketplace/core/configuration/util';
-
+import {
+  COMMENT_KIND,
+  Comment,
+  CommentDraft,
+  commentProblem,
+} from '@marketplace/entities/comment/model';
 import {
   DemoConnection,
   demoSource,
 } from '@marketplace/sources/demo/connection';
-import type { CommentSource } from '@marketplace/entities/comment/contract';
-import {
-  Comment,
-  CommentDraft,
-  canCommentBecome,
-  commentTitle,
-  selectComments,
-  commentProblem,
-} from '@marketplace/entities/comment/model';
-
 import { CommentRecord, makeComments } from './make-comments';
 
 /** Comments that live in memory. What people change stays until the server stops. */
 export function createDemoCommentSource(
   market: MarketConfiguration,
   connection: DemoConnection,
-): CommentSource {
+): DataSource<Comment, CommentDraft> {
   const demo = connection.market(market);
 
   const settle = (item: CommentRecord): Comment => ({
@@ -28,23 +24,18 @@ export function createDemoCommentSource(
     authorName: demo.nameOf('user', item.authorId),
     guideName: demo.nameOf('guide', item.guideId),
   });
-  const table = demo.table<Comment>('comment', commentTitle, (start, chance) =>
-    makeComments(start, chance).map(settle),
-  );
+  const table = demo.tableOf(COMMENT_KIND, makeComments, settle);
 
   return demoSource<Comment, CommentDraft, CommentRecord>({
-    label: 'comment',
+    kind: COMMENT_KIND,
     table,
-    select: selectComments,
-    begin: (draft, id) => ({
+    begin: (draft, id, now) => ({
       status: 'published',
-      writtenAt: demo.at(0),
+      writtenAt: now,
       ...draft,
       id,
     }),
     settle,
-
-    canBecome: canCommentBecome,
-    problem: (after) => commentProblem(after),
+    problem: commentProblem,
   });
 }

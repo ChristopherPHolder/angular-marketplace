@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readInYourRoomOptions } from './in-your-room-options';
 
 /** What the studio asks about “In your room”. */
-export const inyourroomSettings = widgetSettings(readInYourRoomOptions, [
+export const inYourRoomSettings = widgetSettings(readInYourRoomOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

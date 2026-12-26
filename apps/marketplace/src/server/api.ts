@@ -1,210 +1,130 @@
-import { FastifyPluginAsync } from 'fastify';
-import { AuthenticationSource } from '@marketplace/core/authentication/contract';
+import { Effect, Layer } from 'effect';
 import {
-  ChangeListeners,
-  LateSales,
-  announceChanges,
+  entityRoutes,
+  followUpAndTell,
+  historyRoutes,
+  lateSales,
 } from '@marketplace/server/entities';
-import { HttpError, sendError, sendMissing } from '@marketplace/server/http';
+import { unknownAddresses } from '@marketplace/server/http';
 import {
   LiveHub,
-  liveRoutes,
+  liveUpdates,
   remindAboutSale,
-  tellEverybody,
-  tellPeople,
-  tellPerson,
 } from '@marketplace/server/live';
-import {
-  MadeUpPeople,
-  noticeWhoLooks,
-} from '@marketplace/server/made-up-people';
+import { madeUpPeople } from '@marketplace/server/made-up-people';
 import { mapRoutes } from '@marketplace/server/maps';
-import { MarketDefinition } from '@marketplace/server/markets';
-import { NewMarket, marketListRoutes } from '@marketplace/server/publishing';
-import { marketRoutes } from './markets/market-routes';
-import { expandModules } from '@marketplace/server/domains';
+import { MediaStore, mediaRoutes } from '@marketplace/server/media';
 import {
-  OpenMarket,
-  SourcesFor,
-  knowMarkets,
-  openMarket,
+  InMarket,
+  ChangeChecks,
+  EntityChanges,
+  onEntityChanges,
 } from '@marketplace/server/open-market';
 import {
-  MediaStore,
-  fileRoutes,
-  uploadRoutes,
-} from '@marketplace/server/media';
-import { PersonalBook } from '@marketplace/server/personalisation';
-import type { Subjects } from '@marketplace/core/configuration/util';
-import { reportRoutes } from '@marketplace/server/reports';
-import { RequestStore } from '@marketplace/server/requests';
-import { sessionRoutes } from '@marketplace/server/sign-in';
-import { Storage, memoryStorage } from '@marketplace/toolkit/storage';
+  FirstOf,
+  PersonalBook,
+  groupPrices,
+  personalRoutes,
+} from '@marketplace/server/personalisation';
+import { InAreaMarket } from '@marketplace/server/plugins';
 import {
-  SessionStore,
-  SessionStoreOptions,
-  knowVisitors,
-} from '@marketplace/server/session';
+  configurationRoutes,
+  marketListRoutes,
+  versionRoutes,
+} from '@marketplace/server/publishing';
+import { reportRoutes } from '@marketplace/server/reports';
+import { RequestStore, requestRoutes } from '@marketplace/server/requests';
+import { SearchIndexes, searchRoutes } from '@marketplace/server/search';
+import { FromVisitor } from '@marketplace/server/session';
+import { settingsRoutes } from '@marketplace/server/settings';
+import { sessionRoutes } from '@marketplace/server/sign-in';
 import { TrackedEvents, trackingRoutes } from '@marketplace/server/tracking';
+import { DemoPerson, demoPeopleRoute } from './demo-people';
+import { areaServices } from './markets/area-markets';
+import { areaPlugins } from './registry/area-plugins';
 
 export interface ApiOptions {
-  readonly markets: readonly MarketDefinition[];
-  readonly sourcesFor: SourcesFor;
   /** Who a demo can be tried as. Nobody, where real people sign in. */
   readonly demoPeople?: readonly DemoPerson[];
   /** Others bid, buy and answer while somebody looks. Never where people do that themselves. */
   readonly isLively?: boolean;
   /** Markets with real people in them. Nobody made up does anything there. */
   readonly hasRealPeople?: (market: string) => boolean;
-  /** Keeps what people did. In memory unless somebody says otherwise. */
-  readonly storage?: Storage;
-  readonly sessions?: Pick<SessionStoreOptions, 'length' | 'idle'>;
-  /** What people of a market have saved from the start, by their id. */
-  readonly personalOf?: (
-    market: string,
-  ) => ReadonlyMap<string, Subjects> | undefined;
-  /** Gets every market, also those that open later. */
-  readonly onOpen?: (markets: ReadonlyMap<string, OpenMarket>) => void;
+  /** What people of a market have saved from the start. */
+  readonly personalOf?: FirstOf;
 }
 
-export interface DemoPerson {
-  readonly id: string;
-  readonly name: string;
-  readonly email: string;
-  readonly password: string;
-  readonly role: string;
-}
+/** The same for every market. */
+const sharedRoutes = Layer.mergeAll(
+  sessionRoutes,
+  liveUpdates,
+  marketListRoutes,
+  mapRoutes,
+  reportRoutes,
+  Layer.provide(trackingRoutes, TrackedEvents.layer),
+  Layer.provide(mediaRoutes, MediaStore.layer()),
+);
 
-/** Whatever else a source knows about them stays here. */
-const demoPerson = {
-  type: 'object',
-  properties: Object.fromEntries(
-    ['name', 'email', 'password', 'role'].map((name) => [
-      name,
-      { type: 'string' },
-    ]),
+/** Everything under `/markets/:market`. */
+const marketRoutes = (personalOf?: FirstOf) =>
+  Layer.mergeAll(
+    configurationRoutes,
+    versionRoutes,
+    settingsRoutes,
+    historyRoutes,
+    entityRoutes,
+    Layer.provide(requestRoutes, RequestStore.layer),
+    Layer.provide(searchRoutes, SearchIndexes.layer),
+    Layer.provide(
+      Layer.mergeAll(personalRoutes, groupPrices),
+      PersonalBook.layerOf(personalOf),
+    ),
+  );
+
+const areaRoutes = areaPlugins
+  .reduce<
+    Layer.Layer<never, never, AreaNeeds>
+  >((all, { layer }) => Layer.merge(all, layer), Layer.empty)
+  .pipe(Layer.provide(InAreaMarket.layer), Layer.provide(areaServices));
+
+type AreaNeeds = Layer.Services<(typeof areaPlugins)[number]['layer']>;
+
+const remindersOfLateSales = Layer.unwrap(
+  Effect.map(LiveHub, (hub) =>
+    lateSales({
+      remind: (market, order) =>
+        Effect.provideService(remindAboutSale(market, order), LiveHub, hub),
+    }),
   ),
-} as const;
+);
 
 /** The backend for this one frontend: everything under `/api`. */
-export const api: FastifyPluginAsync<ApiOptions> = async (
-  app,
-  {
-    markets,
-    sourcesFor,
-    demoPeople = [],
-    isLively = false,
-    hasRealPeople,
-    storage = memoryStorage(),
-    sessions: sessionLimits,
-    personalOf,
-    onOpen,
-  },
-) => {
-  const start = (one: MarketDefinition) =>
-    openMarket(one, { sourcesFor, expandModules, log: app.log, storage });
-  const open = new Map(
-    markets.map((one) => [one.configuration.market, start(one)]),
+export const api = ({
+  demoPeople = [],
+  isLively = false,
+  hasRealPeople,
+  personalOf,
+}: ApiOptions) =>
+  Layer.mergeAll(
+    sharedRoutes,
+    demoPeopleRoute(demoPeople),
+    marketRoutes(personalOf),
+    areaRoutes,
+    unknownAddresses,
+    onEntityChanges(followUpAndTell),
+    remindersOfLateSales,
+    isLively
+      ? madeUpPeople({
+          played: demoPeople.map(({ id }) => id),
+          staysOutOf: hasRealPeople,
+        })
+      : Layer.empty,
+  ).pipe(
+    Layer.provideMerge(LiveHub.layer),
+    Layer.provide([
+      FromVisitor.layer,
+      InMarket.layer,
+      EntityChanges.layer,
+      ChangeChecks.layer,
+    ]),
   );
-  onOpen?.(open);
-  const sessions = new SessionStore(Date.now, {
-    ...sessionLimits,
-    saved: storage.records('sessions'),
-  });
-  const hub = new LiveHub();
-  const media = new MediaStore(undefined, undefined, storage.records('media'));
-
-  await knowVisitors(app, sessions);
-  app.setErrorHandler(sendError);
-  app.setNotFoundHandler(sendMissing);
-  // Only the beacon talks in plain text.
-  app.removeContentTypeParser('text/plain');
-
-  knowMarkets(app, open);
-
-  await app.register(sessionRoutes, {
-    prefix: '/session',
-    sessions,
-    storage,
-    authentication: (name) => {
-      const market = open.get(name ?? '') ?? [...open.values()][0];
-      const source =
-        market?.data.service<AuthenticationSource>('authentication');
-      if (!source) throw new HttpError(503, 'Nobody can sign in right now');
-      return source;
-    },
-    onEnd: (id) => hub.closeSession(id),
-  });
-  await app.register(liveRoutes, { prefix: '/events', hub });
-  await app.register(trackingRoutes, {
-    prefix: '/tracking',
-    events: new TrackedEvents(),
-  });
-  await app.register(fileRoutes, { prefix: '/media/files', store: media });
-  await app.register(uploadRoutes, { prefix: '/media/uploads', store: media });
-  await app.register(mapRoutes, { prefix: '/maps' });
-  await app.register(reportRoutes, { prefix: '/reports' });
-
-  await app.register(marketListRoutes, {
-    markets: open,
-    start,
-    saved: storage.records<NewMarket>('markets'),
-  });
-  app.get(
-    '/demo-people',
-    { schema: { response: { 200: { type: 'array', items: demoPerson } } } },
-    async (_request, reply) => {
-      reply.header('Cache-Control', 'public, max-age=60');
-      return demoPeople;
-    },
-  );
-  const listeners = new ChangeListeners((error, what) =>
-    app.log.error(error, what),
-  );
-  const onChange = announceChanges({
-    tell: async (change) => {
-      listeners.tell(change);
-      await Promise.all([tellPeople(hub, change), tellEverybody(hub, change)]);
-    },
-    log: app.log,
-  });
-  if (isLively) {
-    const others = new MadeUpPeople({
-      markets: open,
-      hub,
-      onChange,
-      report: (error, what) => app.log.error(error, what),
-      played: demoPeople.map(({ id }) => id),
-      staysOutOf: hasRealPeople,
-    });
-    listeners.add((change) => others.hear(change));
-    noticeWhoLooks(app, others);
-    const stopOthers = others.start();
-    app.addHook('onClose', async () => stopOthers());
-  }
-  const lateSales = new LateSales({
-    markets: open,
-    onChange,
-    remind: (market, order) => remindAboutSale(hub, market, order),
-    report: (error, what) => app.log.error(error, what),
-  });
-  const stop = lateSales.start();
-  app.addHook('onClose', async () => stop());
-  await app.register(marketRoutes, {
-    prefix: '/markets/:market',
-    markets: open,
-    requests: new RequestStore(undefined, storage.records('requests')),
-    book: new PersonalBook(storage, personalOf),
-    onChange,
-    listeners,
-    tell: (personId, notification, market) =>
-      tellPerson(hub, personId, notification, market),
-    signOut(personId, sellerId, market) {
-      const { market: name } = market.configuration;
-      for (const { id } of sessions.whereWorkingFor(personId, sellerId, name)) {
-        sessions.close(id);
-        hub.closeSession(id);
-      }
-    },
-  });
-};

@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readStoryStripOptions } from './story-strip-options';
 
 /** What the studio asks about “Story strip”. */
-export const storystripSettings = widgetSettings(readStoryStripOptions, [
+export const storyStripSettings = widgetSettings(readStoryStripOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'count', label: 'How many at most', type: 'number', min: 1, max: 24 },
   {

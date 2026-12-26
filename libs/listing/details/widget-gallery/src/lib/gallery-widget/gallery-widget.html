@@ -1,12 +1,13 @@
-@if (!listingId) {
-  <ds-empty-state [heading]="'Open a listing to see this' | text" [level]="3" />
-} @else if (listing.hasValue()) {
-  @if (!listing.value().pictures.length) {
-    <ds-empty-state
-      [heading]="'There are no pictures yet' | text"
-      [level]="3"
-    />
-  } @else {
+<core-widget-frame
+  [of]="listing"
+  [isMissing]="!listingId"
+  [isEmpty]="listing.hasValue() && !listing.value().pictures.length"
+  empty="There are no pictures yet"
+  [whenEmpty]="options.whenEmpty"
+  failure="We couldn’t load this listing"
+  like="picture"
+>
+  <ng-template>
     @switch (design) {
       @case ('grid') {
         @defer (on immediate; hydrate on viewport) {
@@ -32,7 +33,7 @@
         @defer (on immediate; hydrate on viewport) {
           <listing-gallery-one-by-one
             [options]="options"
-            [listing]="listing.value()"
+            [listing]="listing.value()!"
             [pictures]="pictures()"
             (opened)="open($event)"
           />
@@ -44,7 +45,7 @@
         @defer (on immediate; hydrate on viewport) {
           <listing-gallery-scroller
             [options]="options"
-            [listing]="listing.value()"
+            [listing]="listing.value()!"
             [pictures]="pictures()"
             (opened)="open($event)"
           />
@@ -60,15 +61,16 @@
         ) {
           <listing-gallery-thumbnails-beside
             [options]="options"
-            [listing]="listing.value()"
+            [listing]="listing.value()!"
             [pictures]="pictures()"
             (opened)="open($event)"
           />
         } @placeholder {
           <listing-gallery-first
             [picture]="pictures()[0]"
+            [several]="pictures().length > 1"
             [ratio]="options.ratio"
-            [listingId]="listing.value().id"
+            [listingId]="listing.value()!.id"
           />
         }
       }
@@ -82,12 +84,5 @@
       [previousLabel]="'Previous picture' | text"
       [nextLabel]="'Next picture' | text"
     />
-  }
-} @else if (listing.error()) {
-  <core-error-message
-    message="We couldn’t load this listing"
-    (retry)="listing.reload()"
-  />
-} @else {
-  <ds-loading-state like="picture" [label]="'Loading' | text" />
-}
+  </ng-template>
+</core-widget-frame>

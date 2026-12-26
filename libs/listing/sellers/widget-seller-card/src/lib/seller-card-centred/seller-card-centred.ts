@@ -4,23 +4,19 @@ import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Avatar } from '@marketplace/design-system/avatar';
 import { Icon } from '@marketplace/design-system/icon';
 import { Seller } from '@marketplace/entities/seller/model';
-import { SellerTitlePipe } from '@marketplace/entities/seller/ui';
 
 /** For the top of their own page: a large round logo, the name, and since when they are here. */
 @Component({
   selector: 'listing-seller-card-centred',
-  imports: [Avatar, Icon, MarketLink, SellerTitlePipe, TextPipe, TimeSincePipe],
+  imports: [Avatar, Icon, MarketLink, TextPipe, TimeSincePipe],
   template: `<article [class.overlap]="overlap()">
-    <ds-avatar
-      [name]="seller() | sellerTitle"
-      [image]="seller().logo?.src ?? ''"
-    />
+    <ds-avatar [name]="seller().name" [image]="seller().logo?.src ?? ''" />
     @if (isTheirPage()) {
-      <h1>{{ seller() | sellerTitle }}</h1>
+      <h1>{{ seller().name }}</h1>
     } @else {
       <h2>
         <a [coreMarketLink]="'listing/sellers/' + seller().id">{{
-          seller() | sellerTitle
+          seller().name
         }}</a>
       </h2>
     }

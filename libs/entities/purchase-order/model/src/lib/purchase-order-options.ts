@@ -1,42 +1,62 @@
-/** One of a few answers. The label is in English, for the `text` pipe. */
-export interface PurchaseOrderOption<Value extends string = string> {
-  readonly value: Value;
-  readonly label: string;
-  /** The tone of its badge. */
-  readonly tone: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
-}
-
-export type PurchaseOrderStatus =
-  | 'draft'
-  | 'waiting'
-  | 'approved'
-  | 'ordered'
-  | 'partly-received'
-  | 'received'
-  | 'cancelled';
+import type { ChoiceIn, KindStatus } from '@marketplace/core/kinds/util';
 
 /** In the order things usually go. */
-export const PURCHASE_ORDER_STATUSES: readonly PurchaseOrderOption<PurchaseOrderStatus>[] =
-  [
-    { value: 'draft', label: 'Draft', tone: 'neutral' },
-    { value: 'waiting', label: 'To approve', tone: 'warning' },
-    { value: 'approved', label: 'Approved', tone: 'primary' },
-    { value: 'ordered', label: 'Ordered', tone: 'primary' },
-    { value: 'partly-received', label: 'Partly here', tone: 'warning' },
-    { value: 'received', label: 'Received', tone: 'success' },
-    { value: 'cancelled', label: 'Cancelled', tone: 'neutral' },
-  ];
+export const PURCHASE_ORDER_STATUSES = [
+  {
+    value: 'draft',
+    label: 'Draft',
+    tone: 'neutral',
+    next: ['waiting', 'cancelled'],
+    isOpen: true,
+    step: 'Back to draft',
+  },
+  {
+    value: 'waiting',
+    label: 'To approve',
+    tone: 'warning',
+    next: ['approved', 'draft', 'cancelled'],
+    isOpen: true,
+    step: 'Wait for an answer',
+  },
+  {
+    value: 'approved',
+    label: 'Approved',
+    tone: 'primary',
+    next: ['ordered', 'cancelled'],
+    isOpen: true,
+    step: 'Approve',
+  },
+  {
+    value: 'ordered',
+    label: 'Ordered',
+    tone: 'primary',
+    next: ['partly-received', 'received', 'cancelled'],
+    isOpen: true,
+    step: 'Mark as ordered',
+  },
+  {
+    value: 'partly-received',
+    label: 'Partly here',
+    tone: 'warning',
+    next: ['received'],
+    isOpen: true,
+    step: 'Partly received',
+  },
+  {
+    value: 'received',
+    label: 'Received',
+    tone: 'success',
+    next: [],
+    step: 'Mark as received',
+  },
+  {
+    value: 'cancelled',
+    label: 'Cancelled',
+    tone: 'neutral',
+    next: [],
+    step: 'Cancel',
+    isFinal: true,
+  },
+] as const satisfies readonly KindStatus[];
 
-/** How to show an answer: `purchaseOrderOption(PURCHASE_ORDER_STATUSES, purchaseOrder.status)`. */
-export function purchaseOrderOption<Value extends string>(
-  options: readonly PurchaseOrderOption<Value>[],
-  value: Value,
-): PurchaseOrderOption<Value> {
-  return (
-    options.find((option) => option.value === value) ?? {
-      value,
-      label: value,
-      tone: 'neutral',
-    }
-  );
-}
+export type PurchaseOrderStatus = ChoiceIn<typeof PURCHASE_ORDER_STATUSES>;

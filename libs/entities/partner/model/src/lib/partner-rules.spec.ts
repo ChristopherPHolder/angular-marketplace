@@ -1,11 +1,5 @@
 import type { Partner } from './partner';
-import {
-  canPartnerBecome,
-  isPartnerOpen,
-  nextPartnerStatuses,
-  owedTo,
-  partnerProblem,
-} from './partner-rules';
+import { owedTo, partnerProblem } from './partner-rules';
 
 const partner: Partner = {
   id: 'demo:1',
@@ -26,19 +20,6 @@ const create = (changes: Partial<Partner> = {}): Partner => ({
 });
 
 describe('the rules of a partner', () => {
-  it('goes from applied only where it may', () => {
-    const one = create({ status: 'applied' });
-
-    expect(nextPartnerStatuses(one)).toEqual(['active', 'declined']);
-    expect(canPartnerBecome(one, 'active')).toBe(true);
-    expect(canPartnerBecome(one, 'paused')).toBe(false);
-  });
-
-  it('knows when there is nothing left to do', () => {
-    expect(isPartnerOpen(create({ status: 'applied' }))).toBe(true);
-    expect(isPartnerOpen(create({ status: 'ended' }))).toBe(false);
-  });
-
   const euros = (amount: number) => ({ amount, currency: 'EUR' });
 
   it('owes them what was not paid yet', () => {

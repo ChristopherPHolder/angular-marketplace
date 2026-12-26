@@ -1,8 +1,8 @@
+import { ourWord } from '@marketplace/core/sources/util';
 import {
   Dispute,
   DisputeInput,
   fromOwnId,
-  ourWord,
   fromMinor,
   toMinor,
   fromAddress,

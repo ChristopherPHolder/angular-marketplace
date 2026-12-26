@@ -1,15 +1,16 @@
 import { randomUUID } from 'node:crypto';
+import { Clock, Context, Duration, Effect, Layer } from 'effect';
 import {
   Picture,
   UploadRequest,
   UploadTicket,
   checkFile,
 } from '@marketplace/core/media/util';
-import { HttpError } from '@marketplace/server/http';
-import { Records } from '@marketplace/toolkit/storage';
+import { Invalid, NotFound } from '@marketplace/server/http';
+import { KeptData } from '@marketplace/server/storage';
 import { ImageFacts, readImage } from './read-image';
 
-const TICKET_LENGTH = 10 * 60 * 1000;
+const TICKET_LENGTH = Duration.toMillis('10 minutes');
 
 interface Announced {
   readonly ownerId: string;
@@ -24,81 +25,118 @@ export interface StoredImage extends ImageFacts {
 /** A finished upload, with its file as base64. */
 export type SavedImage = ImageFacts & { readonly file: string };
 
-/** Uploaded images. The oldest go first when it is full. */
-export class MediaStore {
-  private readonly announced = new Map<string, Announced>();
-  private readonly images = new Map<string, StoredImage>();
-
-  constructor(
-    private readonly maxBytes = 200 * 1024 * 1024,
-    private readonly now: () => number = Date.now,
-    private readonly saved?: Records<SavedImage>,
-  ) {
-    for (const [id, image] of saved?.entries() ?? []) {
-      this.images.set(id, {
-        ...image,
-        file: Buffer.from(image.file, 'base64'),
-      });
-    }
-  }
-
-  /** @returns an address nobody can guess, for this one file */
-  prepare(ownerId: string, request: UploadRequest): UploadTicket {
-    const problem = checkFile(request);
-    if (problem) throw new HttpError(422, 'We only take images up to 20 MB');
-    this.forgetOldTickets();
-    const id = randomUUID();
-    const until = this.now() + TICKET_LENGTH;
-    this.announced.set(id, { ownerId, request, until });
-    return { id, url: `/api/media/files/${id}` };
-  }
-
-  receive(id: string, file: Buffer): void {
-    const ticket = this.announced.get(id);
-    if (!ticket || ticket.until <= this.now() || this.images.has(id)) {
-      throw new HttpError(404, 'Start the upload again');
-    }
-    const facts = readImage(file);
-    if (!facts || file.length > ticket.request.size) {
-      throw new HttpError(422, "This isn't an image we can use");
-    }
-    this.images.set(id, { ...facts, file });
-    this.makeRoom();
-  }
-
-  finish(ownerId: string, id: string): Picture {
-    const ticket = this.announced.get(id);
-    const image = this.images.get(id);
-    if (!image || ticket?.ownerId !== ownerId) {
-      throw new HttpError(404, 'Start the upload again');
-    }
-    this.announced.delete(id);
-    this.saved?.set(id, { ...image, file: image.file.toString('base64') });
-    const { width, height } = image;
-    return { src: `/api/media/files/${id}`, alt: '', width, height };
-  }
-
-  /** Only what was finished. */
-  find(id: string): StoredImage | undefined {
-    return this.announced.has(id) ? undefined : this.images.get(id);
-  }
-
-  private makeRoom(): void {
-    let total = 0;
-    // The newest first, so the oldest are the ones that don't fit.
-    for (const [id, { file }] of [...this.images].reverse()) {
-      total += file.length;
-      if (total <= this.maxBytes) continue;
-      this.images.delete(id);
-      this.saved?.delete(id);
-    }
-  }
-
-  private forgetOldTickets(): void {
-    for (const [id, { until }] of this.announced) {
-      if (until > this.now()) continue;
-      this.announced.delete(id);
-      this.images.delete(id);
-    }
-  }
+export interface MediaStoreOptions {
+  readonly maxBytes?: number;
 }
+
+/** Uploaded images. The oldest go first when it is full. */
+export class MediaStore extends Context.Service<
+  MediaStore,
+  {
+    /** @returns an address nobody can guess, for this one file */
+    readonly prepare: (
+      ownerId: string,
+      request: UploadRequest,
+    ) => Effect.Effect<UploadTicket, Invalid>;
+    readonly receive: (
+      id: string,
+      file: Buffer,
+    ) => Effect.Effect<void, NotFound | Invalid>;
+    readonly finish: (
+      ownerId: string,
+      id: string,
+    ) => Effect.Effect<Picture, NotFound>;
+    /** Only what was finished. */
+    readonly find: (id: string) => Effect.Effect<StoredImage | undefined>;
+  }
+>()('marketplace/server/media/MediaStore') {
+  static readonly layer = ({
+    maxBytes = 200 * 1024 * 1024,
+  }: MediaStoreOptions = {}) =>
+    Layer.effect(
+      MediaStore,
+      Effect.gen(function* () {
+        const saved = (yield* KeptData).records<SavedImage>('media');
+        const announced = new Map<string, Announced>();
+        const images = new Map<string, StoredImage>(
+          saved
+            .entries()
+            .map(([id, image]) => [
+              id,
+              { ...image, file: Buffer.from(image.file, 'base64') },
+            ]),
+        );
+
+        const makeRoom = () => {
+          let total = 0;
+          // The newest first, so the oldest are the ones that don't fit.
+          for (const [id, { file }] of [...images].reverse()) {
+            total += file.length;
+            if (total <= maxBytes) continue;
+            images.delete(id);
+            saved.delete(id);
+          }
+        };
+
+        const forgetOldTickets = (now: number) => {
+          for (const [id, { until }] of announced) {
+            if (until > now) continue;
+            announced.delete(id);
+            images.delete(id);
+          }
+        };
+
+        return MediaStore.of({
+          prepare: Effect.fn('MediaStore.prepare')(
+            function* (ownerId, request) {
+              if (checkFile(request)) {
+                return yield* new Invalid({
+                  message: 'We only take images up to 20 MB',
+                });
+              }
+              const now = yield* Clock.currentTimeMillis;
+              forgetOldTickets(now);
+              const id = randomUUID();
+              announced.set(id, {
+                ownerId,
+                request,
+                until: now + TICKET_LENGTH,
+              });
+              return { id, url: addressOf(id) };
+            },
+          ),
+          receive: Effect.fn('MediaStore.receive')(function* (id, file) {
+            const now = yield* Clock.currentTimeMillis;
+            const ticket = announced.get(id);
+            if (!ticket || ticket.until <= now || images.has(id)) {
+              return yield* startAgain();
+            }
+            const facts = readImage(file);
+            if (!facts || file.length > ticket.request.size) {
+              return yield* new Invalid({
+                message: "This isn't an image we can use",
+              });
+            }
+            images.set(id, { ...facts, file });
+            makeRoom();
+          }),
+          finish: Effect.fn('MediaStore.finish')(function* (ownerId, id) {
+            const image = images.get(id);
+            if (!image || announced.get(id)?.ownerId !== ownerId) {
+              return yield* startAgain();
+            }
+            announced.delete(id);
+            saved.set(id, { ...image, file: image.file.toString('base64') });
+            const { width, height } = image;
+            return { src: addressOf(id), alt: '', width, height };
+          }),
+          find: (id) =>
+            Effect.sync(() => (announced.has(id) ? undefined : images.get(id))),
+        });
+      }),
+    );
+}
+
+const addressOf = (id: string) => `/api/media/files/${id}`;
+
+const startAgain = () => new NotFound({ message: 'Start the upload again' });

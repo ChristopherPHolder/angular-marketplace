@@ -13,7 +13,7 @@ import { Icon } from '@marketplace/design-system/icon';
 import { Listing } from '@marketplace/entities/listing/model';
 
 const BUTTONS = [
-  { name: 'compare.add', label: 'Compare', icon: 'repeat' },
+  { name: 'compare.toggle', label: 'Compare', icon: 'repeat' },
   { name: 'saved.toggle', label: 'Save it for later', icon: 'heart' },
 ] as const;
 
@@ -41,11 +41,16 @@ const BUTTONS = [
         dsButton
         iconOnly
         variant="secondary"
+        [attr.aria-pressed]="isOn(button.name)"
         [title]="button.label | text"
         [attr.aria-label]="(button.label | text) + ': ' + listing().title"
         (click)="run(button.name)"
       >
-        <ds-icon [name]="button.icon" [size]="18" />
+        <ds-icon
+          [name]="button.icon"
+          [filled]="isOn(button.name)"
+          [size]="18"
+        />
       </button>
     }`,
   styles: `
@@ -73,7 +78,15 @@ export class ListingButtons {
     BUTTONS.filter(({ name }) => this.actions.isAvailable(name)),
   );
 
+  protected isOn(name: string): boolean {
+    return this.actions.isOn(this.asked(name));
+  }
+
   protected run(name: string): void {
-    void this.actions.run({ name, params: { listingId: this.listing().id } });
+    void this.actions.run(this.asked(name));
+  }
+
+  private asked(name: string) {
+    return { name, params: { listingId: this.listing().id } };
   }
 }

@@ -3,7 +3,7 @@ import { listingMother } from '@marketplace/entities/listing/testing';
 import { orderMother } from '@marketplace/entities/order/testing';
 import { MyContract } from '@marketplace/purchase/contracts/util';
 import { createPluginServer } from '@marketplace/server/testing';
-import { contractRoutes } from './contract-routes';
+import { purchaseServer } from '../purchase-server';
 
 const bike = listingMother.build({
   id: 'demo:bike',
@@ -114,7 +114,7 @@ describe('contracts', () => {
 });
 
 async function createServer(about = order) {
-  const server = await createPluginServer(contractRoutes, {
+  const server = await createPluginServer(purchaseServer, {
     items: {
       order: [about],
       listing: [bike],

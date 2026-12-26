@@ -1,82 +1,124 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { AlertsOnDataStore } from '@marketplace/reporting/alerts-on-data/data-access';
+import { METRIC_VIEWS } from '@marketplace/entities/metric/ui';
 
-/**
- * Warnings when a figure moves.
- * Only for people with `reporting.alerts-on-data.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Warnings when a figure moves. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('reporting/alerts-on-data'),
-      permissionGuard('reporting.alerts-on-data.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Data alerts',
-        resolve: { page: pageLayout('reporting/alerts-on-data/data-alerts') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/alerts-on-data/feature-data-alerts'
-            )
-          ).DataAlertsPage,
-      },
-      {
-        path: 'data-alert/:id',
-        title: 'Data alert',
-        resolve: { page: pageLayout('reporting/alerts-on-data/data-alert') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/alerts-on-data/feature-data-alert'
-            )
-          ).DataAlertPage,
-      },
-      {
-        path: 'watch-a-figure',
-        title: 'Watch a figure',
-        resolve: {
-          page: pageLayout('reporting/alerts-on-data/watch-a-figure'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/alerts-on-data/feature-watch-a-figure'
-            )
-          ).WatchAFigurePage,
-      },
-      {
-        path: 'alert-activity',
-        title: 'Alert activity',
-        resolve: {
-          page: pageLayout('reporting/alerts-on-data/alert-activity'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/alerts-on-data/feature-alert-activity'
-            )
-          ).AlertActivityPage,
-      },
-      {
-        path: 'tune-a-threshold',
-        title: 'Tune a threshold',
-        resolve: {
-          page: pageLayout('reporting/alerts-on-data/tune-a-threshold'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/reporting/alerts-on-data/feature-tune-a-threshold'
-            )
-          ).TuneAThresholdPage,
-      },
-    ],
+    domain: 'reporting/alerts-on-data',
+    access: 'permission',
+    store: AlertsOnDataStore,
+    views: METRIC_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'data-alerts',
+      title: 'Data alerts',
+      intro: 'Figures that are watched.',
+    },
+    {
+      page: 'detail',
+      name: 'data-alert',
+      title: 'Data alert',
+    },
+    {
+      page: 'settings',
+      name: 'watch-a-figure',
+      title: 'Watch a figure',
+      intro: 'No more checking by hand.',
+      submit: 'Start watching',
+      done: 'We warn you when the figure crosses your limit.',
+      steps: [
+        {
+          name: 'Watch',
+          schema: {
+            fields: [
+              { name: 'figureName', label: 'Figure name', type: 'text' },
+              {
+                name: 'warnWhen',
+                label: 'Warn when it',
+                type: 'choice',
+                options: toOptions([
+                  'Rises above',
+                  'Falls below',
+                  'Changes by percent',
+                ]),
+              },
+              {
+                name: 'limit',
+                label: 'Limit',
+                type: 'number',
+                min: 0,
+                max: 1000000000,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Notify',
+          schema: {
+            fields: [
+              {
+                name: 'how',
+                label: 'How',
+                type: 'choice',
+                options: toOptions(['E-mail', 'In the app', 'Both']),
+              },
+              {
+                name: 'onlyWorkdays',
+                label: 'Only on workdays',
+                type: 'yes-no',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'alert-activity',
+      title: 'Alert activity',
+      intro: 'What fired, how often and what was noise.',
+    },
+    {
+      page: 'ask',
+      name: 'tune-a-threshold',
+      title: 'Tune a threshold',
+      intro: 'An alert that always fires is ignored.',
+      submit: 'Tune it',
+      done: 'The new limit applies from the next check.',
+      steps: [
+        {
+          name: 'Alert',
+          schema: {
+            fields: [
+              {
+                name: 'alertName',
+                label: 'Alert name',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'newLimit',
+                label: 'New limit',
+                type: 'number',
+                required: true,
+                min: 0,
+                max: 1000000000,
+              },
+              {
+                name: 'stayQuietHours',
+                label: 'Stay quiet for hours after firing',
+                type: 'number',
+                min: 0,
+                max: 168,
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

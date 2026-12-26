@@ -1,43 +1,38 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { signedInGuard } from '@marketplace/core/session/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { ForumsStore } from '@marketplace/community/forums/data-access';
+import { CONVERSATION_VIEWS } from '@marketplace/entities/conversation/ui';
 
-/**
- * Talking about what people like.
- * Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Talking about what people like. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [moduleGuard('community/forums')],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Forums',
-        resolve: { page: pageLayout('community/forums/forums') },
-        loadComponent: async () =>
-          (await import('@marketplace/community/forums/feature-forums'))
-            .ForumsPage,
-      },
-      {
-        path: 'thread/:id',
-        title: 'Thread',
-        resolve: { page: pageLayout('community/forums/thread') },
-        loadComponent: async () =>
-          (await import('@marketplace/community/forums/feature-thread'))
-            .ThreadPage,
-      },
-      {
-        path: 'start-a-thread',
-        title: 'Start a thread',
-        canMatch: [signedInGuard],
-        resolve: { page: pageLayout('community/forums/start-a-thread') },
-        loadComponent: async () =>
-          (await import('@marketplace/community/forums/feature-start-a-thread'))
-            .StartAThreadPage,
-      },
-    ],
+    domain: 'community/forums',
+    store: ForumsStore,
+    views: CONVERSATION_VIEWS,
+    actions: [{ name: 'report.start', label: 'Report it', icon: 'flag' }],
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'forums',
+      title: 'Forums',
+      intro: 'Ask, show and argue, in a friendly way.',
+      always: { kind: 'forum' },
+      asCards: true,
+    },
+    {
+      page: 'detail',
+      name: 'thread',
+      title: 'Thread',
+    },
+    {
+      page: 'create',
+      name: 'start-a-thread',
+      title: 'Start a thread',
+      intro: 'Look first whether somebody asked it before.',
+      submit: 'Post it',
+      done: 'It is up. We tell you when somebody answers.',
+      signedIn: true,
+      about: 'listing',
+    },
+  ],
+);

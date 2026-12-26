@@ -1,4 +1,5 @@
 import { Component, computed, inject, input, output } from '@angular/core';
+import { choiceIn } from '@marketplace/core/kinds/util';
 import {
   DatePipe,
   MoneyPipe,
@@ -11,7 +12,6 @@ import {
   PLACE_HOLD_REASON_OPTIONS,
   PlaceHold,
   VenueEvent,
-  venueEventOption,
 } from '@marketplace/entities/venue-event/model';
 import { HallPlan } from '@marketplace/toolkit/hall-plan';
 import { holdRows } from '@marketplace/venues/holds/util';
@@ -103,8 +103,7 @@ export class HoldList {
       const { name } = row.hold;
       return {
         ...row,
-        reason: venueEventOption(PLACE_HOLD_REASON_OPTIONS, row.hold.reason)
-          .label,
+        reason: choiceIn(PLACE_HOLD_REASON_OPTIONS, row.hold.reason).label,
         showLabel: this.texts.text('Choose the places of {name}', { name }),
         changeLabel: this.texts.text('Change {name}', { name }),
         releaseLabel: this.texts.text('Release {name}', { name }),

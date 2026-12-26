@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { keepShowing } from '@marketplace/core/api/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -75,7 +76,9 @@ export class ReviewsReceivedPage {
     filters: ['answer', 'rating'],
     pageSize: 12,
   });
-  protected readonly list = this.store.list(() => this.address.request());
+  protected readonly list = keepShowing(
+    this.store.list(() => this.address.request()),
+  );
   protected readonly orders = ORDERS;
   protected readonly fields = FILTERS;
 

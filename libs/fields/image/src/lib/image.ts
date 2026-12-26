@@ -1,3 +1,10 @@
+import {
+  partsOf,
+  aboveZero,
+  readUrl,
+  textIn,
+} from '@marketplace/fields/shared';
+
 export interface ImageValue {
   readonly url: string;
   /** What is on it, for people who don't see it. */
@@ -18,8 +25,8 @@ export function readImage(value: unknown): ImageValue | undefined {
   const chosen = parts['file'] instanceof File ? parts['file'] : undefined;
   const url = readUrl(parts['url']);
   if (!url && !chosen) return undefined;
-  const width = readSize(parts['width']);
-  const height = readSize(parts['height']);
+  const width = aboveZero(parts['width']);
+  const height = aboveZero(parts['height']);
   return {
     url: url ?? '',
     alt: textIn(parts['alt']) ?? '',
@@ -30,33 +37,4 @@ export function readImage(value: unknown): ImageValue | undefined {
 
 export function ratioOf({ width, height }: ImageValue): string | undefined {
   return width && height ? `${width} / ${height}` : undefined;
-}
-
-/** Sources write sizes of zero when they don't know them. */
-function readSize(value: unknown): number | undefined {
-  const size = finite(value);
-  return size !== undefined && size > 0 ? size : undefined;
-}
-
-/** On this site or on another one, but nothing that runs, such as `javascript:`. */
-function readUrl(value: unknown): string | undefined {
-  const url = textIn(value);
-  return url && /^(https?:\/\/|blob:|\/(?!\/))/i.test(url) ? url : undefined;
-}
-
-/** Sources send whatever they like, so nothing in it is certain. */
-function partsOf(value: unknown): Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null
-    ? (value as Record<string, unknown>)
-    : {};
-}
-
-function textIn(value: unknown): string | undefined {
-  return typeof value === 'string' ? value.trim() || undefined : undefined;
-}
-
-function finite(value: unknown): number | undefined {
-  return typeof value === 'number' && Number.isFinite(value)
-    ? value
-    : undefined;
 }

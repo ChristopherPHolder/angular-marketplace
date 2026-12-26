@@ -12,7 +12,7 @@
         venue().name
       }}</a>
     </h2>
-    <entity-venue-label [venue]="venue()" />
+    <core-kind-label [kind]="venueKind" [one]="venue()" />
   </div>
   <p class="where">{{ kind() | text }} · {{ venue().city }}</p>
   <p>

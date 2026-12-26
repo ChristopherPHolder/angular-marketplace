@@ -25,7 +25,8 @@ export interface MenuAction {
 /**
  * What can be done with something: the most useful as a button, the others
  * behind “More”, together with copying its link and printing it. Actions this
- * market doesn’t have, or this person can’t use, are left out.
+ * market doesn’t have, or this person can’t use, are left out. What is written
+ * inside comes between the two, such as `<core-action-toggle>`.
  */
 @Component({
   selector: 'core-actions-menu',

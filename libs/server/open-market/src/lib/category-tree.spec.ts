@@ -27,11 +27,12 @@ describe(familyOf, () => {
 });
 
 describe(countListings, () => {
-  it('counts what is in a category and below it', () => {
+  it('counts what somebody finds in a category and below it', () => {
     const listings = [
-      { id: 'l:1', categoryId: 'demo:1' },
-      { id: 'l:2', categoryId: 'demo:3' },
-      { id: 'l:3', categoryId: 'demo:4' },
+      { id: 'l:1', categoryId: 'demo:1', status: 'live' },
+      { id: 'l:2', categoryId: 'demo:3', status: 'reserved' },
+      { id: 'l:3', categoryId: 'demo:4', status: 'live' },
+      { id: 'l:4', categoryId: 'demo:4', status: 'sold' },
     ];
 
     const counted = countListings([shoes, boots, hats], categories, listings);

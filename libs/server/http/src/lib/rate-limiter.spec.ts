@@ -1,18 +1,22 @@
 // @vitest-environment node
-import { RateLimiter } from './rate-limiter';
+import { Effect } from 'effect';
+import { TestClock } from 'effect/testing';
+import { it } from '@effect/vitest';
+import { makeRateLimiter } from './rate-limiter';
 
-describe(RateLimiter, () => {
-  it('blocks one key after too many, until the period is over', () => {
-    let now = 0;
-    const limiter = new RateLimiter(2, 1000, () => now);
+describe(makeRateLimiter, () => {
+  it.effect('blocks one key after too many, until the period is over', () =>
+    Effect.gen(function* () {
+      const limiter = yield* makeRateLimiter({ most: 2, period: '1 second' });
 
-    limiter.count('ada');
-    expect(limiter.isBlocked('ada')).toBe(false);
-    limiter.count('ada');
+      yield* limiter.count('ada');
+      expect(yield* limiter.isBlocked('ada')).toBe(false);
+      yield* limiter.count('ada');
 
-    expect(limiter.isBlocked('ada')).toBe(true);
-    expect(limiter.isBlocked('ben')).toBe(false);
-    now = 1000;
-    expect(limiter.isBlocked('ada')).toBe(false);
-  });
+      expect(yield* limiter.isBlocked('ada')).toBe(true);
+      expect(yield* limiter.isBlocked('ben')).toBe(false);
+      yield* TestClock.adjust('1 second');
+      expect(yield* limiter.isBlocked('ada')).toBe(false);
+    }),
+  );
 });

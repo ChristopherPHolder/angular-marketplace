@@ -1,86 +1,122 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { CATEGORY_VIEWS } from '@marketplace/entities/category/ui';
+import { toOptions } from '@marketplace/core/forms/util';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { RestrictionsStore } from '@marketplace/cross-border/restrictions/data-access';
+import { POLICY_VIEWS } from '@marketplace/entities/policy/ui';
 
-/**
- * What may not be sold where.
- * Only for people with `cross-border.restrictions.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** What may not be sold where. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('cross-border/restrictions'),
-      permissionGuard('cross-border.restrictions.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Trade restrictions',
-        resolve: {
-          page: pageLayout('cross-border/restrictions/trade-restrictions'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/restrictions/feature-trade-restrictions'
-            )
-          ).TradeRestrictionsPage,
-      },
-      {
-        path: 'trade-restriction/:id',
-        title: 'Trade restriction',
-        resolve: {
-          page: pageLayout('cross-border/restrictions/trade-restriction'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/restrictions/feature-trade-restriction'
-            )
-          ).TradeRestrictionPage,
-      },
-      {
-        path: 'add-a-restriction',
-        title: 'Add a restriction',
-        resolve: {
-          page: pageLayout('cross-border/restrictions/add-a-restriction'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/restrictions/feature-add-a-restriction'
-            )
-          ).AddARestrictionPage,
-      },
-      {
-        path: 'blocked-demand',
-        title: 'Blocked demand',
-        resolve: {
-          page: pageLayout('cross-border/restrictions/blocked-demand'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/restrictions/feature-blocked-demand'
-            )
-          ).BlockedDemandPage,
-      },
-      {
-        path: 'request-a-license-check',
-        title: 'Request a license check',
-        resolve: {
-          page: pageLayout('cross-border/restrictions/request-a-license-check'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/cross-border/restrictions/feature-request-a-license-check'
-            )
-          ).RequestALicenseCheckPage,
-      },
-    ],
+    domain: 'cross-border/restrictions',
+    access: 'permission',
+    store: RestrictionsStore,
+    views: POLICY_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'trade-restrictions',
+      title: 'Trade restrictions',
+      intro: 'Bans and licences by country.',
+      views: CATEGORY_VIEWS,
+      all: 'categories',
+    },
+    {
+      page: 'detail',
+      name: 'trade-restriction',
+      title: 'Trade restriction',
+    },
+    {
+      page: 'ask',
+      name: 'add-a-restriction',
+      title: 'Add a restriction',
+      intro: 'Stop a sale before it becomes a problem.',
+      submit: 'Add it',
+      done: 'The restriction is drafted for legal.',
+      steps: [
+        {
+          name: 'Restriction',
+          schema: {
+            fields: [
+              {
+                name: 'country',
+                label: 'Country',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'restricted',
+                label: 'What is restricted',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Legal',
+          schema: {
+            fields: [
+              {
+                name: 'kind',
+                label: 'Kind',
+                type: 'choice',
+                required: true,
+                options: toOptions([
+                  'Banned',
+                  'Needs a licence',
+                  'Age limit',
+                  'Special labelling',
+                ]),
+              },
+              { name: 'source', label: 'Source', type: 'link' },
+              { name: 'from', label: 'From', type: 'date' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      page: 'overview',
+      name: 'blocked-demand',
+      title: 'Blocked demand',
+      intro: 'What buyers wanted and could not buy.',
+      views: CATEGORY_VIEWS,
+      all: 'categories',
+    },
+    {
+      page: 'ask',
+      name: 'request-a-license-check',
+      title: 'Request a license check',
+      intro: 'Ask before guessing whether you may sell it.',
+      submit: 'Ask for the check',
+      done: 'Legal answers within three days.',
+      steps: [
+        {
+          name: 'Check',
+          schema: {
+            fields: [
+              {
+                name: 'itemNumber',
+                label: 'Item number',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'destination',
+                label: 'Destination',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'knowAbout',
+                label: 'What you know about it',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

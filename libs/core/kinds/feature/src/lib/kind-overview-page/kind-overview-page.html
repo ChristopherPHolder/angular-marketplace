@@ -1,0 +1,55 @@
+<core-page-layout [page]="open.configName">
+  <ng-template coreSlot="main">
+    <core-page-heading [heading]="open.title" [intro]="open.intro" />
+    @if (showsFigures) {
+      <ds-stat-group divided>
+        @for (one of counts; track one.label) {
+          <ds-stat
+            [label]="one.label | text"
+            [value]="one.count?.() ?? 0 | number"
+          />
+        } @empty {
+          <ds-stat [label]="kind.labelMany | text" [value]="total() | number" />
+        }
+      </ds-stat-group>
+    }
+    @if (list.hasValue()) {
+      <h2>{{ 'The newest' | text }}</h2>
+      @if (list.value().items.length) {
+        <core-kind-collection
+          even
+          [like]="view === 'row' && !views.collection ? 'rows' : 'grid'"
+          [view]="view"
+          [views]="views"
+          [all]="list.value().items"
+          [label]="'The newest' | text"
+          [link]="link"
+        />
+      } @else {
+        <ds-empty-state
+          [icon]="$any(kind.icon)"
+          [level]="3"
+          [heading]="'Nothing here yet' | text"
+        >
+          <p>{{ 'What is new shows up here first.' | text }}</p>
+        </ds-empty-state>
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load this page"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state [like]="view" [count]="3" [label]="'Loading' | text" />
+    }
+    @for (note of notes; track note.heading) {
+      <section>
+        <h2>{{ note.heading | text }}</h2>
+        <p>{{ note.text | text }}</p>
+      </section>
+    }
+    @if (open.others.length) {
+      <core-page-links [links]="open.others" />
+    }
+  </ng-template>
+</core-page-layout>

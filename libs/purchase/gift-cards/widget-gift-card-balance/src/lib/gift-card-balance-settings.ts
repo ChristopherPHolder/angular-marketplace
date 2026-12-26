@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readGiftCardBalanceOptions } from './gift-card-balance-options';
 
 /** What the studio asks about “Gift card balance”. */
-export const giftcardbalanceSettings = widgetSettings(
+export const giftCardBalanceSettings = widgetSettings(
   readGiftCardBalanceOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

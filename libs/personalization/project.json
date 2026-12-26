@@ -1,0 +1,8 @@
+{
+  "name": "personalization",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/personalization",
+  "prefix": "personalization",
+  "projectType": "library",
+  "tags": ["layer:area", "type:domain", "scope:personalization"]
+}

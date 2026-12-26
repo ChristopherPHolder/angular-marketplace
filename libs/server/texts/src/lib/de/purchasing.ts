@@ -4,7 +4,9 @@ import { Words } from '../words';
 export const purchasing: Words = {
   'Add an agreement': 'Vereinbarung hinzufügen',
   'Agreements that end soon': 'Bald auslaufende Vereinbarungen',
+  'All suppliers': 'Alle Lieferanten',
   'No agreement is about to end': 'Keine Vereinbarung läuft bald aus',
+  'On time in percent': 'Pünktlich in Prozent',
   'Put the end date in, or nobody will remember it.':
     'Tragen Sie das Enddatum ein, sonst erinnert sich niemand daran.',
   'Save the agreement': 'Vereinbarung speichern',
@@ -91,8 +93,6 @@ export const purchasing: Words = {
   'Compare suppliers': 'Lieferanten vergleichen',
   'Every offer, with minimum amounts and delivery times.':
     'Jedes Angebot mit Mindestmengen und Lieferzeiten.',
-  'New supplier prices show up here by themselves.':
-    'Neue Lieferantenpreise erscheinen hier von selbst.',
   'No prices were written down': 'Keine Preise notiert',
   'Price, delivery time and reliability next to each other.':
     'Preis, Lieferzeit und Zuverlässigkeit nebeneinander.',

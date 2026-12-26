@@ -1,0 +1,29 @@
+<core-page-layout [page]="open.configName" [context]="context()">
+  <ng-template coreSlot="main">
+    <core-page-heading [heading]="open.title" [intro]="open.intro" />
+  </ng-template>
+  <ng-template coreSlot="main" use="last">
+    @if (kept.hasValue()) {
+      @if (flow.isDone()) {
+        <ds-alert tone="success">{{ page.done | text }}</ds-alert>
+      }
+      <core-form-flow
+        [flow]="flow"
+        [submitLabel]="page.submit"
+        (sent)="send()"
+      />
+    } @else if (kept.error()) {
+      <core-load-failure
+        [error]="kept.error()"
+        message="We couldn’t load what is there now"
+        (retry)="kept.reload()"
+      />
+    } @else {
+      <ds-loading-state
+        like="form"
+        [count]="questions"
+        [label]="'Loading' | text"
+      />
+    }
+  </ng-template>
+</core-page-layout>

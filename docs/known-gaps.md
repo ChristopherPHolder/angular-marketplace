@@ -1,6 +1,6 @@
 # Known gaps
 
-What the demo doesn't do, or not well. We stopped adding to it on December 23, 2026. Whole features that wait are in [Later](later.md).
+What the app doesn't do, or not well. Whole features that wait are in [Later](later.md).
 
 ## Kept only in memory
 
@@ -8,8 +8,10 @@ Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pr
 
 ## Between areas
 
-- Only Farwharf and Lot & Linden have messages. Elsewhere every "Write a message" button is hidden, so whoever wants a home can only ask for a viewing where the seller offers one.
-- Checking out the bag sends the form and ends there: no order comes of it. Only an accepted offer becomes one.
+- Buying needs an account. The guest checkout only sends its form, and no order comes of it.
+- Nobody really takes the money: a card is paid at once, and a bank transfer waits until the seller says it is there.
+- Whoever wins an auction and never pays isn't reminded. The lot stays reserved until the seller puts it back.
+- The demo's auctions all end within two weeks of its start. After that, only new lots can be bid on.
 - A guest who writes to a seller gets no e-mail with the answer. The seller sees the address and the phone number in the conversation, and answers there.
 - Prices in several currencies (`selling.currencies`) aren't converted: a search by price and its order compare the numbers.
 - Shipping profiles can be saved, but the listing editor doesn't offer them and buyers don't see where a seller ships to.
@@ -19,7 +21,6 @@ Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pr
 ## Content
 
 - The address, tags and figures of an online article change without approval. Its text doesn't.
-- Guides have one topic each and no tags, so an imported article keeps only its first category.
 - Ads don't count who saw or clicked them, and no demo market shows one.
 - Uploads take pictures only.
 
@@ -32,8 +33,6 @@ Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pr
 ## Looks
 
 - With one widget in a layout of two columns, the other half stays empty.
-- Pointing at a card lifts it or shows its second picture, only on the small cards. A video, buttons and swiping do nothing yet, although the studio offers them.
-- 1,112 of 9,222 components are copies of another one, so `npm run duplicates` fails. It lists them.
 
 ## Not tried
 

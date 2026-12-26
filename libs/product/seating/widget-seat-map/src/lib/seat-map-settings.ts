@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readSeatMapOptions } from './seat-map-options';
 
 /** What the studio asks about “Seat map”. */
-export const seatmapSettings = widgetSettings(readSeatMapOptions, [
+export const seatMapSettings = widgetSettings(readSeatMapOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'attribute', label: 'Attribute that holds the rows', type: 'text' },
   {

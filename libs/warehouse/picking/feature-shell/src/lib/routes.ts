@@ -1,37 +1,69 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { PickingStore } from '@marketplace/warehouse/picking/data-access';
+import { TASK_VIEWS } from '@marketplace/entities/task/ui';
 
-/**
- * Fetching what was ordered.
- * Only for people with `warehouse.picking.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** Fetching what was ordered. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('warehouse/picking'),
-      permissionGuard('warehouse.picking.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Pick lists',
-        resolve: { page: pageLayout('warehouse/picking/pick-lists') },
-        loadComponent: async () =>
-          (await import('@marketplace/warehouse/picking/feature-pick-lists'))
-            .PickListsPage,
-      },
-      {
-        path: 'pick-a-list',
-        title: 'Pick a list',
-        resolve: { page: pageLayout('warehouse/picking/pick-a-list') },
-        loadComponent: async () =>
-          (await import('@marketplace/warehouse/picking/feature-pick-a-list'))
-            .PickAListPage,
-      },
-    ],
+    domain: 'warehouse/picking',
+    access: 'permission',
+    store: PickingStore,
+    views: TASK_VIEWS,
   },
-];
+  [
+    {
+      page: 'list',
+      name: 'pick-lists',
+      title: 'Pick lists',
+      intro: 'What waits to be fetched, the most urgent first.',
+      always: { kind: 'prepare' },
+    },
+    {
+      page: 'ask',
+      name: 'pick-a-list',
+      title: 'Pick a list',
+      intro: 'Walk the places in order and tick what you take.',
+      submit: 'Finish the list',
+      done: 'Picked. The goods are ready for packing.',
+      about: 'order',
+      steps: [
+        {
+          name: 'The list',
+          schema: {
+            fields: [
+              {
+                name: 'numberList',
+                label: 'Number of the list',
+                type: 'text',
+                required: true,
+              },
+              {
+                name: 'boxTrolley',
+                label: 'Your box or trolley',
+                type: 'text',
+                required: true,
+              },
+            ],
+          },
+        },
+        {
+          name: 'Result',
+          schema: {
+            fields: [
+              {
+                name: 'pickedEverything',
+                label: 'Picked everything',
+                type: 'yes-no',
+              },
+              {
+                name: 'wasMissing',
+                label: 'What was missing',
+                type: 'long-text',
+              },
+            ],
+          },
+        },
+      ],
+    },
+  ],
+);

@@ -5,7 +5,7 @@
       <ds-checkbox
         [checked]="!leftOut().includes(listing.id)"
         (checkedChange)="toggled.emit(listing.id)"
-        [label]="listing | listingTitle"
+        [label]="listing.title"
       />
       <span>{{ listing.price | money }}</span>
     </li>

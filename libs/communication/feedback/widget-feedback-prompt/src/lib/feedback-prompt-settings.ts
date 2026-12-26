@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readFeedbackPromptOptions } from './feedback-prompt-options';
 
 /** What the studio asks about “Feedback prompt”. */
-export const feedbackpromptSettings = widgetSettings(
+export const feedbackPromptSettings = widgetSettings(
   readFeedbackPromptOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

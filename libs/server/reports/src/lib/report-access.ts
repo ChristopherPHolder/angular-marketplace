@@ -1,11 +1,8 @@
+import { Effect } from 'effect';
 import { MetricName } from '@marketplace/core/reporting/util';
-import { HttpError } from '@marketplace/server/http';
+import { Forbidden } from '@marketplace/server/http';
 import { domains } from '@marketplace/server/domains';
-import {
-  Visitor,
-  requirePermission,
-  requireSignedIn,
-} from '@marketplace/server/session';
+import { allowedTo, signedIn } from '@marketplace/server/session';
 
 /** Areas in which a seller looks at their own business. */
 export const FOR_SELLERS = ['insights', 'selling', 'earnings', 'advertising'];
@@ -66,33 +63,35 @@ export type Audience = { readonly sellerId?: string };
  * @param module who asks, such as `analytics/sales`. Its permission decides.
  *   Without one it is a seller who looks at their own numbers
  */
-export function audienceOf(
-  visitor: Visitor,
+export const audienceOf = Effect.fnUntraced(function* (
   metric: string,
   module?: string,
-): Audience {
-  const { user, sellerId } = requireSignedIn(visitor);
+) {
+  const { user, sellerId } = yield* signedIn;
   if (module && Object.hasOwn(MARKET_NUMBERS, module)) {
-    const isTheirs = (MARKET_NUMBERS[module] as readonly string[]).includes(
-      metric,
-    );
-    requirePermission(visitor, permissionToView(module));
-    return isTheirs ? {} : refuse();
+    const theirs: readonly string[] = MARKET_NUMBERS[module];
+    yield* mayView(module);
+    if (!theirs.includes(metric)) return yield* refuse();
+    const everybody: Audience = {};
+    return everybody;
   }
   if (module) {
-    if (!FOR_SELLERS.includes(module.split('/')[0])) return refuse();
-    requirePermission(visitor, permissionToView(module));
+    if (!FOR_SELLERS.includes(module.split('/')[0])) return yield* refuse();
+    yield* mayView(module);
   }
   const sells = user.permissions.some((one) =>
     FOR_SELLERS.includes(one.split('.')[0]),
   );
-  return sellerId && sells ? { sellerId } : refuse();
-}
+  if (!sellerId || !sells) return yield* refuse();
+  const theirOwn: Audience = { sellerId };
+  return theirOwn;
+});
 
-function permissionToView(module: string): string {
-  return domains.find((domain) => domain.module === module)?.view ?? refuse();
-}
+const mayView = Effect.fnUntraced(function* (module: string) {
+  const domain = domains.find((domain) => domain.module === module);
+  if (!domain) return yield* refuse();
+  yield* allowedTo(domain.view);
+});
 
-function refuse(): never {
-  throw new HttpError(403, "You don't have access to these numbers");
-}
+const refuse = () =>
+  new Forbidden({ message: "You don't have access to these numbers" });

@@ -1,107 +1,138 @@
-import { FastifyPluginAsync } from 'fastify';
-import { SearchResult, fromSearchParams } from '@marketplace/core/search/util';
+import { Effect, Layer, Schema } from 'effect';
+import {
+  HttpApi,
+  HttpApiBuilder,
+  HttpApiEndpoint,
+  HttpApiGroup,
+} from 'effect/http-api';
+import { MarketConfiguration } from '@marketplace/core/configuration/util';
+import { fromSearchParams } from '@marketplace/core/search/util';
 import { ENTITY_RULES } from '@marketplace/server/entities';
-import { item } from '@marketplace/server/http';
-import { Item, OpenMarket } from '@marketplace/server/open-market';
+import { item, refusals, textUpTo } from '@marketplace/server/http';
+import {
+  CurrentMarket,
+  InMarket,
+  Item,
+  familyOf,
+  inMarket,
+} from '@marketplace/server/open-market';
+import { FromVisitor } from '@marketplace/server/session';
 import { SearchIndexes } from './search-indexes';
 
 const PAGE_SIZE = 24;
 const LAST_PAGE = 500;
 const SUGGESTIONS = 8;
 
-const result = {
-  type: 'object',
-  required: ['items', 'total', 'pageSize', 'facets'],
-  properties: {
-    items: { type: 'array', items: item },
-    total: { type: 'integer' },
-    pageSize: { type: 'integer' },
-    facets: {
-      type: 'array',
-      items: {
-        type: 'object',
-        properties: {
-          name: { type: 'string' },
-          options: {
-            type: 'array',
-            items: {
-              type: 'object',
-              properties: {
-                value: { type: 'string' },
-                count: { type: 'integer' },
-              },
-            },
-          },
-        },
-      },
-    },
-  },
-} as const;
+const Found = Schema.Struct({
+  items: Schema.Array(item),
+  total: Schema.Int,
+  pageSize: Schema.Int,
+  facets: Schema.Array(
+    Schema.Struct({
+      name: Schema.String,
+      options: Schema.Array(
+        Schema.Struct({ value: Schema.String, count: Schema.Int }),
+      ),
+    }),
+  ),
+});
+
+const SearchApi = HttpApi.make('search').add(
+  HttpApiGroup.make('search')
+    .add(
+      HttpApiEndpoint.get('search', '/search', {
+        params: inMarket,
+        // Which filters there are is up to the market, so only their size is checked.
+        query: Schema.Record(Schema.String, textUpTo(2000)).check(
+          Schema.isMaxProperties(60),
+        ),
+        success: Found,
+        error: refusals,
+      }),
+      HttpApiEndpoint.get('suggestions', '/suggestions', {
+        params: inMarket,
+        query: { text: Schema.optionalKey(textUpTo(100)) },
+        success: Schema.Array(Schema.String),
+        error: refusals,
+      }),
+    )
+    .prefix('/api/markets/:market')
+    .middleware(InMarket)
+    .middleware(FromVisitor),
+);
+
+const handlers = HttpApiBuilder.group(
+  SearchApi,
+  'search',
+  Effect.fnUntraced(function* (all) {
+    const indexes = yield* SearchIndexes;
+    return all
+      .handle(
+        'search',
+        Effect.fnUntraced(function* ({ query }) {
+          const market = yield* CurrentMarket;
+          const wanted = fromSearchParams(query);
+          const index = yield* indexes.of(market);
+          const { categoryId } = wanted.filters;
+          const found = yield* index.search({
+            ...wanted,
+            filters: Array.isArray(categoryId)
+              ? {
+                  ...wanted.filters,
+                  categoryId: familiesOf(
+                    yield* market.data.all('category'),
+                    categoryId,
+                  ),
+                }
+              : wanted.filters,
+            text: wanted.text.slice(0, 200),
+            page: Math.min(wanted.page, LAST_PAGE),
+            market: market.name,
+            pageSize: PAGE_SIZE,
+            facets: facetsOf(yield* market.configuration),
+          });
+          const listings = yield* market.data.find('listing', found.items);
+          // An index is always a little behind: something may be gone since.
+          return { ...found, items: listings.filter(isPublic) };
+        }),
+      )
+      .handle(
+        'suggestions',
+        Effect.fnUntraced(function* ({ query }) {
+          const market = yield* CurrentMarket;
+          const text = query.text?.trim();
+          if (!text) return [];
+          const index = yield* indexes.of(market);
+          return yield* index.suggest({
+            market: market.name,
+            text,
+            limit: SUGGESTIONS,
+          });
+        }),
+      );
+  }),
+);
 
 /**
  * `GET /search` with the parameters of `toSearchParams()`, and
  * `GET /suggestions?text=`. The index says what fits and in which order; the
  * details come from the source each listing belongs to.
  */
-export const searchRoutes: FastifyPluginAsync<{
-  readonly indexes: SearchIndexes;
-}> = async (app, { indexes }) => {
-  app.get<{ Querystring: Readonly<Record<string, unknown>> }>(
-    '/search',
-    {
-      schema: {
-        // Which filters there are is up to the market, so only their size is checked.
-        querystring: {
-          type: 'object',
-          maxProperties: 60,
-          additionalProperties: { type: 'string', maxLength: 2000 },
-        },
-        response: { 200: result },
-      },
-    },
-    async ({ market, query }): Promise<SearchResult<Item>> => {
-      const wanted = fromSearchParams(query);
-      const index = await indexes.of(market);
-      const found = await index.search({
-        ...wanted,
-        text: wanted.text.slice(0, 200),
-        page: Math.min(wanted.page, LAST_PAGE),
-        market: market.configuration.market,
-        pageSize: PAGE_SIZE,
-        facets: facetsOf(market),
-      });
-      const listings = await market.data.find('listing', found.items);
-      // An index is always a little behind: something may be gone since.
-      return { ...found, items: listings.filter(isPublic) };
-    },
-  );
+export const searchRoutes = HttpApiBuilder.layer(SearchApi).pipe(
+  Layer.provide(handlers),
+);
 
-  app.get<{ Querystring: { text: string } }>(
-    '/suggestions',
-    {
-      schema: {
-        querystring: {
-          type: 'object',
-          properties: { text: { type: 'string', maxLength: 100, default: '' } },
-        },
-        response: { 200: { type: 'array', items: { type: 'string' } } },
-      },
-    },
-    async ({ market, query }) => {
-      const text = query.text.trim();
-      const { market: name } = market.configuration;
-      if (!text) return [];
-      const index = await indexes.of(market);
-      return index.suggest({ market: name, text, limit: SUGGESTIONS });
-    },
-  );
-};
+/** An index only compares. It doesn't know what is below a category. */
+function familiesOf(
+  categories: readonly Item[],
+  ids: readonly string[],
+): readonly string[] {
+  return [...new Set(ids.flatMap((id) => [...familyOf(categories, id)]))];
+}
 
 /** Whatever the market lets people pick from a list. */
-function facetsOf({ configuration }: OpenMarket): readonly string[] {
-  const attributes = Object.values(configuration.catalog).flatMap(
-    (type) => type.attributes,
-  );
+function facetsOf({ catalog }: MarketConfiguration): readonly string[] {
+  const attributes = Object.values(catalog).flatMap((type) => type.attributes);
   const lists = attributes.filter(
     ({ filter }) => filter === 'list' || filter === 'menu',
   );

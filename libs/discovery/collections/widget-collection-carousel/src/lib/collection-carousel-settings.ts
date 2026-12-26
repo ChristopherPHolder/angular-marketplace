@@ -3,7 +3,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readCollectionCarouselOptions } from './collection-carousel-options';
 
 /** What the studio asks about “Collection carousel”. */
-export const collectioncarouselSettings = widgetSettings(
+export const collectionCarouselSettings = widgetSettings(
   readCollectionCarouselOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

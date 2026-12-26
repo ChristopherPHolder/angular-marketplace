@@ -1,0 +1,28 @@
+<ng-template #words>
+  {{ options.text | text }}
+  @if (options.path) {
+    <a dsLink [coreMarketLink]="options.path">{{ options.link | text }}</a>
+  }
+</ng-template>
+@if (!isClosed()) {
+  @let close = options.canClose ? ('Close' | text) : '';
+  @if (options.as === 'bar') {
+    <ds-banner
+      [label]="options.title | text"
+      [closeLabel]="close"
+      (openChange)="isClosed.set(true)"
+    >
+      <strong>{{ options.title | text }}</strong>
+      <ng-container [ngTemplateOutlet]="words" />
+    </ds-banner>
+  } @else {
+    <ds-alert
+      [tone]="options.tone"
+      [heading]="options.title | text"
+      [closeLabel]="close"
+      (closed)="isClosed.set(true)"
+    >
+      <ng-container [ngTemplateOutlet]="words" />
+    </ds-alert>
+  }
+}

@@ -8,16 +8,12 @@ export const blocks: AreaBlocks = {
       label: 'Today',
       area: 'staff',
       about: 'Your day at work.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'staff/shifts',
       label: 'Shifts',
       area: 'staff',
       about: 'Who works when.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'staff/swaps',
@@ -25,7 +21,6 @@ export const blocks: AreaBlocks = {
       area: 'staff',
       about: 'Trading shifts with each other.',
       uses: ['staff/shifts'],
-      isAlwaysOn: false,
     },
     {
       name: 'staff/time-clock',
@@ -33,39 +28,30 @@ export const blocks: AreaBlocks = {
       area: 'staff',
       about: 'The hours somebody worked.',
       uses: ['staff/shifts'],
-      isAlwaysOn: false,
     },
     {
       name: 'staff/absences',
       label: 'Absences',
       area: 'staff',
       about: 'Days somebody is away.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'staff/training',
       label: 'Training',
       area: 'staff',
       about: 'Courses people take.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'staff/tasks',
       label: 'Tasks',
       area: 'staff',
       about: 'Things somebody has to do.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'staff/handbook',
       label: 'Handbook',
       area: 'staff',
       about: 'How we work.',
-      uses: [],
-      isAlwaysOn: false,
     },
     {
       name: 'staff/colleagues',
@@ -73,7 +59,6 @@ export const blocks: AreaBlocks = {
       area: 'staff',
       about: 'The people you work with.',
       uses: ['staff/shifts'],
-      isAlwaysOn: false,
     },
     {
       name: 'staff/first-days',
@@ -81,7 +66,6 @@ export const blocks: AreaBlocks = {
       area: 'staff',
       about: 'Starting well in a new job.',
       uses: ['staff/tasks'],
-      isAlwaysOn: false,
     },
   ],
   pages: [
@@ -91,7 +75,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/today',
       path: 'staff/today',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'staff/shifts/shift-plan',
@@ -99,7 +82,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/shifts',
       path: 'staff/shifts',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'staff/shifts/shift',
@@ -108,7 +90,6 @@ export const blocks: AreaBlocks = {
       path: 'staff/shifts/shift',
       about: 'shifts',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'staff/shifts/plan-a-shift',
@@ -116,7 +97,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/shifts',
       path: 'staff/shifts/plan-a-shift',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'staff/swaps/shifts-to-swap',
@@ -124,7 +104,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/swaps',
       path: 'staff/swaps',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'staff/swaps/offer-a-shift',
@@ -132,7 +111,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/swaps',
       path: 'staff/swaps/offer-a-shift',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'staff/time-clock/my-hours',
@@ -140,7 +118,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/time-clock',
       path: 'staff/time-clock',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'staff/time-clock/correct-my-hours',
@@ -148,7 +125,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/time-clock',
       path: 'staff/time-clock/correct-my-hours',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'staff/absences/absences',
@@ -156,7 +132,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/absences',
       path: 'staff/absences',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'staff/absences/absence',
@@ -165,7 +140,6 @@ export const blocks: AreaBlocks = {
       path: 'staff/absences/absence',
       about: 'absences',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'staff/absences/ask-for-time-off',
@@ -173,7 +147,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/absences',
       path: 'staff/absences/ask-for-time-off',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'staff/training/courses',
@@ -181,7 +154,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/training',
       path: 'staff/training',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'staff/training/course',
@@ -190,7 +162,6 @@ export const blocks: AreaBlocks = {
       path: 'staff/training/course',
       about: 'trainings',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'staff/tasks/my-tasks',
@@ -198,7 +169,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/tasks',
       path: 'staff/tasks',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'staff/tasks/task',
@@ -207,7 +177,6 @@ export const blocks: AreaBlocks = {
       path: 'staff/tasks/task',
       about: 'tasks',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'staff/tasks/hand-out-a-task',
@@ -215,7 +184,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/tasks',
       path: 'staff/tasks/hand-out-a-task',
       kind: 'checkout',
-      isForStaff: false,
     },
     {
       name: 'staff/handbook/handbook',
@@ -223,7 +191,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/handbook',
       path: 'staff/handbook',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'staff/handbook/handbook-page',
@@ -232,7 +199,6 @@ export const blocks: AreaBlocks = {
       path: 'staff/handbook/handbook-page',
       about: 'documents',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'staff/colleagues/colleagues',
@@ -240,7 +206,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/colleagues',
       path: 'staff/colleagues',
       kind: 'results',
-      isForStaff: false,
     },
     {
       name: 'staff/colleagues/colleague',
@@ -249,7 +214,6 @@ export const blocks: AreaBlocks = {
       path: 'staff/colleagues/colleague',
       about: 'users',
       kind: 'details',
-      isForStaff: false,
     },
     {
       name: 'staff/first-days/first-days',
@@ -257,7 +221,6 @@ export const blocks: AreaBlocks = {
       module: 'staff/first-days',
       path: 'staff/first-days',
       kind: 'landing',
-      isForStaff: false,
     },
     {
       name: 'staff/first-days/first-days-plan',
@@ -266,7 +229,6 @@ export const blocks: AreaBlocks = {
       path: 'staff/first-days/first-days-plan',
       about: 'tasks',
       kind: 'details',
-      isForStaff: false,
     },
   ],
   widgets: [
@@ -274,61 +236,54 @@ export const blocks: AreaBlocks = {
       name: 'staff/today/my-next-shift',
       label: 'My next shift',
       module: 'staff/today',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-countdown',
     },
     {
       name: 'staff/shifts/open-shifts',
       label: 'Open shifts',
       module: 'staff/shifts',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'staff/time-clock/clock-in',
       label: 'Clock in',
       module: 'staff/time-clock',
-      designs: [],
-      isForStaff: false,
     },
     {
       name: 'staff/absences/days-off-left',
       label: 'Days off left',
       module: 'staff/absences',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
     {
       name: 'staff/training/training-due',
       label: 'Training due',
       module: 'staff/training',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-list',
     },
     {
       name: 'staff/tasks/my-tasks',
       label: 'My tasks',
       module: 'staff/tasks',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-list',
     },
     {
       name: 'staff/colleagues/who-is-here',
       label: 'Who is here',
       module: 'staff/colleagues',
-      designs: [],
-      isForStaff: false,
       like: 'records/explorer/record-breakdown',
     },
     {
       name: 'staff/first-days/first-days-progress',
       label: 'First days progress',
       module: 'staff/first-days',
-      designs: [],
-      isForStaff: false,
+      like: 'records/explorer/record-progress',
     },
   ],
-  widgetSettings: {},
+  widgetSettings: {
+    'staff/time-clock/clock-in': () =>
+      import('@marketplace/staff/time-clock/widget-clock-in').then(
+        (m) => m.clockInSettings,
+      ),
+  },
 };

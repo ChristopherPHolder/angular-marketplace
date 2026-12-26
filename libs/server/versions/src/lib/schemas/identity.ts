@@ -1,0 +1,59 @@
+import { Schema } from 'effect';
+import { textUpTo } from '@marketplace/server/http';
+import { widget } from './layout';
+import { label, language, list, ownFont, ownPicture, place } from './parts';
+
+const { Struct, optionalKey } = Schema;
+
+const link = (most: number) => Struct({ label: label(most), path: place });
+
+/** Elsewhere, where people can follow the market. */
+const profile = Struct({
+  label: label(40),
+  address: textUpTo(300).check(Schema.isPattern(/^https:\/\/[^\s"<>]+$/)),
+  icon: optionalKey(textUpTo(40)),
+});
+
+const font = Struct({
+  family: textUpTo(60).check(Schema.isPattern(/^[\w -]+$/)),
+  file: ownFont,
+  weights: optionalKey(
+    Schema.String.check(Schema.isPattern(/^[1-9]\d{2,3}( [1-9]\d{2,3})?$/)),
+  ),
+});
+
+/** Who the market is: its logo, its letters, and what stands above and below every page. */
+export const identity = Struct({
+  logo: optionalKey(ownPicture),
+  phone: optionalKey(textUpTo(40).check(Schema.isPattern(/^[0-9+() .-]*$/))),
+  email: optionalKey(
+    textUpTo(200).check(Schema.isPattern(/^[^\s@<>]+@[^\s@<>]+$/)),
+  ),
+  place: optionalKey(textUpTo(120)),
+  profiles: optionalKey(list(profile, 12)),
+  header: optionalKey(
+    Struct({
+      search: optionalKey(Schema.Boolean),
+      profiles: optionalKey(Schema.Boolean),
+      signUp: optionalKey(Schema.Boolean),
+      action: optionalKey(link(40)),
+    }),
+  ),
+  footer: optionalKey(
+    Struct({
+      text: optionalKey(textUpTo(600)),
+      columns: optionalKey(
+        list(Struct({ title: label(60), links: list(link(60), 20) }), 6),
+      ),
+      widgets: optionalKey(list(widget(1), 4)),
+    }),
+  ),
+  entrance: optionalKey(
+    Struct({
+      picture: optionalKey(ownPicture),
+      tabs: optionalKey(Schema.Boolean),
+    }),
+  ),
+  languages: optionalKey(list(language, 40)),
+  fonts: optionalKey(list(font, 12)),
+});

@@ -2,7 +2,7 @@ import { widgetSettings } from '@marketplace/core/widgets/util';
 import { readListingQualityOptions } from './listing-quality-options';
 
 /** What the studio asks about “Listing quality”. */
-export const listingqualitySettings = widgetSettings(
+export const listingQualitySettings = widgetSettings(
   readListingQualityOptions,
   [
     { name: 'title', label: 'Heading', type: 'text' },

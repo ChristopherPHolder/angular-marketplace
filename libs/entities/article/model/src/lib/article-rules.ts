@@ -1,39 +1,4 @@
 import type { Article, ArticleTranslation } from './article';
-import type { ArticleStatus } from './article-options';
-
-/** What to call one, in a list or a page title. */
-export function articleTitle(article: Article): string {
-  return article.title;
-}
-
-/** What may come after what. Whoever keeps it checks this again. */
-const NEXT: Readonly<Record<ArticleStatus, readonly ArticleStatus[]>> = {
-  draft: ['scheduled', 'published', 'archived'],
-  scheduled: ['draft', 'published'],
-  published: ['archived'],
-  archived: ['draft', 'published'],
-};
-
-const OPEN: readonly ArticleStatus[] = ['draft', 'scheduled'];
-
-export function nextArticleStatuses({
-  status,
-}: Pick<Article, 'status'>): readonly ArticleStatus[] {
-  return NEXT[status];
-}
-
-/** Staying the same is always fine. */
-export function canArticleBecome(
-  { status }: Pick<Article, 'status'>,
-  next: ArticleStatus,
-): boolean {
-  return status === next || NEXT[status].includes(next);
-}
-
-/** Whether somebody still has to do something, or something still happens by itself. */
-export function isArticleOpen({ status }: Pick<Article, 'status'>): boolean {
-  return OPEN.includes(status);
-}
 
 /** The part of it that people write and read. */
 export type ArticleWords = Pick<

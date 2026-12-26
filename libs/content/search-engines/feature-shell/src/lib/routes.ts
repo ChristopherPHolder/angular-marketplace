@@ -1,56 +1,51 @@
-import { Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
-import { moduleGuard } from '@marketplace/core/modules/data-access';
-import { permissionGuard } from '@marketplace/core/permissions/data-access';
+import { pagesOf } from '@marketplace/core/kinds/feature';
+import { SearchEnginesStore } from '@marketplace/content/search-engines/data-access';
+import { ARTICLE_VIEWS } from '@marketplace/entities/article/ui';
 
-/**
- * How the market is found from outside.
- * Only for people with `content.search-engines.view`. Where a market switched it off, these pages don’t exist.
- */
-export const routes: Routes = [
+/** How the market is found from outside. */
+export const routes = pagesOf(
   {
-    path: '',
-    canMatch: [
-      moduleGuard('content/search-engines'),
-      permissionGuard('content.search-engines.view'),
-    ],
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        title: 'Search engine check',
-        resolve: {
-          page: pageLayout('content/search-engines/search-engine-check'),
-        },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/content/search-engines/feature-search-engine-check'
-            )
-          ).SearchEngineCheckPage,
-      },
-      {
-        path: 'page-titles',
-        title: 'Page titles',
-        resolve: { page: pageLayout('content/search-engines/page-titles') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/content/search-engines/feature-page-titles'
-            )
-          ).PageTitlesPage,
-      },
-      {
-        path: 'redirects',
-        title: 'Redirects',
-        resolve: { page: pageLayout('content/search-engines/redirects') },
-        loadComponent: async () =>
-          (
-            await import(
-              '@marketplace/content/search-engines/feature-redirects'
-            )
-          ).RedirectsPage,
-      },
-    ],
+    domain: 'content/search-engines',
+    access: 'permission',
+    store: SearchEnginesStore,
+    views: ARTICLE_VIEWS,
   },
-];
+  [
+    {
+      page: 'overview',
+      name: 'search-engine-check',
+      title: 'Search engine check',
+      intro: 'Which texts search engines can read well, and which they can’t.',
+      notes: [
+        {
+          heading: 'Titles first',
+          text: 'A title under sixty characters that says what the page is about does more than any trick.',
+        },
+      ],
+    },
+    {
+      page: 'own-list',
+      name: 'page-titles',
+      title: 'Page titles',
+      intro: 'What search engines show for each page.',
+      columns: [
+        { name: 'page', label: 'Page', type: 'text' },
+        { name: 'title', label: 'Title', type: 'text' },
+        { name: 'characters', label: 'Characters', type: 'number' },
+        { name: 'description', label: 'Description', type: 'text' },
+      ],
+    },
+    {
+      page: 'own-list',
+      name: 'redirects',
+      title: 'Redirects',
+      intro: 'Where old addresses lead now, so no link is lost.',
+      columns: [
+        { name: 'oldAddress', label: 'Old address', type: 'text' },
+        { name: 'newAddress', label: 'New address', type: 'text' },
+        { name: 'since', label: 'Since', type: 'date' },
+        { name: 'visits', label: 'Visits', type: 'number' },
+      ],
+    },
+  ],
+);
