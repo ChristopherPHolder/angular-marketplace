@@ -6,6 +6,7 @@ import {
   OpenMarket,
   EntityChange,
 } from '@marketplace/server/open-market';
+import { keepFor } from './keep-for-people';
 import { LiveHub } from './live-hub';
 import { writeTo } from './write-to-people';
 
@@ -17,23 +18,50 @@ interface Told
     readonly name: string;
     readonly about: string;
   };
+  /** The page where it goes on. */
+  readonly where?: (item: Item) => string;
 }
+
+/** The page of the thing itself, such as of the offer. */
+const at =
+  (page: string) =>
+  ({ id }: Item) =>
+    `${page}/${id}`;
+const atListing = ({ listingId }: Item) => `listing/details/${listingId}`;
 
 /** The seller hears about these when somebody makes one. */
 const NEW: Readonly<Record<string, Told>> = {
-  offer: { topic: 'offer.received', text: 'You received an offer' },
+  offer: {
+    topic: 'offer.received',
+    text: 'You received an offer',
+    where: at('selling/offers-received/answer-an-offer'),
+  },
   order: {
     topic: 'order.placed',
     text: 'You sold something',
     tone: 'success',
+    where: at('selling/sales/sale'),
   },
-  review: { topic: 'review.posted', text: 'Somebody wrote a review' },
-  question: { topic: 'question.asked', text: 'Somebody has a question' },
-  booking: { topic: 'booking.requested', text: 'Somebody wants to come by' },
+  review: {
+    topic: 'review.posted',
+    text: 'Somebody wrote a review',
+    where: () => 'selling/reputation/reviews-received',
+  },
+  question: {
+    topic: 'question.asked',
+    text: 'Somebody has a question',
+    where: atListing,
+  },
+  booking: {
+    topic: 'booking.requested',
+    text: 'Somebody wants to come by',
+    where: at('product/bookings/booking'),
+  },
   claim: {
     topic: 'claim.opened',
     text: 'A buyer reported a problem',
     tone: 'warning',
+    where: at('selling/returns-received/return-decision'),
   },
 };
 
@@ -42,6 +70,7 @@ const RETURNS = ['changed-mind', 'damaged', 'not-as-described'];
 const RETURN: Told = {
   topic: 'return.requested',
   text: 'A buyer wants to send something back',
+  where: at('selling/returns-received/return-decision'),
 };
 
 /** And whoever made it hears what became of it, by its new status. */
@@ -111,13 +140,16 @@ const NEXT: Readonly<Record<string, Readonly<Record<string, Told>>>> = {
   },
 };
 
-const MAKERS: Readonly<Record<string, string>> = {
-  offer: 'buyerId',
-  order: 'buyerId',
-  payment: 'payerId',
-  claim: 'openedById',
-  question: 'askedById',
-  booking: 'guestId',
+/** Who made it, and where they look at it. */
+const MAKERS: Readonly<
+  Record<string, { readonly who: string } & Pick<Told, 'where'>>
+> = {
+  offer: { who: 'buyerId', where: at('purchase/offers/offer') },
+  order: { who: 'buyerId', where: at('orders/history/order') },
+  payment: { who: 'payerId', where: () => 'orders/refunds' },
+  claim: { who: 'openedById', where: at('orders/claims/claim') },
+  question: { who: 'askedById', where: atListing },
+  booking: { who: 'guestId', where: at('product/bookings/booking') },
 };
 
 /** Tells the other side about a change: at once, or by email if they aren't here. */
@@ -158,6 +190,7 @@ export const tellPeople = Effect.fn('tellPeople')(function* ({
       text: 'Somebody bid more than you for {what}',
       values: { what: String(item['listingName']) },
       tone: 'warning',
+      where: atListing,
     });
     return;
   }
@@ -170,27 +203,38 @@ export const tellPeople = Effect.fn('tellPeople')(function* ({
   }
   if (before['status'] === item['status']) return;
   const told = NEXT[kind]?.[String(item['status'])];
-  if (!told) return;
-  yield* tell(item[MAKERS[kind] ?? ''], told);
+  const maker = MAKERS[kind];
+  if (!told || !maker) return;
+  yield* tell(item[maker.who], { ...told, where: maker.where });
   if (item['status'] === 'cancelled') {
-    yield* tell(yield* sellerBehind(data, item), told);
+    const { where } = NEW[kind];
+    yield* tell(yield* sellerBehind(data, item), { ...told, where });
   }
 });
 
 const messageAbout = (
-  { id }: Item,
-  { action, ...said }: Told,
+  item: Item,
+  { action, where, ...said }: Told,
 ): NewNotification => ({
   ...said,
-  about: id,
+  about: item.id,
+  // Otherwise the text itself says it.
+  ...(!said.values && { detail: nameIn(item) }),
+  ...(where && { link: where(item) }),
   ...(action && {
     action: {
       label: action.label,
       name: action.name,
-      params: { [action.about]: id },
+      params: { [action.about]: item.id },
     },
   }),
 });
+
+/** What people know it by. */
+const nameIn = (item: Item): string | undefined =>
+  [item['listingName'], item['orderName'], item['number']].find(
+    (name) => typeof name === 'string' && name !== '',
+  ) as string | undefined;
 
 const LONGEST = 90;
 
@@ -224,6 +268,7 @@ export const remindAboutSale = Effect.fn('remindAboutSale')(
         : 'Order {number} is waiting for you to go on',
       values: { number: String(order['number']) },
       tone: 'warning',
+      link: at(isBuyers ? 'orders/history/order' : 'selling/sales/sale')(order),
     };
     yield* tellPerson(personId, message, market);
   },
@@ -232,10 +277,14 @@ export const remindAboutSale = Effect.fn('remindAboutSale')(
   ),
 );
 
-/** At once, or by email if they aren't here. Nothing else fails when that does. */
+/**
+ * It is in their inbox, and they hear it at once, or by email if they aren't
+ * here. Nothing else fails when that does.
+ */
 export const tellPerson = Effect.fn('tellPerson')(
   function* (personId: string, message: NewNotification, market: OpenMarket) {
     const hub = yield* LiveHub;
+    yield* keepFor(personId, message, market);
     if (yield* hub.countFor(personId, market.name)) {
       yield* hub.notify(personId, market.name, message);
     } else {

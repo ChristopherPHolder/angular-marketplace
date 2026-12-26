@@ -63,6 +63,14 @@ export const NOTIFICATION_KIND = describeKind<Notification>({
       optional: true,
       asks: 'never',
     },
+    {
+      name: 'pattern',
+      label: 'Text',
+      kind: 'record',
+      optional: true,
+      asks: 'never',
+      system: true,
+    },
     { name: 'sentAt', label: 'Sent', kind: 'date', system: true },
     {
       name: 'readAt',

@@ -1084,6 +1084,7 @@
           "pages": ["notifications"],
           "widgets": ["notification bell", "latest notifications"],
           "uses": [],
+          "designs": { "notification bell": ["button", "compact"] },
           "alwaysOn": true
         },
         {

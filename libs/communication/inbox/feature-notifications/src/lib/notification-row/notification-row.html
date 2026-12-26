@@ -1,0 +1,63 @@
+@let one = notification();
+@let words = title();
+@if (isAway()) {
+  <p role="status">{{ 'Put away' | text }}</p>
+  <button
+    type="button"
+    dsButton
+    variant="ghost"
+    size="small"
+    (click)="takeBack.emit()"
+  >
+    {{ 'Undo' | text }}
+  </button>
+} @else {
+  <span class="picture"><ds-icon [name]="icon()" [size]="20" /></span>
+  <div class="words">
+    @if (link(); as link) {
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- a link has both -->
+      <a [coreMarketLink]="link" (click)="read.emit()">{{
+        words.text | text: words.values
+      }}</a>
+    } @else {
+      <strong>{{ words.text | text: words.values }}</strong>
+    }
+    @if (one.text) {
+      <p>{{ one.text | text }}</p>
+    }
+    <small>
+      @if (one.status === 'unread') {
+        <span class="mark">{{ 'New' | text }}</span>
+      }
+      <time [attr.datetime]="one.sentAt">{{
+        isRecent() ? (one.sentAt | ago) : (one.sentAt | date: 'long')
+      }}</time>
+    </small>
+  </div>
+  <div class="tools">
+    @if (one.status === 'unread') {
+      <button
+        type="button"
+        dsButton
+        iconOnly
+        variant="ghost"
+        [attr.aria-label]="'Mark as read' | text"
+        [title]="'Mark as read' | text"
+        (click)="read.emit()"
+      >
+        <ds-icon name="check" [size]="20" />
+      </button>
+    }
+    <button
+      type="button"
+      dsButton
+      iconOnly
+      variant="ghost"
+      [attr.aria-label]="'Put away' | text"
+      [title]="'Put away' | text"
+      (click)="putAway.emit()"
+    >
+      <ds-icon name="close" [size]="20" />
+    </button>
+  </div>
+}

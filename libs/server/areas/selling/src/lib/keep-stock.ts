@@ -106,5 +106,6 @@ const tellSeller = Effect.fnUntraced(function* (
     topic: 'listing.sold-out',
     text: 'That was the last one: {title}',
     values: { title },
+    link: 'selling/inventory',
   });
 });

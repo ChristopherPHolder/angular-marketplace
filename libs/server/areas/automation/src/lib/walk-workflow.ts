@@ -227,12 +227,13 @@ export function workflowWalk({
     return after;
   });
 
-  const tellOwner = ({ ownerId, name }: KeptWorkflow, problem: string) =>
+  const tellOwner = ({ id, ownerId, name }: KeptWorkflow, problem: string) =>
     world.tell(ownerId, {
       topic: 'workflow.failed',
       text: 'The workflow “{name}” needs you: {problem}',
       values: { name, problem },
       tone: 'danger',
+      link: `automation/workflows/${id}`,
     });
 
   /** How it is doing, for lists. */

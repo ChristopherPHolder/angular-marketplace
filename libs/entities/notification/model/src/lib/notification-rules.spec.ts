@@ -1,5 +1,5 @@
 import type { Notification } from './notification';
-import { notificationsByDay, unreadCount } from './notification-rules';
+import { notificationsByTime } from './notification-rules';
 
 const notification: Notification = {
   id: 'demo:1',
@@ -13,31 +13,34 @@ const notification: Notification = {
   channel: 'inbox',
   sentAt: '2026-03-09T12:00:00Z',
 };
-const create = (changes: Partial<Notification> = {}): Notification => ({
-  ...notification,
-  ...changes,
-});
 
-describe('the rules of a notification', () => {
-  it('counts what is new', () => {
-    expect(unreadCount([{ status: 'unread' }, { status: 'read' }])).toBe(1);
-  });
+describe(notificationsByTime, () => {
+  it('puts them under when they came, the last one first', () => {
+    const now = new Date(2026, 2, 9, 10, 0);
+    const sent = {
+      long: new Date(2026, 1, 27, 9, 0),
+      early: new Date(2026, 2, 9, 0, 5),
+      late: new Date(2026, 2, 8, 23, 55),
+      now,
+      lastMonday: new Date(2026, 2, 2, 8, 0),
+    };
 
-  it('puts them under their day, the last one first', () => {
-    const notifications = [
-      create({ id: 'demo:1', sentAt: '2026-03-08T12:00:00Z' }),
-      create({ id: 'demo:2', sentAt: '2026-03-09T09:00:00Z' }),
-      create({ id: 'demo:3', sentAt: '2026-03-09T12:00:00Z' }),
-    ];
+    const all = Object.entries(sent).map(([id, at]) => ({
+      ...notification,
+      id,
+      sentAt: at.toISOString(),
+    }));
 
     expect(
-      notificationsByDay(notifications).map(({ day, notifications: all }) => [
-        day,
-        all.map(({ id }) => id),
+      notificationsByTime(all, now).map(({ time, notifications }) => [
+        time.name,
+        notifications.map(({ id }) => id),
       ]),
     ).toEqual([
-      ['2026-03-09', ['demo:3', 'demo:2']],
-      ['2026-03-08', ['demo:1']],
+      ['today', ['now', 'early']],
+      ['yesterday', ['late']],
+      ['this-week', ['lastMonday']],
+      ['before', ['long']],
     ]);
   });
 });

@@ -263,7 +263,8 @@ flowchart LR
   f2 & f3 --> realtime["core/realtime"]
   f1 --> notifier
   realtime --> notifier["<b>core/notifications</b><br/>remove duplicates, check the user's<br/>preferences, apply the rules"]
-  notifier --> toast["Toast"] & banner["Banner"] & bell["Notification bell"] & inbox["Inbox page"]
+  f2 --> kept["Kept for the person"] --> bell["Notification bell"] & inbox["Inbox page"]
+  notifier --> toast["Toast"] & banner["Banner"]
   notifier --> subs["Areas that subscribed<br/>purchase refreshes the offer"]
 ```
 
@@ -279,6 +280,8 @@ notifications.push({
 ```
 
 Email and mobile push are sent by the backend, using the same topics and preferences.
+
+What the backend tells somebody is also kept in their inbox (`keepFor` in `libs/server/live`), so whoever wasn't there finds it later. Two things stay out: messages, which are counted where people read them, and topics that the market shows as `nothing`. With a `link` it leads to the page it is about, and whoever opens that page has seen it.
 
 ## What could go wrong
 

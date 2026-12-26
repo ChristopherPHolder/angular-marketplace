@@ -16,7 +16,13 @@ export interface Notification {
   readonly recipientName: string;
   readonly tone: NotificationTone;
   readonly channel: NotificationChannel;
+  /** Where in the market it goes on, such as `orders/history/order/demo:1`. */
   readonly link?: string;
+  /** What the title was written from, for people who read another language. */
+  readonly pattern?: {
+    readonly text: string;
+    readonly values?: Readonly<Record<string, string | number>>;
+  };
   readonly sentAt: string;
   readonly readAt?: string;
 }

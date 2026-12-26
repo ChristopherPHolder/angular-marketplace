@@ -23,5 +23,6 @@ export const tellPriceDropped = Effect.fn('tellPriceDropped')(function* (
       topic: 'listing.price-dropped',
       text: 'It costs less now: {title}',
       values: { title: now.title },
+      link: `listing/details/${now.id}`,
     });
 });

@@ -1,5 +1,6 @@
 import { outputBinding } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import {
@@ -34,6 +35,24 @@ describe(NotificationOutlet, () => {
 
     expect(chosen).toHaveBeenCalledExactlyOnceWith(action);
     await expect.poll(read).toBe('');
+  });
+
+  it('leads to what it is about, where the market has such a page', async () => {
+    const { notifications, read } = mountOutlet();
+    const [topic, text] = ['offer.countered', 'You got a counter-offer'];
+    notifications.push({
+      topic,
+      text,
+      detail: 'Comet',
+      link: 'purchase/offers/offer/demo:1',
+    });
+    notifications.push({ topic, text, link: 'fleet/vehicles/demo:1' });
+
+    await expect.poll(read).toContain('You got a counter-offer Comet');
+    const links = screen.getAllByRole('link', { name: 'Have a look' });
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/wheels/purchase/offers/offer/demo:1',
+    ]);
   });
 
   it('closes a toast after a while, but not under the pointer', async () => {
@@ -102,8 +121,11 @@ describe(NotificationOutlet, () => {
     vi.useFakeTimers();
     onTestFinished(() => void vi.useRealTimers());
     const chosen = vi.fn();
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     TestBed.inject(MarketStore).use(
       mergeConfiguration({
+        market: 'wheels',
+        modules: ['purchase/offers'],
         interactions,
         notifications: [{ topic: 'market.announcement', show: 'banner' }],
       }),

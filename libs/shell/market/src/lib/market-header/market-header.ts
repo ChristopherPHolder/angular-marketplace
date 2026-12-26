@@ -21,7 +21,7 @@ import { BagTarget } from '@marketplace/interactions/adding-to-the-bag';
 import { ScrollingHeader } from '@marketplace/interactions/scrolling';
 import { AccountMenu } from '@marketplace/shell/account-menu';
 import { SignOut } from '@marketplace/shell/backend';
-import { BAG, HEADER_TOOLS } from '../market-tools';
+import { BAG, BELL, HEADER_TOOLS } from '../market-tools';
 import { SocialLinks } from '../social-links/social-links';
 
 /** The market's name, a way to search, and what belongs to the person. */
@@ -52,6 +52,7 @@ export class MarketHeader {
 
   /** Where things fly to when somebody adds them. */
   protected readonly bag = BAG;
+  protected readonly bell = BELL;
   protected readonly tools = computed(() =>
     HEADER_TOOLS.filter(({ widget }) => this.widgets.find(widget)),
   );

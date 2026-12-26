@@ -6,7 +6,7 @@ How many components there are, and what they are for. `npm run map` counts them.
 
 | Where                   | Components | What they are                                              |
 | ----------------------- | ---------: | ---------------------------------------------------------- |
-| Pages of areas          |        445 | Those that are like no other                               |
+| Pages of areas          |        447 | Those that are like no other                               |
 | Widgets                 |        595 | With the designs to choose from                            |
 | Shared parts of domains |        143 | What several pages and widgets of a domain show            |
 | Entities                |        138 | How a kind of thing looks, where it matters                |
@@ -14,7 +14,7 @@ How many components there are, and what they are for. `npm run map` counts them.
 | Fields                  |        216 | 34 types, shown in 7 places                                |
 | Layouts                 |        118 | Frames, page templates and arrangements                    |
 | Design system           |        132 | Buttons, dialogs, tables                                   |
-| **Total**               |  **2,010** | With the shell                                             |
+| **Total**               |  **2,012** | With the shell                                             |
 
 <!-- /map -->
 
@@ -74,7 +74,7 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 
 <!-- lists -->
 
-109 of the 1,771 widgets have several designs to choose from. These have designs of their own:
+110 of the 1,771 widgets have several designs to choose from. These have designs of their own:
 
 | Widget                      | From                        | Designs                                                   |
 | --------------------------- | --------------------------- | --------------------------------------------------------- |
@@ -112,6 +112,7 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 | sponsored listings          | `advertising/boosts`        | in a grid, carousel, one by one                           |
 | contact seller              | `communication/messages`    | form, chat, phone number                                  |
 | unread messages             | `communication/messages`    | button, compact                                           |
+| notification bell           | `communication/inbox`       | button, compact                                           |
 | story strip                 | `community/stories`         | circles, cards                                            |
 | image banner                | `blocks/banners`            | full width, split, overlay                                |
 | search hero                 | `blocks/heroes`             | centred, split, with map, with picture                    |

@@ -131,6 +131,11 @@
   .brand:has(~ .tools > :nth-child(4)) {
     font-size: 1rem;
   }
+
+  /* The fifth one would push the name into a row of its own. */
+  .spare:nth-child(3):nth-last-child(3) {
+    display: none;
+  }
 }
 
 /* On the narrowest phones the name and the buttons still share a row. */

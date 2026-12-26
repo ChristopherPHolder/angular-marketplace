@@ -1,24 +1,43 @@
 import type { Notification } from './notification';
 
-export function unreadCount(
-  notifications: readonly Pick<Notification, 'status'>[],
-): number {
-  return notifications.filter(({ status }) => status === 'unread').length;
+/** What people remember it by, the newest first. */
+export const NOTIFICATION_TIMES = [
+  { name: 'today', label: 'Today', isRecent: true },
+  { name: 'yesterday', label: 'Yesterday', isRecent: true },
+  { name: 'this-week', label: 'In the last seven days', isRecent: false },
+  { name: 'before', label: 'Before that', isRecent: false },
+] as const;
+
+export type NotificationTime = (typeof NOTIFICATION_TIMES)[number];
+
+export interface NotificationsOfTime {
+  readonly time: NotificationTime;
+  readonly notifications: readonly Notification[];
 }
 
-/** For an inbox with a heading per day, today first. */
-export function notificationsByDay(
+const DAYS_OF_WEEK = 7;
+
+/** For an inbox with headings, the last one first. Times without any are left out. */
+export function notificationsByTime(
   notifications: readonly Notification[],
-): readonly {
-  readonly day: string;
-  readonly notifications: readonly Notification[];
-}[] {
-  const days = new Map<string, Notification[]>();
-  for (const one of [...notifications].sort((a, b) =>
-    b.sentAt.localeCompare(a.sentAt),
-  )) {
-    const day = one.sentAt.slice(0, 10);
-    days.set(day, [...(days.get(day) ?? []), one]);
-  }
-  return [...days].map(([day, ofDay]) => ({ day, notifications: ofDay }));
+  now = new Date(),
+): readonly NotificationsOfTime[] {
+  const sorted = notifications.toSorted((one, other) =>
+    other.sentAt.localeCompare(one.sentAt),
+  );
+  return NOTIFICATION_TIMES.map((time) => ({
+    time,
+    notifications: sorted.filter(
+      ({ sentAt }) => timeOf(new Date(sentAt), now) === time.name,
+    ),
+  })).filter(({ notifications: some }) => some.length > 0);
+}
+
+function timeOf(sent: Date, now: Date): NotificationTime['name'] {
+  // Midnight where whoever reads it is. Days can have 23 hours.
+  const startOf = (daysAgo: number) =>
+    new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo);
+  if (sent >= startOf(0)) return 'today';
+  if (sent >= startOf(1)) return 'yesterday';
+  return sent >= startOf(DAYS_OF_WEEK) ? 'this-week' : 'before';
 }

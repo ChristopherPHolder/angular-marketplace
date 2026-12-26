@@ -12,7 +12,11 @@ export interface NewNotification {
   /** In English, with `{name}` for each value. Markets can replace it. */
   readonly text: string;
   readonly values?: Readonly<Record<string, string | number>>;
+  /** The name of what it is about, such as of a listing. Nobody translates it. */
+  readonly detail?: string;
   readonly tone?: 'neutral' | 'success' | 'warning' | 'danger';
+  /** Where in the market it goes on, such as `orders/history/order/demo:1`. */
+  readonly link?: string;
   readonly action?: {
     readonly label: string;
     readonly name: string;

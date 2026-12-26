@@ -13,10 +13,12 @@ export const routes = pagesOf(
   },
   [
     {
-      page: 'list',
+      page: 'own',
       name: 'notifications',
       title: 'Notifications',
-      intro: 'What happened since you were last here.',
+      load: async () =>
+        (await import('@marketplace/communication/inbox/feature-notifications'))
+          .NotificationsPage,
     },
   ],
 );

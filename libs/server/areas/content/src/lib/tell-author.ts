@@ -9,7 +9,7 @@ export const tellAuthor = Effect.fn('tellAuthor')(function* (
   { people }: AreaMarket,
 ) {
   if (kind !== 'article') return;
-  const { title, status, authorId } = item as Item & Article;
+  const { id, title, status, authorId } = item as Item & Article;
   if (status === before?.['status'] || by.user?.id === authorId) return;
   const isBack = before?.['status'] === 'scheduled' && status === 'draft';
   if (status !== 'published' && !isBack) return;
@@ -20,5 +20,6 @@ export const tellAuthor = Effect.fn('tellAuthor')(function* (
       : '“{title}” is online',
     values: { title },
     tone: isBack ? 'warning' : 'success',
+    link: `content/articles/article-editor/${id}`,
   });
 });
