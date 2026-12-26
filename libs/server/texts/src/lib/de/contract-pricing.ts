@@ -126,7 +126,6 @@ export const contractPricing: Words = {
   'Currency price books': 'Währungs-Preisbücher',
   'Decide how converted prices are rounded.':
     'Legen Sie fest, wie umgerechnete Preise gerundet werden.',
-  Difference: 'Differenz',
   'Every list is priced': 'Jede Liste hat Preise',
   'Exchange exposure': 'Wechselkursrisiko',
   'Fifty cents': 'Fünfzig Cent',

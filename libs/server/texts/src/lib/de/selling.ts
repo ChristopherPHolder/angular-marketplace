@@ -4,7 +4,10 @@ import { Words } from '../words';
 export const selling: Words = {
   'At least {limit}': 'Mindestens {limit}',
   'At most {limit}': 'Höchstens {limit}',
+  'Help for sellers': 'Hilfe für Verkäufer',
+  'How it is going': 'So läuft es',
   'It takes at least {limit} pictures': 'Es braucht mindestens {limit} Bilder',
+  'My shop': 'Mein Shop',
   'Not possible in this market': 'In diesem Markt nicht möglich',
   Computer: 'Computer',
   'Late since {day}': 'Zu spät seit {day}',
@@ -15,6 +18,7 @@ export const selling: Words = {
     'Nach Bestellung, Käufer oder Wörtern suchen',
   'Search in the archive': 'Archiv durchsuchen',
   'Search in your listings': 'Eigene Angebote durchsuchen',
+  'Sell more': 'Mehr verkaufen',
   'Square, such as your logo or you at work':
     'Quadratisch, etwa Ihr Logo oder Sie bei der Arbeit',
   'Wide, such as your shop or your best things':

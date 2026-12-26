@@ -11207,6 +11207,11 @@
       "purpose": "Stands around every page for the people who run a market"
     },
     {
+      "name": "seller",
+      "type": "feature",
+      "purpose": "Stands around every page for people who sell"
+    },
+    {
       "name": "staff-look",
       "type": "data-access",
       "purpose": "Puts the look for staff on, and gives the market its own back"

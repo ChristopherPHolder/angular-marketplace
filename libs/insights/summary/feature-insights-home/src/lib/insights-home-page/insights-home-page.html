@@ -1,36 +1,108 @@
 <core-page-layout page="insights/summary/insights-home" canArrange>
   <ng-template coreSlot="main">
-    <core-page-heading
-      heading="How your shop is doing"
-      intro="How your shop did, and what changed most."
-    />
-    <ds-stat-group divided>
-      <ds-stat [label]="'Numbers' | text" [value]="total() ?? 0 | number" />
-    </ds-stat-group>
-    @if (list.hasValue()) {
-      <h2>{{ 'The newest' | text }}</h2>
-      @if (list.value().items.length) {
-        <ul>
-          @for (metric of list.value().items; track metric.id) {
-            <li><core-kind-row [kind]="metricKind" [one]="metric" /></li>
-          }
-        </ul>
+    <core-page-heading heading="How your shop is doing">
+      <ds-segmented-control
+        [label]="'How long' | text"
+        [value]="'' + days()"
+        (valueChange)="address.change({ days: +$event })"
+      >
+        @for (one of periods; track one) {
+          <ds-segmented-option [value]="'' + one">{{
+            one | amount: 'days'
+          }}</ds-segmented-option>
+        }
+      </ds-segmented-control>
+    </core-page-heading>
+    <p class="story" aria-live="polite">
+      @if (revenue(); as revenue) {
+        {{
+          story()
+            | text
+              : {
+                  amount: (revenue.value | number: money),
+                  share: (share() | number: percent),
+                }
+        }}
       } @else {
-        <ds-empty-state
-          icon="chart"
-          [level]="3"
-          [heading]="'Nothing here yet' | text"
-        >
-          <p>{{ 'What is new shows up here first.' | text }}</p>
-        </ds-empty-state>
+        &nbsp;
       }
-    } @else if (list.error()) {
-      <core-error-message
-        message="We couldn’t load this page"
-        (retry)="list.reload()"
-      />
-    } @else {
-      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
-    }
+    </p>
+    <ul class="figures" role="list">
+      @for (figure of figures; track figure.name) {
+        <li>
+          <a [coreMarketLink]="figure.path">
+            <core-metric-tile
+              [label]="figure.label"
+              [report]="figure.report()"
+              [format]="figure.format"
+              [hasFailed]="figure.hasFailed()"
+            />
+          </a>
+        </li>
+      }
+    </ul>
+    <div class="room">
+      <div class="beside">
+        <core-number-chart
+          heading="Revenue"
+          name="revenue"
+          [metrics]="chartMetrics"
+          [report]="figures[0].source"
+        />
+        <core-widget-frame
+          heading="What changed most"
+          [of]="byListing"
+          [isEmpty]="!changes().length"
+          empty="Nothing changed much"
+          failure="We couldn’t count this"
+          like="list"
+        >
+          <ng-template>
+            <ul class="changes" role="list">
+              @for (change of changes(); track change.metric + change.label) {
+                <li>
+                  <strong>{{ change.label | text }}</strong>
+                  <core-change
+                    [value]="change.value"
+                    [before]="change.before"
+                  />
+                  <span>
+                    {{ change.name | text }}:
+                    {{
+                      '{now} instead of {before}'
+                        | text
+                          : {
+                              now: (change.value | number: change.format),
+                              before: (change.before | number: change.format),
+                            }
+                    }}
+                  </span>
+                </li>
+              }
+            </ul>
+          </ng-template>
+        </core-widget-frame>
+      </div>
+    </div>
+    <core-widget-frame
+      heading="What sold best"
+      [of]="byListing"
+      [isEmpty]="!best().length"
+      empty="Nothing was sold on these days"
+      failure="We couldn’t count this"
+      like="list"
+    >
+      <ng-template>
+        <core-breakdown-table
+          hideLabel
+          label="What sold best"
+          partLabel="Listing"
+          valueLabel="Revenue"
+          link="insights/visibility/listing-visibility"
+          [parts]="best()"
+          [format]="money"
+        />
+      </ng-template>
+    </core-widget-frame>
   </ng-template>
 </core-page-layout>

@@ -1,18 +1,33 @@
 <button
   type="button"
+  class="opener"
   [attr.aria-expanded]="isOpen()"
   (click)="isOpen.set(!isOpen())"
 >
-  <ds-icon name="menu" [size]="20" />
+  <ds-icon [name]="icon()" [size]="20" />
   <span>{{ place()?.label ?? 'Menu' | text }}</span>
   <ds-icon [name]="isOpen() ? 'chevron-up' : 'chevron-down'" [size]="18" />
 </button>
 <div class="sections" [class.open]="isOpen()">
   @for (section of sections(); track section.label) {
+    @let isFolded = folds() && section.label !== unfolded();
     @if (section.label; as label) {
-      <h2>{{ label | text }}</h2>
+      <h2>
+        @if (folds()) {
+          <button
+            type="button"
+            [attr.aria-expanded]="!isFolded"
+            (click)="unfolded.set(isFolded ? label : undefined)"
+          >
+            <span>{{ label | text }}</span>
+            <ds-icon name="chevron-down" [size]="16" />
+          </button>
+        } @else {
+          {{ label | text }}
+        }
+      </h2>
     }
-    <ul role="list">
+    <ul role="list" class="places" [class.folded]="isFolded">
       @for (item of section.places; track item.path) {
         <li>
           <a
