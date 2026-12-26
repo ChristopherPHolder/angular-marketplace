@@ -13,4 +13,9 @@ export class Modules {
   isOn(module: string): boolean {
     return this.on().has(module);
   }
+
+  /** Whether the domain of a page is there: `purchase/offers/offer/demo:1` is one of `purchase/offers`. */
+  hasPage(path: string): boolean {
+    return this.isOn(path.split(/[/?]/, 2).join('/'));
+  }
 }

@@ -188,6 +188,7 @@ export const blocks: AreaBlocks = {
       name: 'communication/inbox/notification-bell',
       label: 'Notification bell',
       module: 'communication/inbox',
+      designs: ['button', 'compact'],
     },
     {
       name: 'communication/inbox/latest-notifications',

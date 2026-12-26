@@ -3,6 +3,7 @@ import { Effect } from 'effect';
 import { NotificationSource } from '@marketplace/core/notifications/contract';
 import { NewNotification } from '@marketplace/core/notifications/util';
 import { OpenMarket } from '@marketplace/server/open-market';
+import { ruleFor } from './rule-for';
 
 /** What a market shows this quietly isn't worth an email. */
 const QUIET = ['inbox', 'nothing'];
@@ -13,9 +14,7 @@ export const writeTo = Effect.fn('writeTo')(function* (
   notification: NewNotification,
   { configuration, data }: Pick<OpenMarket, 'configuration' | 'data'>,
 ) {
-  const rule = (yield* configuration).notifications.find(
-    ({ topic }) => topic === notification.topic,
-  );
+  const rule = ruleFor(notification.topic, yield* configuration);
   if (rule && QUIET.includes(rule.show)) return;
   const source = data.service<NotificationSource>('notifications');
   if (!source?.channels.includes('email')) return;

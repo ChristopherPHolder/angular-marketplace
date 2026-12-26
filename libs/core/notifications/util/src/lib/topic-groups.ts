@@ -15,7 +15,15 @@ export const TOPIC_GROUPS = [
     name: 'orders',
     label: 'Orders and bookings',
     help: 'Paid, on its way, arrived, or something is wrong',
-    topics: ['order', 'refund', 'return', 'claim', 'booking', 'visit'],
+    topics: [
+      'order',
+      'payment',
+      'refund',
+      'return',
+      'claim',
+      'booking',
+      'visit',
+    ],
   },
   {
     name: 'offers',

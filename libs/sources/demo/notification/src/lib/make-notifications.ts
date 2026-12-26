@@ -35,11 +35,11 @@ const NEWS = [
     'purchase/auctions/my-bids',
   ],
   [
-    'A new message',
+    'Somebody has a question',
     'It is about something you sell.',
-    'message.received',
+    'question.asked',
     'neutral',
-    'communication/messages',
+    'selling/overview',
   ],
   [
     'Your payment didn’t work',

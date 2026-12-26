@@ -137,6 +137,7 @@ const handlers = HttpApiBuilder.group(TeamApi, 'team', (all) =>
             topic: 'team.invited',
             text: '{name} asked you to work for {shop}. Choose it under “Who do you act for?”',
             values: { name: user.name, shop: user.organization ?? '' },
+            link: 'account/access/choose-a-company',
           });
         }
         return member;

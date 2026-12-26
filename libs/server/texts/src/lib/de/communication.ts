@@ -4,19 +4,34 @@ import { Words } from '../words';
 export const communication: Words = {
   Dismiss: 'Verwerfen',
   'Sign in to write a message': 'Zum Schreiben anmelden',
+  'Before that': 'Davor',
+  'How you hear from us': 'Wie Sie von uns hören',
+  'It is about something you sell.': 'Es geht um etwas, das Sie verkaufen.',
+  'Mark everything as read': 'Alles als gelesen markieren',
+  'Nothing has happened yet': 'Noch ist nichts passiert',
   'Report a listing': 'Angebot melden',
   'Do you bring the material?': 'Bringen Sie das Material mit?',
   'How soon could you begin?': 'Wann könnten Sie anfangen?',
   'Report a person': 'Person melden',
   'Report this listing': 'Dieses Angebot melden',
   'Say it': 'Sagen Sie es',
+  'Say thank you, or set something straight.':
+    'Bedanken Sie sich, oder stellen Sie etwas richtig.',
   'Search in conversations': 'Unterhaltungen durchsuchen',
   'Somebody reported {what}': 'Jemand hat {what} gemeldet',
+  'Somebody should be at home.': 'Jemand sollte zu Hause sein.',
+  'Something you saved costs less now.':
+    'Etwas, das Sie sich gemerkt haben, kostet jetzt weniger.',
   'Thank you. We look at it today.': 'Danke. Wir sehen es uns heute an.',
+  'The price went down': 'Der Preis ist gesunken',
   'The seller won’t know who told us.':
     'Der Verkäufer erfährt nicht, wer es uns gesagt hat.',
   'They won’t know who told us.':
     'Die Person erfährt nicht, wer es uns gesagt hat.',
+  'Try another card, we keep it for a day.':
+    'Versuchen Sie eine andere Karte, wir halten es einen Tag für Sie frei.',
+  'We couldn’t load the notifications':
+    'Wir konnten die Benachrichtigungen nicht laden',
   'We have new ways to pay. Have a look.':
     'Es gibt neue Zahlungsarten. Schauen Sie sie sich an.',
   'What is new on this market.': 'Was es auf diesem Marktplatz Neues gibt.',
@@ -24,6 +39,14 @@ export const communication: Words = {
   'It knows your orders and our rules. A person takes over whenever you say so.':
     'Er kennt Ihre Bestellungen und unsere Regeln. Auf Ihren Wunsch übernimmt jederzeit eine Person.',
   'Try this': 'Probieren Sie es so',
+  'You find it here when somebody answers, buys, or something is on its way.':
+    'Hier finden Sie es, wenn jemand antwortet, kauft oder etwas unterwegs ist.',
+  'You have 48 hours to pay.': 'Sie haben 48 Stunden Zeit zum Bezahlen.',
+  'You have seen everything': 'Sie haben alles gesehen',
+  'You have until tonight.': 'Sie haben bis heute Abend Zeit.',
+  'Your offer was accepted': 'Ihr Angebot wurde angenommen',
+  'Your parcel arrives today': 'Ihr Paket kommt heute an',
+  'Your payment didn’t work': 'Ihre Zahlung hat nicht geklappt',
   '{name} has no account here. Answer by e-mail or phone.':
     '{name} hat hier kein Konto. Antworten Sie per E-Mail oder Telefon.',
   'What would it cost, roughly?': 'Was würde es ungefähr kosten?',

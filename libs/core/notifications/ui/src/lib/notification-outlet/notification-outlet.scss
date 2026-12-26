@@ -2,8 +2,15 @@
   display: block;
 }
 
+small {
+  display: block;
+  color: var(--color-text-muted);
+}
+
 .action {
+  display: grid;
   flex: none;
+  align-items: center;
   min-block-size: 44px;
   padding-inline: calc(var(--space) * 2);
   border: 0;

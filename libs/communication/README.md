@@ -21,7 +21,9 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `help/feature-shell`: Talk to people and get help (help). The routes.
 - `help/widget-help-search`: Talk to people and get help (help). The "help search" widget.
 - `inbox/data-access`: Talk to people and get help (inbox). Loads, keeps and changes it.
+- `inbox/feature-notifications`: Talk to people and get help (inbox). The "notifications" page.
 - `inbox/feature-shell`: Talk to people and get help (inbox). The routes.
+- `inbox/testing`: Talk to people and get help (inbox). Fakes and sample data for tests.
 - `inbox/widget-notification-bell`: Talk to people and get help (inbox). The "notification bell" widget.
 - `messages/data-access`: Talk to people and get help (messages). Loads, keeps and changes it.
 - `messages/feature-conversation`: Talk to people and get help (messages). The "conversation" page.

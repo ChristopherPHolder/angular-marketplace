@@ -12,6 +12,8 @@ import type { Records } from '@marketplace/toolkit/storage';
 export const KEPT_DAYS = 5;
 /** Enough for whoever was away over the weekend to still make it. */
 const REMIND_AFTER = 2;
+/** Where whoever bid sees how it went. */
+export const MY_BIDS = 'purchase/auctions/my-bids';
 /** Nobody does this on a page. The time is up. */
 const NOBODY = {};
 
@@ -89,6 +91,7 @@ const passOn = Effect.fnUntraced(function* (
     topic: 'auction.lost',
     text: 'You didn’t pay in time, so this isn’t kept for you any more: {title}',
     values: { title },
+    link: MY_BIDS,
   });
   if (next) {
     yield* tellWhoCanPay(
@@ -135,6 +138,7 @@ export const tellWhoCanPay = (
     values,
     tone: 'success',
     about: id,
+    link: MY_BIDS,
     action: { label: 'Pay now', name: 'checkout.start', params: { bidId: id } },
   });
 
@@ -150,6 +154,7 @@ export const tellSeller = Effect.fnUntraced(function* (
     topic: 'auction.ended',
     text,
     values,
+    link: 'selling/inventory',
   });
 });
 

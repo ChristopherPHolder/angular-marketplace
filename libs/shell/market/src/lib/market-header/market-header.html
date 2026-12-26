@@ -49,7 +49,10 @@
     @if (tool.widget === bag) {
       <core-widget-host interactionBagTarget [placement]="tool" />
     } @else {
-      <core-widget-host [placement]="tool" />
+      <core-widget-host
+        [class.spare]="tool.widget === bell"
+        [placement]="tool"
+      />
     }
   }
   <mkt-account-menu

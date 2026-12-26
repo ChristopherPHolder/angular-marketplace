@@ -19,6 +19,7 @@ export const openShop = Effect.fn('openShop')(function* (
       text: 'Your shop {shop} is open. Go to “Start selling” to work for it.',
       values: { shop: String(name) },
       tone: 'success',
+      link: 'selling/onboarding',
     });
   }
   if (status === 'blocked') {

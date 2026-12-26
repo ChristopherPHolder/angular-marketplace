@@ -4,18 +4,32 @@ import { Words } from '../words';
 export const communication: Words = {
   Dismiss: 'Descartar',
   'Sign in to write a message': 'Inicia sesión para escribir un mensaje',
+  'Before that': 'Antes de eso',
+  'How you hear from us': 'Cómo te avisamos',
+  'It is about something you sell.': 'Es sobre algo que vendes.',
+  'Mark everything as read': 'Marcar todo como leído',
+  'Nothing has happened yet': 'Aún no ha pasado nada',
   'Report a listing': 'Denunciar un anuncio',
   'Do you bring the material?': '¿Llevas tú el material?',
   'How soon could you begin?': '¿Cuándo podrías empezar?',
   'Report a person': 'Denunciar a una persona',
   'Report this listing': 'Denunciar este anuncio',
   'Say it': 'Dilo',
+  'Say thank you, or set something straight.': 'Da las gracias o aclara algo.',
   'Search in conversations': 'Buscar en las conversaciones',
   'Somebody reported {what}': 'Alguien ha denunciado {what}',
+  'Somebody should be at home.': 'Debería haber alguien en casa.',
+  'Something you saved costs less now.':
+    'Algo que guardaste ahora cuesta menos.',
   'Thank you. We look at it today.': 'Gracias. Lo revisamos hoy.',
+  'The price went down': 'Ha bajado el precio',
   'The seller won’t know who told us.':
     'El vendedor no sabrá quién nos lo ha dicho.',
   'They won’t know who told us.': 'No sabrán quién nos lo ha dicho.',
+  'Try another card, we keep it for a day.':
+    'Prueba con otra tarjeta, te lo guardamos un día.',
+  'We couldn’t load the notifications':
+    'No hemos podido cargar las notificaciones',
   'We have new ways to pay. Have a look.':
     'Tenemos nuevas formas de pago. Échales un vistazo.',
   'What is new on this market.': 'Las novedades de este mercado.',
@@ -23,6 +37,14 @@ export const communication: Words = {
   'It knows your orders and our rules. A person takes over whenever you say so.':
     'Conoce tus pedidos y nuestras normas. Una persona toma el relevo cuando tú lo digas.',
   'Try this': 'Prueba esto',
+  'You find it here when somebody answers, buys, or something is on its way.':
+    'Aquí lo encuentras cuando alguien responde, compra o algo está en camino.',
+  'You have 48 hours to pay.': 'Tienes 48 horas para pagar.',
+  'You have seen everything': 'Ya lo has visto todo',
+  'You have until tonight.': 'Tienes hasta esta noche.',
+  'Your offer was accepted': 'Han aceptado tu oferta',
+  'Your parcel arrives today': 'Tu paquete llega hoy',
+  'Your payment didn’t work': 'Tu pago no ha funcionado',
   '{name} has no account here. Answer by e-mail or phone.':
     '{name} no tiene cuenta aquí. Responde por correo o teléfono.',
   'What would it cost, roughly?': '¿Cuánto costaría, más o menos?',

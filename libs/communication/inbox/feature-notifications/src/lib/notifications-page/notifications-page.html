@@ -1,0 +1,110 @@
+<core-page-layout page="communication/inbox/notifications">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Notifications"
+      intro="What happened since you were last here."
+    />
+    <div class="tools">
+      <ds-segmented-control
+        [label]="'Which ones' | text"
+        [value]="isOnlyNew() ? 'unread' : 'all'"
+        (valueChange)="
+          address.show({ status: $event === 'unread' ? 'unread' : '' })
+        "
+      >
+        <ds-segmented-option value="all">{{
+          'All' | text
+        }}</ds-segmented-option>
+        <ds-segmented-option value="unread">
+          {{ 'New' | text }}
+          @if (unreadCount(); as count) {
+            <span class="count">{{ count }}</span>
+          }
+        </ds-segmented-option>
+      </ds-segmented-control>
+      @if (unreadCount()) {
+        <button
+          type="button"
+          dsButton
+          variant="ghost"
+          size="small"
+          [disabled]="work.isBusy()"
+          (click)="readAll()"
+        >
+          <ds-icon name="check" /> {{ 'Mark everything as read' | text }}
+        </button>
+      }
+      <a
+        dsButton
+        variant="ghost"
+        size="small"
+        class="settings"
+        coreMarketLink="account/preferences"
+        ><ds-icon name="settings" /> {{ 'How you hear from us' | text }}</a
+      >
+    </div>
+    @if (work.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    @if (times(); as times) {
+      @for (group of times; track group.time.name) {
+        <section>
+          <h2>{{ group.time.label | text }}</h2>
+          <ul>
+            @for (one of group.notifications; track one.id) {
+              <li
+                [animate.enter]="isShown() ? 'comes' : ''"
+                [animate.leave]="isShown() ? 'goes' : ''"
+              >
+                <communication-notification-row
+                  [notification]="one"
+                  [isAway]="awayIds().has(one.id)"
+                  [isRecent]="group.time.isRecent"
+                  (read)="read(one)"
+                  (putAway)="putAway(one)"
+                  (takeBack)="takeBack(one)"
+                />
+              </li>
+            }
+          </ul>
+        </section>
+      } @empty {
+        <ds-empty-state
+          icon="bell"
+          [heading]="
+            (isOnlyNew()
+              ? 'You have seen everything'
+              : 'Nothing has happened yet'
+            ) | text
+          "
+        >
+          <p>
+            {{
+              'You find it here when somebody answers, buys, or something is on its way.'
+                | text
+            }}
+          </p>
+        </ds-empty-state>
+      }
+      @if (hasMore()) {
+        <button
+          type="button"
+          dsButton
+          variant="secondary"
+          class="more"
+          [disabled]="list.isLoading()"
+          (click)="showMore()"
+        >
+          {{ 'Show earlier ones' | text }}
+        </button>
+      }
+    } @else if (list.error()) {
+      <core-error-message
+        message="We couldn’t load the notifications"
+        (retry)="list.reload()"
+      />
+    } @else {
+      <ds-loading-state like="row" [count]="6" [label]="'Loading' | text" />
+    }
+  </ng-template>
+</core-page-layout>

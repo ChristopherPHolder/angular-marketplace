@@ -1,6 +1,8 @@
 import { Component, computed, inject, output } from '@angular/core';
 import { Interactions } from '@marketplace/core/interactions/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Modules } from '@marketplace/core/modules/util';
+import { MarketLink } from '@marketplace/core/navigation/ui';
 import {
   NewNotification,
   Notification,
@@ -28,13 +30,14 @@ const TOASTS_AT_ONCE = 3;
  */
 @Component({
   selector: 'core-notification-outlet',
-  imports: [Banner, Button, Dialog, TextPipe, Toast, ToastRegion],
+  imports: [Banner, Button, Dialog, MarketLink, TextPipe, Toast, ToastRegion],
   templateUrl: './notification-outlet.html',
   styleUrl: './notification-outlet.scss',
 })
 export class NotificationOutlet {
   private readonly interactions = inject(Interactions);
   private readonly notifications = inject(Notifications);
+  private readonly modules = inject(Modules);
 
   /** Somebody pressed the button of a notification. */
   readonly action = output<NotificationAction>();
@@ -62,6 +65,11 @@ export class NotificationOutlet {
     danger: 'danger',
   } as const;
 
+  /** Nowhere, when this market doesn't have such a page. */
+  protected linkOf({ link }: Notification): string | undefined {
+    return link && this.modules.hasPage(link) ? link : undefined;
+  }
+
   protected choose(one: Notification, action: NotificationAction): void {
     this.action.emit(action);
     this.close(one);
@@ -85,4 +93,5 @@ export class NotificationOutlet {
 const isSame = (one: Notification, other: Notification): boolean =>
   one.topic === other.topic &&
   one.text === other.text &&
+  one.detail === other.detail &&
   JSON.stringify(one.values) === JSON.stringify(other.values);

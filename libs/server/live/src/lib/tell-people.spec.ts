@@ -2,7 +2,10 @@
 import { Effect, Queue } from 'effect';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { sellerMother } from '@marketplace/entities/seller/testing';
-import { NewNotification } from '@marketplace/core/notifications/util';
+import {
+  NOTIFICATION_TOPIC,
+  NewNotification,
+} from '@marketplace/core/notifications/util';
 import { Item } from '@marketplace/server/open-market';
 import { createMarketServer } from '@marketplace/server/testing';
 import { LiveHub } from './live-hub';
@@ -132,16 +135,62 @@ describe('tellPeople', () => {
     expect(told).toEqual([[ADA, 'auction.outbid']]);
   });
 
+  it('keeps it in the inbox, with the way to what it is about', async () => {
+    const { tell, inbox } = await openMarket();
+    const offer = { id: 'demo:1', listingId: 'demo:shoe', buyerId: ADA };
+
+    await tell({ kind: 'offer', item: offer, by: ADA });
+
+    expect(await inbox()).toMatchObject([
+      {
+        recipientId: BEN,
+        topic: 'offer.received',
+        title: 'You received an offer',
+        link: 'selling/offers-received/answer-an-offer/demo:1',
+      },
+    ]);
+  });
+
+  it('keeps the same only once until somebody has read it', async () => {
+    const { tell, inbox } = await openMarket();
+    const bid = { listingId: 'demo:shoe', listingName: 'Comet', bidderId: BEN };
+
+    for (const id of ['demo:new', 'demo:new'])
+      await tell({ kind: 'bid', item: { ...bid, id }, by: BEN });
+
+    expect(await inbox()).toMatchObject([
+      {
+        title: 'Somebody bid more than you for Comet',
+        pattern: { values: { what: 'Comet' } },
+      },
+    ]);
+  });
+
+  it('leaves messages where people read them', async () => {
+    const { tell, inbox } = await openMarket();
+    const said = { id: '1', authorName: 'Ada', text: 'Is it still there?' };
+
+    await tell({
+      kind: 'conversation',
+      item: { id: 'demo:1', startedById: ADA, withId: BEN, messages: [said] },
+      by: ADA,
+    });
+
+    expect(await inbox()).toEqual([]);
+  });
+
+  interface Happened {
+    readonly kind: string;
+    readonly item: Item;
+    readonly before?: Item;
+    readonly by: string;
+  }
+
   /** Who hears what: `[person, topic]`. */
-  async function tellAbout({
-    by,
-    ...change
-  }: {
-    kind: string;
-    item: Item;
-    before?: Item;
-    by: string;
-  }): Promise<[string, string][]> {
+  const tellAbout = async (happened: Happened) =>
+    (await openMarket()).tell(happened);
+
+  async function openMarket() {
     const order: Item = { id: 'demo:7', sellerId: 'demo:kicks' };
     // Highest first, the new one among them.
     const bid: Item[] = [
@@ -156,10 +205,11 @@ describe('tellPeople', () => {
         seller: [sellerMother.build({ id: 'demo:kicks', userId: BEN })],
         order: [order],
         bid,
+        notification: [],
       },
     });
     const market = await server.market();
-    const told = Effect.gen(function* () {
+    const tell = Effect.fnUntraced(function* ({ by, ...change }: Happened) {
       const { listen } = yield* LiveHub;
       const everybody = yield* Effect.forEach([ADA, BEN], (personId) =>
         Effect.map(listen({ personId, market: market.name }), (heard) => ({
@@ -174,12 +224,18 @@ describe('tellPeople', () => {
       });
       const all: [string, string][] = [];
       for (const { personId, heard } of everybody) {
-        for (const { message } of heard ? yield* Queue.clear(heard) : []) {
-          all.push([personId, (message as NewNotification).topic]);
+        for (const { topic, message } of heard
+          ? yield* Queue.clear(heard)
+          : []) {
+          if (topic === NOTIFICATION_TOPIC)
+            all.push([personId, (message as NewNotification).topic]);
         }
       }
       return all;
     });
-    return server.run(Effect.scoped(told));
+    return {
+      tell: (happened: Happened) => server.run(Effect.scoped(tell(happened))),
+      inbox: () => server.run(market.data.all('notification')),
+    };
   }
 });

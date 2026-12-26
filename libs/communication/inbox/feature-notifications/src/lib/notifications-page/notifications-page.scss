@@ -1,0 +1,75 @@
+/* Lines that go across a wide screen are hard to follow. */
+.tools,
+section {
+  max-inline-size: 52rem;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  margin-block-end: calc(var(--space) * 6);
+}
+
+.count {
+  margin-inline-start: var(--space);
+  font-variant-numeric: tabular-nums;
+}
+
+.settings {
+  margin-inline-start: auto;
+}
+
+section {
+  margin-block-end: calc(var(--space) * 7);
+}
+
+h2 {
+  margin: 0 0 calc(var(--space) * 2);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  list-style: none;
+}
+
+li + li {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.comes {
+  animation: comes calc(var(--motion) * 3) var(--ease-out);
+}
+
+.goes {
+  animation: goes var(--motion) var(--ease-out) forwards;
+}
+
+@keyframes comes {
+  from {
+    background: color-mix(in srgb, var(--color-primary) 22%, transparent);
+    opacity: 0;
+    translate: 0 -1.5rem;
+  }
+}
+
+@keyframes goes {
+  to {
+    opacity: 0;
+    translate: 1.5rem 0;
+  }
+}
+
+@media (max-width: 479px) {
+  .settings {
+    margin-inline-start: 0;
+  }
+}

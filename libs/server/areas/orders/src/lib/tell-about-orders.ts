@@ -20,13 +20,20 @@ export const tellAboutOrders = Effect.fn('tellAboutOrders')(function* (
       topic: 'order.delivered',
       text: 'Your order is there. Is everything as it should be?',
       tone: 'success',
+      detail: String(item['number']),
+      link: `orders/history/order/${item.id}`,
     });
   if (kind !== 'claim') return;
   const seller = yield* sellerOf(market, item['orderId']);
+  const forSeller = {
+    link: `selling/returns-received/return-decision/${item.id}`,
+    detail: String(item['orderName']),
+  };
   if (status === 'waiting-for-seller' && before['status'] !== 'open')
     yield* tell(seller, {
       topic: 'claim.answered',
       text: 'Your buyer answered. It is your turn.',
+      ...forSeller,
     });
   if (status === 'escalated') {
     const news: NewNotification = {
@@ -34,8 +41,12 @@ export const tellAboutOrders = Effect.fn('tellAboutOrders')(function* (
       text: 'We look into a claim ourselves now',
       tone: 'warning',
     };
-    yield* tell(item['openedById'], news);
-    yield* tell(seller, news);
+    yield* tell(item['openedById'], {
+      ...news,
+      ...forSeller,
+      link: `orders/claims/claim/${item.id}`,
+    });
+    yield* tell(seller, { ...news, ...forSeller });
   }
 });
 

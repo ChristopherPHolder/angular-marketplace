@@ -98,6 +98,7 @@ export function approvalDesk(world: AutomationWorld, items: AutomationItems) {
             : '{name} needs your answer',
           values: { name: run.aboutName ?? run.workflowName },
           tone: state.isLate ? 'warning' : 'neutral',
+          link: 'automation/approvals/my-approvals',
         });
       }
       const after = yield* keep(run, step, { asked });

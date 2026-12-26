@@ -41,6 +41,12 @@ const PLACES: readonly Place[] = [
     module: 'communication/messages',
   },
   {
+    label: 'Notifications',
+    path: 'communication/inbox',
+    icon: 'bell',
+    module: 'communication/inbox',
+  },
+  {
     label: 'Favourites',
     path: 'discovery/saved',
     icon: 'heart',

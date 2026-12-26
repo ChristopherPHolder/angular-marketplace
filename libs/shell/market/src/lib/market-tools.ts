@@ -5,6 +5,8 @@ import { MarketStore } from '@marketplace/core/configuration/util';
 import { WidgetRegistry } from '@marketplace/core/widgets/util';
 
 export const BAG = 'purchase/bag/bag-button';
+/** The account menu leads there as well, for where there is no room. */
+export const BELL = 'communication/inbox/notification-bell';
 
 /**
  * What stands in the header of every market, left out where its domain is
@@ -12,6 +14,7 @@ export const BAG = 'purchase/bag/bag-button';
  */
 export const HEADER_TOOLS = [
   { widget: 'communication/messages/unread-messages', design: 'compact' },
+  { widget: BELL, design: 'compact' },
   { widget: BAG, design: 'compact' },
 ] as const;
 

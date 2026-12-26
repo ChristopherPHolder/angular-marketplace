@@ -77,7 +77,7 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | [`advertising`](#advertising)                               | Selling              |       5 |         7 |         6 |         1 |        16 |          5 |
 | [`services`](#services)                                     | For everyone         |       8 |        15 |         9 |         1 |        64 |         56 |
 | [`account`](#account)                                       | For everyone         |      10 |        24 |        10 |         1 |        59 |         51 |
-| [`communication`](#communication)                           | For everyone         |       8 |        15 |        12 |         1 |        31 |         23 |
+| [`communication`](#communication)                           | For everyone         |       8 |        15 |        12 |         1 |        33 |         25 |
 | [`community`](#community)                                   | For everyone         |       5 |        12 |         5 |         1 |        12 |          2 |
 | [`blocks`](#blocks)                                         | For everyone         |      15 |         0 |        59 |         1 |        82 |        100 |
 | [`product`](#product)                                       | For everyone         |      25 |        31 |        92 |        27 |       155 |        115 |
@@ -150,15 +150,15 @@ An area is one library with many [parts](architecture.md#libraries-and-their-par
 | Toolkit                                                     |                      |         |           |           |         1 |        14 |          0 |
 | Shell                                                       |                      |         |           |           |         1 |        11 |         13 |
 | Server                                                      |                      |         |           |           |         1 |        36 |          0 |
-| **Total**                                                   |                      | **854** | **3,073** | **1,771** |   **310** | **3,542** |  **2,010** |
+| **Total**                                                   |                      | **854** | **3,073** | **1,771** |   **310** | **3,544** |  **2,012** |
 
 | Type           | Parts | Holds                                                          |
 | -------------- | ----: | -------------------------------------------------------------- |
-| `feature`      |   205 | A page opened by a route, or a few that always change together |
+| `feature`      |   206 | A page opened by a route, or a few that always change together |
 | `widget`       |   430 | A self-contained piece that a layout can place on any page     |
 | `ui`           |   389 | Presentational components                                      |
 | `data-access`  |   978 | State and API calls                                            |
-| `testing`      |   193 | Fakes and sample data for the tests of other parts             |
+| `testing`      |   194 | Fakes and sample data for the tests of other parts             |
 | `shell`        |   830 | A domain's routes, and how the app gives them an address       |
 | `registration` |    76 | The names of what an area has, and where to load it            |
 | `util`         |   229 | Types and plain functions                                      |

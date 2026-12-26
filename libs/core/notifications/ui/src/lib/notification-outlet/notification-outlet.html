@@ -50,6 +50,9 @@
       (dismissed)="close(one)"
     >
       {{ one.text | text: one.values }}
+      @if (one.detail) {
+        <small>{{ one.detail }}</small>
+      }
       @if (one.action; as action) {
         <button
           slot="action"
@@ -59,6 +62,15 @@
         >
           {{ action.label | text }}
         </button>
+      } @else if (linkOf(one); as link) {
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- a link has both -->
+        <a
+          slot="action"
+          class="action"
+          [coreMarketLink]="link"
+          (click)="close(one)"
+          >{{ 'Have a look' | text }}</a
+        >
       }
     </ds-toast>
   }

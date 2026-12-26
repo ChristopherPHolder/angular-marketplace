@@ -10,6 +10,7 @@ import {
 } from '@marketplace/server/plugins';
 import {
   KEPT_DAYS,
+  MY_BIDS,
   auctionWinners,
   tellSeller,
   tellWhoCanPay,
@@ -83,6 +84,7 @@ const tellEverybody = Effect.fnUntraced(function* (
       topic: 'auction.lost',
       text: 'Somebody else won: {title}',
       values,
+      link: MY_BIDS,
     });
   }
   yield* tellSeller(
