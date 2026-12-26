@@ -38,7 +38,7 @@ import { SearchIndexes, searchRoutes } from '@marketplace/server/search';
 import { FromVisitor } from '@marketplace/server/session';
 import { settingsRoutes } from '@marketplace/server/settings';
 import { sessionRoutes } from '@marketplace/server/sign-in';
-import { TrackedEvents, trackingRoutes } from '@marketplace/server/tracking';
+import { Traffic, trackingRoutes } from '@marketplace/server/tracking';
 import { DemoPerson, demoPeopleRoute } from './demo-people';
 import { areaServices } from './markets/area-markets';
 import { areaPlugins } from './registry/area-plugins';
@@ -48,7 +48,7 @@ export interface ApiOptions {
   readonly demoPeople?: readonly DemoPerson[];
   /** Others bid, buy and answer while somebody looks. Never where people do that themselves. */
   readonly isLively?: boolean;
-  /** Markets with real people in them. Nobody made up does anything there. */
+  /** Markets with real people in them. Nobody and nothing is made up there. */
   readonly hasRealPeople?: (market: string) => boolean;
   /** What people of a market have saved from the start. */
   readonly personalOf?: FirstOf;
@@ -60,8 +60,6 @@ const sharedRoutes = Layer.mergeAll(
   liveUpdates,
   marketListRoutes,
   mapRoutes,
-  reportRoutes,
-  Layer.provide(trackingRoutes, TrackedEvents.layer),
   Layer.provide(mediaRoutes, MediaStore.layer()),
 );
 
@@ -108,6 +106,9 @@ export const api = ({
   Layer.mergeAll(
     sharedRoutes,
     demoPeopleRoute(demoPeople),
+    Layer.mergeAll(trackingRoutes, reportRoutes({ hasRealPeople })).pipe(
+      Layer.provide(Traffic.layer),
+    ),
     marketRoutes(personalOf),
     areaRoutes,
     unknownAddresses,

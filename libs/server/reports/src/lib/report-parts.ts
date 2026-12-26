@@ -37,6 +37,7 @@ const FIXED: Readonly<Record<string, readonly Part[]>> = {
     'Newsletter',
     'Social media',
     'Ads',
+    'Other sites',
   ),
   channel: named(
     'Search engines',
@@ -60,6 +61,10 @@ const FIXED: Readonly<Record<string, readonly Part[]>> = {
   topic: CASE_TOPIC_OPTIONS.map(({ value, label }) => ({ id: value, label })),
 };
 
+/** One of the parts that are the same everywhere, by its id. */
+export const nameOfPart = (by: 'source' | 'device', id: string): Part =>
+  FIXED[by].find((part) => part.id === id) ?? { id, label: id };
+
 /** Sources write `DE`, and people read "Germany". */
 export function countryOf(code: string): Part {
   const label = COUNTRIES.find(({ value }) => value === code)?.label ?? code;
@@ -73,6 +78,7 @@ interface Asked {
   readonly metric: string;
   readonly market: OpenMarket;
   readonly audience: Audience;
+  readonly hasRealPeople: boolean;
 }
 
 /** What comes from the market. A seller only finds their own listings, and no other sellers. */
@@ -107,7 +113,8 @@ const FROM_MARKET: Readonly<
 /**
  * Of all the things that happened, those that belong to each part. A record
  * says itself what was sold, by whom and to where. The rest, such as the way
- * somebody came here, is guessed once for each record and stays the same.
+ * somebody came here, is guessed once for each record and stays the same. Where
+ * people are real nothing is guessed, and what nobody knows is in no part.
  */
 export const splitBy = Effect.fnUntraced(function* (
   by: string,
@@ -167,7 +174,8 @@ const partsOfEach = Effect.fnUntraced(function* (
   return ({ id, addressId, parts = {} }) => {
     if (parts[by]) return [parts[by]];
     const country = countries.get(addressId ?? '');
-    return country ?? guess(possible, `${by} ${id}`);
+    if (country || asked.hasRealPeople) return country ?? [];
+    return guess(possible, `${by} ${id}`);
   };
 });
 
@@ -249,7 +257,7 @@ export const findPart = Effect.fnUntraced(function* (
   return other && { part: partOf(other, 'title'), index: count, count };
 });
 
-const partOf = (item: Item, field: string): Part => ({
+export const partOf = (item: Item, field: string): Part => ({
   id: item.id,
   label: String(item[field]),
 });
@@ -269,7 +277,7 @@ const asSearch = (title: string) =>
     .toLowerCase();
 
 /** Every widget a market has put somewhere, wherever in its pages that is. */
-function widgetsOn(pages: unknown): readonly Part[] {
+export function widgetsOn(pages: unknown): readonly Part[] {
   const names = new Set<string>();
   JSON.stringify(pages, (key, value: WidgetPlacement['widget']) => {
     if (key === 'widget' && typeof value === 'string') names.add(value);

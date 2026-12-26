@@ -41,6 +41,15 @@ describe(MetricTile, () => {
     expect(read()).not.toContain('Loading');
   });
 
+  it('has no number where nobody counts', async () => {
+    const { read } = mountTile(
+      createMetricReport({ value: 0, before: 0, isUnknown: true }),
+    );
+
+    await expect.poll(read).toContain('Nobody counts this here yet');
+    expect(read()).not.toContain('0');
+  });
+
   it('says what it is compared with', async () => {
     const { read } = mountTile(
       createMetricReport({ value: 1500, before: 1200 }),

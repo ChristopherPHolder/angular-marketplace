@@ -1,19 +1,33 @@
 // @vitest-environment node
+import { Layer } from 'effect';
 import { addressMother } from '@marketplace/entities/address/testing';
 import { claimMother } from '@marketplace/entities/claim/testing';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { orderMother } from '@marketplace/entities/order/testing';
 import { reviewMother } from '@marketplace/entities/review/testing';
+import { addDays, toDay } from '@marketplace/core/reporting/util';
 import { euros } from '@marketplace/core/kinds/testing';
 import {
   MarketServerOptions,
   createMarketServer,
 } from '@marketplace/server/testing';
+import { Traffic, trackingRoutes } from '@marketplace/server/tracking';
 import { reportRoutes } from './reports-routes';
 
+/** Together with what they count. */
+const routesWith = (options?: Parameters<typeof reportRoutes>[0]) =>
+  Layer.mergeAll(trackingRoutes, reportRoutes(options)).pipe(
+    Layer.provide(Traffic.layer),
+  );
+
 /** Two shops with as much for sale, or whatever a test is about. */
-const createTestServer = (items: MarketServerOptions['items'] = {}) =>
-  createMarketServer(reportRoutes, {
+const createTestServer = (
+  items: MarketServerOptions['items'] = {},
+  options?: Parameters<typeof reportRoutes>[0],
+  modules: readonly string[] = [],
+) =>
+  createMarketServer(routesWith(options), {
+    expandModules: (chosen) => [...chosen, ...modules],
     items: {
       listing: ['demo:kicks', 'demo:other'].flatMap((sellerId) =>
         Array.from({ length: 120 }, (_, index) =>
@@ -502,6 +516,94 @@ describe('reportRoutes', () => {
       const { value } = await ask('conversion');
 
       expect(value).toBeCloseTo((100 * orders) / views, 0);
+    });
+  });
+
+  describe('of who looked', () => {
+    const TODAY = toDay(new Date());
+    const LATELY = `from=${addDays(TODAY, -2)}&to=${TODAY}`;
+    const open = async (
+      hasRealPeople: boolean,
+      modules = ['account/privacy'],
+    ) => {
+      const server = await createTestServer(
+        {
+          listing: ['demo:1', 'demo:2'].map((id) =>
+            listingMother.build({
+              id,
+              title: `Listing ${id}`,
+              sellerId: 'demo:kicks',
+              status: 'live',
+            }),
+          ),
+        },
+        { hasRealPeople: () => hasRealPeople },
+        modules,
+      );
+      const ben = await server.signedIn('ben');
+      return {
+        look: () =>
+          server.visitor().ask({
+            method: 'POST',
+            url: '/api/markets/sneakers/tracking',
+            headers: { 'content-type': 'text/plain' },
+            payload: JSON.stringify({
+              from: 'newsletter',
+              events: ['demo:1', 'demo:1', 'demo:2'].map((id) => ({
+                type: 'page-view',
+                path: `/sneakers/listing/details/${id}`,
+              })),
+            }),
+          }),
+        ask: async (path: string, more = '') =>
+          (await ben.get(`/api/reports/${path}?${LATELY}${more}`)).json(),
+      };
+    };
+
+    it('adds what happens to the past of a demo', async () => {
+      const { look, ask } = await open(false);
+      const earlier = await ask('views');
+
+      await look();
+
+      const now = await ask('views');
+      expect(now.value).toBe(earlier.value + 3);
+      expect(now.days.at(-1)).toBe(earlier.days.at(-1) + 3);
+      expect(now.days[0]).toBe(earlier.days[0]);
+    });
+
+    it('makes nothing up where people are real', async () => {
+      const { look, ask } = await open(true);
+      await look();
+
+      // Nobody knows about the days before there was anything to count with.
+      expect(await ask('views')).toMatchObject({ days: [null, null, 3] });
+      expect(await ask('views', '&listing=demo:2')).toMatchObject({ value: 1 });
+      expect(await ask('visitors')).toMatchObject({ value: 1, before: 0 });
+      expect(await ask('visitors/by/listing')).toHaveLength(2);
+      expect(await ask('views/by/source')).toEqual([
+        { id: 'newsletter', label: 'Newsletter', value: 3, before: 0 },
+      ]);
+      expect(await ask('views/by/country')).toEqual([]);
+    });
+
+    it('says so where nobody counts something', async () => {
+      const { ask } = await open(true);
+
+      expect(await ask('searches')).toMatchObject({
+        isUnknown: true,
+        days: [null, null, null],
+        value: 0,
+      });
+      expect(await ask('orders')).not.toHaveProperty('isUnknown');
+      expect(await ask('views')).not.toHaveProperty('isUnknown');
+    });
+
+    it('counts nobody in a market that never asks them', async () => {
+      const { ask } = await open(true, []);
+
+      expect(await ask('views')).toMatchObject({ isUnknown: true });
+      expect(await ask('conversion')).toMatchObject({ isUnknown: true });
     });
   });
 });

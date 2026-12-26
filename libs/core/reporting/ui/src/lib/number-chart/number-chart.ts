@@ -50,9 +50,13 @@ export class NumberChart {
   protected readonly format = computed(() =>
     metricFormat(this.metric().unit, this.market.configuration().currency),
   );
-  private readonly points = computed((): readonly ChartSlice[] => {
+  private readonly found = computed(() => {
     const report = this.report();
-    const found = report.hasValue() ? report.value() : undefined;
+    return report.hasValue() ? report.value() : undefined;
+  });
+  protected readonly isUnknown = computed(() => !!this.found()?.isUnknown);
+  private readonly points = computed((): readonly ChartSlice[] => {
+    const found = this.found();
     if (!found) return [];
     // Days nobody counted are left out, not shown as nothing.
     return daysIn(found.range).flatMap((day, index) => {

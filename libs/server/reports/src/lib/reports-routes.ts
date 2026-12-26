@@ -20,9 +20,10 @@ import {
   noMarket,
 } from '@marketplace/server/open-market';
 import { Access, FromVisitor, whenSignedIn } from '@marketplace/server/session';
+import { Traffic } from '@marketplace/server/tracking';
 import { STEPS, count, countParts } from './count';
 import { audienceOf } from './report-access';
-import { Subject } from './subject';
+import { Subject, canCountPeople } from './subject';
 
 const LONGEST_RANGE = 731;
 /** What a number can be about: one listing, or one channel. */
@@ -55,6 +56,7 @@ const Report = Schema.Struct({
   about: maybe(Schema.String),
   value: Schema.Finite,
   before: Schema.Finite,
+  isUnknown: Schema.optionalKey(Schema.Literal(true)),
 });
 
 const Part = Schema.Struct({
@@ -85,66 +87,79 @@ const ReportsApi = HttpApi.make('reports').add(
     .middleware(FromVisitor),
 );
 
-const handlers = HttpApiBuilder.group(
-  ReportsApi,
-  'reports',
-  Effect.fnUntraced(function* (all) {
-    const markets = yield* Markets;
-    const subjectOf = Effect.fnUntraced(function* (
-      query: typeof Query.Type,
-      metric: string,
-    ) {
-      const audience = yield* audienceOf(metric, query.module);
-      const market = yield* Effect.provideService(
-        marketOfVisitor,
-        Markets,
-        markets,
-      );
-      if (!market) return yield* noMarket();
-      const { from, to, against = 'before' } = query;
-      const days = countDays({ from, to });
-      if (days <= 0 || days > LONGEST_RANGE) {
-        return yield* new Unreadable({ message: 'Choose another period' });
-      }
-      if (against === 'similar' && !audience.sellerId) {
-        return yield* new Unreadable({
-          message: 'A market has no others like it',
-        });
-      }
-      const by = SCOPES.find((scope) => query[scope] !== undefined);
-      const subject: Subject = {
-        metric,
-        market,
-        audience,
-        range: { from, to },
-        against,
-        ...(by ? { only: { by, id: query[by] ?? '' } } : {}),
-      };
-      return subject;
-    });
+interface ReportOptions {
+  /** Markets with real people in them. Nothing is made up there. */
+  readonly hasRealPeople?: (market: string) => boolean;
+}
 
-    return all
-      .handle('whole', ({ params, query }) =>
-        Effect.flatMap(subjectOf(query, params.metric), count),
-      )
-      .handle(
-        'parts',
-        Effect.fnUntraced(function* ({ params: { metric, part }, query }) {
-          // The steps to an order are numbers of their own.
-          if (part === 'step') {
-            for (const [step] of STEPS) yield* audienceOf(step, query.module);
-          }
-          return yield* countParts(yield* subjectOf(query, metric), part);
-        }),
-      );
-  }),
-);
+const handlers = ({ hasRealPeople = () => false }: ReportOptions) =>
+  HttpApiBuilder.group(
+    ReportsApi,
+    'reports',
+    Effect.fnUntraced(function* (all) {
+      const markets = yield* Markets;
+      const traffic = yield* Traffic;
+      const subjectOf = Effect.fnUntraced(function* (
+        query: typeof Query.Type,
+        metric: string,
+      ) {
+        const audience = yield* audienceOf(metric, query.module);
+        const market = yield* Effect.provideService(
+          marketOfVisitor,
+          Markets,
+          markets,
+        );
+        if (!market) return yield* noMarket();
+        const { from, to, against = 'before' } = query;
+        const days = countDays({ from, to });
+        if (days <= 0 || days > LONGEST_RANGE) {
+          return yield* new Unreadable({ message: 'Choose another period' });
+        }
+        if (against === 'similar' && !audience.sellerId) {
+          return yield* new Unreadable({
+            message: 'A market has no others like it',
+          });
+        }
+        const by = SCOPES.find((scope) => query[scope] !== undefined);
+        const subject: Subject = {
+          metric,
+          market,
+          audience,
+          range: { from, to },
+          against,
+          ...(canCountPeople(yield* market.configuration)
+            ? { counted: yield* traffic.of(market.name) }
+            : {}),
+          hasRealPeople: hasRealPeople(market.name),
+          ...(by ? { only: { by, id: query[by] ?? '' } } : {}),
+        };
+        return subject;
+      });
+
+      return all
+        .handle('whole', ({ params, query }) =>
+          Effect.flatMap(subjectOf(query, params.metric), count),
+        )
+        .handle(
+          'parts',
+          Effect.fnUntraced(function* ({ params: { metric, part }, query }) {
+            // The steps to an order are numbers of their own.
+            if (part === 'step') {
+              for (const [step] of STEPS) yield* audienceOf(step, query.module);
+            }
+            return yield* countParts(yield* subjectOf(query, metric), part);
+          }),
+        );
+    }),
+  );
 
 /**
  * `GET /reports/:metric` and `/reports/:metric/by/:part`. What the market has
- * records of is counted, such as orders. What nobody writes down is made up, and
- * the same every time somebody asks. A seller gets their own.
+ * records of is counted, such as orders, and so is what browsers tell us, such
+ * as who looked. A seller gets their own.
+ *
+ * A demo starts with a past that is made up, and the same every time somebody
+ * asks. Where people are real, a report says that nobody counts something.
  */
-export const reportRoutes = HttpApiBuilder.layer(ReportsApi).pipe(
-  Layer.provide(handlers),
-);
+export const reportRoutes = (options: ReportOptions = {}) =>
+  HttpApiBuilder.layer(ReportsApi).pipe(Layer.provide(handlers(options)));

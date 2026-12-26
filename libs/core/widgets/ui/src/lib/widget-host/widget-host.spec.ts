@@ -135,6 +135,19 @@ describe(WidgetHost, () => {
     ]);
   });
 
+  it('counts when somebody presses something in it, and nothing else', async () => {
+    stubVisibility();
+    mountHost({ widget: 'listing/details/gallery' });
+    const { events } = TestBed.inject(TrackerFake);
+
+    await userEvent.click(await screen.findByRole('button'));
+    await userEvent.click(screen.getByTestId('page'));
+
+    expect(events()).toEqual([
+      { type: 'widget-click', widget: 'listing/details/gallery' },
+    ]);
+  });
+
   function readPage() {
     return screen.getByTestId('page').textContent.trim();
   }

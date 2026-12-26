@@ -32,6 +32,8 @@ interface Asked {
 
 export interface Recorded {
   readonly folding: Folding;
+  /** The first day anybody counted. Records are there from the start. */
+  readonly since?: string;
   readonly happened: (asked: Asked) => Effect.Effect<readonly Happened[]>;
 }
 
@@ -216,6 +218,9 @@ const RECORDED: Readonly<Partial<Record<MetricName, Recorded>>> = {
       ),
   },
 };
+
+/** Counted from records, but which of them it is about is only guessed. */
+export const isGuess = (metric: string) => metric === 'ad-orders';
 
 /** Nothing for what nobody writes down, such as who only looked. */
 export const recordedAs = (metric: string): Recorded | undefined =>

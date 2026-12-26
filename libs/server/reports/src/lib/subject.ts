@@ -1,4 +1,5 @@
 import { DateTime, Effect } from 'effect';
+import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import {
   ComparedWith,
   DateRange,
@@ -7,6 +8,7 @@ import {
   toDay,
 } from '@marketplace/core/reporting/util';
 import { OpenMarket } from '@marketplace/server/open-market';
+import type { DayCount } from '@marketplace/server/tracking';
 import type { Audience } from './report-access';
 
 /** Everything else is unknown until it happened. */
@@ -19,8 +21,21 @@ export interface Subject {
   readonly audience: Audience;
   readonly range: DateRange;
   readonly against: ComparedWith;
+  /** What browsers told this market so far, unless it never asks people for that. */
+  readonly counted?: readonly DayCount[];
+  /** Then nothing is made up. */
+  readonly hasRealPeople: boolean;
   /** Only one part of it: `{ by: 'listing', id: 'demo:4' }`. */
   readonly only?: { readonly by: string; readonly id: string };
+}
+
+/** Whether somebody can say yes to being counted, or doesn't have to. */
+export function canCountPeople({
+  modules,
+  consent: { purposes, before } = {},
+}: MarketConfiguration): boolean {
+  if (purposes && !purposes.includes('measuring')) return false;
+  return before === 'everything' || modules.includes('account/privacy');
 }
 
 /** What is counted, and what that is compared with. */
