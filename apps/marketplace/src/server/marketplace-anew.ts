@@ -22,6 +22,8 @@ export interface MarketplaceAnew {
     storage: Storage,
     ownAddress: string,
   ) => MarketplaceOptions;
+  /** Files and the like. Without them there is no disk. */
+  readonly services?: typeof HttpServer.layerServices;
   /** What every such server needs besides: where it writes its log. */
   readonly around?: Layer.Layer<never>;
 }
@@ -60,6 +62,7 @@ export function marketplaceAnew({
   database,
   markets,
   optionsFor,
+  services = HttpServer.layerServices,
   around = Layer.empty,
 }: MarketplaceAnew): Handler {
   const about = (request: Request) => {
@@ -84,7 +87,7 @@ export function marketplaceAnew({
           Layer.provide([
             KeptData.layerOf(() => storage),
             Layer.succeed(StaysUp, false),
-            HttpServer.layerServices,
+            services,
             around,
           ]),
         ),
