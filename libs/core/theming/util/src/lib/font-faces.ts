@@ -6,9 +6,9 @@ const FILE = /^\/(?!\/)[\w./-]+\.woff2$/;
 const WEIGHTS = /^\d{3,4}( \d{3,4})?$/;
 
 /** Fonts every device has one of, and that are about as wide as each other. */
-const EVERYWHERE = ['Arial', 'Liberation Sans', 'Roboto'];
-/** From here on a browser takes the bold file of those. */
-const BOLD = 600;
+const REGULAR = 'local("Arial"),local("Liberation Sans"),local("Roboto")';
+const BOLD =
+  'local("Arial Bold"),local("Liberation Sans Bold"),local("Roboto Bold")';
 
 /** The fonts a market brings that can be trusted. What could be anything else is left out. */
 function trusted(fonts: readonly MarketFont[]): readonly MarketFont[] {
@@ -49,15 +49,12 @@ export function fontsToPreload(
 function standInFaces(family: string, standIn: FontStandIn): string {
   const { size, boldSize = size, ascent, descent } = standIn;
   if (![size, boldSize, ascent ?? 0, descent ?? 0].every(isPercent)) return '';
-  const face = (weights: string, suffix: string, adjust: number) => {
-    const local = EVERYWHERE.map((name) => `local("${name}${suffix}")`);
+  const face = (weights: string, source: string, adjust: number) => {
     const reach = (name: string, share?: number) =>
       share === undefined ? '' : `;${name}-override:${percent(share / adjust)}`;
-    return `@font-face{font-family:"${family} Stand-in";src:${local.join(',')};font-weight:${weights};size-adjust:${percent(adjust / 100)}${reach('ascent', ascent)}${reach('descent', descent)};line-gap-override:0%}`;
+    return `@font-face{font-family:"${family} Stand-in";src:${source};font-weight:${weights};size-adjust:${percent(adjust / 100)}${reach('ascent', ascent)}${reach('descent', descent)};line-gap-override:0%}`;
   };
-  return (
-    face(`100 ${BOLD - 1}`, '', size) + face(`${BOLD} 900`, ' Bold', boldSize)
-  );
+  return face('100 599', REGULAR, size) + face('600 900', BOLD, boldSize);
 }
 
 const isPercent = (value: number) =>
