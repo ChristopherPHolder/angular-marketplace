@@ -60,6 +60,8 @@ The free plan takes the Worker, but gives each request 10 ms of CPU and ends tho
 
 They are in [`cloudflare.config.ts`](../apps/marketplace/cloudflare.config.ts) under `env`, with the same names as [everywhere else](adopting.md#settings). `PORT`, `HOST`, `DATA_FILE`, `MARKETS_DIR` and `LIVELY` mean nothing here: made-up people would need something that runs between two requests.
 
+A Worker has no disk, so a [market of your own](adopting.md#a-market-of-your-own) is built into it: today `mexico-marino`. For another one, name its files in [`market-files.ts`](../apps/marketplace/src/worker/market-files.ts) and its pictures in [`vite.cloudflare.config.mts`](../apps/marketplace/vite.cloudflare.config.mts).
+
 | Setting            | Here                      | Why                                                       |
 | ------------------ | ------------------------- | --------------------------------------------------------- |
 | `NG_ALLOWED_HOSTS` | `localhost,*.workers.dev` | **Add your domain.** Pages are drawn for no other host    |

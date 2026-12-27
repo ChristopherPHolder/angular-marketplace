@@ -8,6 +8,10 @@ import { askOwn, marketplaceAnew } from './server/marketplace-anew';
 import { chosenMarkets, optionsFor } from './server/marketplace-for';
 import type { PageContext } from './server/own-address';
 import { d1Records } from './worker/d1-records';
+import { MARKETS_FOLDER, marketFiles } from './worker/market-files';
+
+/** The later one counts: the services of Effect come with a disk that is empty. */
+const services = Layer.merge(HttpServer.layerServices, marketFiles);
 
 /**
  * The marketplace on Cloudflare. A Worker is not there between two requests
@@ -17,7 +21,11 @@ import { d1Records } from './worker/d1-records';
  */
 const start = Effect.gen(function* () {
   // Made-up people bid and answer between two requests, and nothing is there then.
-  const settings = { ...(yield* environment), isLively: false };
+  const settings = {
+    ...(yield* environment),
+    isLively: false,
+    marketsFolder: MARKETS_FOLDER,
+  };
   const chosen = yield* chosenMarkets(settings);
   const database = d1Records(env.DATA);
   return marketplaceAnew({
@@ -43,12 +51,13 @@ const start = Effect.gen(function* () {
         isPacked: false,
       });
     },
+    services,
     around: Layer.mergeAll(
       Logger.layer([Logger.consoleJson]),
       Layer.succeed(References.MinimumLogLevel, settings.logLevel),
     ),
   });
-}).pipe(Effect.provide(HttpServer.layerServices));
+}).pipe(Effect.provide(services));
 
 /** Read once, with the first request: the settings, and which markets there are. No data. */
 const started = Effect.runSync(Effect.cached(start));

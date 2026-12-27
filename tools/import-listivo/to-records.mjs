@@ -20,7 +20,10 @@ export function toRecords(plan, site, now = new Date()) {
   /** Remembers to fetch it, and says where it will be. */
   const picture = (address, alt, size) => {
     const { pathname } = new URL(address);
-    const name = pathname.replace(/^\/wp-content\/uploads\//, '');
+    const name = pathname
+      .replace(/^\/wp-content\/uploads\//, '')
+      // No server finds a file whose own name is `%E2%80%AF`.
+      .replace(/(%[\dA-F]{2})+/gi, '-');
     const { width, height } = size;
     const [, stem, end] = /^(.*?)(?:-scaled)?(\.\w+)$/.exec(address) ?? [];
     const sized = `${stem}-${width}x${height}${end}`;

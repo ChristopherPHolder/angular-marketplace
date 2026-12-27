@@ -24,7 +24,9 @@ export function d1Records(database: Database): RecordsDatabase {
   // The first batch of a Worker makes the table, so a new database just works.
   let hasTable = false;
   const run = async (statements: readonly Statement[]) => {
-    const all = hasTable ? statements : [database.prepare(TABLE), ...statements];
+    const all = hasTable
+      ? statements
+      : [database.prepare(TABLE), ...statements];
     const answers = await database.batch<KeptRow>(all);
     const own = hasTable ? answers : answers.slice(1);
     hasTable = true;
