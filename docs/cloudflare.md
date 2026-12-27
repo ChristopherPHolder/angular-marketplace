@@ -45,7 +45,7 @@ From your own machine, with the same two variables, `npx nx deploy-cloudflare ma
 
 ### The free plan is not enough
 
-The free plan takes the Worker, but gives each request 10 ms of CPU and ends those that often need more (error 1102). Online, the API used 40 to 190 ms and a page 300 to 1,500, so most pages fail there. The **paid Workers plan** costs 5 dollars a month. On a laptop, the built Worker needs less:
+The free plan takes the Worker, but gives each request 10 ms of CPU and ends those that often need more (error 1102). Online, the API used 40 to 190 ms and a page 300 to 1,500, so most pages fail there. The **paid Workers plan** costs 5 dollars a month, and more use costs more. So set a [spending limit](https://developers.cloudflare.com/workers/platform/spend-management/) for Workers: at the limit, all Workers of the account stop until the next month. `alchemy.run.ts` ends a request after 5 seconds of CPU. A Worker that was deployed before the upgrade keeps the old limit until it is deployed again. On a laptop, the built Worker needs less:
 
 | Request                             | CPU    |
 | ----------------------------------- | ------ |
