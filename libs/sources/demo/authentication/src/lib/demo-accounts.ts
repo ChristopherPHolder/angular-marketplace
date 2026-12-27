@@ -25,6 +25,10 @@ export interface DemoAccountOptions {
     readonly people: Records<DemoPerson>;
     /** Hashes, by the id of a person. */
     readonly passwords: Records<string>;
+    /** Who asked for an account and didn't say the code yet, by address. */
+    readonly waiting: Records<Waiting>;
+    /** The last code that went to an address. */
+    readonly codes: Records<SentCode>;
   };
   /** See `DemoSignIn`. */
   readonly isOpen?: boolean;
@@ -36,18 +40,21 @@ export interface DemoAccountOptions {
   readonly sendCode?: DemoSignIn['sendCode'];
 }
 
-interface Waiting {
+export interface Waiting {
   readonly name: string;
   readonly email: string;
   readonly hash: string;
+}
+
+export interface SentCode {
+  readonly code: string;
+  readonly until: number;
 }
 
 /** Accounts that people open, and the passwords they chose. */
 export class DemoAccounts implements AccountSource {
   private readonly saved: NonNullable<DemoAccountOptions['saved']>;
   private readonly isOpen: boolean;
-  private readonly waiting = new Map<string, Waiting>();
-  private readonly codes = new Map<string, { code: string; until: number }>();
 
   constructor(
     private readonly people: DemoPeople,
@@ -57,6 +64,8 @@ export class DemoAccounts implements AccountSource {
     this.saved = options.saved ?? {
       people: storage.records('people'),
       passwords: storage.records('passwords'),
+      waiting: storage.records('waiting'),
+      codes: storage.records('codes'),
     };
     this.isOpen = options.isOpen ?? true;
   }
@@ -98,7 +107,9 @@ export class DemoAccounts implements AccountSource {
   register({ name, email, password }: NewAccount) {
     // Always, so that the time it takes says nothing about the address.
     return Effect.map(hashPassword(password), (hash) => {
-      if (!this.find(email)) this.waiting.set(email, { name, email, hash });
+      if (!this.find(email)) {
+        this.saved.waiting.set(email, { name, email, hash });
+      }
     });
   }
 
@@ -107,9 +118,13 @@ export class DemoAccounts implements AccountSource {
     return Effect.flatMap(Clock.currentTimeMillis, (now) => {
       const [number] = crypto.getRandomValues(new Uint32Array(1));
       const code = String(number % 1_000_000).padStart(6, '0');
-      this.codes.set(email, { code, until: now + CODE_WORKS_FOR });
+      const { codes } = this.saved;
+      for (const [old, { until }] of codes.entries()) {
+        if (until < now) codes.delete(old);
+      }
+      codes.set(email, { code, until: now + CODE_WORKS_FOR });
       if (this.isOpen) return Effect.succeed(code);
-      const isKnown = this.find(email) || this.waiting.has(email);
+      const isKnown = this.find(email) || this.saved.waiting.get(email);
       const sent = isKnown && this.options.sendCode?.(email, code);
       return Effect.as(sent || Effect.void, undefined);
     });
@@ -120,11 +135,11 @@ export class DemoAccounts implements AccountSource {
     code: string,
   ): Effect.Effect<DemoPerson | undefined, SourceError> {
     return Effect.flatMap(Clock.currentTimeMillis, (now) => {
-      const sent = this.codes.get(email);
+      const sent = this.saved.codes.get(email);
       if (!sent || sent.code !== code || sent.until < now) {
         return Effect.undefined;
       }
-      this.codes.delete(email);
+      this.saved.codes.delete(email);
       const known = this.find(email);
       return known ? Effect.succeed(known) : this.open(email);
     });
@@ -144,9 +159,9 @@ export class DemoAccounts implements AccountSource {
   private open(
     email: string,
   ): Effect.Effect<DemoPerson | undefined, SourceError> {
-    const account = this.waiting.get(email);
+    const account = this.saved.waiting.get(email);
     if (!account) return Effect.undefined;
-    this.waiting.delete(email);
+    this.saved.waiting.delete(email);
     return Effect.tap(
       this.people.add({ name: account.name, email }),
       (person) =>

@@ -5,6 +5,7 @@ import {
   ORDER_KIND,
   OrderStatus,
 } from '@marketplace/entities/order/model';
+import { StaysUp } from '@marketplace/server/http';
 import { Item, Markets, OpenMarket } from '@marketplace/server/open-market';
 import { makeEntityWriter } from './write-entity';
 
@@ -76,6 +77,7 @@ export const makeLateSales = Effect.fnUntraced(function* ({
 export const lateSales = (options: LateSalesOptions) =>
   Layer.effectDiscard(
     Effect.gen(function* () {
+      if (!(yield* StaysUp)) return;
       const look = yield* makeLateSales(options);
       yield* Effect.flatMap(Clock.currentTimeMillis, look).pipe(
         Effect.schedule(Schedule.spaced(EVERY)),

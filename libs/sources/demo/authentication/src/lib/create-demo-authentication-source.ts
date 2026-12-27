@@ -61,6 +61,8 @@ export function createDemoAuthenticationSource(
       saved: {
         people: storage.records(`accounts/${market.market}`),
         passwords: storage.records(`passwords/${market.market}`),
+        waiting: storage.records(`accounts-waiting/${market.market}`),
+        codes: storage.records(`codes/${market.market}`),
       },
       isOpen: how.isOpen,
       admin,

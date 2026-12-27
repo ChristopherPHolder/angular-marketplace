@@ -2,6 +2,7 @@ import { PlatformLocation } from '@angular/common';
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
+import { CHOSEN_MARKET } from '@marketplace/core/navigation/data-access';
 
 export const MARKET_HEADER = 'X-Market';
 
@@ -14,6 +15,7 @@ export const sendMarket: HttpInterceptorFn = (request, next) => {
   const market =
     inject(MarketStore).configuration().market ||
     // The session is asked for before the market is loaded.
+    inject(CHOSEN_MARKET) ||
     inject(PlatformLocation).pathname.split('/')[1];
   return next(
     market && request.url.startsWith('/api/')

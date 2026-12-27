@@ -8,6 +8,7 @@ import {
 } from '@marketplace/automation/workflows/util';
 import type { WorkflowRunStep } from '@marketplace/entities/workflow-run/model';
 import { Conflict } from '@marketplace/server/http';
+import type { Records } from '@marketplace/toolkit/storage';
 import { Said, approvalDesk } from './approval-desk';
 import {
   KeptWorkflow,
@@ -34,6 +35,8 @@ export type WorkflowRunner = Effect.Success<
  */
 export const makeWorkflowRunner = Effect.fnUntraced(function* (
   world: AutomationWorld,
+  /** Where it counts how often each workflow started. */
+  starts: Records<readonly number[]>,
 ) {
   const items = automationItems(world);
   const approvals = approvalDesk(world, items);
@@ -43,6 +46,7 @@ export const makeWorkflowRunner = Effect.fnUntraced(function* (
     items,
     approvals,
     inTurn,
+    starts,
   });
   /** Until when the clock has looked after schedules. */
   const lookedUntil = yield* Ref.make(yield* DateTime.nowAsDate);

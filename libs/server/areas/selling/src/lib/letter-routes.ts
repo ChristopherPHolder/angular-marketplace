@@ -54,7 +54,11 @@ const handlers = HttpApiBuilder.group(
   LetterApi,
   'letters',
   Effect.fnUntraced(function* (all) {
-    const perSender = yield* makeRateLimiter({ most: 10, period: '1 hour' });
+    const perSender = yield* makeRateLimiter({
+      what: 'letters',
+      most: 10,
+      period: '1 hour',
+    });
     return all.handle(
       'write',
       Effect.fnUntraced(function* ({ params, payload }) {

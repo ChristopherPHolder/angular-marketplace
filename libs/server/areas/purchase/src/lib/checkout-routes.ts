@@ -137,7 +137,11 @@ const handlers = HttpApiBuilder.group(
     const turnIn = yield* forEachMarket(() => Semaphore.make(1));
     const guestsOf = yield* forEachMarket(makeGuestOrders);
     // Nobody else says who they are, and each time somebody gets an e-mail.
-    const perGuest = yield* makeRateLimiter({ most: 20, period: '10 minutes' });
+    const perGuest = yield* makeRateLimiter({
+      what: 'guest-orders',
+      most: 20,
+      period: '10 minutes',
+    });
     return all
       .handle(
         'pay',

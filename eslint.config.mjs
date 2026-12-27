@@ -104,7 +104,11 @@ const rules = [
       '@nx/enforce-module-boundaries': [
         'error',
         {
-          allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$'],
+          allow: [
+            '^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$',
+            // What the runtime of a Worker gives it. No package has it.
+            '^cloudflare:',
+          ],
           // Parts of a library import each other by path. `npm run libraries` checks them.
           allowCircularSelfDependency: true,
           banTransitiveDependencies: true,

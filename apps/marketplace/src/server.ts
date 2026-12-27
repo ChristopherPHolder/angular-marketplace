@@ -16,85 +16,33 @@ import {
   Layer,
   Logger,
   ManagedRuntime,
-  Redacted,
   References,
   Runtime,
 } from 'effect';
 import { FetchHttpClient, HttpRouter } from 'effect/http';
 import { Otlp, OtlpSerialization } from 'effect/observability';
-import { markets } from '@marketplace/server/markets';
 import { KeptData } from '@marketplace/server/storage';
-import {
-  DEMO_PASSWORD,
-  DEMO_PEOPLE,
-} from '@marketplace/sources/demo/authentication';
-import { bringsRecords } from '@marketplace/sources/demo/connection';
-import { listen, marketplace, routerConfig } from './server/create-server';
+import { keptInFile } from '@marketplace/server/storage-file';
+import { routerConfig } from './server/create-server';
+import { listen } from './server/listen';
 import { Environment, environment } from './server/environment';
-import { checkSeeds } from './server/markets/check-seeds';
-import { chooseMarkets, withOwnAccounts } from './server/markets/own-markets';
-import { plannedSources } from './server/markets/planned-sources';
+import { marketplaceFor } from './server/marketplace-for';
 import type { PageContext } from './server/own-address';
 
 const angularApp = new AngularNodeAppEngine();
 
-/** Everything this server answers, the way its environment wants it. */
-const app = ({ isDemo, admin, ownAddress, ...settings }: Environment) =>
-  Layer.unwrap(
-    Effect.gen(function* () {
-      const storage = yield* KeptData;
-      const chosen = yield* chooseMarkets({
-        builtIn: markets,
-        serve: settings.markets,
-        folder: settings.marketsFolder,
-      });
-      yield* checkSeeds(chosen);
-      const chosenBy = new Map(
-        chosen.map((one) => [one.configuration.market, one]),
-      );
-      const seedsOf = (market: string) => chosenBy.get(market)?.seeds;
-      return marketplace({
-        markets: isDemo ? chosen : withOwnAccounts(chosen),
-        sourcesFor: plannedSources({
-          storage,
-          seedsOf,
-          signIn: {
-            isOpen: isDemo,
-            admin: admin && {
-              email: admin.email,
-              password: Redacted.value(admin.password),
-            },
-            // There is no e-mail yet: whoever runs the server can pass it on.
-            sendCode: (email, code) =>
-              Console.log(`Code for ${email}: ${code}`),
-          },
-        }),
-        personalOf: (market) => chosenBy.get(market)?.personal,
-        marketsFolder: settings.marketsFolder,
-        sessions: settings.sessions,
-        demoPeople: isDemo
-          ? DEMO_PEOPLE.map((person) => ({
-              ...person,
-              password: DEMO_PASSWORD,
-            }))
-          : [],
-        isLively: settings.isLively,
-        hasRealPeople: (market) => {
-          const seeds = seedsOf(market);
-          return seeds !== undefined && bringsRecords(seeds);
-        },
-        pages: {
-          files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),
-          draw: (request) =>
-            angularApp.handle(request, { ownAddress } satisfies PageContext),
-        },
-      });
-    }),
-  ).pipe(
+/** With the files of the browser build next to it, and data that may be in a file. */
+const app = (settings: Environment) =>
+  marketplaceFor(settings, {
+    files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),
+    draw: (request, market) =>
+      angularApp.handle(request, {
+        ownAddress: settings.ownAddress,
+        market,
+      } satisfies PageContext),
+  }).pipe(
     Layer.provide(
-      settings.dataFile
-        ? KeptData.layerFile(settings.dataFile)
-        : KeptData.layerMemory,
+      settings.dataFile ? keptInFile(settings.dataFile) : KeptData.layerMemory,
     ),
   );
 

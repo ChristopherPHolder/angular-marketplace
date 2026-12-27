@@ -3,6 +3,7 @@ import { TestClock } from 'effect/testing';
 import { it } from '@effect/vitest';
 import type { WorkflowRun } from '@marketplace/entities/workflow-run/model';
 import { SourceUnavailable } from '@marketplace/server/http';
+import { memoryStorage } from '@marketplace/toolkit/storage';
 import {
   aboveFiveHundred,
   asksFirst,
@@ -407,7 +408,10 @@ const setUpRunner = Effect.gen(function* () {
     name: 'Noor',
     permissions: EVERYTHING,
   });
-  const runner = yield* makeWorkflowRunner(world);
+  const runner = yield* makeWorkflowRunner(
+    world,
+    memoryStorage().records('starts'),
+  );
   world.hear = runner.hear;
   return {
     world,

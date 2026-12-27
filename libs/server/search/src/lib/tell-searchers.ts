@@ -1,6 +1,7 @@
 import { Array, Effect } from 'effect';
 import { readSearch } from '@marketplace/core/search/util';
 import type { SavedSearch } from '@marketplace/entities/saved-search/model';
+import { StaysUp } from '@marketplace/server/http';
 import { sellerBehind, tellPerson } from '@marketplace/server/live';
 import {
   EntityChange,
@@ -71,7 +72,10 @@ const newMatch = (item: Item, search: string) =>
 /**
  * Listens to what goes on sale. A workflow of the market may hold something back
  * at once, such as one without pictures, and then nobody finds it any more.
+ * Where there is no later, whoever made the change would wait for it.
  */
 export const searchAlerts = onEntityChanges((change) =>
-  Effect.delay(tellSearchers(change), '5 seconds'),
+  Effect.flatMap(StaysUp, (hasLater) =>
+    Effect.delay(tellSearchers(change), hasLater ? '5 seconds' : 0),
+  ),
 );

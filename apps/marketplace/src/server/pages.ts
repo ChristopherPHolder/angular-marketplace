@@ -7,14 +7,24 @@ import {
   HttpServerResponse,
   HttpStaticServer,
 } from 'effect/http';
+import { clearCookie, setCookie } from '@marketplace/server/http';
+import { Markets } from '@marketplace/server/open-market';
 import { SESSION_COOKIE } from '@marketplace/server/session';
 
 export interface PagesOptions {
-  /** The folder with everything the browser downloads. */
-  readonly files: string;
-  /** Draws a page, or answers nothing when there is none. */
+  /**
+   * The folder with everything the browser downloads. Without one, somebody
+   * else serves those files before a request gets here.
+   */
+  readonly files?: string;
+  /**
+   * Draws a page, or answers nothing when there is none.
+   * @param market the one the visitor chose for the site: its pages have
+   * addresses without it
+   */
   readonly draw: (
     request: IncomingMessage | Request,
+    market: string | undefined,
   ) => Promise<Response | null>;
 }
 
@@ -37,11 +47,18 @@ export const servePages = (
 ) =>
   HttpRouter.use((router) =>
     Effect.gen(function* () {
-      const file = yield* HttpStaticServer.make({
-        root: files,
-        // A folder such as `/media` is also the address of a page.
-        index: undefined,
-      });
+      const markets = yield* Markets;
+      const isMarket = (name: string | undefined) =>
+        name
+          ? Effect.map(markets.find(name), (found) => found !== undefined)
+          : Effect.succeed(false);
+      const file = files
+        ? yield* HttpStaticServer.make({
+            root: files,
+            // A folder such as `/media` is also the address of a page.
+            index: undefined,
+          })
+        : NO_FILE;
       const answer = Effect.gen(function* () {
         const request = yield* HttpServerRequest.HttpServerRequest;
         const { method, url, headers, cookies, source } = request;
@@ -54,8 +71,36 @@ export const servePages = (
               headers: { 'cache-control': 'public, max-age=3600' },
             });
           }
+          const address = new URL(url, 'http://localhost');
+          const wanted = address.searchParams.get(CHOICE);
+          if (wanted !== null) {
+            // `?market=boats` chooses, and `?market=` is every market again.
+            if (wanted === '') yield* clearCookie(CHOICE, CHOSEN_FOR);
+            else if (yield* isMarket(wanted)) {
+              yield* setCookie(CHOICE, wanted, CHOSEN_FOR);
+            }
+            address.searchParams.delete(CHOICE);
+            return goTo(`${address.pathname}${address.search}`);
+          }
+          const said = headers[CHOICE_HEADER];
+          const chosen = (yield* isMarket(said))
+            ? said
+            : (yield* isMarket(cookies[CHOICE]))
+              ? cookies[CHOICE]
+              : undefined;
+          if (chosen) {
+            const [, first, ...rest] = address.pathname.split('/');
+            const below = `/${rest.join('/')}${address.search}`;
+            // One address for a page: the one without its market.
+            if (first === chosen) return goTo(below);
+            // A link to another market, where a cookie can follow it.
+            if (!said && (yield* isMarket(first))) {
+              yield* setCookie(CHOICE, first, CHOSEN_FOR);
+              return goTo(below);
+            }
+          }
           const drawn = yield* Effect.tryPromise(() =>
-            draw(source as IncomingMessage | Request),
+            draw(source as IncomingMessage | Request, chosen),
           );
           const answer = drawn
             ? HttpServerResponse.fromWeb(drawn)
@@ -102,7 +147,29 @@ const smallerFileFor = (url: string): string | undefined => {
     : undefined;
 };
 
+/**
+ * How a visitor chooses the one market a site shows: the cookie, which
+ * `?market=` sets, or a header that a proxy in front adds, for a site that
+ * is one market for everybody.
+ */
+const CHOICE = 'market';
+const CHOICE_HEADER = 'x-market';
+const CHOSEN_FOR = { sameSite: 'lax', maxAge: '365 days' } as const;
+
+const goTo = (address: string) =>
+  HttpServerResponse.redirect(address, {
+    status: 302,
+    headers: { 'cache-control': 'no-store' },
+  });
+
 const NOTHING_HERE = HttpServerResponse.empty({ status: 404 });
+const NO_FILE = Effect.flatMap(HttpServerRequest.HttpServerRequest, (request) =>
+  Effect.fail(
+    new HttpServerError.HttpServerError({
+      reason: new HttpServerError.RouteNotFound({ request }),
+    }),
+  ),
+);
 const BROKEN = HttpServerResponse.empty({
   status: 500,
   headers: { 'cache-control': 'no-store' },
@@ -138,5 +205,5 @@ const pageHeaders = (isForOne: boolean) => ({
   'cache-control': isForOne
     ? 'private, no-store'
     : 'public, max-age=0, s-maxage=60, stale-while-revalidate=600',
-  vary: 'Cookie',
+  vary: 'Cookie, X-Market',
 });

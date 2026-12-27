@@ -1,14 +1,7 @@
-import { createServer } from 'node:http';
-import { NodeHttpServer } from '@effect/platform-node';
 import { Effect, Layer } from 'effect';
 import { HttpMiddleware, HttpPlatform, HttpRouter } from 'effect/http';
 import { expandModules } from '@marketplace/server/domains';
-import {
-  TrustedProxies,
-  behindProxies,
-  securityHeaders,
-} from '@marketplace/server/http';
-import { LiveHub, connectionsEndFirst } from '@marketplace/server/live';
+import { securityHeaders } from '@marketplace/server/http';
 import { MarketDefinition } from '@marketplace/server/markets';
 import { Markets, SourcesFor } from '@marketplace/server/open-market';
 import { SessionLimits, Sessions } from '@marketplace/server/session';
@@ -23,6 +16,8 @@ export interface MarketplaceOptions extends ApiOptions {
   readonly pages?: PagesOptions;
   /** Where the markets of your own are, with their pictures. */
   readonly marketsFolder?: string;
+  /** Not where a proxy in front packs every answer anyway. */
+  readonly isPacked?: boolean;
 }
 
 /** Pages, answers and files alike: a page is a tenth of its size after it. */
@@ -44,6 +39,7 @@ export const marketplace = ({
   sessions,
   pages,
   marketsFolder,
+  isPacked = true,
   ...options
 }: MarketplaceOptions) =>
   Layer.mergeAll(
@@ -57,7 +53,7 @@ export const marketplace = ({
         )
       : Layer.empty,
     securityHeaders,
-    compressed,
+    isPacked ? compressed : Layer.empty,
   ).pipe(
     Layer.provide([
       Markets.layer({ definitions: markets, sourcesFor, expandModules }),
@@ -67,25 +63,3 @@ export const marketplace = ({
 
 /** Ids of other systems can be long. */
 export const routerConfig = { maxParamLength: 300 };
-
-export interface ListenOptions {
-  readonly port: number;
-  readonly host: string;
-  readonly trustProxy?: TrustedProxies;
-}
-
-/** Answers on a port. When it stops, it lets requests finish first. */
-export const listen = <E, R>(
-  app: Layer.Layer<LiveHub, E, R>,
-  { port, host, trustProxy = false }: ListenOptions,
-) =>
-  connectionsEndFirst.pipe(
-    Layer.provide(
-      HttpRouter.serve(app, {
-        routerConfig,
-        middleware: behindProxies(trustProxy),
-        disableListenLog: true,
-      }),
-    ),
-    Layer.provideMerge(NodeHttpServer.layer(createServer, { port, host })),
-  );

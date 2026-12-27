@@ -94,6 +94,7 @@ const handlers = HttpApiBuilder.group(
   Effect.fnUntraced(function* (all) {
     const store = yield* RequestStore;
     const perSender = yield* makeRateLimiter({
+      what: 'requests',
       most: 30,
       period: '10 minutes',
     });

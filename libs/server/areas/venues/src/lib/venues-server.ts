@@ -32,6 +32,7 @@ import {
   areaPath,
   forEachMarket,
   inMarket,
+  keptForEachMarket,
 } from '@marketplace/server/plugins';
 import {
   Access,
@@ -135,13 +136,15 @@ const handlers = HttpApiBuilder.group(
   VenuesApi,
   'venues',
   Effect.fnUntraced(function* (all) {
-    const holdsIn = yield* forEachMarket(() => makeOpenHolds);
-    /** What the door said to each scan. */
+    const holdsIn = yield* forEachMarket(makeOpenHolds);
+    /** What the door is about to say to each scan, for two that ask at once. */
     const scansIn = yield* forEachMarket(() =>
       Effect.sync(
         () => new Map<string, Effect.Effect<Admission, SourceError>>(),
       ),
     );
+    /** What it said. Kept: the phone may ask again much later, or another server. */
+    const saidIn = yield* keptForEachMarket<Admission>('venues/scans');
 
     return all
       .handle(
@@ -183,7 +186,7 @@ const handlers = HttpApiBuilder.group(
             })
             .pipe(Effect.onError(() => holds.end(who, begun)));
           yield* answer.holdCode
-            ? holds.giveCode(begun, answer.holdCode)
+            ? holds.giveCode(who, begun, answer.holdCode)
             : holds.end(who, begun);
           // The code opens the door. It isn't theirs before they paid.
           return { ...answer, tickets: answer.tickets.map(withoutCode) };
@@ -215,11 +218,15 @@ const handlers = HttpApiBuilder.group(
         'admit',
         Effect.fnUntraced(function* ({ payload: { eventId, scans } }) {
           const desk = yield* ticketDesk;
-          const known = yield* scansIn(yield* CurrentAreaMarket);
+          const market = yield* CurrentAreaMarket;
+          const known = yield* scansIn(market);
+          const said = yield* saidIn(market);
           const items = yield* Effect.forEach(
             scans,
             Effect.fnUntraced(function* (scan) {
               const key = `${eventId} ${scan.id}`;
+              const before = said.get(key);
+              if (before) return before;
               const asked = yield* Effect.cached(
                 desk
                   .admit(eventId, scan)
@@ -231,7 +238,9 @@ const handlers = HttpApiBuilder.group(
               // The answer got lost on its way. A second look would say "already inside".
               const answer = known.get(key) ?? asked;
               known.set(key, answer);
-              return yield* answer;
+              const admission = yield* answer;
+              said.set(key, admission);
+              return admission;
             }),
           );
           return { items };

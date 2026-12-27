@@ -54,7 +54,7 @@ describe('servePages', () => {
 
     expect(body).toBe(`Page ${url}`);
     expect(headers).toMatchObject({
-      vary: 'Cookie, Accept-Encoding',
+      vary: 'Cookie, X-Market, Accept-Encoding',
       'cache-control': expect.stringContaining('s-maxage'),
       'x-content-type-options': 'nosniff',
     });
@@ -100,6 +100,50 @@ describe('servePages', () => {
     expect(headers['location']).toBe('/solestead/search/results?q=%C3%B1');
   });
 
+  it('shows the market somebody chose, at addresses without it', async () => {
+    const get = await setup([sneakers, second]);
+
+    const chosen = await get('/saved?market=solestead');
+    const byCookie = await get('/saved', {
+      headers: { cookie: 'market=solestead' },
+    });
+    const byHeader = await get('/saved', {
+      headers: { 'x-market': 'solestead', cookie: `market=${other}` },
+    });
+    const unknown = await get('/saved', {
+      headers: { cookie: 'market=nowhere' },
+    });
+
+    expect(chosen.statusCode).toBe(302);
+    expect(chosen.headers['location']).toBe('/saved');
+    expect(String(chosen.headers['set-cookie'])).toContain('market=solestead;');
+    expect([byCookie.body, byHeader.body, unknown.body]).toEqual([
+      'Page /saved in solestead',
+      'Page /saved in solestead',
+      'Page /saved',
+    ]);
+  });
+
+  it('leads to the one address a page of a chosen market has', async () => {
+    const get = await setup([sneakers, second]);
+    const headers = { cookie: 'market=solestead' };
+
+    const own = await get('/solestead/saved?page=2', { headers });
+    const linked = await get(`/${other}/saved`, { headers });
+    const fixed = await get(`/${other}/saved`, {
+      headers: { 'x-market': 'solestead' },
+    });
+    const all = await get('/saved?market=', { headers });
+
+    expect(own.headers['location']).toBe('/saved?page=2');
+    // A link to another market changes the choice.
+    expect(linked.headers['location']).toBe('/saved');
+    expect(String(linked.headers['set-cookie'])).toContain(`market=${other};`);
+    // Where a proxy decides, that address is a page of its market.
+    expect(fixed.body).toBe(`Page /${other}/saved in solestead`);
+    expect(String(all.headers['set-cookie'])).toContain('Max-Age=0');
+  });
+
   it('sends pages and files packed to browsers that can unpack them', async () => {
     const get = await setup();
     const headers = { 'accept-encoding': 'gzip, br' };
@@ -126,7 +170,8 @@ describe('servePages', () => {
   });
 });
 
-const [sneakers] = markets;
+const [sneakers, second] = markets;
+const other = second.configuration.market;
 
 async function setup(open: readonly MarketDefinition[] = []) {
   const files = await mkdtemp(join(tmpdir(), 'pages-'));
@@ -145,11 +190,11 @@ async function setup(open: readonly MarketDefinition[] = []) {
     sourcesFor: () => [],
     pages: {
       files,
-      draw: async ({ url }) => {
+      draw: async ({ url }, market) => {
         const address = url?.replace('http://localhost', '');
         if (address === '/nowhere') return null;
         if (address === '/broken') throw new Error('This page broke');
-        return new Response(`Page ${address}`, {
+        return new Response(`Page ${address}${market ? ` in ${market}` : ''}`, {
           headers: { 'Content-Type': 'text/html' },
         });
       },

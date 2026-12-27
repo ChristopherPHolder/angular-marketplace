@@ -47,7 +47,8 @@ export class SecondSteps extends Context.Service<
   static readonly layer = Layer.effect(
     SecondSteps,
     Effect.gen(function* () {
-      const saved = (yield* KeptData).records<SavedProtection>('second-steps');
+      const kept = yield* KeptData;
+      const saved = kept.records<SavedProtection>('second-steps');
       const on = new Map<string, Protection>(
         saved
           .entries()
@@ -56,8 +57,11 @@ export class SecondSteps extends Context.Service<
             { ...one, recovery: new Set(one.recovery) },
           ]),
       );
-      /** Keys that somebody was shown, and didn't prove yet that they have them. */
-      const offered = new Map<string, string>();
+      /**
+       * Keys that somebody was shown, and didn't prove yet that they have them.
+       * Kept, because the proof comes with another request.
+       */
+      const offered = kept.records<string>('second-steps/offered');
 
       const keep = (account: string, { key, recovery, last }: Protection) =>
         saved.set(account, { key, recovery: [...recovery], last });

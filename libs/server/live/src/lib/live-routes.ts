@@ -7,7 +7,12 @@ import {
   HttpApiGroup,
   HttpApiSchema,
 } from 'effect/http-api';
-import { clientAddress, refusals, textUpTo } from '@marketplace/server/http';
+import {
+  StaysUp,
+  clientAddress,
+  refusals,
+  textUpTo,
+} from '@marketplace/server/http';
 import { CurrentVisitor, FromVisitor } from '@marketplace/server/session';
 import { LiveHub, LiveMessage } from './live-hub';
 
@@ -32,6 +37,8 @@ const handlers = HttpApiBuilder.group(
   'live',
   Effect.fnUntraced(function* (all) {
     const hub = yield* LiveHub;
+    // Nobody can stay connected to a server that is gone after its answer.
+    const canListen = yield* StaysUp;
     return all.handle(
       'events',
       Effect.fnUntraced(function* ({ query: { market } }) {
@@ -39,7 +46,7 @@ const handlers = HttpApiBuilder.group(
         const address = yield* clientAddress;
         // Until the answer is over, also when the browser just goes away.
         const heard =
-          user || market
+          canListen && (user || market)
             ? yield* hub.listen({
                 personId: user?.id,
                 sessionId: session?.id,

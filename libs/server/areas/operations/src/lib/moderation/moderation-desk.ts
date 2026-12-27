@@ -28,17 +28,20 @@ interface Asked {
 /** Nobody checks thousands at once. The oldest questions go first. */
 const MOST_QUESTIONS = 500;
 
-/** Who looks at what on one market, which is all right to forget, and who asked for help. */
+/**
+ * Who looks at what on one market, and who asked for help. A look is kept as
+ * well, for the little while it lasts: the others ask with requests of their own.
+ */
 export const makeModerationDesk = ({ name }: Pick<AreaMarket, 'name'>) =>
   Effect.map(KeptData, (kept) => {
-    const looks = new Map<string, Look>();
+    const looks = kept.records<Look>(`${name}/operations/looks`);
     const asked = kept.records<Asked>(`${name}/operations/second-looks`);
 
     const looksFor = ({ id }: Reviewer, now: number): readonly DeskLook[] => {
-      for (const [personId, { until }] of looks) {
+      for (const [personId, { until }] of looks.entries()) {
         if (until <= now) looks.delete(personId);
       }
-      return [...looks.values()].map(({ listingId, by }) => ({
+      return looks.entries().map(([, { listingId, by }]) => ({
         listingId,
         personName: by.name,
         isMine: by.id === id,
@@ -61,7 +64,7 @@ export const makeModerationDesk = ({ name }: Pick<AreaMarket, 'name'>) =>
           looks.set(by.id, { listingId, by, until: now + LOOK_LASTS });
         }),
 
-      leave: ({ id }: Reviewer) => Effect.sync(() => void looks.delete(id)),
+      leave: ({ id }: Reviewer) => Effect.sync(() => looks.delete(id)),
 
       ask: (by: Reviewer, listingId: string, question: string) =>
         Effect.map(Clock.currentTimeMillis, (now) => {
