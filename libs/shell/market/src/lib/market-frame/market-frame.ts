@@ -33,19 +33,6 @@ import { menuFor } from '../menu-for';
     WidgetHost,
   ],
   templateUrl: './market-frame.html',
-  styles: `
-    /* So the end of a page can be scrolled out from behind the question. */
-    :host(.asks) {
-      display: block;
-      padding-block-end: 14rem;
-    }
-    @media (width < 48rem) {
-      :host(.asks) {
-        padding-block-end: 19rem;
-      }
-    }
-  `,
-  host: { '[class.asks]': 'asksVisitors()' },
 })
 export class MarketFrame {
   protected readonly actions = inject(Actions);

@@ -70,20 +70,20 @@ describe(
     }
 
     // No page has this question in it, so nothing else would miss it.
-    test('ask once what a visit may be used for, over the page and not over its end', async () => {
+    test('ask once what a visit may be used for, over the page and without making it longer', async () => {
       await browser.resize(390, 844);
       await browser.open(`${server.origin}/harbour-lane`);
       await browser.evaluate('localStorage.clear()');
       await browser.open(`${server.origin}/harbour-lane`);
       assert.ok(await isAsked());
 
-      const isEndInSight = await browser.evaluate(`(() => {
-        scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
-        const [question, end] = ['account-consent-banner-widget', 'mkt-market-footer']
-          .map((name) => document.querySelector(name).getBoundingClientRect());
-        return end.bottom <= question.top;
+      // Nothing but the page's own ground may show below its last line.
+      const endsWithThePage = await browser.evaluate(`(() => {
+        const end = document.querySelector('mkt-market-footer').closest('footer');
+        const { bottom } = end.getBoundingClientRect();
+        return Math.round(bottom + scrollY) === document.documentElement.scrollHeight;
       })()`);
-      assert.ok(isEndInSight);
+      assert.ok(endsWithThePage);
 
       await answer();
       await browser.open(`${server.origin}/harbour-lane/search/results`);

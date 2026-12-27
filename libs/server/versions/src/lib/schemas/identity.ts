@@ -14,17 +14,33 @@ const profile = Struct({
   icon: optionalKey(textUpTo(40)),
 });
 
+const percent = (minimum: number, maximum: number) =>
+  Schema.Number.check(Schema.isBetween({ minimum, maximum }));
+
 const font = Struct({
   family: textUpTo(60).check(Schema.isPattern(/^[\w -]+$/)),
   file: ownFont,
   weights: optionalKey(
     Schema.String.check(Schema.isPattern(/^[1-9]\d{2,3}( [1-9]\d{2,3})?$/)),
   ),
+  standIn: optionalKey(
+    Struct({
+      size: percent(50, 200),
+      boldSize: optionalKey(percent(50, 200)),
+      ascent: optionalKey(percent(0, 200)),
+      descent: optionalKey(percent(0, 200)),
+    }),
+  ),
 });
+
+const pixels = Schema.Number.check(
+  Schema.isBetween({ minimum: 1, maximum: 10000 }),
+);
 
 /** Who the market is: its logo, its letters, and what stands above and below every page. */
 export const identity = Struct({
   logo: optionalKey(ownPicture),
+  logoSize: optionalKey(Struct({ width: pixels, height: pixels })),
   phone: optionalKey(textUpTo(40).check(Schema.isPattern(/^[0-9+() .-]*$/))),
   email: optionalKey(
     textUpTo(200).check(Schema.isPattern(/^[^\s@<>]+@[^\s@<>]+$/)),

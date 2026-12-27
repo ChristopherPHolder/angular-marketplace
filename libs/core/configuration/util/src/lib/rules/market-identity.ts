@@ -4,6 +4,8 @@ import type { WidgetPlacement } from '../market-configuration';
 export interface MarketIdentity {
   /** The address of a picture that stands for the name. */
   readonly logo?: string;
+  /** Of that picture, in pixels. They keep its place free, so nothing beside it moves when it arrives. */
+  readonly logoSize?: { readonly width: number; readonly height: number };
   readonly phone?: string;
   readonly email?: string;
   /** Where to find it, such as a street and a city, or `Online`. */
@@ -66,4 +68,21 @@ export interface MarketFont {
   readonly file: string;
   /** Such as `400`, or `100 900` for a file with all of them. */
   readonly weights?: string;
+  /**
+   * What people read until the file is here, as wide and as high as it, so no
+   * line breaks elsewhere when it arrives. The theme names it after the family:
+   * `"Harbour Sans", "Harbour Sans Stand-in", sans-serif`.
+   */
+  readonly standIn?: FontStandIn;
+}
+
+/** How a font differs from Arial, in percent. */
+export interface FontStandIn {
+  /** How much wider its letters run: `107.2`. */
+  readonly size: number;
+  /** The same for bold letters, where that differs. */
+  readonly boldSize?: number;
+  /** How far its letters reach above and below the line, of their own size: `100` and `25`. */
+  readonly ascent?: number;
+  readonly descent?: number;
 }

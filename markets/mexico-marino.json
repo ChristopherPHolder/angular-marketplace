@@ -35,11 +35,12 @@
       "color-focus": "#b07a00",
       "radius": "6px",
       "shadow": "0 2px 8px rgb(18 37 98 / 8%)",
-      "font-body": "\"Lexend Deca\", \"Segoe UI\", system-ui, sans-serif",
-      "font-heading": "\"Lexend Deca\", \"Segoe UI\", system-ui, sans-serif"
+      "font-body": "\"Lexend Deca\", \"Lexend Deca Stand-in\", \"Segoe UI\", system-ui, sans-serif",
+      "font-heading": "\"Lexend Deca\", \"Lexend Deca Stand-in\", \"Segoe UI\", system-ui, sans-serif"
     },
     "identity": {
       "logo": "/market-files/mexico-marino/logo.svg",
+      "logoSize": { "width": 240, "height": 86 },
       "phone": "+52 992973864",
       "place": "Online",
       "email": "contacto.mexicomarino@gmail.com",
@@ -127,7 +128,13 @@
         {
           "family": "Lexend Deca",
           "file": "/market-files/mexico-marino/fonts/lexend-deca.woff2",
-          "weights": "100 900"
+          "weights": "100 900",
+          "standIn": {
+            "size": 107.2,
+            "boldSize": 105.5,
+            "ascent": 100,
+            "descent": 25
+          }
         },
         {
           "family": "Red Hat Display",
