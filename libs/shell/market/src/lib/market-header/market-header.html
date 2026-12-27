@@ -1,6 +1,11 @@
 <a class="brand" coreMarketLink="">
   @if (identity().logo; as logo) {
-    <img [src]="logo" [alt]="market().name" />
+    <img
+      [src]="logo"
+      [alt]="market().name"
+      [attr.width]="identity().logoSize?.width"
+      [attr.height]="identity().logoSize?.height"
+    />
   } @else {
     {{ market().name }}
   }

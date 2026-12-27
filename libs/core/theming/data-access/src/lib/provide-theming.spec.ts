@@ -5,6 +5,7 @@ import {
   provideMarket,
   useMarket,
 } from '@marketplace/core/configuration/testing';
+import { MarketIdentity } from '@marketplace/core/configuration/util';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { provideTheming } from './provide-theming';
 
@@ -38,6 +39,36 @@ describe(provideTheming, () => {
     expect(document.querySelectorAll('style#market-theme')).toHaveLength(1);
   });
 
+  it('asks for the fonts of the theme with the page, once', async () => {
+    const fonts = [{ family: 'Harbour Sans', file: '/fonts/body.woff2' }];
+    const { document } = openMarket(
+      { 'font-body': '"Harbour Sans", sans-serif' },
+      { fonts },
+    );
+    const getPreloads = () =>
+      [...document.head.querySelectorAll('link[rel=preload][as=font]')].map(
+        (link) => link.getAttribute('href'),
+      );
+    onTestFinished(() =>
+      document.head
+        .querySelectorAll('link[rel=preload]')
+        .forEach((link) => link.remove()),
+    );
+
+    await expect.poll(getPreloads).toEqual(['/fonts/body.woff2']);
+
+    useMarket({
+      theme: { 'font-body': '"Harbour Sans"', radius: '2px' },
+      identity: { fonts },
+    });
+    await expect
+      .poll(() =>
+        getComputedStyle(document.documentElement).getPropertyValue('--radius'),
+      )
+      .toBe('2px');
+    expect(getPreloads()).toEqual(['/fonts/body.woff2']);
+  });
+
   it('is allowed by a strict content security policy', () => {
     TestBed.configureTestingModule({
       providers: [{ provide: CSP_NONCE, useValue: 'random' }],
@@ -59,10 +90,13 @@ describe(provideTheming, () => {
       .toHaveBeenCalledWith("The theme can't use: radius");
   });
 
-  function openMarket(theme: Record<string, string>) {
+  function openMarket(
+    theme: Record<string, string>,
+    identity?: MarketIdentity,
+  ) {
     TestBed.configureTestingModule({
       providers: [
-        provideMarket({ theme }),
+        provideMarket({ theme, identity }),
         provideBrowserStorageFake(),
         provideTheming(),
       ],
@@ -71,6 +105,7 @@ describe(provideTheming, () => {
     const getStylesheet = () => document.getElementById('market-theme');
     onTestFinished(() => getStylesheet()?.remove());
     return {
+      document,
       getStylesheet,
       readVariable: (name: string) =>
         getComputedStyle(document.documentElement).getPropertyValue(name),

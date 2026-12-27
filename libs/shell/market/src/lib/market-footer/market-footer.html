@@ -1,7 +1,12 @@
 @if (choices(); as footer) {
   <div class="about">
     @if (identity().logo; as logo) {
-      <img [src]="logo" [alt]="market().name" />
+      <img
+        [src]="logo"
+        [alt]="market().name"
+        [attr.width]="identity().logoSize?.width"
+        [attr.height]="identity().logoSize?.height"
+      />
     } @else {
       <strong>{{ market().name }}</strong>
     }

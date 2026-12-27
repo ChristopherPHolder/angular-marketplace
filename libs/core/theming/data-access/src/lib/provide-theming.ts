@@ -10,11 +10,17 @@ import {
   provideEnvironmentInitializer,
 } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
-import { fontFaces, readTheme, toCss } from '@marketplace/core/theming/util';
+import {
+  fontFaces,
+  fontsToPreload,
+  readTheme,
+  toCss,
+} from '@marketplace/core/theming/util';
 import { OwnReading } from './own-reading';
 
 /** The server's stylesheet and the browser's are the same element. */
 const ID = 'market-theme';
+const PRELOADS = 'data-market-font';
 
 /**
  * Gives the page the look of the current market, on the server and in the browser.
@@ -29,18 +35,47 @@ export function provideTheming(): EnvironmentProviders {
       inject(OwnReading);
       const market = inject(MarketStore);
       const element = findOrCreateStylesheet();
+      const document = inject(DOCUMENT);
       const reading = computed(() => readTheme(market.configuration().theme));
       effect(() => {
         const { theme, rejected } = reading();
-        const css =
-          fontFaces(market.configuration().identity?.fonts) + toCss(theme);
+        const fonts = market.configuration().identity?.fonts;
+        const css = fontFaces(fonts) + toCss(theme);
         if (element.textContent !== css) element.textContent = css;
+        preload(document, element, fontsToPreload(fonts, theme));
         if (rejected.length && isDevMode()) {
           console.warn(`The theme can't use: ${rejected.join(', ')}`);
         }
       });
     }),
   ]);
+}
+
+/**
+ * Asks for the fonts of the theme with the page, not after its first drawing.
+ * Before the stylesheet, where the browser reads them first.
+ */
+function preload(
+  document: Document,
+  stylesheet: Element,
+  files: readonly string[],
+): void {
+  const links = [...document.head.querySelectorAll(`link[${PRELOADS}]`)];
+  const wanted = new Set(files);
+  for (const link of links) {
+    if (!wanted.delete(link.getAttribute('href') ?? '')) link.remove();
+  }
+  for (const file of wanted) {
+    const link = document.createElement('link');
+    link.setAttribute(PRELOADS, '');
+    link.setAttribute('rel', 'preload');
+    link.setAttribute('as', 'font');
+    link.setAttribute('type', 'font/woff2');
+    // A font is always asked for without the visitor's name, also from here.
+    link.setAttribute('crossorigin', '');
+    link.setAttribute('href', file);
+    document.head.insertBefore(link, stylesheet);
+  }
 }
 
 function findOrCreateStylesheet(): Element {

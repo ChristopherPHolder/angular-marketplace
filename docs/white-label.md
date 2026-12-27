@@ -48,13 +48,13 @@ Colors and fonts are in `theme`. What people recognize a market by is in `identi
 
 | In `identity`                         | What it does                                                                                                                           |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `logo`                                | A picture instead of the name, on the market's own server                                                                              |
+| `logo`, `logoSize`                    | A picture instead of the name, on the market's own server, and its size in pixels, so nothing beside it moves when it arrives          |
 | `phone`, `email`, `place`, `profiles` | How to reach it, in the footer. `header.profiles` shows the profiles at the top too                                                    |
 | `header`                              | Without a search field (`search: false`), with an account to open (`signUp`), and one button for what the market wants most (`action`) |
 | `footer`                              | A text, columns of links and widgets, such as the newest listings                                                                      |
 | `entrance`                            | A `picture` behind the pages to sign in, and `tabs` between signing in and opening an account                                          |
 | `languages`                           | The ones to choose from. With one, there is no choice                                                                                  |
-| `fonts`                               | Files for the fonts the theme names                                                                                                    |
+| `fonts`                               | Files for the fonts the theme names. With a `standIn`, a font of the device is as wide until the file is here, and no line moves       |
 
 A section of a page can have a `look`: a ground across the window (`soft`, `tinted`, `strong` or a `picture`), a badge, a title, a text and a link. With `replaces`, a page shows the market's own sections in a slot instead of what the page brings itself. One of them has to say what the page is about.
 
