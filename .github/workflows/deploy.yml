@@ -1,0 +1,147 @@
+name: Deploy
+
+# CI calls this for every merge to main, once its checks have passed. By hand,
+# "Use workflow from" is the branch to deploy: it gets a Worker, an address and
+# a database of its own. See docs/cloudflare.md.
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do with the branch
+        type: choice
+        options: [deploy, remove]
+        default: deploy
+      branch:
+        description: To remove what a branch had that is gone, its name
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  NX_DAEMON: false
+  NX_TUI: false
+  # Alchemy tells its makers how it is used, unless somebody says no.
+  DO_NOT_TRACK: 1
+
+jobs:
+  look:
+    name: What is there to do?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      action: ${{ steps.look.outputs.action }}
+      stage: ${{ steps.look.outputs.stage }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: look
+        env:
+          ACTION: ${{ inputs.action || 'deploy' }}
+          BRANCH: ${{ (inputs.action == 'remove' && inputs.branch) || github.ref_name }}
+          HAS_ACCOUNT: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          stage=$(node tools/deploy/stage.mjs "$BRANCH")
+          if [ "$HAS_ACCOUNT" != true ]; then
+            why="The repository needs the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to deploy, see docs/cloudflare.md"
+            # Nobody asked for this one, so it is no failure.
+            if [ "$GITHUB_EVENT_NAME" = push ]; then
+              echo "::notice::Not deployed. $why"
+              exit 0
+            fi
+            echo "::error::$why"
+            exit 1
+          fi
+          if [ "$ACTION" = remove ] && [ "$stage" = main ]; then
+            echo "::error::What main deployed is live, and stays"
+            exit 1
+          fi
+          # The checks of an older commit can take longer than those of a newer one.
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            newest=$(git ls-remote origin "$GITHUB_REF" | cut -f1)
+            if [ "$newest" != "$GITHUB_SHA" ]; then
+              echo "::notice::Not deployed: $newest is newer, and has all of this"
+              exit 0
+            fi
+          fi
+          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
+          echo "stage=$stage" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy
+    needs: look
+    if: needs.look.outputs.action == 'deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # One after the other, and never stopped halfway.
+    concurrency:
+      group: deploy-${{ needs.look.outputs.stage }}
+      cancel-in-progress: false
+    environment:
+      name: ${{ needs.look.outputs.stage == 'main' && 'production' || 'preview' }}
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: More swap
+        run: |
+          sudo fallocate -l 16G /mnt/more-swap
+          sudo chmod 600 /mnt/more-swap
+          sudo mkswap /mnt/more-swap
+          sudo swapon /mnt/more-swap
+      - name: Build
+        env:
+          NODE_OPTIONS: --max-old-space-size=20480
+        run: npx nx build-cloudflare marketplace --outputStyle=static
+      - name: Deploy
+        id: deploy
+        working-directory: apps/marketplace
+        shell: bash
+        env:
+          BRANCH: ${{ github.ref_name }}
+          STAGE: ${{ needs.look.outputs.stage }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          # Where Alchemy writes down what it has made: made once, then only updated.
+          npx alchemy state bootstrap --backend cloudflare --name marketplace-state --no-input
+          # Whatever has the name of this stage is ours, whoever put it there.
+          npx alchemy deploy --stage "$STAGE" --adopt --yes --no-input 2>&1 | tee "$RUNNER_TEMP/deploy.log"
+          url=$(grep -oE 'https://marketplace[a-z0-9.-]*\.workers\.dev' "$RUNNER_TEMP/deploy.log" | tail -1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "\`$BRANCH\` is at $url" >> "$GITHUB_STEP_SUMMARY"
+      # A new address takes a moment. This asks for the smallest answer there is.
+      - name: Does it answer?
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: curl -fsS -o /dev/null --retry 10 --retry-delay 6 --retry-all-errors "$URL/api/session"
+
+  remove:
+    name: Remove
+    needs: look
+    if: needs.look.outputs.action == 'remove'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: deploy-${{ needs.look.outputs.stage }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Remove
+        working-directory: apps/marketplace
+        env:
+          STAGE: ${{ needs.look.outputs.stage }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npx alchemy destroy --stage "$STAGE" --yes --no-input
+          echo "Removed \`$STAGE\`, with its database" >> "$GITHUB_STEP_SUMMARY"
