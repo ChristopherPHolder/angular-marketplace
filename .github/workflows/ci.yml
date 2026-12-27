@@ -57,6 +57,11 @@ jobs:
             then: git diff --exit-code
           - name: Effect's own rules
             run: npm run effect
+            then: npx tsc -p apps/marketplace/tsconfig.deploy.json
+          - name: Build for Cloudflare
+            run: npx nx build-cloudflare marketplace --outputStyle=static
+            memory: 20480
+            swap: true
     steps:
       # The build had up to 12.7 GB of the 16 GB, so this is room to grow.
       - name: More swap
@@ -94,3 +99,10 @@ jobs:
       - name: And then
         if: matrix.then
         run: ${{ matrix.then }}
+
+  deploy:
+    name: Cloudflare
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

@@ -11,13 +11,22 @@ const workspace = resolve(app, '../..');
  * The same app for Cloudflare: `src/worker.ts` runs in their runtime, in the
  * dev server too, and the plugin of Cloudflare owns that environment. So
  * `ssr` of ngp, which means Node, stays off. What is built goes to
- * `.cloudflare/output`, where `cf deploy` looks for it.
+ * `.cloudflare/output`, where `alchemy.run.ts` looks for it.
  */
 export default defineConfig({
   root: app,
   cacheDir: join(workspace, 'node_modules/.vite/marketplace-cloudflare'),
   resolve: { tsconfigPaths: true },
   server: { port: 4300, strictPort: true },
+  environments: {
+    // Cloudflare refuses an upload of thousands of modules.
+    ssr: {
+      build: {
+        minify: true,
+        rolldownOptions: { output: { codeSplitting: false } },
+      },
+    },
+  },
   plugins: [
     ngp({
       tsconfig: 'tsconfig.app.json',

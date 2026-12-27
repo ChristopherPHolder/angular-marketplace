@@ -58,6 +58,7 @@ __screenshots__/
 !/markets/north-pier/
 !/markets/mexico-marino/
 
-# What the plugin and the CLI of Cloudflare write
+# What the plugin and the CLI of Cloudflare write, and Alchemy
 .cloudflare
 .wrangler
+.alchemy

@@ -95,7 +95,7 @@
       "dependsOn": ["build-cloudflare"],
       "executor": "nx:run-commands",
       "options": {
-        "command": "cf deploy --prebuilt",
+        "command": "alchemy deploy",
         "cwd": "apps/marketplace"
       }
     }

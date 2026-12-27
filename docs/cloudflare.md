@@ -14,7 +14,38 @@ That is Vite's dev server with the Worker in Cloudflare's own runtime, and a D1 
 
 ## Deploy it
 
-You need a Cloudflare account on the **paid Workers plan**, 5 dollars a month. The free one takes the Worker, but gives each request 10 ms of CPU and ends those that often need more (error 1102). Measured with the built Worker on a laptop:
+[Alchemy](https://alchemy.run) does it. [`alchemy.run.ts`](../apps/marketplace/alchemy.run.ts) says what the marketplace has at Cloudflare: the Worker, its files and the database.
+
+- **`main` deploys itself.** After every merge, [CI](../.github/workflows/ci.yml) calls [`deploy.yml`](../.github/workflows/deploy.yml) once all checks have passed.
+- **A branch, by hand.** In the Actions tab open _Deploy_, press _Run workflow_ and choose the branch. The run says where it is.
+
+  ```sh
+  gh workflow run deploy.yml --ref feat/map-search
+  ```
+
+A branch gets a stage of its own, with a Worker, an address and an empty database: `marketplace-feat-map-search.<account>.workers.dev`. So it can't touch what is live. Deploy it again and it keeps its database.
+
+Take it away when you are done, because the free plan has room for ten databases. For a branch that is gone, give its name:
+
+```sh
+gh workflow run deploy.yml --ref feat/map-search -f action=remove
+gh workflow run deploy.yml -f action=remove -f branch=feat/map-search
+```
+
+The live Worker and its database are protected: Alchemy refuses to take them away.
+
+### Set it up for an account
+
+1. Make an [API token](https://dash.cloudflare.com/profile/api-tokens) for the account with _Workers Scripts: Edit_, _D1: Edit_, _Secrets Store: Edit_ and _Account Settings: Read_.
+2. Save it in the repository as the secret `CLOUDFLARE_API_TOKEN`, and the id of the account as `CLOUDFLARE_ACCOUNT_ID`.
+
+That is all. Without them, a merge to `main` says that it deployed nothing, and is no failure. The first deployment also makes `marketplace-state`, a small Worker where Alchemy writes down what it has made. It is not the one Alchemy makes by default, because all projects of an account share that one, and a newer Alchemy here would lock out an older one there. A Worker and a database that are called `marketplace` already are taken over, with what is in them.
+
+From your own machine, with the same two variables, `npx nx deploy-cloudflare marketplace` deploys a stage with your name.
+
+### The free plan is not enough
+
+The free plan takes the Worker, but gives each request 10 ms of CPU and ends those that often need more (error 1102). Online, the API used 40 to 190 ms and a page 300 to 1,500, so most pages fail there. The **paid Workers plan** costs 5 dollars a month. On a laptop, the built Worker needs less:
 
 | Request                             | CPU    |
 | ----------------------------------- | ------ |
@@ -25,22 +56,6 @@ You need a Cloudflare account on the **paid Workers plan**, 5 dollars a month. T
 | `/solestead`, a page                | 100 ms |
 | `/farwharf`, a page                 | 130 ms |
 
-```sh
-npx cf auth login
-npx nx deploy-cloudflare marketplace
-```
-
-`deploy-cloudflare` builds to `apps/marketplace/.cloudflare/output` and runs `cf deploy --prebuilt` there. To see what would go up without sending it:
-
-```sh
-npx nx build-cloudflare marketplace
-cd apps/marketplace && npx cf deploy --prebuilt --dry-run
-```
-
-The database is named in [`cloudflare.config.ts`](../apps/marketplace/cloudflare.config.ts) by its name, `marketplace`, and Cloudflare makes one for a binding without an id. Should a deploy ask for it, `npx cf d1 create marketplace` makes it by hand. Its one table comes with the first request.
-
-**Nobody has deployed this yet.** The build, the dry run and the built Worker with a local D1 were tried. How long the Worker takes to start at Cloudflare, and how much memory a page needs there, only a real deployment shows.
-
 ## Settings
 
 They are in [`cloudflare.config.ts`](../apps/marketplace/cloudflare.config.ts) under `env`, with the same names as [everywhere else](adopting.md#settings). `PORT`, `HOST`, `DATA_FILE`, `MARKETS_DIR` and `LIVELY` mean nothing here: made-up people would need something that runs between two requests.
@@ -50,11 +65,7 @@ They are in [`cloudflare.config.ts`](../apps/marketplace/cloudflare.config.ts) u
 | `NG_ALLOWED_HOSTS` | `localhost,*.workers.dev` | **Add your domain.** Pages are drawn for no other host    |
 | `DEMO`             | `true`                    | Anybody can sign in as staff. `false` needs the two below |
 
-`ADMIN_EMAIL` and `ADMIN_PASSWORD` are secrets, so they don't belong in a file:
-
-```sh
-npx cf workers secrets update ADMIN_PASSWORD --worker marketplace --text 'a long one'
-```
+`ADMIN_EMAIL` and `ADMIN_PASSWORD` don't belong in a file. Give them to the Worker in `alchemy.run.ts` as `Config.Redacted('ADMIN_PASSWORD')`, and to the workflow as secrets of the repository.
 
 ## One market for a site
 
