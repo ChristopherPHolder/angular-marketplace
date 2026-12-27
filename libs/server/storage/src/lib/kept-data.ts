@@ -1,6 +1,5 @@
 import { Context, Effect, Layer } from 'effect';
 import { Storage, memoryStorage } from '@marketplace/toolkit/storage';
-import { sqliteStorage } from './sqlite-storage';
 
 /**
  * What outlives a restart. SQLite in Node answers at once, so reading and
@@ -20,7 +19,4 @@ export class KeptData extends Context.Service<KeptData, Storage>()(
     );
 
   static readonly layerMemory = KeptData.layerOf(memoryStorage);
-
-  static readonly layerFile = (file: string) =>
-    KeptData.layerOf(() => sqliteStorage(file));
 }

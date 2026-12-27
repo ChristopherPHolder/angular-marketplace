@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { Clock, Context, Duration, Effect, Layer, Schema } from 'effect';
 import { HttpServerRequest } from 'effect/http';
 import { SessionUser } from '@marketplace/core/session/util';
@@ -19,6 +19,7 @@ import {
   Stay,
   visitorOf,
 } from '@marketplace/server/session';
+import { KeptData } from '@marketplace/server/storage';
 import { SecondSteps } from './second-steps';
 
 const CONFIRMED_FOR = Duration.minutes(10);
@@ -95,15 +96,22 @@ export class FrontDoor extends Context.Service<
     Effect.gen(function* () {
       const sessions = yield* Sessions;
       const secondSteps = yield* SecondSteps;
-      const guesses = yield* makeRateLimiter({ most: 5, period: '5 minutes' });
+      const guesses = yield* makeRateLimiter({
+        what: 'guesses',
+        most: 5,
+        period: '5 minutes',
+      });
       const perAddress = yield* makeRateLimiter({
+        what: 'per-address',
         most: 30,
         period: '5 minutes',
       });
-      const waiting = new Map<string, Waiting>();
+      // The second half is another request, and may reach another server.
+      // By the hash of what the browser holds, as with sessions.
+      const waiting = (yield* KeptData).records<Waiting>('sign-in/waiting');
 
       const forgetOld = Effect.map(Clock.currentTimeMillis, (now) => {
-        for (const [id, { until }] of waiting) {
+        for (const [id, { until }] of waiting.entries()) {
           if (until <= now) waiting.delete(id);
         }
       });
@@ -161,7 +169,7 @@ export class FrontDoor extends Context.Service<
           const now = yield* Clock.currentTimeMillis;
           const id = randomBytes(32).toString('base64url');
           const until = now + Duration.toMillis(TIME_FOR_THE_CODE);
-          waiting.set(id, { person, market, admission, until });
+          waiting.set(hashOf(id), { person, market, admission, until });
           yield* setCookie(WAITING_COOKIE, id, {
             ...COOKIE,
             maxAge: TIME_FOR_THE_CODE,
@@ -171,7 +179,7 @@ export class FrontDoor extends Context.Service<
         finish: Effect.fn('FrontDoor.finish')(function* (code) {
           yield* forgetOld;
           const { cookies } = yield* HttpServerRequest.HttpServerRequest;
-          const id = cookies[WAITING_COOKIE] ?? '';
+          const id = hashOf(cookies[WAITING_COOKIE] ?? '');
           const half = waiting.get(id);
           if (!half) {
             return yield* new StartAgain({
@@ -212,3 +220,6 @@ export const accountIn = ({ id, person, signedInAt }: OpenSession) =>
 
 /** Never which part of it was wrong. */
 export const noMatch = () => new Invalid({ message: "That doesn't match" });
+
+const hashOf = (id: string) =>
+  createHash('sha256').update(id).digest('base64url');

@@ -74,6 +74,30 @@
       "options": {
         "command": "node dist/apps/marketplace/server/server.js"
       }
+    },
+    "build-cloudflare": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/.cloudflare/output"],
+      "options": {
+        "command": "vite build --config vite.cloudflare.config.mts",
+        "cwd": "apps/marketplace"
+      }
+    },
+    "serve-cloudflare": {
+      "continuous": true,
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite --config vite.cloudflare.config.mts",
+        "cwd": "apps/marketplace"
+      }
+    },
+    "deploy-cloudflare": {
+      "dependsOn": ["build-cloudflare"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cf deploy --prebuilt",
+        "cwd": "apps/marketplace"
+      }
     }
   }
 }

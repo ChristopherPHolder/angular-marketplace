@@ -9,6 +9,7 @@ import {
   pageLayout,
   provideLayouts,
 } from '@marketplace/core/layout/data-access';
+import { CHOSEN_MARKET } from '@marketplace/core/navigation/data-access';
 import { NextAddress } from '@marketplace/core/kinds/feature';
 import { ErrorReporter } from '@marketplace/core/errors/util';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
@@ -18,6 +19,15 @@ import { provideNextPages } from './provide-next-pages';
 describe(provideNextPages, () => {
   it('downloads the page behind a link somebody points at', async () => {
     const { downloads } = showLinks({ '/homes/listing/details/7': 'A house' });
+
+    await userEvent.hover(screen.getByRole('link', { name: 'A house' }));
+
+    await expect.poll(() => downloads).toEqual(['details']);
+  });
+
+  it('knows a page by its address without the market somebody chose', async () => {
+    TestBed.overrideProvider(CHOSEN_MARKET, { useValue: 'homes' });
+    const { downloads } = showLinks({ '/listing/details/7': 'A house' });
 
     await userEvent.hover(screen.getByRole('link', { name: 'A house' }));
 

@@ -10,6 +10,10 @@ import {
   provideEnvironmentInitializer,
 } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
+import {
+  CHOSEN_MARKET,
+  insideMarket,
+} from '@marketplace/core/navigation/data-access';
 import { Area } from '../mount-area';
 import { AREAS, NextPages } from './next-pages';
 
@@ -42,6 +46,7 @@ export function provideNextPages(areas: readonly Area[]): EnvironmentProviders {
 function watchLinks(): void {
   const document = inject(DOCUMENT);
   const pages = inject(NextPages);
+  const market = inject(CHOSEN_MARKET);
   const view = document.defaultView;
   const { connection } = (view?.navigator ?? {}) as { connection?: Connection };
   // Somebody who counts every byte only pays for what they open.
@@ -49,7 +54,7 @@ function watchLinks(): void {
 
   let resting: ReturnType<typeof setTimeout> | undefined;
   const prepare = ({ target }: Event) => {
-    const address = addressOf(target);
+    const address = addressOf(target, market);
     if (address) void pages.expect(address);
   };
   const prepareSoon = (event: Event) => {
@@ -67,7 +72,7 @@ function watchLinks(): void {
     const mine = ++navigations;
     await app.whenStable();
     await idle(view);
-    for (const address of mostSeen(document, pages)) {
+    for (const address of mostSeen(document, pages, market)) {
       // They went on, and see other links now.
       if (mine !== navigations) return;
       await pages.prepare(address);
@@ -90,11 +95,15 @@ function watchLinks(): void {
 }
 
 /** One address for each kind of page, those with the most links first. */
-function mostSeen(document: Document, pages: NextPages): readonly string[] {
+function mostSeen(
+  document: Document,
+  pages: NextPages,
+  market: string | undefined,
+): readonly string[] {
   const seen = new Map<string, { address: string; links: number }>();
   // What is in the footer is there for those who look for it.
   for (const link of document.querySelectorAll('a[href]:not(footer a)')) {
-    const address = addressOf(link);
+    const address = addressOf(link, market);
     const kind = address && pages.kindOf(address);
     if (!kind) continue;
     const { links } = seen.get(kind) ?? { links: 0 };
@@ -107,12 +116,15 @@ function mostSeen(document: Document, pages: NextPages): readonly string[] {
 }
 
 /** Where a link in this app leads, if that is what somebody is at. */
-function addressOf(target: EventTarget | null): string | undefined {
+function addressOf(
+  target: EventTarget | null,
+  market: string | undefined,
+): string | undefined {
   if (!(target instanceof Element)) return undefined;
   const link = target.closest<HTMLAnchorElement>('a[href]');
   const isHere =
     link && link.origin === link.ownerDocument.defaultView?.location.origin;
-  return isHere ? link.pathname + link.search : undefined;
+  return isHere ? insideMarket(market, link.pathname + link.search) : undefined;
 }
 
 /** Safari has no idle callback, and only waits a moment. */

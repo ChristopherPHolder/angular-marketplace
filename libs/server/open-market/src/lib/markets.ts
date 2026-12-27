@@ -1,7 +1,8 @@
 import { Context, Effect, Layer, Schema } from 'effect';
+import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { HttpRouter, HttpServerRequest } from 'effect/http';
 import { HttpApiMiddleware } from 'effect/http-api';
-import { NotFound, refusals } from '@marketplace/server/http';
+import { NotFound, StaysUp, refusals } from '@marketplace/server/http';
 import { MarketDefinition } from '@marketplace/server/markets';
 import { KeptData } from '@marketplace/server/storage';
 import { OpenMarket, OpenMarketOptions, openMarket } from './open-market';
@@ -27,18 +28,33 @@ export class Markets extends Context.Service<
       Markets,
       Effect.gen(function* () {
         const storage = yield* KeptData;
-        const running = new Map<string, OpenMarket>();
+        /** In the order they were given, or opened. */
+        const running = new Map<string, Effect.Effect<OpenMarket>>();
         const open = (definition: MarketDefinition) =>
           openMarket(definition, options).pipe(
             Effect.provideService(KeptData, storage),
             Effect.tap((market) =>
-              Effect.sync(() => void running.set(market.name, market)),
+              Effect.sync(
+                () => void running.set(market.name, Effect.succeed(market)),
+              ),
             ),
           );
-        yield* Effect.forEach(definitions, open, { discard: true });
+        for (const definition of definitions) {
+          const { market } = mergeConfiguration(
+            definition.preset.configuration,
+            definition.configuration,
+          );
+          running.set(market, yield* Effect.cached(open(definition)));
+        }
+        // A server that stays opens them all at the start. One that answers a
+        // single request opens the market somebody asks for, and so doesn't
+        // read what the others keep.
+        if (yield* StaysUp) {
+          yield* Effect.all([...running.values()], { discard: true });
+        }
         return Markets.of({
-          all: Effect.sync(() => [...running.values()]),
-          find: (name) => Effect.sync(() => running.get(name)),
+          all: Effect.suspend(() => Effect.all([...running.values()])),
+          find: (name) => running.get(name) ?? Effect.undefined,
           open,
         });
       }),
@@ -82,9 +98,13 @@ export class InMarket extends HttpApiMiddleware.Service<
   );
 }
 
-/** Where somebody says they are, for addresses without a market. No proof of anything. */
+/**
+ * Where somebody says they are, for addresses without a market: our pages
+ * with a header, and a browser that chose one for the site with its cookie.
+ * No proof of anything.
+ */
 export const marketOfVisitor = Effect.gen(function* () {
-  const { headers } = yield* HttpServerRequest.HttpServerRequest;
+  const { headers, cookies } = yield* HttpServerRequest.HttpServerRequest;
   const markets = yield* Markets;
-  return yield* markets.find(headers['x-market'] ?? '');
+  return yield* markets.find(headers['x-market'] ?? cookies['market'] ?? '');
 });

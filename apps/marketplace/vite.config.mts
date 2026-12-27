@@ -1,10 +1,16 @@
 import { join, resolve } from 'node:path';
-import { ngp } from '@push-based/vite-plugin-ngp';
+import { type Budget, ngp } from '@push-based/vite-plugin-ngp';
 import { type Plugin, defineConfig } from 'vite';
 
 const app = import.meta.dirname;
 const workspace = resolve(app, '../..');
 const out = join(workspace, 'dist/apps/marketplace');
+
+/** How much the browser may have to download. */
+export const budgets: Budget[] = [
+  { type: 'initial', maximumWarning: '680kb', maximumError: '720kb' },
+  { type: 'anyComponentStyle', maximumWarning: '4kb', maximumError: '8kb' },
+];
 
 export default defineConfig(({ command }) => ({
   root: app,
@@ -23,14 +29,7 @@ export default defineConfig(({ command }) => ({
       tsconfig: 'tsconfig.app.json',
       inlineStyleLanguage: 'scss',
       ssr: { allowedHosts: ['localhost'] },
-      budgets: [
-        { type: 'initial', maximumWarning: '680kb', maximumError: '720kb' },
-        {
-          type: 'anyComponentStyle',
-          maximumWarning: '4kb',
-          maximumError: '8kb',
-        },
-      ],
+      budgets,
     }),
     picturesBeforeScripts(),
   ],
@@ -41,7 +40,7 @@ export default defineConfig(({ command }) => ({
  * before the scripts that make it work. Browsers would load all scripts first,
  * because they are further up in the page.
  */
-function picturesBeforeScripts(): Plugin {
+export function picturesBeforeScripts(): Plugin {
   return {
     name: 'marketplace:pictures-before-scripts',
     apply: 'build',

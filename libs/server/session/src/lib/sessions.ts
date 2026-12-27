@@ -22,8 +22,12 @@ export interface OpenSession {
   readonly confirmedUntil: number;
 }
 
-/** What outlives a restart. "It's still me" doesn't: they're asked again. */
-export type SavedSession = Omit<OpenSession, 'confirmedUntil'>;
+/**
+ * What is kept. "It's still me" as well: the next request may reach a server
+ * that has only just begun. Ones from before that don't say it.
+ */
+export type SavedSession = Omit<OpenSession, 'confirmedUntil'> &
+  Partial<Pick<OpenSession, 'confirmedUntil'>>;
 
 export interface SessionLimits {
   /** How long one lasts, however much it is used. */
@@ -113,8 +117,7 @@ export class Sessions extends Context.Service<
         const keep = (session: OpenSession, now: number): OpenSession => {
           sessions.set(session.id, session);
           if (now - (noted.get(session.id) ?? -Infinity) >= NOTE_EVERY) {
-            const { confirmedUntil: _, ...kept } = session;
-            saved.set(session.id, kept);
+            saved.set(session.id, session);
             noted.set(session.id, now);
           }
           return session;
@@ -122,7 +125,9 @@ export class Sessions extends Context.Service<
 
         yield* Effect.map(Clock.currentTimeMillis, (now) => {
           for (const [id, session] of saved.entries()) {
-            sessions.set(id, { ...session, confirmedUntil: 0 });
+            sessions.set(id, { confirmedUntil: 0, ...session });
+            // Or a server that begins with every request would write with each.
+            noted.set(id, session.lastSeenAt);
           }
           forgetOld(now);
         });
@@ -169,7 +174,10 @@ export class Sessions extends Context.Service<
           Effect.sync(() => {
             const confirmed = { ...session, confirmedUntil: until };
             // Somebody may have closed it in the meantime.
-            if (sessions.has(session.id)) sessions.set(session.id, confirmed);
+            if (sessions.has(session.id)) {
+              sessions.set(session.id, confirmed);
+              saved.set(session.id, confirmed);
+            }
             return confirmed;
           });
 

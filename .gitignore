@@ -57,3 +57,7 @@ __screenshots__/
 /markets/*/
 !/markets/north-pier/
 !/markets/mexico-marino/
+
+# What the plugin and the CLI of Cloudflare write
+.cloudflare
+.wrangler

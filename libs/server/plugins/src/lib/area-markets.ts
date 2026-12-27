@@ -8,7 +8,7 @@ import {
   Scope,
 } from 'effect';
 import { HttpApiMiddleware } from 'effect/http-api';
-import { NotFound, refusals } from '@marketplace/server/http';
+import { NotFound, StaysUp, refusals } from '@marketplace/server/http';
 import { marketInAddress } from '@marketplace/server/open-market';
 import { KeptData } from '@marketplace/server/storage';
 import { AreaMarket } from './area-market';
@@ -101,6 +101,8 @@ export const lookAfterMarkets = <E, R>({
 }): Layer.Layer<never, never, AreaMarkets | Exclude<R, Scope.Scope>> =>
   Layer.effectDiscard(
     Effect.gen(function* () {
+      // Whoever runs such a server looks after its markets some other way.
+      if (!(yield* StaysUp)) return;
       const markets = yield* AreaMarkets;
       yield* markets.all.pipe(
         Effect.flatMap(

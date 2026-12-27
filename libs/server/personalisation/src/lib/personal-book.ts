@@ -44,13 +44,19 @@ const makePersonalBook = Effect.fnUntraced(function* (firstOf: FirstOf) {
   const storage = yield* KeptData;
   const savedIn = (market: string) =>
     storage.records<Subjects>(`${market}/personal`);
+  /** What staff set for everybody and for groups, all of it under one key. */
+  const sharedIn = (market: string) =>
+    storage.records<Pick<Book, 'market' | 'groups'>>(
+      `${market}/personal-shared`,
+    );
   const books = new Map<string, Book>();
   const bookOf = (market: string): Book => {
     const known = books.get(market);
     if (known) return known;
+    const shared = sharedIn(market).get('all');
     const book: Book = {
-      market: {},
-      groups: [...firstGroups(market)],
+      market: shared?.market ?? {},
+      groups: shared?.groups ?? [...firstGroups(market)],
       people: new Map([
         ...(firstOf(market) ?? []),
         ...savedIn(market).entries(),
@@ -63,6 +69,8 @@ const makePersonalBook = Effect.fnUntraced(function* (firstOf: FirstOf) {
     bookOf(market).people.delete(id);
     savedIn(market).delete(id);
   };
+  const keepShared = (market: string, { market: values, groups }: Book) =>
+    sharedIn(market).set('all', { market: values, groups });
 
   return PersonalBook.of({
     read: (market) => Effect.sync(() => ({ ...bookOf(market) })),
@@ -90,12 +98,14 @@ const makePersonalBook = Effect.fnUntraced(function* (firstOf: FirstOf) {
         book.groups = known
           ? book.groups.map((one) => (one.id === group.id ? saved : one))
           : [...book.groups, saved];
+        keepShared(market, book);
       }),
     removeGroup: (market, id) =>
       Effect.sync(() => {
         const book = bookOf(market);
         const before = book.groups.length;
         book.groups = book.groups.filter((one) => one.id !== id);
+        keepShared(market, book);
         return book.groups.length < before;
       }),
     set: (market, owner, subject, values) =>
@@ -103,6 +113,7 @@ const makePersonalBook = Effect.fnUntraced(function* (firstOf: FirstOf) {
         const book = bookOf(market);
         if (owner === 'market') {
           book.market = changed(book.market, subject, values);
+          keepShared(market, book);
           return true;
         }
         const [kind, ...rest] = owner.split(':');
@@ -114,6 +125,7 @@ const makePersonalBook = Effect.fnUntraced(function* (firstOf: FirstOf) {
               ? { ...one, values: changed(one.values, subject, values) }
               : one,
           );
+          keepShared(market, book);
           return known;
         }
         const own = book.people.get(id) ?? {};
@@ -135,7 +147,7 @@ const makePersonalBook = Effect.fnUntraced(function* (firstOf: FirstOf) {
 
 /**
  * Who belongs to which group, and what the market, the groups and people set,
- * for every market. What people chose themselves is kept, the rest is in memory.
+ * for every market. All of it is kept.
  */
 export class PersonalBook extends Context.Service<
   PersonalBook,

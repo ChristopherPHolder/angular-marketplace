@@ -47,6 +47,7 @@ docs/                 How it is structured, and why
 - [Later](docs/later.md): what we left out for now, and how to pick it up
 - [Known gaps](docs/known-gaps.md): what it doesn't do, or not well
 - [Using it for real](docs/adopting.md): setup, settings, what is a stand-in and how to replace it
+- [On Cloudflare](docs/cloudflare.md): the same server as a Worker with a D1 database, and one market for a site
 - [Connections](docs/connections.md): how the areas work together, and what a change reaches
 - [Layouts and interactions](docs/layouts.md): what a market can arrange and how it behaves
 - [Components](docs/components.md): every widget design and block

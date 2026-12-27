@@ -22,7 +22,7 @@ export interface StoredImage extends ImageFacts {
   readonly file: Buffer;
 }
 
-/** A finished upload, with its file as base64. */
+/** An upload as it is kept, with its file as base64. */
 export type SavedImage = ImageFacts & { readonly file: string };
 
 export interface MediaStoreOptions {
@@ -56,8 +56,11 @@ export class MediaStore extends Context.Service<
     Layer.effect(
       MediaStore,
       Effect.gen(function* () {
-        const saved = (yield* KeptData).records<SavedImage>('media');
-        const announced = new Map<string, Announced>();
+        const kept = yield* KeptData;
+        const saved = kept.records<SavedImage>('media');
+        // A file comes with one request and is finished with the next, so
+        // both are kept from the start. Nobody sees it while its ticket is there.
+        const announced = kept.records<Announced>('media/announced');
         const images = new Map<string, StoredImage>(
           saved
             .entries()
@@ -79,10 +82,11 @@ export class MediaStore extends Context.Service<
         };
 
         const forgetOldTickets = (now: number) => {
-          for (const [id, { until }] of announced) {
+          for (const [id, { until }] of announced.entries()) {
             if (until > now) continue;
             announced.delete(id);
             images.delete(id);
+            saved.delete(id);
           }
         };
 
@@ -118,6 +122,7 @@ export class MediaStore extends Context.Service<
               });
             }
             images.set(id, { ...facts, file });
+            saved.set(id, { ...facts, file: file.toString('base64') });
             makeRoom();
           }),
           finish: Effect.fn('MediaStore.finish')(function* (ownerId, id) {
@@ -126,12 +131,11 @@ export class MediaStore extends Context.Service<
               return yield* startAgain();
             }
             announced.delete(id);
-            saved.set(id, { ...image, file: image.file.toString('base64') });
             const { width, height } = image;
             return { src: addressOf(id), alt: '', width, height };
           }),
           find: (id) =>
-            Effect.sync(() => (announced.has(id) ? undefined : images.get(id))),
+            Effect.sync(() => (announced.get(id) ? undefined : images.get(id))),
         });
       }),
     );

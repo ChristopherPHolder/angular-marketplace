@@ -1,5 +1,5 @@
 import { Context, Effect, Layer, PubSub, Scope } from 'effect';
-import { Body, Item, Refusal } from '@marketplace/server/http';
+import { Body, Item, Refusal, StaysUp } from '@marketplace/server/http';
 import { Visitor } from '@marketplace/server/session';
 import { OpenMarket } from './open-market';
 
@@ -56,6 +56,8 @@ export class EntityChanges extends Context.Service<
         PubSub.shutdown,
       );
       const atOnce = new Set<HearChange>();
+      // Later never comes for a server that is gone after its answer.
+      const hasLater = yield* StaysUp;
 
       /**
        * @param because what whoever changed it knew, such as how many changes or
@@ -91,7 +93,7 @@ export class EntityChanges extends Context.Service<
           yield* PubSub.publish(changes, { change, because });
         }),
         listen: Effect.fnUntraced(function* (hear, { when = 'later' } = {}) {
-          if (when === 'at-once') {
+          if (when === 'at-once' || !hasLater) {
             yield* Effect.acquireRelease(
               Effect.sync(() => atOnce.add(hear)),
               () => Effect.sync(() => atOnce.delete(hear)),

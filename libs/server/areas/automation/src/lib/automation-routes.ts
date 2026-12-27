@@ -29,6 +29,7 @@ import {
   signedIn,
   whenSignedIn,
 } from '@marketplace/server/session';
+import { KeptData } from '@marketplace/server/storage';
 import type { KeptWorkflow } from './automation-items';
 import { worldOf } from './market-world';
 import { publishWorkflow, takeOver } from './publish';
@@ -52,7 +53,14 @@ export class WorkflowRunners extends Context.Service<
   static readonly layer = Layer.effect(
     WorkflowRunners,
     Effect.map(
-      forEachMarket((market) => makeWorkflowRunner(worldOf(market))),
+      forEachMarket((market) =>
+        Effect.flatMap(KeptData, (kept) =>
+          makeWorkflowRunner(
+            worldOf(market),
+            kept.records(`${market.name}/automation/starts`),
+          ),
+        ),
+      ),
       (runnerOf) => ({ runnerOf }),
     ),
   );

@@ -34,7 +34,8 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `settings`: What people set on the pages of each part, and the lists they keep there. Runs on the server only.
 - `sign-in`: Signs people in and out, with second steps, devices and companies. Runs on the server only.
 - `sources`: Picks the source that answers, and puts the answers of several together. Runs on the server only.
-- `storage`: Keeps what people did in a file, so a restart does not lose it. Runs on the server only.
+- `storage`: Keeps what people did, in whatever holds it: a file, or a database that every request reads. Runs on the server only.
+- `storage-file`: A file of SQLite to keep it in, where the server is one Node process. Runs on the server only.
 - `testing`: Small servers for a few routes, people to sign in as, and a browser to ask with. Runs on the server only.
 - `texts`: German and Spanish, by area, and what a market says its own way. Runs on the server only.
 - `tracking`: Counts what the pages report. Runs on the server only.

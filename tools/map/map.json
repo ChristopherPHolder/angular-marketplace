@@ -11342,7 +11342,11 @@
   "server": [
     {
       "name": "storage",
-      "purpose": "Keeps what people did in a file, so a restart does not lose it"
+      "purpose": "Keeps what people did, in whatever holds it: a file, or a database that every request reads"
+    },
+    {
+      "name": "storage-file",
+      "purpose": "A file of SQLite to keep it in, where the server is one Node process"
     },
     {
       "name": "http",

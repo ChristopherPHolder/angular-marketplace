@@ -22,6 +22,8 @@ docker run -p 4000:4000 -v marketplace-data:/data \
   marketplace
 ```
 
+Or as a Cloudflare Worker with a D1 database, where nothing runs while nobody asks: see [Cloudflare](cloudflare.md).
+
 ## Settings
 
 All from the environment. A value that makes no sense stops the server at the start.
@@ -132,22 +134,20 @@ Staff can also open a market in the studio. With `DATA_FILE` it is still there a
 - Every page and flow of the demo, rendered on the server.
 - Permissions are checked on the server for every request, see [access](access.md).
 - Session cookies scripts can't read, protection against forged requests, limits on attempts, two-step sign-in with an authenticator app.
-- With `DATA_FILE`: what people change in the data (listings, orders, offers, bookings, messages and the rest of the `demo` source), accounts, teams, sessions, second steps, uploaded pictures, sent forms, history, audit log, published versions and markets opened in the studio.
+- With `DATA_FILE`: what people change in the data (listings, orders, offers, bookings, messages and the rest of the `demo` source), accounts, teams, sessions, second steps, unfinished sign-ins, limits on attempts, uploaded pictures, sent forms, groups, held seats, history, audit log, published versions and markets opened in the studio.
 - With `DEMO=false`: only accounts with a password get in. Passwords are stored as salted PBKDF2 hashes, sessions by the hash of their token.
 
 ## What is a stand-in
 
 ### Storage
 
-`Storage` ([`toolkit/storage`](../libs/toolkit/storage/src/lib/storage.ts)) is named lists of JSON values. There are two: in memory, for tests and the demo, and [SQLite](../libs/server/storage/src/lib/sqlite-storage.ts), which comes with Node.
+`Storage` ([`toolkit/storage`](../libs/toolkit/storage/src/lib/storage.ts)) is named lists of JSON values. There are three: in memory, for tests and the demo, [SQLite](../libs/server/storage-file/src/lib/sqlite-storage.ts), which comes with Node, and [what one request read from a database](../libs/server/storage/src/lib/snapshot.ts), for [Cloudflare](cloudflare.md).
 
 **Its limits.** One server process only: it reads into memory and two would not see each other. No transactions across lists, no migrations, no search inside the database. Secrets for two-step sign-in, and tokens of an identity provider, are in the file unencrypted, so protect it and its backups. Back it up while the server is stopped, with the `-wal` file next to it.
 
 **Still only in memory**, so gone after a restart:
 
 - the stand-ins of outside systems (`commerce-platform`, `identity-provider`, `payment-provider` and the others)
-- limits on attempts, unfinished sign-ins and e-mail codes
-- who holds how many seats this moment, and who looks at which listing in moderation
 
 Views and clicks are written every 10 seconds, so a crash loses the last ones. A person is told apart from others for a day only, and only in memory.
 

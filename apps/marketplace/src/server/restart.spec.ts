@@ -7,7 +7,8 @@ import {
 } from '@marketplace/sources/demo/authentication';
 import { markets } from '@marketplace/server/markets';
 import { Storage } from '@marketplace/toolkit/storage';
-import { KeptData, sqliteStorage } from '@marketplace/server/storage';
+import { KeptData } from '@marketplace/server/storage';
+import { sqliteStorage } from '@marketplace/server/storage-file';
 import { Client } from '@marketplace/server/http/testing';
 import { plannedSources } from './markets/planned-sources';
 import { startServer } from './testing/start-server';

@@ -64,10 +64,30 @@ for (const address of [
     assert.equal(onPhone.status, 200);
     assert.equal(inOneOrder(onPhone.html), inOneOrder(onDesktop.html));
     assert.match(onPhone.headers.get('cache-control'), /public.*s-maxage/);
-    // Who is asking, and how they want it packed. Never which browser.
-    assert.equal(onPhone.headers.get('vary'), 'Cookie, Accept-Encoding');
+    // Who is asking, the market of the site, and how they want it packed.
+    // Never which browser.
+    assert.equal(
+      onPhone.headers.get('vary'),
+      'Cookie, X-Market, Accept-Encoding',
+    );
     assert.equal(onPhone.headers.get('set-cookie'), null);
     assert.equal(titlesIn(onPhone.html), 1, 'titles of the first level');
+  });
+}
+
+for (const [how, headers] of [
+  ['a header', { 'x-market': 'solestead' }],
+  ['a cookie', { cookie: 'market=solestead' }],
+]) {
+  test(`${how} makes the site one market, and no link says which`, async () => {
+    const { status, html } = await get('/', headers);
+    const results = await get('/search/results', headers);
+
+    assert.equal(status, 200);
+    assert.match(html, /<html[^>]* data-market="solestead"/);
+    assert.match(html, /href="\/search\/results/);
+    assert.doesNotMatch(html, /href="\/solestead/);
+    assert.equal(results.status, 200);
   });
 }
 

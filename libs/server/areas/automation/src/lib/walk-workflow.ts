@@ -9,6 +9,7 @@ import {
   valuesAbout,
 } from '@marketplace/automation/workflows/util';
 import { Conflict, Item } from '@marketplace/server/http';
+import type { Records } from '@marketplace/toolkit/storage';
 import { ApprovalDesk } from './approval-desk';
 import {
   About,
@@ -50,16 +51,19 @@ export function workflowWalk({
   items,
   approvals,
   inTurn,
+  starts,
 }: {
   readonly world: AutomationWorld;
   readonly items: AutomationItems;
   readonly approvals: ApprovalDesk;
   /** For everything about one run, or about the numbers of one workflow. */
   readonly inTurn: OneAtATime;
+  /**
+   * When each one started within the last hour. Kept: most of them start
+   * because of a request, and each request may meet a server that is new.
+   */
+  readonly starts: Records<readonly number[]>;
 }) {
-  /** When each one started within the last hour. */
-  const starts = new Map<string, readonly number[]>();
-
   /** @returns the run, or nothing when it already ran too often within this hour */
   const start = Effect.fn('WorkflowRunner.start')(
     function* (
