@@ -3514,7 +3514,7 @@
         {
           "name": "markets",
           "purpose": "The markets of a client.",
-          "pages": ["markets", "market settings", "create a market"],
+          "pages": ["markets", "market settings", "create a market", "set up"],
           "widgets": ["market switcher"],
           "uses": []
         },

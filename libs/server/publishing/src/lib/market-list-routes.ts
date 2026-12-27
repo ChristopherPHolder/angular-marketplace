@@ -14,7 +14,11 @@ import {
   refusals,
 } from '@marketplace/server/http';
 import { presets as allPresets } from '@marketplace/server/markets';
-import { Markets } from '@marketplace/server/open-market';
+import {
+  Markets,
+  OpenMarket,
+  SEES_UNOPENED,
+} from '@marketplace/server/open-market';
 import { Access, FromVisitor, onlyWith } from '@marketplace/server/session';
 import { KeptData } from '@marketplace/server/storage';
 import { NewMarket, defineMarket } from './define-market';
@@ -33,11 +37,15 @@ const MarketListApi = HttpApi.make('market-list').add(
         success: forEverybody(Schema.Array(Summary)),
         error: refusals,
       }),
-      HttpApiEndpoint.post('open', '/markets', {
+      HttpApiEndpoint.post('start', '/markets', {
         payload: NewMarket,
         success: Summary.pipe(HttpApiSchema.status(201)),
         error: refusals,
       }).annotate(Access, onlyWith('studio.markets.manage')),
+      HttpApiEndpoint.get('unopened', '/unopened-markets', {
+        success: Schema.Array(Summary),
+        error: refusals,
+      }).annotate(Access, onlyWith(SEES_UNOPENED)),
       HttpApiEndpoint.get('presets', '/presets', {
         success: Schema.Array(
           Schema.Struct({
@@ -56,20 +64,38 @@ const MarketListApi = HttpApi.make('market-list').add(
     .middleware(FromVisitor),
 );
 
+/** What was asked for, and whether it waits for somebody to open it. */
+interface SavedMarket extends NewMarket {
+  /** Missing for those from before a market could wait. */
+  readonly startsClosed?: boolean;
+}
+
 /**
  * A market that starts from a preset and does business like one that runs, or
  * nothing when one of the two isn't there.
  */
-const openNewMarket = Effect.fnUntraced(function* (wanted: NewMarket) {
+const runNewMarket = Effect.fnUntraced(function* (wanted: SavedMarket) {
   const markets = yield* Markets;
   const like = yield* markets.find(wanted.like);
   const preset = presets.find(({ name }) => name === wanted.preset);
   if (!like || !preset) return undefined;
   const { definition } = like;
   const configuration = yield* like.configuration;
-  return yield* markets.open(
-    defineMarket(wanted, preset, { definition, configuration }),
+  return yield* markets.open({
+    ...defineMarket(wanted, preset, { definition, configuration }),
+    startsClosed: wanted.startsClosed,
+  });
+});
+
+/** Those that are open, or those that wait for it. */
+const marketsThat = Effect.fnUntraced(function* (
+  all: readonly OpenMarket[],
+  areOpen: boolean,
+) {
+  const found = yield* Effect.filter(all, (market) =>
+    Effect.map(market.isOpen, (isOpen) => isOpen === areOpen),
   );
+  return yield* Effect.forEach(found, summarize);
 });
 
 const handlers = HttpApiBuilder.group(
@@ -77,40 +103,43 @@ const handlers = HttpApiBuilder.group(
   'markets',
   Effect.fnUntraced(function* (all) {
     const markets = yield* Markets;
-    const saved = (yield* KeptData).records<NewMarket>('markets');
-    const open = (wanted: NewMarket) =>
-      Effect.provideService(openNewMarket(wanted), Markets, markets);
+    const saved = (yield* KeptData).records<SavedMarket>('markets');
+    const run = (wanted: SavedMarket) =>
+      Effect.provideService(runNewMarket(wanted), Markets, markets);
     // Two people could want the same address at the same time.
     const oneAtATime = yield* Semaphore.make(1);
 
-    // In the order they were opened: one may be like an earlier one.
+    // In the order they were made: one may be like an earlier one.
     for (const [address, wanted] of saved.entries()) {
-      if (!(yield* markets.find(address))) yield* open(wanted);
+      if (!(yield* markets.find(address))) yield* run(wanted);
     }
 
     return all
       .handle(
         'all',
         Effect.fnUntraced(function* () {
-          const running = yield* markets.all;
-          return kept(PUBLIC, yield* Effect.forEach(running, summarize));
+          return kept(PUBLIC, yield* marketsThat(yield* markets.all, true));
         }),
       )
+      .handle('unopened', () =>
+        Effect.flatMap(markets.all, (all) => marketsThat(all, false)),
+      )
       .handle(
-        'open',
+        'start',
         Effect.fnUntraced(function* ({ payload }) {
           if (yield* markets.find(payload.market)) {
             return yield* new Conflict({
               message: 'There is a market at this address already',
             });
           }
-          const market = yield* open(payload);
+          const wanted = { ...payload, startsClosed: true };
+          const market = yield* run(wanted);
           if (!market) {
             return yield* new Unreadable({
               message: 'Nothing to start this market from',
             });
           }
-          saved.set(payload.market, payload);
+          saved.set(payload.market, wanted);
           return yield* summarize(market);
         }, oneAtATime.withPermits(1)),
       )
@@ -119,9 +148,10 @@ const handlers = HttpApiBuilder.group(
 );
 
 /**
- * `/markets` and `/presets`: every market of this server, and what new ones
- * start from. The markets somebody opened here are running again before the
- * first request.
+ * `/markets`, `/unopened-markets` and `/presets`: every market of this server,
+ * those that somebody is still setting up, and what new ones start from. A new
+ * one is only for its staff until they open it. The markets somebody made here
+ * are running again before the first request.
  */
 export const marketListRoutes = HttpApiBuilder.layer(MarketListApi).pipe(
   Layer.provide(handlers),

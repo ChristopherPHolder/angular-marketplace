@@ -42,6 +42,30 @@ flowchart LR
 
 A new client starts from a blueprint and changes only what is different. Changes are drafted, previewed, published as a version, and can be rolled back.
 
+### A new market
+
+Somebody who runs markets makes one on the start page or in the studio, under _Markets_: a name, an address, a language, the money it counts in, a preset to look like and a market to do business like.
+
+It is there at once, and **closed**: the list of markets leaves it out, and its pages and its data answer "not found" to everybody who doesn't run markets. So it can be wrong for as long as it takes.
+
+Then the studio leads through it, one decision after the other. Each step is a page the studio has anyway, with the market next to it as visitors will see it:
+
+| Step                     | Where                  |
+| ------------------------ | ---------------------- |
+| Name, language and money | `studio/markets`       |
+| How it feels             | `studio/presets`       |
+| Colors and letters       | `studio/themes`        |
+| What it sells            | `studio/catalog`       |
+| How it sells             | `studio/selling-rules` |
+| What it can do           | `studio/modules`       |
+| The menu                 | `studio/navigation`    |
+| Its pages                | `studio/layouts`       |
+| Its words                | `studio/texts`         |
+
+`studio/markets/set-up` shows all of them, which ones differ from what the market started as, and the whole market in a frame. _Open the market_ publishes everything that was set up and lets everybody in. What nobody could read, such as grey on grey, keeps it closed. An open market doesn't close again: from then on changes are drafts, as in every other market.
+
+The steps are a list in [`set-up-steps.ts`](../libs/studio/markets/data-access/src/lib/set-up-steps.ts). A page of the studio that edits the draft shows where it is on the way by itself.
+
 ### The look of one market
 
 Colors and fonts are in `theme`. What people recognize a market by is in `identity`:

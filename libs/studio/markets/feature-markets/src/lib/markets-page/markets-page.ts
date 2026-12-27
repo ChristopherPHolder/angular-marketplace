@@ -14,7 +14,7 @@ import { Skeleton } from '@marketplace/design-system/skeleton';
 import { MarketsStore } from '@marketplace/studio/markets/data-access';
 import { MarketTile } from '@marketplace/studio/markets/ui';
 
-/** Every market, in its own colors. */
+/** Every market, in its own colors, and those that somebody is still setting up. */
 @Component({
   selector: 'studio-markets-page',
   imports: [
@@ -37,7 +37,10 @@ import { MarketTile } from '@marketplace/studio/markets/ui';
 export class MarketsPage {
   private readonly permissions = inject(Permissions);
   private readonly store = inject(MarketStore);
-  protected readonly markets = inject(MarketsStore).markets();
+  private readonly all = inject(MarketsStore);
+  protected readonly markets = this.all.markets();
+  /** Still being set up. They lead to where that goes on. */
+  protected readonly unopened = this.all.unopened();
   protected readonly current = computed(
     () => this.store.configuration().market,
   );

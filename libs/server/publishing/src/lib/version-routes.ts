@@ -39,6 +39,7 @@ import {
 import { InStudio } from './in-studio';
 
 const toPublish = onlyWith('studio.publishing.manage');
+const toOpen = onlyWith('studio.markets.manage');
 
 const text = Schema.String;
 const revision = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1));
@@ -70,6 +71,8 @@ const Draft = Schema.Struct({
   changedAt: maybe(text),
   by: maybe(text),
   problems: Schema.Array(Schema.Struct({ section: text, text })),
+  /** Without it, only the people who run markets see any of this. */
+  isOpen: Schema.Boolean,
 });
 
 const VersionsApi = HttpApi.make('versions').add(
@@ -120,6 +123,12 @@ const VersionsApi = HttpApi.make('versions').add(
         success: HttpApiSchema.NoContent,
         error: refusals,
       }).annotate(Access, toPublish),
+      HttpApiEndpoint.post('open', '/opening', {
+        params: inMarket,
+        payload: Schema.Struct({ revision }),
+        success: Draft,
+        error: refusals,
+      }).annotate(Access, toOpen),
     )
     .prefix('/api/markets/:market')
     .middleware(InStudio)
@@ -186,20 +195,43 @@ const handlers = HttpApiBuilder.group(VersionsApi, 'versions', (all) =>
         yield* versions.cancelPlan;
         yield* writeDown('Cancelled the planned version');
       }),
+    )
+    .handle(
+      'open',
+      Effect.fnUntraced(function* ({ payload: { revision } }) {
+        const market = yield* CurrentMarket;
+        const { user } = yield* signedIn;
+        // What was set up is what people find: nothing of it stays a draft.
+        const { changes } = yield* market.versions.draft;
+        if (Object.keys(changes).length) {
+          yield* market.versions.publish(revision, OPENING_NOTE, user.name);
+        }
+        if (!(yield* market.isOpen)) {
+          yield* market.open;
+          yield* writeDown('Opened the market');
+        }
+        return yield* draftOf(market);
+      }),
     ),
 );
 
-/** `/draft` and `/versions` of one market: what the studio changes, and when others see it. */
+const OPENING_NOTE = 'As it opened';
+
+/**
+ * `/draft`, `/versions` and `/opening` of one market: what the studio changes,
+ * when others see it, and from when on anybody but its staff sees it at all.
+ */
 export const versionRoutes = HttpApiBuilder.layer(VersionsApi).pipe(
   Layer.provide(handlers),
   Layer.provide(InStudio.layer),
 );
 
-const draftOf = Effect.fnUntraced(function* ({ versions }: OpenMarket) {
+const draftOf = Effect.fnUntraced(function* ({ versions, isOpen }: OpenMarket) {
   return {
     ...(yield* versions.draft),
     plan: yield* versions.plan,
     published: yield* versions.published,
+    isOpen: yield* isOpen,
   };
 });
 

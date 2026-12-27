@@ -50,6 +50,7 @@ interface SavedDraft {
   readonly changedAt?: string;
   readonly by?: string;
   readonly problems: readonly DraftProblem[];
+  readonly isOpen: boolean;
 }
 
 /**
@@ -105,6 +106,12 @@ export class StudioDraft {
 
   /** What was planned, exactly as the draft was then. */
   readonly plan = computed(() => this.draft()?.plan);
+  /**
+   * Whether anybody but the people who run markets sees it. A new one waits
+   * until somebody opens it. Unknown counts as open, so nothing promises a
+   * privacy that isn't there.
+   */
+  readonly isOpen = computed(() => this.draft()?.isOpen ?? true);
 
   reload(): void {
     this.loading.reload();
@@ -178,6 +185,19 @@ export class StudioDraft {
     this.versionsRead.update((times) => times + 1);
     await this.startAfresh();
     return version;
+  }
+
+  /**
+   * Lets everybody in, with everything that was set up: what is being edited
+   * is saved first, and nothing stays a draft.
+   */
+  async open(): Promise<void> {
+    await this.save(...this.unsaved());
+    const draft = await this.api.post<SavedDraft>(this.path('opening'), {
+      revision: this.draft()?.revision,
+    });
+    this.versionsRead.update((times) => times + 1);
+    this.loading.set(draft);
   }
 
   /**

@@ -27,6 +27,8 @@ export class OpenPlace {
     return segments;
   });
   readonly area = computed(() => this.segments().at(0));
+  /** All of it, down to the page: `studio/texts/translations`. */
+  readonly address = computed(() => this.segments().join('/'));
   readonly path = computed(() => this.segments().slice(0, 2).join('/'));
   /** Somebody finishes something there, so what is around it steps back. */
   readonly isCalm = computed(() => {

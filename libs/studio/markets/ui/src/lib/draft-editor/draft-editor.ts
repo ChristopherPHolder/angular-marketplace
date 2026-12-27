@@ -5,6 +5,7 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { Alert } from '@marketplace/design-system/alert';
 import { Skeleton } from '@marketplace/design-system/skeleton';
 import { SaveBar } from '../save-bar/save-bar';
+import { SetUpGuide, SetUpPlace } from '../set-up-guide/set-up-guide';
 
 /** What `editSections()` gives. */
 export interface Editing {
@@ -23,11 +24,14 @@ export interface Editing {
   /** Everything that isn't saved. */
   discard(): void;
   reload(): void;
+  /** Where the page is on the way to a market that can open, while it is on it. */
+  setUp?(): SetUpPlace | undefined;
 }
 
 /**
  * Around the fields that change a part of the draft: waits for it, locks them
- * for people who may only look, and saves.
+ * for people who may only look, and saves. While a market is set up, it also
+ * says which step this is and where the next one is.
  *
  * ```html
  * <studio-draft-editor [editing]="editing">
@@ -37,7 +41,15 @@ export interface Editing {
  */
 @Component({
   selector: 'studio-draft-editor',
-  imports: [Alert, ErrorMessage, NgTemplateOutlet, SaveBar, Skeleton, TextPipe],
+  imports: [
+    Alert,
+    ErrorMessage,
+    NgTemplateOutlet,
+    SaveBar,
+    SetUpGuide,
+    Skeleton,
+    TextPipe,
+  ],
   templateUrl: './draft-editor.html',
   styleUrl: './draft-editor.scss',
   host: {

@@ -1,4 +1,4 @@
-import { Effect } from 'effect';
+import { DateTime, Effect } from 'effect';
 import {
   MarketConfiguration,
   mergeConfiguration,
@@ -40,6 +40,10 @@ export interface OpenMarket {
   readonly history: History;
   /** What the people who run it did. */
   readonly audit: AuditLog;
+  /** Whether visitors get in. One that is being set up is only for its staff. */
+  readonly isOpen: Effect.Effect<boolean>;
+  /** From now on it is for everybody. Opening it twice changes nothing. */
+  readonly open: Effect.Effect<void>;
 }
 
 /** History and published versions are kept, so they are there after a restart. */
@@ -68,6 +72,10 @@ export const openMarket = Effect.fn('openMarket')(function* (
     lines: kept('audit'),
     looks: kept('account-looks'),
   });
+  const opening = kept<{ readonly at: string }>('opening');
+  const isOpen = Effect.sync(
+    () => !definition.startsClosed || opening.get(OPENED) !== undefined,
+  );
   return {
     name,
     definition,
@@ -76,8 +84,15 @@ export const openMarket = Effect.fn('openMarket')(function* (
     data,
     history,
     audit,
+    isOpen,
+    open: Effect.gen(function* () {
+      if (yield* isOpen) return;
+      opening.set(OPENED, { at: DateTime.formatIso(yield* DateTime.now) });
+    }),
   } satisfies OpenMarket as OpenMarket;
 });
+
+const OPENED = 'opened';
 
 /** `demo` answers for everything a market doesn't say anything about. */
 function routesFor(

@@ -9,7 +9,8 @@ import {
 } from 'effect';
 import { HttpApiMiddleware } from 'effect/http-api';
 import { NotFound, StaysUp, refusals } from '@marketplace/server/http';
-import { marketInAddress } from '@marketplace/server/open-market';
+import { letIn, marketInAddress } from '@marketplace/server/open-market';
+import { CurrentVisitor } from '@marketplace/server/session';
 import { KeptData } from '@marketplace/server/storage';
 import { AreaMarket } from './area-market';
 
@@ -28,10 +29,10 @@ export class CurrentAreaMarket extends Context.Service<
   AreaMarket
 >()('marketplace/server/plugins/CurrentAreaMarket') {}
 
-/** For every endpoint of an area. */
+/** For every endpoint of an area. Add it before `FromVisitor`, which says who asks. */
 export class InAreaMarket extends HttpApiMiddleware.Service<
   InAreaMarket,
-  { provides: CurrentAreaMarket }
+  { provides: CurrentAreaMarket; requires: CurrentVisitor }
 >()('marketplace/server/plugins/InAreaMarket', { error: refusals }) {
   static readonly layer = Layer.effect(
     InAreaMarket,
@@ -40,6 +41,7 @@ export class InAreaMarket extends HttpApiMiddleware.Service<
       return InAreaMarket.of((endpoint) =>
         Effect.gen(function* () {
           const market = yield* markets.named(yield* marketInAddress);
+          yield* letIn(market);
           return yield* Effect.provideService(
             endpoint,
             CurrentAreaMarket,

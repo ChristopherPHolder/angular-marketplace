@@ -3572,7 +3572,7 @@ export const domains: readonly Domain[] = [
     manage: 'studio.markets.manage',
     isAlwaysOn: true,
     uses: [],
-    pages: ['markets', 'market-settings', 'create-a-market'],
+    pages: ['markets', 'market-settings', 'create-a-market', 'set-up'],
   },
   {
     module: 'studio/themes',

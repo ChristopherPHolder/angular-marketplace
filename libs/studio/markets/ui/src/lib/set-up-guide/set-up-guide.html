@@ -1,0 +1,34 @@
+<nav [attr.aria-label]="'Setting up' | text">
+  <p>
+    <strong>{{
+      'Step {number} of {of}' | text: { number: place().number, of: place().of }
+    }}</strong>
+    <span>{{ place().label | text }}</span>
+    <small>{{ 'Nobody sees this market until you open it.' | text }}</small>
+  </p>
+  <div class="ways">
+    @if (place().back; as back) {
+      <a dsButton variant="ghost" size="small" [coreMarketLink]="back.path"
+        ><ds-icon name="arrow-left" [size]="16" />{{ back.label | text }}</a
+      >
+    }
+    <a
+      dsButton
+      variant="ghost"
+      size="small"
+      [coreMarketLink]="place().overview"
+      >{{ 'Every step' | text }}</a
+    >
+    @if (place().next; as next) {
+      <a dsButton size="small" [coreMarketLink]="next.path"
+        >{{ 'Next: {step}' | text: { step: next.label | text }
+        }}<ds-icon name="arrow-right" [size]="16"
+      /></a>
+    } @else {
+      <a dsButton size="small" [coreMarketLink]="place().overview"
+        >{{ 'Look it over and open' | text
+        }}<ds-icon name="arrow-right" [size]="16"
+      /></a>
+    }
+  </div>
+</nav>

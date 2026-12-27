@@ -30,6 +30,29 @@
       } @empty {
         <li class="empty">{{ 'There are no markets yet.' | text }}</li>
       }
+      @if (cards()[0]; as first) {
+        <li class="own">
+          <a
+            [routerLink]="[
+              '/',
+              first.market,
+              'studio',
+              'markets',
+              'create-a-market',
+            ]"
+          >
+            <span class="preset">{{ 'Yours' | text }}</span>
+            <span class="name">{{ 'Create a market' | text }}</span>
+            <span class="description">{{
+              'Start from one of these, decide what it sells and how it looks, and open it when you like it. It takes somebody who runs the markets.'
+                | text
+            }}</span>
+            <span class="go" aria-hidden="true">
+              <ds-icon name="plus" [size]="22" />
+            </span>
+          </a>
+        </li>
+      }
     </ul>
   } @else {
     <ds-skeleton-group [label]="'Loading the markets' | text">

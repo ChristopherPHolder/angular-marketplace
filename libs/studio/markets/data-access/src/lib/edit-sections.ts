@@ -1,6 +1,7 @@
 import { computed, inject } from '@angular/core';
 import { Attempt } from '@marketplace/core/errors/util';
 import { Permissions } from '@marketplace/core/permissions/util';
+import { setUpPlace } from './set-up-steps';
 import { SectionName, StudioDraft } from './studio-draft';
 
 /**
@@ -38,5 +39,7 @@ export function editSections(
     /** Everything that isn't saved. */
     discard: () => draft.undo(...sections),
     reload: () => draft.reload(),
+    /** Where this page is on the way to a market that can open, until it is. */
+    setUp: setUpPlace(),
   };
 }

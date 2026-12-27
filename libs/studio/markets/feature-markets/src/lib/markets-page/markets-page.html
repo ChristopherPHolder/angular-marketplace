@@ -41,6 +41,28 @@
     } @else {
       <ds-skeleton shape="block" height="320px" />
     }
+    @if (unopened.hasValue() && unopened.value()?.length) {
+      <h2>{{ 'Not open yet' | text }}</h2>
+      <ul>
+        @for (market of unopened.value(); track market.market) {
+          <li>
+            <a
+              [routerLink]="['/', market.market, 'studio', 'markets', 'set-up']"
+            >
+              <studio-market-tile
+                [name]="market.name"
+                [description]="market.description"
+                [theme]="market.theme"
+              >
+                <ds-badge size="small" tone="warning">{{
+                  'Being set up' | text
+                }}</ds-badge>
+              </studio-market-tile>
+            </a>
+          </li>
+        }
+      </ul>
+    }
     @if (canManage()) {
       <p>
         <a dsButton coreMarketLink="studio/markets/create-a-market"

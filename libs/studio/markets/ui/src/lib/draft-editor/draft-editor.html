@@ -1,4 +1,7 @@
 @if (editing().isLoaded() && ready()) {
+  @if (editing().setUp?.(); as place) {
+    <studio-set-up-guide [place]="place" />
+  }
   @if (!editing().canManage()) {
     <ds-alert>{{
       'You can look around here. Changing it takes another permission.' | text

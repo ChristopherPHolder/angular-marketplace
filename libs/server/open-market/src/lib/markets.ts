@@ -4,6 +4,7 @@ import { HttpRouter, HttpServerRequest } from 'effect/http';
 import { HttpApiMiddleware } from 'effect/http-api';
 import { NotFound, StaysUp, refusals } from '@marketplace/server/http';
 import { MarketDefinition } from '@marketplace/server/markets';
+import { CurrentVisitor, can } from '@marketplace/server/session';
 import { KeptData } from '@marketplace/server/storage';
 import { OpenMarket, OpenMarketOptions, openMarket } from './open-market';
 
@@ -78,10 +79,28 @@ export const marketInAddress = Effect.map(
 export const noMarket = () =>
   new NotFound({ message: "This market doesn't exist" });
 
-/** For everything below `/markets/:market`. */
+/** Who gets into a market before it is open. */
+export const SEES_UNOPENED = 'studio.markets.view';
+
+/**
+ * Fails for whoever asks about a market that isn't open yet, unless they run
+ * markets. To everybody else it doesn't exist.
+ */
+export const letIn = Effect.fnUntraced(function* (market: {
+  readonly isOpen: Effect.Effect<boolean>;
+}) {
+  if (yield* market.isOpen) return;
+  if (!can(yield* CurrentVisitor, SEES_UNOPENED)) return yield* noMarket();
+});
+
+/**
+ * For everything below `/markets/:market`. A market that somebody is still
+ * setting up is there for its staff, and for nobody else. Add it before
+ * `FromVisitor`, which says who asks.
+ */
 export class InMarket extends HttpApiMiddleware.Service<
   InMarket,
-  { provides: CurrentMarket }
+  { provides: CurrentMarket; requires: CurrentVisitor }
 >()('marketplace/server/open-market/InMarket', { error: refusals }) {
   static readonly layer = Layer.effect(
     InMarket,
@@ -91,6 +110,7 @@ export class InMarket extends HttpApiMiddleware.Service<
         Effect.gen(function* () {
           const market = yield* markets.find(yield* marketInAddress);
           if (!market) return yield* noMarket();
+          yield* letIn(market);
           return yield* Effect.provideService(endpoint, CurrentMarket, market);
         }),
       );

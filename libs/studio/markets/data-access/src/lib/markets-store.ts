@@ -68,6 +68,18 @@ export class MarketsStore {
     });
   }
 
+  /**
+   * Those that somebody is still setting up. Nobody else sees them. Call it
+   * where `inject()` works.
+   */
+  unopened(): ResourceRef<readonly MarketSummary[] | undefined> {
+    return resource({
+      id: 'studio:unopened-markets',
+      params: () => this.read(),
+      loader: () => this.api.get<readonly MarketSummary[]>('unopened-markets'),
+    });
+  }
+
   presets(): ResourceRef<readonly Preset[] | undefined> {
     return resource({
       id: 'studio:presets',
@@ -108,7 +120,10 @@ export class MarketsStore {
     );
   }
 
-  /** Opens it. Rejects with a conflict when the address is taken. */
+  /**
+   * Makes it, for the people who run markets only: everybody else gets in once
+   * somebody opens it. Rejects with a conflict when the address is taken.
+   */
   async create(market: NewMarket): Promise<MarketSummary> {
     const created = await this.api.post<MarketSummary>('markets', market);
     this.refresh();

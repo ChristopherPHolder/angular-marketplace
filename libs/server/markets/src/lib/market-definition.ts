@@ -12,6 +12,8 @@ export interface MarketDefinition {
   };
   /** By kind. Whatever isn't named comes from `demo`. Never sent to a browser. */
   readonly sources?: SourceRoutes;
+  /** Somebody is still setting it up: only its staff sees it until they open it. */
+  readonly startsClosed?: boolean;
 }
 
 /** A look and feel to start from. Any market can use any of them. */
