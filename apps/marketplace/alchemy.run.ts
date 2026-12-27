@@ -49,7 +49,7 @@ export default Alchemy.Stack(
       assets: { directory: `${built}/assets`, ...worker.assets },
       env: { ...settings, DATA: database },
       observability: worker.observability,
-      // A page takes up to 2 seconds. Cloudflare would let it run for 30, and bill it.
+      // A page takes up to 2.5 seconds. Cloudflare would let it run for 30, and bill it.
       limits: { cpuMs: 5000 },
       workersDev: { enabled: true, previewsEnabled: false },
     }).pipe(RemovalPolicy.protect(isLive));
