@@ -34,6 +34,7 @@ import {
 } from '@marketplace/server/versions';
 import {
   changeDraft,
+  checkChanges,
   draftOf,
   openUp,
   publishDraft,
@@ -66,6 +67,7 @@ const Plan = Schema.Struct({
   sections: Schema.Array(text),
 });
 const Configuration = answerOf<MarketConfiguration>();
+const Problems = Schema.Array(Schema.Struct({ section: text, text }));
 const Draft = Schema.Struct({
   plan: maybe(Plan),
   revision: Schema.Int,
@@ -73,7 +75,7 @@ const Draft = Schema.Struct({
   changes: answerOf<MarketDraft['changes']>(),
   changedAt: maybe(text),
   by: maybe(text),
-  problems: Schema.Array(Schema.Struct({ section: text, text })),
+  problems: Problems,
   /** Without it, only the people who run markets see any of this. */
   isOpen: Schema.Boolean,
 });
@@ -90,6 +92,15 @@ const VersionsApi = HttpApi.make('versions').add(
         params: inMarket,
         payload: Schema.Struct({ revision, changes: changesSchema }),
         success: Draft,
+        error: refusals,
+      }).annotate(BodyLimit, 512 * KB),
+      HttpApiEndpoint.post('check', '/draft/check', {
+        params: inMarket,
+        payload: Schema.Struct({ changes: Schema.Json }),
+        success: Schema.Struct({
+          changes: answerOf<MarketDraft['changes']>(),
+          problems: Problems,
+        }),
         error: refusals,
       }).annotate(BodyLimit, 512 * KB),
       HttpApiEndpoint.get('all', '/versions', {
@@ -147,6 +158,9 @@ const handlers = HttpApiBuilder.group(VersionsApi, 'versions', (all) =>
       Effect.fnUntraced(function* ({ payload: { revision, changes } }) {
         return yield* changeDraft(yield* CurrentMarket, revision, changes);
       }),
+    )
+    .handle('check', ({ payload: { changes } }) =>
+      Effect.flatMap(CurrentMarket, (market) => checkChanges(market, changes)),
     )
     .handle('all', () =>
       Effect.flatMap(CurrentMarket, ({ versions }) => versions.versions),

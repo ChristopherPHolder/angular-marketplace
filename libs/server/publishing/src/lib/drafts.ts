@@ -1,10 +1,14 @@
-import { Effect } from 'effect';
+import { Effect, Schema } from 'effect';
+import { Unreadable } from '@marketplace/server/http';
 import { OpenMarket } from '@marketplace/server/open-market';
 import { allowedTo, signedIn } from '@marketplace/server/session';
 import {
   ChangedSections,
+  Changes,
   SectionName,
+  changesSchema,
   permissionToChange,
+  problemsIn,
 } from '@marketplace/server/versions';
 
 const OPENING_NOTE = 'As it opened';
@@ -29,14 +33,44 @@ export const draftOf = Effect.fnUntraced(function* ({
 });
 
 /** Each section belongs to a part of the studio, and only its people change it. */
+const allowedToChange = (changes: ChangedSections) =>
+  Effect.forEach(
+    Object.keys(changes),
+    (section) => allowedTo(permissionToChange(section as SectionName)),
+    { discard: true },
+  );
+
+const readChanges = Schema.decodeUnknownEffect(changesSchema);
+
+/**
+ * What would happen to a draft with these changes, without touching it. It
+ * says what is wrong with them: whoever asks made them up without our fields.
+ */
+export const checkChanges = Effect.fnUntraced(function* (
+  { versions }: OpenMarket,
+  asked: Schema.Json,
+) {
+  const read = yield* Effect.mapError(
+    readChanges(asked),
+    ({ message }) => new Unreadable({ message }),
+  );
+  yield* allowedToChange(read);
+  // To give a section back, somebody undoes it: there is nothing to try.
+  const changes = Object.fromEntries(
+    Object.entries(read).filter(([, value]) => value !== null),
+  ) as Changes;
+  const published = yield* versions.published;
+  const { changes: drafted } = yield* versions.draft;
+  const problems = problemsIn({ ...published, ...drafted, ...changes });
+  return { changes, problems };
+});
+
 export const changeDraft = Effect.fnUntraced(function* (
   market: OpenMarket,
   revision: number,
   changes: ChangedSections,
 ) {
-  for (const section of Object.keys(changes)) {
-    yield* allowedTo(permissionToChange(section as SectionName));
-  }
+  yield* allowedToChange(changes);
   const { user } = yield* signedIn;
   yield* market.versions.save(revision, changes, user.name);
   return yield* draftOf(market);

@@ -49,6 +49,11 @@ export class StudioBackendFake {
     this.api
       .onGet(`${at}/draft`, () => this.draft())
       .onPost(`${at}/draft`, (request) => this.save(request))
+      .onPost(`${at}/draft/check`, ({ body }) => {
+        const { changes } = body as { changes: Changes };
+        if (changes.name === '') throw new ApiError(400, 'A name is missing');
+        return { changes, problems: this.problems };
+      })
       .onGet(`${at}/versions`, () => this.kept.map(({ version }) => version))
       .onPost(`${at}/versions`, (request) => this.publish(request))
       .onPut(`${at}/plan`, ({ body }) => {

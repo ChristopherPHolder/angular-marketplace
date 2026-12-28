@@ -93,6 +93,8 @@ An agent that speaks the [Model Context Protocol](https://modelcontextprotocol.i
 
 Every answer has the `page` where you see the draft. The key works for seven days, with your permissions and nothing more. Take it away under _Account → Where you are signed in_. [Decision 36](decisions/0036-agents-set-up-markets.md) says why it works like this.
 
+**An agent in your browser** needs no key. In a browser with [WebMCP](https://webmachinelearning.github.io/webmcp/), the studio offers it four tools: `read_market`, `try_changes`, `save_changes` and `show_step`. It tries a change in your window, so you see it in the preview and can take it back, and nothing is saved before you or it say so. Publishing and opening are yours alone there. WebMCP is a draft: Chrome has it in an origin trial, or behind `chrome://flags/#enable-webmcp-testing`.
+
 ### The look of one market
 
 Colors and fonts are in `theme`. What people recognize a market by is in `identity`:

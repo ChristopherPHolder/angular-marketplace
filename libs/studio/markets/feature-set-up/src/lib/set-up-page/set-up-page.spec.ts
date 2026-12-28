@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { AgentTool, AgentTools } from '@marketplace/core/actions/data-access';
 import { ApiClientFake } from '@marketplace/core/api/testing';
 import { StudioDraft } from '@marketplace/studio/markets/data-access';
 import {
@@ -79,6 +80,31 @@ describe(SetUpPage, () => {
     expect(settings.textContent).toContain('Bearer a-key-nobody-knows');
   });
 
+  it('shows what an agent in the browser tries, and saves it when asked', async () => {
+    const { backend, draft, call } = await open();
+
+    const tried = await call('try_changes', { changes: { name: 'Two Feet' } });
+
+    expect(tried).toMatchObject({ name: 'Two Feet', unsaved: ['name'] });
+    expect(draft.changes()).toEqual({ name: 'Two Feet' });
+    expect(draft.canGo('back', 'name')).toBe(true);
+    expect(backend.saved).toEqual({});
+
+    await call('save_changes');
+
+    expect(backend.saved).toEqual({ name: 'Two Feet' });
+    expect(backend.isOpen).toBe(false);
+  });
+
+  it('leaves the draft alone when what an agent tries makes no sense', async () => {
+    const { draft, call } = await open();
+
+    const trying = call('try_changes', { changes: { name: '' } });
+
+    await expect(trying).rejects.toThrow('A name is missing');
+    expect(draft.unsaved()).toEqual([]);
+  });
+
   it('has nothing to open in a market that runs', async () => {
     await open(undefined, { isOpen: true });
 
@@ -90,14 +116,28 @@ describe(SetUpPage, () => {
     permissions?: readonly string[],
     { isOpen = false } = {},
   ) {
+    const tools = new Map<string, AgentTool>();
+    const offer = (tool: AgentTool) => {
+      tools.set(tool.name, tool);
+      return () => undefined;
+    };
     TestBed.configureTestingModule({
-      providers: [provideMarketsFakes({ permissions }), provideRouter([])],
+      providers: [
+        provideMarketsFakes({ permissions }),
+        provideRouter([]),
+        { provide: AgentTools, useValue: { offer } },
+      ],
     });
     const backend = TestBed.inject(StudioBackendFake);
     if (!isOpen) backend.close();
     const draft = TestBed.inject(StudioDraft);
     await expect.poll(() => draft.configuration()).toBeDefined();
     TestBed.createComponent(SetUpPage);
-    return { backend, draft };
+    return {
+      backend,
+      draft,
+      /** What an agent in the browser does. */
+      call: async (name: string, input = {}) => tools.get(name)?.run(input),
+    };
   }
 });

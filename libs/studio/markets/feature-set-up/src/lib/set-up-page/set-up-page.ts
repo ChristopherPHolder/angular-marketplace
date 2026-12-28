@@ -13,6 +13,7 @@ import { Skeleton } from '@marketplace/design-system/skeleton';
 import {
   MarketsStore,
   StudioDraft,
+  letAgentsHelp,
   setUpSteps,
 } from '@marketplace/studio/markets/data-access';
 import { PagePreview } from '@marketplace/studio/markets/ui';
@@ -71,6 +72,7 @@ export class SetUpPage {
   private readonly all = setUpSteps();
 
   constructor() {
+    letAgentsHelp();
     describePage(() => ({
       title: 'Set up',
       description:

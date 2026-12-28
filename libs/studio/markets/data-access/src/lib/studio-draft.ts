@@ -133,6 +133,19 @@ export class StudioDraft {
     );
   }
 
+  /**
+   * Whether these are sections as they have to be, and what they would keep
+   * from being published. For changes that no field of ours made. Rejects with
+   * what is wrong with them.
+   */
+  check(changes: Changes): Promise<{
+    /** Without what isn't a section. */
+    readonly changes: Changes;
+    readonly problems: readonly DraftProblem[];
+  }> {
+    return this.api.post(this.path('draft/check'), { changes });
+  }
+
   isEdited(...sections: readonly SectionName[]): boolean {
     return this.unsaved().some((name) => sections.includes(name));
   }
