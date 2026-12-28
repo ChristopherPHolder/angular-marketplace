@@ -1,7 +1,8 @@
 # server
 
-One library with these parts. Import each by its own path, such as `@marketplace/server/areas/account`.
+One library with these parts. Import each by its own path, such as `@marketplace/server/agents`.
 
+- `agents`: What the studio does to a market, for an agent that speaks the Model Context Protocol. Runs on the server only.
 - `areas/account`: Who you are and what you prefer. What only the server may know or decide.
 - `areas/automation`: Let routine work happen by itself. What only the server may know or decide.
 - `areas/content`: Create, translate and publish what people read and see. What only the server may know or decide.

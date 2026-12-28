@@ -12,10 +12,14 @@
         @for (device of devices.value(); track device.id) {
           <ds-list-item>
             <ds-icon slot="start" [name]="icons[device.kind]" [size]="28" />
-            {{
-              '{browser} on {system}'
-                | text: { browser: device.browser, system: device.system }
-            }}
+            @if (device.kind === 'agent') {
+              {{ 'An agent with a key' | text }}
+            } @else {
+              {{
+                '{browser} on {system}'
+                  | text: { browser: device.browser, system: device.system }
+              }}
+            }
             @if (device.isThisOne) {
               <ds-badge tone="success" size="small">{{
                 'This device' | text
@@ -40,7 +44,9 @@
                 type="button"
                 [disabled]="signingOut.isBusy()"
                 [attr.aria-label]="
-                  'Sign out {device}' | text: { device: device.system }
+                  device.kind === 'agent'
+                    ? ('Take the key away' | text)
+                    : ('Sign out {device}' | text: { device: device.system })
                 "
                 (click)="signOut(device)"
               >

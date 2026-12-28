@@ -66,6 +66,33 @@ Then the studio leads through it, one decision after the other. Each step is a p
 
 The steps are a list in [`set-up-steps.ts`](../libs/studio/markets/data-access/src/lib/set-up-steps.ts). A page of the studio that edits the draft shows where it is on the way by itself.
 
+#### Let an agent do it
+
+An agent that speaks the [Model Context Protocol](https://modelcontextprotocol.io) can make the same decisions with you. On `studio/markets/set-up`, _Make a key for an agent_ shows its settings once:
+
+```json
+{
+  "mcpServers": {
+    "marketplace": {
+      "type": "http",
+      "url": "https://marketplace.example/api/mcp",
+      "headers": { "Authorization": "Bearer <key>" }
+    }
+  }
+}
+```
+
+| Tool                           | What it does                                                                     |
+| ------------------------------ | -------------------------------------------------------------------------------- |
+| `list_markets`, `list_presets` | What there is, and what a new market can look like                               |
+| `create_market`                | Starts one, closed                                                               |
+| `get_market`                   | How far it is, what is wrong with it, any of its sections, and where to see it   |
+| `describe_section`             | What a section may hold, as JSON Schema                                          |
+| `change_market`                | Changes sections of the draft                                                    |
+| `publish_market`               | Publishes the draft and opens a closed market. Agents are told to ask you before |
+
+Every answer has the `page` where you see the draft. The key works for seven days, with your permissions and nothing more. Take it away under _Account → Where you are signed in_. [Decision 36](decisions/0036-agents-set-up-markets.md) says why it works like this.
+
 ### The look of one market
 
 Colors and fonts are in `theme`. What people recognize a market by is in `identity`:

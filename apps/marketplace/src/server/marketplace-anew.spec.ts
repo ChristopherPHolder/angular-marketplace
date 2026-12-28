@@ -3,7 +3,7 @@ import {
   DEMO_PASSWORD,
   DEMO_PEOPLE,
 } from '@marketplace/sources/demo/authentication';
-import { Client } from '@marketplace/server/http/testing';
+import { Client, ask } from '@marketplace/server/http/testing';
 import { markets } from '@marketplace/server/markets';
 import { codeAt, periodOf } from '@marketplace/server/sign-in';
 import { memoryDatabase } from '@marketplace/server/storage';
@@ -83,6 +83,7 @@ describe(marketplaceAnew, () => {
       like: 'solestead',
     });
     expect(opened.statusCode).toBe(201);
+    await client.post('/api/markets/boats/opening', { revision: 1 });
 
     // Another Worker, which has never seen any of it.
     const other = browser(serverOn(database));
@@ -90,6 +91,64 @@ describe(marketplaceAnew, () => {
     expect(
       (await other.get('/api/markets/boats/configuration')).json(),
     ).toMatchObject({ currency: 'CHF' });
+  });
+
+  it('lets an agent go on where its last request ended', async () => {
+    const server = serverOn();
+    const client = browser(server);
+    await client.signIn(staff.email, DEMO_PASSWORD);
+    const { key } = (await client.post('/api/session/devices/agents')).json();
+    const call = async (name: string, given: object) => {
+      const version = '2026-07-28';
+      const answer = await ask(server, {
+        method: 'POST',
+        url: '/api/mcp',
+        headers: {
+          authorization: `Bearer ${key}`,
+          accept: 'application/json, text/event-stream',
+          'mcp-protocol-version': version,
+          'mcp-method': 'tools/call',
+          'mcp-name': name,
+        },
+        payload: {
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'tools/call',
+          params: {
+            name,
+            arguments: given,
+            _meta: {
+              'io.modelcontextprotocol/protocolVersion': version,
+              'io.modelcontextprotocol/clientCapabilities': {},
+            },
+          },
+        },
+      });
+      return answer.json().result.structuredContent;
+    };
+
+    await call('create_market', {
+      market: 'boats',
+      name: 'Boats',
+      description: 'Boats and what belongs to them.',
+      language: 'en',
+      currency: 'EUR',
+      preset: 'magazine',
+      like: 'solestead',
+    });
+    await call('change_market', {
+      market: 'boats',
+      revision: 1,
+      changes: { name: 'Old boats' },
+    });
+    const opened = await call('publish_market', {
+      market: 'boats',
+      revision: 2,
+    });
+
+    expect(opened).toMatchObject({ isOpen: true, name: 'Old boats' });
+    const found = await browser(server).get('/api/markets/boats/configuration');
+    expect(found.json()).toMatchObject({ name: 'Old boats' });
   });
 
   it('finds a listing the way its seller left it', async () => {

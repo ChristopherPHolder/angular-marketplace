@@ -34,7 +34,8 @@ export interface Device {
   readonly id: string;
   readonly browser: string;
   readonly system: string;
-  readonly kind: 'phone' | 'tablet' | 'computer';
+  /** An agent is a program with a key, in the name of whoever made it. */
+  readonly kind: 'phone' | 'tablet' | 'computer' | 'agent';
   readonly isThisOne: boolean;
   readonly openedAt: string;
   readonly lastSeenAt: string;

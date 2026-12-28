@@ -16,6 +16,7 @@ import {
   setUpSteps,
 } from '@marketplace/studio/markets/data-access';
 import { PagePreview } from '@marketplace/studio/markets/ui';
+import { AgentAccess } from '../agent-access/agent-access';
 
 /** Says what the server refused for, such as a color nobody can read. */
 const whyNot = (error: unknown) =>
@@ -30,6 +31,7 @@ const whyNot = (error: unknown) =>
 @Component({
   selector: 'studio-set-up-page',
   imports: [
+    AgentAccess,
     Alert,
     Badge,
     Button,

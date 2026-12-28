@@ -20,22 +20,25 @@ import {
 import {
   CurrentMarket,
   InMarket,
-  OpenMarket,
   inMarket,
 } from '@marketplace/server/open-market';
 import {
   Access,
   FromVisitor,
-  allowedTo,
   onlyWith,
   signedIn,
 } from '@marketplace/server/session';
 import {
   Draft as MarketDraft,
-  SectionName,
   changesSchema,
-  permissionToChange,
 } from '@marketplace/server/versions';
+import {
+  changeDraft,
+  draftOf,
+  openUp,
+  publishDraft,
+  writeDown,
+} from './drafts';
 import { InStudio } from './in-studio';
 
 const toPublish = onlyWith('studio.publishing.manage');
@@ -142,13 +145,7 @@ const handlers = HttpApiBuilder.group(VersionsApi, 'versions', (all) =>
     .handle(
       'save',
       Effect.fnUntraced(function* ({ payload: { revision, changes } }) {
-        const market = yield* CurrentMarket;
-        for (const section of Object.keys(changes)) {
-          yield* allowedTo(permissionToChange(section as SectionName));
-        }
-        const { user } = yield* signedIn;
-        yield* market.versions.save(revision, changes, user.name);
-        return yield* draftOf(market);
+        return yield* changeDraft(yield* CurrentMarket, revision, changes);
       }),
     )
     .handle('all', () =>
@@ -157,11 +154,7 @@ const handlers = HttpApiBuilder.group(VersionsApi, 'versions', (all) =>
     .handle(
       'publish',
       Effect.fnUntraced(function* ({ payload: { revision, note } }) {
-        const { versions } = yield* CurrentMarket;
-        const { user } = yield* signedIn;
-        const published = yield* versions.publish(revision, note, user.name);
-        yield* writeDown(`Published version ${published.number}`);
-        return published;
+        return yield* publishDraft(yield* CurrentMarket, revision, note);
       }),
     )
     .handle('one', ({ params }) =>
@@ -184,7 +177,7 @@ const handlers = HttpApiBuilder.group(VersionsApi, 'versions', (all) =>
         const { versions } = yield* CurrentMarket;
         const { user } = yield* signedIn;
         const planned = yield* versions.schedule(revision, at, note, user.name);
-        yield* writeDown(`Planned a version for ${planned.at}`);
+        yield* writeDownHere(`Planned a version for ${planned.at}`);
         return planned;
       }),
     )
@@ -193,29 +186,16 @@ const handlers = HttpApiBuilder.group(VersionsApi, 'versions', (all) =>
       Effect.fnUntraced(function* () {
         const { versions } = yield* CurrentMarket;
         yield* versions.cancelPlan;
-        yield* writeDown('Cancelled the planned version');
+        yield* writeDownHere('Cancelled the planned version');
       }),
     )
     .handle(
       'open',
       Effect.fnUntraced(function* ({ payload: { revision } }) {
-        const market = yield* CurrentMarket;
-        const { user } = yield* signedIn;
-        // What was set up is what people find: nothing of it stays a draft.
-        const { changes } = yield* market.versions.draft;
-        if (Object.keys(changes).length) {
-          yield* market.versions.publish(revision, OPENING_NOTE, user.name);
-        }
-        if (!(yield* market.isOpen)) {
-          yield* market.open;
-          yield* writeDown('Opened the market');
-        }
-        return yield* draftOf(market);
+        return yield* openUp(yield* CurrentMarket, revision);
       }),
     ),
 );
-
-const OPENING_NOTE = 'As it opened';
 
 /**
  * `/draft`, `/versions` and `/opening` of one market: what the studio changes,
@@ -226,18 +206,6 @@ export const versionRoutes = HttpApiBuilder.layer(VersionsApi).pipe(
   Layer.provide(InStudio.layer),
 );
 
-const draftOf = Effect.fnUntraced(function* ({ versions, isOpen }: OpenMarket) {
-  return {
-    ...(yield* versions.draft),
-    plan: yield* versions.plan,
-    published: yield* versions.published,
-    isOpen: yield* isOpen,
-  };
-});
-
 /** For whoever looks up later who did it. */
-const writeDown = Effect.fnUntraced(function* (did: string) {
-  const { audit, configuration } = yield* CurrentMarket;
-  const { name } = yield* configuration;
-  yield* audit.add(yield* signedIn, did, name);
-});
+const writeDownHere = (did: string) =>
+  Effect.flatMap(CurrentMarket, (market) => writeDown(market, did));

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { createSignInServer } from '@marketplace/server/testing';
 import { sessionRoutes } from './session-routes';
-import { readDevice } from '@marketplace/server/session';
+import { Sessions, readDevice } from '@marketplace/server/session';
 
 const DEVICES = '/api/session/devices';
 
@@ -41,6 +41,29 @@ describe('deviceRoutes', () => {
     expect((await here.get(DEVICES)).json()).toHaveLength(1);
   });
 
+  it('gives a program a key that no browser gets in with', async () => {
+    const { server, here } = await createTwo();
+
+    const made = await here.post(`${DEVICES}/agents`);
+
+    expect(made.statusCode).toBe(201);
+    const { key } = made.json();
+    const agent = (await here.get(DEVICES))
+      .json()
+      .find(({ kind }: { kind: string }) => kind === 'agent');
+    expect(agent).toMatchObject({ isThisOne: false });
+    const browser = server.visitor();
+    browser.cookies['session'] = key;
+    expect((await browser.get('/api/session')).json()).toBeNull();
+
+    await here.delete(`${DEVICES}/${agent.id}`);
+
+    const found = server.run(
+      Sessions.use((sessions) => sessions.findForAgent(key)),
+    );
+    await expect(found).resolves.toBeUndefined();
+  });
+
   it('keeps people apart who share an account', async () => {
     const server = await createSignInServer(sessionRoutes);
     const [one, other] = [
@@ -48,7 +71,11 @@ describe('deviceRoutes', () => {
       await server.signedIn('fay'),
     ];
 
+    await other.post(`${DEVICES}/agents`);
+
     expect((await one.get(DEVICES)).json()).toHaveLength(1);
+    // Or nobody could take the key away again.
+    expect((await other.get(DEVICES)).json()).toHaveLength(2);
     await one.delete(DEVICES);
 
     expect((await other.get('/api/session')).json()).not.toBeNull();

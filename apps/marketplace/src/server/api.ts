@@ -1,4 +1,5 @@
 import { Effect, Layer } from 'effect';
+import { agentRoutes } from '@marketplace/server/agents';
 import {
   entityRoutes,
   followUpAndTell,
@@ -63,6 +64,7 @@ const sharedRoutes = Layer.mergeAll(
   sessionRoutes,
   liveUpdates,
   marketListRoutes,
+  agentRoutes,
   mapRoutes,
   Layer.provide(mediaRoutes, MediaStore.layer()),
 );

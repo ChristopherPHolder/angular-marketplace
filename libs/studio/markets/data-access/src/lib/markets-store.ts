@@ -45,6 +45,13 @@ export interface NewMarket {
   readonly like: string;
 }
 
+/** What an agent needs to work in somebody's name. Nobody can see it a second time. */
+export interface AgentKey {
+  readonly key: string;
+  /** From then on it opens nothing. */
+  readonly until: string;
+}
+
 /** A page to try a change on. */
 export interface PreviewPage {
   readonly label: string;
@@ -128,6 +135,14 @@ export class MarketsStore {
     const created = await this.api.post<MarketSummary>('markets', market);
     this.refresh();
     return created;
+  }
+
+  /**
+   * A key for an agent that sets up markets in the name of whoever is signed
+   * in. It is one of their devices until it ends, or until they end it.
+   */
+  makeAgentKey(): Promise<AgentKey> {
+    return this.api.post('session/devices/agents');
   }
 
   /** Lists that are open load again. */

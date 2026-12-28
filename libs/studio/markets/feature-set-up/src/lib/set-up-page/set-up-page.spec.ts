@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
+import { ApiClientFake } from '@marketplace/core/api/testing';
 import { StudioDraft } from '@marketplace/studio/markets/data-access';
 import {
   StudioBackendFake,
@@ -60,6 +61,22 @@ describe(SetUpPage, () => {
     });
     expect(screen.queryByRole('button', OPEN)).toBeNull();
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
+  });
+
+  it('gives an agent what it needs to set the market up instead', async () => {
+    await open();
+    TestBed.inject(ApiClientFake).onPost('session/devices/agents', {
+      key: 'a-key-nobody-knows',
+      until: '2026-03-16T12:00:00Z',
+    });
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Make a key for an agent' }),
+    );
+
+    const settings = await screen.findByText(/"mcpServers"/);
+    expect(settings.textContent).toContain('/api/mcp');
+    expect(settings.textContent).toContain('Bearer a-key-nobody-knows');
   });
 
   it('has nothing to open in a market that runs', async () => {

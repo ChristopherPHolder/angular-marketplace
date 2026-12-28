@@ -11397,6 +11397,10 @@
       "purpose": "What visitors get of a market, and what the studio changes: markets, drafts and versions"
     },
     {
+      "name": "agents",
+      "purpose": "What the studio does to a market, for an agent that speaks the Model Context Protocol"
+    },
+    {
       "name": "search",
       "purpose": "Feeds the index of each market, and answers searches and suggestions"
     },
