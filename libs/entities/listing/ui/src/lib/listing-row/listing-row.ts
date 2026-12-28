@@ -1,4 +1,5 @@
 import { Component, booleanAttribute, input, output } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { KindLabel } from '@marketplace/core/kinds/ui';
 import {
   DatePipe,
@@ -27,6 +28,7 @@ import { ListingPricePipe } from '../listing-price-pipe';
     MarketLink,
     NumberPipe,
     Opening,
+    SpeculativeLink,
     TextPipe,
   ],
   templateUrl: './listing-row.html',

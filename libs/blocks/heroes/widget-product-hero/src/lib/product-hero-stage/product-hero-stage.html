@@ -26,6 +26,8 @@
         [attr.data-place]="placeOf($index)"
         [attr.inert]="$index === at() ? null : ''"
         [coreMarketLink]="'listing/details/' + listing.id"
+        #to="coreMarketLink"
+        [speculativeLink]="to.ahead()"
         [attr.aria-label]="listing.title"
       >
         @if (listing.pictures[0]; as picture) {
@@ -61,6 +63,8 @@
         class="name"
         animate.enter="rises"
         [coreMarketLink]="'listing/details/' + listing.id"
+        #to="coreMarketLink"
+        [speculativeLink]="to.ahead()"
       >
         <strong>{{ listing.title }}</strong>
         <span>{{ listing.price | money }}</span>

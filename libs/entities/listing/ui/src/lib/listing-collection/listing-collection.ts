@@ -7,6 +7,7 @@ import {
   numberAttribute,
   signal,
 } from '@angular/core';
+import { KeptParts } from '@marketplace/core/configuration/util';
 import { Interactions } from '@marketplace/core/interactions/util';
 import {
   Arrangement,
@@ -15,6 +16,7 @@ import {
 } from '@marketplace/core/layout/ui';
 import { Listing } from '@marketplace/entities/listing/model';
 import { openingAListing } from '@marketplace/interactions/opening-a-listing';
+import { SsrCache } from '@push-based/ngstream-ssr-cache';
 import { ListingButtons } from '../listing-buttons/listing-buttons';
 import { ListingCard } from '../listing-card/listing-card';
 import { ListingChipCard } from '../listing-chip-card/listing-chip-card';
@@ -73,6 +75,7 @@ const SMALL_CARDS: readonly ListingCardName[] = ['minimal', 'overlay'];
     ListingOverlayCard,
     ListingQuickView,
     ListingRow,
+    SsrCache,
   ],
   templateUrl: './listing-collection.html',
   styles: `
@@ -119,4 +122,17 @@ export class ListingCollection {
   protected readonly isSmall = computed(() =>
     SMALL_CARDS.includes(this.shownCard()),
   );
+
+  private readonly kept = inject(KeptParts);
+
+  /**
+   * What the server keeps the card of a listing under, of the cards that show
+   * the same to everybody. Never one of an auction: it counts down to its end.
+   */
+  protected keptAs(listing: Listing, path: string | undefined): string | false {
+    return (
+      listing.endsAt === undefined &&
+      this.kept.as(listing, path, this.opensHere(), this.swiping())
+    );
+  }
 }

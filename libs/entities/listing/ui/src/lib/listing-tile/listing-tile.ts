@@ -1,4 +1,5 @@
 import { Component, booleanAttribute, input, output } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Image } from '@marketplace/design-system/image';
@@ -12,7 +13,14 @@ import { ListingPricePipe } from '../listing-price-pipe';
 /** A small square for a shelf or a dashboard: the picture with its name on it. */
 @Component({
   selector: 'entity-listing-tile',
-  imports: [CardLink, Image, ListingPricePipe, MarketLink, Opening],
+  imports: [
+    CardLink,
+    Image,
+    ListingPricePipe,
+    MarketLink,
+    Opening,
+    SpeculativeLink,
+  ],
   templateUrl: './listing-tile.html',
   styleUrl: './listing-tile.scss',
 })

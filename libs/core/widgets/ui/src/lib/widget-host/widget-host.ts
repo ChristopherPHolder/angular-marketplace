@@ -14,6 +14,10 @@ import {
   untracked,
 } from '@angular/core';
 import {
+  PART_APPEARED,
+  provideArrivingLater,
+} from '@marketplace/core/api/util';
+import {
   PersonalStore,
   WidgetPlacement,
 } from '@marketplace/core/configuration/util';
@@ -41,20 +45,25 @@ interface Placed {
 @Component({
   selector: 'core-widget-host',
   imports: [NgComponentOutlet, ReportFailure],
+  // The block is what the server can send again after the page, once the
+  // widget has its data. It has to be the whole template: the server finds a
+  // block by the element it is directly in.
   template: `
-    @for (widget of widgets(); track widget.injector) {
-      @boundary {
-        <ng-container
-          [ngComponentOutlet]="widget.component"
-          [ngComponentOutletInjector]="widget.injector"
-        />
-      }
-      @error {
-        <ng-container
-          [coreReportFailure]="'widget ' + widget.name"
-          [error]="$error"
-          (reported)="giveUp(widget.name)"
-        />
+    @defer (on immediate; hydrate on immediate) {
+      @for (widget of widgets(); track widget.injector) {
+        @boundary {
+          <ng-container
+            [ngComponentOutlet]="widget.component"
+            [ngComponentOutletInjector]="widget.injector"
+          />
+        }
+        @error {
+          <ng-container
+            [coreReportFailure]="'widget ' + widget.name"
+            [error]="$error"
+            (reported)="giveUp(widget.name)"
+          />
+        }
       }
     }
   `,
@@ -162,7 +171,11 @@ export class WidgetHost {
     };
     const injector = Injector.create({
       parent: this.injector,
-      providers: [provideWidget({ name, design, options, context, label })],
+      providers: [
+        provideWidget({ name, design, options, context, label }),
+        // What it loads doesn't hold the page back.
+        provideArrivingLater(),
+      ],
     });
     return [{ name, component, injector }];
   });
@@ -172,6 +185,7 @@ export class WidgetHost {
   }
 
   constructor() {
+    inject(PART_APPEARED)();
     // The page loads what it needs. That a widget breaks shows only here.
     resource({
       params: () => {

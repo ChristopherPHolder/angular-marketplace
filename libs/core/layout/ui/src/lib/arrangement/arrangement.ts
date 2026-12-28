@@ -4,8 +4,10 @@ import {
   booleanAttribute,
   contentChild,
   input,
+  linkedSignal,
   numberAttribute,
 } from '@angular/core';
+import { RxFor } from '@rx-angular/template/for';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MovingList } from '@marketplace/core/motion/ui';
 import { Swiper, SwiperSlide } from '@marketplace/design-system/swiper';
@@ -43,7 +45,7 @@ export type ArrangementName =
  */
 @Component({
   selector: 'core-arrangement',
-  imports: [MovingList, NgTemplateOutlet, Swiper, SwiperSlide, TextPipe],
+  imports: [MovingList, NgTemplateOutlet, RxFor, Swiper, SwiperSlide, TextPipe],
   templateUrl: './arrangement.html',
   styleUrl: './arrangement.scss',
 })
@@ -64,4 +66,22 @@ export class Arrangement {
 
   protected readonly each =
     contentChild.required<Each<{ readonly id: string }>>(Each);
+
+  /**
+   * More of the same is drawn one after the other, so the page answers in
+   * between. Anything else at once: the server and the browser have to draw the
+   * same, and what moves to a new place has to be there to move.
+   */
+  protected readonly drawing = linkedSignal<
+    readonly { readonly id: string }[],
+    'normal' | 'native'
+  >({
+    source: () => this.each().coreEachOf(),
+    computation: (items, before) =>
+      before?.source.length &&
+      items.length > before.source.length &&
+      before.source.every(({ id }, index) => id === items[index].id)
+        ? 'normal'
+        : 'native',
+  });
 }

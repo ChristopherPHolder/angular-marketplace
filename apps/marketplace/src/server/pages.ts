@@ -7,6 +7,7 @@ import {
   HttpServerResponse,
   HttpStaticServer,
 } from 'effect/http';
+import { Rendering, renderingOf } from '@marketplace/core/configuration/util';
 import { clearCookie, setCookie } from '@marketplace/server/http';
 import { Markets } from '@marketplace/server/open-market';
 import { SESSION_COOKIE } from '@marketplace/server/session';
@@ -21,11 +22,15 @@ export interface PagesOptions {
    * Draws a page, or answers nothing when there is none.
    * @param market the one the visitor chose for the site: its pages have
    * addresses without it
+   * @param rendering what happens to this page, which its market has a say in
    */
   readonly draw: (
     request: IncomingMessage | Request,
     market: string | undefined,
+    rendering: Rendering,
   ) => Promise<Response | null>;
+  /** What this server was told to do with pages, see `renderingOf()`. */
+  readonly rendering?: Rendering;
 }
 
 /** Where an old address leads now. */
@@ -42,7 +47,7 @@ const HASHED = /\/assets\/.+-[\w-]{8}\.\w+$|-[A-Z0-9]{8}\.\w+$/;
 
 /** The files of the app, and a page for every address that nobody else wants. */
 export const servePages = (
-  { files, draw }: PagesOptions,
+  { files, draw, rendering: told }: PagesOptions,
   findMoved: FindMoved = () => Effect.undefined,
 ) =>
   HttpRouter.use((router) =>
@@ -52,6 +57,12 @@ export const servePages = (
         name
           ? Effect.map(markets.find(name), (found) => found !== undefined)
           : Effect.succeed(false);
+      /** Of the market a page belongs to. The list of markets belongs to none. */
+      const renderingIn = Effect.fnUntraced(function* (name: string) {
+        const market = yield* markets.find(name);
+        const rules = market && (yield* market.configuration).rendering;
+        return renderingOf(rules, told);
+      });
       const file = files
         ? yield* HttpStaticServer.make({
             root: files,
@@ -99,8 +110,11 @@ export const servePages = (
               return goTo(below);
             }
           }
+          const rendering = yield* renderingIn(
+            chosen ?? address.pathname.split('/')[1],
+          );
           const drawn = yield* Effect.tryPromise(() =>
-            draw(source as IncomingMessage | Request, chosen),
+            draw(source as IncomingMessage | Request, chosen, rendering),
           );
           const answer = drawn
             ? HttpServerResponse.fromWeb(drawn)

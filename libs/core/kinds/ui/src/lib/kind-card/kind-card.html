@@ -21,6 +21,8 @@
         <a
           dsCardLink
           [coreMarketLink]="path"
+          #to="coreMarketLink"
+          [speculativeLink]="to.ahead()"
           [interactionSharedTitle]="shared()"
           >{{ kind().titleOf(one()) }}</a
         >

@@ -1,12 +1,14 @@
-import { Type } from '@angular/core';
+import { Type, inject } from '@angular/core';
 import { CanMatchFn, Route, Routes } from '@angular/router';
-import { pageLayout } from '@marketplace/core/layout/data-access';
+import type { PreResolveFn } from '@rx-angular/speculative-link';
+import { MarketStore } from '@marketplace/core/configuration/util';
+import { PageLoader, pageLayout } from '@marketplace/core/layout/data-access';
 import { moduleGuard } from '@marketplace/core/modules/data-access';
 import { PageLink } from '@marketplace/core/navigation/ui';
 import { permissionGuard } from '@marketplace/core/permissions/data-access';
 import { signedInGuard } from '@marketplace/core/session/data-access';
 import { OpenPage } from './open-page';
-import { DomainPages, PageDescription, SharedPage } from './pages';
+import { DomainPages, LoadAhead, PageDescription, SharedPage } from './pages';
 
 /**
  * The addresses of a domain. The first page is at the address of the domain, the
@@ -58,6 +60,8 @@ function routeOf(
     .filter(Boolean)
     .join('/');
   const loadComponent = () => loadPage(page);
+  const configName = `${domain}/${page.name}`;
+  const preResolve = inView(configName, page.page === 'own' && page.ahead);
   const route: Route = {
     path,
     ...(!path && { pathMatch: 'full' }),
@@ -73,16 +77,33 @@ function routeOf(
         ],
       }),
     resolve: {
-      page: pageLayout(`${domain}/${page.name}`, undefined, loadComponent),
+      page: pageLayout(configName, undefined, loadComponent),
     },
     loadComponent,
   };
   if (page.page === 'own')
-    return { ...route, data: { isCalm: page.isCalm, ahead: page.ahead } };
+    return {
+      ...route,
+      data: { isCalm: page.isCalm, ahead: page.ahead, preResolve },
+    };
   if (page.page === 'report')
-    return { ...route, data: { report: page.report } };
-  return { ...route, data: { open: openPage(about, page, pages) } };
+    return { ...route, data: { report: page.report, preResolve } };
+  return { ...route, data: { open: openPage(about, page, pages), preResolve } };
 }
+
+/**
+ * What a page needs besides its own code, once somebody can see a link to it.
+ * Its data only where the id says all about it: what else is in the address
+ * isn't known here, so a search waits until somebody points at the link.
+ */
+const inView =
+  (page: string, ahead: LoadAhead | false | undefined): PreResolveFn =>
+  ({ params }) => {
+    const { rendering } = inject(MarketStore).configuration();
+    void inject(PageLoader).prepare(page);
+    const id: string | undefined = params['id'];
+    if (ahead && id && rendering?.ahead !== 'code') ahead({ id, params: {} });
+  };
 
 const titleOf = (page: PageDescription) =>
   page.page === 'report' ? page.report.title : page.title;

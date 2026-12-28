@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Image } from '@marketplace/design-system/image';
 import { Link } from '@marketplace/design-system/link';
@@ -11,7 +12,14 @@ import {
 /** Round pictures with the name below. */
 @Component({
   selector: 'discovery-category-grid-circles',
-  imports: [Image, Link, MarketLink, SharedPicture, SharedTitle],
+  imports: [
+    Image,
+    Link,
+    MarketLink,
+    SharedPicture,
+    SharedTitle,
+    SpeculativeLink,
+  ],
   template: `<ul>
     @for (item of categories(); track item.id) {
       <li>
@@ -26,6 +34,8 @@ import {
           look="quiet"
           [interactionSharedTitle]="'category/' + item.id"
           [coreMarketLink]="'discovery/categories/category/' + item.id"
+          #to="coreMarketLink"
+          [speculativeLink]="to.ahead()"
           >{{ item.name }}</a
         >
       </li>

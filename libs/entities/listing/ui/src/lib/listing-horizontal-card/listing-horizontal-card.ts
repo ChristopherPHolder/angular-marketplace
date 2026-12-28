@@ -5,6 +5,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
@@ -20,7 +21,14 @@ import { ListingCardPicture } from '../listing-card-picture/listing-card-picture
 /** The picture beside the text, also on a phone, for lists people read. */
 @Component({
   selector: 'entity-listing-horizontal-card',
-  imports: [CardLink, ListingCardPicture, MarketLink, Opening, PriceLabel],
+  imports: [
+    CardLink,
+    ListingCardPicture,
+    MarketLink,
+    Opening,
+    PriceLabel,
+    SpeculativeLink,
+  ],
   templateUrl: './listing-horizontal-card.html',
   styleUrl: './listing-horizontal-card.scss',
   hostDirectives: [

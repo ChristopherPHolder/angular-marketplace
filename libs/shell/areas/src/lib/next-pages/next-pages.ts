@@ -44,8 +44,12 @@ export class NextPages {
       : undefined;
   }
 
-  /** Asks once for each page. Never rejects: whoever goes there hears about it. */
+  /**
+   * Before anybody showed an interest, where the market wants that. Asks once
+   * for each page. Never rejects: whoever goes there hears about it.
+   */
   async prepare(address: string): Promise<void> {
+    if (this.market.configuration().rendering?.ahead === 'nothing') return;
     const route = await this.find(address);
     if (route) await this.load(route).catch(() => undefined);
   }

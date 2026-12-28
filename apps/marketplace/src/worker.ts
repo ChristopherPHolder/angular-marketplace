@@ -3,10 +3,12 @@ import { angular } from './worker/angular';
 import { Effect, Layer, Logger, References } from 'effect';
 import { HttpServer } from 'effect/http';
 import { env } from 'cloudflare:workers';
+import { WHOLE_PAGES } from '@marketplace/core/configuration/util';
 import { environment } from './server/environment';
 import { askOwn, marketplaceAnew } from './server/marketplace-anew';
 import { chosenMarkets, optionsFor } from './server/marketplace-for';
 import type { PageContext } from './server/own-address';
+import { renderingAsAsked } from './server/rendering';
 import { d1Records } from './worker/d1-records';
 import { MARKETS_FOLDER, marketFiles } from './worker/market-files';
 
@@ -28,6 +30,10 @@ const start = Effect.gen(function* () {
   };
   const chosen = yield* chosenMarkets(settings);
   const database = d1Records(env.DATA);
+  // A page leaves here whole, after what it changed is written, so nothing
+  // is gained by drawing it in parts. That only costs time, which is paid for.
+  const told = settings.rendering ?? WHOLE_PAGES;
+  const pages = renderingAsAsked(angular, told);
   return marketplaceAnew({
     database,
     markets: chosen.map(({ configuration }) => configuration.market),
@@ -40,11 +46,13 @@ const start = Effect.gen(function* () {
         storage,
         firstDay: new Date(firstDay),
         pages: {
+          rendering: told,
           // A Worker never sees a request of Node.
-          draw: (request, market) =>
-            angular.handle(request as Request, {
+          draw: (request, market, rendering) =>
+            pages.handle(request as Request, {
               ownAddress,
               market,
+              rendering,
             } satisfies PageContext),
         },
         // Cloudflare packs what it sends.

@@ -42,4 +42,9 @@ export const SECTION_OWNERS: Readonly<Record<SectionName, SectionOwner>> = {
   loyalty: owner('Points and rewards', 'markets', '/market-settings'),
   identity: owner('Logo, contact and header', 'markets', '/market-settings'),
   consent: owner('What visitors are asked', 'markets', '/market-settings'),
+  rendering: owner(
+    'How pages get to the browser',
+    'markets',
+    '/market-settings',
+  ),
 };

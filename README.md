@@ -56,4 +56,5 @@ docs/                 How it is structured, and why
 - [Personalisation](docs/personalisation.md): what a group of users or one person can have their own way
 - [Sign-in and permissions](docs/access.md): who can see and do what, and where it is checked
 - [Builds](docs/builds.md): how the app is built and rendered
+- [Rendering](docs/rendering.md): whole pages, pages in parts, or none from the server, with numbers
 - [Decisions](docs/decisions/README.md): what we chose, why, and the sources behind it

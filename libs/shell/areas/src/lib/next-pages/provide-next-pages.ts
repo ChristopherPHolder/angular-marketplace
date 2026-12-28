@@ -31,7 +31,8 @@ interface Connection {
 /**
  * Prepares the pages people will probably open next: the one behind a link they
  * point at, touch or reach with the keyboard, with what it is about, and once
- * nothing else is going on, those that the links they see lead to most.
+ * nothing else is going on, those that the links of the page lead to most. What
+ * the links on the screen are about is up to `[speculativeLink]`.
  */
 export function provideNextPages(areas: readonly Area[]): EnvironmentProviders {
   return makeEnvironmentProviders([

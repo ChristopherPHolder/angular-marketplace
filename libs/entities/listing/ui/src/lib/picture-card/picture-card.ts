@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import type { Params } from '@angular/router';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -22,7 +23,15 @@ const MOST = 4;
  */
 @Component({
   selector: 'entity-picture-card',
-  imports: [Icon, Link, MarketLink, MediaImage, SharedPicture, TextPipe],
+  imports: [
+    Icon,
+    Link,
+    MarketLink,
+    MediaImage,
+    SharedPicture,
+    SpeculativeLink,
+    TextPipe,
+  ],
   templateUrl: './picture-card.html',
   styleUrl: './picture-card.scss',
   host: { '[hidden]': '!shown().length' },

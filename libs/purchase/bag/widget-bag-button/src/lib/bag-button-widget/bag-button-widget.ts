@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
@@ -12,7 +13,14 @@ import { BagButtonOptions } from '../bag-button-options';
 /** The way to the bag, with how much is in it. */
 @Component({
   selector: 'purchase-bag-button-widget',
-  imports: [Button, Icon, MarketLink, NotificationDot, TextPipe],
+  imports: [
+    Button,
+    Icon,
+    MarketLink,
+    NotificationDot,
+    SpeculativeLink,
+    TextPipe,
+  ],
   template: `@let one = counts()[0];
     <a
       dsButton
@@ -20,6 +28,8 @@ import { BagButtonOptions } from '../bag-button-options';
       [variant]="isCompact ? 'ghost' : 'secondary'"
       [iconOnly]="isCompact"
       [coreMarketLink]="one.path"
+      #to="coreMarketLink"
+      [speculativeLink]="to.ahead()"
     >
       <ds-notification-dot
         [count]="total()"

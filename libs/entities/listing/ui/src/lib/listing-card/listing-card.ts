@@ -1,4 +1,5 @@
 import { Component, booleanAttribute, input, output } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { KindLabel } from '@marketplace/core/kinds/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Card, CardLink } from '@marketplace/design-system/card';
@@ -23,6 +24,7 @@ import { ListingHighlight } from '../listing-highlight/listing-highlight';
     ListingHighlight,
     MarketLink,
     Opening,
+    SpeculativeLink,
   ],
   templateUrl: './listing-card.html',
   styleUrl: './listing-card.scss',

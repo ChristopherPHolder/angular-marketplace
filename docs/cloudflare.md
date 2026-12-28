@@ -67,6 +67,8 @@ A Worker has no disk, so a [market of your own](adopting.md#a-market-of-your-own
 | `NG_ALLOWED_HOSTS` | `localhost,*.workers.dev` | **Add your domain.** Pages are drawn for no other host    |
 | `DEMO`             | `true`                    | Anybody can sign in as staff. `false` needs the two below |
 
+Pages are sent whole here, whatever a market asks for: a Worker answers after everything a page changed is written, so sending it in parts would only cost time. `RENDERING` can still turn drawing on the server off.
+
 `ADMIN_EMAIL` and `ADMIN_PASSWORD` don't belong in a file. Give them to the Worker in `alchemy.run.ts` as `Config.Redacted('ADMIN_PASSWORD')`, and to the workflow as secrets of the repository.
 
 ## One market for a site

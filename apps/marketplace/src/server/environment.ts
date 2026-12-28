@@ -9,6 +9,11 @@ import {
   Schema,
 } from 'effect';
 import { IpNetwork, NetAddress } from 'effect/net';
+import {
+  RENDERING_STEPS,
+  Rendering,
+  RenderingStep,
+} from '@marketplace/core/configuration/util';
 import { TrustedProxies } from '@marketplace/server/http';
 
 const LONG_ENOUGH = 10;
@@ -81,6 +86,27 @@ const networkOf = (address: string) =>
         IpNetwork.fromAddress(one, NetAddress.isIpv4Address(one) ? 32 : 128),
       );
 
+const isStep = (name: string): name is RenderingStep =>
+  (RENDERING_STEPS as readonly string[]).includes(name);
+
+/** What the server does with a page, or `browser` for none of it. */
+const rendering = names('RENDERING').pipe(
+  Config.mapEffect((said): Effect.Effect<Rendering, Config.ConfigError> => {
+    const steps = said.filter((one) => one !== 'browser');
+    const unknown = steps.find((one) => !isStep(one));
+    if (unknown !== undefined || (steps.length && steps.length < said.length)) {
+      return refuse(
+        `RENDERING: "${unknown ?? 'browser'}" doesn't go with the rest. It is "browser", or some of ${RENDERING_STEPS.join(', ')}`,
+      );
+    }
+    return Effect.succeed({
+      server: steps.includes('server'),
+      streaming: steps.includes('streaming'),
+      cache: steps.includes('cache'),
+    });
+  }),
+);
+
 const admin = Config.all({
   email: text('ADMIN_EMAIL'),
   password: Config.Redacted('ADMIN_PASSWORD'),
@@ -118,6 +144,8 @@ export const environment = Config.all({
   markets: Config.withDefault(names('MARKETS'), undefined),
   /** A folder with a JSON file for each market of your own. */
   marketsFolder: Config.withDefault(text('MARKETS_DIR'), undefined),
+  /** What happens to pages. Without it, what each market asks for. */
+  rendering: Config.withDefault(rendering, undefined),
 }).pipe(
   Config.mapEffect((read) => {
     // Nobody runs a demo.

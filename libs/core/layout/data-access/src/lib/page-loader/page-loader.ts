@@ -26,6 +26,8 @@ export class PageLoader {
   private readonly errors = inject(ErrorReporter);
   private readonly listingTypes = inject(ListingTypeLoader);
   private readonly starts = inject(PageStarts);
+  /** Pages somebody may open next. */
+  private readonly prepared = new Set<string>();
 
   /**
    * Never rejects: a page is better with something missing than not at all.
@@ -50,6 +52,14 @@ export class PageLoader {
       );
     }
     await Promise.all(loading);
+  }
+
+  /** The same for a page many links lead to: once for each market. */
+  async prepare(page: string, startWith?: PageStart): Promise<void> {
+    const name = `${this.market.configuration().market}/${page}`;
+    if (this.prepared.has(name)) return;
+    this.prepared.add(name);
+    await this.open(page, startWith);
   }
 
   private async load(kind: LayoutKind, name: string): Promise<void> {

@@ -9,6 +9,7 @@
     "effect": "node tools/effect/check.mjs",
     "duplicates": "node tools/duplicates/index.mjs",
     "audit": "node tools/audit/index.mjs",
+    "audit:server": "node tools/audit/server.mjs",
     "new-market": "node tools/new-market/index.mjs",
     "import-listivo": "node tools/import-listivo/index.mjs"
   },
@@ -23,6 +24,12 @@
     "@angular/router": "~22.3.0",
     "@angular/ssr": "~22.3.0",
     "@effect/platform-node": "^4.2.2",
+    "@push-based/ngstream-angular-cli": "https://pkg.pr.new/push-based/ngstream/@push-based/ngstream-angular-cli@da00d630ee39786dd59642609378c56249204e18",
+    "@push-based/ngstream-core": "https://pkg.pr.new/push-based/ngstream/@push-based/ngstream-core@da00d630ee39786dd59642609378c56249204e18",
+    "@push-based/ngstream-ssr-cache": "https://pkg.pr.new/push-based/ngstream/@push-based/ngstream-ssr-cache@da00d630ee39786dd59642609378c56249204e18",
+    "@rx-angular/cdk": "^22.1.0",
+    "@rx-angular/speculative-link": "^22.0.0",
+    "@rx-angular/template": "^22.0.1",
     "effect": "^4.2.2",
     "rxjs": "~7.8.0"
   },

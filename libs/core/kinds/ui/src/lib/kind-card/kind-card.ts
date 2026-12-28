@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import {
   KindViews,
   Thing,
@@ -32,6 +33,7 @@ import { KindValuePipe } from '../kind-value-pipe';
     MarketLink,
     SharedPicture,
     SharedTitle,
+    SpeculativeLink,
     TextPipe,
   ],
   templateUrl: './kind-card.html',

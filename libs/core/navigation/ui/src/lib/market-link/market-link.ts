@@ -13,11 +13,19 @@ import { safeWebsite } from '@marketplace/toolkit/urls';
  * <a [coreMarketLink]="'listing/' + id" [marketLinkParams]="{ from: 'home' }">…</a>
  * ```
  *
+ * Where it is worth it, the page behind it is prepared once the link can be
+ * seen, as far as the market wants that (`rendering.ahead`):
+ *
+ * ```html
+ * <a [coreMarketLink]="path" #to="coreMarketLink" [speculativeLink]="to.ahead()">
+ * ```
+ *
  * Whoever sets up a market can also write the address of another site. That
  * opens in a new tab. Anything but http and https is a page of the market.
  */
 @Directive({
   selector: 'a[coreMarketLink]',
+  exportAs: 'coreMarketLink',
   hostDirectives: [
     {
       directive: RouterLink,
@@ -43,21 +51,31 @@ export class MarketLink {
     return /^https?:/i.test(address) ? safeWebsite(address) : undefined;
   });
 
+  private readonly router = inject(Router);
+  private readonly store = inject(MarketStore);
+  private readonly url = computed(() => {
+    if (this.website()) return null;
+    const { market } = this.store.configuration();
+    const url = this.router.parseUrl(marketUrl(market, this.coreMarketLink()));
+    const added = Object.entries(this.marketLinkParams()).filter(
+      ([, value]) => value !== undefined,
+    );
+    url.queryParams = { ...url.queryParams, ...Object.fromEntries(added) };
+    return url;
+  });
+
+  /** For `[speculativeLink]`. Empty where nothing is to be prepared. */
+  readonly ahead = computed(() => {
+    const url = this.url();
+    const { rendering } = this.store.configuration();
+    return url && rendering?.ahead !== 'nothing'
+      ? this.router.serializeUrl(url)
+      : '';
+  });
+
   constructor() {
-    const router = inject(Router);
-    const store = inject(MarketStore);
     effect(() => {
-      if (this.website()) {
-        this.link.routerLink = null;
-        return;
-      }
-      const { market } = store.configuration();
-      const url = router.parseUrl(marketUrl(market, this.coreMarketLink()));
-      const added = Object.entries(this.marketLinkParams()).filter(
-        ([, value]) => value !== undefined,
-      );
-      url.queryParams = { ...url.queryParams, ...Object.fromEntries(added) };
-      this.link.routerLink = url;
+      this.link.routerLink = this.url();
     });
   }
 }

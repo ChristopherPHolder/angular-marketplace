@@ -9,6 +9,7 @@ import {
   consent,
   legal,
   loyalty,
+  rendering,
   search,
   selling,
 } from './schemas/business';
@@ -61,6 +62,7 @@ const OWNERS: Readonly<Record<SectionName, string>> = {
   tests: 'experiments',
   loyalty: 'markets',
   identity: 'markets',
+  rendering: 'markets',
 };
 
 export const SECTIONS = Object.keys(OWNERS) as readonly SectionName[];
@@ -103,6 +105,7 @@ const SCHEMAS = {
   tests: list(test, 40),
   loyalty,
   identity,
+  rendering,
 } satisfies {
   readonly [Name in SectionName]: Schema.Codec<
     Exclude<MarketConfiguration[Name], undefined>,

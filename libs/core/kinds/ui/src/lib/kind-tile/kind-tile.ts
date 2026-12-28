@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import {
   Kind,
   KindField,
@@ -32,6 +33,7 @@ import { KindValue } from '../kind-value/kind-value';
     MediaImage,
     SharedPicture,
     SharedTitle,
+    SpeculativeLink,
   ],
   templateUrl: './kind-tile.html',
   styleUrl: './kind-tile.scss',
