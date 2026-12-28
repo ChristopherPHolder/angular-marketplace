@@ -22,24 +22,33 @@ export function searchWithin<T>(
   { text: textOf, values, pageSize = 24, facets = [] }: Searchable<T>,
 ): SearchResult<T> {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  // Each item's values are made once: sorting asks for them at every comparison.
+  const known = new Map<T, AttributeValues>();
+  const valuesOf = (item: T) => {
+    let own = known.get(item);
+    if (!own) known.set(item, (own = values(item)));
+    return own;
+  };
   const found = items.filter((item) => {
     const own = textOf(item).toLowerCase();
     return (
       words.every((word) => own.includes(word)) &&
-      matchesFilters(values(item), filters)
+      matchesFilters(valuesOf(item), filters)
     );
   });
   const name = sort.replace(/^-/, '');
   if (name) {
     const direction = sort.startsWith('-') ? -1 : 1;
-    found.sort((a, b) => direction * compare(values(a)[name], values(b)[name]));
+    found.sort(
+      (a, b) => direction * compare(valuesOf(a)[name], valuesOf(b)[name]),
+    );
   }
   const start = (page - 1) * pageSize;
   return {
     items: found.slice(start, start + pageSize),
     total: found.length,
     pageSize,
-    facets: facets.map((facet) => countOptions(facet, found.map(values))),
+    facets: facets.map((facet) => countOptions(facet, found.map(valuesOf))),
   };
 }
 
