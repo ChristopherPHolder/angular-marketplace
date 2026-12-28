@@ -23,6 +23,8 @@
       <a
         dsCardLink
         [coreMarketLink]="path"
+        #to="coreMarketLink"
+        [speculativeLink]="to.ahead()"
         [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
         (opened)="opened.emit($event)"
         >{{ listing().title }}</a

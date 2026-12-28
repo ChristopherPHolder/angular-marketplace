@@ -13,8 +13,8 @@ import { toApiError } from './to-api-error';
 
 const RETRIES = 2;
 const RETRY_DELAY = 300;
-/** Milliseconds somebody who points at a link has to open it. */
-const KEPT_AHEAD = 10_000;
+/** Milliseconds somebody who sees a link has to open it. */
+const KEPT_AHEAD = 60_000;
 
 @Service({ autoProvided: false })
 export class HttpApiClient extends ApiClient {

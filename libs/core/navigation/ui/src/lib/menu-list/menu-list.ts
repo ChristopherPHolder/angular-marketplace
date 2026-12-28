@@ -1,5 +1,6 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { RouterLinkActive } from '@angular/router';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { NavigationItem } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Icon, IconName, isIconName } from '@marketplace/design-system/icon';
@@ -11,7 +12,7 @@ import { MarketLink } from '../market-link/market-link';
  */
 @Component({
   selector: 'core-menu-list',
-  imports: [Icon, MarketLink, RouterLinkActive, TextPipe],
+  imports: [Icon, MarketLink, RouterLinkActive, SpeculativeLink, TextPipe],
   templateUrl: './menu-list.html',
   styleUrl: './menu-list.scss',
   host: { '[attr.data-arrange]': 'arrange()' },

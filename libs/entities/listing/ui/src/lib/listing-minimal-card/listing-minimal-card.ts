@@ -5,6 +5,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { CardLink } from '@marketplace/design-system/card';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
@@ -20,7 +21,14 @@ import { ListingCardPicture } from '../listing-card-picture/listing-card-picture
 /** Only the picture, the name and the price, without a frame. */
 @Component({
   selector: 'entity-listing-minimal-card',
-  imports: [CardLink, ListingCardPicture, MarketLink, Opening, PriceLabel],
+  imports: [
+    CardLink,
+    ListingCardPicture,
+    MarketLink,
+    Opening,
+    PriceLabel,
+    SpeculativeLink,
+  ],
   templateUrl: './listing-minimal-card.html',
   styleUrl: './listing-minimal-card.scss',
   hostDirectives: [

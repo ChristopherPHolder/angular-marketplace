@@ -94,6 +94,7 @@ export function compare(
     case 'audiences':
     case 'tests':
     case 'identity':
+    case 'rendering':
       return namedValues(
         [everyValue(before[section]), everyValue(after[section])],
         (name) => name,

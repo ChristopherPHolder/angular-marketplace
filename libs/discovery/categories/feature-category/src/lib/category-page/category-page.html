@@ -26,6 +26,8 @@
         @for (category of near(); track category.id) {
           <a
             [coreMarketLink]="'discovery/categories/category/' + category.id"
+            #to="coreMarketLink"
+            [speculativeLink]="to.ahead()"
             [attr.aria-current]="category.id === id() ? 'page' : null"
           >
             @if (category.picture; as picture) {

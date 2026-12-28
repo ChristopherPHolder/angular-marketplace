@@ -28,23 +28,28 @@ import { listen } from './server/listen';
 import { Environment, environment } from './server/environment';
 import { marketplaceFor } from './server/marketplace-for';
 import type { PageContext } from './server/own-address';
+import { renderingAsAsked } from './server/rendering';
 
 const angularApp = new AngularNodeAppEngine();
 
 /** With the files of the browser build next to it, and data that may be in a file. */
-const app = (settings: Environment) =>
-  marketplaceFor(settings, {
+const app = ({ rendering: told, ...settings }: Environment) => {
+  const pages = renderingAsAsked(angularApp, told);
+  return marketplaceFor(settings, {
     files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),
-    draw: (request, market) =>
-      angularApp.handle(request, {
+    rendering: told,
+    draw: (request, market, rendering) =>
+      pages.handle(request, {
         ownAddress: settings.ownAddress,
         market,
+        rendering,
       } satisfies PageContext),
   }).pipe(
     Layer.provide(
       settings.dataFile ? keptInFile(settings.dataFile) : KeptData.layerMemory,
     ),
   );
+};
 
 /**
  * What the server says about its work: a line of JSON for whatever goes wrong,

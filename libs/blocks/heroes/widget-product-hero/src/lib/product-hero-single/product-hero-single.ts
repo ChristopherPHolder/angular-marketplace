@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -9,7 +10,14 @@ import { ProductHeroOptions } from '../product-hero-options';
 /** The picture on a color, with the name running behind it. */
 @Component({
   selector: 'blocks-product-hero-single',
-  imports: [Button, MarketLink, MediaImage, MoneyPipe, TextPipe],
+  imports: [
+    Button,
+    MarketLink,
+    MediaImage,
+    MoneyPipe,
+    SpeculativeLink,
+    TextPipe,
+  ],
   template: `@let one = listings()[0];
     <div class="hero">
       <p class="behind" aria-hidden="true">{{ one.title }}</p>
@@ -30,6 +38,8 @@ import { ProductHeroOptions } from '../product-hero-options';
           dsButton
           size="large"
           [coreMarketLink]="'listing/details/' + one.id"
+          #to="coreMarketLink"
+          [speculativeLink]="to.ahead()"
           >{{ options().label | text }}</a
         >
       </div>

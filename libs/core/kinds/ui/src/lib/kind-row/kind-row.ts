@@ -1,4 +1,5 @@
 import { Component, booleanAttribute, computed, input } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { Kind, Thing, factsOf, fieldNamed } from '@marketplace/core/kinds/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -24,6 +25,7 @@ import { KindValue } from '../kind-value/kind-value';
     MarketLink,
     SharedPicture,
     SharedTitle,
+    SpeculativeLink,
     TextPipe,
   ],
   templateUrl: './kind-row.html',

@@ -6,6 +6,8 @@
       <a
         class="thing"
         [coreMarketLink]="'listing/details/' + one.id"
+        #to="coreMarketLink"
+        [speculativeLink]="to.ahead()"
         [attr.aria-label]="one.title"
       >
         @if (picture.turntable) {

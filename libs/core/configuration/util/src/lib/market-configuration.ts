@@ -3,6 +3,7 @@ import type { LegalRules } from './rules/legal-rules';
 import type { LoyaltyRules } from './rules/loyalty-rules';
 import type { MarketIdentity } from './rules/market-identity';
 import type { MarketTest } from './rules/market-test';
+import type { RenderingRules } from './rules/rendering-rules';
 import type { SearchTuning } from './rules/search-tuning';
 import type { SellingRules } from './rules/selling-rules';
 import type { WebAddresses } from './rules/web-addresses';
@@ -62,6 +63,8 @@ export interface MarketConfiguration {
   readonly loyalty?: LoyaltyRules;
   /** Its logo, how to reach it, and what stands around every page. */
   readonly identity?: MarketIdentity;
+  /** How its pages get to the browser. Without it, drawn by the server and sent whole. */
+  readonly rendering?: RenderingRules;
 }
 
 /**

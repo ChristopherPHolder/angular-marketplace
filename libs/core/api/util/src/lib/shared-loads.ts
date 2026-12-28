@@ -1,6 +1,7 @@
 import {
   DestroyRef,
   Injector,
+  PendingTasks,
   ResourceRef,
   Service,
   computed,
@@ -24,7 +25,8 @@ export interface SharedLoad<T> {
 interface Held {
   readonly resource: ResourceRef<unknown>;
   readonly users: Set<object>;
-  readonly stopHearing?: () => void;
+  /** Everything it started besides the resource. */
+  readonly stop: () => void;
 }
 
 /** For nothing to load. It stays idle. */
@@ -38,15 +40,18 @@ const NOTHING = '';
 @Service()
 export class SharedLoads {
   private readonly injector = inject(Injector);
+  private readonly tasks = inject(PendingTasks);
   private readonly held = new Map<string, Held>();
 
   /** Follows what is asked for. Call it where `inject()` works. */
   follow<T>(load: () => SharedLoad<T> | undefined): ResourceRef<T | undefined> {
     const user = {};
+    // Of whoever asks first: a widget's own data may arrive after the page.
+    const tasks = inject(PendingTasks);
     const current = computed(() => {
       const asked = load();
       return untracked(
-        () => this.hold(user, asked) as ResourceRef<T | undefined>,
+        () => this.hold(user, asked, tasks) as ResourceRef<T | undefined>,
       );
     });
     untracked(current);
@@ -58,32 +63,52 @@ export class SharedLoads {
     return delegateTo(current);
   }
 
-  private hold<T>(user: object, load: SharedLoad<T> | undefined) {
+  private hold<T>(
+    user: object,
+    load: SharedLoad<T> | undefined,
+    tasks: PendingTasks,
+  ) {
     const id = load?.id ?? NOTHING;
-    const held = this.held.get(id) ?? this.start(id, load);
+    const held = this.held.get(id) ?? this.start(id, load, tasks);
     this.held.set(id, held);
     held.users.add(user);
     return held.resource;
   }
 
-  private start<T>(id: string, load: SharedLoad<T> | undefined): Held {
+  private start<T>(
+    id: string,
+    load: SharedLoad<T> | undefined,
+    tasks: PendingTasks,
+  ): Held {
+    // A resource tells the tasks of its injector that it loads.
+    const own =
+      tasks === this.tasks
+        ? undefined
+        : Injector.create({
+            parent: this.injector,
+            providers: [{ provide: PendingTasks, useValue: tasks }],
+          });
     const started = resource<unknown, true | undefined>({
       id,
       params: () => (load ? true : undefined),
       loader: async () => load?.loader(),
-      injector: this.injector,
+      injector: own ?? this.injector,
     });
     startWith(started, load?.known?.());
     const stopHearing = load?.whenChanged?.(() => started.reload());
-    return { users: new Set(), resource: started, stopHearing };
+    const stop = () => {
+      stopHearing?.();
+      started.destroy();
+      (own as { destroy?: () => void } | undefined)?.destroy?.();
+    };
+    return { users: new Set(), resource: started, stop };
   }
 
   private letGo(user: object, except?: ResourceRef<unknown>): void {
-    for (const [id, { resource, users, stopHearing }] of this.held) {
+    for (const [id, { resource, users, stop }] of this.held) {
       if (resource === except || !users.delete(user) || users.size) continue;
       this.held.delete(id);
-      stopHearing?.();
-      resource.destroy();
+      stop();
     }
   }
 }

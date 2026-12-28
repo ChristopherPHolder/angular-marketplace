@@ -11,6 +11,7 @@
     @switch (shownCard()) {
       @case ('minimal') {
         <entity-listing-minimal-card
+          *ssrCache="keptAs(listing, path)"
           [interactionSwiping]="swiping()"
           [listing]="listing"
           [link]="path"
@@ -20,6 +21,7 @@
       }
       @case ('overlay') {
         <entity-listing-overlay-card
+          *ssrCache="keptAs(listing, path)"
           [interactionSwiping]="swiping()"
           [listing]="listing"
           [link]="path"
@@ -73,6 +75,7 @@
       }
       @default {
         <entity-listing-card
+          *ssrCache="keptAs(listing, path)"
           [interactionSwiping]="swiping()"
           [listing]="listing"
           [link]="path"

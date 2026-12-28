@@ -23,7 +23,12 @@
             <ds-icon name="image" />
           }
         </div>
-        <a [coreMarketLink]="one.path">{{ one.label }}</a>
+        <a
+          [coreMarketLink]="one.path"
+          #to="coreMarketLink"
+          [speculativeLink]="to.ahead()"
+          >{{ one.label }}</a
+        >
         @if (one.note; as note) {
           <strong>{{ note }}</strong>
         }

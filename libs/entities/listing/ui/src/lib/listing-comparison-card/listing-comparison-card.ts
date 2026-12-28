@@ -6,6 +6,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { Field } from '@marketplace/core/catalog/ui';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -29,6 +30,7 @@ import { ListingPicture } from '../listing-picture/listing-picture';
     MarketLink,
     Opening,
     PriceLabel,
+    SpeculativeLink,
     TextPipe,
   ],
   templateUrl: './listing-comparison-card.html',

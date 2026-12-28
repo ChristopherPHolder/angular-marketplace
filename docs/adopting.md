@@ -43,9 +43,23 @@ All from the environment. A value that makes no sense stops the server at the st
 | `SESSION_IDLE_MINUTES`          | no limit         | How long they may do nothing                                            |
 | `MARKETS`                       | all              | The addresses of the markets to serve, with commas                      |
 | `MARKETS_DIR`                   | none             | A folder with [markets of your own](#a-market-of-your-own)              |
+| `RENDERING`                     | up to the market | What happens to a page, see [below](#how-pages-are-sent)                |
 | `INTERNAL_ORIGIN`               | itself           | Where the server asks its own API while it draws a page. Rarely needed  |
 
 Behind a proxy that does TLS, set `TRUST_PROXY=1`. Without it the cookies aren't marked `Secure`, and the limit on attempts counts the proxy's address for everybody.
+
+### How pages are sent
+
+`RENDERING` has the steps a server does with a page, with commas. Each needs the one before:
+
+| Value                    | What a visitor gets                                                              |
+| ------------------------ | -------------------------------------------------------------------------------- |
+| `browser`                | An empty page. The browser draws it, and search engines see nothing              |
+| `server`                 | The whole page, once everything in it is there                                   |
+| `server,streaming`       | The page without the widgets that still wait for data, and each of them after it |
+| `server,streaming,cache` | The same, with listing cards that were drawn for an earlier visitor              |
+
+A market says it for itself with `rendering`, such as `{ "streaming": true }`. It can do with less than `RENDERING`, never with more. Without either, pages are drawn by the server and sent whole. [Rendering](rendering.md) says when to change that.
 
 ### Traces
 

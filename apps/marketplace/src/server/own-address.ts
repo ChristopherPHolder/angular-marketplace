@@ -1,11 +1,14 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { REQUEST, REQUEST_CONTEXT, inject } from '@angular/core';
+import type { Rendering } from '@marketplace/core/configuration/util';
 import type { ChosenMarketContext } from '@marketplace/core/navigation/data-access';
 
 /** What the server says about itself with every page it wants. */
 export interface PageContext extends ChosenMarketContext {
   /** Without one, the address the visitor used has to do. */
   readonly ownAddress: string | undefined;
+  /** How this page gets to the browser. `rendering.ts` sees to it. */
+  readonly rendering: Rendering;
 }
 
 /**

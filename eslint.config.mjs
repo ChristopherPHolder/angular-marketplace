@@ -91,7 +91,13 @@ const rules = [
   ...nx.configs['flat/typescript'],
   ...nx.configs['flat/javascript'],
   {
-    ignores: ['**/dist', '**/out-tsc', '**/.claude'],
+    ignores: [
+      '**/dist',
+      '**/.cloudflare',
+      '**/.wrangler',
+      '**/out-tsc',
+      '**/.claude',
+    ],
   },
   {
     files: ['**/*.ts', '**/*.js', '**/*.mjs'],

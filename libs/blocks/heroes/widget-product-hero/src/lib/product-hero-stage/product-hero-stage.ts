@@ -6,6 +6,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -45,6 +46,7 @@ export function inDifferentColors(
     MediaImage,
     MoneyPipe,
     SharedPicture,
+    SpeculativeLink,
     TextPipe,
     Turns,
   ],

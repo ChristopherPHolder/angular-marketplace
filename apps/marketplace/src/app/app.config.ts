@@ -13,8 +13,11 @@ import {
   withComponentInputBinding,
   withInMemoryScrolling,
 } from '@angular/router';
+import { withSpeculativeLinkPreloading } from '@rx-angular/speculative-link';
+import { streamHttpInterceptor } from '@push-based/ngstream-core';
 import { provideActions } from '@marketplace/core/actions/data-access';
 import { provideApi } from '@marketplace/core/api/data-access';
+import { provideSentInParts } from '@marketplace/core/api/util';
 import { provideFields } from '@marketplace/core/catalog/data-access';
 import {
   provideConfiguration,
@@ -66,6 +69,8 @@ import { areas } from './registry/areas';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideClientHydration(withEventReplay()),
+    // After it: a page can arrive in parts, and hydrate as they do.
+    provideSentInParts(),
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       appRoutes,
@@ -75,6 +80,7 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled',
       }),
       withPageTransitions(),
+      withSpeculativeLinkPreloading(),
     ),
     provideChosenMarket(),
     provideScrolling(),
@@ -84,7 +90,14 @@ export const appConfig: ApplicationConfig = {
 
     // Before `provideApi()`, which adds its own to these and has the last word.
     provideHttpClient(
-      withInterceptors([sendMarket, answerRefusals, fetchTokenBeforeWriting]),
+      withInterceptors([
+        // First, with the address as the browser asks for it: by that the
+        // server says which requests it makes already.
+        streamHttpInterceptor,
+        sendMarket,
+        answerRefusals,
+        fetchTokenBeforeWriting,
+      ]),
     ),
     provideApi(),
     provideErrorReporting(),

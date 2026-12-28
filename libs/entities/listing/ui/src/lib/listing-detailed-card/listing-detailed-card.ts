@@ -6,6 +6,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { CardAttributes } from '@marketplace/core/catalog/ui';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { KindLabel } from '@marketplace/core/kinds/ui';
@@ -49,6 +50,7 @@ import { ListingCardPicture } from '../listing-card-picture/listing-card-picture
     Opening,
     PriceLabel,
     Rating,
+    SpeculativeLink,
     TextPipe,
   ],
   templateUrl: './listing-detailed-card.html',

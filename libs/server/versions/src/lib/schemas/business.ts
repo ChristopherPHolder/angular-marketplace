@@ -165,6 +165,14 @@ export const addresses = Struct({
   redirects: optionalKey(list(Struct({ from: place, to: place }), 1000)),
 });
 
+/** Each step, on or off. What is left out is for the server to say. */
+export const rendering = Struct({
+  server: optionalKey(Schema.Boolean),
+  streaming: optionalKey(Schema.Boolean),
+  cache: optionalKey(Schema.Boolean),
+  ahead: optionalKey(Schema.Literals(['data', 'code', 'nothing'])),
+});
+
 const level = Struct({
   name: label(40),
   from: atLeast(0),

@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -11,7 +12,14 @@ import { ProductHeroOptions } from '../product-hero-options';
  */
 @Component({
   selector: 'blocks-product-hero-trio',
-  imports: [Button, MarketLink, MediaImage, MoneyPipe, TextPipe],
+  imports: [
+    Button,
+    MarketLink,
+    MediaImage,
+    MoneyPipe,
+    SpeculativeLink,
+    TextPipe,
+  ],
   templateUrl: './product-hero-trio.html',
   styleUrl: './product-hero-trio.scss',
 })

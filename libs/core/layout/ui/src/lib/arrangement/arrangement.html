@@ -26,13 +26,18 @@
     [class.wanted]="columns()"
     [style.--wanted]="columns() || null"
   >
-    @for (item of one.coreEachOf(); track item.id) {
-      <li>
-        <ng-container
-          [ngTemplateOutlet]="one.template"
-          [ngTemplateOutletContext]="{ $implicit: item, index: $index }"
-        />
-      </li>
-    }
+    <li
+      *rxFor="
+        let item of one.coreEachOf();
+        let index = index;
+        trackBy: 'id';
+        strategy: drawing()
+      "
+    >
+      <ng-container
+        [ngTemplateOutlet]="one.template"
+        [ngTemplateOutletContext]="{ $implicit: item, index }"
+      />
+    </li>
   </ul>
 }

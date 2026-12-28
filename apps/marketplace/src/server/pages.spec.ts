@@ -4,6 +4,10 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { brotliDecompressSync } from 'node:zlib';
+import {
+  RENDERING_STEPS,
+  Rendering,
+} from '@marketplace/core/configuration/util';
 import { Question, ask } from '@marketplace/server/http/testing';
 import { MarketDefinition, markets } from '@marketplace/server/markets';
 import { startServer } from './testing/start-server';
@@ -160,6 +164,50 @@ describe('servePages', () => {
     expect(brotliDecompressSync(file.rawPayload).toString()).toBe(LONG_FILE);
   });
 
+  it('draws the pages of a market the way it asks for', async () => {
+    const get = await setup([
+      asking(sneakers, { streaming: true, cache: true }),
+      asking(second, { server: false, streaming: true }),
+    ]);
+
+    const drawn = async (url: string, cookie = '') =>
+      (await get(url, { headers: { cookie } })).headers['x-drawn'];
+
+    expect(await drawn('/solestead/saved')).toBe('server,streaming,cache');
+    expect(await drawn('/saved', 'market=solestead')).toBe(
+      'server,streaming,cache',
+    );
+    // Without pages from the server there are none in parts either.
+    expect(await drawn(`/${other}/saved`)).toBe('');
+    // The list of markets belongs to none of them.
+    expect(await drawn('/')).toBe('server');
+  });
+
+  it('does what it was told where a market says nothing', async () => {
+    const get = await setup([sneakers, asking(second, { cache: false })], {
+      server: true,
+      streaming: true,
+      cache: true,
+    });
+
+    const drawn = async (url: string) => (await get(url)).headers['x-drawn'];
+
+    expect(await drawn('/solestead/saved')).toBe('server,streaming,cache');
+    expect(await drawn(`/${other}/saved`)).toBe('server,streaming');
+  });
+
+  it('sends no page in parts where the server does not do that', async () => {
+    const get = await setup([asking(sneakers, { streaming: true })], {
+      server: true,
+      streaming: false,
+      cache: false,
+    });
+
+    const { headers } = await get('/solestead/saved');
+
+    expect(headers['x-drawn']).toBe('server');
+  });
+
   it('answers when a page breaks, and nobody keeps that', async () => {
     const get = await setup();
 
@@ -173,7 +221,18 @@ describe('servePages', () => {
 const [sneakers, second] = markets;
 const other = second.configuration.market;
 
-async function setup(open: readonly MarketDefinition[] = []) {
+const asking = (
+  market: MarketDefinition,
+  rendering: MarketDefinition['configuration']['rendering'],
+): MarketDefinition => ({
+  ...market,
+  configuration: { ...market.configuration, rendering },
+});
+
+async function setup(
+  open: readonly MarketDefinition[] = [],
+  rendering?: Rendering,
+) {
   const files = await mkdtemp(join(tmpdir(), 'pages-'));
   await writeFile(join(files, 'chunk-ABCD1234.js'), 'chunk');
   await mkdir(join(files, 'assets'));
@@ -190,12 +249,16 @@ async function setup(open: readonly MarketDefinition[] = []) {
     sourcesFor: () => [],
     pages: {
       files,
-      draw: async ({ url }, market) => {
+      rendering,
+      draw: async ({ url }, market, how) => {
         const address = url?.replace('http://localhost', '');
         if (address === '/nowhere') return null;
         if (address === '/broken') throw new Error('This page broke');
         return new Response(`Page ${address}${market ? ` in ${market}` : ''}`, {
-          headers: { 'Content-Type': 'text/html' },
+          headers: {
+            'Content-Type': 'text/html',
+            'x-drawn': RENDERING_STEPS.filter((step) => how[step]).join(','),
+          },
         });
       },
     },

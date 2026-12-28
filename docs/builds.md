@@ -33,11 +33,13 @@ Each step waits until the one before has gone quiet. By then the app has prepare
 
 ## Server rendering
 
-Every route is rendered on the server for each request. The dev server does this as well. To run the production server:
+Every route is rendered on the server for each request, unless a market or the server says otherwise. The dev server does this as well. To run the production server:
 
 ```sh
 npx nx serve-ssr marketplace    # http://localhost:4000
 ```
+
+How a page gets to the browser can be chosen for each market and each server: [rendering](rendering.md) says how, and how it is measured.
 
 It compresses pages, answers of the API and files as it sends them. A start page has 600 kB of HTML and arrives as 60 kB.
 

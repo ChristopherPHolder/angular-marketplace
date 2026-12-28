@@ -4,4 +4,4 @@ export {
   ɵextractRoutesAndCreateRouteTree,
   ɵgetOrCreateAngularServerApp,
 } from '@angular/ssr';
-export { default } from '../main.server';
+export { default, streamingRenderer } from '../main.server';

@@ -5,6 +5,7 @@ import { appConfig } from './app.config';
 import { serverRoutes } from './app.routes.server';
 import { provideFirstPictures } from './first-pictures';
 import { noBackendWhileBuilding } from '@marketplace/shell/backend';
+import { providePageParts } from '../server/page-parts';
 import { askOwnServer } from '../server/own-address';
 
 const serverConfig: ApplicationConfig = {
@@ -17,6 +18,7 @@ const serverConfig: ApplicationConfig = {
     ),
     provideHttpClient(withInterceptors([noBackendWhileBuilding, askOwnServer])),
     provideFirstPictures(),
+    providePageParts(),
   ],
 };
 

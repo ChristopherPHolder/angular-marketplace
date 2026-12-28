@@ -36,3 +36,4 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [32](0032-describe-dont-generate.md)            | Describe what differs, instead of generating it                | Accepted |
 | [33](0033-effect.md)                            | The server is written with Effect                              | Accepted |
 | [34](0034-a-server-for-every-request.md)        | On Cloudflare, every request gets a server of its own          | Accepted |
+| [35](0035-pages-in-parts-when-asked.md)         | Pages are sent whole, and in parts where a market asks         | Accepted |

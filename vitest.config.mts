@@ -44,6 +44,11 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     pool: hasProcesses ? 'forks' : 'vmForks',
+    // The plugin looks for these in the nearest package.json, which for a library
+    // is libs/package.json and lists none. They would get an Angular of their own.
+    ...(!hasProcesses && {
+      server: { deps: { inline: [/\/@(rx-angular|push-based)\//] } },
+    }),
     // As long as `findBy…` in tools/testing/setup.ts.
     expect: { poll: { timeout: 5000 } },
     // Vitest empties stylesheets otherwise, and some specs look at what CSS hides.

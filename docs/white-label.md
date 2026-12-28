@@ -60,6 +60,10 @@ A section of a page can have a `look`: a ground across the window (`soft`, `tint
 
 `identity`, `look` and `replaces` have no page in the studio yet. They are in the market file.
 
+### How its pages are sent
+
+`rendering` says whether the server draws the pages of a market (`server`), sends them in parts (`streaming`) and keeps the parts that are the same for everybody (`cache`), and how much of the pages behind its links is loaded before a click (`ahead`). [Rendering](rendering.md) says what each gains and costs. It has no page in the studio yet either.
+
 ## Modules: switching features off
 
 Every domain is a module. Some are always on; a market chooses the rest, within what the client's package includes.

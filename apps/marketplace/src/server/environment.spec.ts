@@ -78,6 +78,18 @@ describe('environment', () => {
     }),
   );
 
+  it.effect.each([
+    { says: 'server', does: [true, false, false] },
+    { says: 'server, streaming, cache', does: [true, true, true] },
+    { says: 'browser', does: [false, false, false] },
+  ])('does with a page what it is told: $says', ({ says, does }) =>
+    Effect.gen(function* () {
+      const { rendering } = yield* read({ RENDERING: says });
+      const [server, streaming, cache] = does;
+      expect(rendering).toEqual({ server, streaming, cache });
+    }),
+  );
+
   it.effect.each<{ variables: Record<string, string>; says: string }>([
     { variables: { DEMO: 'false' }, says: 'ADMIN_EMAIL' },
     { variables: { ...CLOSED, ADMIN_PASSWORD: 'short' }, says: 'at least 10' },
@@ -85,6 +97,8 @@ describe('environment', () => {
     { variables: { DEMO: 'no' }, says: 'DEMO' },
     { variables: { SESSION_HOURS: '-1' }, says: 'SESSION_HOURS' },
     { variables: { TRUST_PROXY: 'my-proxy' }, says: 'TRUST_PROXY' },
+    { variables: { RENDERING: 'server, fast' }, says: 'RENDERING' },
+    { variables: { RENDERING: 'browser, server' }, says: 'RENDERING' },
   ])('refuses $variables', ({ variables, says }) =>
     Effect.gen(function* () {
       const { message } = yield* Effect.flip(read(variables));

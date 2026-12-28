@@ -4,6 +4,8 @@
       <a
         class="picture"
         [coreMarketLink]="'listing/details/' + one.id"
+        #to="coreMarketLink"
+        [speculativeLink]="to.ahead()"
         [attr.aria-label]="one.title"
       >
         @if (one.pictures[0]; as picture) {
@@ -23,6 +25,8 @@
             dsButton
             size="large"
             [coreMarketLink]="'listing/details/' + one.id"
+            #to="coreMarketLink"
+            [speculativeLink]="to.ahead()"
             >{{ options().label | text }}</a
           >
         } @else {

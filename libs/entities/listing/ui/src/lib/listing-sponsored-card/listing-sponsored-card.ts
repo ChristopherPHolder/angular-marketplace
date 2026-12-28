@@ -5,6 +5,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
 import { Badge } from '@marketplace/design-system/badge';
@@ -29,6 +30,7 @@ import { ListingCardPicture } from '../listing-card-picture/listing-card-picture
     MarketLink,
     Opening,
     PriceLabel,
+    SpeculativeLink,
     TextPipe,
   ],
   templateUrl: './listing-sponsored-card.html',

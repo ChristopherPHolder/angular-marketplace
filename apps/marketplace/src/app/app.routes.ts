@@ -15,6 +15,12 @@ import { NotFoundPage } from '@marketplace/shell/not-found';
 import { leaveStaffLook } from '@marketplace/shell/staff-look';
 import { areas } from './registry/areas';
 
+/**
+ * For what is around the pages of a few people. It has no address of its own, so
+ * every link in a market would seem to lead there.
+ */
+const ONLY_WHEN_OPENED = { preload: false };
+
 /** A market's own address shows its landing page. */
 const landing = mountAt('', ['discovery', 'landing'], areas);
 
@@ -46,6 +52,7 @@ export const appRoutes: Routes = [
         canMatch: [
           (_route, [area, domain]) => isForStaff(area?.path, domain?.path),
         ],
+        data: ONLY_WHEN_OPENED,
         loadChildren: () => import('./staff.routes').then((m) => m.staffRoutes),
       },
       {
@@ -60,6 +67,7 @@ export const appRoutes: Routes = [
           {
             path: '',
             canMatch: [(_route, [area]) => SELLER_AREAS.includes(area?.path)],
+            data: ONLY_WHEN_OPENED,
             loadComponent: () =>
               import('@marketplace/shell/seller').then((m) => m.SellerFrame),
             children: areas

@@ -10,6 +10,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage, MediaTurntable } from '@marketplace/core/media/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -27,7 +28,7 @@ const START = -20;
  */
 @Component({
   selector: 'blocks-product-hero-turning',
-  imports: [MarketLink, MediaImage, MediaTurntable, TextPipe],
+  imports: [MarketLink, MediaImage, MediaTurntable, SpeculativeLink, TextPipe],
   templateUrl: './product-hero-turning.html',
   styleUrl: './product-hero-turning.scss',
   host: {

@@ -6,6 +6,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { Field } from '@marketplace/core/catalog/ui';
 import { AttributeWithValue, hasValue } from '@marketplace/core/catalog/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
@@ -38,6 +39,7 @@ import { ListingPicture } from '../listing-picture/listing-picture';
     MarketLink,
     MoneyPipe,
     Opening,
+    SpeculativeLink,
     TextPipe,
   ],
   templateUrl: './listing-chip-card.html',

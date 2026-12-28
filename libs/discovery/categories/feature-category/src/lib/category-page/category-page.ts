@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { SpeculativeLink } from '@rx-angular/speculative-link';
 import { LoadFailure } from '@marketplace/core/errors/ui';
 import { PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
@@ -39,6 +40,7 @@ import { ListingResults } from '@marketplace/entities/listing/ui';
     PictureBanner,
     SearchFilters,
     Slot,
+    SpeculativeLink,
     TextPipe,
   ],
   providers: [
