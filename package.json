@@ -11,7 +11,8 @@
     "audit": "node tools/audit/index.mjs",
     "audit:server": "node tools/audit/server.mjs",
     "new-market": "node tools/new-market/index.mjs",
-    "import-listivo": "node tools/import-listivo/index.mjs"
+    "import-listivo": "node tools/import-listivo/index.mjs",
+    "postinstall": "patch-package --error-on-fail"
   },
   "private": true,
   "dependencies": {
@@ -27,9 +28,9 @@
     "@push-based/ngstream-angular-cli": "https://pkg.pr.new/push-based/ngstream/@push-based/ngstream-angular-cli@da00d630ee39786dd59642609378c56249204e18",
     "@push-based/ngstream-core": "https://pkg.pr.new/push-based/ngstream/@push-based/ngstream-core@da00d630ee39786dd59642609378c56249204e18",
     "@push-based/ngstream-ssr-cache": "https://pkg.pr.new/push-based/ngstream/@push-based/ngstream-ssr-cache@da00d630ee39786dd59642609378c56249204e18",
-    "@rx-angular/cdk": "^22.1.0",
+    "@rx-angular/cdk": "22.1.0",
     "@rx-angular/speculative-link": "^22.0.0",
-    "@rx-angular/template": "^22.0.1",
+    "@rx-angular/template": "22.0.1",
     "effect": "^4.2.2",
     "rxjs": "~7.8.0"
   },
@@ -58,6 +59,7 @@
     "jsdom": "^27.1.0",
     "lighthouse": "^13.9.1",
     "nx": "24.1.1",
+    "patch-package": "^8.0.1",
     "prettier": "~3.6.2",
     "puppeteer-core": "^26.3.0",
     "sass": "~1.108.2",

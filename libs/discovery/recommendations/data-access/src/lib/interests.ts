@@ -1,4 +1,4 @@
-import { Service, Signal, computed, inject } from '@angular/core';
+import { Service, Signal, computed, inject, linkedSignal } from '@angular/core';
 import { ListRequest } from '@marketplace/core/api/util';
 import {
   ListingLoader,
@@ -46,13 +46,27 @@ export class Interests {
       const known = about();
       return known && candidatesFor(known);
     });
+    const chosen = computed(() => {
+      const known = about();
+      const page = found.hasValue() ? found.value() : undefined;
+      return known && page
+        ? {
+            listings: rankByInterest(page.items, known, count()),
+            isPersonal: known.length > 0,
+          }
+        : undefined;
+    });
+    // Until the next ones are known, the last ones stay where they are.
+    const shown = linkedSignal<
+      ReturnType<typeof chosen>,
+      ReturnType<typeof chosen>
+    >({
+      source: chosen,
+      computation: (now, before) => now ?? before?.value,
+    });
     return {
-      listings: computed(() => {
-        const known = about();
-        const page = found.hasValue() ? found.value() : undefined;
-        return known && page && rankByInterest(page.items, known, count());
-      }),
-      isPersonal: computed(() => !!about()?.length),
+      listings: computed(() => shown()?.listings),
+      isPersonal: computed(() => !!shown()?.isPersonal),
       error: computed(() => seen.error() ?? found.error()),
       reload: () => {
         seen.reload();

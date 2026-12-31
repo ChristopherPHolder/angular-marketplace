@@ -11,7 +11,7 @@ describe(fontFaces, () => {
         },
       ]),
     ).toBe(
-      '@font-face{font-family:"Harbour Sans";src:url("/fonts/body.woff2") format("woff2");font-weight:100 900;font-display:swap}',
+      '@font-face{font-family:"Harbour Sans";src:url("/fonts/body.woff2") format("woff2");font-weight:100 900;font-display:optional}',
     );
   });
 
@@ -63,8 +63,12 @@ describe(fontsToPreload, () => {
           { family: 'Harbour Serif', file: '/fonts/serif.woff2' },
           { family: 'Harbour Sans', file: 'https://example.com/body.woff2' },
         ],
-        { 'font-body': '"Harbour Sans", sans-serif', 'color-text': '#111' },
+        {
+          'font-body': '"Harbour Sans", sans-serif',
+          'font-heading': '"Archivo Wide", sans-serif',
+          'color-text': '#111',
+        },
       ),
-    ).toEqual(['/fonts/body.woff2']);
+    ).toEqual(['/fonts/archivo.woff2', '/fonts/body.woff2']);
   });
 });

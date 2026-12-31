@@ -13,6 +13,7 @@ import {
   resource,
   untracked,
 } from '@angular/core';
+import { RxHydrate } from '@rx-angular/template/hydrate';
 import {
   PART_APPEARED,
   provideArrivingLater,
@@ -44,26 +45,28 @@ interface Placed {
  */
 @Component({
   selector: 'core-widget-host',
-  imports: [NgComponentOutlet, ReportFailure],
+  imports: [NgComponentOutlet, ReportFailure, RxHydrate],
   // The block is what the server can send again after the page, once the
   // widget has its data. It has to be the whole template: the server finds a
   // block by the element it is directly in.
   template: `
     @defer (on immediate; hydrate on immediate) {
       @for (widget of widgets(); track widget.injector) {
-        @boundary {
-          <ng-container
-            [ngComponentOutlet]="widget.component"
-            [ngComponentOutletInjector]="widget.injector"
-          />
-        }
-        @error {
-          <ng-container
-            [coreReportFailure]="'widget ' + widget.name"
-            [error]="$error"
-            (reported)="giveUp(widget.name)"
-          />
-        }
+        <ng-container *rxHydrate>
+          @boundary {
+            <ng-container
+              [ngComponentOutlet]="widget.component"
+              [ngComponentOutletInjector]="widget.injector"
+            />
+          }
+          @error {
+            <ng-container
+              [coreReportFailure]="'widget ' + widget.name"
+              [error]="$error"
+              (reported)="giveUp(widget.name)"
+            />
+          }
+        </ng-container>
       }
     }
   `,

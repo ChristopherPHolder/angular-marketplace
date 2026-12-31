@@ -31,7 +31,12 @@
       (retry)="listings.reload()"
     />
   } @else {
-    <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+    <ds-loading-state
+      [like]="card ? 'tile' : 'card'"
+      size="1"
+      [count]="4"
+      [label]="'Loading' | text"
+    />
   }
 } @else if (one.error()) {
   <core-error-message
@@ -39,5 +44,10 @@
     (retry)="one.reload()"
   />
 } @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+  <ds-loading-state
+    [like]="card ? 'tile' : 'card'"
+    size="1"
+    [count]="4"
+    [label]="'Loading' | text"
+  />
 }

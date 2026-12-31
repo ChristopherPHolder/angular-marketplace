@@ -49,6 +49,7 @@ const COUNT = 24;
   `,
 })
 export class PickedForYouPage {
+  protected readonly COUNT = COUNT;
   protected readonly views = LISTING_VIEWS;
   protected readonly interests = inject(Interests);
   protected readonly suggestions = this.interests.suggest(() => COUNT);

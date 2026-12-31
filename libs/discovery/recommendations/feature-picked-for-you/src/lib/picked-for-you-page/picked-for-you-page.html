@@ -30,7 +30,11 @@
         (retry)="suggestions.reload()"
       />
     } @else {
-      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
+      <ds-loading-state
+        like="card"
+        [count]="COUNT"
+        [label]="'Loading' | text"
+      />
     }
     <section>
       <h2>{{ 'Why these' | text }}</h2>

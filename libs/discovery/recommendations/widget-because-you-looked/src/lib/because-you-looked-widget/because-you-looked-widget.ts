@@ -67,7 +67,7 @@ import {
       text-decoration: underline;
     }
   `,
-  host: { '[hidden]': '!others().length' },
+  host: { '[hidden]': '!others().length', 'data-remembered': '' },
 })
 export class BecauseYouLookedWidget {
   private readonly widget = injectWidget<BecauseYouLookedOptions>();

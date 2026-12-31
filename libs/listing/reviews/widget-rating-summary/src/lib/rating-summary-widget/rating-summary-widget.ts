@@ -28,5 +28,12 @@ export class RatingSummaryWidget {
     this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'stars';
   protected readonly options = readRatingSummaryOptions(this.widget.options);
+  /** Of the stars, as text or large. The bars are as high as any. */
+  protected readonly height =
+    this.design === 'breakdown'
+      ? undefined
+      : this.options.title
+        ? '2.5rem'
+        : '1.5rem';
   protected readonly summary = this.store.summary(() => this.listingId);
 }

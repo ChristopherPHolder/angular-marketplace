@@ -18,12 +18,22 @@ function trusted(fonts: readonly MarketFont[]): readonly MarketFont[] {
   );
 }
 
-/** Loads the letters a market brings, and what stands in for them until they are here. */
+/** What `fonts.scss` of the app has for every market. */
+const FOR_ALL: MarketFont = {
+  family: 'Archivo',
+  file: '/fonts/archivo.woff2',
+};
+
+/**
+ * Loads the letters a market brings, and what stands in for them. Letters that
+ * aren't there for the first drawing are for the next page that is opened: a
+ * change while somebody reads would break the lines in other places.
+ */
 export function fontFaces(fonts: readonly MarketFont[] = []): string {
   return trusted(fonts)
     .map(
       ({ family, file, weights = '400', standIn }) =>
-        `@font-face{font-family:"${family}";src:url("${file}") format("woff2");font-weight:${weights};font-display:swap}` +
+        `@font-face{font-family:"${family}";src:url("${file}") format("woff2");font-weight:${weights};font-display:optional}` +
         (standIn ? standInFaces(family, standIn) : ''),
     )
     .join('');
@@ -31,7 +41,7 @@ export function fontFaces(fonts: readonly MarketFont[] = []): string {
 
 /**
  * The files a page should ask for before it knows it needs them: those the
- * theme names. Without it they are asked for after the first drawing.
+ * theme names. Without it they would come too late for the first drawing.
  */
 export function fontsToPreload(
   fonts: readonly MarketFont[] = [],
@@ -40,7 +50,7 @@ export function fontsToPreload(
   const named = Object.entries(theme)
     .filter(([name]) => name.startsWith('font-'))
     .map(([, value]) => value);
-  return trusted(fonts)
+  return trusted([FOR_ALL, ...fonts])
     .filter(({ family }) => named.some((value) => value.includes(family)))
     .map(({ file }) => file);
 }

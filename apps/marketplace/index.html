@@ -7,6 +7,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="stylesheet" href="/src/styles.scss" />
+    <script>
+      // Somebody was here before, which the server doesn't know. The page holds
+      // the place of what is about them, so this has to come before it is drawn.
+      try {
+        if (
+          Object.keys(localStorage).some((key) =>
+            /^marketplace:seen:/.test(key),
+          )
+        )
+          document.documentElement.classList.add('core-remembers');
+      } catch {
+        // Storage is blocked, so there is nothing to remember either.
+      }
+    </script>
   </head>
   <body>
     <mkt-root></mkt-root>

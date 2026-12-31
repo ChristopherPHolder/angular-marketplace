@@ -9,7 +9,11 @@
   @if (loaded.error()) {
     <core-error-message (retry)="loaded.reload()" />
   } @else if (loaded.isLoading()) {
-    <ds-loading-state like="list" [label]="'Loading press releases' | text" />
+    <ds-loading-state
+      like="list"
+      [count]="options.count"
+      [label]="'Loading press releases' | text"
+    />
   } @else {
     @if (newest(); as release) {
       <article class="newest" [class.pictured]="release.picture">

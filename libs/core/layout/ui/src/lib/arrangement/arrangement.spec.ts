@@ -16,11 +16,11 @@ describe(Arrangement, () => {
     mountGuides({ like });
 
     const list = await screen.findByRole('list', { name: 'Guides' });
-    expect(
-      within(list)
-        .getAllByRole('listitem')
-        .map(({ textContent }) => textContent.trim()),
-    ).toEqual(['1. Buying a bike', '2. Winter tires']);
+    const items = await within(list).findAllByRole('listitem');
+    expect(items.map(({ textContent }) => textContent.trim())).toEqual([
+      '1. Buying a bike',
+      '2. Winter tires',
+    ]);
   });
 
   it('goes on to the side as a carousel', async () => {

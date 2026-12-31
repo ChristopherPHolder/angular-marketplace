@@ -52,7 +52,11 @@ import {
       text-wrap: balance;
     }
   `,
-  host: { '[hidden]': 'isNothing()' },
+  host: {
+    '[hidden]': 'isNothing()',
+    // Otherwise something stands in the same place for somebody new.
+    '[attr.data-remembered]': "options.whenNew === 'hide' ? '' : null",
+  },
 })
 export class PickedForYouWidget {
   private readonly widget = injectWidget<PickedForYouOptions>();

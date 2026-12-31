@@ -5,6 +5,7 @@
 FROM node:26-slim AS build
 WORKDIR /src
 COPY package.json package-lock.json ./
+COPY patches patches
 RUN npm ci
 COPY . .
 RUN NX_DAEMON=false npx nx build marketplace --outputStyle=static

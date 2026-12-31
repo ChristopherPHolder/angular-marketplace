@@ -21,7 +21,9 @@ $latin-ext:
       font-style: normal;
       font-weight: $weight;
       font-stretch: $stretch;
-      font-display: swap;
+      // One that comes after the first drawing is for the next page: see
+      // `font-faces.ts`, which also asks for it early.
+      font-display: optional;
       src: url('/fonts/#{$file}.woff2') format('woff2');
       unicode-range: $range;
     }
@@ -33,8 +35,8 @@ $latin-ext:
 @include archivo('Archivo Wide', 780 900, 122%);
 
 /*
- * What people see until a font is here. As wide and as high as the font, so
- * lines break in the same place and nothing moves when it arrives.
+ * What people see when a font wasn't here in time. As wide and as high as the
+ * font, so a page looks almost the same.
  */
 @mixin stand-in($name, $fonts, $weight, $size) {
   @font-face {
