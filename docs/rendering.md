@@ -49,6 +49,32 @@ With reviews and collections that take half a second, parts do what they are for
 
 Without a slow system, the largest picture of Solestead came after 1.7 seconds on a slow phone with whole pages and after 2.4 with parts. Farwharf took 1.7 both ways. That is why no market gets parts without asking.
 
+### Coming to life
+
+What the server drew comes to life in pieces: each widget by itself, and long lists card by card, so the page can answer a tap in between. RxAngular's `*rxHydrate` in [`WidgetHost`](../libs/core/widgets/ui/src/lib/widget-host/widget-host.ts) does the first, `rxFor` the second.
+
+It comes from [a pull request](https://github.com/rx-angular/rx-angular/pull/1999) that isn't released, so [`patches/`](../patches) adds it to the package after `npm install`. To change a patch, run `npx patch-package @rx-angular/template --exclude '^$'`: without the option it leaves out the new entry in `package.json`. Once a release has it, delete the patches and the `postinstall` script. The patch has one correction on top: a `@defer` block that comes to life later keeps its lists too.
+
+Milliseconds a slow phone is blocked while a page comes to life, the middle of five runs on December 28, 2026:
+
+| Page                    | At once | In pieces |
+| ----------------------- | ------: | --------: |
+| Solestead               |     149 |        24 |
+| Farwharf                |     122 |        18 |
+| A listing in Solestead  |     156 |        49 |
+| The results in Farwharf |      98 |         9 |
+
+### Nothing moves
+
+A page that is there stays where it is. [Layout shift](https://web.dev/articles/cls) counts what doesn't, from 0; Google calls up to 0.1 good. These rules keep it at 0, so follow them in a new widget:
+
+- **Say how large it will be.** `ds-loading-state` takes `like`, `count` and `size`. Give it as many as will come.
+- **Mark what only the browser knows.** What somebody looked at comes in between the rest. A widget with `data-remembered` on its element holds back itself and what is below it until that is there, and only for people the browser remembers something of. See [`FrameLayout`](../libs/core/layout/ui/src/lib/frame-layout/frame-layout.ts).
+- **Use `core-field` for attributes.** The server draws the real field and tells the browser which ones to load before the page comes to life.
+- **Letters that come late are for the next page** (`font-display: optional`). A theme's own fonts are asked for with the page.
+
+A page the browser draws itself (`server: false`) shows once everything it asked for is there, after 3 seconds at most.
+
 ### Links
 
 Two things load pages before somebody opens them:

@@ -1,8 +1,8 @@
 import { cp } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { isAbsolute, join, resolve } from 'node:path';
 import { cloudflare } from '@cloudflare/vite-plugin';
 import { ngp } from '@push-based/vite-plugin-ngp';
-import { type Plugin, defineConfig } from 'vite';
+import { type Plugin, type Rolldown, defineConfig } from 'vite';
 import { budgets, picturesBeforeScripts } from './vite.config.mts';
 
 const app = import.meta.dirname;
@@ -20,11 +20,21 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   server: { port: 4300, strictPort: true },
   environments: {
-    // Cloudflare refuses an upload of thousands of modules.
+    // Cloudflare refuses an upload of thousands of modules, and a Worker that
+    // takes long to start. So there are two: the server, and what only draws
+    // pages, which is read with the first page somebody asks for.
     ssr: {
       build: {
         minify: true,
-        rolldownOptions: { output: { codeSplitting: false } },
+        rolldownOptions: {
+          output: {
+            strictExecutionOrder: true,
+            codeSplitting: {
+              includeDependenciesRecursively: false,
+              groups: [{ name: serverOrPages() }],
+            },
+          },
+        },
       },
     },
   },
@@ -40,6 +50,25 @@ export default defineConfig({
     marketPictures('mexico-marino'),
   ],
 });
+
+/**
+ * Names the file a module goes into: `server` has what the Worker imports when
+ * it starts, `pages` what it imports for its first page.
+ */
+function serverOrPages() {
+  let server: Set<string> | undefined;
+  return (id: string, chunking: Rolldown.ChunkingContext) => {
+    if (!server) {
+      server = new Set([join(app, 'src/worker.ts')]);
+      // A set goes on to what is added while one walks it.
+      for (const known of server)
+        for (const imported of chunking.getModuleInfo(known)?.importedIds ?? [])
+          server.add(imported);
+    }
+    // The bundler's and Cloudflare's own modules have no path.
+    return server.has(id) || !isAbsolute(id) ? 'server' : 'pages';
+  };
+}
 
 /**
  * The pictures of a market from `markets/`, at the address its listings name.

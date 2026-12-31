@@ -56,6 +56,10 @@ The free plan takes the Worker, but gives each request 10 ms of CPU and ends tho
 | `/solestead`, a page                | 100 ms |
 | `/farwharf`, a page                 | 130 ms |
 
+### How it starts
+
+Cloudflare refuses a Worker that takes too long to start (`Script startup exceeded CPU time limit`), which happened when all of it was one file of nearly 16 MB. So [`vite.cloudflare.config.mts`](../apps/marketplace/vite.cloudflare.config.mts) makes two: `server` is read at the start, and `pages`, more than half of it, with the first page somebody asks for. Something the Worker imports at the start makes the first one larger, so import what only pages need where they are drawn.
+
 ## Settings
 
 They are in [`cloudflare.config.ts`](../apps/marketplace/cloudflare.config.ts) under `env`, with the same names as [everywhere else](adopting.md#settings). `PORT`, `HOST`, `DATA_FILE`, `MARKETS_DIR` and `LIVELY` mean nothing here: made-up people would need something that runs between two requests.

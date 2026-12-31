@@ -69,6 +69,29 @@ describe(
       });
     }
 
+    // What somebody looked at is only known here, and comes in between the rest.
+    test('stay where they are for who was here before', async () => {
+      await browser.resize(1440, 900);
+      const moved = {};
+      for (const page of await readPages(server.origin)) {
+        const [market, listing] = page.split('/listing/details/');
+        if (!listing) continue;
+        await browser.open(`${server.origin}/api/session`);
+        await browser.evaluate(`(() => {
+          const keep = (key, value) =>
+            localStorage.setItem('marketplace:' + key, JSON.stringify(value));
+          keep('consent/${market}', { allowed: ['suggestions'], version: 1 });
+          keep('seen:${market}', ['${listing}']);
+        })()`);
+        await browser.open(`${server.origin}/${market}`);
+        const shift = await browser.evaluate(`(${readShift})()`);
+        if (shift > 0.02) moved[market] = shift;
+      }
+      await browser.evaluate('localStorage.clear()');
+
+      assert.deepEqual(moved, {});
+    });
+
     // No page has this question in it, so nothing else would miss it.
     test('ask once what a visit may be used for, over the page and without making it longer', async () => {
       await browser.resize(390, 844);
@@ -118,6 +141,17 @@ describe(
     });
   },
 );
+
+/** Runs in the page. How far things moved since it opened: https://web.dev/articles/cls */
+function readShift() {
+  return new Promise((resolve) => {
+    let shift = 0;
+    new PerformanceObserver((list) => {
+      for (const { value } of list.getEntries()) shift += value;
+    }).observe({ type: 'layout-shift', buffered: true });
+    setTimeout(() => resolve(shift), 100);
+  });
+}
 
 async function readPages(origin) {
   const read = async (path) => (await fetch(`${origin}/api/${path}`)).json();

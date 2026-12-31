@@ -42,7 +42,7 @@ import {
 export class PressReleasesWidget {
   private readonly widget = injectWidget<PressReleasesOptions>();
   private readonly press = inject(Press);
-  private readonly options = readPressReleasesOptions(this.widget.options);
+  protected readonly options = readPressReleasesOptions(this.widget.options);
 
   protected readonly heading = this.widget.label ? '' : this.options.heading;
   protected readonly loaded = this.press.releases();

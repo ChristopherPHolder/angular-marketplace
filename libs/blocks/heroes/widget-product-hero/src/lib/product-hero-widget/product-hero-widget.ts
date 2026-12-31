@@ -31,7 +31,8 @@ import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
       empty="Nothing for sale right now"
       [whenEmpty]="options.whenEmpty"
       failure="We couldn’t load the listings"
-      like="picture"
+      [like]="design === 'stage' ? 'bar' : 'picture'"
+      [size]="design === 'stage' ? STAGE : undefined"
     >
       <ng-template>
         @switch (design) {
@@ -73,6 +74,8 @@ export class ProductHeroWidget {
   private readonly widget = injectWidget<ProductHeroOptions>();
   private readonly store = inject(HeroesStore);
   protected readonly design = this.widget.design ?? 'single';
+  /** As high as `product-hero-stage.scss` makes it. */
+  protected readonly STAGE = 'clamp(40rem, var(--hero-height, 40rem), 60rem)';
   protected readonly options = readProductHeroOptions(this.widget.options);
   protected readonly listings = this.store.listings(() => ({
     filters: { status: 'live' },

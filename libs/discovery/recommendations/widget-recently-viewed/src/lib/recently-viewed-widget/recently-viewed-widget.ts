@@ -82,7 +82,7 @@ import { WidgetFrame } from '@marketplace/core/widgets/ui';
       color: var(--color-text-muted);
     }
   `,
-  host: { '[hidden]': 'isHidden()' },
+  host: { '[hidden]': 'isHidden()', 'data-remembered': '' },
 })
 export class RecentlyViewedWidget {
   private readonly widget = injectWidget<RecentlyViewedOptions>();

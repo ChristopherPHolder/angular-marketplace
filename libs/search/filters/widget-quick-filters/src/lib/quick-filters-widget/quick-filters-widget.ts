@@ -42,38 +42,44 @@ export interface QuickFilter {
   ],
   providers: [provideSharedSearch()],
   template: `@if (search.result()) {
-    @if (!choices().length) {
-      <ds-empty-state
-        [heading]="'There is nothing to choose by here' | text"
-        [level]="3"
-      />
-    } @else {
-      @switch (design) {
-        @case ('tiles') {
-          <search-quick-filters-tiles
-            [choices]="choices()"
-            (toggled)="toggle($event)"
-          />
-        }
-        @case ('list') {
-          <search-quick-filters-list
-            [choices]="choices()"
-            (toggled)="toggle($event)"
-          />
-        }
-        @default {
-          <search-quick-filters-chips
-            [choices]="choices()"
-            (toggled)="toggle($event)"
-          />
+      @if (!choices().length) {
+        <ds-empty-state
+          [heading]="'There is nothing to choose by here' | text"
+          [level]="3"
+        />
+      } @else {
+        @switch (design) {
+          @case ('tiles') {
+            <search-quick-filters-tiles
+              [choices]="choices()"
+              (toggled)="toggle($event)"
+            />
+          }
+          @case ('list') {
+            <search-quick-filters-list
+              [choices]="choices()"
+              (toggled)="toggle($event)"
+            />
+          }
+          @default {
+            <search-quick-filters-chips
+              [choices]="choices()"
+              (toggled)="toggle($event)"
+            />
+          }
         }
       }
-    }
-  }`,
+    } @else {
+      <div class="loading"></div>
+    }`,
   styles: `
     :host {
       display: block;
       container-type: inline-size;
+    }
+    /* The place of one row of them. */
+    .loading {
+      min-block-size: 44px;
     }
   `,
   host: {

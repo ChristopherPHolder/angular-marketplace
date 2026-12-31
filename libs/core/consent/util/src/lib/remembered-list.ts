@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { Signal, afterNextRender, effect, inject, signal } from '@angular/core';
 import { BrowserStorage } from '@marketplace/core/storage/util';
 import { Consent } from './consent';
@@ -24,10 +25,16 @@ export function rememberedList(key: string): RememberedList {
       ? storage.get<readonly string[]>(key)
       : undefined;
 
+  const { documentElement } = inject(DOCUMENT);
+
   // The server can't know this. Both start empty, so nothing jumps while hydrating.
   afterNextRender(() => {
     const known = stored();
     if (known) items.set(known);
+  });
+  effect(() => {
+    // For the frame of the page. After a visit before, `index.html` said it already.
+    if (items().length) documentElement.classList.add('core-remembers');
   });
   effect(() => {
     if (!consent.isAllowed('suggestions')) storage.remove(key);

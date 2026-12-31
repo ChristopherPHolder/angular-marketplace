@@ -38,7 +38,7 @@ describe(ListingCollection, () => {
     mountCollection([inputBinding('card', () => card)]);
 
     expect(await screen.findByText('Harbour loft')).toBeInstanceOf(HTMLElement);
-    expect(screen.getByText('Garden room')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('Garden room')).toBeInstanceOf(HTMLElement);
   });
 
   it.each<ListingCardName>(['card', 'minimal', 'row'])(

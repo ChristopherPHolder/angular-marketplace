@@ -14,6 +14,7 @@ import {
   withInMemoryScrolling,
 } from '@angular/router';
 import { withSpeculativeLinkPreloading } from '@rx-angular/speculative-link';
+import { provideChunkedHydration } from '@rx-angular/template/hydrate';
 import { streamHttpInterceptor } from '@push-based/ngstream-core';
 import { provideActions } from '@marketplace/core/actions/data-access';
 import { provideApi } from '@marketplace/core/api/data-access';
@@ -71,6 +72,8 @@ export const appConfig: ApplicationConfig = {
     provideClientHydration(withEventReplay()),
     // After it: a page can arrive in parts, and hydrate as they do.
     provideSentInParts(),
+    // A widget and a card after the other, so the page answers in between.
+    provideChunkedHydration(),
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       appRoutes,

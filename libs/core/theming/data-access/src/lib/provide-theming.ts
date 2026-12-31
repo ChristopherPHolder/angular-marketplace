@@ -37,15 +37,19 @@ export function provideTheming(): EnvironmentProviders {
       const element = findOrCreateStylesheet();
       const document = inject(DOCUMENT);
       const reading = computed(() => readTheme(market.configuration().theme));
+      let isKnown = false;
       effect(() => {
         const { theme, rejected } = reading();
-        const fonts = market.configuration().identity?.fonts;
-        const css = fontFaces(fonts) + toCss(theme);
-        if (element.textContent !== css) element.textContent = css;
-        preload(document, element, fontsToPreload(fonts, theme));
         if (rejected.length && isDevMode()) {
           console.warn(`The theme can't use: ${rejected.join(', ')}`);
         }
+        const fonts = market.configuration().identity?.fonts;
+        const css = fontFaces(fonts) + toCss(theme);
+        // Until the market is there, the look the server sent stays.
+        isKnown ||= css !== '';
+        if (!isKnown) return;
+        if (element.textContent !== css) element.textContent = css;
+        preload(document, element, fontsToPreload(fonts, theme));
       });
     }),
   ]);

@@ -2,6 +2,12 @@ import { hasValue } from '@marketplace/core/catalog/util';
 import { AttributeDefinition } from '@marketplace/core/configuration/util';
 import { Texts } from '@marketplace/core/localization/util';
 
+/** Codes that nobody reads, and what they name. */
+const NAMED: Readonly<Record<string, Intl.DisplayNamesType>> = {
+  country: 'region',
+  language: 'language',
+};
+
 /** Any value as words, for when the field's own component isn't there. */
 export function plainText(
   value: unknown,
@@ -26,9 +32,20 @@ export function plainText(
     case 'object':
       return plainObject(value as Record<string, unknown>, texts);
     default:
+      if (attribute.type in NAMED) return nameOf(value, attribute.type, texts);
       return /^\d{4}-\d{2}-\d{2}$/.test(String(value))
         ? texts.date(String(value))
         : texts.text(String(value));
+  }
+}
+
+/** What isn't a code stays as it is. */
+function nameOf(code: unknown, type: string, texts: Texts): string {
+  const names = new Intl.DisplayNames(texts.language(), { type: NAMED[type] });
+  try {
+    return names.of(String(code)) ?? String(code);
+  } catch {
+    return String(code);
   }
 }
 

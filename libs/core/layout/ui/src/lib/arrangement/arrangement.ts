@@ -1,8 +1,11 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
   Component,
+  ElementRef,
+  PLATFORM_ID,
   booleanAttribute,
   contentChild,
+  inject,
   input,
   linkedSignal,
   numberAttribute,
@@ -67,21 +70,28 @@ export class Arrangement {
   protected readonly each =
     contentChild.required<Each<{ readonly id: string }>>(Each);
 
+  /** What the browser draws itself isn't on the page yet while it is made. */
+  private readonly isFromServer =
+    isPlatformBrowser(inject(PLATFORM_ID)) &&
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.isConnected;
+
   /**
-   * More of the same is drawn one after the other, so the page answers in
-   * between. Anything else at once: the server and the browser have to draw the
-   * same, and what moves to a new place has to be there to move.
+   * What the server drew comes to life one after the other, and more of the
+   * same is drawn like that, so the page answers in between. Anything else at
+   * once: what moves to a new place has to be there to move.
    */
   protected readonly drawing = linkedSignal<
     readonly { readonly id: string }[],
     'normal' | 'native'
   >({
     source: () => this.each().coreEachOf(),
-    computation: (items, before) =>
-      before?.source.length &&
-      items.length > before.source.length &&
-      before.source.every(({ id }, index) => id === items[index].id)
-        ? 'normal'
-        : 'native',
+    computation: (items, before) => {
+      const inSteps = before
+        ? before.source.length > 0 &&
+          items.length > before.source.length &&
+          before.source.every(({ id }, index) => id === items[index].id)
+        : this.isFromServer;
+      return inSteps ? 'normal' : 'native';
+    },
   });
 }

@@ -1,5 +1,8 @@
+import { isPlatformServer } from '@angular/common';
 import {
   Component,
+  PLATFORM_ID,
+  PendingTasks,
   ViewContainerRef,
   afterNextRender,
   computed,
@@ -12,6 +15,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { injectArrivesLater } from '@marketplace/core/api/util';
 import { FieldRegistry, FieldSurface } from '@marketplace/core/catalog/util';
 import { AttributeDefinition } from '@marketplace/core/configuration/util';
 import { Texts } from '@marketplace/core/localization/util';
@@ -76,8 +80,15 @@ export class Field {
         });
       });
     });
-    // Whatever the page didn't load ahead comes later, and only in the browser:
-    // the server and the browser have to start with the same thing.
-    afterNextRender(() => this.fields.preload([this.type()], [this.surface()]));
+    const load = () => this.fields.preload([this.type()], [this.surface()]);
+    afterNextRender(load);
+    // The server waits for it and says so in the page, so that the browser has
+    // it before the page comes to life. Too late for a part that is sent after.
+    if (isPlatformServer(inject(PLATFORM_ID)) && !injectArrivesLater()) {
+      const tasks = inject(PendingTasks);
+      effect(() => {
+        if (!this.component()) tasks.run(load);
+      });
+    }
   }
 }

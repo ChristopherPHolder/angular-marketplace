@@ -1,9 +1,13 @@
+import { isPlatformServer } from '@angular/common';
 import {
   ErrorHandler,
   InjectionToken,
+  PLATFORM_ID,
   Service,
+  TransferState,
   Type,
   inject,
+  makeStateKey,
   signal,
 } from '@angular/core';
 import {
@@ -18,6 +22,8 @@ export const FIELD_DEFINITIONS = new InjectionToken<
 
 type Key = `${string}/${FieldSurface}`;
 
+const DRAWN = makeStateKey<readonly Key[]>('core-fields');
+
 @Service({ autoProvided: false })
 export class LazyFieldRegistry extends FieldRegistry {
   private readonly errors = inject(ErrorHandler);
@@ -28,6 +34,19 @@ export class LazyFieldRegistry extends FieldRegistry {
   );
   private readonly loading = new Map<Key, Promise<void>>();
   private readonly loaded = signal<ReadonlyMap<Key, Type<unknown>>>(new Map());
+
+  private readonly transfer = inject(TransferState);
+  private readonly isServer = isPlatformServer(inject(PLATFORM_ID));
+
+  /** What the server drew, so the browser can take over the same page. */
+  async loadDrawn(): Promise<void> {
+    await Promise.all(
+      this.transfer.get(DRAWN, []).map((key) => {
+        const [type, surface] = key.split('/') as [string, FieldSurface];
+        return this.preload([type], [surface]);
+      }),
+    );
+  }
 
   async preload(
     types: readonly string[],
@@ -66,6 +85,7 @@ export class LazyFieldRegistry extends FieldRegistry {
     try {
       const component = await load();
       this.loaded.update((loaded) => new Map(loaded).set(key, component));
+      if (this.isServer) this.transfer.set(DRAWN, [...this.loaded().keys()]);
     } catch (error) {
       // The plain version stays on screen, and a download can work later.
       this.loading.delete(key);

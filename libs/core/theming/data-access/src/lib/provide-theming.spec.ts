@@ -1,4 +1,4 @@
-import { CSP_NONCE, DOCUMENT } from '@angular/core';
+import { ApplicationRef, CSP_NONCE, DOCUMENT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   marketMother,
@@ -37,6 +37,20 @@ describe(provideTheming, () => {
 
     await expect.poll(() => readVariable('--radius')).toBe('12px');
     expect(document.querySelectorAll('style#market-theme')).toHaveLength(1);
+  });
+
+  it('keeps the look the server sent until the market is there', async () => {
+    const sent = document.createElement('style');
+    sent.id = 'market-theme';
+    sent.textContent = ':root{--radius:4px}';
+    document.head.append(sent);
+
+    const { readVariable } = openMarket({});
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(readVariable('--radius')).toBe('4px');
+
+    useMarket({ theme: { radius: '12px' } });
+    await expect.poll(() => readVariable('--radius')).toBe('12px');
   });
 
   it('asks for the fonts of the theme with the page, once', async () => {

@@ -14,6 +14,8 @@ Status: accepted.
 - **Parts, the cache and drawing on the server at all are settings**, of a market and of a server. The server's is the limit: whoever runs it can turn something off for everybody.
 - **Links on screen load their page**, beside what `NextPages` did already. Replacing it made opening a listing slower, from 0.2 to 9 seconds: links that weren't marked or not on screen had nothing prepared.
 - **Lists grow card by card** with `rxFor`, and are drawn at once otherwise.
+- **A page comes to life in pieces**, widget by widget and card by card, with [a pull request of RxAngular](https://github.com/rx-angular/rx-angular/pull/1999) that we add as a patch. On a slow phone it blocks for 9 to 49 milliseconds instead of 98 to 156.
+- **Nothing on a page moves by itself.** What isn't known yet keeps its place, and where the place can't be known, it is held back until it is.
 
 ## What we left out
 
@@ -26,6 +28,9 @@ Status: accepted.
 
 - `withStreaming()` relies on parts of `@angular/ssr` that aren't public, and so does [`rendering.ts`](../../apps/marketplace/src/server/rendering.ts). An update of Angular can break both. `ssr-tests` notice.
 - ngstream comes from [pkg.pr.new](https://pkg.pr.new), by commit, until it is on npm.
+- The versions of `@rx-angular/cdk` and `@rx-angular/template` are fixed while there are [`patches/`](../../patches) for them. `npm install` fails when a patch doesn't fit.
+- The browser waits up to a tenth of a second for the letters of a theme before it draws anything. On a slow phone the first drawing comes that much later, and the largest picture 30 to 60 milliseconds.
+- Somebody who was here before sees what is about them, and what is below it, only once the scripts have run. Before, they saw the page for everybody first, and then it jumped.
 - A page in parts is `no-store`, so a cache in front of the server doesn't help it.
 - A phone downloads 24 to 29 kB more scripts for a page, 3 to 5%.
 - Each link to a category that comes on screen asks for a search. `ahead: "code"` stops that.

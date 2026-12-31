@@ -61,6 +61,8 @@ describe(Field, () => {
     [false, {}, 'No'],
     ['2026-03-09', {}, 'Mar 9, 2026'],
     [{ value: 12, unit: 'kg' }, {}, '12 kg'],
+    ['AT', { type: 'country' }, 'Austria'],
+    ['nowhere', { type: 'country' }, 'nowhere'],
   ])('writes %j as text', async (value, attribute, text) => {
     const { read } = mountField(value, 'display', attribute);
 

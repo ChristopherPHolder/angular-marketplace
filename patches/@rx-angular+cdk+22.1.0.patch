@@ -1,0 +1,60 @@
+diff --git a/node_modules/@rx-angular/cdk/fesm2022/cdk-ssr.mjs b/node_modules/@rx-angular/cdk/fesm2022/cdk-ssr.mjs
+index f67ba88..85e364f 100644
+--- a/node_modules/@rx-angular/cdk/fesm2022/cdk-ssr.mjs
++++ b/node_modules/@rx-angular/cdk/fesm2022/cdk-ssr.mjs
+@@ -1,5 +1,5 @@
+ import * as i0 from "@angular/core";
+-import { DOCUMENT, Injectable, InjectionToken, NgZone, PLATFORM_ID, inject, signal } from "@angular/core";
++import { APP_ID, DOCUMENT, Injectable, InjectionToken, NgZone, PLATFORM_ID, inject, signal } from "@angular/core";
+ import { toObservable } from "@angular/core/rxjs-interop";
+ import { isPlatformBrowser, isPlatformServer } from "@angular/common";
+ const defaultConfig = {
+@@ -20,16 +20,17 @@ function provideHydrationTracker(config = defaultConfig) {
+ 	};
+ }
+ const PLATFORM = new InjectionToken("PLATFORM", {
+-	providedIn: "platform",
++	providedIn: "root",
+ 	factory: () => {
+ 		const platformId = inject(PLATFORM_ID);
+ 		const document = inject(DOCUMENT);
++		const appId = inject(APP_ID);
+ 		const isServer = isPlatformServer(platformId);
+ 		const isBrowser = isPlatformBrowser(platformId);
+ 		return {
+ 			isServer,
+ 			isBrowser,
+-			isServerRendered: isBrowser && !!document.getElementById("ng-state")
++			isServerRendered: isBrowser && !!document.getElementById(`${appId}-state`)
+ 		};
+ 	}
+ });
+diff --git a/node_modules/@rx-angular/cdk/types/cdk-ssr.d.ts b/node_modules/@rx-angular/cdk/types/cdk-ssr.d.ts
+index 3e13502..7f3655c 100644
+--- a/node_modules/@rx-angular/cdk/types/cdk-ssr.d.ts
++++ b/node_modules/@rx-angular/cdk/types/cdk-ssr.d.ts
+@@ -71,7 +71,10 @@ export declare class HydrationTracker implements OnDestroy {
+  * It provides the following information:
+  * - `isServer`: Whether the current platform is the server.
+  * - `isBrowser`: Whether the current platform is the browser.
+- * - `isServerRenderer`: Whether the current platform is the browser and the application was server-side rendered.
++ * - `isServerRendered`: Whether the current platform is the browser and the application was server-side rendered.
++ *
++ * It is provided in `root`: the state the server transfers is found by the
++ * `APP_ID` of the application.
+  */
+ export declare const PLATFORM: InjectionToken<{
+   isServer: boolean;
+diff --git a/node_modules/@rx-angular/cdk/types/cdk-template.d.ts b/node_modules/@rx-angular/cdk/types/cdk-template.d.ts
+index 6c0cb9f..35a5260 100644
+--- a/node_modules/@rx-angular/cdk/types/cdk-template.d.ts
++++ b/node_modules/@rx-angular/cdk/types/cdk-template.d.ts
+@@ -195,7 +195,7 @@ export declare class RxLiveCollection<T> extends LiveCollection<View<T>, T> {
+   constructor(viewContainer: ViewContainerRef, templateRef: TemplateRef<{
+     $implicit: unknown;
+     index: number;
+-  }>, strategyProvider: RxStrategyProvider, createViewContext: (item: T, context: RxListViewComputedContext) => RxDefaultListViewContext<T>, updateViewContext: (item: T, view: View<T>, context: RxListViewComputedContext) => void, errorHandler?: ErrorHandler);
++  }>, strategyProvider: Pick<RxStrategyProvider, 'strategies'>, createViewContext: (item: T, context: RxListViewComputedContext) => RxDefaultListViewContext<T>, updateViewContext: (item: T, view: View<T>, context: RxListViewComputedContext) => void, errorHandler?: ErrorHandler);
+   flushQueue(strategy: RxStrategyNames, ngZone?: NgZone): Observable<unknown>;
+   get length(): number;
+   at(index: number): T;

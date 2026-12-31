@@ -87,7 +87,11 @@ import {
         (retry)="offered.reload(); seller.reload()"
       />
     } @else {
-      <ds-loading-state like="row" [label]="'Loading' | text" />
+      <ds-loading-state
+        [like]="isBox ? 'bar' : 'row'"
+        [size]="isBox ? '20rem' : undefined"
+        [label]="'Loading' | text"
+      />
     }`,
   styles: `
     :host {
@@ -117,6 +121,8 @@ export class SellerCardWidget {
   protected readonly isTheirPage = Boolean(this.widget.context['sellerId']);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'detailed';
+  /** Those that stand above other things. They are about as high as each other. */
+  protected readonly isBox = ['detailed', 'contact-box'].includes(this.design);
   protected readonly options = readSellerCardOptions(this.widget.options);
   protected readonly seller = this.store.one(() => this.sellerId());
   protected readonly title = computed(() =>
