@@ -53,7 +53,7 @@ Without a slow system, the largest picture of Solestead came after 1.7 seconds o
 
 What the server drew comes to life in pieces: each widget by itself, and long lists card by card, so the page can answer a tap in between. RxAngular's `*rxHydrate` in [`WidgetHost`](../libs/core/widgets/ui/src/lib/widget-host/widget-host.ts) does the first, `rxFor` the second.
 
-It comes from [a pull request](https://github.com/rx-angular/rx-angular/pull/1999) that isn't released, so [`patches/`](../patches) adds it to the package after `npm install`. Once a release has it, delete the patches and the `postinstall` script. The patch has one correction on top: a `@defer` block that comes to life later keeps its lists too.
+It comes from [a pull request](https://github.com/rx-angular/rx-angular/pull/1999) that isn't released, so [`patches/`](../patches) adds it to the package after `npm install`. To change a patch, run `npx patch-package @rx-angular/template --exclude '^$'`: without the option it leaves out the new entry in `package.json`. Once a release has it, delete the patches and the `postinstall` script. The patch has one correction on top: a `@defer` block that comes to life later keeps its lists too.
 
 Milliseconds a slow phone is blocked while a page comes to life, the middle of five runs on December 28, 2026:
 
