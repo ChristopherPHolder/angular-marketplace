@@ -561,6 +561,21 @@ index 0e7b4eb..6687b3a 100644
  	#registerRenderingBasedOnVisibility() {
  		this.#observer?.observeElementVisibility(this.#elementRef.nativeElement).pipe(takeUntilDestroyed(this.#destroyRef)).subscribe((visible) => this.#visible$.next(visible));
  		this.#visible$.pipe(distinctUntilChanged(), switchMap((visible) => this.#renderForVisibility$(visible).pipe(catchError((error) => {
+diff --git a/node_modules/@rx-angular/template/package.json b/node_modules/@rx-angular/template/package.json
+index 75f42c2..59f485e 100644
+--- a/node_modules/@rx-angular/template/package.json
++++ b/node_modules/@rx-angular/template/package.json
+@@ -80,6 +80,10 @@
+       "types": "./types/template-for.d.ts",
+       "default": "./fesm2022/template-for.mjs"
+     },
++    "./hydrate": {
++      "types": "./types/template-hydrate.d.ts",
++      "default": "./fesm2022/template-hydrate.mjs"
++    },
+     "./if": {
+       "types": "./types/template-if.d.ts",
+       "default": "./fesm2022/template-if.mjs"
 diff --git a/node_modules/@rx-angular/template/types/template-for.d.ts b/node_modules/@rx-angular/template/types/template-for.d.ts
 index 3c4eb96..122a25d 100644
 --- a/node_modules/@rx-angular/template/types/template-for.d.ts
