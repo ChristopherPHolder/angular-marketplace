@@ -56,6 +56,18 @@ describe('versionRoutes', () => {
     );
   });
 
+  it('tells the browser how much of the next pages to load', async () => {
+    const { elif, visitor } = await openStudio();
+    const rendering = { ahead: 'code' };
+
+    await elif.post(DRAFT, { revision: 1, changes: { rendering } });
+    await elif.post(VERSIONS, { revision: 2, note: 'Searches cost a lot' });
+
+    expect((await visitor.get(CONFIGURATION)).json().rendering).toEqual(
+      rendering,
+    );
+  });
+
   it('gives people the words of a market in their language', async () => {
     const { elif, visitor } = await openStudio();
     await elif.post(DRAFT, {
