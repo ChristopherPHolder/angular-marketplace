@@ -9,7 +9,12 @@ import {
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
 import { allTexts } from '@marketplace/core/localization/data-access';
-import { SELLER_AREAS, mountArea, mountAt } from '@marketplace/shell/areas';
+import {
+  SELLER_AREAS,
+  mountArea,
+  mountAt,
+  pageAtOnce,
+} from '@marketplace/shell/areas';
 import { MarketFrame, frameLayoutWithTools } from '@marketplace/shell/market';
 import { NotFoundPage } from '@marketplace/shell/not-found';
 import { leaveStaffLook } from '@marketplace/shell/staff-look';
@@ -57,6 +62,7 @@ export const appRoutes: Routes = [
       },
       {
         path: '',
+        canMatch: [pageAtOnce],
         canActivate: [leaveStaffLook],
         canActivateChild: [allTexts],
         resolve: { frame: frameLayoutWithTools },

@@ -1,4 +1,9 @@
-import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
+import {
+  EnvironmentProviders,
+  inject,
+  makeEnvironmentProviders,
+  provideEnvironmentInitializer,
+} from '@angular/core';
 import {
   WidgetDefinition,
   WidgetRegistry,
@@ -13,5 +18,6 @@ export function provideWidgets(
     { provide: WIDGET_DEFINITIONS, useValue: definitions, multi: true },
     LazyWidgetRegistry,
     { provide: WidgetRegistry, useExisting: LazyWidgetRegistry },
+    provideEnvironmentInitializer(() => inject(LazyWidgetRegistry).loadDrawn()),
   ]);
 }

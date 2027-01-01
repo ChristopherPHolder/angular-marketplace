@@ -16,11 +16,14 @@ describe(Arrangement, () => {
     mountGuides({ like });
 
     const list = await screen.findByRole('list', { name: 'Guides' });
-    const items = await within(list).findAllByRole('listitem');
-    expect(items.map(({ textContent }) => textContent.trim())).toEqual([
-      '1. Buying a bike',
-      '2. Winter tires',
-    ]);
+    // One card comes after the other.
+    await expect
+      .poll(() =>
+        within(list)
+          .queryAllByRole('listitem')
+          .map(({ textContent }) => textContent.trim()),
+      )
+      .toEqual(['1. Buying a bike', '2. Winter tires']);
   });
 
   it('goes on to the side as a carousel', async () => {
@@ -29,7 +32,9 @@ describe(Arrangement, () => {
     expect(
       await screen.findByRole('region', { name: 'Guides' }),
     ).toBeInstanceOf(HTMLElement);
-    expect(screen.getByText('2. Winter tires')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('2. Winter tires')).toBeInstanceOf(
+      HTMLElement,
+    );
   });
 
   it('shows what is new without drawing the others again', async () => {

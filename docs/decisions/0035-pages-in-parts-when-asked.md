@@ -13,6 +13,7 @@ Status: accepted.
 - **Whole pages stay the default.** With quick sources parts gain nothing, and the largest picture of one market came 0.7 seconds later on a phone.
 - **Parts, the cache and drawing on the server at all are settings**, of a market and of a server. The server's is the limit: whoever runs it can turn something off for everybody.
 - **Links on screen load their page**, beside what `NextPages` did already. Replacing it made opening a listing slower, from 0.2 to 9 seconds: links that weren't marked or not on screen had nothing prepared.
+- **The app asks for all it can name as soon as it runs**: what the server drew the page with, what opens, and the page most links lead to. Each used to wait for the one before. [Rendering](../rendering.md#the-code-of-a-page) says what that gains.
 - **Lists grow card by card** with `rxFor`, and are drawn at once otherwise.
 - **A page comes to life in pieces**, widget by widget and card by card, with [a pull request of RxAngular](https://github.com/rx-angular/rx-angular/pull/1999) that we add as a patch. On a slow phone it blocks for 9 to 49 milliseconds instead of 98 to 156.
 - **Nothing on a page moves by itself.** What isn't known yet keeps its place, and where the place can't be known, it is held back until it is.
@@ -34,7 +35,7 @@ Status: accepted.
 - A page in parts is `no-store`, so a cache in front of the server doesn't help it.
 - A phone downloads 24 to 29 kB more scripts for a page, 3 to 5%.
 - Each link to a category that comes on screen asks for a search. `ahead: "code"` stops that.
-- What is loaded ahead shares the line with what somebody asks for. On a slow phone an early click on a category is 2 seconds faster, and one on a listing in Farwharf 0.6 seconds slower.
+- What is loaded ahead shares the line with what somebody asks for. So only one page is loaded before this one works, and the others wait until it is quiet.
 
 ## Sources
 

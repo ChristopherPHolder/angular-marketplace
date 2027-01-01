@@ -1,4 +1,9 @@
-import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
+import {
+  EnvironmentProviders,
+  inject,
+  makeEnvironmentProviders,
+  provideEnvironmentInitializer,
+} from '@angular/core';
 import {
   LayoutDefinition,
   LayoutRegistry,
@@ -13,5 +18,6 @@ export function provideLayouts(
     { provide: LAYOUT_DEFINITIONS, useValue: definitions, multi: true },
     LazyLayoutRegistry,
     { provide: LayoutRegistry, useExisting: LazyLayoutRegistry },
+    provideEnvironmentInitializer(() => inject(LazyLayoutRegistry).loadDrawn()),
   ]);
 }

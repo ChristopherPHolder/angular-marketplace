@@ -14,7 +14,7 @@ import { NextAddress } from '@marketplace/core/kinds/feature';
 import { ErrorReporter } from '@marketplace/core/errors/util';
 import { provideWidgetRegistryFake } from '@marketplace/core/widgets/testing';
 import { Area } from '../mount-area';
-import { provideNextPages } from './provide-next-pages';
+import { pageAtOnce, provideNextPages } from './provide-next-pages';
 
 describe(provideNextPages, () => {
   it('downloads the page behind a link somebody points at', async () => {
@@ -86,6 +86,21 @@ describe(provideNextPages, () => {
     await expect.poll(() => downloads).toEqual(['details', 'bikes']);
   });
 
+  it('loads the page that opens and the likely next one without waiting for the router', async () => {
+    const { downloads } = showLinks(
+      {
+        '/homes/listing/details/7': 'A house',
+        '/homes/listing/bikes': 'Bikes',
+        '/homes/listing/details/8': 'A flat',
+      },
+      { opens: false },
+    );
+
+    await TestBed.inject(Router).navigateByUrl('/homes/listing/bikes');
+
+    await expect.poll(() => downloads).toEqual(['bikes', 'details']);
+  });
+
   it('waits for people who save data', async () => {
     vi.stubGlobal('navigator', { connection: { saveData: true } });
     onTestFinished(() => {
@@ -100,7 +115,10 @@ describe(provideNextPages, () => {
     expect(downloads).toEqual([]);
   });
 
-  function showLinks(links: Readonly<Record<string, string>>) {
+  function showLinks(
+    links: Readonly<Record<string, string>>,
+    { opens = true } = {},
+  ) {
     const downloads: string[] = [];
     const asked: NextAddress[] = [];
     const download = (page: string) => async () => {
@@ -143,7 +161,19 @@ describe(provideNextPages, () => {
     };
     TestBed.configureTestingModule({
       providers: [
-        provideRouter([{ path: '**', component: Page }]),
+        provideRouter([
+          {
+            path: 'homes',
+            children: [
+              {
+                path: '',
+                canMatch: [pageAtOnce],
+                canActivate: [() => opens],
+                children: [{ path: '**', component: Page }],
+              },
+            ],
+          },
+        ]),
         provideWidgetRegistryFake(),
         provideLayouts([]),
         { provide: ErrorReporter, useValue: { report: () => undefined } },

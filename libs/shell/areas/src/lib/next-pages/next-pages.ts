@@ -45,18 +45,28 @@ export class NextPages {
   }
 
   /**
+   * The page that opens right now, by its address inside the market. The router
+   * asks for its routes, then for what they need, and then for what draws it.
+   * Here they come next to each other, and the router finds them there.
+   */
+  async open(segments: readonly string[]): Promise<void> {
+    const route = await this.find(segments.length ? segments : LANDING);
+    if (route) await this.load(route).catch(() => undefined);
+  }
+
+  /**
    * Before anybody showed an interest, where the market wants that. Asks once
    * for each page. Never rejects: whoever goes there hears about it.
    */
   async prepare(address: string): Promise<void> {
     if (this.market.configuration().rendering?.ahead === 'nothing') return;
-    const route = await this.find(address);
+    const route = await this.find(this.segmentsOf(address) ?? []);
     if (route) await this.load(route).catch(() => undefined);
   }
 
   /** Somebody is about to open it, so what it shows first is on its way too. */
   async expect(address: string): Promise<void> {
-    const route = await this.find(address);
+    const route = await this.find(this.segmentsOf(address) ?? []);
     if (!route) return;
     const ahead: LoadAhead | undefined = route.data?.['ahead'];
     const [path, query = ''] = address.replace(/#.*/, '').split('?');
@@ -71,8 +81,8 @@ export class NextPages {
     await this.load(route).catch(() => undefined);
   }
 
-  private async find(address: string): Promise<Route | undefined> {
-    const [area, domain, ...rest] = this.segmentsOf(address) ?? [];
+  private async find(segments: readonly string[]): Promise<Route | undefined> {
+    const [area, domain, ...rest] = segments;
     try {
       const domains = await this.areas
         .find(({ path }) => path === area)
