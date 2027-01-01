@@ -62,7 +62,7 @@ li {
   img {
     inline-size: 100%;
     aspect-ratio: 1;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   ds-avatar {
@@ -78,6 +78,13 @@ li {
 
 .items.logos {
   --columns: 2;
+}
+
+/* Two beside each other on a narrow phone: a name of one word still fits. */
+@container (width < 21rem) {
+  .logo {
+    font-size: 1rem;
+  }
 }
 
 @container (width >= 34rem) {

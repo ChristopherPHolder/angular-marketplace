@@ -57,6 +57,24 @@ summary {
   }
 }
 
+// Nothing to fold, so no line that says again what the widget below it is.
+@container (width < 40rem) {
+  .unfolded {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--space) * var(--gap));
+
+    details {
+      margin: 0;
+      border: 0;
+    }
+
+    summary {
+      display: none;
+    }
+  }
+}
+
 @container (width >= 40rem) {
   .parts {
     flex-direction: row;

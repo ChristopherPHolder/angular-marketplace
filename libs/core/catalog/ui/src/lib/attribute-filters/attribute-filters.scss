@@ -54,8 +54,11 @@ legend {
   }
 }
 
-.look,
 select {
+  margin-block: calc(var(--space, 4px) * 2);
+}
+
+.look {
   box-sizing: border-box;
   inline-size: 100%;
   min-block-size: 44px;
@@ -93,7 +96,7 @@ button {
   cursor: pointer;
 }
 
-:is(button, input, select):focus-visible {
+:is(button, input):focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }

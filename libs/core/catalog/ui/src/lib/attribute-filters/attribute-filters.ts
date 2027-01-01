@@ -18,6 +18,7 @@ import {
 import { ListingType } from '@marketplace/core/configuration/util';
 import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Texts } from '@marketplace/core/localization/util';
+import { Select } from '@marketplace/design-system/select';
 import { Field } from '../field/field';
 
 /** How many options stand there before somebody asks for more. */
@@ -33,7 +34,7 @@ export type OptionCounts = Readonly<
 /** A filter for every attribute that can have one: `[(values)]="filters"`. */
 @Component({
   selector: 'core-attribute-filters',
-  imports: [Field, NgTemplateOutlet, NumberPipe, TextPipe],
+  imports: [Field, NgTemplateOutlet, NumberPipe, Select, TextPipe],
   templateUrl: './attribute-filters.html',
   styleUrl: './attribute-filters.scss',
 })
@@ -137,8 +138,7 @@ export class AttributeFilters {
     this.change(filter, { ...filter.range, [end]: limit });
   }
 
-  protected choose(filter: FilterDefinition, event: Event): void {
-    const { value } = event.target as HTMLSelectElement;
+  protected choose(filter: FilterDefinition, value: string): void {
     this.change(filter, value ? [value] : undefined);
   }
 

@@ -14,8 +14,8 @@
   }
   <ng-template coreSlot="main">
     <!-- In here it stands above the bars a frame has at the bottom. -->
-    @if (asksVisitors()) {
-      <core-widget-host [placement]="question" />
+    @if (question.value(); as placement) {
+      <core-widget-host [placement]="placement" />
     }
     <router-outlet />
   </ng-template>

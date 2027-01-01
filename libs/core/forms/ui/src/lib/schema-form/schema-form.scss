@@ -13,6 +13,10 @@ form {
   padding: calc(var(--space, 4px) * 4);
   border: 1px solid var(--color-danger);
   border-radius: var(--radius);
+  /* It takes the focus, and the header of the page would lie over it. */
+  scroll-margin-block-start: calc(
+    var(--frame-top, 0px) + var(--space, 4px) * 4
+  );
 
   p {
     margin: 0;
@@ -24,15 +28,21 @@ form {
     padding-inline-start: calc(var(--space, 4px) * 5);
   }
 
+  li {
+    padding-block: 4px;
+  }
+
   button {
-    min-block-size: 32px;
-    padding: 0;
+    // 32px to press, and the dot stays beside the first of several lines.
+    margin-block: -4px;
+    padding: 4px 0;
     border: 0;
     background: none;
     color: var(--color-danger);
     font: inherit;
     text-align: start;
     text-decoration: underline;
+    vertical-align: top;
     cursor: pointer;
   }
 }

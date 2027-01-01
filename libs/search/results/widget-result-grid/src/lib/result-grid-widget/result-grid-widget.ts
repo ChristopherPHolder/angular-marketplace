@@ -104,12 +104,12 @@ export class ResultGridWidget {
   protected readonly like = LIKE[this.design];
   private readonly look = readFromPage(RESULT_LOOK);
   protected readonly isList = computed(() => this.look() === 'list');
-  /** Which of all results are on the page. */
+  /** Which of all results are on the page: the ones before, while the next load. */
   protected readonly range = computed(() => {
-    const { page } = this.search.query();
+    const { query, items } = this.search.shown();
     const { total = 0, pageSize = 0 } = this.search.result() ?? {};
-    const to = Math.min(total, page * pageSize);
-    return { from: to - this.search.shown().items.length + 1, to, total };
+    const to = Math.min(total, (query?.page ?? 1) * pageSize);
+    return { from: to - items.length + 1, to, total };
   });
 
   constructor() {

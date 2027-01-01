@@ -49,6 +49,10 @@ export class GalleryWidget {
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'thumbnails-beside';
   protected readonly options = readGalleryOptions(this.widget.options);
+  /** What it will look like. In these two, each picture has its own shape. */
+  protected readonly shape = ['grid', 'full-bleed'].includes(this.design)
+    ? undefined
+    : this.options.ratio;
   protected readonly listing = this.store.one(() => this.listingId);
   /** The rest of the gallery comes once the picture from the card has landed. */
   protected readonly pictureMoves = inject(SharedParts).isMoving;
