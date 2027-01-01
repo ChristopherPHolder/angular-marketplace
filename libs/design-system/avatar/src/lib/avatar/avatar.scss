@@ -3,6 +3,8 @@
 
   position: relative;
   display: inline-grid;
+  /* Or a tall picture would make its row as tall as itself. */
+  grid-template: 100% / 100%;
   flex: none;
   width: var(--size);
   height: var(--size);

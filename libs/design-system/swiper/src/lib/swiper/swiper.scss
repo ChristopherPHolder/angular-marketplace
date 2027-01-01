@@ -149,6 +149,27 @@ svg {
   .arrow:not(.needed) {
     display: none;
   }
+
+  /* With a count instead of dots they stand beside it, not on what one reads. */
+  .arrow.beside-count {
+    inset-block-start: var(
+      --swiper-arrows-top,
+      calc(100% + var(--space) * 2 + 22px)
+    );
+  }
+
+  .previous.beside-count {
+    inset-inline: var(--swiper-previous-start, calc(50% - 6rem))
+      var(--swiper-previous-end, auto);
+  }
+
+  .next.beside-count {
+    inset-inline-end: var(--swiper-next-end, calc(50% - 6rem));
+  }
+
+  .controls:has(.count) {
+    min-height: 44px;
+  }
 }
 
 @media (pointer: coarse) {

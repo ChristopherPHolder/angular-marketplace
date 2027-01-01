@@ -27,6 +27,7 @@
       <button
         type="button"
         class="arrow previous"
+        [class.beside-count]="dots() && tooManyDots()"
         [class.needed]="!dots() || tooManyDots()"
         [attr.aria-label]="previousLabel()"
         [attr.aria-controls]="id"
@@ -40,6 +41,7 @@
       <button
         type="button"
         class="arrow next"
+        [class.beside-count]="dots() && tooManyDots()"
         [class.needed]="!dots() || tooManyDots()"
         [attr.aria-label]="nextLabel()"
         [attr.aria-controls]="id"

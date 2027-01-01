@@ -1,7 +1,13 @@
 @if (options().aside === 'above') {
   <ng-container [ngTemplateOutlet]="aside" />
 }
+<!-- In the order a phone shows it: what comes late would push the rest down. -->
 <div class="columns">
+  @if (slots()['media']; as media) {
+    <section class="media">
+      <ng-container [ngTemplateOutlet]="media.content" />
+    </section>
+  }
   <div class="travel">
     @if (slots()['summary'] || slots()['actions']) {
       <div class="card" [coreOnly]="[slots()['summary'], slots()['actions']]">
@@ -25,18 +31,11 @@
       <ng-container [ngTemplateOutlet]="aside" />
     }
   </div>
-  <div class="long">
-    @if (slots()['media']; as media) {
-      <section class="media">
-        <ng-container [ngTemplateOutlet]="media.content" />
-      </section>
-    }
-    @if (slots()['main']; as main) {
-      <section class="main">
-        <ng-container [ngTemplateOutlet]="main.content" />
-      </section>
-    }
-  </div>
+  @if (slots()['main']; as main) {
+    <section class="main">
+      <ng-container [ngTemplateOutlet]="main.content" />
+    </section>
+  }
 </div>
 <ng-template #aside>
   @if (slots()['side']; as side) {

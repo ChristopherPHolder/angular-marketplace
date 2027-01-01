@@ -4,6 +4,7 @@ import { Actions } from '@marketplace/core/actions/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Consent } from '@marketplace/core/consent/util';
 import { FrameLayout, Slot } from '@marketplace/core/layout/ui';
+import { Languages } from '@marketplace/core/localization/data-access';
 import {
   Navigation,
   OpenPlace,
@@ -45,17 +46,23 @@ export class MarketFrame {
 
   private readonly consent = inject(Consent);
   private readonly modules = inject(Modules);
-  protected readonly asksVisitors = computed(
-    () => this.modules.isOn('account/privacy') && this.consent.isOpen(),
-  );
-  protected readonly question = { widget: 'account/privacy/consent-banner' };
-
-  constructor() {
-    const widgets = inject(WidgetRegistry);
-    // It stands on no page, so no page loads it.
-    resource({
-      params: () => this.asksVisitors() || undefined,
-      loader: () => widgets.preload([this.question.widget]),
-    });
-  }
+  private readonly widgets = inject(WidgetRegistry);
+  private readonly languages = inject(Languages);
+  /**
+   * What a visit may be used for. It stands on no page, so no page brings its
+   * code or its texts: without waiting for both, it would ask in English first.
+   */
+  protected readonly question = resource({
+    params: () =>
+      (this.modules.isOn('account/privacy') && this.consent.isOpen()) ||
+      undefined,
+    loader: async () => {
+      const widget = 'account/privacy/consent-banner';
+      await Promise.all([
+        this.widgets.preload([widget]),
+        this.languages.complete(),
+      ]);
+      return { widget };
+    },
+  });
 }

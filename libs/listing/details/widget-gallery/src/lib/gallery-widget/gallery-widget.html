@@ -6,6 +6,7 @@
   [whenEmpty]="options.whenEmpty"
   failure="We couldn’t load this listing"
   like="picture"
+  [size]="shape"
 >
   <ng-template>
     @switch (design) {
@@ -38,7 +39,11 @@
             (opened)="open($event)"
           />
         } @placeholder {
-          <ds-loading-state like="picture" [label]="'Loading' | text" />
+          <ds-loading-state
+            like="picture"
+            [size]="shape"
+            [label]="'Loading' | text"
+          />
         }
       }
       @case ('scroller') {
@@ -50,7 +55,11 @@
             (opened)="open($event)"
           />
         } @placeholder {
-          <ds-loading-state like="picture" [label]="'Loading' | text" />
+          <ds-loading-state
+            like="picture"
+            [size]="shape"
+            [label]="'Loading' | text"
+          />
         }
       }
       @default {

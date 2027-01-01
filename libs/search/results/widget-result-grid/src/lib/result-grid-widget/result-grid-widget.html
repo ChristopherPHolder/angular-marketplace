@@ -33,7 +33,7 @@
       {{ 'Show more' | text }}
     </button>
     <div class="end">
-      @if (options.count === 'below' && !search.isLoading()) {
+      @if (options.count === 'below') {
         <p class="range" role="status">
           {{ '{from} to {to} of {total} results' | text: range() }}
         </p>

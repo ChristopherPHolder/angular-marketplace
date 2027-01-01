@@ -19,5 +19,5 @@ export const SIDEBAR_OPTIONS = defineOptions({
     'Widgets in the main part',
   ),
   sticky: yesNo(true, 'Keep the sidebar in view while scrolling'),
-  openOnPhone: yesNo(false, 'Start unfolded on a phone'),
+  openOnPhone: yesNo(false, 'Not folded on a phone'),
 });

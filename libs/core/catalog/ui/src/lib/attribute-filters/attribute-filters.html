@@ -40,8 +40,10 @@
         }
         @case ('menu') {
           <select
+            dsSelect
             [attr.aria-label]="filter.label | text"
-            (change)="choose(filter, $event)"
+            [value]="filter.chosen[0] ?? ''"
+            (valueChange)="choose(filter, $event)"
           >
             <option value="" [selected]="!filter.chosen.length">
               {{ 'Everything' | text }}

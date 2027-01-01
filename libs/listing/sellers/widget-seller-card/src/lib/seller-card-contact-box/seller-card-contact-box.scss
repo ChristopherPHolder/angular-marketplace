@@ -86,6 +86,13 @@ button.round {
   padding: calc(var(--space) * 5);
 }
 
+@media (width < 22.5rem) {
+  .buttons {
+    padding-inline: calc(var(--space) * 3);
+    white-space: nowrap;
+  }
+}
+
 /* The green of WhatsApp, which only dark words can be read on. */
 .chat {
   background: #25d366;

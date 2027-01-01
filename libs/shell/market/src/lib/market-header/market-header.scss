@@ -173,4 +173,9 @@
   .action {
     display: none;
   }
+
+  /* No taller than the buttons: what sticks below the header counts on it. */
+  .brand img {
+    block-size: 44px;
+  }
 }

@@ -19,16 +19,13 @@ aside {
   }
   .columns,
   .travel,
-  .card,
-  .long {
+  .card {
     display: contents;
   }
   .media {
     /* From one edge of the window to the other. */
     --radius-card: 0;
     --media-edge: calc(var(--space) * 4);
-
-    order: -1;
   }
   .summary {
     padding: calc(var(--space) * 4);
@@ -40,7 +37,7 @@ aside {
     padding: calc(var(--space) * 6) calc(var(--space) * 4);
   }
   :host([data-aside='above']) aside {
-    order: -2;
+    order: 0;
     margin: 0 calc(var(--space) * 4);
     padding: 0;
     border: 0;
@@ -80,24 +77,32 @@ aside {
     padding: calc(var(--space) * 8);
   }
   .columns {
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: flex-start;
-    gap: calc(var(--space) * 10);
-  }
-  :host([data-side='start']) .columns {
-    flex-direction: row;
-  }
-  .long {
     display: grid;
-    flex: 1;
-    gap: calc(var(--space) * 12);
+    grid-template: auto 1fr / minmax(0, 1fr) auto;
+    align-items: start;
+    gap: calc(var(--space) * 12) calc(var(--space) * 10);
+  }
+  .media,
+  .main {
+    grid-column: 1;
     min-inline-size: 0;
   }
+  :host([data-side='start']) {
+    .columns {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .media,
+    .main {
+      grid-column: 2;
+    }
+    .travel {
+      grid-column: 1;
+    }
+  }
   .travel {
+    grid-area: 1 / 2 / span 2;
     position: sticky;
     inset-block-start: calc(var(--frame-top, 0px) + (var(--space) * 2));
-    flex: 0 0 auto;
     max-inline-size: clamp(260px, 34vw, 400px);
     max-block-size: calc(var(--frame-height, 100dvh) - (var(--space) * 4));
     margin: calc(var(--space) * -4);
@@ -135,10 +140,7 @@ aside {
       border: 0;
     }
     .columns {
-      gap: calc(var(--space) * 7);
-    }
-    .long {
-      gap: calc(var(--space) * 8);
+      gap: calc(var(--space) * 8) calc(var(--space) * 7);
     }
     .related {
       margin-block-start: 0;
