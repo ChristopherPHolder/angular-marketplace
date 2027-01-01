@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, TransferState, makeStateKey } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   MarketStore,
@@ -59,6 +59,15 @@ describe(provideWidgets, () => {
     expect(downloads).toEqual(['gallery']);
   });
 
+  it('begins with what the server drew, before anybody asks', async () => {
+    const { widgets, downloads } = createRegistry(['listing/details/gallery']);
+
+    await expect
+      .poll(() => widgets.find('listing/details/gallery'))
+      .toBe(Gallery);
+    expect(downloads).toEqual(['gallery']);
+  });
+
   it('finds another widget behind a preset, and what it starts with', async () => {
     const { widgets } = createRegistry();
 
@@ -81,12 +90,20 @@ describe(provideWidgets, () => {
     expect(reported).toEqual(['widget listing/details/orphan']);
   });
 
-  function createRegistry() {
+  function createRegistry(drawn: readonly string[] = []) {
     const reported: string[] = [];
     const downloads: string[] = [];
     let isOffline = true;
     TestBed.configureTestingModule({
       providers: [
+        {
+          provide: TransferState,
+          useFactory: () => {
+            const state = new TransferState();
+            state.set(makeStateKey<readonly string[]>('core-widgets'), drawn);
+            return state;
+          },
+        },
         {
           provide: ErrorReporter,
           useValue: {

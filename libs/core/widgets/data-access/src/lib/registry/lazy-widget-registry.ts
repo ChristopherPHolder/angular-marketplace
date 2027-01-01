@@ -1,4 +1,14 @@
-import { InjectionToken, Service, Type, inject, signal } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
+import {
+  InjectionToken,
+  PLATFORM_ID,
+  Service,
+  TransferState,
+  Type,
+  inject,
+  makeStateKey,
+  signal,
+} from '@angular/core';
 import { Options } from '@marketplace/core/configuration/util';
 import { ErrorReporter } from '@marketplace/core/errors/util';
 import { Modules } from '@marketplace/core/modules/util';
@@ -12,6 +22,8 @@ import {
 export const WIDGET_DEFINITIONS = new InjectionToken<
   readonly (readonly WidgetDefinition[])[]
 >('WidgetDefinitions');
+
+const DRAWN = makeStateKey<readonly string[]>('core-widgets');
 
 interface Loaded {
   readonly component: Type<unknown>;
@@ -30,6 +42,16 @@ export class LazyWidgetRegistry extends WidgetRegistry {
   );
   private readonly loading = new Map<string, Promise<void>>();
   private readonly loaded = signal<ReadonlyMap<string, Loaded>>(new Map());
+  private readonly transfer = inject(TransferState);
+  private readonly isServer = isPlatformServer(inject(PLATFORM_ID));
+
+  /**
+   * Begins with what the server drew. Which widgets a page has is known much
+   * later otherwise: once the router has loaded what leads there.
+   */
+  loadDrawn(): void {
+    for (const name of this.transfer.get(DRAWN, [])) void this.load(name);
+  }
 
   async preload(names: readonly string[]): Promise<void> {
     await Promise.all(
@@ -67,6 +89,9 @@ export class LazyWidgetRegistry extends WidgetRegistry {
           }
         : { component: found, options: {} };
       this.loaded.update((loaded) => new Map(loaded).set(name, widget));
+      // Sorted, because the same page has to be the same each time.
+      if (this.isServer)
+        this.transfer.set(DRAWN, [...this.loaded().keys()].sort());
     } catch (error) {
       // An unknown name stays unknown, but a failed download can work later.
       if (definition) this.loading.delete(name);

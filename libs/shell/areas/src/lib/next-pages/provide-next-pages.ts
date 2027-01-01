@@ -9,7 +9,7 @@ import {
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
 } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
+import { CanMatchFn, NavigationEnd, Router } from '@angular/router';
 import {
   CHOSEN_MARKET,
   insideMarket,
@@ -44,12 +44,32 @@ export function provideNextPages(areas: readonly Area[]): EnvironmentProviders {
   ]);
 }
 
+/**
+ * Loads the code of a page all at once, next to the router, which goes from one
+ * thing to the next. Somebody who arrives gets the page most links lead to as
+ * well: the server drew those links, so they are there before the app is, and
+ * on a slow line the two together take hardly longer than one. Goes inside the
+ * route of a market, which it asks. Never keeps anybody out.
+ */
+export const pageAtOnce: CanMatchFn = (_route, segments) => {
+  const pages = inject(NextPages);
+  void pages.open(segments.map(({ path }) => path));
+  const document = inject(DOCUMENT);
+  const isArriving =
+    isPlatformBrowser(inject(PLATFORM_ID)) && !inject(Router).navigated;
+  if (isArriving && !isSlow(connectionOf(document))) {
+    const [next] = mostSeen(document, pages, inject(CHOSEN_MARKET));
+    if (next) void pages.prepare(next);
+  }
+  return true;
+};
+
 function watchLinks(): void {
   const document = inject(DOCUMENT);
   const pages = inject(NextPages);
   const market = inject(CHOSEN_MARKET);
   const view = document.defaultView;
-  const { connection } = (view?.navigator ?? {}) as { connection?: Connection };
+  const connection = connectionOf(document);
   // Somebody who counts every byte only pays for what they open.
   if (!view || connection?.saveData) return;
 
@@ -80,9 +100,8 @@ function watchLinks(): void {
       await idle(view);
     }
   };
-  const isSlow = /2g/.test(connection?.effectiveType ?? '');
   const subscription = inject(Router).events.subscribe((event) => {
-    if (event instanceof NavigationEnd && !isSlow) void lookAhead();
+    if (event instanceof NavigationEnd && !isSlow(connection)) void lookAhead();
   });
 
   inject(DestroyRef).onDestroy(() => {
@@ -94,6 +113,14 @@ function watchLinks(): void {
     document.removeEventListener('focusin', prepare, options);
   });
 }
+
+const connectionOf = ({ defaultView }: Document): Connection | undefined =>
+  (defaultView?.navigator as { connection?: Connection } | undefined)
+    ?.connection;
+
+/** Then only what somebody asks for is worth its time, or its price. */
+const isSlow = (connection: Connection | undefined): boolean =>
+  connection?.saveData === true || /2g/.test(connection?.effectiveType ?? '');
 
 /** One address for each kind of page, those with the most links first. */
 function mostSeen(

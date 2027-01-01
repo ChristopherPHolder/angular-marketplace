@@ -124,6 +124,17 @@ test('a page brings the words it shows, not the whole language', async () => {
   assert.ok(Object.keys(texts).length < 1000, 'texts sent along');
 });
 
+test('a page names the code it was drawn with, so the browser loads that at once', async () => {
+  const { html } = await get('/solestead');
+  const [, state] = html.match(/<script id="ng-state"[^>]*>(.*?)<\/script>/s);
+  const sent = JSON.parse(state);
+
+  const widgets = sent['core-widgets'];
+  assert.ok(widgets.includes('purchase/bag/bag-button'), 'of the frame');
+  assert.ok(widgets.includes('discovery/categories/category-grid'), 'of it');
+  assert.match(String(sent['core-layouts']), /\bframe\/.*\blanding\//);
+});
+
 test('the first pictures of a page do not wait for its scripts', async () => {
   const picturesOf = async (path) => {
     const { html } = await get(path);

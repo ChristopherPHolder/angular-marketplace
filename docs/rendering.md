@@ -75,6 +75,26 @@ A page that is there stays where it is. [Layout shift](https://web.dev/articles/
 
 A page the browser draws itself (`server: false`) shows once everything it asked for is there, after 3 seconds at most.
 
+### The code of a page
+
+A page is made of many small files, and each step used to ask for the next one: routes, then the frame, then its widgets, then the page, then the widgets of that. On a slow line every step costs half a second, and links only work after the last. So as soon as the app runs, it asks for everything it can name:
+
+- **What the server drew.** The page says which widgets and layouts it was drawn with, and [`LazyWidgetRegistry`](../libs/core/widgets/data-access/src/lib/registry/lazy-widget-registry.ts) and [`LazyLayoutRegistry`](../libs/core/layout/data-access/src/lib/registry/lazy-layout-registry.ts) begin with those.
+- **The page at this address, and the one most links lead to.** [`pageAtOnce`](../libs/shell/areas/src/lib/next-pages/provide-next-pages.ts) on the route of a market loads them next to the router.
+
+It starts with the app, not in the head of the page. There, it would share the line with the largest picture, which came after 4.5 seconds instead of 2.9 in Solestead. Only one next page comes along: with five, links work 0.4 seconds later.
+
+Milliseconds on a phone with a slow line, the middle of two runs on January 1, 2027:
+
+|                                           | Solestead: before |   Now | Farwharf: before |   Now |
+| ----------------------------------------- | ----------------: | ----: | ---------------: | ----: |
+| Links work, after opening the page        |            10,058 | 8,556 |           10,107 | 8,925 |
+| A listing clicked then, until its heading |             3,228 |   839 |            3,504 | 1,050 |
+| A listing clicked a second later          |             2,339 |   178 |            3,041 |   181 |
+| A listing clicked once the page is quiet  |               169 |   160 |              183 |   175 |
+
+Before links work, a click loads the next page from the server. A category opened at once in Farwharf takes as long after the click as before, but the click counts 1.2 seconds earlier.
+
 ### Links
 
 Two things load pages before somebody opens them:
