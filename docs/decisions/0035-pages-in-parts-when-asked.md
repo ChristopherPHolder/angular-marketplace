@@ -19,7 +19,7 @@ Status: accepted.
 
 ## What we left out
 
-- **Fragments**, parts of a page that a router fetches from the server on a click. Every page of a market is inside the same frame, so the outlet that would fetch them never changes. It would need the frames taken out of the routes, and the request isn't passed on, which is where a page has its market and its session from. Clicks already take 0.1 to 0.3 seconds.
+- **Fragments**, pages the server draws for a click inside the app. We tried them for listings, fetched ahead by the links on screen. On a slow phone six of eight clicks got slower or stayed the same, and the page moved (layout shift 0.2 to 0.6). A listing in Farwharf took 1.7 seconds on a quiet page instead of 0.2. The router has to load the routes before it can ask for a page, and that takes most of the time an early click waits. It also adds 13 kB to the first download.
 - **`rxVirtualView`**, which takes what is off screen out of the page. Finding text in the page, screen readers and coming back to the same place all need it there.
 - **Drawing the page after a click in pieces.** Clicks block for next to nothing, and the transitions between pages need the new one complete.
 - **Parts on Cloudflare.** A Worker answers after everything is written ([decision 34](0034-a-server-for-every-request.md)), so there are none to send.
