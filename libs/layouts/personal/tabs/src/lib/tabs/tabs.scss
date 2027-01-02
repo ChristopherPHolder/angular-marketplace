@@ -66,6 +66,10 @@ nav {
       var(--color-background) 0
     );
   }
+  /* The heading has a ground of its own then. */
+  :host-context([data-headings='waves']) {
+    background: none;
+  }
   .header {
     padding-block-end: calc(var(--space) * 8);
   }
