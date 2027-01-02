@@ -20,10 +20,10 @@ const BOATS = {
 
 type Server = Awaited<ReturnType<typeof createTestServer>>;
 
-const createTestServer = (staysUp = true) =>
+const createTestServer = () =>
   createMarketServer(
     Layer.mergeAll(agentRoutes, configurationRoutes).pipe(
-      Layer.provide(Layer.succeed(StaysUp, staysUp)),
+      Layer.provide(Layer.succeed(StaysUp, true)),
       Layer.provide(LiveHub.layer),
     ),
   );
@@ -128,7 +128,7 @@ describe('agentRoutes', () => {
     });
   });
 
-  it('keeps a conversation with a program that wants one', async () => {
+  it('works for programs that start with a handshake, and keeps nothing for it', async () => {
     const server = await createTestServer();
     const { tokens } = await agentOf(server, 'elif');
     const before = '2025-06-18';
@@ -158,21 +158,20 @@ describe('agentRoutes', () => {
         params: { name: 'get_market', arguments: { market: 'homes' } },
       },
       {
-        'mcp-session-id': begun.headers['mcp-session-id'],
+        // A program that was here before still sends the one it had.
+        'mcp-session-id': 'from-another-time',
         'mcp-protocol-version': before,
       },
     );
+    const told = await say({ id: undefined, method: 'notifications/x' });
 
+    expect(begun.json().result).toMatchObject({
+      protocolVersion: before,
+      capabilities: { tools: {} },
+    });
+    expect(begun.headers).not.toHaveProperty('mcp-session-id');
+    expect(told.statusCode).toBe(202);
     const { result } = called.json();
     expect(result.structuredContent).toMatchObject({ market: 'homes' });
-  });
-
-  it('answers where the server is gone after every request', async () => {
-    const server = await createTestServer(false);
-    const agent = await agentOf(server, 'elif');
-
-    const { answer } = await agent.call('list_presets');
-
-    expect(answer.presets.length).toBeGreaterThan(0);
   });
 });

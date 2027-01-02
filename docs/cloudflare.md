@@ -92,7 +92,7 @@ The Node server does the same.
 
 - **Live updates.** `/api/events` answers 204, so a new bid or message shows with the next load.
 - **Anything by itself.** What the Node server does on a clock doesn't run: ending auctions, passing over a winner who doesn't pay, reminders, workflows that wait or have a schedule. A Cron Trigger could ask for it.
-- **Agents with an older protocol.** `/api/mcp` can't keep a conversation there, so it only speaks revision `2026-07-28` of the Model Context Protocol. The Node server speaks the ones before it too.
+- **Programs that say who they are at an address of their own.** ChatGPT shows its document to no Worker. So here every program introduces itself, which Claude and ChatGPT both do by themselves.
 - **Big pictures.** An upload is a record in D1, and a record is 2 MB at most.
 - **`?w=` on pictures.** Static assets send the whole file.
 - **Two writes at once to the same record.** The later one wins. What keeps two people from paying for the last one, or two staff from deciding the same dispute, only works inside one request.

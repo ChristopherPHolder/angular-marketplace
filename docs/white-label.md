@@ -76,6 +76,11 @@ claude mcp add --transport http marketplace https://marketplace.example/api/mcp
 
 In Claude Code, `/mcp` then opens our page `/connect`. Sign in, say yes, and tell the agent what you want: _Set up a market for old wooden boats with me._
 
+The apps of Claude and ChatGPT need an address on the internet, over https:
+
+- **Claude**: open the connectors directory, choose _Add_ and _Add custom connector_, and enter the address. It is then on your phone too.
+- **ChatGPT**: open [ChatGPT Plugins](https://chatgpt.com/plugins), choose the plus and _Add custom MCP server_, and enter the address. Your workspace may have to allow it.
+
 | Tool                           | What it does                                                                     |
 | ------------------------------ | -------------------------------------------------------------------------------- |
 | `list_markets`, `list_presets` | What there is, and what a new market can look like                               |

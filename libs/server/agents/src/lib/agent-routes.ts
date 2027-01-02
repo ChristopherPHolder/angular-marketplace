@@ -7,12 +7,7 @@ import {
   HttpServerRequest,
   HttpServerResponse,
 } from 'effect/http';
-import {
-  KB,
-  StaysUp,
-  refuseForgeries,
-  sayInJson,
-} from '@marketplace/server/http';
+import { KB, refuseForgeries, sayInJson } from '@marketplace/server/http';
 import { NewMarkets } from '@marketplace/server/publishing';
 import {
   CurrentVisitor,
@@ -25,6 +20,7 @@ import { AGENTS_ADDRESS } from './addresses';
 import { Authorization } from './authorization';
 import { authorizationRoutes } from './authorization-routes';
 import { marketToolHandlers, marketTools } from './market-tools';
+import { forOlderPrograms } from './older-revisions';
 
 /** As much as the studio may save at once. */
 const MOST = ByteSize.bytes(512 * KB);
@@ -95,6 +91,7 @@ const InSomebodysName = HttpRouter.middleware<{ provides: CurrentVisitor }>()(
         return HttpServerResponse.isHttpServerResponse(visitor)
           ? visitor
           : yield* answer.pipe(
+              forOlderPrograms(about),
               Effect.provideService(CurrentVisitor, visitor),
               Effect.updateService(
                 HttpServerRequest.HttpServerRequest,
@@ -124,6 +121,10 @@ const about = {
   version: '1.0.0',
   description: 'Runs this marketplace: its markets, and everything in them',
   instructions: INSTRUCTIONS,
+} as const;
+
+const server = {
+  ...about,
   path: AGENTS_ADDRESS,
   registrations: Layer.mergeAll(
     McpServer.toolkit(marketTools),
@@ -133,29 +134,13 @@ const about = {
 
 /**
  * `/api/mcp`: whatever the app does, for an agent that speaks the Model Context
- * Protocol. A server that is gone after each request can't keep
- * a conversation, so there only the revision of the protocol without one
- * works.
+ * Protocol. Nothing is kept between two requests, so it works the same on a
+ * server that is gone in between.
  */
-const tools = Layer.unwrap(
-  Effect.map(StaysUp, (staysUp) =>
-    staysUp
-      ? McpServer.layerHttp({
-          ...about,
-          protocols: [
-            McpProtocol.v2026_07_28,
-            McpProtocol.v2025_11_25,
-            McpProtocol.v2025_06_18,
-            McpProtocol.v2025_03_26,
-            McpProtocol.v2024_11_05,
-          ],
-        })
-      : McpServer.layerHttpRequestScoped({
-          ...about,
-          protocols: [McpProtocol.v2026_07_28],
-        }),
-  ),
-).pipe(
+const tools = McpServer.layerHttpRequestScoped({
+  ...server,
+  protocols: [McpProtocol.v2026_07_28],
+}).pipe(
   Layer.provide(InSomebodysName),
   Layer.provide([marketToolHandlers, actionToolHandlers]),
   Layer.provide(NewMarkets.layer),
