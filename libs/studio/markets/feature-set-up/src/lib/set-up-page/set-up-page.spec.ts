@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { screen, within } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { AgentTool, AgentTools } from '@marketplace/core/actions/data-access';
-import { ApiClientFake } from '@marketplace/core/api/testing';
+import { LiveChanges } from '@marketplace/core/realtime/util';
 import { StudioDraft } from '@marketplace/studio/markets/data-access';
 import {
   StudioBackendFake,
@@ -67,20 +67,22 @@ describe(SetUpPage, () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
   });
 
-  it('gives an agent what it needs to set the market up instead', async () => {
-    await open();
-    TestBed.inject(ApiClientFake).onPost('session/devices/agents', {
-      key: 'a-key-nobody-knows',
-      until: '2026-03-16T12:00:00Z',
-    });
+  it('follows what an agent changes, but not under the hands of somebody', async () => {
+    const { backend, draft } = await open();
+    const changes = TestBed.inject(LiveChanges);
+    backend.saveElsewhere({ name: 'Two Feet' });
 
-    await userEvent.click(
-      await screen.findByRole('button', { name: 'Make a key for an agent' }),
-    );
+    changes.tell({ kind: 'market', id: 'sneakers' });
 
-    const settings = await screen.findByText(/"mcpServers"/);
-    expect(settings.textContent).toContain('/api/mcp');
-    expect(settings.textContent).toContain('Bearer a-key-nobody-knows');
+    await expect.poll(() => draft.changes()).toEqual({ name: 'Two Feet' });
+
+    draft.edit({ name: 'Three Feet' });
+    backend.saveElsewhere({ name: 'Four Feet' });
+    changes.tell({ kind: 'market', id: 'sneakers' });
+    await new Promise((resolve) => setTimeout(resolve, 200));
+
+    expect(draft.waiting()).toEqual(['name']);
+    expect(draft.changes()).toEqual({ name: 'Three Feet' });
   });
 
   it('shows what an agent in the browser tries, and saves it when asked', async () => {

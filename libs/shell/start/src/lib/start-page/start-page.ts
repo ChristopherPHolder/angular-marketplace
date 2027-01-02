@@ -1,5 +1,6 @@
 import { Component, computed, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AgentAccess } from '@marketplace/core/actions/ui';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Seo } from '@marketplace/core/seo/data-access';
@@ -13,6 +14,7 @@ import { DemoPeople } from '../demo-people/demo-people';
 @Component({
   selector: 'mkt-start-page',
   imports: [
+    AgentAccess,
     DemoPeople,
     ErrorMessage,
     Icon,

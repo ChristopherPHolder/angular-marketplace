@@ -5,6 +5,7 @@ import {
   letIn,
   startConnecting,
 } from '@marketplace/server/http/testing';
+import { LiveHub } from '@marketplace/server/live';
 import { Name, createSignInServer } from '@marketplace/server/testing';
 // Where somebody sees who works for them, and ends it.
 import { sessionRoutes } from '@marketplace/server/sign-in';
@@ -16,7 +17,9 @@ const CONNECTIONS = '/api/connections';
 
 const createTestServer = (sessions?: SessionLimits) =>
   createSignInServer(
-    Layer.mergeAll(agentRoutes, sessionRoutes),
+    Layer.mergeAll(agentRoutes, sessionRoutes).pipe(
+      Layer.provide(LiveHub.layer),
+    ),
     undefined,
     sessions,
   );
@@ -41,6 +44,7 @@ describe('authorizationRoutes', () => {
     expect(look.json()).toEqual({
       name: 'Helper',
       returnsTo: '127.0.0.1:33418',
+      worksForDemoPeople: false,
     });
     const { goTo } = (
       await elif.post(CONNECTIONS, { asking, isAllowed: true })

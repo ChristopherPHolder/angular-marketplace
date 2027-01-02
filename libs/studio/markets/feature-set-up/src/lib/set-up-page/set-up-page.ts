@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { AgentAccess } from '@marketplace/core/actions/ui';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Attempt } from '@marketplace/core/errors/util';
 import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
@@ -17,7 +18,6 @@ import {
   setUpSteps,
 } from '@marketplace/studio/markets/data-access';
 import { PagePreview } from '@marketplace/studio/markets/ui';
-import { AgentAccess } from '../agent-access/agent-access';
 
 /** Says what the server refused for, such as a color nobody can read. */
 const whyNot = (error: unknown) =>

@@ -1,0 +1,46 @@
+<h2>{{ heading() | text }}</h2>
+<p>{{ intro() | text }}</p>
+<blockquote>
+  <p>{{ example() }}</p>
+  <ds-copy-button
+    [text]="example()"
+    [label]="'Copy' | text"
+    [copiedLabel]="'Copied' | text"
+    [failedLabel]="'Copy it by hand' | text"
+  />
+</blockquote>
+<details>
+  <summary>{{ 'Connect your agent' | text }}</summary>
+  <p>
+    {{
+      'Give it this address, as a connector or an MCP server. It sends you to a page of ours, where you say yes.'
+        | text
+    }}
+  </p>
+  <div class="line">
+    <code>{{ address }}</code>
+    <ds-copy-button
+      [text]="address"
+      [label]="'Copy the address' | text"
+      [copiedLabel]="'Copied' | text"
+      [failedLabel]="'Copy it by hand' | text"
+    />
+  </div>
+  <p>{{ 'Claude Code takes it like this:' | text }}</p>
+  <div class="line">
+    <code>{{ command }}</code>
+    <ds-copy-button
+      [text]="command"
+      [label]="'Copy the command' | text"
+      [copiedLabel]="'Copied' | text"
+      [failedLabel]="'Copy it by hand' | text"
+    />
+  </div>
+  <p>
+    {{
+      'An agent in your browser needs none of it. It finds what it can do on every page, once you are signed in.'
+        | text
+    }}
+  </p>
+</details>
+<ng-content />

@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { Layer } from 'effect';
+import { LiveHub } from '@marketplace/server/live';
 import { StaysUp } from '@marketplace/server/http';
 import { configurationRoutes } from '@marketplace/server/publishing';
 import { ask, letIn } from '@marketplace/server/http/testing';
@@ -23,6 +24,7 @@ const createTestServer = (staysUp = true) =>
   createMarketServer(
     Layer.mergeAll(agentRoutes, configurationRoutes).pipe(
       Layer.provide(Layer.succeed(StaysUp, staysUp)),
+      Layer.provide(LiveHub.layer),
     ),
   );
 

@@ -47,6 +47,13 @@ export const appRoutes: Routes = [
     loadComponent: () =>
       import('@marketplace/shell/start').then((m) => m.StartPage),
   },
+  {
+    // Agents send people here, whatever market they have in mind.
+    path: 'connect',
+    canActivate: [() => inject(MarketStore).use(mergeConfiguration()) ?? true],
+    loadComponent: () =>
+      import('@marketplace/shell/start').then((m) => m.ConnectPage),
+  },
   { path: NOT_FOUND_PATH, component: NotFoundPage },
   {
     path: ':market',

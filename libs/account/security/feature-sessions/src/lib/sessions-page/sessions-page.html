@@ -13,7 +13,10 @@
           <ds-list-item>
             <ds-icon slot="start" [name]="icons[device.kind]" [size]="28" />
             @if (device.kind === 'agent') {
-              {{ 'An agent with a key' | text }}
+              {{
+                '{name}, an agent that works for you'
+                  | text: { name: device.browser || ('Somebody' | text) }
+              }}
             } @else {
               {{
                 '{browser} on {system}'
@@ -45,12 +48,17 @@
                 [disabled]="signingOut.isBusy()"
                 [attr.aria-label]="
                   device.kind === 'agent'
-                    ? ('Take the key away' | text)
+                    ? ('End the access of {name}'
+                      | text: { name: device.browser })
                     : ('Sign out {device}' | text: { device: device.system })
                 "
                 (click)="signOut(device)"
               >
-                {{ 'Sign out' | text }}
+                {{
+                  device.kind === 'agent'
+                    ? ('End it' | text)
+                    : ('Sign out' | text)
+                }}
               </button>
             }
           </ds-list-item>

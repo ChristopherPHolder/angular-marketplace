@@ -1,4 +1,5 @@
 import {
+  DestroyRef,
   ResourceRef,
   Service,
   Signal,
@@ -13,6 +14,7 @@ import {
   ConfigurationLayer,
   MarketStore,
 } from '@marketplace/core/configuration/util';
+import { LiveChanges } from '@marketplace/core/realtime/util';
 
 /** What a list of markets shows. */
 export interface MarketSummary {
@@ -45,13 +47,6 @@ export interface NewMarket {
   readonly like: string;
 }
 
-/** What an agent needs to work in somebody's name. Nobody can see it a second time. */
-export interface AgentKey {
-  readonly key: string;
-  /** From then on it opens nothing. */
-  readonly until: string;
-}
-
 /** A page to try a change on. */
 export interface PreviewPage {
   readonly label: string;
@@ -65,6 +60,15 @@ export class MarketsStore {
   private readonly api = inject(ApiClient);
   private readonly market = inject(MarketStore);
   private readonly read = signal(0);
+
+  constructor() {
+    // Such as one that an agent made or opened.
+    const stop = inject(LiveChanges).listen(
+      ({ kind }) => kind === 'market',
+      () => this.refresh(),
+    );
+    inject(DestroyRef).onDestroy(stop);
+  }
 
   /** Call it where `inject()` works. */
   markets(): ResourceRef<readonly MarketSummary[] | undefined> {
@@ -135,14 +139,6 @@ export class MarketsStore {
     const created = await this.api.post<MarketSummary>('markets', market);
     this.refresh();
     return created;
-  }
-
-  /**
-   * A key for an agent that sets up markets in the name of whoever is signed
-   * in. It is one of their devices until it ends, or until they end it.
-   */
-  makeAgentKey(): Promise<AgentKey> {
-    return this.api.post('session/devices/agents');
   }
 
   /** Lists that are open load again. */

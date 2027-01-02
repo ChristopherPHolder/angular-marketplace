@@ -106,6 +106,8 @@ const ConnectionsApi = HttpApi.make('connections').add(
         success: Schema.Struct({
           name: Schema.String,
           returnsTo: Schema.String,
+          /** Whether it may work for somebody from the demo. */
+          worksForDemoPeople: Schema.Boolean,
         }),
         error: refusals,
       }),
@@ -140,7 +142,12 @@ const handlers = HttpApiBuilder.group(
       });
     });
     return all
-      .handle('look', ({ payload }) => whoAsks(payload.asking))
+      .handle('look', ({ payload }) =>
+        Effect.map(whoAsks(payload.asking), (program) => ({
+          ...program,
+          worksForDemoPeople: sessions.agentsForShared,
+        })),
+      )
       .handle(
         'answer',
         Effect.fnUntraced(function* ({ payload }) {

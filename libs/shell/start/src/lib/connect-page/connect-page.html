@@ -1,0 +1,88 @@
+<main>
+  @if (isBroken()) {
+    <h1>{{ 'This can’t go on' | text }}</h1>
+    <p>{{ 'This question is too old. Connect again in your agent.' | text }}</p>
+    <a dsButton variant="secondary" routerLink="/">{{
+      'To the markets' | text
+    }}</a>
+  } @else if (program.hasValue()) {
+    @let agent = program.value();
+    <h1>
+      {{
+        '{name} wants to work for you'
+          | text: { name: agent.name || ('An agent' | text) }
+      }}
+    </h1>
+    @if (user(); as person) {
+      <p>
+        {{
+          'It could do whatever you can do here, {person}: read your numbers and messages, change your markets, and answer people in your name.'
+            | text: { person: person.name }
+        }}
+      </p>
+      <ul>
+        <li>
+          {{ 'After seven days it has to ask you again.' | text }}
+        </li>
+        <li>
+          {{
+            'You find it where you are signed in, and can take the access away there.'
+              | text
+          }}
+        </li>
+        <li>
+          {{
+            'Our answer goes to {address}. Only go on if you started this yourself.'
+              | text: { address: agent.returnsTo }
+          }}
+        </li>
+      </ul>
+      @if (deciding.problem(); as problem) {
+        <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      }
+      <div class="buttons">
+        <button
+          dsButton
+          type="button"
+          [loading]="deciding.isBusy()"
+          (click)="decide(true)"
+        >
+          {{ 'Let it in' | text }}
+        </button>
+        <button
+          dsButton
+          variant="secondary"
+          type="button"
+          [disabled]="deciding.isBusy()"
+          (click)="decide(false)"
+        >
+          {{ 'No' | text }}
+        </button>
+      </div>
+    } @else {
+      <p>
+        {{
+          'Sign in first. It gets your permissions, and nothing more.' | text
+        }}
+      </p>
+      @if (market(); as market) {
+        <a
+          dsButton
+          [routerLink]="['/', market, 'account', 'access']"
+          [queryParams]="{ returnTo: again }"
+          >{{ 'Sign in' | text }}</a
+        >
+      }
+      @if (agent.worksForDemoPeople) {
+        <mkt-demo-people />
+      }
+    }
+  } @else if (program.error()) {
+    <core-error-message
+      message="We couldn’t find out who asks"
+      (retry)="program.reload()"
+    />
+  } @else {
+    <ds-skeleton shape="block" height="320px" />
+  }
+</main>

@@ -19,6 +19,7 @@ type Register = (tool: object, options: { signal: AbortSignal }) => unknown;
 
 /** Where browsers have it. Both are drafts, and they don't agree on the names. */
 interface WithAgents {
+  readonly parent: unknown;
   /** https://webmachinelearning.github.io/webmcp/ */
   readonly toolManager?: { readonly registerTool: Register };
   readonly document: {
@@ -75,6 +76,19 @@ export class AgentTools {
     string,
     { users: number; readonly ends: AbortController }
   >();
+
+  /**
+   * Whether anybody in this browser would use a tool. A page inside of another
+   * one, such as a preview, leaves that to the page around it.
+   */
+  get canOffer(): boolean {
+    const { window } = this;
+    return Boolean(
+      window &&
+        (window.toolManager ?? window.document.modelContext) &&
+        window.parent === window,
+    );
+  }
 
   /** Two parts of a page can offer the same one. It goes with the last of them. */
   offer(tool: AgentTool): () => void {

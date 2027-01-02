@@ -4,6 +4,10 @@ main {
   padding: clamp(32px, 8vw, 96px) clamp(16px, 4vw, 48px);
 }
 
+core-agent-access {
+  margin-block-end: clamp(32px, 6vw, 64px);
+}
+
 header {
   max-inline-size: 60ch;
   margin-block-end: clamp(32px, 6vw, 64px);

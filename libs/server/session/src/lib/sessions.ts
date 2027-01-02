@@ -84,6 +84,8 @@ export class Sessions extends Context.Service<
       name: string,
       lasts: Duration.Input,
     ) => Effect.Effect<OpenSession, Forbidden>;
+    /** Whether programs may work for an account that several people share. */
+    readonly agentsForShared: boolean;
     /**
      * Who a program works for. Whoever asks has to know that it is this one:
      * the id is no secret.
@@ -271,6 +273,7 @@ export class Sessions extends Context.Service<
           find: (token) =>
             token ? used(hashOf(token), false) : Effect.undefined,
           openForAgent,
+          agentsForShared,
           findForAgent: (id) => used(id, true),
           confirm,
           ofTheSamePerson,

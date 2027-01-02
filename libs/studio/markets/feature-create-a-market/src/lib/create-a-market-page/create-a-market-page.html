@@ -4,6 +4,15 @@
       heading="Create a market"
       intro="Say what it is and what it starts from. Then you decide the rest step by step, and nobody sees it until you open it."
     />
+    <core-agent-access
+      heading="Talk it through with your agent"
+      intro="Say what you want to sell and who buys it. Your agent makes the market, asks what it has to know, and shows you every step."
+      [example]="
+        'Set up a market for old wooden boats with me. Show me how it looks before anybody else sees it.'
+          | text
+      "
+    />
+    <h2>{{ 'Or decide it here yourself' | text }}</h2>
     @if (schema(); as schema) {
       <core-schema-form
         [schema]="schema"
