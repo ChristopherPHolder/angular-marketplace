@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "angular-marketplace",
+  "description": "What helps an agent work in this marketplace.",
+  "owner": {
+    "name": "Push-Based"
+  },
+  "plugins": [
+    {
+      "name": "marketplace",
+      "source": "./plugins/marketplace",
+      "description": "Makes questions and small games for a child in this marketplace, out of a photo or an idea.",
+      "version": "1.0.0"
+    }
+  ]
+}

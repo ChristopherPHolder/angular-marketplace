@@ -68,18 +68,7 @@ The steps are a list in [`set-up-steps.ts`](../libs/studio/markets/data-access/s
 
 #### Let an agent do it
 
-Any agent that speaks the [Model Context Protocol](https://modelcontextprotocol.io) can make the same decisions with you, and do everything else you could do in the app. It needs nothing but the address:
-
-```sh
-claude mcp add --transport http marketplace https://marketplace.example/api/mcp
-```
-
-In Claude Code, `/mcp` then opens our page `/connect`. Sign in, say yes, and tell the agent what you want: _Set up a market for old wooden boats with me._
-
-The apps of Claude and ChatGPT need an address on the internet, over https:
-
-- **Claude**: open the connectors directory, choose _Add_ and _Add custom connector_, and enter the address. It is then on your phone too.
-- **ChatGPT**: open [ChatGPT Plugins](https://chatgpt.com/plugins), choose the plus and _Add custom MCP server_, and enter the address. Your workspace may have to allow it.
+Any agent that speaks the [Model Context Protocol](https://modelcontextprotocol.io) can make the same decisions with you, and do everything else you could do in the app. [Connect your agent](agents.md) says how, for Claude, ChatGPT, Claude Code and Codex, and on your own computer. Then tell it what you want: _Set up a market for old wooden boats with me._
 
 | Tool                           | What it does                                                                     |
 | ------------------------------ | -------------------------------------------------------------------------------- |

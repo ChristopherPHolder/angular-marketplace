@@ -53,6 +53,7 @@ docs/                 How it is structured, and why
 - [Components](docs/components.md): every widget design and block
 - [The core](docs/core.md): how configuration, widgets, the catalog and notifications work
 - [White label](docs/white-label.md): what a client can change, switchable features and pluggable data sources
+- [Connect your agent](docs/agents.md): Claude, ChatGPT, Claude Code and Codex, on the internet and on your own computer
 - [Personalisation](docs/personalisation.md): what a group of users or one person can have their own way
 - [Sign-in and permissions](docs/access.md): who can see and do what, and where it is checked
 - [Builds](docs/builds.md): how the app is built and rendered
