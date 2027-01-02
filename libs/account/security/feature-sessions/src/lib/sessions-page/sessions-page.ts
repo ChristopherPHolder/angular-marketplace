@@ -20,6 +20,7 @@ const ICONS: Readonly<Record<Device['kind'], IconName>> = {
   phone: 'smartphone',
   tablet: 'tablet',
   computer: 'laptop',
+  agent: 'robot',
 };
 
 /** Where somebody is signed in, and a way to end it from here. */

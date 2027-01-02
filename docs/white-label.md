@@ -42,6 +42,59 @@ flowchart LR
 
 A new client starts from a blueprint and changes only what is different. Changes are drafted, previewed, published as a version, and can be rolled back.
 
+### A new market
+
+Somebody who runs markets makes one on the start page or in the studio, under _Markets_: a name, an address, a language, the money it counts in, a preset to look like and a market to do business like.
+
+It is there at once, and **closed**: the list of markets leaves it out, and its pages and its data answer "not found" to everybody who doesn't run markets. So it can be wrong for as long as it takes.
+
+Then the studio leads through it, one decision after the other. Each step is a page the studio has anyway, with the market next to it as visitors will see it:
+
+| Step                     | Where                  |
+| ------------------------ | ---------------------- |
+| Name, language and money | `studio/markets`       |
+| How it feels             | `studio/presets`       |
+| Colors and letters       | `studio/themes`        |
+| What it sells            | `studio/catalog`       |
+| How it sells             | `studio/selling-rules` |
+| What it can do           | `studio/modules`       |
+| The menu                 | `studio/navigation`    |
+| Its pages                | `studio/layouts`       |
+| Its words                | `studio/texts`         |
+
+`studio/markets/set-up` shows all of them, which ones differ from what the market started as, and the whole market in a frame. _Open the market_ publishes everything that was set up and lets everybody in. What nobody could read, such as grey on grey, keeps it closed. An open market doesn't close again: from then on changes are drafts, as in every other market.
+
+The steps are a list in [`set-up-steps.ts`](../libs/studio/markets/data-access/src/lib/set-up-steps.ts). A page of the studio that edits the draft shows where it is on the way by itself.
+
+#### Let an agent do it
+
+An agent that speaks the [Model Context Protocol](https://modelcontextprotocol.io) can make the same decisions with you. On `studio/markets/set-up`, _Make a key for an agent_ shows its settings once:
+
+```json
+{
+  "mcpServers": {
+    "marketplace": {
+      "type": "http",
+      "url": "https://marketplace.example/api/mcp",
+      "headers": { "Authorization": "Bearer <key>" }
+    }
+  }
+}
+```
+
+| Tool                           | What it does                                                                     |
+| ------------------------------ | -------------------------------------------------------------------------------- |
+| `list_markets`, `list_presets` | What there is, and what a new market can look like                               |
+| `create_market`                | Starts one, closed                                                               |
+| `get_market`                   | How far it is, what is wrong with it, any of its sections, and where to see it   |
+| `describe_section`             | What a section may hold, as JSON Schema                                          |
+| `change_market`                | Changes sections of the draft                                                    |
+| `publish_market`               | Publishes the draft and opens a closed market. Agents are told to ask you before |
+
+Every answer has the `page` where you see the draft. The key works for seven days, with your permissions and nothing more. Take it away under _Account → Where you are signed in_. [Decision 36](decisions/0036-agents-set-up-markets.md) says why it works like this.
+
+**An agent in your browser** needs no key. In a browser with [WebMCP](https://webmachinelearning.github.io/webmcp/), the studio offers it four tools: `read_market`, `try_changes`, `save_changes` and `show_step`. It tries a change in your window, so you see it in the preview and can take it back, and nothing is saved before you or it say so. Publishing and opening are yours alone there. WebMCP is a draft: Chrome has it in an origin trial, or behind `chrome://flags/#enable-webmcp-testing`.
+
 ### The look of one market
 
 Colors and fonts are in `theme`. What people recognize a market by is in `identity`:

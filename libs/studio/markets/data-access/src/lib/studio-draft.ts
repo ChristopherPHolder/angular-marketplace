@@ -50,6 +50,7 @@ interface SavedDraft {
   readonly changedAt?: string;
   readonly by?: string;
   readonly problems: readonly DraftProblem[];
+  readonly isOpen: boolean;
 }
 
 /**
@@ -84,8 +85,10 @@ export class StudioDraft {
   private readonly versionsRead = signal(0);
 
   readonly error = this.loading.error;
-  /** What people see now. */
-  readonly published = computed(() => this.draft()?.published);
+  /** What people see now. Another one only when that changed, not with every save. */
+  readonly published = computed(() => this.draft()?.published, {
+    equal: isSame,
+  });
   /** With everything that is saved or being edited. Missing while it loads. */
   readonly configuration = computed((): MarketConfiguration | undefined => {
     const draft = this.draft();
@@ -105,6 +108,12 @@ export class StudioDraft {
 
   /** What was planned, exactly as the draft was then. */
   readonly plan = computed(() => this.draft()?.plan);
+  /**
+   * Whether anybody but the people who run markets sees it. A new one waits
+   * until somebody opens it. Unknown counts as open, so nothing promises a
+   * privacy that isn't there.
+   */
+  readonly isOpen = computed(() => this.draft()?.isOpen ?? true);
 
   reload(): void {
     this.loading.reload();
@@ -124,6 +133,31 @@ export class StudioDraft {
         (name, value) => !isSame(value, saved[name]),
       ),
     );
+  }
+
+  /**
+   * Whether these are sections as they have to be, and what they would keep
+   * from being published. For changes that no field of ours made. Rejects with
+   * what is wrong with them.
+   */
+  check(changes: Changes): Promise<{
+    /** Without what isn't a section. */
+    readonly changes: Changes;
+    readonly problems: readonly DraftProblem[];
+  }> {
+    return this.api.post(this.path('draft/check'), { changes });
+  }
+
+  /**
+   * What a preview shows beside an editor of these sections. In an open market
+   * only they differ from what people see. One that nobody has seen yet shows
+   * every decision so far, as it will open.
+   */
+  toPreview(...sections: readonly SectionName[]): Changes {
+    const changes = this.changes();
+    return this.isOpen()
+      ? only(changes, (name) => sections.includes(name))
+      : changes;
   }
 
   isEdited(...sections: readonly SectionName[]): boolean {
@@ -178,6 +212,19 @@ export class StudioDraft {
     this.versionsRead.update((times) => times + 1);
     await this.startAfresh();
     return version;
+  }
+
+  /**
+   * Lets everybody in, with everything that was set up: what is being edited
+   * is saved first, and nothing stays a draft.
+   */
+  async open(): Promise<void> {
+    await this.save(...this.unsaved());
+    const draft = await this.api.post<SavedDraft>(this.path('opening'), {
+      revision: this.draft()?.revision,
+    });
+    this.versionsRead.update((times) => times + 1);
+    this.loading.set(draft);
   }
 
   /**

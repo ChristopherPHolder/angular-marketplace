@@ -21,6 +21,7 @@ export class StudioBackendFake {
   private changes: Changes = {};
   private plan?: PublishingPlan;
   private problems: readonly DraftProblem[] = [];
+  private open = true;
   private kept: { version: Version; configuration: MarketConfiguration }[] = [];
 
   /** What people see now. */
@@ -48,6 +49,11 @@ export class StudioBackendFake {
     this.api
       .onGet(`${at}/draft`, () => this.draft())
       .onPost(`${at}/draft`, (request) => this.save(request))
+      .onPost(`${at}/draft/check`, ({ body }) => {
+        const { changes } = body as { changes: Changes };
+        if (changes.name === '') throw new ApiError(400, 'A name is missing');
+        return { changes, problems: this.problems };
+      })
       .onGet(`${at}/versions`, () => this.kept.map(({ version }) => version))
       .onPost(`${at}/versions`, (request) => this.publish(request))
       .onPut(`${at}/plan`, ({ body }) => {
@@ -58,8 +64,23 @@ export class StudioBackendFake {
       })
       .onDelete(`${at}/plan`, () => {
         this.plan = undefined;
+      })
+      .onPost(`${at}/opening`, (request) => {
+        if (Object.keys(this.changes).length) this.publish(request);
+        this.open = true;
+        return this.draft();
       });
     this.listen(1);
+  }
+
+  /** Whether anybody but the people who run markets sees it. */
+  get isOpen(): boolean {
+    return this.open;
+  }
+
+  /** Somebody made it a moment ago, and is still setting it up. */
+  close(): void {
+    this.open = false;
   }
 
   /** What becomes visible later. */
@@ -86,6 +107,7 @@ export class StudioBackendFake {
       changedAt: this.revision > 1 ? '2026-03-08T10:00:00Z' : undefined,
       by: this.revision > 1 ? 'Ada Field' : undefined,
       problems: this.problems,
+      isOpen: this.open,
     };
   }
 

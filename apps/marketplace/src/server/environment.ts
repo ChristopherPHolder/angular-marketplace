@@ -136,6 +136,8 @@ export const environment = Config.all({
       Config.map(aboveZero('SESSION_IDLE_MINUTES'), Duration.minutes),
       undefined,
     ),
+    /** Agents may work for the demo people too. Anybody is one of them. */
+    agentsForShared: Config.withDefault(flag('DEMO_AGENTS'), false),
   }),
   trustProxy: Config.withDefault(trustProxy, false),
   /** Where a page asks for its data while the server draws it. */

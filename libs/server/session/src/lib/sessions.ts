@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { Clock, Context, Duration, Effect, Layer, Scope } from 'effect';
+import { Forbidden } from '@marketplace/server/http';
 import { KeptData } from '@marketplace/server/storage';
 import { Device, readDevice } from './device';
 import { Person } from './person';
@@ -20,6 +21,11 @@ export interface OpenSession {
   readonly lastSeenAt: number;
   /** Until then, sensitive changes don't ask for the password again. */
   readonly confirmedUntil: number;
+  /**
+   * A program holds it as a key, which somebody made on this device. No
+   * browser gets in with it.
+   */
+  readonly madeOn?: string;
 }
 
 /**
@@ -34,6 +40,11 @@ export interface SessionLimits {
   readonly length?: Duration.Input;
   /** How long one may lie unused. */
   readonly idle?: Duration.Input;
+  /**
+   * Programs may work for an account that several people share as well. Online,
+   * that would be a key to every market for anybody who tries the demo.
+   */
+  readonly agentsForShared?: boolean;
 }
 
 export const SESSION_LENGTH = Duration.hours(12);
@@ -63,6 +74,25 @@ export class Sessions extends Context.Service<
     readonly find: (
       token: string | undefined,
     ) => Effect.Effect<OpenSession | undefined>;
+    /**
+     * A key for a program that works in the name of whoever is signed in. It
+     * ends like any other place they are signed in.
+     */
+    readonly openForAgent: (
+      by: OpenSession,
+      lasts: Duration.Input,
+    ) => Effect.Effect<
+      {
+        readonly session: OpenSession;
+        /** What the program holds. */
+        readonly key: string;
+      },
+      Forbidden
+    >;
+    /** Who a program works for. A token of a browser is no key. */
+    readonly findForAgent: (
+      key: string | undefined,
+    ) => Effect.Effect<OpenSession | undefined>;
     /** They said a moment ago that it's still them. */
     readonly confirm: (
       session: OpenSession,
@@ -91,6 +121,7 @@ export class Sessions extends Context.Service<
   static readonly layer = ({
     length: lasts = SESSION_LENGTH,
     idle: idles = Duration.infinity,
+    agentsForShared = false,
   }: SessionLimits = {}) =>
     Layer.effect(
       Sessions,
@@ -132,26 +163,19 @@ export class Sessions extends Context.Service<
           forgetOld(now);
         });
 
-        const open = Effect.fn('Sessions.open')(function* (
-          person: Person,
-          signedInAt: string | undefined,
-          userAgent?: string,
-          stay?: Stay,
-        ) {
-          const now = yield* Clock.currentTimeMillis;
-          forgetOld(now);
+        const begin = (
+          about: Pick<OpenSession, 'person' | 'signedInAt' | 'until'> &
+            Pick<SavedSession, 'stay' | 'madeOn'>,
+          device: Device,
+          now: number,
+        ) => {
           const token = randomBytes(32).toString('base64url');
           const session = keep(
             {
               id: hashOf(token),
-              person,
-              signedInAt,
-              until:
-                now +
-                (typeof stay === 'number' ? stay : Duration.toMillis(length)),
-              ...(stay && { stay }),
+              ...about,
               device: {
-                ...readDevice(userAgent),
+                ...device,
                 id: randomBytes(9).toString('base64url'),
                 openedAt: now,
               },
@@ -161,12 +185,54 @@ export class Sessions extends Context.Service<
             now,
           );
           return { session, token };
+        };
+
+        const open = Effect.fn('Sessions.open')(function* (
+          person: Person,
+          signedInAt: string | undefined,
+          userAgent?: string,
+          stay?: Stay,
+        ) {
+          const now = yield* Clock.currentTimeMillis;
+          forgetOld(now);
+          const until =
+            now + (typeof stay === 'number' ? stay : Duration.toMillis(length));
+          return begin(
+            { person, signedInAt, until, ...(stay && { stay }) },
+            readDevice(userAgent),
+            now,
+          );
         });
 
-        const find = Effect.fnUntraced(function* (token: string | undefined) {
+        const openForAgent = Effect.fn('Sessions.openForAgent')(function* (
+          { person, signedInAt, device }: OpenSession,
+          lasts: Duration.Input,
+        ) {
+          if (person.isShared && !agentsForShared) {
+            return yield* new Forbidden({
+              message: 'Agents can’t work for an account that people share',
+            });
+          }
+          const now = yield* Clock.currentTimeMillis;
+          forgetOld(now);
+          const until =
+            now + Duration.toMillis(Duration.fromInputUnsafe(lasts));
+          const { session, token } = begin(
+            { person, signedInAt, until, madeOn: device.id },
+            AGENT,
+            now,
+          );
+          return { session, key: token };
+        });
+
+        const used = Effect.fnUntraced(function* (
+          token: string | undefined,
+          byAgent: boolean,
+        ) {
           const session = token ? sessions.get(hashOf(token)) : undefined;
           const now = yield* Clock.currentTimeMillis;
           if (!session || isOver(session, now)) return undefined;
+          if (Boolean(session.madeOn) !== byAgent) return undefined;
           return keep({ ...session, lastSeenAt: now }, now);
         });
 
@@ -185,12 +251,15 @@ export class Sessions extends Context.Service<
           function* (session: OpenSession) {
             forgetOld(yield* Clock.currentTimeMillis);
             const { person, signedInAt } = session;
-            // The others are somebody else who tries the same account.
-            if (person.isShared) return [session];
+            const { id } = session.device;
             return [...sessions.values()]
               .filter(
                 (one) =>
-                  one.person.id === person.id && one.signedInAt === signedInAt,
+                  one.person.id === person.id &&
+                  one.signedInAt === signedInAt &&
+                  // The others are somebody else who tries the same account.
+                  (!person.isShared ||
+                    [one.device.id, one.madeOn].includes(id)),
               )
               .sort((one, other) => other.lastSeenAt - one.lastSeenAt);
           },
@@ -199,7 +268,9 @@ export class Sessions extends Context.Service<
         return Sessions.of({
           length,
           open,
-          find,
+          find: (token) => used(token, false),
+          openForAgent,
+          findForAgent: (key) => used(key, true),
           confirm,
           ofTheSamePerson,
           whereWorkingFor: (personId, sellerId, market) =>
@@ -224,6 +295,9 @@ export class Sessions extends Context.Service<
       }),
     );
 }
+
+/** A key has no browser to tell about. */
+const AGENT: Device = { browser: '', system: '', kind: 'agent' };
 
 const hashOf = (token: string) =>
   createHash('sha256').update(token).digest('base64url');

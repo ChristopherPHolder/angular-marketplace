@@ -1,6 +1,8 @@
 import { computed, inject } from '@angular/core';
 import { Attempt } from '@marketplace/core/errors/util';
 import { Permissions } from '@marketplace/core/permissions/util';
+import { letAgentsHelp } from './agent-tools';
+import { setUpPlace } from './set-up-steps';
 import { SectionName, StudioDraft } from './studio-draft';
 
 /**
@@ -20,6 +22,7 @@ export function editSections(
   const draft = inject(StudioDraft);
   const permissions = inject(Permissions);
   const saving = new Attempt();
+  letAgentsHelp();
   return {
     isLoaded: computed(() => draft.configuration() !== undefined),
     error: draft.error,
@@ -38,5 +41,7 @@ export function editSections(
     /** Everything that isn't saved. */
     discard: () => draft.undo(...sections),
     reload: () => draft.reload(),
+    /** Where this page is on the way to a market that can open, until it is. */
+    setUp: setUpPlace(),
   };
 }

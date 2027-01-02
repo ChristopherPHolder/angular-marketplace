@@ -33,7 +33,8 @@
       "executor": "nx:run-commands",
       "options": {
         "command": "vite",
-        "cwd": "apps/marketplace"
+        "cwd": "apps/marketplace",
+        "env": { "DEMO_AGENTS": "true" }
       }
     },
     "test": {

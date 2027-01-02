@@ -12,3 +12,8 @@ li a {
   color: inherit;
   text-decoration: none;
 }
+
+h2 {
+  margin-block: calc(var(--space) * 6) calc(var(--space) * 3);
+  font-size: 1.125rem;
+}

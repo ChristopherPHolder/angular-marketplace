@@ -95,3 +95,10 @@ li {
 .empty {
   color: var(--color-text-muted);
 }
+
+/* Not a market yet, so it wears no look of its own. */
+.own a {
+  border-style: dashed;
+  border-width: 2px;
+  background: transparent;
+}

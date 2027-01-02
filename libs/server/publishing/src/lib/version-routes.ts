@@ -20,25 +20,30 @@ import {
 import {
   CurrentMarket,
   InMarket,
-  OpenMarket,
   inMarket,
 } from '@marketplace/server/open-market';
 import {
   Access,
   FromVisitor,
-  allowedTo,
   onlyWith,
   signedIn,
 } from '@marketplace/server/session';
 import {
   Draft as MarketDraft,
-  SectionName,
   changesSchema,
-  permissionToChange,
 } from '@marketplace/server/versions';
+import {
+  changeDraft,
+  checkChanges,
+  draftOf,
+  openUp,
+  publishDraft,
+  writeDown,
+} from './drafts';
 import { InStudio } from './in-studio';
 
 const toPublish = onlyWith('studio.publishing.manage');
+const toOpen = onlyWith('studio.markets.manage');
 
 const text = Schema.String;
 const revision = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1));
@@ -62,6 +67,7 @@ const Plan = Schema.Struct({
   sections: Schema.Array(text),
 });
 const Configuration = answerOf<MarketConfiguration>();
+const Problems = Schema.Array(Schema.Struct({ section: text, text }));
 const Draft = Schema.Struct({
   plan: maybe(Plan),
   revision: Schema.Int,
@@ -69,7 +75,9 @@ const Draft = Schema.Struct({
   changes: answerOf<MarketDraft['changes']>(),
   changedAt: maybe(text),
   by: maybe(text),
-  problems: Schema.Array(Schema.Struct({ section: text, text })),
+  problems: Problems,
+  /** Without it, only the people who run markets see any of this. */
+  isOpen: Schema.Boolean,
 });
 
 const VersionsApi = HttpApi.make('versions').add(
@@ -84,6 +92,15 @@ const VersionsApi = HttpApi.make('versions').add(
         params: inMarket,
         payload: Schema.Struct({ revision, changes: changesSchema }),
         success: Draft,
+        error: refusals,
+      }).annotate(BodyLimit, 512 * KB),
+      HttpApiEndpoint.post('check', '/draft/check', {
+        params: inMarket,
+        payload: Schema.Struct({ changes: Schema.Json }),
+        success: Schema.Struct({
+          changes: answerOf<MarketDraft['changes']>(),
+          problems: Problems,
+        }),
         error: refusals,
       }).annotate(BodyLimit, 512 * KB),
       HttpApiEndpoint.get('all', '/versions', {
@@ -120,6 +137,12 @@ const VersionsApi = HttpApi.make('versions').add(
         success: HttpApiSchema.NoContent,
         error: refusals,
       }).annotate(Access, toPublish),
+      HttpApiEndpoint.post('open', '/opening', {
+        params: inMarket,
+        payload: Schema.Struct({ revision }),
+        success: Draft,
+        error: refusals,
+      }).annotate(Access, toOpen),
     )
     .prefix('/api/markets/:market')
     .middleware(InStudio)
@@ -133,14 +156,11 @@ const handlers = HttpApiBuilder.group(VersionsApi, 'versions', (all) =>
     .handle(
       'save',
       Effect.fnUntraced(function* ({ payload: { revision, changes } }) {
-        const market = yield* CurrentMarket;
-        for (const section of Object.keys(changes)) {
-          yield* allowedTo(permissionToChange(section as SectionName));
-        }
-        const { user } = yield* signedIn;
-        yield* market.versions.save(revision, changes, user.name);
-        return yield* draftOf(market);
+        return yield* changeDraft(yield* CurrentMarket, revision, changes);
       }),
+    )
+    .handle('check', ({ payload: { changes } }) =>
+      Effect.flatMap(CurrentMarket, (market) => checkChanges(market, changes)),
     )
     .handle('all', () =>
       Effect.flatMap(CurrentMarket, ({ versions }) => versions.versions),
@@ -148,11 +168,7 @@ const handlers = HttpApiBuilder.group(VersionsApi, 'versions', (all) =>
     .handle(
       'publish',
       Effect.fnUntraced(function* ({ payload: { revision, note } }) {
-        const { versions } = yield* CurrentMarket;
-        const { user } = yield* signedIn;
-        const published = yield* versions.publish(revision, note, user.name);
-        yield* writeDown(`Published version ${published.number}`);
-        return published;
+        return yield* publishDraft(yield* CurrentMarket, revision, note);
       }),
     )
     .handle('one', ({ params }) =>
@@ -175,7 +191,7 @@ const handlers = HttpApiBuilder.group(VersionsApi, 'versions', (all) =>
         const { versions } = yield* CurrentMarket;
         const { user } = yield* signedIn;
         const planned = yield* versions.schedule(revision, at, note, user.name);
-        yield* writeDown(`Planned a version for ${planned.at}`);
+        yield* writeDownHere(`Planned a version for ${planned.at}`);
         return planned;
       }),
     )
@@ -184,28 +200,26 @@ const handlers = HttpApiBuilder.group(VersionsApi, 'versions', (all) =>
       Effect.fnUntraced(function* () {
         const { versions } = yield* CurrentMarket;
         yield* versions.cancelPlan;
-        yield* writeDown('Cancelled the planned version');
+        yield* writeDownHere('Cancelled the planned version');
+      }),
+    )
+    .handle(
+      'open',
+      Effect.fnUntraced(function* ({ payload: { revision } }) {
+        return yield* openUp(yield* CurrentMarket, revision);
       }),
     ),
 );
 
-/** `/draft` and `/versions` of one market: what the studio changes, and when others see it. */
+/**
+ * `/draft`, `/versions` and `/opening` of one market: what the studio changes,
+ * when others see it, and from when on anybody but its staff sees it at all.
+ */
 export const versionRoutes = HttpApiBuilder.layer(VersionsApi).pipe(
   Layer.provide(handlers),
   Layer.provide(InStudio.layer),
 );
 
-const draftOf = Effect.fnUntraced(function* ({ versions }: OpenMarket) {
-  return {
-    ...(yield* versions.draft),
-    plan: yield* versions.plan,
-    published: yield* versions.published,
-  };
-});
-
 /** For whoever looks up later who did it. */
-const writeDown = Effect.fnUntraced(function* (did: string) {
-  const { audit, configuration } = yield* CurrentMarket;
-  const { name } = yield* configuration;
-  yield* audit.add(yield* signedIn, did, name);
-});
+const writeDownHere = (did: string) =>
+  Effect.flatMap(CurrentMarket, (market) => writeDown(market, did));

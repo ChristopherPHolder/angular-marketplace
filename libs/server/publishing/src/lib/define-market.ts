@@ -9,20 +9,30 @@ const TAKEN = ['api', 'not-found'];
 
 /** What somebody in the studio says about a market they open. */
 export const NewMarket = Schema.Struct({
-  /** Its address. */
-  market: textUpTo(40).check(
-    Schema.isPattern(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-    Schema.makeFilter((address) => !TAKEN.includes(address), {
-      expected: 'an address nobody else needs',
-    }),
-  ),
+  market: textUpTo(40)
+    .annotate({
+      description:
+        'Its address, which never changes: small letters, digits and hyphens',
+    })
+    .check(
+      Schema.isPattern(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+      Schema.makeFilter((address) => !TAKEN.includes(address), {
+        expected: 'an address nobody else needs',
+      }),
+    ),
   name: schemaOf('name'),
-  description: textUpTo(200),
+  description: textUpTo(200).annotate({
+    description: 'What people read about it where the markets are listed',
+  }),
   language: schemaOf('language'),
   currency: schemaOf('currency'),
-  preset: textUpTo(60),
-  /** A market that is there already. */
-  like: textUpTo(40),
+  preset: textUpTo(60).annotate({
+    description: 'The look it starts from, by its name',
+  }),
+  like: textUpTo(40).annotate({
+    description:
+      'The address of a market that is there already. The new one does business like it: the same modules, things to sell, menu and colors',
+  }),
 });
 export type NewMarket = typeof NewMarket.Type;
 

@@ -37,3 +37,4 @@ One file per decision: why it came up, what we chose, what it costs and where th
 | [33](0033-effect.md)                            | The server is written with Effect                              | Accepted |
 | [34](0034-a-server-for-every-request.md)        | On Cloudflare, every request gets a server of its own          | Accepted |
 | [35](0035-pages-in-parts-when-asked.md)         | Pages are sent whole, and in parts where a market asks         | Accepted |
+| [36](0036-agents-set-up-markets.md)             | An agent sets up a market the way the studio does              | Accepted |

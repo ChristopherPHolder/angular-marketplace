@@ -3,7 +3,7 @@ import { Context, DateTime, Effect, Layer, Schedule } from 'effect';
 import { addDays, toDay } from '@marketplace/core/reporting/util';
 import { CameFrom } from '@marketplace/core/tracking/util';
 import { KeptData } from '@marketplace/server/storage';
-import type { Device } from '@marketplace/server/session';
+import type { Screen } from '@marketplace/server/session';
 
 /** What is counted because browsers tell us, and not because there is a record of it. */
 export type CountedMetric =
@@ -23,7 +23,7 @@ export interface Seen {
   readonly listing?: string;
   readonly widget?: string;
   readonly from: CameFrom;
-  readonly device: Device['kind'];
+  readonly device: Screen;
 }
 
 /** The same thing on the same day, all together. */

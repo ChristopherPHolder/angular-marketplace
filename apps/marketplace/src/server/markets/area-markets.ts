@@ -26,12 +26,13 @@ export const makeAreaMarket = Effect.gen(function* () {
   const checks = yield* ChangeChecks;
 
   return (market: OpenMarket): AreaMarket => {
-    const { name, configuration, audit, data } = market;
+    const { name, configuration, isOpen, audit, data } = market;
     const accounts = () =>
       data.service<OnServer<AuthenticationSource>>('authentication');
     return {
       name,
       configuration,
+      isOpen,
       audit,
       people: {
         find: Effect.fnUntraced(function* (personId) {

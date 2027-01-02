@@ -1,0 +1,102 @@
+<core-page-layout page="studio/markets/set-up"
+  ><ng-template coreSlot="main"
+    ><core-page-heading
+      heading="Set up"
+      intro="One decision after the other, each on a real page of the market. Nobody else sees it until you open it."
+    />
+    @if (draft.configuration(); as market) {
+      <div class="page">
+        <div class="decisions">
+          @if (hasOpened()) {
+            <ds-alert
+              tone="success"
+              [heading]="'{name} is open' | text: { name: market.name }"
+            >
+              <a coreMarketLink="">{{ 'Look at the market' | text }}</a>
+            </ds-alert>
+          } @else if (draft.isOpen()) {
+            <ds-alert>
+              {{
+                '{name} is open. What you change now waits as a draft until you publish it.'
+                  | text: { name: market.name }
+              }}
+              <a coreMarketLink="studio/publishing">{{
+                'Look and publish' | text
+              }}</a>
+            </ds-alert>
+          }
+          <ol>
+            @for (step of steps(); track step.path) {
+              <li>
+                <a [coreMarketLink]="step.path">{{ step.label | text }}</a>
+                <span>{{ step.about | text }}</span>
+                @if (step.isOwn) {
+                  <ds-badge size="small" tone="success">{{
+                    'Changed' | text
+                  }}</ds-badge>
+                } @else {
+                  <ds-badge size="small">{{ 'As it started' | text }}</ds-badge>
+                }
+              </li>
+            }
+          </ol>
+          @if (!draft.isOpen()) {
+            @if (steps()[0]; as first) {
+              <a dsButton variant="secondary" [coreMarketLink]="first.path">{{
+                'Go through them one by one' | text
+              }}</a>
+            }
+            <section>
+              <h2>{{ 'Open it' | text }}</h2>
+              @for (problem of draft.problems(); track problem.text) {
+                <p class="problem">{{ problem.text | text }}</p>
+              }
+              @if (opening.problem(); as problem) {
+                <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+              }
+              @if (canOpen()) {
+                <p>
+                  {{
+                    'From then on everybody finds it at its address, with everything you set up. You can still change all of it.'
+                      | text
+                  }}
+                </p>
+                <button
+                  dsButton
+                  type="button"
+                  [disabled]="opening.isBusy() || draft.problems().length > 0"
+                  (click)="open()"
+                >
+                  {{ 'Open the market' | text }}
+                </button>
+              } @else {
+                <ds-alert>{{
+                  'Opening takes another permission. Tell somebody who has it that you are done.'
+                    | text
+                }}</ds-alert>
+              }
+            </section>
+          }
+          <studio-agent-access />
+        </div>
+        <section class="preview">
+          <h2>{{ 'What people will find' | text }}</h2>
+          <!-- The page in it knows what was published when it loaded. -->
+          @for (published of [draft.published()]; track published) {
+            <studio-page-preview
+              [market]="draft.market()"
+              [pages]="pages()"
+              [changes]="draft.changes()"
+            />
+          }
+        </section>
+      </div>
+    } @else if (draft.error()) {
+      <core-error-message
+        message="We couldn’t load the market"
+        (retry)="draft.reload()"
+      />
+    } @else {
+      <ds-skeleton shape="block" height="480px" />
+    }</ng-template
+></core-page-layout>

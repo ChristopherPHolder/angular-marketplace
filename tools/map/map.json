@@ -3514,7 +3514,7 @@
         {
           "name": "markets",
           "purpose": "The markets of a client.",
-          "pages": ["markets", "market settings", "create a market"],
+          "pages": ["markets", "market settings", "create a market", "set up"],
           "widgets": ["market switcher"],
           "uses": []
         },
@@ -11395,6 +11395,10 @@
     {
       "name": "publishing",
       "purpose": "What visitors get of a market, and what the studio changes: markets, drafts and versions"
+    },
+    {
+      "name": "agents",
+      "purpose": "What the studio does to a market, for an agent that speaks the Model Context Protocol"
     },
     {
       "name": "search",

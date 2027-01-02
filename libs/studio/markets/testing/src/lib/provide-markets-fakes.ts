@@ -100,7 +100,10 @@ export function provideMarketsFakes({
     provideNoLayouts(),
     provideEnvironmentInitializer(() => {
       inject(StudioBackendFake).start(market);
-      inject(ApiClientFake).onGet('markets', MARKETS).onGet('presets', PRESETS);
+      inject(ApiClientFake)
+        .onGet('markets', MARKETS)
+        .onGet('unopened-markets', [])
+        .onGet('presets', PRESETS);
     }),
   ]);
 }

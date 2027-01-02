@@ -45,6 +45,13 @@ export interface NewMarket {
   readonly like: string;
 }
 
+/** What an agent needs to work in somebody's name. Nobody can see it a second time. */
+export interface AgentKey {
+  readonly key: string;
+  /** From then on it opens nothing. */
+  readonly until: string;
+}
+
 /** A page to try a change on. */
 export interface PreviewPage {
   readonly label: string;
@@ -65,6 +72,18 @@ export class MarketsStore {
       id: 'studio:markets',
       params: () => this.read(),
       loader: () => this.api.get<readonly MarketSummary[]>('markets'),
+    });
+  }
+
+  /**
+   * Those that somebody is still setting up. Nobody else sees them. Call it
+   * where `inject()` works.
+   */
+  unopened(): ResourceRef<readonly MarketSummary[] | undefined> {
+    return resource({
+      id: 'studio:unopened-markets',
+      params: () => this.read(),
+      loader: () => this.api.get<readonly MarketSummary[]>('unopened-markets'),
     });
   }
 
@@ -108,11 +127,22 @@ export class MarketsStore {
     );
   }
 
-  /** Opens it. Rejects with a conflict when the address is taken. */
+  /**
+   * Makes it, for the people who run markets only: everybody else gets in once
+   * somebody opens it. Rejects with a conflict when the address is taken.
+   */
   async create(market: NewMarket): Promise<MarketSummary> {
     const created = await this.api.post<MarketSummary>('markets', market);
     this.refresh();
     return created;
+  }
+
+  /**
+   * A key for an agent that sets up markets in the name of whoever is signed
+   * in. It is one of their devices until it ends, or until they end it.
+   */
+  makeAgentKey(): Promise<AgentKey> {
+    return this.api.post('session/devices/agents');
   }
 
   /** Lists that are open load again. */

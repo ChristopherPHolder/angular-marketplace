@@ -2,32 +2,13 @@
   ><ng-template coreSlot="main"
     ><core-page-heading
       heading="Create a market"
-      intro="It opens at once at an address of its own. Everything can be changed later."
+      intro="Say what it is and what it starts from. Then you decide the rest step by step, and nobody sees it until you open it."
     />
-    @if (created(); as market) {
-      <ds-alert
-        tone="success"
-        [heading]="'{name} is open' | text: { name: market.name }"
-      >
-        <a [routerLink]="['/', market.market]">{{
-          'Look at the market' | text
-        }}</a>
-        <a
-          [routerLink]="[
-            '/',
-            market.market,
-            'studio',
-            'markets',
-            'market-settings',
-          ]"
-          >{{ 'Go on in its studio' | text }}</a
-        >
-      </ds-alert>
-    } @else if (schema(); as schema) {
+    @if (schema(); as schema) {
       <core-schema-form
         [schema]="schema"
         [value]="start"
-        submitLabel="Create the market"
+        submitLabel="Create it and go on"
         [problems]="problems()"
         [busy]="creating.isBusy()"
         (submitted)="create($event)"

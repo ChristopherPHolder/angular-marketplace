@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { ApiError } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
@@ -21,12 +21,17 @@ import {
   BuildingBlocks,
   CURRENCIES,
   MarketsStore,
-  MarketSummary,
   NewMarket,
+  SET_UP_PAGE,
 } from '@marketplace/studio/markets/data-access';
 import { slugify } from '@marketplace/toolkit/text';
 
-/** A new market, from a preset and a market that is there already. */
+const STEPS = SET_UP_PAGE.split('/');
+
+/**
+ * A new market, from a preset and a market that is there already. It is the
+ * first step of setting one up: the others follow in the new market's studio.
+ */
 @Component({
   selector: 'studio-create-a-market-page',
   imports: [
@@ -34,7 +39,6 @@ import { slugify } from '@marketplace/toolkit/text';
     ErrorMessage,
     PageHeading,
     PageLayout,
-    RouterLink,
     SchemaForm,
     Skeleton,
     Slot,
@@ -45,11 +49,11 @@ import { slugify } from '@marketplace/toolkit/text';
 })
 export class CreateAMarketPage {
   private readonly store = inject(MarketsStore);
+  private readonly router = inject(Router);
   private readonly languages = inject(BuildingBlocks).languages;
   protected readonly markets = this.store.markets();
   protected readonly presets = this.store.presets();
   protected readonly creating = new Attempt();
-  protected readonly created = signal<MarketSummary | undefined>(undefined);
   /** Addresses that turned out to be somebody else's. */
   private readonly taken = signal<readonly string[]>([]);
   private readonly asked = signal('');
@@ -128,7 +132,7 @@ export class CreateAMarketPage {
     describePage(() => ({
       title: 'Create a market',
       description:
-        'It opens at once at an address of its own. Everything can be changed later.',
+        'Say what it is and what it starts from. Then you decide the rest step by step, and nobody sees it until you open it.',
       isPrivate: true,
     }));
   }
@@ -139,7 +143,9 @@ export class CreateAMarketPage {
     this.asked.set(market);
     await this.creating.run(async () => {
       try {
-        this.created.set(await this.store.create(wanted));
+        const created = await this.store.create(wanted);
+        // Every other step is in the studio of the new market.
+        await this.router.navigate(['/', created.market, ...STEPS]);
       } catch (error) {
         if ((error as ApiError).status === 409) {
           this.taken.update((taken) => [...taken, market]);

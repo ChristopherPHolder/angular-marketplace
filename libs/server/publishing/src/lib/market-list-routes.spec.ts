@@ -3,9 +3,14 @@ import { Layer } from 'effect';
 import { createMarketServer } from '@marketplace/server/testing';
 import { configurationRoutes } from './configuration-routes';
 import { marketListRoutes } from './market-list-routes';
+import { versionRoutes } from './version-routes';
 
 const createTestServer = () =>
-  createMarketServer(Layer.mergeAll(marketListRoutes, configurationRoutes));
+  createMarketServer(
+    Layer.mergeAll(marketListRoutes, configurationRoutes, versionRoutes),
+  );
+
+const OPENING = '/api/markets/boats/opening';
 
 const BOATS = {
   market: 'boats',
@@ -18,7 +23,7 @@ const BOATS = {
 };
 
 describe('list of markets', () => {
-  it('opens a market that does business like another one', async () => {
+  it('starts a market that does business like another one', async () => {
     const elif = await (await createTestServer()).signedIn('elif');
 
     const answer = await elif.post('/api/markets', BOATS);
@@ -33,8 +38,72 @@ describe('list of markets', () => {
     expect(configuration.pages).toHaveProperty(['discovery/landing/landing']);
     // The other market has words of its own.
     expect(configuration.texts['Bag']).not.toBe('Basket');
-    const listed = await elif.get('/api/markets');
-    expect(listed.json()).toHaveLength(3);
+  });
+
+  it('keeps a new market to the people who run markets until one opens it', async () => {
+    const server = await createTestServer();
+    const elif = await server.signedIn('elif');
+    const ada = await server.signedIn('ada');
+    await elif.post('/api/markets', BOATS);
+
+    expect((await elif.get('/api/markets')).json()).toHaveLength(2);
+    expect((await elif.get('/api/unopened-markets')).json()).toMatchObject([
+      { market: 'boats', name: 'Boats' },
+    ]);
+    expect((await ada.get('/api/unopened-markets')).statusCode).toBe(403);
+    for (const somebody of [ada, server.visitor()]) {
+      const answer = await somebody.get('/api/markets/boats/configuration');
+      expect(answer.statusCode).toBe(404);
+    }
+    const forStaff = await elif.get('/api/markets/boats/configuration');
+    expect(forStaff.headers['cache-control']).toContain('no-store');
+    expect((await ada.post(OPENING, { revision: 1 })).statusCode).toBe(403);
+
+    const opened = await elif.post(OPENING, { revision: 1 });
+
+    expect(opened.json()).toMatchObject({ isOpen: true });
+    const forEverybody = await ada.get('/api/markets/boats/configuration');
+    expect(forEverybody.statusCode).toBe(200);
+    expect(forEverybody.headers['cache-control']).toContain('public');
+    expect((await elif.get('/api/markets')).json()).toHaveLength(3);
+    expect((await elif.get('/api/unopened-markets')).json()).toEqual([]);
+  });
+
+  it('opens a market with everything that was set up', async () => {
+    const server = await createTestServer();
+    const elif = await server.signedIn('elif');
+    await elif.post('/api/markets', BOATS);
+    const draft = await elif.post('/api/markets/boats/draft', {
+      revision: 1,
+      changes: { name: 'Old boats' },
+    });
+    expect(draft.json()).toMatchObject({ isOpen: false, revision: 2 });
+
+    expect((await elif.post(OPENING, { revision: 1 })).statusCode).toBe(409);
+    await elif.post(OPENING, { revision: 2 });
+
+    const seen = await server.visitor().get('/api/markets/boats/configuration');
+    expect(seen.json().name).toBe('Old boats');
+    expect((await elif.get('/api/markets/boats/draft')).json().changes).toEqual(
+      {},
+    );
+  });
+
+  it('opens nothing that people could not read', async () => {
+    const server = await createTestServer();
+    const elif = await server.signedIn('elif');
+    await elif.post('/api/markets', BOATS);
+    await elif.post('/api/markets/boats/draft', {
+      revision: 1,
+      changes: {
+        theme: { 'color-text': '#ffffff', 'color-background': '#ffffff' },
+      },
+    });
+
+    const answer = await elif.post(OPENING, { revision: 2 });
+
+    expect(answer.statusCode).toBe(422);
+    expect((await elif.get('/api/markets')).json()).toHaveLength(2);
   });
 
   it.each([

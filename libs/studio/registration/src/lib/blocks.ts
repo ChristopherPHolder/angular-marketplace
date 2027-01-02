@@ -29,6 +29,14 @@ export const blocks: AreaBlocks = {
       isForStaff: true,
     },
     {
+      name: 'studio/markets/set-up',
+      label: 'Set up',
+      module: 'studio/markets',
+      path: 'studio/markets/set-up',
+      kind: 'workspace',
+      isForStaff: true,
+    },
+    {
       name: 'studio/themes/theme-editor',
       label: 'Theme editor',
       module: 'studio/themes',

@@ -13,6 +13,7 @@ import {
   FromVisitor,
   Person,
   SESSION_COOKIE,
+  SessionLimits,
   Sessions,
 } from '@marketplace/server/session';
 import { SourceDefinition } from '@marketplace/server/sources';
@@ -36,6 +37,7 @@ export interface MarketServerOptions {
   readonly expandModules?: OpenMarketOptions['expandModules'];
   /** How both markets do things, by domain. */
   readonly rules?: MarketConfiguration['rules'];
+  readonly sessions?: SessionLimits;
 }
 
 /** What the real server shares between its parts. */
@@ -68,7 +70,7 @@ export async function createMarketServer<Own = never>(
     ).pipe(
       Layer.provideMerge(
         Layer.mergeAll(
-          Sessions.layer(),
+          Sessions.layer(options.sessions),
           Markets.layer({
             definitions: madeUpMarkets(options.sources, [], options.rules),
             sourcesFor,

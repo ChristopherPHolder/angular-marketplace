@@ -11,6 +11,7 @@ import { answerOf, maybe, refusals } from '@marketplace/server/http';
 import {
   CurrentMarket,
   InMarket,
+  OpenMarket,
   inMarket,
 } from '@marketplace/server/open-market';
 import { FromVisitor } from '@marketplace/server/session';
@@ -22,6 +23,10 @@ import { forEverybody, kept } from './for-everybody';
  * again: whoever just published something wants to see it.
  */
 const PUBLIC = 'public, max-age=0, s-maxage=60, stale-while-revalidate=600';
+/** A market that isn't open is only for its staff, so nobody keeps it for others. */
+const FOR_STAFF = 'private, no-store';
+const cacheOf = ({ isOpen }: OpenMarket) =>
+  Effect.map(isOpen, (open) => (open ? PUBLIC : FOR_STAFF));
 
 const text = Schema.String;
 const values = Schema.Record(Schema.String, text);
@@ -91,14 +96,16 @@ const handlers = HttpApiBuilder.group(
           const today = DateTime.formatIsoDateUtc(yield* DateTime.now);
           const tests = runningTests(configuration.tests, today);
           // Search and groups of people stay here: the server is who uses them.
-          return kept(PUBLIC, { ...configuration, texts, tests });
+          const cache = yield* cacheOf(market);
+          return kept(cache, { ...configuration, texts, tests });
         }),
       )
       .handle(
         'texts',
         Effect.fnUntraced(function* ({ params }) {
           const market = yield* CurrentMarket;
-          return kept(PUBLIC, yield* translate(market, params.language));
+          const cache = yield* cacheOf(market);
+          return kept(cache, yield* translate(market, params.language));
         }),
       ),
 );

@@ -265,6 +265,26 @@ describe('versionRoutes', () => {
     expect((await elif.post(VERSIONS, { revision: 2 })).statusCode).toBe(422);
   });
 
+  it('says what a change would do, without making it', async () => {
+    const { elif } = await openStudio();
+    const check = (changes: object) => elif.post(`${DRAFT}/check`, { changes });
+
+    const fine = await check({ name: 'Boats', unicorns: 3 });
+    const unreadable = await check({ navigation: 'everything' });
+    const pale = await check({
+      theme: { 'color-text': '#eeeeee', 'color-background': '#ffffff' },
+    });
+
+    expect(fine.json()).toEqual({ changes: { name: 'Boats' }, problems: [] });
+    expect(unreadable.statusCode).toBe(400);
+    expect(unreadable.json().message).toContain('["navigation"]');
+    expect(pale.json().problems[0]).toMatchObject({ section: 'theme' });
+    expect((await elif.get(DRAFT)).json()).toMatchObject({
+      revision: 1,
+      changes: {},
+    });
+  });
+
   it('takes the permission of the page a change is made on', async () => {
     const { elif, server } = await openStudio();
     // Finn only looks after texts.

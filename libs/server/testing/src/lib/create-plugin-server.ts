@@ -97,6 +97,7 @@ export async function createPluginServer(
   const market: AreaMarket = {
     name: settings.market,
     configuration: Effect.succeed(settings),
+    isOpen: Effect.succeed(true),
     data: {
       ...itemsOf(items, services, tellListeners),
       ask: (kind, changes, by) =>

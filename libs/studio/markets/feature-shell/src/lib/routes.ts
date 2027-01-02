@@ -28,5 +28,12 @@ export const routes = pagesOf(
         (await import('@marketplace/studio/markets/feature-create-a-market'))
           .CreateAMarketPage,
     },
+    {
+      page: 'own',
+      name: 'set-up',
+      title: 'Set up',
+      load: async () =>
+        (await import('@marketplace/studio/markets/feature-set-up')).SetUpPage,
+    },
   ],
 );

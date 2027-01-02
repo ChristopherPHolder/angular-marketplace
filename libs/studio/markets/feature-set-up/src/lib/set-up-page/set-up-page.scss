@@ -1,0 +1,99 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 8);
+  margin-block-start: calc(var(--space) * 5);
+}
+
+.decisions,
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: calc(var(--space) * 4);
+}
+
+h2,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+ol {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  counter-increment: step;
+}
+
+li::before {
+  content: counter(step);
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  inline-size: 2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-weight: 600;
+}
+
+li a {
+  font-weight: 600;
+}
+
+li span {
+  grid-column: 2;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+li ds-badge {
+  grid-area: 1 / 3 / span 2;
+}
+
+.problem {
+  color: var(--color-danger);
+}
+
+button,
+a[dsButton] {
+  justify-self: start;
+}
+
+.preview studio-page-preview {
+  block-size: min(44rem, 80dvh);
+}
+
+@container (width >= 64rem) {
+  .page {
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+  }
+
+  .preview {
+    position: sticky;
+    inset-block-start: calc(var(--frame-top, 0px) + var(--space) * 4);
+    align-self: start;
+  }
+}

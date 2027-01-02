@@ -4,6 +4,7 @@ import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
 import { provideMarket } from '@marketplace/core/configuration/testing';
+import { SetUpPlace } from '../set-up-guide/set-up-guide';
 import { DraftEditor, Editing } from './draft-editor';
 
 describe(DraftEditor, () => {
@@ -50,6 +51,29 @@ describe(DraftEditor, () => {
     expect(screen.queryByRole('button')).toBeNull();
   });
 
+  it('leads on to the next step while a market is set up', async () => {
+    const page = openPage();
+    page.setUp.set({
+      number: 2,
+      of: 3,
+      label: 'Colors and letters',
+      back: { label: 'How it feels', path: 'studio/presets' },
+      next: { label: 'What it sells', path: 'studio/catalog' },
+      overview: 'studio/markets/set-up',
+    });
+
+    const steps = await screen.findByRole('navigation', { name: 'Setting up' });
+
+    expect(steps.textContent).toContain('Step 2 of 3');
+    const next = screen.getByRole('link', { name: 'Next: What it sells' });
+    expect(next.getAttribute('href')).toBe('/studio/catalog');
+    page.setUp.update((place) => place && { ...place, next: undefined });
+    const end = await screen.findByRole('link', {
+      name: 'Look it over and open',
+    });
+    expect(end.getAttribute('href')).toBe('/studio/markets/set-up');
+  });
+
   it('can be tried again', async () => {
     const page = openPage();
     page.isLoaded.set(false);
@@ -91,4 +115,5 @@ class Page implements Editing {
   readonly stepForward = vi.fn();
   readonly discard = vi.fn();
   readonly reload = vi.fn();
+  readonly setUp = signal<SetUpPlace | undefined>(undefined);
 }

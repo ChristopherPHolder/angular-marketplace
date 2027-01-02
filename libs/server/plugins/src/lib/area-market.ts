@@ -101,6 +101,8 @@ export interface AreaMarket {
   readonly name: string;
   /** What visitors see now. The studio can change it while the server runs. */
   readonly configuration: Effect.Effect<MarketConfiguration>;
+  /** Whether visitors get in. One that is being set up is only for its staff. */
+  readonly isOpen: Effect.Effect<boolean>;
   readonly data: MarketItems;
   readonly people: MarketPeople;
   /** For what staff do that isn't a change of an entity. */

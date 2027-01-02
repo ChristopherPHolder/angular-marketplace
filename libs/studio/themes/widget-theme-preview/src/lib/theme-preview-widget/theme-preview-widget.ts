@@ -56,14 +56,15 @@ export class ThemePreviewWidget {
   protected readonly market = computed(() => this.store.configuration().market);
   protected readonly pages = inject(MarketsStore).previewPages();
   protected readonly changes = computed(() => {
-    const changes = this.draft.changes();
+    const changes =
+      this.options.changes === 'the whole draft'
+        ? this.draft.changes()
+        : this.draft.toPreview('theme');
     // With colors for the night, the device of whoever looks must not decide.
     const theme =
       changes.theme || this.themes.hasNight()
         ? { theme: { ...this.themes.shown() } as Record<string, string> }
         : {};
-    return this.options.changes === 'the whole draft'
-      ? { ...changes, ...theme }
-      : theme;
+    return { ...changes, ...theme };
   });
 }

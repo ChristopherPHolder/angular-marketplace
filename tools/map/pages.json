@@ -765,6 +765,7 @@
   "studio/markets/markets": "list",
   "studio/markets/market-settings": "form",
   "studio/markets/create-a-market": "form",
+  "studio/markets/set-up": "overview",
   "studio/themes/theme-editor": "form",
   "studio/themes/theme-gallery": "list",
   "studio/themes/style-guide": "undefined",
