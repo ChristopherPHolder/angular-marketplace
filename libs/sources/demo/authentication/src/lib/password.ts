@@ -1,69 +1,55 @@
+import { Buffer } from 'node:buffer';
+import { pbkdf2, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import { promisify } from 'node:util';
 import { Effect } from 'effect';
 
-/**
- * PBKDF2 as OWASP suggests it, from what every JavaScript runtime brings. With
- * a library at hand, argon2id is the better choice.
- */
-const ROUNDS = 600_000;
+const LENGTH = 32;
 
-/** With everything needed to check it later, also after the rounds went up. */
+/**
+ * Scrypt, as OWASP suggests it for 16 MB. Cloudflare has no argon2id, and lets
+ * nobody do more than 100,000 rounds of PBKDF2, a sixth of what that needs.
+ */
+const COST = { N: 2 ** 14, r: 8, p: 5 };
+
+/** With everything needed to check it later, also after the cost went up. */
 export const hashPassword = Effect.fn('hashPassword')(function* (
   password: string,
 ) {
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const key = yield* derive(password, salt, ROUNDS);
-  return `pbkdf2-sha256$${ROUNDS}$${toHex(salt)}$${toHex(key)}`;
+  const salt = randomBytes(16);
+  const key = yield* byScrypt(password, salt, COST);
+  const { N, r, p } = COST;
+  return `scrypt$${N}$${r}$${p}$${salt.toString('hex')}$${key.toString('hex')}`;
 });
 
 export const isPasswordOf = Effect.fn('isPasswordOf')(function* (
   hash: string,
   password: string,
 ) {
-  const [kind, rounds, salt = '', expected = ''] = hash.split('$');
-  if (kind !== 'pbkdf2-sha256') return false;
-  const key = yield* derive(
-    password,
-    fromHex(salt),
-    Number.parseInt(rounds, 10),
-  );
-  return isSame(toHex(key), expected);
-});
-
-const derive = Effect.fnUntraced(function* (
-  password: string,
-  salt: Uint8Array<ArrayBuffer>,
-  iterations: number,
-) {
-  const key = yield* Effect.promise(() =>
-    crypto.subtle.importKey(
-      'raw',
-      new TextEncoder().encode(password.normalize()),
-      'PBKDF2',
-      false,
-      ['deriveBits'],
-    ),
-  );
-  const bits = yield* Effect.promise(() =>
-    crypto.subtle.deriveBits(
-      { name: 'PBKDF2', hash: 'SHA-256', salt, iterations },
-      key,
-      256,
-    ),
-  );
-  return new Uint8Array(bits);
-});
-
-/** Takes the same time wherever they differ. */
-function isSame(one: string, other: string): boolean {
-  let different = one.length ^ other.length;
-  for (let at = 0; at < one.length; at++) {
-    different |= one.charCodeAt(at) ^ other.charCodeAt(at);
+  const [kind, ...parts] = hash.split('$');
+  const expected = Buffer.from(parts.pop() ?? '', 'hex');
+  const salt = Buffer.from(parts.pop() ?? '', 'hex');
+  const [first, r, p] = parts.map(Number);
+  if (expected.length !== LENGTH) return false;
+  if (kind === 'scrypt') {
+    const key = yield* byScrypt(password, salt, { N: first, r, p });
+    return timingSafeEqual(key, expected);
   }
-  return different === 0;
-}
+  // What was kept before January 2027.
+  if (kind === 'pbkdf2-sha256') {
+    const key = yield* Effect.promise(() =>
+      promisify(pbkdf2)(password.normalize(), salt, first, LENGTH, 'sha256'),
+    );
+    return timingSafeEqual(key, expected);
+  }
+  return false;
+});
 
-const toHex = (bytes: Uint8Array) =>
-  Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
-
-const fromHex = (text: string) =>
-  Uint8Array.from(text.match(/../g) ?? [], (pair) => Number.parseInt(pair, 16));
+const byScrypt = (password: string, salt: Buffer, cost: typeof COST) =>
+  Effect.promise(
+    () =>
+      new Promise<Buffer>((resolve, reject) =>
+        scrypt(password.normalize(), salt, LENGTH, cost, (error, key) =>
+          error ? reject(error) : resolve(key),
+        ),
+      ),
+  );

@@ -83,6 +83,16 @@ describe(hashPassword, () => {
       expect(yield* isPasswordOf('nonsense', 'secret one')).toBe(false);
     }),
   );
+
+  it.effect('still knows the ones from before scrypt', () =>
+    Effect.gen(function* () {
+      const old =
+        'pbkdf2-sha256$1000$00112233445566778899aabbccddeeff$2a50c556a9356b4990d43fb9d2a517ea789535c90a68e00fbcb97381f283abd2';
+
+      expect(yield* isPasswordOf(old, 'secret one')).toBe(true);
+      expect(yield* isPasswordOf(old, 'secret two')).toBe(false);
+    }),
+  );
 });
 
 function setup() {
