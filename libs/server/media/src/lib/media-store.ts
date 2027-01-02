@@ -7,13 +7,11 @@ import {
   checkFile,
 } from '@marketplace/core/media/util';
 import { Invalid, NotFound } from '@marketplace/server/http';
-import { KeptData } from '@marketplace/server/storage';
+import { KeptData, OF_ONE } from '@marketplace/server/storage';
 import { ImageFacts, readImage } from './read-image';
 
 const TICKET_LENGTH = Duration.minutes(10);
 
-/** Each file has records of its own: who wants one picture reads only that. */
-export const PICTURE_FILES = 'media/file/';
 /** Fits into a record everywhere: D1 takes 2 MB, and base64 makes a third more. */
 const PIECE = 1_200_000;
 
@@ -72,7 +70,7 @@ export class MediaStore extends Context.Service<
         // both are kept from the start. Nobody sees it while its ticket is there.
         const announced = kept.records<Announced>('media/announced');
         const piecesOf = (id: string) =>
-          kept.records<string>(`${PICTURE_FILES}${id}`);
+          kept.records<string>(`${OF_ONE}picture/${id}`);
 
         const remove = (id: string) => {
           saved.delete(id);

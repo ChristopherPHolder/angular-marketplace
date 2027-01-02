@@ -22,7 +22,6 @@ export const learningArea: AreaRegistration = {
     {
       home: ['continue-learning'],
       catalog: ['course-tip'],
-      exercises: ['question-of-the-day'],
       paths: ['path-progress'],
       webinars: ['next-webinar'],
       groups: ['overdue-courses'],

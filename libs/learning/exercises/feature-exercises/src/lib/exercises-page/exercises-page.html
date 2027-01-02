@@ -1,0 +1,73 @@
+<core-page-layout page="learning/exercises/exercises">
+  <ng-template coreSlot="main">
+    <core-page-heading
+      heading="Exercises"
+      intro="Questions and small games for your child, day by day."
+    />
+    <div class="page">
+      @if (all.hasValue()) {
+        @for (day of days(); track day.day) {
+          <section>
+            <h2>
+              @if (day.isToday) {
+                {{ 'Today' | text }}
+              } @else {
+                {{ day.day | date }}
+              }
+            </h2>
+            <ul>
+              @for (one of day.exercises; track one.id) {
+                <li>
+                  <span class="emoji" aria-hidden="true">{{
+                    one.emoji ?? '✏️'
+                  }}</span>
+                  <div>
+                    <a
+                      [coreMarketLink]="'learning/exercises/exercise/' + one.id"
+                      >{{ one.title }}</a
+                    >
+                    <p>
+                      {{ 'Tasks: {count}' | text: { count: one.tasks } }}
+                      @if (one.minutes) {
+                        · {{ '{count} min' | text: { count: one.minutes } }}
+                      }
+                    </p>
+                    <p>
+                      @if (one.solved !== undefined) {
+                        {{
+                          'Last time {solved} of {all} solved'
+                            | text: { solved: one.solved, all: one.tasks }
+                        }}
+                      } @else {
+                        {{ 'Not played yet' | text }}
+                      }
+                    </p>
+                  </div>
+                </li>
+              }
+            </ul>
+          </section>
+        } @empty {
+          <p class="none">
+            {{
+              'There is nothing here yet. Your agent makes the first ones.'
+                | text
+            }}
+          </p>
+        }
+      } @else if (all.error(); as error) {
+        <core-load-failure [error]="error" (retry)="all.reload()" />
+      } @else {
+        <ds-skeleton shape="block" height="240px" />
+      }
+      <core-agent-access
+        heading="Your agent makes them"
+        intro="Show ChatGPT or Claude a photo of what your child likes, and say what it is for."
+        [example]="
+          'Look at this picture and make exercises about it for my child for today, in {market}. Seven years old, about 15 minutes.'
+            | text: { market: market().name }
+        "
+      />
+    </div>
+  </ng-template>
+</core-page-layout>

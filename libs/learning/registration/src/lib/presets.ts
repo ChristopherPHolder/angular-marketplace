@@ -29,20 +29,6 @@ export const presets: WidgetPresets = {
       whenEmpty: 'say',
     },
   },
-  'exercises/question-of-the-day': {
-    like: 'records/explorer/record-spotlight',
-    options: {
-      kind: 'course',
-      title: 'Practice today',
-      empty: 'Nothing to practise',
-      words: 'summary',
-      linkLabel: 'Open practice today',
-      page: 'learning/exercises',
-      sort: '-learners',
-      filters: [{ name: 'status', value: 'published' }],
-      whenEmpty: 'say',
-    },
-  },
   'paths/path-progress': {
     like: 'records/explorer/record-progress',
     options: {

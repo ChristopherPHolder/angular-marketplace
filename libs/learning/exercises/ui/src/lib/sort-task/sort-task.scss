@@ -1,0 +1,39 @@
+@use '../pieces';
+
+:host {
+  display: grid;
+  gap: calc(var(--space) * 5);
+}
+
+.thing {
+  justify-self: center;
+  margin: 0;
+  padding: calc(var(--space) * 4) calc(var(--space) * 8);
+  border-radius: max(var(--radius), 12px);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 1.75rem;
+  overflow-wrap: anywhere;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(45%, 9rem), 1fr));
+  gap: calc(var(--space) * 3);
+}
+
+button {
+  @include pieces.piece;
+
+  inline-size: 100%;
+  font-weight: 600;
+}
+
+ul {
+  display: grid;
+  gap: calc(var(--space) * 1);
+  margin: calc(var(--space) * 2) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}

@@ -81,11 +81,10 @@ function routeOf(
     },
     loadComponent,
   };
-  if (page.page === 'own')
-    return {
-      ...route,
-      data: { isCalm: page.isCalm, ahead: page.ahead, preResolve },
-    };
+  if (page.page === 'own') {
+    const { isAlone, isCalm = isAlone, ahead } = page;
+    return { ...route, data: { isCalm, isAlone, ahead, preResolve } };
+  }
   if (page.page === 'report')
     return { ...route, data: { report: page.report, preResolve } };
   return { ...route, data: { open: openPage(about, page, pages), preResolve } };

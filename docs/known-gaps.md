@@ -23,6 +23,8 @@ Even with `DATA_FILE`, the server forgets what the stand-ins of outside systems 
 - Reports count what there are records of, and what browsers tell us of people who agreed to it: views, visitors, clicks, and what was saved, shared or put in a bag. Nobody counts searches, places in search results, time on a page or what ads cost yet. In a demo these are made up, like its past. Where people are real, reports say that nobody counts them. A market without `account/privacy` never asks people, so there nobody who looks is counted.
 - How somebody came here isn't written down with an order, so a demo guesses it, and a market with real people doesn't split orders by it.
 - Uploads take pictures only.
+- Exercises for children are made by an agent only. There is no form for one.
+- A picture that an exercise showed stays when the exercise is removed.
 
 ## Long lists
 

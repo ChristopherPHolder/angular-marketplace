@@ -8,11 +8,11 @@ import {
   NotSignedIn,
   StaysUp,
   textUpTo,
+  ownAddress,
 } from '@marketplace/server/http';
 import { MediaStore } from '@marketplace/server/media';
 import { CurrentVisitor, signedIn } from '@marketplace/server/session';
 import { fileFrom } from './from-outside';
-import { ownAddress } from './own-address';
 
 /** Where a person drops a picture for their agent. */
 const PAGE = 'add-picture';

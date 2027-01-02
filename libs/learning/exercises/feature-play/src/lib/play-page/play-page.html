@@ -1,0 +1,82 @@
+<core-page-layout page="learning/exercises/play">
+  <ng-template coreSlot="main">
+    @if (exercise.hasValue()) {
+      @let it = exercise.value();
+      <article [attr.lang]="it.language">
+        @if (startedAt() === undefined) {
+          <div class="cover">
+            @if (it.picture; as picture) {
+              <ds-image
+                [src]="picture.src"
+                [alt]="picture.alt"
+                ratio="16 / 9"
+                [priority]="true"
+              />
+            } @else if (it.emoji) {
+              <p class="emoji" aria-hidden="true">{{ it.emoji }}</p>
+            }
+            <h1>{{ it.title }}</h1>
+            @if (it.about) {
+              <p>{{ it.about }}</p>
+            }
+            <button dsButton size="large" type="button" (click)="start()">
+              {{ 'Let’s go' | text }}
+            </button>
+          </div>
+        } @else if (isFinished()) {
+          <div class="cover" role="status">
+            <p class="emoji" aria-hidden="true">🎉</p>
+            <h1>{{ 'Well done!' | text }}</h1>
+            <p>
+              {{
+                'You solved {solved} of {all}.'
+                  | text: { solved: solved(), all: tasks().length }
+              }}
+            </p>
+            @if (saving.problem(); as problem) {
+              <ds-alert tone="warning">
+                {{ problem | text }}
+                <button
+                  dsButton
+                  variant="secondary"
+                  size="small"
+                  type="button"
+                  (click)="save()"
+                >
+                  {{ 'Try again' | text }}
+                </button>
+              </ds-alert>
+            }
+            <button dsButton size="large" type="button" (click)="start()">
+              {{ 'Play again' | text }}
+            </button>
+          </div>
+        } @else {
+          <h1 class="small">{{ it.title }}</h1>
+          <ds-progress
+            [value]="results().length"
+            [max]="tasks().length"
+            [label]="'How far you are' | text"
+            [valueText]="
+              '{number} of {all}'
+                | text: { number: results().length + 1, all: tasks().length }
+            "
+          />
+          @for (one of current(); track one.seed) {
+            <learning-task-player
+              [task]="one.task"
+              [seed]="one.seed"
+              [language]="it.language"
+              [isLast]="one.at === tasks().length - 1"
+              (finished)="next($event)"
+            />
+          }
+        }
+      </article>
+    } @else if (exercise.error(); as error) {
+      <core-load-failure [error]="error" (retry)="exercise.reload()" />
+    } @else {
+      <ds-skeleton shape="block" height="420px" />
+    }
+  </ng-template>
+</core-page-layout>

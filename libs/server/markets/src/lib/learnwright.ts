@@ -48,6 +48,7 @@ export const learnwright: MarketDefinition = {
       ...MEMBERS,
       ...RUNNING,
       'discovery/events',
+      'learning/exercises',
       'listing/media',
       'purchase/subscriptions',
       'purchase/gift-cards',
@@ -140,6 +141,12 @@ export const learnwright: MarketDefinition = {
         path: 'discovery/events',
         icon: 'calendar',
         module: 'discovery/events',
+      },
+      {
+        label: 'Exercises',
+        path: 'learning/exercises',
+        icon: 'sparkles',
+        module: 'learning/exercises',
       },
     ],
     pages: {

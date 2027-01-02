@@ -1,0 +1,111 @@
+@let one = task();
+<div class="question">
+  <h2 #heading tabindex="-1">{{ one.question }}</h2>
+  @if (reader.canRead) {
+    <button
+      dsButton
+      variant="ghost"
+      iconOnly
+      type="button"
+      [attr.aria-label]="'Read it out' | text"
+      (click)="read()"
+    >
+      <ds-icon name="sound" />
+    </button>
+  }
+</div>
+@if (one.picture; as picture) {
+  <ds-image
+    fit="contain"
+    [src]="picture.src"
+    [alt]="picture.alt"
+    [ratio]="picture.width + ' / ' + picture.height"
+    [priority]="true"
+  />
+}
+@switch (one.kind) {
+  @case ('choose') {
+    <learning-choose-task
+      [task]="one"
+      [seed]="seed()"
+      [isOver]="isOver()"
+      (tried)="answer($event)"
+    />
+  }
+  @case ('type') {
+    <learning-type-task
+      [task]="one"
+      [seed]="seed()"
+      [isOver]="isOver()"
+      (tried)="answer($event)"
+    />
+  }
+  @case ('match') {
+    <learning-match-task
+      [task]="one"
+      [seed]="seed()"
+      [isOver]="isOver()"
+      (tried)="answer($event)"
+    />
+  }
+  @case ('memory') {
+    <learning-memory-task
+      [task]="one"
+      [seed]="seed()"
+      [isOver]="isOver()"
+      (tried)="answer($event)"
+    />
+  }
+  @case ('sort') {
+    <learning-sort-task
+      [task]="one"
+      [seed]="seed()"
+      [isOver]="isOver()"
+      (tried)="answer($event)"
+    />
+  }
+  @case ('do') {
+    @if (!isOver()) {
+      <button dsButton size="large" type="button" (click)="answer(true)">
+        {{ 'Done!' | text }}
+      </button>
+    }
+  }
+}
+@if (one.kind === 'order' || one.kind === 'spell') {
+  <learning-order-task
+    [task]="one"
+    [seed]="seed()"
+    [isOver]="isOver()"
+    (tried)="answer($event)"
+  />
+}
+<div #below class="below">
+  <div class="said" role="status" [attr.data-outcome]="outcome()">
+    @if (outcome() === 'solved') {
+      <p class="word">{{ 'Right!' | text }}</p>
+    } @else if (outcome() === 'shown') {
+      <p class="word">{{ 'This is how it goes:' | text }}</p>
+      @for (line of solution(); track line) {
+        <p>{{ line }}</p>
+      }
+    } @else if (isWrong()) {
+      <p class="word">{{ 'Not yet. Try again!' | text }}</p>
+      @if (one.hint) {
+        <p>{{ one.hint }}</p>
+      }
+    }
+    @if (isOver() && one.because) {
+      <p>{{ one.because }}</p>
+    }
+  </div>
+  @if (isOver()) {
+    <button dsButton size="large" type="button" (click)="goOn()">
+      {{ (isLast() ? 'Finish' : 'Next') | text }}
+    </button>
+  } @else if (mayLook()) {
+    <button dsButton variant="secondary" type="button" (click)="show()">
+      {{ 'Show me how it goes' | text }}
+    </button>
+  }
+</div>

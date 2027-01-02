@@ -9,6 +9,7 @@ import {
   NotFound,
   NotSignedIn,
   Unreadable,
+  ownAddress,
 } from '@marketplace/server/http';
 import { LiveHub } from '@marketplace/server/live';
 import {
@@ -32,7 +33,6 @@ import {
 } from '@marketplace/server/publishing';
 import { asJsonSchema } from './as-json-schema';
 import { withEdits } from './edits';
-import { ownAddress } from './own-address';
 import { CurrentVisitor, allowedTo, can } from '@marketplace/server/session';
 import {
   SECTIONS,

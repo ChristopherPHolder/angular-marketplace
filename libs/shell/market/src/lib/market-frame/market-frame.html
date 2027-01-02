@@ -1,7 +1,9 @@
 <core-notification-outlet (action)="actions.run($event)" />
 <core-offline-banner />
 <core-frame-layout [class]="'mkt-frame mkt-frame-' + frame()">
-  <ng-template coreSlot="header"><mkt-market-header /></ng-template>
+  @if (!place.isAlone()) {
+    <ng-template coreSlot="header"><mkt-market-header /></ng-template>
+  }
   @if (!place.isCalm()) {
     <ng-template coreSlot="navigation">
       <core-menu-list

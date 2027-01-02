@@ -3198,12 +3198,12 @@ export const domains: readonly Domain[] = [
   },
   {
     module: 'learning/exercises',
-    access: 'signed-in',
+    access: 'anyone',
     view: 'learning.exercises.view',
     manage: 'learning.exercises.manage',
     isAlwaysOn: false,
-    uses: ['learning/lessons'],
-    pages: ['exercise', 'exercise-result'],
+    uses: [],
+    pages: ['exercises', 'exercise', 'play'],
   },
   {
     module: 'learning/exams',

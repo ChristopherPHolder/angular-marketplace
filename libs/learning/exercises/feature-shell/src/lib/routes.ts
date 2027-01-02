@@ -1,52 +1,34 @@
-import { toOptions } from '@marketplace/core/forms/util';
 import { pagesOf } from '@marketplace/core/kinds/feature';
-import { ExercisesStore } from '@marketplace/learning/exercises/data-access';
-import { COURSE_PROGRESS_VIEWS } from '@marketplace/entities/course-progress/ui';
 
-/** Trying what you just learned. */
-export const routes = pagesOf(
+/** Questions and small games for a child. An agent makes them. */
+export const routes = pagesOf({ domain: 'learning/exercises' }, [
   {
-    domain: 'learning/exercises',
-    access: 'signed-in',
-    store: ExercisesStore,
-    views: COURSE_PROGRESS_VIEWS,
+    page: 'own',
+    name: 'exercises',
+    title: 'Exercises',
+    signedIn: true,
+    load: async () =>
+      (await import('@marketplace/learning/exercises/feature-exercises'))
+        .ExercisesPage,
   },
-  [
-    {
-      page: 'ask',
-      name: 'exercise',
-      title: 'Exercise',
-      intro:
-        'A few questions on the lesson. Wrong answers don’t count against you.',
-      submit: 'Check my answers',
-      done: 'Your answers are checked. The result is below.',
-      steps: [
-        {
-          name: 'Questions',
-          schema: {
-            fields: [
-              {
-                name: 'comesFirstWhen',
-                label: 'What comes first when you sell something?',
-                type: 'choice',
-                required: true,
-                options: toOptions(['Pictures', 'A price', 'A description']),
-              },
-              {
-                name: 'explainOwnWords',
-                label: 'Explain in your own words why',
-                type: 'long-text',
-                required: true,
-              },
-            ],
-          },
-        },
-      ],
-    },
-    {
-      page: 'detail',
-      name: 'exercise-result',
-      title: 'Exercise result',
-    },
-  ],
-);
+  {
+    page: 'own',
+    name: 'exercise',
+    title: 'Exercise',
+    needsId: true,
+    signedIn: true,
+    load: async () =>
+      (await import('@marketplace/learning/exercises/feature-exercise'))
+        .ExercisePage,
+  },
+  {
+    // For whoever has the link, on a device that nobody signs in on.
+    page: 'own',
+    name: 'play',
+    title: 'Play',
+    needsId: true,
+    isAlone: true,
+    load: async () =>
+      (await import('@marketplace/learning/exercises/feature-play')).PlayPage,
+  },
+]);

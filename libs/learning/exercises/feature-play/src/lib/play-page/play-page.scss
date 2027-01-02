@@ -1,0 +1,43 @@
+article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 5);
+  max-inline-size: 44rem;
+  margin-inline: auto;
+  padding-block: calc(var(--space) * 4) calc(var(--space) * 12);
+}
+
+.cover {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--space) * 4);
+  text-align: center;
+
+  p {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  ds-image {
+    inline-size: 100%;
+    border-radius: max(var(--radius), 12px);
+  }
+
+  .emoji {
+    font-size: 6rem;
+    line-height: 1.2;
+  }
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3rem);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.small {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
