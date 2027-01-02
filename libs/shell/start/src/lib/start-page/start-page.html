@@ -33,15 +33,7 @@
       }
       @if (cards()[0]; as first) {
         <li class="own">
-          <a
-            [routerLink]="[
-              '/',
-              first.market,
-              'studio',
-              'markets',
-              'create-a-market',
-            ]"
-          >
+          <a [href]="'/' + first.market + '/studio/markets/create-a-market'">
             <span class="preset">{{ 'Yours' | text }}</span>
             <span class="name">{{ 'Create a market' | text }}</span>
             <span class="description">{{
