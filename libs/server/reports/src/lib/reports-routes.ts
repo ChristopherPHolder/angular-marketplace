@@ -13,6 +13,8 @@ import {
   oneOf,
   refusals,
   sourceId,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   Markets,
@@ -22,7 +24,7 @@ import {
 import { Access, FromVisitor, whenSignedIn } from '@marketplace/server/session';
 import { Traffic } from '@marketplace/server/tracking';
 import { STEPS, count, countParts } from './count';
-import { audienceOf } from './report-access';
+import { audienceOf, metricsFor } from './report-access';
 import { Subject, canCountPeople } from './subject';
 
 const LONGEST_RANGE = 731;
@@ -69,18 +71,36 @@ const Part = Schema.Struct({
 const ReportsApi = HttpApi.make('reports').add(
   HttpApiGroup.make('reports')
     .add(
+      HttpApiEndpoint.get('metrics', '/', {
+        success: Schema.Array(
+          Schema.Struct({
+            module: Schema.String,
+            metrics: Schema.Array(Schema.String),
+          }),
+        ),
+        error: refusals,
+      }).annotate(
+        Does,
+        'The numbers there are for the person, by the `module` that `reports.whole` needs with each',
+      ),
       HttpApiEndpoint.get('whole', '/:metric', {
         params: { metric: name },
         query: Query,
         success: Report,
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'A number of the market or the shop, such as `revenue`, `orders` or `visitors`: in all, day by day, and compared with the time before. `reports.metrics` has the names and the `module` to send with each',
+      ),
       HttpApiEndpoint.get('parts', '/:metric/by/:part', {
         params: { metric: name, part: name },
         query: Query,
         success: Schema.Array(Part),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'The same number split up, such as `revenue` by `category`, `channel`, `listing` or `seller`',
+      ),
     )
     .annotateEndpoints(Access, whenSignedIn)
     .prefix('/api/reports')
@@ -137,6 +157,7 @@ const handlers = ({ hasRealPeople = () => false }: ReportOptions) =>
       });
 
       return all
+        .handle('metrics', () => metricsFor)
         .handle('whole', ({ params, query }) =>
           Effect.flatMap(subjectOf(query, params.metric), count),
         )
@@ -162,4 +183,4 @@ const handlers = ({ hasRealPeople = () => false }: ReportOptions) =>
  * asks. Where people are real, a report says that nobody counts something.
  */
 export const reportRoutes = (options: ReportOptions = {}) =>
-  HttpApiBuilder.layer(ReportsApi).pipe(Layer.provide(handlers(options)));
+  routesOf(ReportsApi).pipe(Layer.provide(handlers(options)));

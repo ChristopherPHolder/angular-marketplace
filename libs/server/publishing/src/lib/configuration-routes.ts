@@ -7,7 +7,13 @@ import {
 } from 'effect/http-api';
 import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { runningTests } from '@marketplace/core/experiments/util';
-import { answerOf, maybe, refusals } from '@marketplace/server/http';
+import {
+  answerOf,
+  maybe,
+  refusals,
+  Does,
+  routesOf,
+} from '@marketplace/server/http';
 import {
   CurrentMarket,
   InMarket,
@@ -69,12 +75,12 @@ const ConfigurationApi = HttpApi.make('configuration').add(
         params: inMarket,
         success: forEverybody(Configuration),
         error: refusals,
-      }),
+      }).annotate(Does, 'How a market is set up, as visitors see it'),
       HttpApiEndpoint.get('texts', '/texts/:language', {
         params: { ...inMarket, language: text },
         success: forEverybody(Schema.Struct({ language: text, texts: values })),
         error: refusals,
-      }),
+      }).annotate(Does, 'The words of a market in one language'),
     )
     .prefix('/api/markets/:market')
     .middleware(InMarket)
@@ -111,6 +117,6 @@ const handlers = HttpApiBuilder.group(
 );
 
 /** `/configuration` and `/texts/:language` of one market: what every visitor's app starts with. */
-export const configurationRoutes = HttpApiBuilder.layer(ConfigurationApi).pipe(
+export const configurationRoutes = routesOf(ConfigurationApi).pipe(
   Layer.provide(handlers),
 );

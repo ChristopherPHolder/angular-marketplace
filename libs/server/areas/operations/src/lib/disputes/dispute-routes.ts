@@ -21,6 +21,8 @@ import {
   sourceId,
   textUpTo,
   wholeBetween,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   AreaMarket,
@@ -49,7 +51,12 @@ const DisputesApi = HttpApi.make('disputes').add(
         }),
         success: anyItem,
         error: refusals,
-      }).annotate(Access, onlyWith('operations.disputes.manage')),
+      })
+        .annotate(
+          Does,
+          'Decides a claim between a buyer and a seller. Money moves at once, and both read the words',
+        )
+        .annotate(Access, onlyWith('operations.disputes.manage')),
     )
     .prefix(`${areaPath('operations')}/disputes`)
     .middleware(InAreaMarket)
@@ -83,7 +90,7 @@ const handlers = HttpApiBuilder.group(DisputesApi, 'disputes', (all) => {
  * Decides a claim in one step: money moves, the claim is closed, and both sides
  * read why. The amount is worked out here, whatever a browser thinks it is.
  */
-export const disputeRoutes = HttpApiBuilder.layer(DisputesApi).pipe(
+export const disputeRoutes = routesOf(DisputesApi).pipe(
   Layer.provide(handlers),
 );
 

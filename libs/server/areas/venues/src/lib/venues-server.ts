@@ -24,6 +24,8 @@ import {
   oneOf,
   refusals,
   textUpTo,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   AreaPlugin,
@@ -85,12 +87,15 @@ const VenuesApi = HttpApi.make('venues').add(
         }),
         success: answerOf<HoldAnswer>(),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'Holds places at an event for a few minutes, so nobody else buys them',
+      ),
       HttpApiEndpoint.delete('release', '/place-holds/:code', {
         params: heldPlaces,
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }),
+      }).annotate(Does, 'Lets go of held places'),
       // Only for whoever takes the money themselves. An order pays for what people buy online.
       HttpApiEndpoint.post('sell', '/place-holds/:code/tickets', {
         params: heldPlaces,
@@ -105,7 +110,12 @@ const VenuesApi = HttpApi.make('venues').add(
         }),
         success: answerOf<{ readonly items: readonly Ticket[] }>(),
         error: refusals,
-      }).annotate(Access, onlyWith(DESK)),
+      })
+        .annotate(
+          Does,
+          'Sells held places at the desk, and makes their tickets',
+        )
+        .annotate(Access, onlyWith(DESK)),
       // Several at once: a phone at the door sends what it read without a connection.
       HttpApiEndpoint.post('admit', '/admissions', {
         params: inMarket,
@@ -125,7 +135,9 @@ const VenuesApi = HttpApi.make('venues').add(
         }),
         success: answerOf<{ readonly items: readonly Admission[] }>(),
         error: refusals,
-      }).annotate(Access, onlyWith(DOOR)),
+      })
+        .annotate(Does, 'Lets people in, or out, by the codes of their tickets')
+        .annotate(Access, onlyWith(DOOR)),
     )
     .prefix(areaPath('venues'))
     .middleware(InAreaMarket)
@@ -252,7 +264,7 @@ const handlers = HttpApiBuilder.group(
 /** Sells each place once, and lets each ticket in once. */
 export const venuesServer: AreaPlugin = {
   area: 'venues',
-  layer: HttpApiBuilder.layer(VenuesApi).pipe(Layer.provide(handlers)),
+  layer: routesOf(VenuesApi).pipe(Layer.provide(handlers)),
 };
 
 const ticketDesk = Effect.gen(function* () {

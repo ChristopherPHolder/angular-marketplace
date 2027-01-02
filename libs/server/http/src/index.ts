@@ -10,3 +10,4 @@ export * from './lib/schemas';
 export * from './lib/security-headers';
 export * from './lib/unknown-addresses';
 export * from './lib/stays-up';
+export * from './lib/described-apis';

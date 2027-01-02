@@ -14,6 +14,8 @@ import {
   refusals,
   textUpTo,
   wholeBetween,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
@@ -93,40 +95,60 @@ const TradeApi = HttpApi.make('trade').add(
         payload: ReturnDecision,
         success: item,
         error: refusals,
-      }).annotate(Access, onlyWith('selling.returns-received.manage')),
+      })
+        .annotate(Does, 'Accepts or refuses something a buyer sends back')
+        .annotate(Access, onlyWith('selling.returns-received.manage')),
       HttpApiEndpoint.get('labels', '/labels', {
         params: inMarket,
         query: { orders: Schema.optionalKey(textUpTo(5000)) },
         success: answerOf<LabelsAnswer>(),
         error: refusals,
-      }).annotate(Access, manageShipping),
+      })
+        .annotate(Does, 'The labels to send orders with')
+        .annotate(Access, manageShipping),
       HttpApiEndpoint.get('profiles', '/shipping-profiles', {
         params: inMarket,
         success: profiles,
         error: refusals,
-      }).annotate(Access, seeShipping),
+      })
+        .annotate(
+          Does,
+          'The shipping profiles of the shop: where it sends to, how and for how much',
+        )
+        .annotate(Access, seeShipping),
       HttpApiEndpoint.put('keepProfiles', '/shipping-profiles', {
         params: inMarket,
         payload: profiles,
         success: profiles,
         error: refusals,
-      }).annotate(Access, manageShipping),
+      })
+        .annotate(Does, 'Replaces the shipping profiles of the shop')
+        .annotate(Access, manageShipping),
       HttpApiEndpoint.get('rules', '/pricing-rules', {
         params: inMarket,
         success: pricingRules,
         error: refusals,
-      }).annotate(Access, seePrices),
+      })
+        .annotate(
+          Does,
+          'The rules that change the prices of the shop by themselves',
+        )
+        .annotate(Access, seePrices),
       HttpApiEndpoint.put('keepRules', '/pricing-rules', {
         params: inMarket,
         payload: pricingRules,
         success: pricingRules,
         error: refusals,
-      }).annotate(Access, onlyWith(MANAGE_PRICES)),
+      })
+        .annotate(Does, 'Replaces these rules')
+        .annotate(Access, onlyWith(MANAGE_PRICES)),
       HttpApiEndpoint.get('marketPrices', '/market-prices', {
         params: inMarket,
         success: answerOf<MarketPrices>(),
         error: refusals,
-      }).annotate(Access, seePrices),
+      })
+        .annotate(Does, 'What others ask for what the shop sells')
+        .annotate(Access, seePrices),
     )
     .prefix(areaPath('selling'))
     .middleware(InAreaMarket)
@@ -215,9 +237,7 @@ const handlers = HttpApiBuilder.group(
 );
 
 /** What follows from a sale, for whoever sells. */
-export const tradeRoutes = HttpApiBuilder.layer(TradeApi).pipe(
-  Layer.provide(handlers),
-);
+export const tradeRoutes = routesOf(TradeApi).pipe(Layer.provide(handlers));
 
 const ownShop = Effect.gen(function* () {
   const { sellerId } = yield* CurrentVisitor;

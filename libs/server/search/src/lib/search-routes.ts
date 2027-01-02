@@ -8,7 +8,13 @@ import {
 import { MarketConfiguration } from '@marketplace/core/configuration/util';
 import { fromSearchParams } from '@marketplace/core/search/util';
 import { ENTITY_RULES } from '@marketplace/server/entities';
-import { item, refusals, textUpTo } from '@marketplace/server/http';
+import {
+  item,
+  refusals,
+  textUpTo,
+  Does,
+  routesOf,
+} from '@marketplace/server/http';
 import {
   CurrentMarket,
   InMarket,
@@ -46,13 +52,16 @@ const SearchApi = HttpApi.make('search').add(
         ),
         success: Found,
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'Searches the listings the way buyers do: `text`, `sort`, `page`, and the filters of the market',
+      ),
       HttpApiEndpoint.get('suggestions', '/suggestions', {
         params: inMarket,
         query: { text: Schema.optionalKey(textUpTo(100)) },
         success: Schema.Array(Schema.String),
         error: refusals,
-      }),
+      }).annotate(Does, 'What the search suggests for a few letters'),
     )
     .prefix('/api/markets/:market')
     .middleware(InMarket)
@@ -104,9 +113,7 @@ const handlers = HttpApiBuilder.group(
  * `GET /suggestions?text=`. The index says what fits and in which order; the
  * details come from the source each listing belongs to.
  */
-export const searchRoutes = HttpApiBuilder.layer(SearchApi).pipe(
-  Layer.provide(handlers),
-);
+export const searchRoutes = routesOf(SearchApi).pipe(Layer.provide(handlers));
 
 /** Whatever the market lets people pick from a list. */
 function facetsOf({ catalog }: MarketConfiguration): readonly string[] {

@@ -18,6 +18,8 @@ import {
   answerOf,
   refusals,
   textUpTo,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   AreaMarket,
@@ -70,35 +72,38 @@ const TeamApi = HttpApi.make('team').add(
         payload: Schema.Struct({ name: words, email, roleId: id }),
         success: member.pipe(HttpApiSchema.status(201)),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'Invites somebody to the team of the shop, with a role',
+      ),
       HttpApiEndpoint.put('giveRole', '/members/:id', {
         params: one,
         payload: Schema.Struct({ roleId: id }),
         success: member,
         error: refusals,
-      }),
+      }).annotate(Does, 'Gives somebody in the team another role'),
       HttpApiEndpoint.delete('removeMember', '/members/:id', {
         params: one,
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }),
+      }).annotate(Does, 'Removes somebody from the team'),
       HttpApiEndpoint.post('addRole', '/roles', {
         params: inMarket,
         payload: RoleBody,
         success: role.pipe(HttpApiSchema.status(201)),
         error: refusals,
-      }),
+      }).annotate(Does, 'Adds a role, with what it may do'),
       HttpApiEndpoint.put('changeRole', '/roles/:id', {
         params: one,
         payload: RoleBody,
         success: role,
         error: refusals,
-      }),
+      }).annotate(Does, 'Changes what a role may do'),
       HttpApiEndpoint.delete('removeRole', '/roles/:id', {
         params: one,
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }),
+      }).annotate(Does, 'Removes a role'),
     )
     .annotateEndpoints(Access, onlyWith('selling.team.manage'))
     .add(
@@ -106,7 +111,12 @@ const TeamApi = HttpApi.make('team').add(
         params: inMarket,
         success: answerOf<CompanyTeam>(),
         error: refusals,
-      }).annotate(Access, onlyWith('selling.team.view')),
+      })
+        .annotate(
+          Does,
+          'Who is in the team of the shop, the roles, and what each may do',
+        )
+        .annotate(Access, onlyWith('selling.team.view')),
     )
     .prefix(`${areaPath('selling')}/team`)
     .middleware(InAreaMarket)
@@ -215,9 +225,7 @@ const handlers = HttpApiBuilder.group(TeamApi, 'team', (all) =>
 );
 
 /** `/team`: who works in the shop of whoever asks, and what they may do there. */
-export const teamRoutes = HttpApiBuilder.layer(TeamApi).pipe(
-  Layer.provide(handlers),
-);
+export const teamRoutes = routesOf(TeamApi).pipe(Layer.provide(handlers));
 
 const ownShop = Effect.gen(function* () {
   const market = yield* CurrentAreaMarket;

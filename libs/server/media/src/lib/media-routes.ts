@@ -15,6 +15,8 @@ import {
   WithoutToken,
   refusals,
   textUpTo,
+  NotForAgents,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   Access,
@@ -40,6 +42,10 @@ const MediaApi = HttpApi.make('media').add(
         success: HttpApiSchema.NoContent,
         error: refusals,
       })
+        .annotate(
+          NotForAgents,
+          'Takes the bytes of a picture, which a tool can’t hold',
+        )
         .annotate(BodyLimit, IMAGE_RULES.maxMegabytes * MEGABYTE)
         // The address of a ticket is a secret already.
         .annotate(WithoutToken, true),
@@ -47,7 +53,10 @@ const MediaApi = HttpApi.make('media').add(
         params,
         success: Schema.Uint8Array.pipe(HttpApiSchema.asUint8Array()),
         error: refusals,
-      }),
+      }).annotate(
+        NotForAgents,
+        'Gives the bytes of a picture, which a tool can’t hold',
+      ),
     )
     .prefix('/api/media/files')
     .middleware(FromVisitor),
@@ -63,7 +72,12 @@ const MediaApi = HttpApi.make('media').add(
           HttpApiSchema.status(201),
         ),
         error: refusals,
-      }).annotate(BodyLimit, 4 * KB),
+      })
+        .annotate(
+          NotForAgents,
+          'The start of an upload, which a tool can’t finish',
+        )
+        .annotate(BodyLimit, 4 * KB),
       HttpApiEndpoint.post('finish', '/:id/finish', {
         params,
         success: Schema.Struct({
@@ -73,7 +87,10 @@ const MediaApi = HttpApi.make('media').add(
           height: Schema.Int,
         }),
         error: refusals,
-      }),
+      }).annotate(
+        NotForAgents,
+        'The end of an upload, which a tool can’t start',
+      ),
     )
     .annotateEndpoints(Access, whenSignedIn)
     .prefix('/api/media/uploads')
@@ -136,6 +153,6 @@ const uploads = HttpApiBuilder.group(
 );
 
 /** `/media`: pictures people send, and everybody sees. */
-export const mediaRoutes = HttpApiBuilder.layer(MediaApi).pipe(
+export const mediaRoutes = routesOf(MediaApi).pipe(
   Layer.provide([files, uploads]),
 );

@@ -8,6 +8,7 @@ import {
   CurrentVisitor,
   Visitor,
   allowedTo,
+  can,
   signedIn,
 } from '@marketplace/server/session';
 
@@ -64,6 +65,16 @@ export class OnPage extends HttpApiMiddleware.Service<
     }),
   );
 }
+
+/** Every page somebody can open, and whether what they save there counts. */
+export const pagesFor = (visitor: Visitor) =>
+  domains.flatMap(({ module, access, view, manage, pages }) => {
+    const isShared = access === 'permission';
+    if (isShared && !can(visitor, view)) return [];
+    const [area, domain] = module.split('/');
+    const mayChange = !isShared || can(visitor, manage);
+    return { area, domain, pages, mayChange };
+  });
 
 const ownerOf = ({ user, sellerId }: Visitor, isOfSeller: boolean) =>
   isOfSeller && sellerId ? `seller ${sellerId}` : `person ${user?.id}`;

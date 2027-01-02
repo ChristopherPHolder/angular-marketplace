@@ -6,7 +6,7 @@ import {
   HttpApiGroup,
   HttpApiSchema,
 } from 'effect/http-api';
-import { item, refusals } from '@marketplace/server/http';
+import { item, refusals, Does, routesOf } from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
   InAreaMarket,
@@ -39,7 +39,10 @@ const offer = <
     payload: Schema.Struct({ choice, listingId: Schema.optionalKey(id) }),
     success: item.pipe(HttpApiSchema.status(201)),
     error: refusals,
-  });
+  }).annotate(
+    Does,
+    `Gets the person an offer for ${kind} from a partner of the market. It binds nobody: \`files.read\` has what follows`,
+  );
 
 const OffersApi = HttpApi.make('offers').add(
   HttpApiGroup.make('offers')
@@ -106,6 +109,4 @@ const handlers = HttpApiBuilder.group(
   }),
 );
 
-export const offerRoutes = HttpApiBuilder.layer(OffersApi).pipe(
-  Layer.provide(handlers),
-);
+export const offerRoutes = routesOf(OffersApi).pipe(Layer.provide(handlers));

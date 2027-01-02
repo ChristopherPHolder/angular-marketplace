@@ -15,6 +15,8 @@ import {
   openFields,
   refusals,
   textUpTo,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentMarket,
@@ -62,13 +64,20 @@ const OperatorApi = HttpApi.make('operator').add(
         params: inMarket,
         success: answerOf<Everything>(),
         error: refusals,
-      }).annotate(Access, mayLook),
+      })
+        .annotate(
+          Does,
+          'The groups of people in a market, and what each group gets that others don’t',
+        )
+        .annotate(Access, mayLook),
       /** What one person ends up with, and from where. */
       HttpApiEndpoint.get('person', '/people/:id', {
         params: { ...inMarket, id: Schema.String },
         success: answerOf<PersonalLayers>(),
         error: refusals,
-      }).annotate(Access, mayLook),
+      })
+        .annotate(Does, 'What one person gets, and from which group or choice')
+        .annotate(Access, mayLook),
       HttpApiEndpoint.put('saveGroup', '/groups/:id', {
         params: aGroup,
         payload: Schema.Struct({
@@ -79,25 +88,35 @@ const OperatorApi = HttpApi.make('operator').add(
         }),
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }).annotate(Access, mayChange),
+      })
+        .annotate(Does, 'Makes a group of people, or changes who is in it')
+        .annotate(Access, mayChange),
       HttpApiEndpoint.delete('removeGroup', '/groups/:id', {
         params: aGroup,
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }).annotate(Access, mayChange),
+      })
+        .annotate(Does, 'Removes a group')
+        .annotate(Access, mayChange),
       HttpApiEndpoint.put('set', '/settings/:owner/:subject', {
         params: aSetting,
         payload: openFields,
         success: HttpApiSchema.NoContent,
         error: refusals,
       })
+        .annotate(
+          Does,
+          'Decides what a group or a person gets for a subject, such as their prices',
+        )
         .annotate(Access, mayChange)
         .annotate(BodyLimit, SETTING_LIMIT),
       HttpApiEndpoint.delete('takeBack', '/settings/:owner/:subject', {
         params: aSetting,
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }).annotate(Access, mayChange),
+      })
+        .annotate(Does, 'Takes that back')
+        .annotate(Access, mayChange),
     )
     .prefix('/api/markets/:market/personal/operator')
     .middleware(InMarket)
@@ -176,6 +195,6 @@ const handlers = HttpApiBuilder.group(
 );
 
 /** `/personal/operator`: the groups and what they get, for whoever runs a market. */
-export const operatorRoutes = HttpApiBuilder.layer(OperatorApi).pipe(
+export const operatorRoutes = routesOf(OperatorApi).pipe(
   Layer.provide(handlers),
 );

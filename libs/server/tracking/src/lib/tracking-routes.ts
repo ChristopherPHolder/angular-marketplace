@@ -17,6 +17,8 @@ import {
   refusals,
   sourceId,
   textUpTo,
+  NotForAgents,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentMarket,
@@ -61,6 +63,10 @@ const TrackingApi = HttpApi.make('tracking').add(
         success: HttpApiSchema.NoContent,
         error: refusals,
       })
+        .annotate(
+          NotForAgents,
+          'What browsers count. An agent looks at nothing',
+        )
         .annotate(BodyLimit, 64 * KB)
         .annotate(WithoutToken, true),
     )
@@ -104,6 +110,6 @@ const handlers = HttpApiBuilder.group(
  * `POST /markets/:market/tracking`. A beacon can't add a header, so this is a
  * write without protection against forgery. All it can do is count.
  */
-export const trackingRoutes = HttpApiBuilder.layer(TrackingApi).pipe(
+export const trackingRoutes = routesOf(TrackingApi).pipe(
   Layer.provide(handlers),
 );

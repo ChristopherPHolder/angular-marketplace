@@ -12,6 +12,8 @@ import {
   clientAddress,
   refusals,
   textUpTo,
+  NotForAgents,
+  routesOf,
 } from '@marketplace/server/http';
 import { CurrentVisitor, FromVisitor } from '@marketplace/server/session';
 import { LiveHub, LiveMessage } from './live-hub';
@@ -26,7 +28,7 @@ const LiveApi = HttpApi.make('live').add(
         query: { market: Schema.optionalKey(textUpTo(100)) },
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }),
+      }).annotate(NotForAgents, 'A connection that stays open, for the app'),
     )
     .prefix('/api')
     .middleware(FromVisitor),
@@ -84,9 +86,7 @@ const handlers = HttpApiBuilder.group(
  * `GET /events?market=…`: one connection per tab. Whoever is signed in hears
  * what is for them, and everybody what is public in the market they look at.
  */
-export const liveRoutes = HttpApiBuilder.layer(LiveApi).pipe(
-  Layer.provide(handlers),
-);
+export const liveRoutes = routesOf(LiveApi).pipe(Layer.provide(handlers));
 
 // JSON has no line breaks of its own, which would end the message.
 const asEvent = ({ topic, message }: LiveMessage) =>

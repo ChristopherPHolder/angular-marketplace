@@ -8,7 +8,7 @@ import {
 import type { Listing } from '@marketplace/entities/listing/model';
 import type { Question } from '@marketplace/entities/question/model';
 import type { QuestionsForMe } from '@marketplace/listing/questions/util';
-import { answerOf, refusals } from '@marketplace/server/http';
+import { answerOf, refusals, Does, routesOf } from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
   InAreaMarket,
@@ -29,7 +29,12 @@ const QuestionsApi = HttpApi.make('questions').add(
         params: inMarket,
         success: answerOf<QuestionsForMe>(),
         error: refusals,
-      }).annotate(Access, whenSignedIn),
+      })
+        .annotate(
+          Does,
+          'The questions about listings that wait for an answer of the shop. Answer one with `entities.change`',
+        )
+        .annotate(Access, whenSignedIn),
     )
     .prefix(`${areaPath('listing')}/questions`)
     .middleware(InAreaMarket)
@@ -65,6 +70,6 @@ const handlers = HttpApiBuilder.group(QuestionsApi, 'questions', (all) =>
 );
 
 /** What people want to know from the shop of whoever asks. */
-export const questionRoutes = HttpApiBuilder.layer(QuestionsApi).pipe(
+export const questionRoutes = routesOf(QuestionsApi).pipe(
   Layer.provide(handlers),
 );

@@ -20,6 +20,8 @@ import {
   NotFound,
   answerOf,
   refusals,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
@@ -49,12 +51,12 @@ const LoyaltyApi = HttpApi.make('loyalty').add(
         params: inMarket,
         success: answerOf<LoyaltyAnswer>(),
         error: refusals,
-      }),
+      }).annotate(Does, 'The loyalty points and rewards of the person'),
       HttpApiEndpoint.post('take', '/rewards/:id', {
         params: { ...inMarket, id: Schema.String },
         success: answerOf<LoyaltyAnswer>(),
         error: refusals,
-      }),
+      }).annotate(Does, 'Takes a reward for points, by the id of the reward'),
     )
     .annotateEndpoints(Access, whenSignedIn)
     .prefix(`${areaPath('account')}/loyalty`)
@@ -143,9 +145,7 @@ const handlers = HttpApiBuilder.group(
  * counted from the orders every time, so a returned order takes its points
  * along. What was taken is in memory, like everything the demo keeps.
  */
-export const loyaltyRoutes = HttpApiBuilder.layer(LoyaltyApi).pipe(
-  Layer.provide(handlers),
-);
+export const loyaltyRoutes = routesOf(LoyaltyApi).pipe(Layer.provide(handlers));
 
 /** Worth something, so nobody may guess it: not from `Random`. */
 const newCode = (): string =>

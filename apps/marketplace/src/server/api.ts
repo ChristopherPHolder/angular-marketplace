@@ -6,7 +6,7 @@ import {
   historyRoutes,
   lateSales,
 } from '@marketplace/server/entities';
-import { unknownAddresses } from '@marketplace/server/http';
+import { DescribedEndpoints, unknownAddresses } from '@marketplace/server/http';
 import {
   LiveHub,
   liveUpdates,
@@ -137,4 +137,6 @@ export const api = ({
       EntityChanges.layer,
       ChangeChecks.layer,
     ]),
+    // All routes say what they do, and agents find it here.
+    Layer.provide(Layer.sync(DescribedEndpoints, () => [])),
   );

@@ -7,7 +7,7 @@ import {
   HttpApiSchema,
 } from 'effect/http-api';
 import { ConfigurationLayer } from '@marketplace/core/configuration/util';
-import { answerOf, refusals } from '@marketplace/server/http';
+import { answerOf, refusals, Does, routesOf } from '@marketplace/server/http';
 import { Markets, SEES_UNOPENED } from '@marketplace/server/open-market';
 import { Access, FromVisitor, onlyWith } from '@marketplace/server/session';
 import { NewMarket } from './define-market';
@@ -25,16 +25,23 @@ const MarketListApi = HttpApi.make('market-list').add(
       HttpApiEndpoint.get('all', '/markets', {
         success: forEverybody(Schema.Array(Summary)),
         error: refusals,
-      }),
+      }).annotate(Does, 'The open markets'),
       HttpApiEndpoint.post('start', '/markets', {
         payload: NewMarket,
         success: Summary.pipe(HttpApiSchema.status(201)),
         error: refusals,
-      }).annotate(Access, onlyWith('studio.markets.manage')),
+      })
+        .annotate(
+          Does,
+          'Starts a new market. The tool `create_market` does the same and says more',
+        )
+        .annotate(Access, onlyWith('studio.markets.manage')),
       HttpApiEndpoint.get('unopened', '/unopened-markets', {
         success: Schema.Array(Summary),
         error: refusals,
-      }).annotate(Access, onlyWith(SEES_UNOPENED)),
+      })
+        .annotate(Does, 'The markets that somebody is still setting up')
+        .annotate(Access, onlyWith(SEES_UNOPENED)),
       HttpApiEndpoint.get('presets', '/presets', {
         success: Schema.Array(
           Schema.Struct({
@@ -44,10 +51,15 @@ const MarketListApi = HttpApi.make('market-list').add(
           }),
         ),
         error: refusals,
-      }).annotate(
-        Access,
-        onlyWith('studio.presets.view', 'studio.markets.view'),
-      ),
+      })
+        .annotate(
+          Does,
+          'The looks a new market can start from, with all they decide',
+        )
+        .annotate(
+          Access,
+          onlyWith('studio.presets.view', 'studio.markets.view'),
+        ),
     )
     .prefix('/api')
     .middleware(FromVisitor),
@@ -80,7 +92,7 @@ const handlers = HttpApiBuilder.group(
  * `/markets`, `/unopened-markets` and `/presets`: every market of this server,
  * those that somebody is still setting up, and what new ones start from.
  */
-export const marketListRoutes = HttpApiBuilder.layer(MarketListApi).pipe(
+export const marketListRoutes = routesOf(MarketListApi).pipe(
   Layer.provide(handlers),
   Layer.provide(NewMarkets.layer),
 );

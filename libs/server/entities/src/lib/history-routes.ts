@@ -16,6 +16,8 @@ import {
   oneOf,
   refusals,
   textUpTo,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   Access,
@@ -46,7 +48,10 @@ const HistoryApi = HttpApi.make('history').add(
         params: entityInAddress,
         success: Schema.Struct({ items: Schema.Array(ShownEntry) }),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'What happened to one record, and what people wrote about it',
+      ),
       HttpApiEndpoint.post('write', '/:entities/:id', {
         params: entityInAddress,
         payload: Schema.Struct({
@@ -55,12 +60,17 @@ const HistoryApi = HttpApi.make('history').add(
         }),
         success: ShownEntry.pipe(HttpApiSchema.status(201)),
         error: refusals,
-      }).annotate(BodyLimit, 16 * KB),
+      })
+        .annotate(
+          Does,
+          'Writes a message to the other side of an order or a case (`said`), or a note only colleagues see (`noted`)',
+        )
+        .annotate(BodyLimit, 16 * KB),
       HttpApiEndpoint.delete('forget', '/:entities/:id/:entry', {
         params: { ...entityInAddress, entry: Schema.String },
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }),
+      }).annotate(Does, 'Removes something the person wrote'),
     )
     .prefix('/api/markets/:market/history')
     .annotateEndpoints(Access, whenSignedIn)
@@ -122,9 +132,7 @@ const handlers = HttpApiBuilder.group(HistoryApi, 'history', (all) =>
  * `/:entities/:id`: what happened to one thing, and what people wrote about it.
  * Only for the two sides and for staff, also where everybody sees the thing.
  */
-export const historyRoutes = HttpApiBuilder.layer(HistoryApi).pipe(
-  Layer.provide(handlers),
-);
+export const historyRoutes = routesOf(HistoryApi).pipe(Layer.provide(handlers));
 
 const openFollowed = Effect.fnUntraced(function* (address: {
   readonly entities: string;
