@@ -126,7 +126,7 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(2.25rem, 1.25rem + 6vw, 6.5rem);
+  font-size: clamp(2.25rem, min(1.25rem + 6vw, 16svh), 6.5rem);
   line-height: 0.95;
   text-wrap: balance;
 }
@@ -204,7 +204,9 @@ mark {
 /* The first part of a page. The header is clear as long as it is there. */
 :host([data-under-the-header]) {
   margin-block-start: calc(var(--frame-over, 0px) * -1);
-  padding-block: calc(var(--frame-over, 0px) + clamp(3.5rem, 2rem + 6vw, 8rem))
+  padding-block: calc(
+      var(--frame-over, 0px) + min(clamp(3.5rem, 2rem + 6vw, 8rem), 16svh)
+    )
     clamp(3rem, 2rem + 4vw, 6.5rem);
   view-timeline: --under-the-header;
 }

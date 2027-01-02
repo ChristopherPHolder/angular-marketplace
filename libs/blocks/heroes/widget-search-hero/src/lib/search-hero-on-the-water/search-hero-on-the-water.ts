@@ -5,14 +5,12 @@ import {
   ElementRef,
   afterNextRender,
   computed,
-  effect,
   inject,
   input,
   signal,
   viewChild,
 } from '@angular/core';
 import { BlockHeading, BlockSearch } from '@marketplace/blocks/parts/ui';
-import { ScrolledThrough } from '@marketplace/core/motion/ui';
 import { SearchHeroOptions } from '../search-hero-options';
 import type { LivingWater, Seascape } from './living-water';
 
@@ -23,13 +21,12 @@ const PREVIEW = /^data:image\/webp;base64,[\w+/=]+$/;
 
 /**
  * A photo of the sea as large as the window, with the question on it. Once the
- * page has time, the sea in the photo starts to move, and who scrolls on dives
- * into it. Who wants less movement, saves data or has an old browser sees the
- * photo.
+ * page has time, the sea in the photo starts to move. Who wants less movement,
+ * saves data or has an old browser sees the photo.
  */
 @Component({
   selector: 'blocks-search-hero-on-the-water',
-  imports: [BlockHeading, BlockSearch, ScrolledThrough],
+  imports: [BlockHeading, BlockSearch],
   templateUrl: './search-hero-on-the-water.html',
   styleUrl: './search-hero-on-the-water.scss',
   host: {
@@ -54,7 +51,6 @@ export class SearchHeroOnTheWater {
   private readonly view = inject(DOCUMENT).defaultView;
   private readonly photo = viewChild<ElementRef<HTMLImageElement>>('photo');
   private readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
-  private readonly track = viewChild(ScrolledThrough);
   private readonly water = signal<LivingWater | undefined>(undefined);
   private isGone = false;
 
@@ -63,7 +59,6 @@ export class SearchHeroOnTheWater {
       this.isGone = true;
       this.water()?.stop();
     });
-    effect(() => this.water()?.dive(this.track()?.progress() ?? 0));
     afterNextRender(() => void this.wake());
   }
 
@@ -74,6 +69,11 @@ export class SearchHeroOnTheWater {
       (clientX - box.left) / box.width,
       (clientY - box.top) / box.height,
     );
+  }
+
+  /** Also when somebody turns their phone and the other photo fits better. */
+  protected showPhoto(photo: HTMLImageElement): void {
+    this.water()?.show(this.seascape(photo));
   }
 
   private async wake(): Promise<void> {

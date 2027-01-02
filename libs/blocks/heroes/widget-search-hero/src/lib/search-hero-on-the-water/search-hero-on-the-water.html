@@ -1,30 +1,36 @@
-<div class="track" coreScrolledThrough>
-  <div
-    class="stage"
-    [style.--preview]="preview()"
-    [style.--tall-preview]="tallPreview()"
-  >
-    @if (picture(); as picture) {
+<div
+  class="stage"
+  [style.--preview]="preview()"
+  [style.--tall-preview]="tallPreview()"
+>
+  @if (picture(); as picture) {
+    <div class="sea">
       <picture>
         @if (tallPicture(); as tall) {
           <source media="(max-aspect-ratio: 4/5)" [srcset]="tall" />
         }
-        <img #photo alt="" fetchpriority="high" [src]="picture" />
+        <img
+          #photo
+          alt=""
+          fetchpriority="high"
+          [src]="picture"
+          (load)="showPhoto(photo)"
+        />
       </picture>
       <canvas #canvas aria-hidden="true" [class.moving]="isMoving()"></canvas>
-    }
-    <div class="words">
-      <blocks-block-heading
-        [heading]="options().title"
-        [text]="options().text"
-        [level]="1"
-      />
-      <blocks-block-search
-        withIcon
-        [placeholder]="options().placeholder"
-        [asks]="options().asks"
-        withWords
-      />
     </div>
+  }
+  <div class="words">
+    <blocks-block-heading
+      [heading]="options().title"
+      [text]="options().text"
+      [level]="1"
+    />
+    <blocks-block-search
+      withIcon
+      [placeholder]="options().placeholder"
+      [asks]="options().asks"
+      withWords
+    />
   </div>
 </div>

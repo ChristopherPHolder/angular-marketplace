@@ -15,7 +15,7 @@
 }
 
 .track {
-  block-size: calc(100svh + var(--scenes) * 65svh);
+  block-size: calc(100svh + var(--scenes) * 50svh);
   /* `--through` is written here, and inherited by what moves. */
   --at: calc(var(--through, 0) * var(--scenes));
 }
@@ -151,5 +151,30 @@ p {
 
   .buy {
     justify-content: start;
+  }
+}
+
+/* A phone on its side: the picture beside the words, as on a large screen. */
+@media (height < 30rem) and (orientation: landscape) {
+  .stage {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: calc(var(--space) * 6);
+    padding-block: calc(var(--frame-top, 0px) + var(--space) * 4)
+      calc(var(--frame-bottom, 0px) + var(--space) * 4);
+  }
+
+  .pictures {
+    order: 2;
+    block-size: 100%;
+  }
+
+  .words {
+    gap: calc(var(--space) * 3);
+    padding: 0;
+  }
+
+  h2 {
+    font-size: 1.75rem;
   }
 }

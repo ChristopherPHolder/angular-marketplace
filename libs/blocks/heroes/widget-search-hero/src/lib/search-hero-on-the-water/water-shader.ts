@@ -11,9 +11,8 @@ export const WATER = `
 precision highp float;
 uniform sampler2D photo;
 uniform vec2 canvasSize, photoSize, focus;
-uniform float time, horizon, depth, calm, zoom;
+uniform float time, horizon, calm;
 uniform vec3 boat;     // from the left, its waterline, half its width
-uniform vec3 deep;     // the color of the market, far below
 uniform vec3 rings[5]; // where somebody touched the water, and how long ago
 
 float random(vec2 p) {
@@ -37,8 +36,7 @@ void main() {
   // The part of the photo that fits, as "object-fit: cover" would choose it.
   float canvasRatio = canvasSize.x / canvasSize.y, ratio = photoSize.x / photoSize.y;
   vec2 part = canvasRatio > ratio ? vec2(1., ratio / canvasRatio) : vec2(canvasRatio / ratio, 1.);
-  vec2 middle = vec2(focus.x, horizon);
-  vec2 uv = (at * part + (1. - part) * focus - middle) / zoom + middle;
+  vec2 uv = at * part + (1. - part) * focus;
 
   // A boat rocks around its hull. The sky around it gives way, which nobody sees.
   float hull = 0.;
@@ -81,19 +79,5 @@ void main() {
   float glitter = noise(sea * vec2(7., 9.) + vec2(time * .5, time * 1.1))
     * noise(sea * vec2(11., 13.) - vec2(time * .7, -time * .6));
   color += vec3(1., .86, .74) * smoothstep(.52, .8, glitter) * .55 * wet * (1. - closeness * .55);
-
-  // Going under: the surface comes up, and below it the light gets lost.
-  if (depth > 0.) {
-    float surface = 1.06 - depth * 1.16
-      + (.012 * sin(at.x * 7. + time * 1.6) + .007 * sin(at.x * 15. - time * 2.1)) * (1. - depth * .4);
-    float below = at.y - surface, line = 1.5 / canvasSize.y;
-    float rays = noise(vec2(at.x * 7. + below * 3.5 + time * .12, time * .25))
-      * noise(vec2(at.x * 15. + below * 6. - time * .1, 3.));
-    vec3 under = mix(vec3(0., .36, .60) + color * .25, deep, smoothstep(0., .62, below) * .92 + .08)
-      + vec3(.35, .75, .9) * rays * .5 * exp(-max(below, 0.) * 3.2);
-    under = mix(under, deep, smoothstep(.72, 1., depth));
-    color = mix(color, under, smoothstep(-line, line, below));
-    color += vec3(.75, .95, 1.) * exp(-abs(below) * canvasSize.y * .3) * .32 * (1. - smoothstep(.8, 1., depth));
-  }
   gl_FragColor = vec4(color, 1.);
 }`;

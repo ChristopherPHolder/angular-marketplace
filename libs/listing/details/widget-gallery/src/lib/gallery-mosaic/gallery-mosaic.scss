@@ -108,3 +108,11 @@ core-media-image {
     display: none;
   }
 }
+
+/* All of it in view at once on a phone on its side. */
+@media (height < 30rem) and (orientation: landscape) {
+  .row,
+  .row > button {
+    max-block-size: 76svh;
+  }
+}

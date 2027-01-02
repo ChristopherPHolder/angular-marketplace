@@ -152,3 +152,38 @@ button ds-icon {
   }
   @include icon-only;
 }
+/* A phone on its side has room for everything in one row, and only for one. */
+@media (height < 30rem) and (orientation: landscape) {
+  @container (width >= 36rem) {
+    .both.asking {
+      flex-wrap: nowrap;
+      gap: calc(var(--space) * 2);
+      padding: calc(var(--space) * 2);
+
+      label {
+        flex: 1.6 1 0;
+        padding-inline-end: 0;
+      }
+
+      /* The button has the same one. */
+      label ds-icon {
+        display: none;
+      }
+
+      input {
+        font-size: 1rem;
+        text-overflow: ellipsis;
+      }
+
+      select {
+        flex: 1 1 0;
+        padding-inline-start: calc(var(--space) * 3);
+        font-size: 0.875rem;
+      }
+
+      button {
+        min-inline-size: 3.5rem;
+      }
+    }
+  }
+}

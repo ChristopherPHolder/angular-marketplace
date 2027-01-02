@@ -58,6 +58,9 @@ const LIKE: Readonly<Record<string, ArrangementName>> = {
       margin: 0 0 calc(var(--space) * 3);
       color: var(--color-text-muted);
     }
+    .photos {
+      --loading-least: min(100%, 16rem);
+    }
     .end {
       display: flex;
       flex-wrap: wrap;

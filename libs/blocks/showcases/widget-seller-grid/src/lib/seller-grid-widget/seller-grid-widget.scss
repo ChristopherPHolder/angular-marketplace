@@ -93,6 +93,13 @@ li {
   }
 }
 
+/* So many beside each other that only small names fit without breaking a word. */
+@container (34rem <= width < 56rem) {
+  .logo {
+    font-size: 1rem;
+  }
+}
+
 /* Quiet until somebody points at one. */
 .mark {
   display: grid;

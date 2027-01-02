@@ -53,5 +53,16 @@
     (retry)="search.reload()"
   />
 } @else {
-  <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+  <!-- As large as what comes, so that nothing jumps once it is there. -->
+  @if (options.card === 'photo-first') {
+    <ds-loading-state
+      class="photos"
+      like="card"
+      size="3 / 2"
+      [count]="6"
+      [label]="'Loading' | text"
+    />
+  } @else {
+    <ds-loading-state like="tile" [count]="4" [label]="'Loading' | text" />
+  }
 }

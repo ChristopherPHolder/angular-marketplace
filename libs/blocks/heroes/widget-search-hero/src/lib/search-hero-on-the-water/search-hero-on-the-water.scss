@@ -1,40 +1,21 @@
 :host {
   display: block;
   /* From one side of the window to the other, and up under a clear header. */
-  margin: calc(var(--frame-over, 0px) * -1) calc(50% - 50vw) 0;
-  /* It ends in the dark, which the next part comes up in. */
-  margin-block-end: -25svh;
+  margin: calc(var(--frame-over, 0px) * -1) calc(50% - 50vw)
+    calc(var(--frame-top, 0px) * -1);
+  /* The next part lies over its end, which is dark by then: it keeps as much free for the header. */
   /* For the header, which is clear as long as this is there. */
   view-timeline: --under-the-header;
   color: var(--color-on-strong, var(--color-on-primary));
   --color-heading: currentcolor;
 }
 
-.track {
-  position: relative;
-  block-size: 130svh;
-
-  /* Darker and darker down to where the next part begins, so nobody sees an edge. */
-  &::after {
-    position: absolute;
-    inset: auto 0 calc(25svh - 1px);
-    block-size: 20svh;
-    background: linear-gradient(
-      transparent,
-      var(--color-strong, var(--color-primary))
-    );
-    pointer-events: none;
-    content: '';
-  }
-}
-
 .stage {
-  position: sticky;
-  inset-block-start: 0;
+  position: relative;
   isolation: isolate;
   display: grid;
   align-items: end;
-  block-size: 100svh;
+  min-block-size: 100svh;
   overflow: clip;
   background: var(--color-strong, var(--color-primary)) var(--preview, none)
     center / cover;
@@ -46,13 +27,17 @@
   }
 }
 
+.sea,
 img,
 canvas {
   position: absolute;
-  z-index: -2;
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
+}
+
+.sea {
+  z-index: -2;
 }
 
 img {
@@ -65,8 +50,6 @@ img {
 }
 
 canvas {
-  /* How deep it gets, for the drawing. */
-  color: var(--color-strong, var(--color-text));
   opacity: 0;
   transition: opacity 0.6s;
 
@@ -75,7 +58,27 @@ canvas {
   }
 }
 
-/* The words have to be read on every photo. */
+/* While it scrolls away, the sea stays back a little. The browser does that by itself. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sea {
+      animation: stays-back linear both;
+      animation-timeline: --under-the-header;
+      animation-range: exit;
+    }
+  }
+}
+
+@keyframes stays-back {
+  to {
+    translate: 0 16%;
+  }
+}
+
+/*
+ * The words have to be read on every photo. And it ends in the dark the next part
+ * begins with, so nobody sees an edge.
+ */
 .stage::before {
   position: absolute;
   z-index: -1;
@@ -86,20 +89,12 @@ canvas {
       transparent 22%
     ),
     linear-gradient(
-      transparent 50%,
-      color-mix(in srgb, var(--color-strong, #000) 68%, transparent) 84%
+      transparent 22%,
+      color-mix(in srgb, var(--color-strong, #000) 24%, transparent) 50%,
+      color-mix(in srgb, var(--color-strong, #000) 72%, transparent) 78%,
+      var(--color-strong, var(--color-primary))
+        calc(100% - var(--frame-top, 0px))
     );
-  opacity: calc(1 - var(--through, 0) * 2);
-  content: '';
-}
-
-/* Where the water doesn't move, it only gets dark. */
-.stage:not(:has(.moving))::after {
-  position: absolute;
-  inset: 0;
-  background: var(--color-strong, var(--color-text));
-  opacity: calc(var(--through, 0) * 1.1);
-  pointer-events: none;
   content: '';
 }
 
@@ -109,11 +104,10 @@ canvas {
   box-sizing: border-box;
   inline-size: min(100%, 1360px);
   margin-inline: auto;
-  padding: 0 calc(var(--space) * 4)
-    calc(var(--frame-bottom, 0px) + var(--space) * 8);
-  opacity: calc(1 - var(--through, 0) * 2.6);
-  translate: 0 calc(var(--through, 0) * -22svh);
-  --heading-size: clamp(3.25rem, 15vw, 8.5rem);
+  padding: calc(var(--frame-over, 0px) + var(--space) * 4)
+    calc(var(--space) * 4) calc(var(--frame-bottom, 0px) + var(--space) * 6);
+  /* A phone on its side is wide, and has no room for large words. */
+  --heading-size: clamp(2.25rem, min(15vw, 15svh), 8.5rem);
 }
 
 blocks-block-heading {
@@ -130,7 +124,8 @@ blocks-block-search {
   .words {
     align-self: center;
     gap: calc(var(--space) * 9);
-    padding: calc(var(--space) * 18) calc(var(--space) * 8) 0;
+    padding: calc(var(--frame-over, 0px) + var(--space) * 4)
+      calc(var(--space) * 8) calc(var(--space) * 4);
   }
 
   .stage::before {
@@ -145,27 +140,29 @@ blocks-block-search {
         transparent 70%
       ),
       linear-gradient(
-        transparent 70%,
-        color-mix(in srgb, var(--color-strong, #000) 50%, transparent)
+        transparent 65%,
+        color-mix(in srgb, var(--color-strong, #000) 50%, transparent) 84%,
+        var(--color-strong, var(--color-primary))
+          calc(100% - var(--frame-top, 0px))
       );
   }
 }
 
-/* Nothing dives, so the next part waits below. */
-@media (prefers-reduced-motion: reduce) {
-  :host {
-    margin-block-end: 0;
+/* A phone on its side: the name in one line, and the search right below it. */
+@media (height < 30rem) and (orientation: landscape) {
+  .words {
+    align-self: end;
+    gap: calc(var(--space) * 4);
+    padding-block: calc(var(--frame-over, 0px) + var(--space) * 2)
+      calc(var(--frame-bottom, 0px) + var(--space) * 4);
   }
 
-  .track {
-    block-size: 100svh;
-
-    &::after {
-      content: none;
-    }
+  blocks-block-heading {
+    gap: calc(var(--space) * 2);
+    max-inline-size: none;
   }
 
-  canvas {
-    display: none;
+  blocks-block-search {
+    max-inline-size: 860px;
   }
 }
