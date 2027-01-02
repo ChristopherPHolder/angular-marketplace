@@ -1,5 +1,4 @@
 import { Component, computed, inject, resource } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { AgentAccess } from '@marketplace/core/actions/ui';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -18,7 +17,6 @@ import { DemoPeople } from '../demo-people/demo-people';
     DemoPeople,
     ErrorMessage,
     Icon,
-    RouterLink,
     Skeleton,
     SkeletonGroup,
     TextPipe,

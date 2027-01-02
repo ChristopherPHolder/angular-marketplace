@@ -1,9 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Modules } from '@marketplace/core/modules/util';
 import {
+  CHOSEN_MARKET,
   Navigation,
   OpenPlace,
 } from '@marketplace/core/navigation/data-access';
@@ -53,7 +53,6 @@ const WHILE_PAYING: readonly string[] = [
     Icon,
     LanguageSwitch,
     MarketLink,
-    RouterLink,
     SocialLinks,
     TextPipe,
     WidgetHost,
@@ -71,6 +70,9 @@ export class MarketFooter {
   protected readonly dialled = computed(() =>
     this.identity().phone?.replace(/[^\d+]/g, ''),
   );
+
+  /** The site is this market, so there are no others to go to. */
+  protected readonly isOnlyMarket = inject(CHOSEN_MARKET) !== undefined;
 
   /** Somebody pays: only what they may need for that stays. */
   protected readonly isCalm = inject(OpenPlace).isCalm;

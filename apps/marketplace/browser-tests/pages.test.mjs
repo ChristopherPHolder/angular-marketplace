@@ -113,6 +113,56 @@ describe(
       assert.equal(await isAsked(500), false);
     });
 
+    // The look of the next page breaks the one before it, for as long as it shows.
+    for (const { from, shown, link, next } of [
+      {
+        from: '',
+        shown: 'mkt-start-page h1',
+        link: 'a[href="/solestead"]',
+        next: 'mkt-market-footer',
+      },
+      {
+        from: 'solestead',
+        shown: 'mkt-market-footer',
+        link: 'mkt-market-footer a[href="/"]',
+        next: 'mkt-start-page',
+      },
+    ]) {
+      test(`keep their own look on the way from /${from} until the next is there`, async () => {
+        await browser.resize(1440, 900);
+        await browser.open(`${server.origin}/${from}`);
+        await browser.evaluate(`(() => {
+          const shown = document.querySelector('${shown}');
+          const readLook = () => {
+            const { fontFamily, color } = getComputedStyle(shown);
+            return fontFamily + color;
+          };
+          const look = readLook();
+          sessionStorage.setItem('look', 'kept');
+          const watch = () => {
+            if (!shown.isConnected) return;
+            if (readLook() !== look) sessionStorage.setItem('look', 'lost');
+            requestAnimationFrame(watch);
+          };
+          watch();
+          document.querySelector('${link}').click();
+        })()`);
+
+        const hasArrived = () =>
+          browser
+            .evaluate(`Boolean(document.querySelector('${next}'))`)
+            // The page it asks may just be going.
+            .catch(() => false);
+        for (let tries = 0; tries < 100 && !(await hasArrived()); tries++)
+          await sleep(50);
+        assert.ok(await hasArrived());
+        assert.equal(
+          await browser.evaluate(`sessionStorage.getItem('look')`),
+          'kept',
+        );
+      });
+    }
+
     // jsdom has no layout and no scrolling that could take the finger away.
     test('turn the pictures of a card under a finger', async () => {
       await browser.resize(390, 844);
