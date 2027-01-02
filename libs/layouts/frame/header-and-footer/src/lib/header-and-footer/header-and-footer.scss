@@ -56,7 +56,8 @@ header {
 }
 
 /*
- * Over a picture at the top of a page it is clear, until that has gone by. What
+ * Over a picture at the top of a page it is clear, until somebody scrolls: the
+ * words on the picture would go by behind the ones in the header. What
  * goes up under it has `data-under-the-header`, and in its styles the timeline
  * `--under-the-header`. In a browser that can't follow the scrolling, the header
  * keeps its color, so its words can always be read.
@@ -68,11 +69,11 @@ header {
     header {
       animation: takes-its-color linear both;
       animation-timeline: --under-the-header;
-      animation-range: exit 75% exit 95%;
+      animation-range: exit 1rem exit 6rem;
     }
 
     main {
-      --frame-over: var(--frame-top);
+      --frame-over: var(--header);
     }
   }
 }
@@ -89,8 +90,13 @@ header {
   z-index: 3;
 }
 
+/* How high the header is. */
+.body {
+  --header: 57px;
+}
+
 .sticky ~ .body {
-  --frame-top: 57px;
+  --frame-top: var(--header);
   --frame-height: calc(100dvh - var(--frame-top));
 }
 
@@ -189,8 +195,8 @@ footer {
   .brand {
     flex-basis: 300px;
   }
-  .sticky ~ .body {
-    --frame-top: 73px;
+  .body {
+    --header: 73px;
   }
   /* The name and the tools stand in the header themselves, with the menu in between. */
   :host([data-navigation='between']) {
@@ -208,8 +214,8 @@ footer {
     flex: 1 0 100%;
     min-block-size: 44px;
   }
-  :host([data-navigation='below']) .sticky ~ .body {
-    --frame-top: 117px;
+  :host([data-navigation='below']) .body {
+    --header: 117px;
   }
   aside {
     position: sticky;
@@ -226,6 +232,21 @@ footer {
   }
 }
 
+/* In between, the name, the menu and the tools don't fit in one row: the menu gets its own. */
+@media (48rem <= width < 70rem) {
+  :host([data-navigation='between']) {
+    nav {
+      flex: 1 0 100%;
+      order: 3;
+      min-block-size: 44px;
+    }
+
+    .body {
+      --header: 117px;
+    }
+  }
+}
+
 /*
  * A header of glass. Pages that begin with a picture pull it up under it, and
  * where nobody has scrolled yet nothing separates the two.
@@ -238,7 +259,7 @@ footer {
   }
 
   main {
-    --frame-over: 57px;
+    --frame-over: var(--header);
   }
 
   @supports (animation-timeline: scroll()) {
@@ -295,12 +316,8 @@ footer {
       flex: 1 0 100%;
     }
 
-    .sticky ~ .body {
-      --frame-top: 101px;
-    }
-
-    main {
-      --frame-over: 101px;
+    .body {
+      --header: 101px;
     }
   }
 }
@@ -323,13 +340,23 @@ footer {
       translate: -50% 0;
     }
 
-    .sticky ~ .body {
-      --frame-top: 73px;
-      --frame-edge: var(--edge);
+    .body {
+      --header: 73px;
     }
 
-    main {
-      --frame-over: 73px;
+    .sticky ~ .body {
+      --frame-edge: var(--edge);
     }
+  }
+}
+
+/* A phone on its side needs the height: the header goes away with the page. */
+@media (height < 30rem) and (orientation: landscape) {
+  .sticky {
+    position: relative;
+  }
+
+  .sticky ~ .body {
+    --frame-top: 0px;
   }
 }

@@ -31,7 +31,7 @@ const GONE = 9;
 export function startWater(
   canvas: HTMLCanvasElement,
   photo: HTMLImageElement,
-  { focus, horizon, boat }: Seascape,
+  seascape: Seascape,
 ) {
   const gl = canvas.getContext('webgl', {
     alpha: false,
@@ -50,17 +50,22 @@ export function startWater(
     return places.get(name) ?? null;
   };
   drawOnWholeCanvas(gl, program);
-  usePhoto(gl, photo);
-  gl.uniform2f(at('photoSize'), photo.naturalWidth, photo.naturalHeight);
-  gl.uniform2f(at('focus'), ...focus);
-  gl.uniform1f(at('horizon'), horizon);
-  gl.uniform3f(at('boat'), ...(boat ?? ([0, 0, 0] as const)));
-  gl.uniform3f(at('deep'), ...colorOf(view.getComputedStyle(canvas).color));
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+
+  let { focus, horizon } = seascape;
+  const show = (next: Seascape) => {
+    ({ focus, horizon } = next);
+    usePhoto(gl, photo);
+    gl.uniform2f(at('photoSize'), photo.naturalWidth, photo.naturalHeight);
+    gl.uniform2f(at('focus'), ...focus);
+    gl.uniform1f(at('horizon'), horizon);
+    gl.uniform3f(at('boat'), ...(next.boat ?? ([0, 0, 0] as const)));
+  };
+  show(seascape);
 
   const rings = Array.from({ length: RINGS }, () => [0, 0, GONE]);
   let nextRing = 0;
   let lastRing = 0;
-  let depth = 0;
   let scale = 1;
   let isHalf = false;
   let frames = 0;
@@ -113,8 +118,6 @@ export function startWater(
     const awake = Math.min(1, time / WAKES_IN);
     gl.uniform1f(at('time'), time + 20);
     gl.uniform1f(at('calm'), awake * awake * (3 - 2 * awake));
-    gl.uniform1f(at('depth'), depth);
-    gl.uniform1f(at('zoom'), 1 + depth * 0.12);
     gl.uniform3fv(at('rings'), rings.flat());
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
@@ -134,10 +137,8 @@ export function startWater(
   resized.observe(canvas);
 
   return {
-    /** From 0, at the surface, to 1, where no light gets to. */
-    dive: (to: number) => {
-      depth = to;
-    },
+    /** The same picture element has another photo, as after turning a phone. */
+    show,
     /** Somebody touches the canvas: both from 0 to 1. */
     touch: (x: number, y: number) => {
       const now = view.performance.now();
@@ -201,7 +202,6 @@ function drawOnWholeCanvas(
 }
 
 function usePhoto(gl: WebGLRenderingContext, photo: HTMLImageElement): void {
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, photo);
   for (const [name, value] of [
     [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
@@ -211,12 +211,4 @@ function usePhoto(gl: WebGLRenderingContext, photo: HTMLImageElement): void {
   ]) {
     gl.texParameteri(gl.TEXTURE_2D, name, value);
   }
-}
-
-/** `rgb(8, 20, 56)` in shares of 1. */
-function colorOf(computed: string): [number, number, number] {
-  const [red = 0, green = 0, blue = 0] = (computed.match(/[\d.]+/g) ?? []).map(
-    (part) => Number(part) / 255,
-  );
-  return [red, green, blue];
 }

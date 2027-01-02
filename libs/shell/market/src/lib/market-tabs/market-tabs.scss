@@ -65,3 +65,17 @@ span {
     color: var(--color-on-button, var(--color-on-primary));
   }
 }
+
+/* A phone on its side has little height: each word beside its picture, in a low row. */
+@media (width < 48rem) and (height < 30rem) and (orientation: landscape) {
+  a {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: calc(var(--space) * 1.5);
+    block-size: 44px;
+  }
+
+  .out span {
+    inline-size: 36px;
+  }
+}

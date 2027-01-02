@@ -29,7 +29,7 @@ describe(provideScrolling, () => {
     await router.navigateByUrl('/offer');
 
     // The router itself scrolls only a moment after this.
-    expect(scrolledByRouter).toHaveBeenCalledTimes(1);
+    await expect.poll(() => scrolledByRouter.mock.calls.length).toBe(1);
   });
 
   it('stays where it is when only filters change', async () => {
@@ -38,6 +38,40 @@ describe(provideScrolling, () => {
     scrolledByRouter.mockClear();
 
     await router.navigateByUrl('/offers?color=red');
+
+    expect(scrolledByRouter).not.toHaveBeenCalled();
+  });
+
+  it('keeps people where they were while the page they came back to grows', async () => {
+    let grow = () => undefined as void;
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(grown: () => void) {
+          grow = grown;
+        }
+        observe = vi.fn();
+        disconnect = () => (grow = () => undefined);
+      },
+    );
+    onTestFinished(() => void vi.unstubAllGlobals());
+    const { router, scrolledByRouter } = await startApp();
+    await router.navigateByUrl('/offers');
+    await router.navigateByUrl('/offer');
+    const isBack = () => router.url === '/offers';
+    history.back();
+    await expect.poll(isBack).toBe(true);
+    scrolledByRouter.mockClear();
+
+    await expect
+      .poll(() => {
+        grow();
+        return scrolledByRouter.mock.calls.length;
+      })
+      .toBeGreaterThan(0);
+    window.dispatchEvent(new Event('wheel'));
+    scrolledByRouter.mockClear();
+    grow();
 
     expect(scrolledByRouter).not.toHaveBeenCalled();
   });

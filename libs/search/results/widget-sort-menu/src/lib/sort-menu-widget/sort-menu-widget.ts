@@ -92,6 +92,9 @@ const LOOKS: readonly { readonly look: ResultLook; readonly label: string }[] =
           </p>
         }
       }
+    } @else if (options.count === 'heading' && !search.error()) {
+      <!-- Keeps the place, so that nothing below moves once the number is there. -->
+      <p class="heading" aria-hidden="true">&nbsp;</p>
     }`,
   styles: `
     :host {
@@ -118,7 +121,8 @@ const LOOKS: readonly { readonly look: ResultLook; readonly label: string }[] =
     p {
       margin: calc(var(--space) * 4) 0 0;
     }
-    h1 {
+    h1,
+    .heading {
       font: 700 1.5rem / 1.3 var(--font-heading);
     }
     label span {

@@ -12,6 +12,9 @@ import { Movement } from '@marketplace/core/motion/ui';
 import { planEntrance } from '@marketplace/core/motion/util';
 import { AppearingChoice, appearingOnScreen } from '../appearing-on-screen';
 
+/** Until a page has taken the place of the one before. In milliseconds. */
+const ARRIVES_IN = 500;
+
 /**
  * Lets something move into place the first time it is scrolled to, the way the
  * market chose. With `one-after-another` its children do, so put it on the list
@@ -57,8 +60,16 @@ export class Appearing {
         observer.disconnect();
         if (isWaiting) this.play();
       });
-      observer.observe(this.element);
-      destroyRef.onDestroy(() => observer.disconnect());
+      // Sooner, the page before or its scroll position would still decide what is
+      // below the screen, and this would move right after the whole page did.
+      const arriving = view.setTimeout(
+        () => observer.observe(this.element),
+        ARRIVES_IN,
+      );
+      destroyRef.onDestroy(() => {
+        view.clearTimeout(arriving);
+        observer.disconnect();
+      });
     });
   }
 

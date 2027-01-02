@@ -156,7 +156,9 @@ core-section:has(core-widget-host > [hidden]):not(
  */
 @media (width < 48rem) {
   .mkt-has-tabs:not(:has([data-bottom-bar])) {
-    --frame-bottom: calc(63px + env(safe-area-inset-bottom));
+    /* As high as the tabs, which are lower on a phone on its side. */
+    --tabs: 63px;
+    --frame-bottom: calc(var(--tabs) + env(safe-area-inset-bottom));
     --frame-safe-bottom: 0px;
 
     padding-block-end: var(--frame-bottom);
@@ -169,5 +171,11 @@ core-section:has(core-widget-host > [hidden]):not(
 
   .mkt-has-tabs:has([data-bottom-bar]) ~ mkt-market-tabs {
     display: none;
+  }
+}
+
+@media (width < 48rem) and (height < 30rem) and (orientation: landscape) {
+  .mkt-has-tabs:not(:has([data-bottom-bar])) {
+    --tabs: 45px;
   }
 }
