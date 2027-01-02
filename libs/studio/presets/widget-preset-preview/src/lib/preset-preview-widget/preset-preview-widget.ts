@@ -25,10 +25,7 @@ import { PRESET_SECTIONS } from '@marketplace/studio/presets/data-access';
 export class PresetPreviewWidget {
   protected readonly draft = inject(StudioDraft);
   protected readonly pages = inject(MarketsStore).previewPages();
-  protected readonly changes = computed(() => {
-    const changes = Object.entries(this.draft.changes());
-    const isOfPreset = ([name]: [string, unknown]) =>
-      PRESET_SECTIONS.some((section) => section === name);
-    return Object.fromEntries(changes.filter(isOfPreset));
-  });
+  protected readonly changes = computed(() =>
+    this.draft.toPreview(...PRESET_SECTIONS),
+  );
 }

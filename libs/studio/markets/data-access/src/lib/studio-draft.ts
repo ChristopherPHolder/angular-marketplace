@@ -146,6 +146,18 @@ export class StudioDraft {
     return this.api.post(this.path('draft/check'), { changes });
   }
 
+  /**
+   * What a preview shows beside an editor of these sections. In an open market
+   * only they differ from what people see. One that nobody has seen yet shows
+   * every decision so far, as it will open.
+   */
+  toPreview(...sections: readonly SectionName[]): Changes {
+    const changes = this.changes();
+    return this.isOpen()
+      ? only(changes, (name) => sections.includes(name))
+      : changes;
+  }
+
   isEdited(...sections: readonly SectionName[]): boolean {
     return this.unsaved().some((name) => sections.includes(name));
   }

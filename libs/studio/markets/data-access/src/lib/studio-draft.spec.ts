@@ -147,6 +147,17 @@ describe(StudioDraft, () => {
     expect(draft.unsaved()).toEqual([]);
   });
 
+  it('previews every decision until the market opens, then only what is edited', async () => {
+    const changes = { frame: 'side-menu', theme: { radius: '12px' } };
+    const { draft, api } = await openDraft(changes);
+    expect(draft.toPreview('theme')).toEqual({ theme: changes.theme });
+
+    api.onGet(DRAFT, { ...saved(1, changes), isOpen: false });
+    draft.reload();
+
+    await expect.poll(() => draft.toPreview('theme')).toEqual(changes);
+  });
+
   const saved = (revision: number, changes: object) => ({
     revision,
     published,

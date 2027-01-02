@@ -24,8 +24,7 @@ import { PagePreview } from '@marketplace/studio/markets/ui';
 export class InteractionPreviewWidget {
   protected readonly draft = inject(StudioDraft);
   protected readonly pages = inject(MarketsStore).previewPages();
-  protected readonly changes = computed(() => {
-    const { interactions } = this.draft.changes();
-    return interactions ? { interactions } : {};
-  });
+  protected readonly changes = computed(() =>
+    this.draft.toPreview('interactions'),
+  );
 }
