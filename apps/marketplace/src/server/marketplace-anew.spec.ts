@@ -24,7 +24,11 @@ const serverOn = (database = memoryDatabase()) => ({
           isDemo: true,
           isLively: false,
           admin: undefined,
-          sessions: { length: undefined, idle: undefined },
+          sessions: {
+            length: undefined,
+            idle: undefined,
+            agentsForShared: true,
+          },
           markets: undefined,
           marketsFolder: undefined,
         },

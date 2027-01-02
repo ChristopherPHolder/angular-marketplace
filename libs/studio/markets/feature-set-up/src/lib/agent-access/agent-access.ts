@@ -14,6 +14,12 @@ import {
 /** Where an agent finds the marketplace, below its address. */
 const ADDRESS = '/api/mcp';
 
+/** Somebody who tries the demo shares their account with everybody else there. */
+const whyNot = (error: unknown) =>
+  (error as { status?: number } | undefined)?.status === 403
+    ? 'Agents can’t work for an account that people share.'
+    : 'That didn’t work. Try it again in a moment.';
+
 /**
  * Lets an agent set up the market instead: a key in the name of whoever is
  * signed in, and what the agent needs to be told. The key is shown this once.
@@ -28,7 +34,7 @@ export class AgentAccess {
   private readonly markets = inject(MarketsStore);
   private readonly origin = inject(DOCUMENT).location?.origin ?? '';
 
-  protected readonly making = new Attempt();
+  protected readonly making = new Attempt(whyNot);
   protected readonly made = signal<AgentKey | undefined>(undefined);
   protected readonly address = `${this.origin}${ADDRESS}`;
   /** How most agents are told about a server like this. */

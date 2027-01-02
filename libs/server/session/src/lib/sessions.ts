@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { Clock, Context, Duration, Effect, Layer, Scope } from 'effect';
+import { Forbidden } from '@marketplace/server/http';
 import { KeptData } from '@marketplace/server/storage';
 import { Device, readDevice } from './device';
 import { Person } from './person';
@@ -39,6 +40,11 @@ export interface SessionLimits {
   readonly length?: Duration.Input;
   /** How long one may lie unused. */
   readonly idle?: Duration.Input;
+  /**
+   * Programs may work for an account that several people share as well. Online,
+   * that would be a key to every market for anybody who tries the demo.
+   */
+  readonly agentsForShared?: boolean;
 }
 
 export const SESSION_LENGTH = Duration.hours(12);
@@ -75,11 +81,14 @@ export class Sessions extends Context.Service<
     readonly openForAgent: (
       by: OpenSession,
       lasts: Duration.Input,
-    ) => Effect.Effect<{
-      readonly session: OpenSession;
-      /** What the program holds. */
-      readonly key: string;
-    }>;
+    ) => Effect.Effect<
+      {
+        readonly session: OpenSession;
+        /** What the program holds. */
+        readonly key: string;
+      },
+      Forbidden
+    >;
     /** Who a program works for. A token of a browser is no key. */
     readonly findForAgent: (
       key: string | undefined,
@@ -112,6 +121,7 @@ export class Sessions extends Context.Service<
   static readonly layer = ({
     length: lasts = SESSION_LENGTH,
     idle: idles = Duration.infinity,
+    agentsForShared = false,
   }: SessionLimits = {}) =>
     Layer.effect(
       Sessions,
@@ -198,6 +208,11 @@ export class Sessions extends Context.Service<
           { person, signedInAt, device }: OpenSession,
           lasts: Duration.Input,
         ) {
+          if (person.isShared && !agentsForShared) {
+            return yield* new Forbidden({
+              message: 'Agents can’t work for an account that people share',
+            });
+          }
           const now = yield* Clock.currentTimeMillis;
           forgetOld(now);
           const until =

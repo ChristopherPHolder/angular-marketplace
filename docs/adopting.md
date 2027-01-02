@@ -37,6 +37,7 @@ All from the environment. A value that makes no sense stops the server at the st
 | `OTEL_…`                        | nothing is sent  | Where [traces](#traces) go                                              |
 | `DATA_FILE`                     | nothing is kept  | The SQLite file. The container uses `/data/marketplace.db`              |
 | `DEMO`                          | `true`           | `false` closes the demo sign-in, see [below](#sign-in)                  |
+| `DEMO_AGENTS`                   | `false`          | `true` lets agents work for demo people. Only on your own machine       |
 | `LIVELY`                        | `true`           | In a demo: `false` keeps made-up people from bidding and answering      |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | needed if closed | The one staff account. The password needs 10 characters                 |
 | `SESSION_HOURS`                 | `12`             | How long somebody stays signed in at most                               |

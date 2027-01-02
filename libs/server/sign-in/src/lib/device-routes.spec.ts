@@ -65,7 +65,9 @@ describe('deviceRoutes', () => {
   });
 
   it('keeps people apart who share an account', async () => {
-    const server = await createSignInServer(sessionRoutes);
+    const server = await createSignInServer(sessionRoutes, undefined, {
+      agentsForShared: true,
+    });
     const [one, other] = [
       await server.signedIn('fay'),
       await server.signedIn('fay'),
@@ -79,6 +81,16 @@ describe('deviceRoutes', () => {
     await one.delete(DEVICES);
 
     expect((await other.get('/api/session')).json()).not.toBeNull();
+  });
+
+  it('makes no key for an account that anybody can use', async () => {
+    const server = await createSignInServer(sessionRoutes);
+    const fay = await server.signedIn('fay');
+
+    const answer = await fay.post(`${DEVICES}/agents`);
+
+    expect(answer.statusCode).toBe(403);
+    expect((await fay.get(DEVICES)).json()).toHaveLength(1);
   });
 
   it("can't end what belongs to somebody else", async () => {

@@ -18,6 +18,7 @@ The studio had everything for the second half: drafts, revisions, problems that 
 
 - It is among their devices, ends after seven days, and ends when they take it away or change their password.
 - Only `/api/mcp` takes it. As a cookie it opens nothing, and the cookie of a browser is no key.
+- Nobody makes one for an account that several people share, such as the demo people. Anybody is one of them online. `DEMO_AGENTS=true` allows it, and `nx serve` does, because there it is your own machine.
 - No browser sends it by itself, so this one route needs no token against forgery.
 
 **Publishing is a tool too**, marked as destructive. Its description and the instructions of the server say to ask the person first.
