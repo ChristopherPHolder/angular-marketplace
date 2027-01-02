@@ -1,0 +1,171 @@
+:host {
+  display: block;
+  /* From one side of the window to the other, and up under a clear header. */
+  margin: calc(var(--frame-over, 0px) * -1) calc(50% - 50vw) 0;
+  /* It ends in the dark, which the next part comes up in. */
+  margin-block-end: -40svh;
+  /* For the header, which is clear as long as this is there. */
+  view-timeline: --under-the-header;
+  color: var(--color-on-strong, var(--color-on-primary));
+  --color-heading: currentcolor;
+}
+
+.track {
+  position: relative;
+  block-size: 175svh;
+
+  /* Darker and darker down to where the next part begins, so nobody sees an edge. */
+  &::after {
+    position: absolute;
+    inset: auto 0 calc(40svh - 1px);
+    block-size: 24svh;
+    background: linear-gradient(
+      transparent,
+      var(--color-strong, var(--color-primary))
+    );
+    pointer-events: none;
+    content: '';
+  }
+}
+
+.stage {
+  position: sticky;
+  inset-block-start: 0;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  block-size: 100svh;
+  overflow: clip;
+  background: var(--color-strong, var(--color-primary)) var(--preview, none)
+    center / cover;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .stage {
+    background-image: var(--tall-preview, none);
+  }
+}
+
+img,
+canvas {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+img {
+  object-fit: cover;
+  object-position: 60% 62%;
+
+  @media (max-aspect-ratio: 4/5) {
+    object-position: 50% 50%;
+  }
+}
+
+canvas {
+  /* How deep it gets, for the drawing. */
+  color: var(--color-strong, var(--color-text));
+  opacity: 0;
+  transition: opacity 0.6s;
+
+  &.moving {
+    opacity: 1;
+  }
+}
+
+/* The words have to be read on every photo. */
+.stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-strong, #000) 40%, transparent),
+      transparent 22%
+    ),
+    linear-gradient(
+      transparent 50%,
+      color-mix(in srgb, var(--color-strong, #000) 68%, transparent) 84%
+    );
+  opacity: calc(1 - var(--through, 0) * 2);
+  content: '';
+}
+
+/* Where the water doesn't move, it only gets dark. */
+.stage:not(:has(.moving))::after {
+  position: absolute;
+  inset: 0;
+  background: var(--color-strong, var(--color-text));
+  opacity: calc(var(--through, 0) * 1.1);
+  pointer-events: none;
+  content: '';
+}
+
+.words {
+  display: grid;
+  gap: calc(var(--space) * 5);
+  box-sizing: border-box;
+  inline-size: min(100%, 1360px);
+  margin-inline: auto;
+  padding: 0 calc(var(--space) * 4)
+    calc(var(--frame-bottom, 0px) + var(--space) * 8);
+  opacity: calc(1 - var(--through, 0) * 2.6);
+  translate: 0 calc(var(--through, 0) * -22svh);
+  --heading-size: clamp(3.25rem, 15vw, 8.5rem);
+}
+
+blocks-block-heading {
+  gap: calc(var(--space) * 4);
+  max-inline-size: calc(var(--heading-size) * 5.6);
+  --heading-leading: 0.95;
+}
+
+blocks-block-search {
+  max-inline-size: 760px;
+}
+
+@media (width >= 48rem) {
+  .words {
+    align-self: center;
+    gap: calc(var(--space) * 9);
+    padding: calc(var(--space) * 18) calc(var(--space) * 8) 0;
+  }
+
+  .stage::before {
+    background:
+      linear-gradient(
+        color-mix(in srgb, var(--color-strong, #000) 35%, transparent),
+        transparent 24%
+      ),
+      radial-gradient(
+        90% 90% at 8% 52%,
+        color-mix(in srgb, var(--color-strong, #000) 52%, transparent),
+        transparent 70%
+      ),
+      linear-gradient(
+        transparent 70%,
+        color-mix(in srgb, var(--color-strong, #000) 50%, transparent)
+      );
+  }
+}
+
+/* Nothing dives, so the next part waits below. */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    margin-block-end: 0;
+  }
+
+  .track {
+    block-size: 100svh;
+
+    &::after {
+      content: none;
+    }
+  }
+
+  canvas {
+    display: none;
+  }
+}

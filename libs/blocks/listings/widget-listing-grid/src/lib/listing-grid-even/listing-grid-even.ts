@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { BlockHeading } from '@marketplace/blocks/parts/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -8,6 +8,7 @@ import {
   ListingCard,
   ListingCollection,
   ListingMinimalCard,
+  chosenCard,
 } from '@marketplace/entities/listing/ui';
 import { ListingGridOptions } from '../listing-grid-options';
 
@@ -31,13 +32,14 @@ import { ListingGridOptions } from '../listing-grid-options';
         }
       </div>
     }
-    @if (options().card === 'with-chips') {
+    @let hasChips = options().card === 'with-chips';
+    @if (hasChips || options().card === 'photo-first') {
       <entity-listing-collection
-        card="chips"
         link="listing/details"
-        buttons
         even
-        quickView
+        [card]="card()"
+        [buttons]="hasChips"
+        [quickView]="hasChips"
         [columns]="options().columns"
         [label]="options().title || 'Listings' | text"
         [all]="listings()"
@@ -61,4 +63,6 @@ import { ListingGridOptions } from '../listing-grid-options';
 export class ListingGridEven {
   readonly options = input.required<ListingGridOptions>();
   readonly listings = input.required<readonly Listing[]>();
+
+  protected readonly card = computed(() => chosenCard(this.options().card));
 }

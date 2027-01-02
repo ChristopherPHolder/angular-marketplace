@@ -14,8 +14,8 @@ import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { Listing } from '@marketplace/entities/listing/model';
 import {
-  ListingCardName,
   ListingCollection,
+  chosenCard,
 } from '@marketplace/entities/listing/ui';
 import { LoadingMore } from '@marketplace/interactions/loading-more';
 import {
@@ -32,15 +32,6 @@ const LIKE: Readonly<Record<string, ArrangementName>> = {
   'small-tiles': 'grid',
   'large-tiles': 'large-tiles',
   masonry: 'masonry',
-};
-
-/** The card of each choice. A small one is up to the arrangement. */
-const CARDS: Readonly<
-  Record<ResultGridOptions['card'], ListingCardName | undefined>
-> = {
-  small: undefined,
-  'with-facts': 'card',
-  'with-chips': 'chips',
 };
 
 /** What a search found, as pictures beside each other. */
@@ -99,7 +90,7 @@ export class ResultGridWidget {
   private readonly widget = injectWidget<ResultGridOptions>();
   protected readonly design = this.widget.design ?? 'small-tiles';
   protected readonly options = readResultGridOptions(this.widget.options);
-  protected readonly card = CARDS[this.options.card];
+  protected readonly card = chosenCard(this.options.card);
   protected readonly search = injectSearch<Listing>();
   protected readonly like = LIKE[this.design];
   private readonly look = readFromPage(RESULT_LOOK);

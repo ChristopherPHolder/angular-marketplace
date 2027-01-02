@@ -5,17 +5,14 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { RecommendationsStore } from '@marketplace/discovery/recommendations/data-access';
-import { ListingCollection } from '@marketplace/entities/listing/ui';
+import {
+  ListingCollection,
+  chosenCard,
+} from '@marketplace/entities/listing/ui';
 import {
   SimilarListingsOptions,
   readSimilarListingsOptions,
 } from '../similar-listings-options';
-
-const CARDS = {
-  full: undefined,
-  simple: 'minimal',
-  'with-chips': 'chips',
-} as const;
 
 /** Others of the same kind, for people who aren’t sure yet. */
 @Component({
@@ -50,7 +47,7 @@ export class SimilarListingsWidget {
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'carousel';
   protected readonly options = readSimilarListingsOptions(this.widget.options);
-  protected readonly card = CARDS[this.options.card];
+  protected readonly card = chosenCard(this.options.card);
   protected readonly one = this.store.one(() => this.listingId);
   protected readonly listings = this.store.list(() => {
     const listing = this.one.hasValue() ? this.one.value() : undefined;

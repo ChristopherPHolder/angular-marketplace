@@ -5,7 +5,10 @@ import { NumberPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { ListingCollection } from '@marketplace/entities/listing/ui';
+import {
+  ListingCollection,
+  chosenCard,
+} from '@marketplace/entities/listing/ui';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
 import {
   MoreFromThisSellerOptions,
@@ -78,6 +81,7 @@ export class MoreFromThisSellerWidget {
   protected readonly options = readMoreFromThisSellerOptions(
     this.widget.options,
   );
+  protected readonly card = chosenCard(this.options.card);
   protected readonly listings = this.store.listings(() => {
     const sellerId = this.sellerId();
     return sellerId

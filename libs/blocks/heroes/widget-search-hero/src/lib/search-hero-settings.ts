@@ -17,7 +17,30 @@ export const searchHeroSettings = widgetSettings(readSearchHeroOptions, [
   },
   {
     name: 'picture',
-    label: 'Picture behind it, for “with picture”',
+    label: 'Picture behind it, for “with picture” and “on the water”',
+    type: 'text',
+  },
+  {
+    name: 'tallPicture',
+    label: 'Another picture for phones, for “on the water”',
+    type: 'text',
+  },
+  {
+    name: 'horizon',
+    label: 'Where the sea begins in it, from 0 at the top to 1',
+    type: 'number',
+    min: 0.1,
+    max: 0.9,
+  },
+  {
+    name: 'boat',
+    label: 'A boat in it that rocks',
+    help: 'From the left, its waterline and half its width, such as 0.82 0.6 0.14',
+    type: 'text',
+  },
+  {
+    name: 'tallBoat',
+    label: 'The same boat in the picture for phones',
     type: 'text',
   },
   { name: 'tab', label: 'Words on a tab above the question', type: 'text' },

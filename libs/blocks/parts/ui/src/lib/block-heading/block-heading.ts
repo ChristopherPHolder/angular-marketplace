@@ -31,7 +31,7 @@ import { anchorOf } from '../anchor-of';
       scroll-margin-block-start: calc(var(--frame-top, 0px) + var(--space) * 6);
       font-family: var(--font-heading);
       font-size: var(--heading-size, clamp(1.25rem, 1rem + 1.5cqi, 2rem));
-      line-height: 1.15;
+      line-height: var(--heading-leading, 1.15);
       text-wrap: balance;
     }
     p {

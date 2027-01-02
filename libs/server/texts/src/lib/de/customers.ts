@@ -3,7 +3,6 @@ import { Words } from '../words';
 /** What the area `customers` says, in German. */
 export const customers: Words = {
   'Best time': 'Beste Zeit',
-  Call: 'Anrufen',
   'Call back later': 'Später zurückrufen',
   'Call list': 'Anrufliste',
   'How did it go?': 'Wie lief es?',

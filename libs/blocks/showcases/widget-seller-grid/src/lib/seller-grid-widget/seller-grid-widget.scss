@@ -92,3 +92,28 @@ li {
     grid-template-columns: repeat(var(--wanted, 4), minmax(0, 1fr));
   }
 }
+
+/* Quiet until somebody points at one. */
+.mark {
+  display: grid;
+  place-items: center;
+  min-block-size: 44px;
+  color: var(--color-text);
+  font: 600 1.125rem var(--font-heading);
+  text-decoration: none;
+
+  img {
+    inline-size: 7rem;
+    block-size: 4.75rem;
+    object-fit: contain;
+    filter: grayscale(1);
+    mix-blend-mode: multiply;
+    transition: filter var(--motion);
+  }
+}
+
+@media (hover: hover) {
+  .mark:hover img {
+    filter: none;
+  }
+}

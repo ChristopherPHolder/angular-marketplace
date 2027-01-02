@@ -129,9 +129,13 @@ export interface Section {
 export interface SectionLook {
   /**
    * The colors come from the theme: `--color-surface`, `--color-tint`,
-   * `--color-strong`. A `panel` is only as wide as the page.
+   * `--color-strong`, `--color-primary`. A `panel` is only as wide as the page.
    */
-  readonly ground?: 'soft' | 'tinted' | 'strong' | 'picture' | 'panel';
+  readonly ground?: 'soft' | 'tinted' | 'strong' | 'main' | 'picture' | 'panel';
+  /** How it begins: `waves` wash over the end of the part before it. */
+  readonly edge?: 'waves';
+  /** Pictures that float on those waves, by their address on the market's own server. */
+  readonly afloat?: readonly string[];
   /** For `picture`: its address on the market's own server. */
   readonly picture?: string;
   /** A few words in a pill above the title. */

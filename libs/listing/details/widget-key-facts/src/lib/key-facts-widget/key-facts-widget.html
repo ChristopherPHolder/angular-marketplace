@@ -1,7 +1,7 @@
 <core-widget-frame
   [of]="listing"
   [isMissing]="!listingId"
-  [isEmpty]="!facts().length"
+  [isEmpty]="look === 'to-scale' ? !drawn() : !facts().length"
   empty="Nothing more is known about this one yet"
   [whenEmpty]="options.whenEmpty"
   failure="We couldn’t load this listing"
@@ -14,6 +14,14 @@
         [facts]="facts()"
         [labelled]="options.labelled"
       />
+    } @else if (look === 'to-scale') {
+      @if (drawn(); as drawn) {
+        <listing-key-facts-to-scale
+          [title]="options.title"
+          [fact]="drawn.fact"
+          [drawing]="drawn.picture"
+        />
+      }
     } @else {
       <listing-key-facts-list [facts]="facts()" [look]="look" />
     }

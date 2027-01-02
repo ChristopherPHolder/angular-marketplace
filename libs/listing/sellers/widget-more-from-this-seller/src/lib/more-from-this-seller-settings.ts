@@ -29,7 +29,7 @@ export const moreFromThisSellerSettings = widgetSettings(
       name: 'card',
       label: 'What a card says',
       type: 'choice',
-      options: toOptions(['small', 'with-chips']),
+      options: toOptions(['small', 'with-chips', 'photo-first']),
     },
   ],
 );

@@ -10,9 +10,10 @@ export interface ListingGridOptions {
   /**
    * `with-facts` also says who sells it.
    * `with-chips` has a chip for every fact, and shows more of it right here.
+   * `photo-first` has a large picture, and one line of facts.
    */
-  readonly card: 'small' | 'with-facts' | 'with-chips';
-  /** Of cards with chips, where there is room. As many as fit with 0. */
+  readonly card: 'small' | 'with-facts' | 'with-chips' | 'photo-first';
+  /** Of cards with chips or a large picture, where there is room. As many as fit with 0. */
   readonly columns: number;
   readonly whenEmpty: 'hide' | 'say';
 }

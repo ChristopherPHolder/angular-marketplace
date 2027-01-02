@@ -35,3 +35,32 @@ li {
     color: var(--color-text);
   }
 }
+
+:host(.plain) {
+  padding: 0;
+  background: none;
+
+  p {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.5rem + 1vi, 2.25rem);
+    font-weight: 600;
+    letter-spacing: var(--heading-tracking, normal);
+  }
+
+  ul {
+    gap: calc(var(--space) * 1) calc(var(--space) * 4);
+    margin-block-start: calc(var(--space) * 2);
+  }
+
+  ul:empty {
+    display: none;
+  }
+
+  li {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    font-family: inherit;
+  }
+}

@@ -57,7 +57,8 @@ aside {
     container: bar / inline-size;
     position: sticky;
     inset-block-end: var(--frame-bottom, 0px);
-    z-index: 2;
+    /* Above the buttons on the cards below. */
+    z-index: 3;
     order: 4;
     padding: calc(var(--space) * 3) calc(var(--space) * 4)
       calc(

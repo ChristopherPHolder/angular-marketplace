@@ -4,7 +4,10 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 import { injectVisitSeed } from '@marketplace/core/page-state/util';
 import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
-import { ListingCollection } from '@marketplace/entities/listing/ui';
+import {
+  ListingCollection,
+  chosenCard,
+} from '@marketplace/entities/listing/ui';
 import { shuffle } from '@marketplace/toolkit/collections';
 import {
   SponsoredListingsOptions,
@@ -34,7 +37,7 @@ const DRAWN_FROM = 100;
           [like]="like"
           even
           [single]="design === 'one-by-one'"
-          [card]="options.card === 'with-chips' ? 'chips' : undefined"
+          [card]="card"
           [buttons]="options.card === 'with-chips'"
           [seller]="options.card === 'with-chips'"
           [label]="options.title || 'Featured' | text"
@@ -58,6 +61,7 @@ export class SponsoredListingsWidget {
   protected readonly options = readSponsoredListingsOptions(
     this.widget.options,
   );
+  protected readonly card = chosenCard(this.options.card);
   private readonly isByChance = this.options.order === 'by-chance';
   private readonly seed = injectVisitSeed('sponsored-listings');
   protected readonly listings = this.store.listings(() => ({

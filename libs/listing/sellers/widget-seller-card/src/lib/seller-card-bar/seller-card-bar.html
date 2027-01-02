@@ -1,0 +1,57 @@
+<a class="who" [coreMarketLink]="'listing/sellers/' + seller().id">
+  <ds-avatar
+    size="large"
+    [name]="seller().name"
+    [image]="seller().logo?.src ?? ''"
+  />
+  <span>
+    <strong>{{ seller().name }}</strong>
+    <small>{{
+      'Member for {time}' | text: { time: (seller().joinedAt | timeSince) }
+    }}</small>
+  </span>
+</a>
+@if (listing(); as listing) {
+  <p class="price">
+    <strong>{{ listing | listingPrice }}</strong>
+    <small>{{ seller().name }}</small>
+  </p>
+}
+<div class="ways">
+  @if (contact.whatsApp(); as address) {
+    <a dsButton wide [href]="address" target="_blank" rel="noopener">
+      <ds-icon name="whatsapp" [size]="18" /> WhatsApp
+    </a>
+  }
+  @if (phone(); as phone) {
+    <a
+      dsButton
+      wide
+      class="call"
+      [variant]="contact.whatsApp() ? 'secondary' : 'primary'"
+      [href]="'tel:' + contact.dialled()"
+      [attr.data-short]="'Call' | text"
+    >
+      <ds-icon name="phone" [size]="18" /> <span>{{ phone }}</span>
+    </a>
+  }
+  @if (canWrite()) {
+    <button
+      type="button"
+      dsButton
+      wide
+      class="write"
+      [variant]="phone() ? 'secondary' : 'primary'"
+      (click)="asked.emit()"
+    >
+      <ds-icon name="message" [size]="18" /> {{ 'Contact' | text }}
+    </button>
+  } @else if (options().letters) {
+    <listing-seller-card-letter
+      class="write"
+      [sellerId]="seller().id"
+      [listingId]="listing()?.id"
+      [privacyAt]="options().privacyAt"
+    />
+  }
+</div>

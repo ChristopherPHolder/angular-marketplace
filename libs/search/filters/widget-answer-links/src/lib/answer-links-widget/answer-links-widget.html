@@ -1,0 +1,28 @@
+<core-widget-frame
+  [of]="counts"
+  [heading]="options.title"
+  [isEmpty]="counts.hasValue() && !links().length"
+  [whenEmpty]="options.whenEmpty"
+  like="bar"
+>
+  <ng-template>
+    <ul [class]="design">
+      @for (one of links(); track one.answer) {
+        <li>
+          <a [coreMarketLink]="one.link">
+            <span class="word">{{ one.label || one.answer | text }}</span>
+            @if (one.picture) {
+              <img
+                alt=""
+                loading="lazy"
+                [src]="one.picture"
+                [style.--size]="one.size"
+              />
+            }
+            <small>{{ one.count | number }}</small>
+          </a>
+        </li>
+      }
+    </ul>
+  </ng-template>
+</core-widget-frame>

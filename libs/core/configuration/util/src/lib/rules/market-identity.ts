@@ -13,6 +13,8 @@ export interface MarketIdentity {
   readonly profiles?: readonly SocialProfile[];
   readonly header?: HeaderChoices;
   readonly footer?: FooterChoices;
+  /** The few places a phone keeps within reach of the thumb. Nothing without it. */
+  readonly tabs?: readonly TabChoice[];
   readonly entrance?: EntranceChoices;
   /** The ones people can choose from. Without it, every one the app speaks. */
   readonly languages?: readonly string[];
@@ -45,6 +47,15 @@ export interface HeaderChoices {
   readonly signUp?: boolean;
   /** The one thing the market wants people to do. */
   readonly action?: { readonly label: string; readonly path: string };
+}
+
+export interface TabChoice {
+  readonly label: string;
+  /** Within the market. Empty for its first page. */
+  readonly path: string;
+  readonly icon: string;
+  /** The one thing the market wants people to do. */
+  readonly stands?: 'out';
 }
 
 /** What stands at the end of every page, instead of what the app says there. */

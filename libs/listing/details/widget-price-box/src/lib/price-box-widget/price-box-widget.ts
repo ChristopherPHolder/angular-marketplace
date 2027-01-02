@@ -16,13 +16,17 @@ import { PriceBoxOptions, readPriceBoxOptions } from '../price-box-options';
   imports: [EmptyState, Field, MoneyPipe, PriceLabel, TextPipe],
   templateUrl: './price-box-widget.html',
   styleUrl: './price-box-widget.scss',
-  host: { '[hidden]': '!!listingId && !listing.hasValue()' },
+  host: {
+    '[class]': 'design',
+    '[hidden]': '!!listingId && !listing.hasValue()',
+  },
 })
 export class PriceBoxWidget {
   private readonly widget = injectWidget<PriceBoxOptions>();
   private readonly store = inject(DetailsStore);
   private readonly market = inject(MarketStore).configuration;
   protected readonly listingId = this.widget.context['listingId'];
+  protected readonly design = this.widget.design ?? 'in-a-box';
   protected readonly options = readPriceBoxOptions(this.widget.options);
   protected readonly listing = this.store.one(() => this.listingId);
   protected readonly price = computed(() => {

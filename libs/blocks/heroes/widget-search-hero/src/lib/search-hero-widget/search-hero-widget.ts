@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { HeroesStore } from '@marketplace/blocks/heroes/data-access';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { SearchHeroCentred } from '../search-hero-centred/search-hero-centred';
+import { SearchHeroOnTheWater } from '../search-hero-on-the-water/search-hero-on-the-water';
 import {
   SearchHeroOptions,
   readSearchHeroOptions,
@@ -15,6 +16,7 @@ import { SearchHeroWithMap } from '../search-hero-with-map/search-hero-with-map'
   selector: 'blocks-search-hero-widget',
   imports: [
     SearchHeroCentred,
+    SearchHeroOnTheWater,
     SearchHeroSplit,
     SearchHeroWithMap,
     SearchHeroWithPicture,
@@ -31,6 +33,9 @@ import { SearchHeroWithMap } from '../search-hero-with-map/search-hero-with-map'
     }
     @case ('with-picture') {
       <blocks-search-hero-with-picture [options]="options" />
+    }
+    @case ('on-the-water') {
+      <blocks-search-hero-on-the-water [options]="options" />
     }
     @default {
       <blocks-search-hero-centred [options]="options" [listings]="listings()" />

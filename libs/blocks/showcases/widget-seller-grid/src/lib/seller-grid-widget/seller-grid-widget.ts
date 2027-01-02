@@ -8,6 +8,7 @@ import { WidgetFrame } from '@marketplace/core/widgets/ui';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { Avatar } from '@marketplace/design-system/avatar';
 import { Link } from '@marketplace/design-system/link';
+import { Marquee } from '@marketplace/design-system/marquee';
 import { SELLER_VIEWS } from '@marketplace/entities/seller/ui';
 import {
   SellerGridOptions,
@@ -23,6 +24,7 @@ import {
     KindCard,
     Link,
     MarketLink,
+    Marquee,
     TextPipe,
     WidgetFrame,
   ],

@@ -70,6 +70,10 @@ export const loads: WidgetLoads = {
     import('@marketplace/search/filters/widget-quick-filters').then(
       (m) => m.QuickFiltersWidget,
     ),
+  'filters/answer-links': () =>
+    import('@marketplace/search/filters/widget-answer-links').then(
+      (m) => m.AnswerLinksWidget,
+    ),
   'filters/price-histogram': () =>
     import('@marketplace/search/filters/widget-price-histogram').then(
       (m) => m.PriceHistogramWidget,

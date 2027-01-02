@@ -16,6 +16,7 @@ import { OfflineBanner } from '@marketplace/core/offline/ui';
 import { WidgetHost } from '@marketplace/core/widgets/ui';
 import { WidgetRegistry } from '@marketplace/core/widgets/util';
 import { MarketFooter } from '../market-footer/market-footer';
+import { MarketTabs } from '../market-tabs/market-tabs';
 import { MarketHeader } from '../market-header/market-header';
 import { menuFor } from '../menu-for';
 
@@ -26,6 +27,7 @@ import { menuFor } from '../menu-for';
     FrameLayout,
     MarketFooter,
     MarketHeader,
+    MarketTabs,
     MenuList,
     NotificationOutlet,
     OfflineBanner,
@@ -42,6 +44,13 @@ export class MarketFrame {
   private readonly market = inject(MarketStore);
 
   protected readonly frame = computed(() => this.market.configuration().frame);
+  /** Where somebody pays, nothing leads away. */
+  protected readonly hasTabs = computed(
+    () =>
+      !!this.market.configuration().identity?.tabs?.length &&
+      !this.place.isCalm() &&
+      !this.place.isAlone(),
+  );
   protected readonly menu = computed(() => menuFor(this.frame()));
 
   private readonly consent = inject(Consent);

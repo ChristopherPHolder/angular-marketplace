@@ -1,5 +1,5 @@
 import { Schema } from 'effect';
-import { textUpTo } from '@marketplace/server/http';
+import { oneOf, textUpTo } from '@marketplace/server/http';
 import { widget } from './layout';
 import { label, language, list, ownFont, ownPicture, place } from './parts';
 
@@ -63,6 +63,17 @@ export const identity = Struct({
       ),
       widgets: optionalKey(list(widget(1), 4)),
     }),
+  ),
+  tabs: optionalKey(
+    list(
+      Struct({
+        label: label(20),
+        path: place,
+        icon: textUpTo(40),
+        stands: optionalKey(oneOf(['out'])),
+      }),
+      5,
+    ),
   ),
   entrance: optionalKey(
     Struct({

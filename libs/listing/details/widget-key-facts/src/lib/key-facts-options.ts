@@ -6,6 +6,14 @@ export interface KeyFactsOptions {
   readonly attributes: readonly string[];
   /** For `chips`: those that say what they are, and not only the answer. */
   readonly labelled: readonly string[];
+  /**
+   * For `to scale`: a side view for each answer that has one, such as `Yacht`.
+   * It is as wide as the thing is long and stands on its lower edge.
+   */
+  readonly drawings: readonly {
+    readonly answer: string;
+    readonly picture: string;
+  }[];
   readonly whenEmpty: 'hide' | 'say';
 }
 
@@ -14,6 +22,7 @@ export const KEY_FACTS_DEFAULTS: KeyFactsOptions = {
   count: 6,
   attributes: [],
   labelled: [],
+  drawings: [],
   whenEmpty: 'hide',
 };
 

@@ -30,6 +30,13 @@
           <ds-loading-state like="picture" [label]="'Loading' | text" />
         }
       }
+      @case ('mosaic') {
+        <listing-gallery-mosaic
+          [listing]="listing.value()!"
+          [pictures]="pictures()"
+          (opened)="open($event)"
+        />
+      }
       @case ('one-by-one') {
         @defer (on immediate; hydrate on viewport) {
           <listing-gallery-one-by-one

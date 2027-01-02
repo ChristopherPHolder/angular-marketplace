@@ -20,6 +20,7 @@ import { ApiClient, Remembered, startWith } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import {
   EMPTY_QUERY,
+  Facet,
   FilterValues,
   SearchQuery,
   SearchResult,
@@ -103,6 +104,30 @@ export function searchAhead(
     marketSearch(),
     askedParams(query, alwaysAsked(always)),
   );
+}
+
+/** No market has this many pages. */
+const PAST_THE_END = 1000;
+
+/**
+ * How many there are of each answer, without any of the things themselves: it
+ * asks for a page past the end. Call it where `inject()` works.
+ */
+export function injectAnswerCounts(
+  filters: FilterValues,
+): ResourceRef<readonly Facet[] | undefined> {
+  const api = inject(ApiClient);
+  const path = marketSearch();
+  const params = toSearchParams({
+    ...EMPTY_QUERY,
+    filters,
+    page: PAST_THE_END,
+  });
+  return resource({
+    id: `answers:${path}?${new URLSearchParams(params)}`,
+    loader: async () =>
+      (await api.get<SearchResult<unknown>>(path, params)).facets,
+  });
 }
 
 const marketSearch = () =>

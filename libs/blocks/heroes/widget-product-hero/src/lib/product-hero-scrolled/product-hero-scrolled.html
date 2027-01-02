@@ -1,0 +1,51 @@
+@let path = 'listing/details/' + listing().id;
+<div class="track" coreScrolledThrough>
+  <section class="stage">
+    <div class="pictures">
+      @for (scene of scenes(); track $index) {
+        <core-media-image
+          ratio="auto"
+          [style.--place]="$index"
+          [style.--first]="$first ? 1 : 0"
+          [picture]="scene.picture"
+          [sizes]="{ phone: '100vw', desktop: '60vw' }"
+        />
+      }
+    </div>
+    <div class="words">
+      <h2>{{ options().title || listing().title | text }}</h2>
+      <ol>
+        @for (scene of scenes(); track $index) {
+          <li
+            [style.--place]="$index"
+            [style.--first]="$first ? 1 : 0"
+            [style.--last]="$last ? 1 : 0"
+          >
+            @if (scene.title; as title) {
+              <strong>{{ title | text }}</strong>
+            }
+            @if (scene.text; as text) {
+              <p>{{ text | text }}</p>
+            }
+          </li>
+        }
+      </ol>
+      <div class="steps" aria-hidden="true">
+        @for (scene of scenes(); track $index) {
+          <i [style.--place]="$index"></i>
+        }
+      </div>
+      <div class="buy">
+        <span class="price">{{ listing() | listingPrice }}</span>
+        <a
+          dsButton
+          size="large"
+          [coreMarketLink]="path"
+          #to="coreMarketLink"
+          [speculativeLink]="to.ahead()"
+          >{{ options().label | text }}</a
+        >
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,37 @@
+<div class="row" (scroll)="follow($event)">
+  @for (picture of shown(); track picture.src) {
+    <button
+      type="button"
+      [attr.aria-label]="
+        'Show picture {number} in full screen' | text: { number: $index + 1 }
+      "
+      [interactionSharedPicture]="$first ? 'listing/' + listing().id : ''"
+      (click)="opened.emit($index)"
+    >
+      <core-media-image
+        ratio="auto"
+        [quick]="$first"
+        [priority]="$first"
+        [picture]="picture"
+        [sizes]="{ phone: '100vw', desktop: $first ? '50vw' : '25vw' }"
+      />
+    </button>
+  }
+</div>
+@if (shown().length > 1) {
+  <div class="lines" aria-hidden="true">
+    @for (picture of shown(); track picture.src) {
+      <i [class.now]="$index === at()"></i>
+    }
+  </div>
+}
+<button
+  type="button"
+  dsButton
+  class="all"
+  size="small"
+  variant="secondary"
+  (click)="opened.emit(0)"
+>
+  {{ 'Show all {count} pictures' | text: { count: pictures().length } }}
+</button>

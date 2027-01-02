@@ -5,8 +5,11 @@ export interface MoreFromThisSellerOptions {
   readonly whenEmpty: 'hide' | 'say';
   /** Whether the heading says how many there are. */
   readonly counted: boolean;
-  /** `with-chips` has a chip for every fact, and buttons. */
-  readonly card: 'small' | 'with-chips';
+  /**
+   * `with-chips` has a chip for every fact, and buttons. `photo-first` has a
+   * large picture, and one line of facts.
+   */
+  readonly card: 'small' | 'with-chips' | 'photo-first';
 }
 
 export const MORE_FROM_THIS_SELLER_DEFAULTS: MoreFromThisSellerOptions = {

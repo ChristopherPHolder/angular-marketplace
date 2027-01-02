@@ -11,6 +11,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `filters/ui`: Look for something specific, in whichever way suits (filters). How it looks.
 - `filters/util`: Look for something specific, in whichever way suits (filters). Types and plain functions.
 - `filters/widget-active-filters`: Look for something specific, in whichever way suits (filters). The "active filters" widget.
+- `filters/widget-answer-links`: Look for something specific, in whichever way suits (filters). The "answer links" widget.
 - `filters/widget-filter-panel`: Look for something specific, in whichever way suits (filters). The "filter panel" widget.
 - `filters/widget-price-histogram`: Look for something specific, in whichever way suits (filters). The "price histogram" widget.
 - `filters/widget-quick-filters`: Look for something specific, in whichever way suits (filters). The "quick filters" widget.

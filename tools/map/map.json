@@ -177,12 +177,14 @@
             "filter panel",
             "active filters",
             "quick filters",
+            "answer links",
             "price histogram"
           ],
           "uses": [],
           "alwaysOn": true,
           "designs": {
             "quick filters": ["chips", "list", "tiles"],
+            "answer links": ["rows", "words"],
             "filter panel": ["sidebar", "top bar"]
           }
         },
@@ -277,11 +279,13 @@
               "grid",
               "full bleed",
               "scroller",
-              "one by one"
+              "one by one",
+              "mosaic"
             ],
-            "key facts": ["icons", "table", "chips"],
+            "key facts": ["icons", "table", "chips", "figures", "to scale"],
             "specifications": ["table", "accordion", "checklist"],
-            "listing heading": ["plain", "in a band"]
+            "listing heading": ["plain", "in a band", "large"],
+            "price box": ["in a box", "plain"]
           }
         },
         {
@@ -323,7 +327,8 @@
               "banner",
               "contact box",
               "centred",
-              "form"
+              "form",
+              "bar"
             ],
             "more from this seller": ["rows", "carousel", "grid"]
           }
@@ -1218,9 +1223,15 @@
           ],
           "uses": [],
           "designs": {
-            "search hero": ["centred", "split", "with map", "with picture"],
+            "search hero": [
+              "centred",
+              "split",
+              "with map",
+              "with picture",
+              "on the water"
+            ],
             "slider hero": ["full", "banner"],
-            "product hero": ["single", "trio", "stage", "turning"],
+            "product hero": ["single", "trio", "stage", "turning", "scrolled"],
             "editorial hero": ["magazine", "portrait"]
           }
         },
@@ -1249,7 +1260,7 @@
             "brand wall": ["logos", "cards"],
             "lookbook": ["hotspots", "collage"],
             "video reel": ["vertical", "horizontal"],
-            "seller grid": ["cards", "logos"]
+            "seller grid": ["cards", "logos", "passing by"]
           }
         },
         {

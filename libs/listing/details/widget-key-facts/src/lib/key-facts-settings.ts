@@ -19,6 +19,15 @@ export const keyFactsSettings = widgetSettings(readKeyFactsOptions, [
     type: 'long-text',
   },
   {
+    name: 'drawings',
+    label: 'For “to scale”: a drawing from the side for each answer',
+    type: 'rows',
+    columns: [
+      { name: 'answer', label: 'Answer', type: 'text', required: true },
+      { name: 'picture', label: 'Picture', type: 'text', required: true },
+    ],
+  },
+  {
     name: 'whenEmpty',
     label: 'When there is nothing to show',
     type: 'choice',

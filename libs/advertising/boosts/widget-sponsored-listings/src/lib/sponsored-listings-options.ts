@@ -5,8 +5,11 @@ export interface SponsoredListingsOptions {
   readonly whenEmpty: 'hide' | 'say';
   /** `by-chance` gives everybody who pays the same chance: another order at every visit. */
   readonly order: 'newest' | 'by-chance';
-  /** `with-chips` has a chip for every fact, says who sells it and has buttons. */
-  readonly card: 'small' | 'with-chips';
+  /**
+   * `with-chips` has a chip for every fact, says who sells it and has buttons.
+   * `photo-first` has a large picture, and one line of facts.
+   */
+  readonly card: 'small' | 'with-chips' | 'photo-first';
 }
 
 export const SPONSORED_LISTINGS_DEFAULTS: SponsoredListingsOptions = {

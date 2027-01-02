@@ -27,11 +27,12 @@ export const listingGridSettings = widgetSettings(readListingGridOptions, [
     name: 'card',
     label: 'What a card says',
     type: 'choice',
-    options: toOptions(['small', 'with-facts', 'with-chips']),
+    options: toOptions(['small', 'with-facts', 'with-chips', 'photo-first']),
   },
   {
     name: 'columns',
-    label: 'Columns of cards with chips, or 0 for as many as fit',
+    label:
+      'Columns of cards with chips or a large picture, or 0 for as many as fit',
     type: 'number',
     min: 0,
     max: 6,

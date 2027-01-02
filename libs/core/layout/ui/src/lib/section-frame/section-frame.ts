@@ -25,6 +25,7 @@ const PICTURE = /^\/(?!\/)[\w./-]+$/;
     '[attr.data-ground]': 'look().ground',
     '[attr.data-heading]': "look().heading ?? 'above'",
     '[attr.data-space]': 'look().space',
+    '[attr.data-edge]': 'look().edge',
   },
 })
 export class SectionFrame {
@@ -36,6 +37,9 @@ export class SectionFrame {
     const { ground, picture = '' } = this.look();
     return ground === 'picture' && PICTURE.test(picture) ? picture : undefined;
   });
+  protected readonly afloat = computed(() =>
+    (this.look().afloat ?? []).filter((address) => PICTURE.test(address)),
+  );
   /** The title in three pieces, where some words of it have another color. */
   protected readonly marked = computed(() => {
     const { title, mark } = this.look();
