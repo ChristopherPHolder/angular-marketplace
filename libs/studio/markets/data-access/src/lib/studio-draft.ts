@@ -85,8 +85,10 @@ export class StudioDraft {
   private readonly versionsRead = signal(0);
 
   readonly error = this.loading.error;
-  /** What people see now. */
-  readonly published = computed(() => this.draft()?.published);
+  /** What people see now. Another one only when that changed, not with every save. */
+  readonly published = computed(() => this.draft()?.published, {
+    equal: isSame,
+  });
   /** With everything that is saved or being edited. Missing while it loads. */
   readonly configuration = computed((): MarketConfiguration | undefined => {
     const draft = this.draft();

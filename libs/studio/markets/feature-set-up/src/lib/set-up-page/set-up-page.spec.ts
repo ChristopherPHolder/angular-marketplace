@@ -33,6 +33,7 @@ describe(SetUpPage, () => {
   it('opens the market with what was only being edited as well', async () => {
     const { backend, draft } = await open();
     draft.edit({ name: 'Two Feet' });
+    const preview = await screen.findByTitle('Preview of the market');
 
     await userEvent.click(await screen.findByRole('button', OPEN));
 
@@ -40,6 +41,8 @@ describe(SetUpPage, () => {
     expect(backend.isOpen).toBe(true);
     expect(backend.published.name).toBe('Two Feet');
     expect(screen.queryByRole('button', OPEN)).toBeNull();
+    // The one from before would go back to how the market started.
+    expect(screen.getByTitle('Preview of the market')).not.toBe(preview);
   });
 
   it('waits until people can read everything', async () => {

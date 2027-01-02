@@ -81,11 +81,14 @@
         </div>
         <section class="preview">
           <h2>{{ 'What people will find' | text }}</h2>
-          <studio-page-preview
-            [market]="draft.market()"
-            [pages]="pages()"
-            [changes]="draft.changes()"
-          />
+          <!-- The page in it knows what was published when it loaded. -->
+          @for (published of [draft.published()]; track published) {
+            <studio-page-preview
+              [market]="draft.market()"
+              [pages]="pages()"
+              [changes]="draft.changes()"
+            />
+          }
         </section>
       </div>
     } @else if (draft.error()) {
