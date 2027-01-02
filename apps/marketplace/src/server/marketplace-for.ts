@@ -20,7 +20,13 @@ import type { PagesOptions } from './pages';
 
 type Settings = Pick<
   Environment,
-  'markets' | 'marketsFolder' | 'isDemo' | 'admin' | 'sessions' | 'isLively'
+  | 'markets'
+  | 'marketsFolder'
+  | 'isDemo'
+  | 'admin'
+  | 'sessions'
+  | 'authSecret'
+  | 'isLively'
 >;
 
 /** The markets this server runs. A mistake in one of them stops it here. */
@@ -74,6 +80,7 @@ export const optionsFor = (
     personalOf: (market) => chosenBy.get(market)?.personal,
     marketsFolder: settings.marketsFolder,
     sessions: settings.sessions,
+    authSecret: settings.authSecret,
     demoPeople: isDemo
       ? DEMO_PEOPLE.map((person) => ({ ...person, password: DEMO_PASSWORD }))
       : [],

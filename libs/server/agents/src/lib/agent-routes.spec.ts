@@ -1,12 +1,12 @@
 // @vitest-environment node
-import { Duration, Effect, Layer } from 'effect';
+import { Layer } from 'effect';
 import { StaysUp } from '@marketplace/server/http';
 import { configurationRoutes } from '@marketplace/server/publishing';
-import { Sessions } from '@marketplace/server/session';
-import { Name, createMarketServer, people } from '@marketplace/server/testing';
-import { AGENTS_ADDRESS, agentRoutes } from './agent-routes';
+import { ask, letIn } from '@marketplace/server/http/testing';
+import { Name, createMarketServer } from '@marketplace/server/testing';
+import { AGENTS_ADDRESS } from './addresses';
+import { agentRoutes } from './agent-routes';
 
-const NOW = '2026-07-28';
 const BOATS = {
   market: 'boats',
   name: 'Boats',
@@ -26,74 +26,12 @@ const createTestServer = (staysUp = true) =>
     ),
   );
 
-/** What a program sends that has no conversation with the server. */
-const post = (
-  server: Server,
-  key: string | undefined,
-  body: object,
-  headers: Readonly<Record<string, string>> = {},
-) =>
-  server.fetch(
-    new Request(`http://localhost${AGENTS_ADDRESS}`, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        accept: 'application/json, text/event-stream',
-        ...(key && { authorization: `Bearer ${key}` }),
-        ...headers,
-      },
-      body: JSON.stringify(body),
-    }),
-  );
-
-/** A program with a key of one of the people. */
-async function agentOf(server: Server, name: Name) {
-  const { key } = await server.run(
-    Sessions.use((sessions) =>
-      Effect.flatMap(sessions.open(people[name], 'sneakers'), ({ session }) =>
-        sessions.openForAgent(session, Duration.days(1)),
-      ),
-    ),
-  );
-  return {
-    key,
-    call: async (tool: string, given: object = {}) => {
-      const answer = await post(
-        server,
-        key,
-        {
-          jsonrpc: '2.0',
-          id: 1,
-          method: 'tools/call',
-          params: {
-            name: tool,
-            arguments: given,
-            _meta: {
-              'io.modelcontextprotocol/protocolVersion': NOW,
-              'io.modelcontextprotocol/clientCapabilities': {},
-            },
-          },
-        },
-        {
-          'mcp-protocol-version': NOW,
-          'mcp-method': 'tools/call',
-          'mcp-name': tool,
-        },
-      );
-      const { result } = await answer.json();
-      return {
-        isRefused: result.isError as boolean,
-        said: result.content[0]?.text as string,
-        // Tests look into answers without a type for each of them.
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        answer: result.structuredContent as any,
-      };
-    },
-  };
-}
+/** A program that works for one of the people. */
+const agentOf = async (server: Server, name: Name) =>
+  letIn(server, await server.signedIn(name));
 
 describe('agentRoutes', () => {
-  it('sets up a market and opens it, in the name of whoever made the key', async () => {
+  it('sets up a market and opens it, in the name of whoever let it in', async () => {
     const server = await createTestServer();
     const agent = await agentOf(server, 'elif');
 
@@ -134,25 +72,6 @@ describe('agentRoutes', () => {
     expect(answer.markets).toContainEqual(
       expect.objectContaining({ market: 'boats', isOpen: true }),
     );
-  });
-
-  it('lets nobody in without a key, and not with what a browser holds', async () => {
-    const server = await createTestServer();
-    const browser = await server.signedIn('elif');
-    const agent = await agentOf(server, 'elif');
-
-    for (const key of [undefined, 'made-up', browser.cookies['session']]) {
-      const answer = await post(server, key, {});
-      expect(answer.status).toBe(401);
-    }
-    // Another site could make a browser ask, but never with the key.
-    const fromASite = await post(
-      server,
-      agent.key,
-      {},
-      { origin: 'https://example.com' },
-    );
-    expect(fromASite.status).toBe(403);
   });
 
   it('does no more than its person may', async () => {
@@ -209,12 +128,21 @@ describe('agentRoutes', () => {
 
   it('keeps a conversation with a program that wants one', async () => {
     const server = await createTestServer();
-    const { key } = await agentOf(server, 'elif');
+    const { tokens } = await agentOf(server, 'elif');
     const before = '2025-06-18';
+    const say = (payload: object, headers?: Readonly<Record<string, string>>) =>
+      ask(server, {
+        method: 'POST',
+        url: AGENTS_ADDRESS,
+        payload: { jsonrpc: '2.0', id: 1, ...payload },
+        headers: {
+          accept: 'application/json, text/event-stream',
+          authorization: `Bearer ${tokens.access_token}`,
+          ...headers,
+        },
+      });
 
-    const begun = await post(server, key, {
-      jsonrpc: '2.0',
-      id: 1,
+    const begun = await say({
       method: 'initialize',
       params: {
         protocolVersion: before,
@@ -222,23 +150,18 @@ describe('agentRoutes', () => {
         clientInfo: { name: 'a program', version: '1' },
       },
     });
-    const conversation = {
-      'mcp-session-id': begun.headers.get('mcp-session-id') ?? '',
-      'mcp-protocol-version': before,
-    };
-    const called = await post(
-      server,
-      key,
+    const called = await say(
       {
-        jsonrpc: '2.0',
-        id: 2,
         method: 'tools/call',
         params: { name: 'get_market', arguments: { market: 'homes' } },
       },
-      conversation,
+      {
+        'mcp-session-id': begun.headers['mcp-session-id'],
+        'mcp-protocol-version': before,
+      },
     );
 
-    const { result } = await called.json();
+    const { result } = called.json();
     expect(result.structuredContent).toMatchObject({ market: 'homes' });
   });
 

@@ -139,6 +139,8 @@ export const environment = Config.all({
     /** Agents may work for the demo people too. Anybody is one of them. */
     agentsForShared: Config.withDefault(flag('DEMO_AGENTS'), false),
   }),
+  /** Signs what agents get in with. Without one, the server makes its own and keeps it. */
+  authSecret: Config.withDefault(Config.Redacted('AUTH_SECRET'), undefined),
   trustProxy: Config.withDefault(trustProxy, false),
   /** Where a page asks for its data while the server draws it. */
   ownAddress: Config.withDefault(text('INTERNAL_ORIGIN'), undefined),
@@ -150,6 +152,9 @@ export const environment = Config.all({
   rendering: Config.withDefault(rendering, undefined),
 }).pipe(
   Config.mapEffect((read) => {
+    if (read.authSecret && Redacted.value(read.authSecret).length < 32) {
+      return refuse('AUTH_SECRET needs at least 32 characters');
+    }
     // Nobody runs a demo.
     if (read.isDemo) return Effect.succeed({ ...read, admin: undefined });
     const { length } = read.admin ? Redacted.value(read.admin.password) : '';

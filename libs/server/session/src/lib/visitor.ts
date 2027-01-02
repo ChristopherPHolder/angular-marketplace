@@ -20,6 +20,16 @@ export class CurrentVisitor extends Context.Service<CurrentVisitor, Visitor>()(
   'marketplace/server/session/CurrentVisitor',
 ) {}
 
+/**
+ * Somebody in whose name this server asks itself something, such as for the
+ * agent that works for them. Nothing that comes in over the network sets it, so
+ * what it is set for needs no token against forgery.
+ */
+export const InNameOf = Context.Reference<Visitor | undefined>(
+  'marketplace/server/session/InNameOf',
+  { defaultValue: () => undefined },
+);
+
 export function visitorOf(session: OpenSession): SignedIn {
   const { person } = session;
   return { session, user: toSessionUser(person), sellerId: person.sellerId };

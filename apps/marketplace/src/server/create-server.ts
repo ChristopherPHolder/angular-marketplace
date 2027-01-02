@@ -1,5 +1,6 @@
-import { Effect, Layer } from 'effect';
+import { Effect, Layer, Redacted } from 'effect';
 import { HttpMiddleware, HttpPlatform, HttpRouter } from 'effect/http';
+import { AuthSecret } from '@marketplace/server/agents';
 import { expandModules } from '@marketplace/server/domains';
 import { securityHeaders } from '@marketplace/server/http';
 import { MarketDefinition } from '@marketplace/server/markets';
@@ -13,6 +14,8 @@ export interface MarketplaceOptions extends ApiOptions {
   readonly markets: readonly MarketDefinition[];
   readonly sourcesFor: SourcesFor;
   readonly sessions?: SessionLimits;
+  /** Signs what agents get in with. */
+  readonly authSecret?: Redacted.Redacted;
   readonly pages?: PagesOptions;
   /** Where the markets of your own are, with their pictures. */
   readonly marketsFolder?: string;
@@ -37,6 +40,7 @@ export const marketplace = ({
   markets,
   sourcesFor,
   sessions,
+  authSecret,
   pages,
   marketsFolder,
   isPacked = true,
@@ -58,6 +62,7 @@ export const marketplace = ({
     Layer.provide([
       Markets.layer({ definitions: markets, sourcesFor, expandModules }),
       Sessions.layer(sessions),
+      Layer.succeed(AuthSecret, authSecret),
     ]),
   );
 

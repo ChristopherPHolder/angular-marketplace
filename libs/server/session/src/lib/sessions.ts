@@ -22,8 +22,8 @@ export interface OpenSession {
   /** Until then, sensitive changes don't ask for the password again. */
   readonly confirmedUntil: number;
   /**
-   * A program holds it as a key, which somebody made on this device. No
-   * browser gets in with it.
+   * A program works in it, which somebody let in on this device. No browser
+   * gets in with it.
    */
   readonly madeOn?: string;
 }
@@ -75,23 +75,21 @@ export class Sessions extends Context.Service<
       token: string | undefined,
     ) => Effect.Effect<OpenSession | undefined>;
     /**
-     * A key for a program that works in the name of whoever is signed in. It
-     * ends like any other place they are signed in.
+     * For a program that works in the name of whoever is signed in. It ends
+     * like any other place they are signed in.
+     * @param name what the program calls itself
      */
     readonly openForAgent: (
       by: OpenSession,
+      name: string,
       lasts: Duration.Input,
-    ) => Effect.Effect<
-      {
-        readonly session: OpenSession;
-        /** What the program holds. */
-        readonly key: string;
-      },
-      Forbidden
-    >;
-    /** Who a program works for. A token of a browser is no key. */
+    ) => Effect.Effect<OpenSession, Forbidden>;
+    /**
+     * Who a program works for. Whoever asks has to know that it is this one:
+     * the id is no secret.
+     */
     readonly findForAgent: (
-      key: string | undefined,
+      id: string,
     ) => Effect.Effect<OpenSession | undefined>;
     /** They said a moment ago that it's still them. */
     readonly confirm: (
@@ -206,6 +204,7 @@ export class Sessions extends Context.Service<
 
         const openForAgent = Effect.fn('Sessions.openForAgent')(function* (
           { person, signedInAt, device }: OpenSession,
+          name: string,
           lasts: Duration.Input,
         ) {
           if (person.isShared && !agentsForShared) {
@@ -217,19 +216,20 @@ export class Sessions extends Context.Service<
           forgetOld(now);
           const until =
             now + Duration.toMillis(Duration.fromInputUnsafe(lasts));
-          const { session, token } = begin(
+          // Nobody gets to know its token, so there is no way in with one.
+          const { session } = begin(
             { person, signedInAt, until, madeOn: device.id },
-            AGENT,
+            { browser: name, system: '', kind: 'agent' },
             now,
           );
-          return { session, key: token };
+          return session;
         });
 
         const used = Effect.fnUntraced(function* (
-          token: string | undefined,
+          id: string,
           byAgent: boolean,
         ) {
-          const session = token ? sessions.get(hashOf(token)) : undefined;
+          const session = sessions.get(id);
           const now = yield* Clock.currentTimeMillis;
           if (!session || isOver(session, now)) return undefined;
           if (Boolean(session.madeOn) !== byAgent) return undefined;
@@ -268,9 +268,10 @@ export class Sessions extends Context.Service<
         return Sessions.of({
           length,
           open,
-          find: (token) => used(token, false),
+          find: (token) =>
+            token ? used(hashOf(token), false) : Effect.undefined,
           openForAgent,
-          findForAgent: (key) => used(key, true),
+          findForAgent: (id) => used(id, true),
           confirm,
           ofTheSamePerson,
           whereWorkingFor: (personId, sellerId, market) =>
@@ -295,9 +296,6 @@ export class Sessions extends Context.Service<
       }),
     );
 }
-
-/** A key has no browser to tell about. */
-const AGENT: Device = { browser: '', system: '', kind: 'agent' };
 
 const hashOf = (token: string) =>
   createHash('sha256').update(token).digest('base64url');

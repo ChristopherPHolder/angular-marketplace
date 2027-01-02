@@ -11,6 +11,9 @@ import {
   NotFound,
   refusals,
   textUpTo,
+  Does,
+  NotForAgents,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   Access,
@@ -35,12 +38,14 @@ const CompaniesApi = HttpApi.make('companies').add(
       HttpApiEndpoint.get('all', '/', {
         success: Schema.Array(Company),
         error: refusals,
-      }),
+      }).annotate(Does, 'The companies the person can act for'),
       HttpApiEndpoint.put('actFor', '/current', {
         payload: Schema.Struct({ id: Schema.NullOr(textUpTo(200)) }),
         success: user.pipe(HttpApiSchema.status(201)),
         error: refusals,
-      }).annotate(BodyLimit, SMALL),
+      })
+        .annotate(NotForAgents, 'Signing in is up to the person')
+        .annotate(BodyLimit, SMALL),
     )
     .annotateEndpoints(Access, whenSignedIn)
     .prefix('/api/session/companies')
@@ -97,6 +102,6 @@ const handlers = HttpApiBuilder.group(
 );
 
 /** `/session/companies`: for whom somebody is here. */
-export const companyRoutes = HttpApiBuilder.layer(CompaniesApi).pipe(
+export const companyRoutes = routesOf(CompaniesApi).pipe(
   Layer.provide(handlers),
 );

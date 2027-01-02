@@ -12,6 +12,8 @@ import {
   clientAddress,
   refusals,
   textUpTo,
+  NotForAgents,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   Access,
@@ -42,22 +44,24 @@ const AccountsApi = HttpApi.make('accounts').add(
         }),
         success: sentCode,
         error: refusals,
-      }),
+      }).annotate(NotForAgents, 'Signing in is up to the person'),
       HttpApiEndpoint.post('sendCode', '/codes', {
         payload: Schema.Struct({ email }),
         success: sentCode,
         error: refusals,
-      }),
+      }).annotate(NotForAgents, 'Signing in is up to the person'),
       HttpApiEndpoint.post('redeemCode', '/codes/redemption', {
         payload: Schema.Struct({ email, code }),
         success: admitted,
         error: refusals,
-      }),
+      }).annotate(NotForAgents, 'Signing in is up to the person'),
       HttpApiEndpoint.put('changePassword', '/password', {
         payload: Schema.Struct({ password: newPassword }),
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }).annotate(Access, whenConfirmed),
+      })
+        .annotate(NotForAgents, 'Nobody but the person knows their password')
+        .annotate(Access, whenConfirmed),
     )
     .annotateEndpoints(BodyLimit, SMALL)
     .prefix('/api/session')
@@ -162,7 +166,7 @@ const handlers = HttpApiBuilder.group(
  * Opening an account and getting back into one. None of the answers says
  * whether an address has an account here.
  */
-export const accountRoutes = HttpApiBuilder.layer(AccountsApi).pipe(
+export const accountRoutes = routesOf(AccountsApi).pipe(
   Layer.provide(handlers),
 );
 

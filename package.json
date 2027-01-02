@@ -24,6 +24,8 @@
     "@angular/platform-server": "~22.3.0",
     "@angular/router": "~22.3.0",
     "@angular/ssr": "~22.3.0",
+    "@better-auth/cimd": "^1.7.32",
+    "@better-auth/mcp": "^1.7.32",
     "@effect/platform-node": "^4.2.2",
     "@push-based/ngstream-angular-cli": "https://pkg.pr.new/push-based/ngstream/@push-based/ngstream-angular-cli@53f84eef61250210334cf13447ef848b42c14452",
     "@push-based/ngstream-core": "https://pkg.pr.new/push-based/ngstream/@push-based/ngstream-core@53f84eef61250210334cf13447ef848b42c14452",
@@ -31,6 +33,7 @@
     "@rx-angular/cdk": "22.1.0",
     "@rx-angular/speculative-link": "^22.0.0",
     "@rx-angular/template": "22.0.1",
+    "better-auth": "^1.7.32",
     "effect": "^4.2.2",
     "rxjs": "~7.8.0"
   },

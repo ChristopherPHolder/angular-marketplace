@@ -1,4 +1,4 @@
-import { DateTime, Duration, Effect, Layer, Schema } from 'effect';
+import { Effect, Layer, Schema } from 'effect';
 import {
   HttpApi,
   HttpApiBuilder,
@@ -6,7 +6,7 @@ import {
   HttpApiGroup,
   HttpApiSchema,
 } from 'effect/http-api';
-import { NotFound, refusals } from '@marketplace/server/http';
+import { NotFound, refusals, Does, routesOf } from '@marketplace/server/http';
 import {
   Access,
   FromVisitor,
@@ -32,23 +32,16 @@ const DevicesApi = HttpApi.make('devices').add(
       HttpApiEndpoint.get('all', '/', {
         success: Schema.Array(Device),
         error: refusals,
-      }),
-      HttpApiEndpoint.post('letAgentIn', '/agents', {
-        success: Schema.Struct({
-          key: Schema.String,
-          until: Schema.String,
-        }).pipe(HttpApiSchema.status(201)),
-        error: refusals,
-      }),
+      }).annotate(Does, 'Where the person is signed in, agents included'),
       HttpApiEndpoint.delete('endOthers', '/', {
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }),
+      }).annotate(Does, 'Signs the person out everywhere but here'),
       HttpApiEndpoint.delete('end', '/:id', {
         params: { id: Schema.String },
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }),
+      }).annotate(Does, 'Signs them out in one place, by its id'),
     )
     .annotateEndpoints(Access, whenSignedIn)
     .prefix('/api/session/devices')
@@ -74,18 +67,6 @@ const handlers = HttpApiBuilder.group(
               lastSeenAt: new Date(lastSeenAt).toISOString(),
             }),
           );
-        }),
-      )
-      .handle(
-        'letAgentIn',
-        Effect.fnUntraced(function* () {
-          const { session: current } = yield* signedIn;
-          const { session, key } = yield* sessions.openForAgent(
-            current,
-            AGENT_KEY_LASTS,
-          );
-          const until = DateTime.formatIso(DateTime.makeUnsafe(session.until));
-          return { key, until };
         }),
       )
       .handle(
@@ -116,14 +97,8 @@ const handlers = HttpApiBuilder.group(
   }),
 );
 
-/** Long enough to set something up, short enough to be forgotten safely. */
-export const AGENT_KEY_LASTS = Duration.days(7);
-
 /**
  * `/session/devices`: where somebody is signed in, and ending it from here. A
- * program they gave a key to is one of these places: `/agents` makes the key,
- * and says it this once.
+ * program they let in is one of these places.
  */
-export const deviceRoutes = HttpApiBuilder.layer(DevicesApi).pipe(
-  Layer.provide(handlers),
-);
+export const deviceRoutes = routesOf(DevicesApi).pipe(Layer.provide(handlers));

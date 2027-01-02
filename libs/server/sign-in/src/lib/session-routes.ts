@@ -14,6 +14,9 @@ import {
   giveToken,
   refusals,
   textUpTo,
+  Does,
+  NotForAgents,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   Access,
@@ -48,7 +51,7 @@ const SessionApi = HttpApi.make('session').add(
       HttpApiEndpoint.get('who', '/', {
         success: Schema.NullOr(user),
         error: refusals,
-      }),
+      }).annotate(Does, 'Who the person is, and what they may do'),
       HttpApiEndpoint.post('signIn', '/', {
         payload: Schema.Struct({
           email: textUpTo(200, 1),
@@ -57,16 +60,21 @@ const SessionApi = HttpApi.make('session').add(
         }),
         success: admitted,
         error: refusals,
-      }).annotate(BodyLimit, SMALL),
+      })
+        .annotate(NotForAgents, 'Signing in is up to the person')
+        .annotate(BodyLimit, SMALL),
       HttpApiEndpoint.delete('signOut', '/', {
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }).annotate(Access, whenSignedIn),
+      })
+        .annotate(NotForAgents, 'Signing in is up to the person')
+        .annotate(Access, whenSignedIn),
       HttpApiEndpoint.post('confirm', '/confirmation', {
         payload: Schema.Struct({ password }),
         success: Schema.Struct({ until: Schema.String }),
         error: refusals,
       })
+        .annotate(NotForAgents, 'Nobody but the person knows their password')
         .annotate(BodyLimit, SMALL)
         .annotate(Access, whenSignedIn),
     )
@@ -152,7 +160,7 @@ const handlers = HttpApiBuilder.group(
 
 /** `/session`: who is here, signing in and out, and "is it still you?". */
 export const sessionRoutes = Layer.mergeAll(
-  HttpApiBuilder.layer(SessionApi).pipe(Layer.provide(handlers)),
+  routesOf(SessionApi).pipe(Layer.provide(handlers)),
   accountRoutes,
   secondStepRoutes,
   deviceRoutes,
