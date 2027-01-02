@@ -87,6 +87,7 @@ for (const [how, headers] of [
     assert.match(html, /<html[^>]* data-market="solestead"/);
     assert.match(html, /href="\/search\/results/);
     assert.doesNotMatch(html, /href="\/solestead/);
+    assert.doesNotMatch(html, /All demo markets/);
     assert.equal(results.status, 200);
   });
 }
