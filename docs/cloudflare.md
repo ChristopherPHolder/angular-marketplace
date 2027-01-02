@@ -58,7 +58,7 @@ The free plan takes the Worker, but gives each request 10 ms of CPU and ends tho
 
 ### How it starts
 
-Cloudflare refuses a Worker that takes too long to start (`Script startup exceeded CPU time limit`), which happened when all of it was one file of nearly 16 MB. So [`vite.cloudflare.config.mts`](../apps/marketplace/vite.cloudflare.config.mts) makes two: `server` is read at the start, and `pages`, more than half of it, with the first page somebody asks for. Something the Worker imports at the start makes the first one larger, so import what only pages need where they are drawn.
+Cloudflare refuses a Worker that takes too long to start (`Script startup exceeded CPU time limit`), which happened when all of it was one file of nearly 16 MB. So [`vite.cloudflare.config.mts`](../apps/marketplace/vite.cloudflare.config.mts) makes three: `door` is read at the start, and only says whether an answer may be a kept one. `server` is read with the first answer that has to be made, and `pages`, more than half of it, with the first page. So keep what [`worker.ts`](../apps/marketplace/src/worker.ts) imports small.
 
 ## Pages that are kept
 

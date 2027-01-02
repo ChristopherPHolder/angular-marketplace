@@ -43,7 +43,7 @@ export function keptFor(minutes: number, response: Response): Response {
   const answer = new Response(response.body, response);
   answer.headers.set(
     'cloudflare-cdn-cache-control',
-    isShared
+    isShared && minutes
       ? `public, max-age=${NEW_FOR}, stale-while-revalidate=${minutes * 60}`
       : 'no-store',
   );

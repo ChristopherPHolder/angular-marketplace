@@ -36,6 +36,7 @@ describe(keptFor, () => {
     expect(keptFor(10, new Response('page')).headers.get(LONG)).toBe(
       'public, max-age=60, stale-while-revalidate=600',
     );
+    expect(keptFor(0, new Response('page')).headers.get(LONG)).toBe('no-store');
     expect(
       [new Response(null, { status: 404 }), new Response('a', cookie)].map(
         (response) => keptFor(10, response).headers.get(LONG),
