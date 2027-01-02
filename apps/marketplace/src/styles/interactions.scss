@@ -146,6 +146,8 @@ header:has([data-header='hidden'][data-header]) {
 /* Nobody has to wait for it: the new page can be pressed while it comes. */
 ::view-transition {
   pointer-events: none;
+  /* Pages fade over their own color, not over the one around them. */
+  background: var(--color-background);
 }
 
 ::view-transition-group(*) {
