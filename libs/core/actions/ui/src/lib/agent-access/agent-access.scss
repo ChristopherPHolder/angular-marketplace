@@ -17,20 +17,7 @@ h2 {
   font-size: 1.25rem;
 }
 
-blockquote,
-.line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(var(--space) * 3);
-  margin: 0;
-  padding: calc(var(--space) * 3) calc(var(--space) * 4);
-  border-radius: var(--radius);
-  background: var(--color-background);
-}
-
-blockquote p {
+.example {
   flex: 1 1 24ch;
   font-size: 1.0625rem;
 }
@@ -54,8 +41,18 @@ details p {
   margin-block: calc(var(--space) * 3);
 }
 
-code {
-  flex: 1 1 24ch;
-  font-size: 0.875rem;
-  overflow-wrap: anywhere;
+ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 3);
+  margin: calc(var(--space) * 4) 0 0;
+  padding-inline-start: 1.5em;
+}
+
+li core-copy-line {
+  margin-block-start: calc(var(--space) * 2);
+}
+
+.note {
+  color: var(--color-text-muted);
 }

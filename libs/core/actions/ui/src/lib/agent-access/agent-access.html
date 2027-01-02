@@ -1,41 +1,132 @@
 <h2>{{ heading() | text }}</h2>
 <p>{{ intro() | text }}</p>
-<blockquote>
-  <p>{{ example() }}</p>
-  <ds-copy-button
-    [text]="example()"
-    [label]="'Copy' | text"
-    [copiedLabel]="'Copied' | text"
-    [failedLabel]="'Copy it by hand' | text"
-  />
-</blockquote>
+<core-copy-line [text]="example()" label="Copy">
+  <p class="example">{{ example() }}</p>
+</core-copy-line>
 <details>
   <summary>{{ 'Connect your agent' | text }}</summary>
   <p>
     {{
-      'Give it this address, as a connector or an MCP server. It sends you to a page of ours, where you say yes.'
+      'You need an account here first. Your agent works with that account, and a page of ours asks you before it gets in.'
         | text
     }}
   </p>
-  <div class="line">
-    <code>{{ address }}</code>
-    <ds-copy-button
-      [text]="address"
-      [label]="'Copy the address' | text"
-      [copiedLabel]="'Copied' | text"
-      [failedLabel]="'Copy it by hand' | text"
-    />
-  </div>
-  <p>{{ 'Claude Code takes it like this:' | text }}</p>
-  <div class="line">
-    <code>{{ command }}</code>
-    <ds-copy-button
-      [text]="command"
-      [label]="'Copy the command' | text"
-      [copiedLabel]="'Copied' | text"
-      [failedLabel]="'Copy it by hand' | text"
-    />
-  </div>
+  <ds-tabs [label]="'Which agent do you have?' | text">
+    <ds-tab value="claude" label="Claude">
+      <ng-template>
+        @if (isReachable) {
+          <ol>
+            <li>
+              <a
+                dsLink
+                href="https://claude.ai/customize/connectors"
+                target="_blank"
+                rel="noopener"
+                >{{ 'Open your connectors in Claude' | text }}</a
+              >
+            </li>
+            <li>
+              {{ 'Choose “Add”, then “Add custom connector”.' | text }}
+            </li>
+            <li>
+              {{ 'Enter this address, and go on:' | text }}
+              <core-copy-line [text]="address" label="Copy the address" />
+            </li>
+            <li>
+              {{
+                'Choose “Connect”, sign in here and say yes. From then on it also works in Claude on your phone.'
+                  | text
+              }}
+            </li>
+          </ol>
+          <p class="note">
+            {{
+              'In a company, an owner of the workspace adds it first.' | text
+            }}
+          </p>
+        } @else {
+          <ng-container [ngTemplateOutlet]="unreachable" />
+        }
+      </ng-template>
+    </ds-tab>
+    <ds-tab value="chatgpt" label="ChatGPT">
+      <ng-template>
+        @if (isReachable) {
+          <ol>
+            <li>
+              <a
+                dsLink
+                href="https://chatgpt.com/plugins"
+                target="_blank"
+                rel="noopener"
+                >{{ 'Open your plugins in ChatGPT' | text }}</a
+              >
+            </li>
+            <li>
+              {{ 'Choose the plus, then “Add custom MCP server”.' | text }}
+            </li>
+            <li>
+              {{ 'Enter a name and this address:' | text }}
+              <core-copy-line [text]="address" label="Copy the address" />
+            </li>
+            <li>
+              {{
+                'Confirm the warning, choose “Create as a plugin”, sign in here and say yes.'
+                  | text
+              }}
+            </li>
+            <li>
+              {{ 'In a new chat, type @ and pick it by its name.' | text }}
+            </li>
+          </ol>
+          <p class="note">
+            {{
+              'OpenAI offers this for Business, Enterprise and Edu. With another plan it may be missing.'
+                | text
+            }}
+          </p>
+        } @else {
+          <ng-container [ngTemplateOutlet]="unreachable" />
+        }
+      </ng-template>
+    </ds-tab>
+    <ds-tab value="claude-code" label="Claude Code">
+      <ng-template>
+        <ol>
+          <li>
+            {{ 'Run this in a terminal:' | text }}
+            <core-copy-line [text]="claudeCode" label="Copy the command" />
+          </li>
+          <li>
+            {{ 'Then this. Sign in here and say yes:' | text }}
+            <core-copy-line [text]="claudeCodeLogin" label="Copy the command" />
+          </li>
+          <li>
+            {{
+              '“Code” in the Claude app on this computer uses the same settings.'
+                | text
+            }}
+          </li>
+        </ol>
+      </ng-template>
+    </ds-tab>
+    <ds-tab value="codex" label="Codex">
+      <ng-template>
+        <ol>
+          <li>
+            {{ 'Run this in a terminal. Sign in here and say yes:' | text }}
+            <core-copy-line [text]="codex" label="Copy the command" />
+          </li>
+          <li>
+            {{
+              'The ChatGPT app on this computer and your editor use the same settings. Start them again, and they have it too.'
+                | text
+            }}
+          </li>
+        </ol>
+      </ng-template>
+    </ds-tab>
+  </ds-tabs>
   <p>
     {{
       'An agent in your browser needs none of it. It finds what it can do on every page, once you are signed in.'
@@ -44,3 +135,12 @@
   </p>
 </details>
 <ng-content />
+
+<ng-template #unreachable>
+  <p>
+    {{
+      'It asks from the internet, and this server can’t be reached from there: that takes an https address without a port. On this computer, use Claude Code or Codex.'
+        | text
+    }}
+  </p>
+</ng-template>

@@ -1,0 +1,16 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 3);
+  padding: calc(var(--space) * 3) calc(var(--space) * 4);
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+
+code {
+  flex: 1 1 24ch;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}

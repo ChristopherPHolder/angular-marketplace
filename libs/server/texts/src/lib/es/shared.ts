@@ -1341,11 +1341,40 @@ export const shared: Words = {
     'Un agente en tu navegador no necesita nada de esto. En cada página encuentra lo que puede hacer, en cuanto inicias sesión.',
   'An agent wants to do this in your name. Is that right?':
     'Un agente quiere hacer esto en tu nombre. ¿Es correcto?',
-  'Claude Code takes it like this:': 'Claude Code la acepta así:',
+  'Choose the plus, then “Add custom MCP server”.':
+    'Elige el signo más y luego «Add custom MCP server».',
+  'Choose “Add”, then “Add custom connector”.':
+    'Elige «Add» y luego «Add custom connector».',
+  'Choose “Connect”, sign in here and say yes. From then on it also works in Claude on your phone.':
+    'Elige «Connect», inicia sesión aquí y di que sí. Desde entonces también funciona en Claude en tu móvil.',
+  'Confirm the warning, choose “Create as a plugin”, sign in here and say yes.':
+    'Confirma el aviso, elige «Create as a plugin», inicia sesión aquí y di que sí.',
+  'Enter a name and this address:': 'Escribe un nombre y esta dirección:',
+  'Enter this address, and go on:': 'Escribe esta dirección y continúa:',
+  'In a company, an owner of the workspace adds it first.':
+    'En una empresa, primero lo añade un propietario del espacio de trabajo.',
+  'In a new chat, type @ and pick it by its name.':
+    'En un chat nuevo, escribe @ y elígelo por su nombre.',
+  'It asks from the internet, and this server can’t be reached from there: that takes an https address without a port. On this computer, use Claude Code or Codex.':
+    'Pregunta desde internet, y desde allí no se llega a este servidor: hace falta una dirección https sin puerto. En este ordenador, usa Claude Code o Codex.',
+  'Open your connectors in Claude': 'Abre tus conectores en Claude',
+  'Open your plugins in ChatGPT': 'Abre tus plugins en ChatGPT',
+  'OpenAI offers this for Business, Enterprise and Edu. With another plan it may be missing.':
+    'OpenAI lo ofrece para Business, Enterprise y Edu. Con otro plan puede que no esté.',
+  'Run this in a terminal:': 'Ejecuta esto en un terminal:',
+  'Run this in a terminal. Sign in here and say yes:':
+    'Ejecuta esto en un terminal. Inicia sesión aquí y di que sí:',
+  '“Code” in the Claude app on this computer uses the same settings.':
+    '«Code», en la app de Claude de este ordenador, usa los mismos ajustes.',
+  'The ChatGPT app on this computer and your editor use the same settings. Start them again, and they have it too.':
+    'La app de ChatGPT de este ordenador y tu editor usan los mismos ajustes. Reinícialos y también lo tendrán.',
+  'Then this. Sign in here and say yes:':
+    'Después esto. Inicia sesión aquí y di que sí:',
+  'Which agent do you have?': '¿Qué agente tienes?',
+  'You need an account here first. Your agent works with that account, and a page of ours asks you before it gets in.':
+    'Primero necesitas una cuenta aquí. Tu agente trabaja con ella, y una página nuestra te pregunta antes de dejarlo entrar.',
   'Connect your agent': 'Conecta tu agente',
   'Copy the command': 'Copiar el comando',
-  'Give it this address, as a connector or an MCP server. It sends you to a page of ours, where you say yes.':
-    'Dale esta dirección, como conector o servidor MCP. Te lleva a una página nuestra, donde dices que sí.',
   'A picture for your agent': 'Una foto para tu agente',
   'Your agent waits for a picture from you.': 'Tu agente espera una foto tuya.',
   'Whoever sees the page your agent makes with it also sees the picture.':

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "marketplace",
+  "version": "1.0.0",
+  "description": "Makes questions and small games for a child in this marketplace, out of a photo or an idea."
+}

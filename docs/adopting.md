@@ -48,7 +48,7 @@ All from the environment. A value that makes no sense stops the server at the st
 | `RENDERING`                     | up to the market | What happens to a page, see [below](#how-pages-are-sent)                                                               |
 | `INTERNAL_ORIGIN`               | itself           | Where the server asks its own API while it draws a page. Rarely needed                                                 |
 
-Behind a proxy that does TLS, set `TRUST_PROXY=1`. Without it the cookies aren't marked `Secure`, and the limit on attempts counts the proxy's address for everybody.
+Behind a proxy that does TLS, set `TRUST_PROXY=1`. Without it the cookies aren't marked `Secure`, and the limit on attempts counts the proxy's address for everybody, and [agents](agents.md) don't get in.
 
 ### How pages are sent
 
