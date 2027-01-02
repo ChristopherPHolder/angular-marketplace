@@ -62,9 +62,10 @@
         <a [coreMarketLink]="link.path">{{ link.label | text }}</a>
       </li>
     }
-    @if (!isCalm()) {
+    @if (!isCalm() && !isOnlyMarket) {
       <li>
-        <a routerLink="/">{{ 'All demo markets' | text }}</a>
+        <!-- Not the router: it takes the market's look away while this page still shows. -->
+        <a href="/">{{ 'All demo markets' | text }}</a>
       </li>
     }
   </ul>
