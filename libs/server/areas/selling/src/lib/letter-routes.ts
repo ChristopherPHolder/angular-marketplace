@@ -15,6 +15,8 @@ import {
   refusals,
   sourceId,
   textUpTo,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
@@ -43,7 +45,9 @@ const LetterApi = HttpApi.make('letters').add(
         }),
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }).annotate(BodyLimit, 32 * KB),
+      })
+        .annotate(Does, 'Writes to a shop without an account')
+        .annotate(BodyLimit, 32 * KB),
     )
     .prefix(`${areaPath('selling')}/shops`)
     .middleware(InAreaMarket)
@@ -108,6 +112,4 @@ const handlers = HttpApiBuilder.group(
  * `/shops/:id/letters`: writing to a seller without an account. It arrives where
  * their other messages are, with how to reach whoever wrote it.
  */
-export const letterRoutes = HttpApiBuilder.layer(LetterApi).pipe(
-  Layer.provide(handlers),
-);
+export const letterRoutes = routesOf(LetterApi).pipe(Layer.provide(handlers));

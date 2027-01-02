@@ -1,6 +1,6 @@
 # 36. An agent sets up a market the way the studio does
 
-Status: accepted.
+Status: accepted. Keys are replaced by signing in, and the tools do more: see [decision 37](0037-agents-do-everything.md).
 
 ## Context
 

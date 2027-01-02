@@ -14,6 +14,8 @@ import {
   refusals,
   sourceId,
   textUpTo,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
@@ -43,25 +45,38 @@ const ModerationApi = HttpApi.make('moderation').add(
       HttpApiEndpoint.get('desk', '/desk', {
         params: inMarket,
         ...answers,
-      }).annotate(Access, mayLook),
+      })
+        .annotate(
+          Does,
+          'The listings that wait for a check, who looks at which, and who was asked for a second look. Approve or reject one with `entities.change` and its `status`',
+        )
+        .annotate(Access, mayLook),
       HttpApiEndpoint.put('look', '/looks/:listingId', {
         params: aboutListing,
         ...answers,
-      }).annotate(Access, mayDecide),
+      })
+        .annotate(Does, 'Says that the person looks at a listing now')
+        .annotate(Access, mayDecide),
       HttpApiEndpoint.delete('leave', '/looks', {
         params: inMarket,
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }).annotate(Access, mayDecide),
+      })
+        .annotate(Does, 'Says that they look at none any more')
+        .annotate(Access, mayDecide),
       HttpApiEndpoint.put('ask', '/second-looks/:listingId', {
         params: aboutListing,
         payload: Schema.Struct({ question: textUpTo(1000, 1) }),
         ...answers,
-      }).annotate(Access, mayDecide),
+      })
+        .annotate(Does, 'Asks a colleague for a second look at a listing')
+        .annotate(Access, mayDecide),
       HttpApiEndpoint.delete('takeBack', '/second-looks/:listingId', {
         params: aboutListing,
         ...answers,
-      }).annotate(Access, mayDecide),
+      })
+        .annotate(Does, 'Takes that question back')
+        .annotate(Access, mayDecide),
     )
     .prefix(`${areaPath('operations')}/moderation`)
     .middleware(InAreaMarket)
@@ -143,6 +158,6 @@ const checkWaits = Effect.fnUntraced(function* (listingId: string) {
 });
 
 /** How people who check listings share the work: `/desk`, `/looks`, `/second-looks`. */
-export const moderationRoutes = HttpApiBuilder.layer(ModerationApi).pipe(
+export const moderationRoutes = routesOf(ModerationApi).pipe(
   Layer.provide(handlers),
 );

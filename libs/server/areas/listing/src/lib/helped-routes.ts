@@ -18,6 +18,8 @@ import {
   answerOf,
   refusals,
   sourceId,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
@@ -52,7 +54,10 @@ const HelpedApi = HttpApi.make('helped').add(
         params: inMarket,
         success: answerOf<HelpedAnswer>(),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'Which reviews and answers helped the person, and how many others',
+      ),
       HttpApiEndpoint.put('say', '/:kind/:id', {
         params: {
           ...inMarket,
@@ -62,7 +67,10 @@ const HelpedApi = HttpApi.make('helped').add(
         payload: Schema.Struct({ helped: Schema.Boolean }),
         success: answerOf<HelpedCount>(),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'Says that a review or an answer helped, or takes that back',
+      ),
     )
     .prefix(`${areaPath('listing')}/helped`)
     .annotate(Access, whenSignedIn)
@@ -129,6 +137,4 @@ const handlers = HttpApiBuilder.group(
 const helpfulOf = (item: Item): number => Number(item['helpful'] ?? 0);
 
 /** Which reviews and answers helped somebody, and how many each of them. */
-export const helpedRoutes = HttpApiBuilder.layer(HelpedApi).pipe(
-  Layer.provide(handlers),
-);
+export const helpedRoutes = routesOf(HelpedApi).pipe(Layer.provide(handlers));

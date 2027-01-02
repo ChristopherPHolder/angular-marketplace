@@ -26,6 +26,8 @@ import {
   refusals,
   sourceId,
   textUpTo,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   AreaMarket,
@@ -59,22 +61,33 @@ const FraudApi = HttpApi.make('fraud').add(
         params: inMarket,
         success: answerOf<readonly FraudCase[]>(),
         error: refusals,
-      }).annotate(Access, mayLook),
+      })
+        .annotate(Does, 'The accounts whose payments look wrong')
+        .annotate(Access, mayLook),
       HttpApiEndpoint.get('file', '/cases/:userId', {
         params: aboutSomebody,
         success: file,
         error: refusals,
-      }).annotate(Access, mayLook),
+      })
+        .annotate(Does, 'Everything about one such account')
+        .annotate(Access, mayLook),
       HttpApiEndpoint.put('take', '/cases/:userId/taker', {
         params: aboutSomebody,
         success: file,
         error: refusals,
-      }).annotate(Access, mayDecide),
+      })
+        .annotate(
+          Does,
+          'Takes the case of an account, so nobody else works on it',
+        )
+        .annotate(Access, mayDecide),
       HttpApiEndpoint.delete('giveBack', '/cases/:userId/taker', {
         params: aboutSomebody,
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }).annotate(Access, mayDecide),
+      })
+        .annotate(Does, 'Gives a case back to the others')
+        .annotate(Access, mayDecide),
       HttpApiEndpoint.post('decide', '/cases/:userId/decisions', {
         params: aboutSomebody,
         payload: Schema.Struct({
@@ -83,25 +96,32 @@ const FraudApi = HttpApi.make('fraud').add(
         }),
         success: file,
         error: refusals,
-      }).annotate(Access, mayDecide),
+      })
+        .annotate(Does, 'Decides that an account is fine, watched or blocked')
+        .annotate(Access, mayDecide),
       HttpApiEndpoint.get('rules', '/rules', {
         params: inMarket,
         success: rules,
         error: refusals,
-      }).annotate(Access, mayLook),
+      })
+        .annotate(Does, 'The rules that find suspicious payments')
+        .annotate(Access, mayLook),
       HttpApiEndpoint.put('changeRules', '/rules', {
         params: inMarket,
         payload: anyFields,
         success: rules,
         error: refusals,
       })
+        .annotate(Does, 'Replaces the rules that find suspicious payments')
         .annotate(Access, mayDecide)
         .annotate(BodyLimit, 64 * KB),
       HttpApiEndpoint.get('past', '/past', {
         params: inMarket,
         success: answerOf<readonly PastPayment[]>(),
         error: refusals,
-      }).annotate(Access, mayDecide),
+      })
+        .annotate(Does, 'Past payments, to try rules on')
+        .annotate(Access, mayDecide),
     )
     .prefix(`${areaPath('operations')}/fraud`)
     .middleware(InAreaMarket)
@@ -190,9 +210,7 @@ const handlers = HttpApiBuilder.group(
  * Accounts whose payments look wrong: `/cases`, `/rules`, and `/past`, to try
  * rules on. Everything about people is only for those who fight fraud.
  */
-export const fraudRoutes = HttpApiBuilder.layer(FraudApi).pipe(
-  Layer.provide(handlers),
-);
+export const fraudRoutes = routesOf(FraudApi).pipe(Layer.provide(handlers));
 
 const DID = {
   fine: 'Found nothing wrong',

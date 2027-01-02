@@ -1337,4 +1337,13 @@ export const shared: Words = {
   'Columns and searches': 'Columnas y búsquedas',
   'Save this search as': 'Guardar esta búsqueda como',
   'Search in {filter}': 'Buscar en {filter}',
+  'An agent in your browser needs none of it. It finds what it can do on every page, once you are signed in.':
+    'Un agente en tu navegador no necesita nada de esto. En cada página encuentra lo que puede hacer, en cuanto inicias sesión.',
+  'An agent wants to do this in your name. Is that right?':
+    'Un agente quiere hacer esto en tu nombre. ¿Es correcto?',
+  'Claude Code takes it like this:': 'Claude Code la acepta así:',
+  'Connect your agent': 'Conecta tu agente',
+  'Copy the command': 'Copiar el comando',
+  'Give it this address, as a connector or an MCP server. It sends you to a page of ours, where you say yes.':
+    'Dale esta dirección, como conector o servidor MCP. Te lleva a una página nuestra, donde dices que sí.',
 };

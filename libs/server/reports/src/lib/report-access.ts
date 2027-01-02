@@ -1,8 +1,8 @@
 import { Effect } from 'effect';
-import { MetricName } from '@marketplace/core/reporting/util';
+import { METRICS, MetricName } from '@marketplace/core/reporting/util';
 import { Forbidden } from '@marketplace/server/http';
 import { domains } from '@marketplace/server/domains';
-import { allowedTo, signedIn } from '@marketplace/server/session';
+import { allowedTo, can, signedIn } from '@marketplace/server/session';
 
 /** Areas in which a seller looks at their own business. */
 export const FOR_SELLERS = ['insights', 'selling', 'earnings', 'advertising'];
@@ -86,6 +86,20 @@ export const audienceOf = Effect.fnUntraced(function* (
   const theirOwn: Audience = { sellerId };
   return theirOwn;
 });
+
+/** What somebody can ask for: numbers of the market, and of their own shop. */
+export const metricsFor = Effect.map(signedIn, (visitor) =>
+  domains
+    .filter(({ view }) => can(visitor, view))
+    .flatMap(({ module }) => {
+      if (Object.hasOwn(MARKET_NUMBERS, module)) {
+        return { module, metrics: MARKET_NUMBERS[module] };
+      }
+      const isOwn =
+        visitor.sellerId && FOR_SELLERS.includes(module.split('/')[0]);
+      return isOwn ? { module, metrics: Object.keys(METRICS) } : [];
+    }),
+);
 
 const mayView = Effect.fnUntraced(function* (module: string) {
   const domain = domains.find((domain) => domain.module === module);

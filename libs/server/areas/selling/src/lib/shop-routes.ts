@@ -14,6 +14,8 @@ import {
   oneOf,
   refusals,
   textUpTo,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
@@ -47,7 +49,12 @@ const ShopApi = HttpApi.make('shops').add(
           HttpApiSchema.status(201),
         ),
         error: refusals,
-      }).annotate(Access, whenSignedIn),
+      })
+        .annotate(
+          Does,
+          'Opens a shop for the person, where a market lets everybody sell at once',
+        )
+        .annotate(Access, whenSignedIn),
     )
     .prefix(areaPath('selling'))
     .middleware(InAreaMarket)
@@ -99,6 +106,4 @@ const handlers = HttpApiBuilder.group(ShopApi, 'shops', (all) =>
  * `/shops`: a shop that is open at once, where the market looks at nobody
  * first. Everywhere else somebody asks for one and waits.
  */
-export const shopRoutes = HttpApiBuilder.layer(ShopApi).pipe(
-  Layer.provide(handlers),
-);
+export const shopRoutes = routesOf(ShopApi).pipe(Layer.provide(handlers));

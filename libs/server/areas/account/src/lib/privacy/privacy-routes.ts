@@ -20,6 +20,9 @@ import {
   oneOf,
   refusals,
   textUpTo,
+  Does,
+  NotForAgents,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
@@ -56,22 +59,31 @@ const PrivacyApi = HttpApi.make('privacy').add(
         params: inMarket,
         success: counts,
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'How many records of each kind the market keeps about the person',
+      ),
       HttpApiEndpoint.get('records', '/records/:kind', {
         params: { ...inMarket, kind: Schema.String },
         success: Schema.Array(item),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'Every record of one kind about the person. `privacy.counts` has the kinds',
+      ),
       HttpApiEndpoint.get('closing', '/closing', {
         params: inMarket,
         success: closingState,
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'Whether the account of the person is being closed, and when',
+      ),
       HttpApiEndpoint.delete('stay', '/closing', {
         params: inMarket,
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }),
+      }).annotate(Does, 'Keeps an account open that was about to be closed'),
     )
     .annotateEndpoints(Access, whenSignedIn)
     .add(
@@ -85,7 +97,9 @@ const PrivacyApi = HttpApi.make('privacy').add(
         }),
         success: closingState,
         error: refusals,
-      }).annotate(Access, whenConfirmed),
+      })
+        .annotate(NotForAgents, 'Nobody but the person closes their account')
+        .annotate(Access, whenConfirmed),
     )
     .prefix(`${areaPath('account')}/privacy`)
     .middleware(InAreaMarket)
@@ -156,9 +170,7 @@ const handlers = HttpApiBuilder.group(
 );
 
 /** Everything about oneself, to take away or to leave behind. */
-export const privacyRoutes = HttpApiBuilder.layer(PrivacyApi).pipe(
-  Layer.provide(handlers),
-);
+export const privacyRoutes = routesOf(PrivacyApi).pipe(Layer.provide(handlers));
 
 /** Only what belongs to whoever asks. */
 const recordsOf = Effect.fnUntraced(function* (records: OwnRecords) {

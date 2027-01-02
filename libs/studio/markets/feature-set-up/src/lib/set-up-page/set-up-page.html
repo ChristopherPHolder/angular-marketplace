@@ -25,6 +25,18 @@
               }}</a>
             </ds-alert>
           }
+          <core-agent-access
+            heading="Let your agent do it with you"
+            intro="It changes the same draft, so you see every decision here a moment later. Nothing reaches anybody else before you say so."
+            [example]="
+              'Go through the market {name} with me. Start with its colors and letters.'
+                | text: { name: market.name }
+            "
+          >
+            <a coreMarketLink="account/security/sessions">{{
+              'Who works for you, and where you end it' | text
+            }}</a>
+          </core-agent-access>
           <ol>
             @for (step of steps(); track step.path) {
               <li>
@@ -77,7 +89,6 @@
               }
             </section>
           }
-          <studio-agent-access />
         </div>
         <section class="preview">
           <h2>{{ 'What people will find' | text }}</h2>

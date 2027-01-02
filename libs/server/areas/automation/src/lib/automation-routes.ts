@@ -12,6 +12,8 @@ import {
   oneOf,
   refusals,
   textUpTo,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   AreaMarket,
@@ -77,25 +79,31 @@ const AutomationApi = HttpApi.make('automation').add(
         payload: Schema.Struct({ note }),
         success: anyItem,
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'Publishes the draft of a workflow, so it runs from now on',
+      ),
       HttpApiEndpoint.post('takeOver', '/workflows/:id/owner', {
         params: oneThing,
         success: anyItem,
         error: refusals,
-      }),
+      }).annotate(Does, 'Makes the person the owner of a workflow'),
       HttpApiEndpoint.post('start', '/workflows/:id/start', {
         params: oneThing,
         success: Schema.Struct({ id: Schema.String }).pipe(
           HttpApiSchema.status(201),
         ),
         error: refusals,
-      }),
+      }).annotate(Does, 'Starts a workflow by hand, once'),
       // Whoever is asked may answer, whether they look after workflows or not.
       HttpApiEndpoint.get('asked', '/approvals', {
         params: inMarket,
         success: Schema.Struct({ items: Schema.Array(anyItem) }),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'The steps of workflows that wait for an answer of the person',
+      ),
       HttpApiEndpoint.post('answer', '/approvals/:id', {
         params: oneThing,
         payload: Schema.Struct({
@@ -104,7 +112,7 @@ const AutomationApi = HttpApi.make('automation').add(
         }),
         success: Schema.Struct({ id: Schema.String, status: Schema.String }),
         error: refusals,
-      }),
+      }).annotate(Does, 'Approves or declines a step that waits'),
     )
     .annotateEndpoints(Access, whenSignedIn)
     .add(
@@ -112,12 +120,19 @@ const AutomationApi = HttpApi.make('automation').add(
         params: oneThing,
         success: anyItem,
         error: refusals,
-      }).annotate(Access, MANAGES_RUNS),
+      })
+        .annotate(
+          Does,
+          'Runs a failed run of a workflow again from where it stopped',
+        )
+        .annotate(Access, MANAGES_RUNS),
       HttpApiEndpoint.post('stop', '/runs/:id/stop', {
         params: oneThing,
         success: anyItem,
         error: refusals,
-      }).annotate(Access, MANAGES_RUNS),
+      })
+        .annotate(Does, 'Stops a run of a workflow')
+        .annotate(Access, MANAGES_RUNS),
     )
     .prefix(areaPath('automation'))
     .middleware(InAreaMarket)
@@ -191,6 +206,6 @@ const own = Effect.fnUntraced(function* (id: string) {
   return { workflow, user, world: worldOf(market) };
 });
 
-export const automationRoutes = HttpApiBuilder.layer(AutomationApi).pipe(
+export const automationRoutes = routesOf(AutomationApi).pipe(
   Layer.provide(handlers),
 );

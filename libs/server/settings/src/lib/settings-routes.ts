@@ -13,6 +13,8 @@ import {
   anyFields,
   openFields,
   refusals,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentMarket,
@@ -20,10 +22,15 @@ import {
   OpenMarket,
   inMarket,
 } from '@marketplace/server/open-market';
-import { CurrentVisitor, FromVisitor } from '@marketplace/server/session';
+import {
+  Access,
+  CurrentVisitor,
+  FromVisitor,
+  whenSignedIn,
+} from '@marketplace/server/session';
 import { KeptData } from '@marketplace/server/storage';
 import { FIRST_ROWS } from './first-rows';
-import { CurrentPage, OnPage } from './settings-page';
+import { CurrentPage, OnPage, pagesFor } from './settings-page';
 
 /** What the server knows itself. Nobody can change it, whatever they may do. */
 const WRITTEN_BY_THE_SERVER: Readonly<
@@ -51,18 +58,56 @@ const SettingsApi = HttpApi.make('settings').add(
         params,
         success: anyFields,
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'The settings of one page, such as the reply templates of a shop or the queues of the help desk. `settings-pages.pages` has the addresses',
+      ),
       HttpApiEndpoint.put('save', '/:area/:domain/:page', {
         params,
         payload: openFields,
         success: anyFields,
         error: refusals,
-      }).annotate(BodyLimit, 64 * KB),
+      })
+        .annotate(
+          Does,
+          'Replaces the settings of one page. Read them first, and send all of them',
+        )
+        .annotate(BodyLimit, 64 * KB),
     )
     .prefix('/api/markets/:market/settings')
     .middleware(OnPage)
     .middleware(InMarket)
     .middleware(FromVisitor),
+);
+
+const PagesApi = HttpApi.make('settings-pages').add(
+  HttpApiGroup.make('settings-pages')
+    .add(
+      HttpApiEndpoint.get('pages', '/', {
+        params: inMarket,
+        success: Schema.Array(
+          Schema.Struct({
+            area: Schema.String,
+            domain: Schema.String,
+            pages: Schema.Array(Schema.String),
+            mayChange: Schema.Boolean,
+          }),
+        ),
+        error: refusals,
+      })
+        .annotate(Access, whenSignedIn)
+        .annotate(
+          Does,
+          'The pages of the app the person can open, each with settings of its own for `settings.read` and `settings.save`',
+        ),
+    )
+    .prefix('/api/markets/:market/settings')
+    .middleware(InMarket)
+    .middleware(FromVisitor),
+);
+
+const pages = HttpApiBuilder.group(PagesApi, 'settings-pages', (all) =>
+  all.handle('pages', () => Effect.map(CurrentVisitor, pagesFor)),
 );
 
 const handlers = HttpApiBuilder.group(SettingsApi, 'settings', (all) =>
@@ -112,10 +157,10 @@ const handlers = HttpApiBuilder.group(SettingsApi, 'settings', (all) =>
  * depends on the page: everybody's who runs the market, a seller's, or one
  * person's. A list starts with its first rows, until somebody changes it.
  */
-export const settingsRoutes = HttpApiBuilder.layer(SettingsApi).pipe(
-  Layer.provide(handlers),
-  Layer.provide(OnPage.layer),
-);
+export const settingsRoutes = Layer.mergeAll(
+  routesOf(PagesApi),
+  routesOf(SettingsApi),
+).pipe(Layer.provide([pages, handlers]), Layer.provide(OnPage.layer));
 
 /** `reply-templates` → `Reply templates` */
 const titleOf = (page: string) =>

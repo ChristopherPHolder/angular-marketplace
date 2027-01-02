@@ -16,7 +16,10 @@ import {
 import { withSpeculativeLinkPreloading } from '@rx-angular/speculative-link';
 import { provideChunkedHydration } from '@rx-angular/template/hydrate';
 import { streamHttpInterceptor } from '@push-based/ngstream-core';
-import { provideActions } from '@marketplace/core/actions/data-access';
+import {
+  provideActions,
+  provideServerTools,
+} from '@marketplace/core/actions/data-access';
 import { provideApi } from '@marketplace/core/api/data-access';
 import { provideSentInParts } from '@marketplace/core/api/util';
 import { provideFields } from '@marketplace/core/catalog/data-access';
@@ -127,6 +130,7 @@ export const appConfig: ApplicationConfig = {
     provideWidgets(areas.flatMap((area) => area.widgets)),
     provideFields(fields),
     provideActions(areas.flatMap((area) => area.actions)),
+    provideServerTools(),
     provideBuildingBlocks({
       areas,
       loadShared: () =>

@@ -16,6 +16,8 @@ import {
   moment,
   refusals,
   textUpTo,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentMarket,
@@ -87,13 +89,21 @@ const VersionsApi = HttpApi.make('versions').add(
         params: inMarket,
         success: Draft,
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'The whole draft of a market. The tool `get_market` reads single sections',
+      ),
       HttpApiEndpoint.post('save', '/draft', {
         params: inMarket,
         payload: Schema.Struct({ revision, changes: changesSchema }),
         success: Draft,
         error: refusals,
-      }).annotate(BodyLimit, 512 * KB),
+      })
+        .annotate(
+          Does,
+          'Saves changes to the draft. The tool `change_market` does the same and says more',
+        )
+        .annotate(BodyLimit, 512 * KB),
       HttpApiEndpoint.post('check', '/draft/check', {
         params: inMarket,
         payload: Schema.Struct({ changes: Schema.Json }),
@@ -102,47 +112,71 @@ const VersionsApi = HttpApi.make('versions').add(
           problems: Problems,
         }),
         error: refusals,
-      }).annotate(BodyLimit, 512 * KB),
+      })
+        .annotate(Does, 'Looks at changes without saving them')
+        .annotate(BodyLimit, 512 * KB),
       HttpApiEndpoint.get('all', '/versions', {
         params: inMarket,
         query: listQuery,
         success: Schema.Array(Version),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'The versions of a market: who published what, and when',
+      ),
       HttpApiEndpoint.post('publish', '/versions', {
         params: inMarket,
         payload: Schema.Struct({ revision, note }),
         success: Version.pipe(HttpApiSchema.status(201)),
         error: refusals,
-      }).annotate(Access, toPublish),
+      })
+        .annotate(
+          Does,
+          'Publishes the draft. The tool `publish_market` does the same and says more',
+        )
+        .annotate(Access, toPublish),
       HttpApiEndpoint.get('one', '/versions/:number', {
         params: numbered,
         success: Configuration,
         error: refusals,
-      }),
+      }).annotate(Does, 'A market the way one of its versions had it'),
       HttpApiEndpoint.post('restore', '/versions/:number/restore', {
         params: numbered,
         payload: Schema.Struct({ revision }),
         success: Draft,
         error: refusals,
-      }).annotate(Access, toPublish),
+      })
+        .annotate(
+          Does,
+          'Puts an older version into the draft. Nobody else sees it before it is published',
+        )
+        .annotate(Access, toPublish),
       HttpApiEndpoint.put('plan', '/plan', {
         params: inMarket,
         payload: Schema.Struct({ revision, at: moment, note }),
         success: Plan,
         error: refusals,
-      }).annotate(Access, toPublish),
+      })
+        .annotate(Does, 'Publishes the draft by itself at a moment to come')
+        .annotate(Access, toPublish),
       HttpApiEndpoint.delete('cancel', '/plan', {
         params: inMarket,
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }).annotate(Access, toPublish),
+      })
+        .annotate(Does, 'Takes that back')
+        .annotate(Access, toPublish),
       HttpApiEndpoint.post('open', '/opening', {
         params: inMarket,
         payload: Schema.Struct({ revision }),
         success: Draft,
         error: refusals,
-      }).annotate(Access, toOpen),
+      })
+        .annotate(
+          Does,
+          'Opens a market that is still closed. The tool `publish_market` does the same and says more',
+        )
+        .annotate(Access, toOpen),
     )
     .prefix('/api/markets/:market')
     .middleware(InStudio)
@@ -215,7 +249,7 @@ const handlers = HttpApiBuilder.group(VersionsApi, 'versions', (all) =>
  * `/draft`, `/versions` and `/opening` of one market: what the studio changes,
  * when others see it, and from when on anybody but its staff sees it at all.
  */
-export const versionRoutes = HttpApiBuilder.layer(VersionsApi).pipe(
+export const versionRoutes = routesOf(VersionsApi).pipe(
   Layer.provide(handlers),
   Layer.provide(InStudio.layer),
 );

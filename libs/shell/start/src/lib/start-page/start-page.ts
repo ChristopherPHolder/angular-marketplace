@@ -1,4 +1,5 @@
 import { Component, computed, inject, resource } from '@angular/core';
+import { AgentAccess } from '@marketplace/core/actions/ui';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Seo } from '@marketplace/core/seo/data-access';
@@ -11,7 +12,15 @@ import { DemoPeople } from '../demo-people/demo-people';
 /** Everything this one app can be. Each card wears the look of its market. */
 @Component({
   selector: 'mkt-start-page',
-  imports: [DemoPeople, ErrorMessage, Icon, Skeleton, SkeletonGroup, TextPipe],
+  imports: [
+    AgentAccess,
+    DemoPeople,
+    ErrorMessage,
+    Icon,
+    Skeleton,
+    SkeletonGroup,
+    TextPipe,
+  ],
   templateUrl: './start-page.html',
   styleUrl: './start-page.scss',
 })

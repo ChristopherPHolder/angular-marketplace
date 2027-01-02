@@ -68,19 +68,13 @@ The steps are a list in [`set-up-steps.ts`](../libs/studio/markets/data-access/s
 
 #### Let an agent do it
 
-An agent that speaks the [Model Context Protocol](https://modelcontextprotocol.io) can make the same decisions with you. On `studio/markets/set-up`, _Make a key for an agent_ shows its settings once:
+Any agent that speaks the [Model Context Protocol](https://modelcontextprotocol.io) can make the same decisions with you, and do everything else you could do in the app. It needs nothing but the address:
 
-```json
-{
-  "mcpServers": {
-    "marketplace": {
-      "type": "http",
-      "url": "https://marketplace.example/api/mcp",
-      "headers": { "Authorization": "Bearer <key>" }
-    }
-  }
-}
+```sh
+claude mcp add --transport http marketplace https://marketplace.example/api/mcp
 ```
+
+In Claude Code, `/mcp` then opens our page `/connect`. Sign in, say yes, and tell the agent what you want: _Set up a market for old wooden boats with me._
 
 | Tool                           | What it does                                                                     |
 | ------------------------------ | -------------------------------------------------------------------------------- |
@@ -88,12 +82,16 @@ An agent that speaks the [Model Context Protocol](https://modelcontextprotocol.i
 | `create_market`                | Starts one, closed                                                               |
 | `get_market`                   | How far it is, what is wrong with it, any of its sections, and where to see it   |
 | `describe_section`             | What a section may hold, as JSON Schema                                          |
-| `change_market`                | Changes sections of the draft                                                    |
+| `edit_market`, `change_market` | Changes single values of the draft, or whole sections                            |
 | `publish_market`               | Publishes the draft and opens a closed market. Agents are told to ask you before |
+| `find_actions`                 | Everything else you may do: numbers, orders, listings, claims, messages, reviews |
+| `describe_action`              | What one of them takes                                                           |
+| `read_action`                  | Runs one that only reads                                                         |
+| `run_action`                   | Runs one that changes something, at once and for real                            |
 
-Every answer has the `page` where you see the draft. The key works for seven days, with your permissions and nothing more. Take it away under _Account → Where you are signed in_. [Decision 36](decisions/0036-agents-set-up-markets.md) says why it works like this.
+Every answer about a market has the `page` where you see the draft. Keep it open: it follows what the agent does. The agent has your permissions and nothing more, for seven days. End it under _Account → Where you are signed in_. [Decision 37](decisions/0037-agents-do-everything.md) says why it works like this.
 
-**An agent in your browser** needs no key. In a browser with [WebMCP](https://webmachinelearning.github.io/webmcp/), the studio offers it four tools: `read_market`, `try_changes`, `save_changes` and `show_step`. It tries a change in your window, so you see it in the preview and can take it back, and nothing is saved before you or it say so. Publishing and opening are yours alone there. WebMCP is a draft: Chrome has it in an origin trial, or behind `chrome://flags/#enable-webmcp-testing`.
+**An agent in your browser** needs no address. In a browser with [WebMCP](https://webmachinelearning.github.io/webmcp/), every page offers it the same tools as soon as you are signed in, and `open_page`. The browser asks you before one of them does something for real. In the studio it has four more: `read_market`, `try_changes`, `save_changes` and `show_step`. With them it tries a change in your window only, so you see it in the preview and can take it back. WebMCP is a draft: Chrome has it in an origin trial, or behind `chrome://flags/#enable-webmcp-testing`.
 
 ### The look of one market
 

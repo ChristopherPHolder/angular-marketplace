@@ -56,6 +56,10 @@ sequenceDiagram
 - **Sensitive steps:** changing a password or a payout account asks people to confirm it's them, even when signed in.
 - **Signing out:** closes the session on the server, and clears what the browser stored in every open tab.
 
+### Agents
+
+A program that works for somebody signs in at `/api/auth`, with OAuth 2.1 and [Better Auth](https://better-auth.com). The person says yes on `/connect`, and from then on the program has a session of theirs: with their permissions, among their devices, for seven days at most. It opens `/api/mcp` and nothing else. No account that several people share can have one. [Decision 37](decisions/0037-agents-do-everything.md) says more.
+
 ## Permissions
 
 The app asks about **permissions, never roles**. A role such as "warehouse" is a named set of permissions that a company or market can change. Code that asks for a role breaks when it does.

@@ -20,6 +20,8 @@ import {
   sourceId,
   textUpTo,
   wholeInAddress,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import { Domain, domains } from '@marketplace/server/domains';
 import {
@@ -70,7 +72,12 @@ const RequestsApi = HttpApi.make('requests').add(
         },
         success: pageOf(Sent),
         error: refusals,
-      }).annotate(Access, whenSignedIn),
+      })
+        .annotate(
+          Does,
+          'What the person asked for with a form, such as a test drive, and what became of it',
+        )
+        .annotate(Access, whenSignedIn),
       // Asking doesn't take an account. Only reading it back does.
       HttpApiEndpoint.post('send', '/', {
         params: inMarket,
@@ -81,7 +88,12 @@ const RequestsApi = HttpApi.make('requests').add(
         }),
         success: Sent.pipe(HttpApiSchema.status(201)),
         error: refusals,
-      }).annotate(BodyLimit, 32 * KB),
+      })
+        .annotate(
+          Does,
+          'Sends a form, such as for a quote or a test drive. Its kind is `<area>/<domain>/<form>`',
+        )
+        .annotate(BodyLimit, 32 * KB),
     )
     .prefix('/api/markets/:market/requests')
     .middleware(InMarket)
@@ -140,6 +152,6 @@ const handlers = HttpApiBuilder.group(
 );
 
 /** `/requests`: asking for a test drive or a quote, and what became of it. */
-export const requestRoutes = HttpApiBuilder.layer(RequestsApi).pipe(
+export const requestRoutes = routesOf(RequestsApi).pipe(
   Layer.provide(handlers),
 );

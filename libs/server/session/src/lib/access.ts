@@ -1,5 +1,5 @@
 import { Context, Effect } from 'effect';
-import { allowedTo, confirmed, signedIn } from './visitor';
+import { Visitor, allowedTo, can, confirmed, signedIn } from './visitor';
 
 /**
  * Who may use an endpoint. It is checked before anybody reads what was sent:
@@ -42,3 +42,9 @@ export const checkAccess = Effect.fnUntraced(function* (rule: AccessRule) {
       return;
   }
 });
+
+/** The same as a question, for a list of what somebody may do. */
+export const passes = (rule: AccessRule, visitor: Visitor): boolean =>
+  rule.needs === 'permission'
+    ? rule.oneOf.some((one) => can(visitor, one))
+    : rule.needs === 'nothing' || visitor.user !== undefined;

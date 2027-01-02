@@ -25,6 +25,8 @@ import {
   sourceId,
   textUpTo,
   wholeBetween,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   AreaMarket,
@@ -91,13 +93,23 @@ const CheckoutApi = HttpApi.make('checkout').add(
         }),
         success: answerOf<CheckoutAnswer>(),
         error: refusals,
-      }).annotate(Access, whenSignedIn),
+      })
+        .annotate(
+          Does,
+          'Buys and pays what is in the lines, or an offer or bid that was accepted. It costs the person money',
+        )
+        .annotate(Access, whenSignedIn),
       HttpApiEndpoint.post('payOrder', '/order-payments', {
         params: inMarket,
         payload: Schema.Struct({ orderId: sourceId, method: answers.method }),
         success: answerOf<Order>(),
         error: refusals,
-      }).annotate(Access, whenSignedIn),
+      })
+        .annotate(
+          Does,
+          'Pays an order that isn’t paid yet. It costs the person money',
+        )
+        .annotate(Access, whenSignedIn),
       HttpApiEndpoint.post('payAsGuest', '/guest-checkout', {
         params: inMarket,
         payload: Schema.Struct({
@@ -111,18 +123,26 @@ const CheckoutApi = HttpApi.make('checkout').add(
         }),
         success: answerOf<GuestAnswer>(),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'Buys and pays without an account. It costs somebody money',
+      ),
       // Whoever has the key was given it.
       HttpApiEndpoint.get('guestOrders', '/guest-orders/:key', {
         params: { ...inMarket, key: textUpTo(100) },
         success: answerOf<GuestOrdersAnswer>(),
         error: refusals,
-      }),
+      }).annotate(Does, 'The orders of a guest, by the key they got'),
       HttpApiEndpoint.post('claimGuestOrders', '/guest-orders/:key/owner', {
         params: { ...inMarket, key: textUpTo(100) },
         success: answerOf<GuestOrdersAnswer>(),
         error: refusals,
-      }).annotate(Access, whenSignedIn),
+      })
+        .annotate(
+          Does,
+          'Moves the orders of a guest to the account of the person',
+        )
+        .annotate(Access, whenSignedIn),
     )
     .prefix(areaPath('purchase'))
     .middleware(InAreaMarket)
@@ -225,6 +245,6 @@ const sellToGuest = Effect.fnUntraced(function* (
 });
 
 /** From a full bag to a paid order. */
-export const checkoutRoutes = HttpApiBuilder.layer(CheckoutApi).pipe(
+export const checkoutRoutes = routesOf(CheckoutApi).pipe(
   Layer.provide(handlers),
 );

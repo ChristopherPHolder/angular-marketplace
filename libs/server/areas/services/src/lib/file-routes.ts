@@ -17,6 +17,8 @@ import {
   oneOf,
   refusals,
   textUpTo,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
@@ -50,7 +52,10 @@ const FilesApi = HttpApi.make('files').add(
         params,
         success: file,
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'What stands behind an offer for a loan, an insurance or the like, by the id of the quote',
+      ),
       HttpApiEndpoint.post('reportDamage', '/:quoteId/damages', {
         params,
         payload: Schema.Struct({
@@ -61,13 +66,13 @@ const FilesApi = HttpApi.make('files').add(
         }),
         success: written,
         error: refusals,
-      }),
+      }).annotate(Does, 'Reports a damage to an insurance'),
       HttpApiEndpoint.post('handIn', '/:quoteId/papers', {
         params,
         payload: Schema.Struct({ paper: id, file: id }),
         success: written,
         error: refusals,
-      }),
+      }).annotate(Does, 'Hands in a paper somebody asked for'),
     )
     .annotateEndpoints(Access, whenSignedIn)
     .prefix(`${areaPath('services')}/files`)
@@ -139,9 +144,7 @@ const handlers = HttpApiBuilder.group(
 );
 
 /** What stands behind an offer, for whoever got it. */
-export const fileRoutes = HttpApiBuilder.layer(FilesApi).pipe(
-  Layer.provide(handlers),
-);
+export const fileRoutes = routesOf(FilesApi).pipe(Layer.provide(handlers));
 
 /** Somebody else's looks the same as one that doesn't exist. */
 const ownQuote = Effect.fnUntraced(function* (

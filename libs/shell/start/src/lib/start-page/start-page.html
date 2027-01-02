@@ -9,6 +9,15 @@
     </p>
   </header>
 
+  <core-agent-access
+    heading="Make one of your own, by talking"
+    intro="Tell your agent what you want to sell. It makes the market with you, decision by decision, and nobody else sees it before you open it. Later it answers people, changes prices and reads the numbers for you."
+    [example]="
+      'Set up a market for old wooden boats with me. Show me how it looks before anybody else sees it.'
+        | text
+    "
+  />
+
   @if (markets.error()) {
     <core-error-message
       message="We couldn't load the markets"

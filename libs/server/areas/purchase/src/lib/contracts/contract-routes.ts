@@ -18,6 +18,9 @@ import {
   answerOf,
   refusals,
   textUpTo,
+  Does,
+  NotForAgents,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
@@ -45,7 +48,10 @@ const words = (most: number) => textUpTo(most).check(Schema.isPattern(/\S/));
 const ContractsApi = HttpApi.make('contracts').add(
   HttpApiGroup.make('contracts')
     .add(
-      HttpApiEndpoint.get('read', '/:orderId', answers),
+      HttpApiEndpoint.get('read', '/:orderId', answers).annotate(
+        Does,
+        'The contract of an order, with who signed it',
+      ),
       HttpApiEndpoint.post('sign', '/:orderId/signatures', {
         ...answers,
         payload: Schema.Struct({
@@ -56,11 +62,14 @@ const ContractsApi = HttpApi.make('contracts').add(
             textUpTo(100_000).check(Schema.isPattern(/^data:image\/svg\+xml,/)),
           ),
         }),
-      }),
+      }).annotate(NotForAgents, 'Nobody but the person signs for them'),
       HttpApiEndpoint.post('add', '/:orderId/additions', {
         ...answers,
         payload: Schema.Struct({ text: words(2000) }),
-      }),
+      }).annotate(
+        Does,
+        'Adds an agreement to a contract. Who signed before has to sign again',
+      ),
     )
     .annotateEndpoints(Access, whenSignedIn)
     .prefix(`${areaPath('purchase')}/contracts`)
@@ -130,7 +139,7 @@ const handlers = HttpApiBuilder.group(
 );
 
 /** Contracts between those who buy and sell. Nobody else knows they are there. */
-export const contractRoutes = HttpApiBuilder.layer(ContractsApi).pipe(
+export const contractRoutes = routesOf(ContractsApi).pipe(
   Layer.provide(handlers),
 );
 

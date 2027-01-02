@@ -22,6 +22,8 @@ import {
   pageOf,
   refusals,
   sourceId,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentMarket,
@@ -81,18 +83,25 @@ const EntitiesApi = HttpApi.make('entities').add(
         query: listQueryWith({ ids: 8000 }),
         success: pageOf(anyItem),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'Searches the records of one kind, such as listings, orders, users, reviews, messages or events; `entities` in the address has all kinds. The query takes `text`, `sort` (a field, or `-field` for the highest first), `page`, `pageSize`, `side` (`buying` or `selling`) and `filter.<field>`, such as `filter.status: "open,sold"`, `filter.price: "100..500"` or `filter.createdAt: "2026-03-01.."`',
+      ),
       HttpApiEndpoint.get('one', '/:entities/:id', {
         params: entityInAddress,
         success: anyItem,
         error: refusals,
-      }),
+      }).annotate(Does, 'One record, with all the person may see of it'),
       HttpApiEndpoint.post('create', '/:entities', {
         params: entitiesInAddress,
         payload: openFields,
         success: anyItem.pipe(HttpApiSchema.status(201)),
         error: refusals,
       })
+        .annotate(
+          Does,
+          'Creates a record. Read another one of its kind first, to see its fields',
+        )
         .annotate(BodyLimit, 200 * KB)
         .middleware(MayCreate),
       HttpApiEndpoint.put('change', '/:entities/:id', {
@@ -100,12 +109,17 @@ const EntitiesApi = HttpApi.make('entities').add(
         payload: openFields,
         success: anyItem,
         error: refusals,
-      }).annotate(BodyLimit, 200 * KB),
+      })
+        .annotate(
+          Does,
+          'Changes fields of a record: a price, a status, the answer to a question or a review. Only send what changes; `null` empties a field',
+        )
+        .annotate(BodyLimit, 200 * KB),
       HttpApiEndpoint.delete('remove', '/:entities/:id', {
         params: entityInAddress,
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }),
+      }).annotate(Does, 'Removes a record for good'),
     )
     .prefix('/api/markets/:market')
     .middleware(InMarket)
@@ -246,7 +260,7 @@ const handlers = HttpApiBuilder.group(
 );
 
 /** `/:entities` and `/:entities/:id`, the same for all of them. */
-export const entityRoutes = HttpApiBuilder.layer(EntitiesApi).pipe(
+export const entityRoutes = routesOf(EntitiesApi).pipe(
   Layer.provide(handlers),
   Layer.provide(MayCreate.layer),
 );

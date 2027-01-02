@@ -6,7 +6,13 @@ import {
   HttpApiGroup,
 } from 'effect/http-api';
 import { ReviewSummary, summaryOf } from '@marketplace/listing/reviews/util';
-import { answerOf, refusals, sourceId } from '@marketplace/server/http';
+import {
+  answerOf,
+  refusals,
+  sourceId,
+  Does,
+  routesOf,
+} from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
   InAreaMarket,
@@ -24,7 +30,10 @@ const ReviewsApi = HttpApi.make('reviews').add(
         query: { listingId: Schema.optionalKey(sourceId) },
         success: answerOf<ReviewSummary>(),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'How many stars there are and how many of each, for one listing or the whole market',
+      ),
     )
     .prefix(`${areaPath('listing')}/reviews`)
     .middleware(InAreaMarket)
@@ -42,6 +51,4 @@ const handlers = HttpApiBuilder.group(ReviewsApi, 'reviews', (all) =>
 );
 
 /** What all reviews add up to. */
-export const reviewRoutes = HttpApiBuilder.layer(ReviewsApi).pipe(
-  Layer.provide(handlers),
-);
+export const reviewRoutes = routesOf(ReviewsApi).pipe(Layer.provide(handlers));

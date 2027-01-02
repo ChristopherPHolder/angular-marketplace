@@ -119,6 +119,17 @@ Components use these CSS variables and never a fixed color. A market sets them i
 - When only the _behavior_ differs, such as whether a panel is modal, ask `matchMedia` at the moment it happens, in the event handler.
 - Hover effects go in `@media (hover: hover)`, larger touch targets (44px) in `@media (pointer: coarse)`. It works from 320px wide.
 
+## Agents first
+
+Whatever somebody can do in the app, their agent can do too. That is why an endpoint says what it does, and the server doesn't start when one doesn't:
+
+- Register an API with `routesOf(api)`, and annotate each endpoint with `Does`: one sentence that tells an agent what happens and what it needs. It finds an endpoint by these words.
+- `NotForAgents` and a reason are for what only a person may do, such as a password, and for what only the app needs.
+- Say in the schema what a value means, with `annotate({ description })`. It is all an agent sees of a form.
+- What an agent in the browser can do on one page only is offered with `offerToAgents()`.
+
+[Decision 37](decisions/0037-agents-do-everything.md) has the reasons.
+
 ## Directives and functions
 
 - **Something that happens on an element is a directive**: listening, animating, observing, setting classes or attributes. Not a function that is handed an element. Combine them with `hostDirectives`.

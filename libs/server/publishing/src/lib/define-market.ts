@@ -5,7 +5,7 @@ import { MarketDefinition, Preset } from '@marketplace/server/markets';
 import { schemaOf } from '@marketplace/server/versions';
 
 /** Below the address of the server there is more than markets. */
-const TAKEN = ['api', 'not-found'];
+const TAKEN = ['api', 'connect', 'not-found'];
 
 /** What somebody in the studio says about a market they open. */
 export const NewMarket = Schema.Struct({

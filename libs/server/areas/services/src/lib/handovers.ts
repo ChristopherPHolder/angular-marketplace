@@ -15,6 +15,9 @@ import {
   refusals,
   textUpTo,
   wholeBetween,
+  Does,
+  NotForAgents,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentAreaMarket,
@@ -47,7 +50,10 @@ const HandoversApi = HttpApi.make('handovers').add(
         params,
         success: handover,
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'What both sides wrote down when something was handed over and when it came back',
+      ),
       HttpApiEndpoint.post('sign', PATH, {
         params,
         payload: Schema.Struct({
@@ -62,7 +68,7 @@ const HandoversApi = HttpApi.make('handovers').add(
         }),
         success: handover.pipe(HttpApiSchema.status(201)),
         error: refusals,
-      }),
+      }).annotate(NotForAgents, 'Nobody but the person signs for them'),
     )
     .annotateEndpoints(Access, whenSignedIn)
     .prefix(areaPath('services'))
@@ -115,9 +121,7 @@ const handlers = HttpApiBuilder.group(
  * What both saw when something went and when it came back. Nobody changes what is
  * signed.
  */
-export const handovers = HttpApiBuilder.layer(HandoversApi).pipe(
-  Layer.provide(handlers),
-);
+export const handovers = routesOf(HandoversApi).pipe(Layer.provide(handlers));
 
 /** Somebody else's looks the same as one that doesn't exist. */
 const ownRental = Effect.fnUntraced(function* (bookingId: string) {

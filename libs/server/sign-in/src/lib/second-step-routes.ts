@@ -12,6 +12,8 @@ import {
   maybe,
   refusals,
   sayInJson,
+  NotForAgents,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   Access,
@@ -40,35 +42,46 @@ const SecondStepApi = HttpApi.make('second-step').add(
           codesLeft: Schema.Int,
         }),
         error: refusals,
-      }).annotate(Access, whenSignedIn),
+      })
+        .annotate(NotForAgents, 'Signing in is up to the person')
+        .annotate(Access, whenSignedIn),
       // The rest of signing in.
       HttpApiEndpoint.post('finish', '/', {
         payload: Schema.Struct({ code }),
         success: admitted,
         error: refusals,
-      }).annotate(BodyLimit, SMALL),
+      })
+        .annotate(NotForAgents, 'Signing in is up to the person')
+        .annotate(BodyLimit, SMALL),
       HttpApiEndpoint.post('offerKey', '/key', {
         success: Schema.Struct({
           key: Schema.String,
           link: Schema.String,
         }).pipe(HttpApiSchema.status(201)),
         error: refusals,
-      }).annotate(Access, whenConfirmed),
+      })
+        .annotate(NotForAgents, 'Signing in is up to the person')
+        .annotate(Access, whenConfirmed),
       HttpApiEndpoint.put('turnOn', '/', {
         payload: Schema.Struct({ code }),
         success: RecoveryCodes,
         error: refusals,
       })
+        .annotate(NotForAgents, 'Signing in is up to the person')
         .annotate(BodyLimit, SMALL)
         .annotate(Access, whenConfirmed),
       HttpApiEndpoint.post('renewCodes', '/recovery-codes', {
         success: RecoveryCodes.pipe(HttpApiSchema.status(201)),
         error: refusals,
-      }).annotate(Access, whenConfirmed),
+      })
+        .annotate(NotForAgents, 'Signing in is up to the person')
+        .annotate(Access, whenConfirmed),
       HttpApiEndpoint.delete('turnOff', '/', {
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }).annotate(Access, whenConfirmed),
+      })
+        .annotate(NotForAgents, 'Signing in is up to the person')
+        .annotate(Access, whenConfirmed),
     )
     .prefix('/api/session/second-step')
     .middleware(FromVisitor),
@@ -137,6 +150,6 @@ const handlers = HttpApiBuilder.group(
 );
 
 /** `/session/second-step`: a code from an app on top of the password. */
-export const secondStepRoutes = HttpApiBuilder.layer(SecondStepApi).pipe(
+export const secondStepRoutes = routesOf(SecondStepApi).pipe(
   Layer.provide(handlers),
 );

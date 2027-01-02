@@ -18,6 +18,8 @@ import {
   answerOf,
   openFields,
   refusals,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import {
   CurrentMarket,
@@ -44,20 +46,29 @@ const PersonalApi = HttpApi.make('personal').add(
         params: inMarket,
         success: answerOf<PersonalLayers>(),
         error: refusals,
-      }),
+      }).annotate(
+        Does,
+        'What the person set up for themselves in a market, and what their groups give them',
+      ),
       HttpApiEndpoint.put('save', '/own/:subject', {
         params,
         payload: openFields,
         success: HttpApiSchema.NoContent,
         error: refusals,
       })
+        .annotate(
+          Does,
+          'Sets up something for the person alone, by subject. `personal.all` has the subjects in use',
+        )
         .annotate(Access, whenSignedIn)
         .annotate(BodyLimit, SETTING_LIMIT),
       HttpApiEndpoint.delete('forget', '/own/:subject', {
         params,
         success: HttpApiSchema.NoContent,
         error: refusals,
-      }).annotate(Access, whenSignedIn),
+      })
+        .annotate(Does, 'Gives it back to what everybody has')
+        .annotate(Access, whenSignedIn),
     )
     .prefix('/api/markets/:market/personal')
     .middleware(InMarket)
@@ -98,6 +109,6 @@ const handlers = HttpApiBuilder.group(
  * carries `no-store`, like every answer that doesn't say otherwise.
  */
 export const personalRoutes = Layer.mergeAll(
-  HttpApiBuilder.layer(PersonalApi).pipe(Layer.provide(handlers)),
+  routesOf(PersonalApi).pipe(Layer.provide(handlers)),
   operatorRoutes,
 );

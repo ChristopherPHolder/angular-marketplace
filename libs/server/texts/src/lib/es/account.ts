@@ -2,7 +2,6 @@ import { Words } from '../words';
 
 /** What only `account` says, in Spanish. */
 export const account: Words = {
-  'An agent with a key': 'Un agente con una llave',
   'I agree to the [terms]': 'Acepto las [condiciones]',
   '5 off your next order': '5 menos en tu próximo pedido',
   'A break': 'Una pausa',
@@ -280,7 +279,6 @@ export const account: Words = {
   'Take something for your points. You get a code, and use it when you pay.':
     'Canjea tus puntos. Recibes un código y lo usas al pagar.',
   'Take: {reward}': 'Canjear: {reward}',
-  'Take the key away': 'Quitar la llave',
   'Taken on': 'Canjeado el',
   'Taken: {what}': 'Canjeado: {what}',
   'Ten years': 'Diez años',
@@ -569,4 +567,8 @@ export const account: Words = {
   'We have everything. The check takes about two days.':
     'Ya lo tenemos todo. La verificación tarda unos dos días.',
   'Who answers for it': 'Quién responde por ello',
+  'End the access': 'Terminar el acceso',
+  'End the access of {name}': 'Terminar el acceso de {name}',
+  '{name}, an agent that works for you':
+    '{name}, un agente que trabaja para ti',
 };

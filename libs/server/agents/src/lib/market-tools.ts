@@ -1,6 +1,7 @@
 import { Effect, Option, Schema } from 'effect';
 import { Tool, Toolkit } from 'effect/ai';
 import { HttpServerRequest } from 'effect/http';
+import { CHANGE_TOPIC, LiveChange } from '@marketplace/core/realtime/util';
 import {
   Conflict,
   Forbidden,
@@ -9,6 +10,7 @@ import {
   NotSignedIn,
   Unreadable,
 } from '@marketplace/server/http';
+import { LiveHub } from '@marketplace/server/live';
 import {
   Markets,
   OpenMarket,
@@ -28,6 +30,8 @@ import {
   publishDraft,
   summarize,
 } from '@marketplace/server/publishing';
+import { asJsonSchema } from './as-json-schema';
+import { withEdits } from './edits';
 import { CurrentVisitor, allowedTo, can } from '@marketplace/server/session';
 import {
   SECTIONS,
@@ -61,6 +65,16 @@ const revision = Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).annotate({
     'The revision of the draft this is based on, as the last answer about the market gave it',
 });
 const Section = Schema.Literals(SECTIONS);
+
+const Edit = Schema.Struct({
+  at: Schema.String.check(Schema.isPattern(/^\/./)).annotate({
+    description:
+      'Where it is, as a JSON Pointer that begins with the section, such as `/theme/colors/primary` or `/navigation/0/label`. `-` is the end of a list',
+  }),
+  value: Schema.optionalKey(Schema.Json).annotate({
+    description: 'What belongs there. Without it, what is there goes away',
+  }),
+});
 
 const State = Schema.Struct({
   market: Schema.String,
@@ -168,6 +182,23 @@ export const marketTools = Toolkit.make(
   })
     .annotate(Tool.Destructive, false)
     .annotate(Tool.OpenWorld, false),
+  Tool.make('edit_market', {
+    description:
+      'Changes single values inside the draft of a market and leaves the rest of their sections alone: one color, one text, one entry of the menu. Better than `change_market` for anything small.',
+    parameters: Schema.Struct({
+      market,
+      revision,
+      edits: Schema.Array(Edit).check(
+        Schema.isMinLength(1),
+        Schema.isMaxLength(100),
+      ),
+    }),
+    success: State,
+    failure,
+    dependencies,
+  })
+    .annotate(Tool.Destructive, false)
+    .annotate(Tool.OpenWorld, false),
   Tool.make('publish_market', {
     description:
       'Makes the draft what everybody sees, and opens a market that was still closed. Only after the person looked at `page` and said yes.',
@@ -215,13 +246,25 @@ const stateOf = Effect.fnUntraced(function* (
 });
 
 /**
- * What an agent does to a market, in the name of whoever gave it a key and
- * with nothing but their permissions. It is what the studio does too.
+ * What an agent does to a market, in the name of whoever let it in and with
+ * nothing but their permissions. It is what the studio does too.
  */
 export const marketToolHandlers = marketTools.toLayer(
   Effect.gen(function* () {
     const markets = yield* Markets;
     const made = yield* NewMarkets;
+    const hub = yield* LiveHub;
+
+    /** The pages the person has open show it too, without a reload. */
+    const changed = Effect.fnUntraced(function* (
+      market: OpenMarket,
+      sections?: readonly SectionName[],
+    ) {
+      const { user } = yield* CurrentVisitor;
+      const change: LiveChange = { kind: 'market', id: market.name };
+      if (user) yield* hub.send(user.id, market.name, CHANGE_TOPIC, change);
+      return yield* stateOf(market, sections);
+    });
 
     /** One they may work on: a closed one isn't there for anybody else. */
     const found = Effect.fnUntraced(function* (address: string) {
@@ -273,25 +316,32 @@ export const marketToolHandlers = marketTools.toLayer(
         return yield* stateOf(yield* found(market), sections);
       }),
       describe_section: ({ section }) =>
-        Effect.sync(() => {
-          const { schema, definitions } = Schema.toJsonSchemaDocument(
-            schemaOf(section),
-          );
-          return {
-            section,
-            permission: permissionToChange(section),
-            schema: (Object.keys(definitions).length
-              ? { ...schema, $defs: definitions }
-              : schema) as Schema.Json,
-          };
-        }),
+        Effect.sync(() => ({
+          section,
+          permission: permissionToChange(section),
+          schema: asJsonSchema(schemaOf(section)),
+        })),
       change_market: Effect.fnUntraced(function* (asked) {
         const market = yield* found(asked.market);
         yield* changeDraft(market, asked.revision, asked.changes);
-        return yield* stateOf(
+        return yield* changed(
           market,
           Object.keys(asked.changes) as SectionName[],
         );
+      }),
+      edit_market: Effect.fnUntraced(function* (asked) {
+        const market = yield* found(asked.market);
+        const { published, changes } = yield* draftOf(market);
+        const edited = yield* withEdits(
+          { ...published, ...changes },
+          asked.edits,
+        );
+        const sections = Object.keys(edited) as SectionName[];
+        const wanted = yield* Schema.decodeUnknownEffect(changesSchema)(
+          edited,
+        ).pipe(Effect.mapError(({ message }) => new Unreadable({ message })));
+        yield* changeDraft(market, asked.revision, wanted);
+        return yield* changed(market, sections);
       }),
       publish_market: Effect.fnUntraced(function* ({
         market: address,
@@ -306,7 +356,7 @@ export const marketToolHandlers = marketTools.toLayer(
           yield* allowedTo('studio.markets.manage');
           yield* openUp(market, revision);
         }
-        return yield* stateOf(market);
+        return yield* changed(market);
       }),
     });
   }),

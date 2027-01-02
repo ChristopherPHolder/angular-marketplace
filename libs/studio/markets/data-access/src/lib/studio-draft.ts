@@ -1,4 +1,6 @@
 import {
+  DOCUMENT,
+  DestroyRef,
   ResourceRef,
   Service,
   computed,
@@ -13,6 +15,7 @@ import {
   MarketConfiguration,
   MarketStore,
 } from '@marketplace/core/configuration/util';
+import { LiveChanges, Realtime } from '@marketplace/core/realtime/util';
 import { NO_STEPS, forget, hasStep, remember, travel } from './edit-steps';
 
 /** Whole sections of a configuration, such as the theme. The address of a market never changes. */
@@ -115,8 +118,33 @@ export class StudioDraft {
    */
   readonly isOpen = computed(() => this.draft()?.isOpen ?? true);
 
+  constructor() {
+    const stop = inject(LiveChanges).listen(
+      ({ kind, id }) => kind === 'market' && id === this.market(),
+      () => this.follow(),
+    );
+    inject(DestroyRef).onDestroy(stop);
+    // Where no connection stays open, whoever comes back from their agent to
+    // this window sees what it did.
+    const { defaultView } = inject(DOCUMENT);
+    const realtime = inject(Realtime, { optional: true });
+    const back = () => realtime?.status() !== 'connected' && this.follow();
+    defaultView?.addEventListener('focus', back);
+    inject(DestroyRef).onDestroy(() =>
+      defaultView?.removeEventListener('focus', back),
+    );
+  }
+
   reload(): void {
     this.loading.reload();
+  }
+
+  /**
+   * Shows what somebody else did to the draft, such as an agent. Not under the
+   * hands of whoever edits it here: they hear about it when they save.
+   */
+  private follow(): void {
+    if (this.draft() && !this.unsaved().length) this.reload();
   }
 
   /** Shows in the preview at once. Nobody else sees it before it is saved. */

@@ -8,7 +8,13 @@ import {
   HttpApiSchema,
 } from 'effect/http-api';
 import { Order } from '@marketplace/entities/order/model';
-import { day, noAccess, refusals } from '@marketplace/server/http';
+import {
+  day,
+  noAccess,
+  refusals,
+  Does,
+  routesOf,
+} from '@marketplace/server/http';
 import {
   AreaPlugin,
   CurrentAreaMarket,
@@ -38,7 +44,9 @@ const InsightsApi = HttpApi.make('insights').add(
         },
         success: Schema.String.pipe(HttpApiSchema.asText({ contentType: CSV })),
         error: refusals,
-      }).annotate(Access, onlyWith('insights.exports.view')),
+      })
+        .annotate(Does, 'The orders of the shop as CSV, between two days')
+        .annotate(Access, onlyWith('insights.exports.view')),
     )
     .prefix(areaPath('insights'))
     .middleware(InAreaMarket)
@@ -73,5 +81,5 @@ const handlers = HttpApiBuilder.group(InsightsApi, 'insights', (all) =>
 /** What a seller takes away from their numbers. */
 export const insightsServer: AreaPlugin = {
   area: 'insights',
-  layer: HttpApiBuilder.layer(InsightsApi).pipe(Layer.provide(handlers)),
+  layer: routesOf(InsightsApi).pipe(Layer.provide(handlers)),
 };

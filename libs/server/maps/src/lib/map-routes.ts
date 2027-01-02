@@ -13,6 +13,8 @@ import {
   answerOf,
   refusals,
   textUpTo,
+  Does,
+  routesOf,
 } from '@marketplace/server/http';
 import { Markets, marketOfVisitor } from '@marketplace/server/open-market';
 import { FromVisitor } from '@marketplace/server/session';
@@ -35,17 +37,17 @@ const MapsApi = HttpApi.make('maps').add(
         query: { text: textUpTo(100), near: Schema.optionalKey(point) },
         success: Schema.Array(Place),
         error: refusals,
-      }),
+      }).annotate(Does, 'Finds places on the map by what somebody typed'),
       HttpApiEndpoint.get('name', '/name', {
         query: { at: point },
         success: Schema.NullOr(Place),
         error: refusals,
-      }),
+      }).annotate(Does, 'What a point on the map is called'),
       HttpApiEndpoint.get('shapes', '/shapes', {
         query: { bounds: numbers(4) },
         success: Schema.Array(answerOf<MapShape>()),
         error: refusals,
-      }),
+      }).annotate(Does, 'What a map draws within these bounds'),
     )
     .prefix('/api/maps')
     .middleware(FromVisitor),
@@ -90,9 +92,7 @@ const handlers = HttpApiBuilder.group(
 );
 
 /** `GET /maps/places?text=&near=`, `/maps/name?at=` and `/maps/shapes?bounds=`. */
-export const mapRoutes = HttpApiBuilder.layer(MapsApi).pipe(
-  Layer.provide(handlers),
-);
+export const mapRoutes = routesOf(MapsApi).pipe(Layer.provide(handlers));
 
 /** Of the market somebody says they are in. */
 const openMap = Effect.gen(function* () {

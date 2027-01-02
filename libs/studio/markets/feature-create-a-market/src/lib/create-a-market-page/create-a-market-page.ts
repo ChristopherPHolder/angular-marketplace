@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { AgentAccess } from '@marketplace/core/actions/ui';
 import { ApiError } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
@@ -35,6 +36,7 @@ const STEPS = SET_UP_PAGE.split('/');
 @Component({
   selector: 'studio-create-a-market-page',
   imports: [
+    AgentAccess,
     Alert,
     ErrorMessage,
     PageHeading,
