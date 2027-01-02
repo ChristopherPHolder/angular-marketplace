@@ -1355,4 +1355,18 @@ export const shared: Words = {
   'Copy the command': 'Befehl kopieren',
   'Give it this address, as a connector or an MCP server. It sends you to a page of ours, where you say yes.':
     'Geben Sie ihm diese Adresse, als Konnektor oder MCP-Server. Er schickt Sie auf eine Seite von uns, auf der Sie zustimmen.',
+  'A picture for your agent': 'Ein Bild für Ihren Agenten',
+  'Your agent waits for a picture from you.':
+    'Ihr Agent wartet auf ein Bild von Ihnen.',
+  'Whoever sees the page your agent makes with it also sees the picture.':
+    'Wer die Seite sieht, die Ihr Agent daraus macht, sieht auch das Bild.',
+  'Take a photo or choose one': 'Foto aufnehmen oder auswählen',
+  'Your picture is on its way': 'Ihr Bild ist unterwegs',
+  'Your picture is here': 'Ihr Bild ist da',
+  'Go back to your agent and tell it that the picture is there.':
+    'Gehen Sie zurück zu Ihrem Agenten und sagen Sie ihm, dass das Bild da ist.',
+  'Ask your agent for a new link.':
+    'Bitten Sie Ihren Agenten um einen neuen Link.',
+  'The picture didn’t arrive. Try it again, or ask your agent for a new link.':
+    'Das Bild ist nicht angekommen. Versuchen Sie es noch einmal, oder bitten Sie Ihren Agenten um einen neuen Link.',
 };

@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { Layer } from 'effect';
 import { LiveHub } from '@marketplace/server/live';
+import { MediaStore, mediaRoutes } from '@marketplace/server/media';
 import { StaysUp } from '@marketplace/server/http';
 import { configurationRoutes } from '@marketplace/server/publishing';
 import { ask, letIn } from '@marketplace/server/http/testing';
@@ -18,13 +19,19 @@ const BOATS = {
   like: 'homes',
 };
 
+/** Two by three pixels, or at least it says so. */
+const PICTURE = Buffer.alloc(100);
+PICTURE.write('\x89PNG\r\n\x1a\n', 0, 'latin1');
+PICTURE.writeUInt32BE(2, 16);
+PICTURE.writeUInt32BE(3, 20);
+
 type Server = Awaited<ReturnType<typeof createTestServer>>;
 
 const createTestServer = () =>
   createMarketServer(
-    Layer.mergeAll(agentRoutes, configurationRoutes).pipe(
+    Layer.mergeAll(agentRoutes, configurationRoutes, mediaRoutes).pipe(
       Layer.provide(Layer.succeed(StaysUp, true)),
-      Layer.provide(LiveHub.layer),
+      Layer.provide([LiveHub.layer, MediaStore.layer()]),
     ),
   );
 
@@ -74,6 +81,53 @@ describe('agentRoutes', () => {
     expect(answer.markets).toContainEqual(
       expect.objectContaining({ market: 'boats', isOpen: true }),
     );
+  });
+
+  it('waits for a picture that the person drops, and gets it once it is there', async () => {
+    const server = await createTestServer();
+    const agent = await agentOf(server, 'ada');
+
+    const { upload } = (await agent.call('add_picture')).answer;
+    const early = await agent.call('add_picture', { upload: upload.upload });
+    const sent = await server.visitor().ask({
+      method: 'PUT',
+      url: new URL(upload.sendTo).pathname,
+      headers: { 'content-type': 'image/png' },
+      payload: PICTURE,
+    });
+    const { picture } = (
+      await agent.call('add_picture', { upload: upload.upload, alt: 'A leaf' })
+    ).answer;
+
+    expect(upload.page).toBe(
+      `http://localhost/add-picture?upload=${upload.upload}`,
+    );
+    expect(early).toMatchObject({
+      isRefused: true,
+      said: 'The file isn’t here yet',
+    });
+    expect(sent.statusCode).toBe(204);
+    expect(picture).toMatchObject({ alt: 'A leaf', width: 2, height: 3 });
+    const shown = await server.visitor().get(picture.src);
+    expect(shown.headers['content-type']).toBe('image/png');
+  });
+
+  it('gets no picture from our own network', async () => {
+    const agent = await agentOf(await createTestServer(), 'ada');
+
+    const answers = await Promise.all(
+      [
+        'https://127.0.0.1/a.png',
+        'https://10.0.0.1/a.png',
+        'http://a.example/a.png',
+      ].map((from) => agent.call('add_picture', { from })),
+    );
+
+    expect(answers.map(({ isRefused }) => isRefused)).toEqual([
+      true,
+      true,
+      true,
+    ]);
   });
 
   it('does no more than its person may', async () => {

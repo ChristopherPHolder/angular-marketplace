@@ -93,6 +93,7 @@ The apps of Claude and ChatGPT need an address on the internet, over https:
 | `describe_action`              | What one of them takes                                                           |
 | `read_action`                  | Runs one that only reads                                                         |
 | `run_action`                   | Runs one that changes something, at once and for real                            |
+| `add_picture`                  | Brings a photo here, from the chat, the web or a page where you drop it          |
 
 Every answer about a market has the `page` where you see the draft. Keep it open: it follows what the agent does. The agent has your permissions and nothing more, for seven days. End it under _Account → Where you are signed in_. [Decision 37](decisions/0037-agents-do-everything.md) says why it works like this.
 

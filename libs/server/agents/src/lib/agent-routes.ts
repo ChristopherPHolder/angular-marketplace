@@ -21,6 +21,7 @@ import { Authorization } from './authorization';
 import { authorizationRoutes } from './authorization-routes';
 import { marketToolHandlers, marketTools } from './market-tools';
 import { forOlderPrograms } from './older-revisions';
+import { pictureToolHandlers, pictureTools } from './picture-tools';
 
 /** As much as the studio may save at once. */
 const MOST = ByteSize.bytes(512 * KB);
@@ -129,6 +130,7 @@ const server = {
   registrations: Layer.mergeAll(
     McpServer.toolkit(marketTools),
     McpServer.toolkit(actionTools),
+    McpServer.toolkit(pictureTools),
   ),
 } as const;
 
@@ -142,7 +144,7 @@ const tools = McpServer.layerHttpRequestScoped({
   protocols: [McpProtocol.v2026_07_28],
 }).pipe(
   Layer.provide(InSomebodysName),
-  Layer.provide([marketToolHandlers, actionToolHandlers]),
+  Layer.provide([marketToolHandlers, actionToolHandlers, pictureToolHandlers]),
   Layer.provide(NewMarkets.layer),
   // Only what is written here could be wrong, never what somebody sends.
   Layer.orDie,

@@ -64,9 +64,8 @@ const sharedRoutes = Layer.mergeAll(
   sessionRoutes,
   liveUpdates,
   marketListRoutes,
-  agentRoutes,
   mapRoutes,
-  Layer.provide(mediaRoutes, MediaStore.layer()),
+  Layer.provide(Layer.merge(mediaRoutes, agentRoutes), MediaStore.layer()),
 );
 
 /** Everything under `/markets/:market`. */

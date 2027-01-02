@@ -1,0 +1,42 @@
+<main>
+  @if (!upload()) {
+    <core-error-message message="Ask your agent for a new link." />
+  } @else if (hasArrived()) {
+    <h1>{{ 'Your picture is here' | text }}</h1>
+    <p role="status">
+      {{
+        'Go back to your agent and tell it that the picture is there.' | text
+      }}
+    </p>
+  } @else {
+    <h1>{{ 'A picture for your agent' | text }}</h1>
+    <p>
+      {{
+        'Whoever sees the page your agent makes with it also sees the picture.'
+          | text
+      }}
+    </p>
+    @if (sending.isBusy()) {
+      <ds-progress
+        [value]="progress() * 100"
+        [label]="'Your picture is on its way' | text"
+      />
+    } @else {
+      <ds-file-picker
+        icon="camera"
+        [accept]="types"
+        [removeLabel]="nameOf"
+        [value]="chosen()"
+        (valueChange)="send($event)"
+      >
+        {{ 'Take a photo or choose one' | text }}
+      </ds-file-picker>
+    }
+    @if (problem(); as wrong) {
+      <ds-alert tone="warning">{{ wrong.text | text: wrong.values }}</ds-alert>
+    }
+    @if (sending.problem(); as wrong) {
+      <ds-alert tone="danger">{{ wrong | text }}</ds-alert>
+    }
+  }
+</main>

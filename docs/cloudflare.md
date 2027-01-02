@@ -93,7 +93,6 @@ The Node server does the same.
 - **Live updates.** `/api/events` answers 204, so a new bid or message shows with the next load.
 - **Anything by itself.** What the Node server does on a clock doesn't run: ending auctions, passing over a winner who doesn't pay, reminders, workflows that wait or have a schedule. A Cron Trigger could ask for it.
 - **Programs that say who they are at an address of their own.** ChatGPT shows its document to no Worker. So here every program introduces itself, which Claude and ChatGPT both do by themselves.
-- **Big pictures.** An upload is a record in D1, and a record is 2 MB at most.
 - **`?w=` on pictures.** Static assets send the whole file.
 - **Two writes at once to the same record.** The later one wins. What keeps two people from paying for the last one, or two staff from deciding the same dispute, only works inside one request.
 - **The stand-ins of outside systems.** What `commerce-platform`, `payment-provider` and the others are told is gone with the request. A sign-in through `identity-provider`, as in Stockroom, doesn't hold.
@@ -101,6 +100,6 @@ The Node server does the same.
 - **Telling visitors apart.** Who was here today is only ever in memory, so reports count somebody again with every page. Views are right.
 - **Tidying up.** Registrations that never say their code, and keys for a second step that are never proven, stay in the database.
 
-It also reads more than it needs: sessions, sent forms, second steps and every uploaded picture with each request that uses them.
+It also reads more than it needs: sessions, sent forms and second steps with each request that uses them.
 
 [Known gaps](known-gaps.md) has the rest.

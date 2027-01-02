@@ -10,6 +10,8 @@ export interface AnswerAnew {
   readonly about: (request: Request) => string;
   /** What a request about this will ask for, as far as anybody knows before. */
   readonly wanted: (about: string) => Wanted;
+  /** What only this one request needs, such as a file. The next ones don't read it. */
+  readonly isOnlyForNow?: (name: string) => boolean;
   /**
    * Answers from what was read so far, with a server that is built for this
    * and gone afterwards. Called again when something was missing.
@@ -38,7 +40,13 @@ export const completed = async (response: Response): Promise<Response> =>
  * before it goes out. Two requests that write the same key at the same time
  * don't know of each other: the later one wins.
  */
-export function answerAnew({ database, about, wanted, answer }: AnswerAnew) {
+export function answerAnew({
+  database,
+  about,
+  wanted,
+  isOnlyForNow = () => false,
+  answer,
+}: AnswerAnew) {
   const hints = new Map<string, Set<string>>();
   const learn = (subject: string, names: readonly string[]) => {
     let known = hints.get(subject);
@@ -71,7 +79,10 @@ export function answerAnew({ database, about, wanted, answer }: AnswerAnew) {
       if (attempts === MOST_ATTEMPTS) {
         throw new Error(`Still not read: ${attempt.missed.join(', ')}`);
       }
-      learn(subject, attempt.missed);
+      learn(
+        subject,
+        attempt.missed.filter((name) => !isOnlyForNow(name)),
+      );
       next = { names: attempt.missed };
     }
   };

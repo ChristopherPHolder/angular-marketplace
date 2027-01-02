@@ -29,6 +29,8 @@ import { MediaStore } from './media-store';
 const YEAR = 365 * 24 * 60 * 60;
 const MEGABYTE = 1024 * KB;
 
+const BY_TOOL = 'Agents have `add_picture` for this';
+
 const params = { id: Schema.String.check(Schema.isGUID()) };
 
 const MediaApi = HttpApi.make('media').add(
@@ -42,10 +44,7 @@ const MediaApi = HttpApi.make('media').add(
         success: HttpApiSchema.NoContent,
         error: refusals,
       })
-        .annotate(
-          NotForAgents,
-          'Takes the bytes of a picture, which a tool can’t hold',
-        )
+        .annotate(NotForAgents, BY_TOOL)
         .annotate(BodyLimit, IMAGE_RULES.maxMegabytes * MEGABYTE)
         // The address of a ticket is a secret already.
         .annotate(WithoutToken, true),
@@ -73,10 +72,7 @@ const MediaApi = HttpApi.make('media').add(
         ),
         error: refusals,
       })
-        .annotate(
-          NotForAgents,
-          'The start of an upload, which a tool can’t finish',
-        )
+        .annotate(NotForAgents, BY_TOOL)
         .annotate(BodyLimit, 4 * KB),
       HttpApiEndpoint.post('finish', '/:id/finish', {
         params,
@@ -87,10 +83,7 @@ const MediaApi = HttpApi.make('media').add(
           height: Schema.Int,
         }),
         error: refusals,
-      }).annotate(
-        NotForAgents,
-        'The end of an upload, which a tool can’t start',
-      ),
+      }).annotate(NotForAgents, BY_TOOL),
     )
     .annotateEndpoints(Access, whenSignedIn)
     .prefix('/api/media/uploads')

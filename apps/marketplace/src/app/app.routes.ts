@@ -47,12 +47,18 @@ export const appRoutes: Routes = [
     loadComponent: () =>
       import('@marketplace/shell/start').then((m) => m.StartPage),
   },
+  // Agents send people to these two, whatever market they have in mind.
   {
-    // Agents send people here, whatever market they have in mind.
     path: 'connect',
     canActivate: [() => inject(MarketStore).use(mergeConfiguration()) ?? true],
     loadComponent: () =>
       import('@marketplace/shell/start').then((m) => m.ConnectPage),
+  },
+  {
+    path: 'add-picture',
+    canActivate: [() => inject(MarketStore).use(mergeConfiguration()) ?? true],
+    loadComponent: () =>
+      import('@marketplace/shell/start').then((m) => m.AddPicturePage),
   },
   { path: NOT_FOUND_PATH, component: NotFoundPage },
   {

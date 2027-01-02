@@ -1,0 +1,23 @@
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 5);
+  max-inline-size: 640px;
+  margin-inline: auto;
+  padding: clamp(32px, 8vw, 96px) clamp(16px, 4vw, 48px);
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  color: var(--color-text-muted);
+}

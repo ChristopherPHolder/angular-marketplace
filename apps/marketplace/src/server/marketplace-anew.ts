@@ -1,6 +1,7 @@
 import { Layer } from 'effect';
 import { HttpRouter, HttpServer } from 'effect/http';
 import { StaysUp } from '@marketplace/server/http';
+import { PICTURE_FILES } from '@marketplace/server/media';
 import {
   KeptData,
   RecordsDatabase,
@@ -80,6 +81,7 @@ export function marketplaceAnew({
     about,
     wanted: (market) =>
       market ? { startingWith: [`${market}/`, `demo/${market}/`] } : {},
+    isOnlyForNow: (name) => name.startsWith(PICTURE_FILES),
     answer: async (request, storage) => {
       const host = `${crypto.randomUUID()}${OWN}`;
       const { handler, dispose } = HttpRouter.toWebHandler(

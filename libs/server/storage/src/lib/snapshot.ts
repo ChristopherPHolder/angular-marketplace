@@ -67,7 +67,8 @@ export class Attempt implements Storage {
     return {
       get: (key) => rows().get(key),
       set: (key, value) => {
-        rows().set(key, value);
+        // Nobody has to know what was there to write something new.
+        if (this.open.has(name) || this.read(name)) rows().set(key, value);
         this.note({ name, key, value: JSON.stringify(value) });
       },
       delete: (key) => {

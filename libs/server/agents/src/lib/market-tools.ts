@@ -1,4 +1,4 @@
-import { Effect, Option, Schema } from 'effect';
+import { Effect, Schema } from 'effect';
 import { Tool, Toolkit } from 'effect/ai';
 import { HttpServerRequest } from 'effect/http';
 import { CHANGE_TOPIC, LiveChange } from '@marketplace/core/realtime/util';
@@ -32,6 +32,7 @@ import {
 } from '@marketplace/server/publishing';
 import { asJsonSchema } from './as-json-schema';
 import { withEdits } from './edits';
+import { ownAddress } from './own-address';
 import { CurrentVisitor, allowedTo, can } from '@marketplace/server/session';
 import {
   SECTIONS,
@@ -211,14 +212,6 @@ export const marketTools = Toolkit.make(
     failure,
     dependencies,
   }).annotate(Tool.OpenWorld, false),
-);
-
-/** The address people use for this server, as far as the request tells. */
-const ownAddress = Effect.map(HttpServerRequest.HttpServerRequest, (request) =>
-  Option.match(HttpServerRequest.toURL(request), {
-    onNone: () => '',
-    onSome: ({ origin }) => origin,
-  }),
 );
 
 const stateOf = Effect.fnUntraced(function* (
