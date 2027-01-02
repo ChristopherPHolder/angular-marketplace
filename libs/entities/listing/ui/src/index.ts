@@ -25,3 +25,4 @@ export * from './lib/listing-views';
 export * from './lib/picture-card/card-picture';
 export * from './lib/picture-card/card-pictures';
 export * from './lib/picture-card/picture-card';
+export * from './lib/listing-photo-card/listing-photo-card';

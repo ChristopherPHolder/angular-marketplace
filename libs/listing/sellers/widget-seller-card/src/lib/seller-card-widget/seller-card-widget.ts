@@ -7,6 +7,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { SellersStore } from '@marketplace/listing/sellers/data-access';
+import { SellerCardBar } from '../seller-card-bar/seller-card-bar';
 import { SellerCardBanner } from '../seller-card-banner/seller-card-banner';
 import { SellerCardCentred } from '../seller-card-centred/seller-card-centred';
 import { SellerCardContactBox } from '../seller-card-contact-box/seller-card-contact-box';
@@ -25,6 +26,7 @@ import {
     ErrorMessage,
     LoadingState,
     SellerCardBanner,
+    SellerCardBar,
     SellerCardCentred,
     SellerCardContactBox,
     SellerCardDetailed,
@@ -44,6 +46,15 @@ import {
             [canWrite]="canWrite()"
             [options]="options"
             [about]="title()"
+            (asked)="write()"
+          />
+        }
+        @case ('bar') {
+          <listing-seller-card-bar
+            [seller]="seller.value()"
+            [canWrite]="canWrite()"
+            [options]="options"
+            [listing]="offered.hasValue() ? offered.value() : undefined"
             (asked)="write()"
           />
         }

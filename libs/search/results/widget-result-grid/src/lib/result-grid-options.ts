@@ -3,8 +3,9 @@ export interface ResultGridOptions {
   /**
    * `with-facts` also says who sells it.
    * `with-chips` has a chip for every fact, and shows more of it right here.
+   * `photo-first` has a large picture, and one line of facts.
    */
-  readonly card: 'small' | 'with-facts' | 'with-chips';
+  readonly card: 'small' | 'with-facts' | 'with-chips' | 'photo-first';
   /** Says how many there are above the results, or which of them these are below. */
   readonly count: 'above' | 'below';
   readonly whenEmpty: 'hide' | 'say';

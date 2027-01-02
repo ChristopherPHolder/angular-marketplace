@@ -16,31 +16,55 @@
         }
       </div>
     }
-    <ul
-      class="items"
-      [class.logos]="design === 'logos'"
-      [style.--wanted]="options.columns"
-    >
-      @for (one of sellers.value()!.items; track one.id) {
-        <li>
-          @if (design === 'logos') {
-            <a class="logo" [coreMarketLink]="'listing/sellers/' + one.id">
+    @if (design === 'passing-by') {
+      <ds-marquee
+        [label]="'Who sells here' | text"
+        [pauseLabel]="'Pause' | text"
+        [playLabel]="'Play' | text"
+      >
+        <ng-template>
+          @for (one of sellers.value()!.items; track one.id) {
+            <a class="mark" [coreMarketLink]="'listing/sellers/' + one.id">
               @if (one.logo; as logo) {
-                <img alt="" loading="lazy" [src]="logo.src" />
+                <img loading="lazy" [alt]="one.name" [src]="logo.src" />
               } @else {
-                <ds-avatar aria-hidden="true" size="large" [name]="one.name" />
+                {{ one.name }}
               }
-              <span>{{ one.name }}</span>
             </a>
-          } @else {
-            <core-kind-card
-              [views]="sellerViews"
-              [one]="one"
-              [link]="'listing/sellers/' + one.id"
-            />
           }
-        </li>
-      }
-    </ul>
+        </ng-template>
+      </ds-marquee>
+    } @else {
+      <ul
+        class="items"
+        [class.logos]="design === 'logos'"
+        [style.--wanted]="options.columns"
+      >
+        @for (one of sellers.value()!.items; track one.id) {
+          <li>
+            @if (design === 'logos') {
+              <a class="logo" [coreMarketLink]="'listing/sellers/' + one.id">
+                @if (one.logo; as logo) {
+                  <img alt="" loading="lazy" [src]="logo.src" />
+                } @else {
+                  <ds-avatar
+                    aria-hidden="true"
+                    size="large"
+                    [name]="one.name"
+                  />
+                }
+                <span>{{ one.name }}</span>
+              </a>
+            } @else {
+              <core-kind-card
+                [views]="sellerViews"
+                [one]="one"
+                [link]="'listing/sellers/' + one.id"
+              />
+            }
+          </li>
+        }
+      </ul>
+    }
   </ng-template>
 </core-widget-frame>

@@ -42,6 +42,7 @@ export const searchArea: AreaRegistration = {
         'filter-panel',
         'active-filters',
         'quick-filters',
+        'answer-links',
         'price-histogram',
       ],
       'map-search': ['draw-an-area', 'nearby-listings', 'location-picker'],

@@ -1,0 +1,36 @@
+<entity-listing-card-picture
+  ratio="3 / 2"
+  [listing]="listing()"
+  [buttons]="!!link()"
+/>
+<div class="line">
+  <div class="title">
+    @if (link(); as path) {
+      <a
+        dsCardLink
+        [coreMarketLink]="path"
+        #to="coreMarketLink"
+        [speculativeLink]="to.ahead()"
+        [interactionOpening]="openHere() ? '' : 'go-to-the-page'"
+        (opened)="opened.emit($event)"
+        >{{ listing().title }}</a
+      >
+    } @else {
+      <span>{{ listing().title }}</span>
+    }
+  </div>
+  <strong>{{ listing() | listingPrice }}</strong>
+</div>
+@if (facts().length) {
+  <ul>
+    @for (fact of facts(); track fact.attribute.name) {
+      <li>
+        <core-field
+          surface="card-label"
+          [attribute]="fact.attribute"
+          [value]="fact.value"
+        />
+      </li>
+    }
+  </ul>
+}

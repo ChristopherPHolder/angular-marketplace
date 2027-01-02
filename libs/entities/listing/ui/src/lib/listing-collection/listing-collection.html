@@ -19,6 +19,16 @@
           (opened)="viewing.set(listing)"
         />
       }
+      @case ('photo') {
+        <entity-listing-photo-card
+          *ssrCache="keptAs(listing, path)"
+          [interactionSwiping]="swiping()"
+          [listing]="listing"
+          [link]="path"
+          [openHere]="opensHere()"
+          (opened)="viewing.set(listing)"
+        />
+      }
       @case ('overlay') {
         <entity-listing-overlay-card
           *ssrCache="keptAs(listing, path)"

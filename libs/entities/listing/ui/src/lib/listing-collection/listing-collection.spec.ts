@@ -34,6 +34,7 @@ describe(ListingCollection, () => {
     'horizontal',
     'detailed',
     'chips',
+    'photo',
   ])('shows every listing as “%s”', async (card) => {
     mountCollection([inputBinding('card', () => card)]);
 

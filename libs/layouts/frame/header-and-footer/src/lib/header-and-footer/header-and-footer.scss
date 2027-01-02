@@ -55,6 +55,34 @@ header {
   }
 }
 
+/*
+ * Over a picture at the top of a page it is clear, until that has gone by. What
+ * goes up under it has `data-under-the-header`, and in its styles the timeline
+ * `--under-the-header`. In a browser that can't follow the scrolling, the header
+ * keeps its color, so its words can always be read.
+ */
+@supports (animation-timeline: scroll()) {
+  :host([data-header-look='coloured']:has([data-under-the-header])) {
+    timeline-scope: --under-the-header;
+
+    header {
+      animation: takes-its-color linear both;
+      animation-timeline: --under-the-header;
+      animation-range: exit 75% exit 95%;
+    }
+
+    main {
+      --frame-over: var(--frame-top);
+    }
+  }
+}
+
+@keyframes takes-its-color {
+  from {
+    background: transparent;
+  }
+}
+
 .sticky {
   position: sticky;
   inset-block-start: 0;

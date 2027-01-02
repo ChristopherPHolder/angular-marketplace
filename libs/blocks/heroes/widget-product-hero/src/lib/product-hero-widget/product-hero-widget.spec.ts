@@ -89,6 +89,34 @@ describe(ProductHeroWidget, () => {
     ]);
   });
 
+  it('tells about one listing with the pictures the market picked', async () => {
+    const [first, second] = listingMother.list(2, { status: 'live' });
+    const pictures = ['bow', 'deck', 'cabin'].map((name) => ({
+      src: `/${name}.jpg`,
+      alt: name,
+    }));
+    mountProductHero({
+      design: 'scrolled',
+      options: {
+        listing: second.id,
+        points: [
+          { title: 'At sunset', text: 'From the bow' },
+          { title: 'For eight', text: 'Four cabins', picture: '3' },
+          { title: 'Nowhere', text: 'No such picture', picture: '9' },
+        ],
+      },
+      seed: { listings: [first, { ...second, pictures }] },
+    });
+
+    expect(
+      await screen.findByRole('link', { name: 'Have a closer look' }),
+    ).toHaveProperty('pathname', `/wheels/listing/details/${second.id}`);
+    expect(
+      screen.getAllByRole('img').map((image) => image.getAttribute('alt')),
+    ).toEqual(['bow', 'cabin']);
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+  });
+
   const painted = (listing: Listing, color: string): Listing => ({
     ...listing,
     pictures: [{ ...listing.pictures[0], color, isCutOut: true }],

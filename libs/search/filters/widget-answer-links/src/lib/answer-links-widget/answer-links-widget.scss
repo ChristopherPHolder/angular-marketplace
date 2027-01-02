@@ -1,0 +1,114 @@
+:host {
+  display: block;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--color-heading, var(--color-text));
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+}
+
+.word {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: var(--heading-tracking, normal);
+  line-height: 1;
+}
+
+small {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rows {
+  li {
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 1fr auto minmax(1.75rem, 4cqi);
+    align-items: end;
+    gap: calc(var(--space) * 3.5);
+    padding-block: clamp(1rem, 2.4cqi, 1.875rem) clamp(0.875rem, 2cqi, 1.625rem);
+  }
+
+  .word {
+    font-size: clamp(1.625rem, 6.5cqi, 4.5rem);
+    transition: translate 0.6s var(--ease-out, ease);
+  }
+
+  img {
+    inline-size: calc(var(--size, 20) * 1cqi);
+    transition: translate 0.9s var(--ease-out, ease);
+  }
+
+  small {
+    grid-column: 3;
+    font-size: 1rem;
+    text-align: end;
+  }
+}
+
+/* One after the other, as in a sentence. */
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.25rem, 1.6cqi, 1.25rem) clamp(1rem, 3cqi, 2.5rem);
+
+  a {
+    display: inline-flex;
+    align-items: start;
+    gap: 0.3em;
+    min-block-size: 44px;
+    font-size: clamp(1.75rem, 6cqi, 4.25rem);
+  }
+
+  .word {
+    background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 0.05em
+      no-repeat;
+    transition: background-size 0.5s var(--ease-out, ease);
+  }
+
+  img {
+    display: none;
+  }
+
+  small {
+    font-size: max(0.8125rem, 0.26em);
+    line-height: 1.6;
+  }
+}
+
+@media (hover: hover) {
+  .rows a:hover {
+    .word {
+      translate: 0.875rem;
+    }
+
+    img {
+      translate: -2.5rem;
+    }
+  }
+
+  .words a:hover .word {
+    background-size: 100% 0.05em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  img {
+    transition: none !important;
+  }
+}

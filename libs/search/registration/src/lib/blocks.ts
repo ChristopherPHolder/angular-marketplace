@@ -258,6 +258,12 @@ export const blocks: AreaBlocks = {
       designs: ['chips', 'list', 'tiles'],
     },
     {
+      name: 'search/filters/answer-links',
+      label: 'Answer links',
+      module: 'search/filters',
+      designs: ['rows', 'words'],
+    },
+    {
       name: 'search/filters/price-histogram',
       label: 'Price histogram',
       module: 'search/filters',
@@ -383,6 +389,10 @@ export const blocks: AreaBlocks = {
     'search/filters/quick-filters': () =>
       import('@marketplace/search/filters/widget-quick-filters').then(
         (m) => m.quickFiltersSettings,
+      ),
+    'search/filters/answer-links': () =>
+      import('@marketplace/search/filters/widget-answer-links').then(
+        (m) => m.answerLinksSettings,
       ),
     'search/filters/price-histogram': () =>
       import('@marketplace/search/filters/widget-price-histogram').then(

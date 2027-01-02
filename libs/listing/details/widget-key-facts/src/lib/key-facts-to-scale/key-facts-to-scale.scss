@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+figure {
+  /* One meter. */
+  --one: calc(88cqi / var(--across));
+
+  margin: 0;
+  overflow: clip;
+  border-radius: var(--radius-card, var(--radius));
+  background: var(--color-tint, var(--color-surface));
+  color: var(--color-heading, var(--color-text));
+}
+
+figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--space) * 4);
+  padding: calc(var(--space) * 5) 6cqi;
+  font: 600 1.25rem / 1.2 var(--font-heading);
+}
+
+h2 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: -0.02em;
+}
+
+.stage {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: calc(var(--space) * 4) 6cqi 0;
+  border-block-end: clamp(1.5rem, 5cqi, 2.75rem) solid var(--color-primary);
+}
+
+.thing {
+  inline-size: calc(var(--long) * var(--one));
+}
+
+svg {
+  flex: none;
+  block-size: calc(var(--person) * var(--one));
+  fill: currentcolor;
+}

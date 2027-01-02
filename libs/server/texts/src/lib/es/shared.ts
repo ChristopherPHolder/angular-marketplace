@@ -1387,4 +1387,5 @@ export const shared: Words = {
   'Ask your agent for a new link.': 'Pide a tu agente un enlace nuevo.',
   'The picture didn’t arrive. Try it again, or ask your agent for a new link.':
     'La foto no ha llegado. Inténtalo otra vez o pide a tu agente un enlace nuevo.',
+  Call: 'Llamar',
 };

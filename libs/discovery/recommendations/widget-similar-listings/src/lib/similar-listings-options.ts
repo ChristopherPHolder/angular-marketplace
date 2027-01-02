@@ -4,9 +4,10 @@ export interface SimilarListingsOptions {
   readonly count: number;
   /**
    * `simple` is the picture, the name and the price. `with-chips` has a chip
-   * for every fact, and buttons.
+   * for every fact, and buttons. `photo-first` has a large picture, and one line
+   * of facts.
    */
-  readonly card: 'full' | 'simple' | 'with-chips';
+  readonly card: 'full' | 'simple' | 'with-chips' | 'photo-first';
   readonly whenEmpty: 'hide' | 'say';
 }
 

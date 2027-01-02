@@ -24,6 +24,7 @@ import { ListingDetailedCard } from '../listing-detailed-card/listing-detailed-c
 import { ListingHorizontalCard } from '../listing-horizontal-card/listing-horizontal-card';
 import { ListingMinimalCard } from '../listing-minimal-card/listing-minimal-card';
 import { ListingOverlayCard } from '../listing-overlay-card/listing-overlay-card';
+import { ListingPhotoCard } from '../listing-photo-card/listing-photo-card';
 import { ListingQuickView } from '../listing-quick-view/listing-quick-view';
 import { ListingRow } from '../listing-row/listing-row';
 
@@ -31,11 +32,25 @@ import { ListingRow } from '../listing-row/listing-row';
 export type ListingCardName =
   | 'card'
   | 'chips'
+  | 'photo'
   | 'minimal'
   | 'overlay'
   | 'row'
   | 'horizontal'
   | 'detailed';
+
+/** What a market calls them in the options of a widget. */
+const CHOSEN_CARDS: Readonly<Record<string, ListingCardName>> = {
+  simple: 'minimal',
+  'with-facts': 'card',
+  'with-chips': 'chips',
+  'photo-first': 'photo',
+};
+
+/** The card a market chose, or none where that is up to the arrangement. */
+export function chosenCard(choice: string): ListingCardName | undefined {
+  return CHOSEN_CARDS[choice];
+}
 
 /** The card that fits an arrangement best. */
 const USUAL_CARDS: Readonly<Record<ArrangementName, ListingCardName>> = {
@@ -73,6 +88,7 @@ const SMALL_CARDS: readonly ListingCardName[] = ['minimal', 'overlay'];
     ListingHorizontalCard,
     ListingMinimalCard,
     ListingOverlayCard,
+    ListingPhotoCard,
     ListingQuickView,
     ListingRow,
     SsrCache,

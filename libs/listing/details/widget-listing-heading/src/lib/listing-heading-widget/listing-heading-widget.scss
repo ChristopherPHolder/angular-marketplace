@@ -43,3 +43,21 @@ li {
     padding-inline: calc(var(--space) * 7);
   }
 }
+
+:host(.large) {
+  /* From the edges of a phone, where the pictures above it have none. */
+  padding-inline: var(--media-edge, 0);
+
+  ul {
+    padding-block: calc(var(--space) * 3) 0;
+  }
+
+  .views {
+    margin-inline-start: 0;
+  }
+}
+
+:host(.large) h1 {
+  font: 600 clamp(2rem, 1.2rem + 3.6cqi, 3.75rem) / 1 var(--font-heading);
+  letter-spacing: var(--heading-tracking, normal);
+}

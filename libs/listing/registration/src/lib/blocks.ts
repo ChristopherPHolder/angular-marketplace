@@ -185,6 +185,7 @@ export const blocks: AreaBlocks = {
         'full-bleed',
         'scroller',
         'one-by-one',
+        'mosaic',
       ],
       onPage: { reads: ['CHOSEN_VARIANT'] },
     },
@@ -192,7 +193,7 @@ export const blocks: AreaBlocks = {
       name: 'listing/details/key-facts',
       label: 'Key facts',
       module: 'listing/details',
-      designs: ['icons', 'table', 'chips'],
+      designs: ['icons', 'table', 'chips', 'figures', 'to-scale'],
     },
     {
       name: 'listing/details/description',
@@ -220,12 +221,13 @@ export const blocks: AreaBlocks = {
       name: 'listing/details/listing-heading',
       label: 'Listing heading',
       module: 'listing/details',
-      designs: ['plain', 'in-a-band'],
+      designs: ['plain', 'in-a-band', 'large'],
     },
     {
       name: 'listing/details/price-box',
       label: 'Price box',
       module: 'listing/details',
+      designs: ['in-a-box', 'plain'],
     },
     {
       name: 'listing/details/way-back',
@@ -282,7 +284,7 @@ export const blocks: AreaBlocks = {
       name: 'listing/sellers/seller-card',
       label: 'Seller card',
       module: 'listing/sellers',
-      designs: ['detailed', 'banner', 'contact-box', 'centred', 'form'],
+      designs: ['detailed', 'banner', 'contact-box', 'centred', 'form', 'bar'],
     },
     {
       name: 'listing/sellers/more-from-this-seller',

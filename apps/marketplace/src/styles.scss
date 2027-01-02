@@ -149,3 +149,20 @@ core-section:has(core-widget-host > [hidden]):not(
     --menu-direction: column;
   }
 }
+
+/*
+ * The tabs of a market stand over the end of the page on a phone, so it ends
+ * earlier. A page with a bar of its own there, such as one to buy, hides them.
+ */
+@media (width < 48rem) {
+  .mkt-has-tabs:not(:has([data-bottom-bar])) {
+    --frame-bottom: calc(63px + env(safe-area-inset-bottom));
+    --frame-safe-bottom: 0px;
+
+    padding-block-end: var(--frame-bottom);
+  }
+
+  .mkt-has-tabs:has([data-bottom-bar]) ~ mkt-market-tabs {
+    display: none;
+  }
+}

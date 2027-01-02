@@ -48,7 +48,11 @@ export const widget = (depth: number): Schema.Codec<WidgetPlacement> =>
     : Struct(placed);
 
 const look = Struct({
-  ground: optionalKey(oneOf(['soft', 'tinted', 'strong', 'picture', 'panel'])),
+  ground: optionalKey(
+    oneOf(['soft', 'tinted', 'strong', 'main', 'picture', 'panel']),
+  ),
+  edge: optionalKey(oneOf(['waves'])),
+  afloat: optionalKey(list(ownPicture, 8)),
   picture: optionalKey(ownPicture),
   badge: optionalKey(textUpTo(80)),
   title: optionalKey(textUpTo(120)),

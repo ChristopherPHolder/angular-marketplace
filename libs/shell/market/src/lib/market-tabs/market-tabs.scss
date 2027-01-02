@@ -1,0 +1,67 @@
+:host {
+  display: none;
+}
+
+@media (width < 48rem) {
+  :host {
+    position: fixed;
+    z-index: 4;
+    inset: auto 0 0;
+    display: block;
+    border-block-start: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-background) 94%, transparent);
+    backdrop-filter: blur(16px) saturate(1.5);
+    view-transition-name: market-tabs;
+  }
+}
+
+nav {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  padding-block-end: env(safe-area-inset-bottom);
+}
+
+a {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  block-size: 62px;
+  color: var(--color-text-muted);
+  font: 500 0.6875rem / 1.2 var(--font-body);
+  text-decoration: none;
+  transition: color var(--motion);
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -3px;
+  }
+}
+
+span {
+  display: grid;
+  place-items: center;
+  block-size: 28px;
+  transition: scale var(--motion) var(--ease-out);
+
+  a:active & {
+    scale: 0.86;
+  }
+}
+
+.here {
+  color: var(--color-primary);
+}
+
+.out {
+  color: var(--color-text);
+
+  span {
+    inline-size: 46px;
+    border-radius: 99px;
+    background: var(--color-button, var(--color-primary));
+    color: var(--color-on-button, var(--color-on-primary));
+  }
+}

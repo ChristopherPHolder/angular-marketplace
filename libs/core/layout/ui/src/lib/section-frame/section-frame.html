@@ -1,5 +1,16 @@
+@if (look().edge === 'waves') {
+  <div class="waves" aria-hidden="true">
+    @for (address of afloat(); track $index) {
+      <span class="afloat" [style.--at]="($index + 0.5) / afloat().length"
+        ><img alt="" loading="lazy" [src]="address"
+      /></span>
+    }
+    <i class="far"></i>
+    <i></i>
+  </div>
+}
 @if (picture(); as picture) {
-  <img alt="" loading="lazy" [src]="picture" />
+  <img class="behind" alt="" loading="lazy" [src]="picture" />
   <span class="shade"></span>
 }
 @if (hasHeading()) {

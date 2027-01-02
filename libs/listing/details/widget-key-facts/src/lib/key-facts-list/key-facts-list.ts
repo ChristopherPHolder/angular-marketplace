@@ -47,6 +47,28 @@ import { TextPipe } from '@marketplace/core/localization/ui';
         font-size: 0.8125rem;
       }
     }
+    /* What they are is small, and the answer large. */
+    :host(.figures) {
+      --figures: start;
+
+      dl {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(9rem, 42%), 1fr));
+        gap: calc(var(--space) * 6) calc(var(--space) * 5);
+        padding-block: calc(var(--space) * 6);
+        border-block: 1px solid var(--color-border);
+      }
+      dt {
+        font-size: 0.875rem;
+      }
+      dd {
+        margin-block-start: calc(var(--space) * 1);
+        font: 600 clamp(1.25rem, 1rem + 0.9cqi, 1.5rem) / 1.15
+          var(--font-heading);
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+      }
+    }
     :host(.table) {
       div {
         display: flex;
@@ -64,5 +86,5 @@ import { TextPipe } from '@marketplace/core/localization/ui';
 })
 export class KeyFactsList {
   readonly facts = input.required<readonly AttributeWithValue[]>();
-  readonly look = input<'icons' | 'table'>('icons');
+  readonly look = input<'icons' | 'table' | 'figures'>('icons');
 }

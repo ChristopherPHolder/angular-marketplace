@@ -1,0 +1,155 @@
+:host {
+  --ground: var(--color-strong, var(--color-text));
+  --ink: var(--color-on-strong, var(--color-background));
+  /* In scenes: 1.5 is half way through the second one. */
+  --at: calc(var(--through, 0) * var(--scenes));
+
+  position: relative;
+  z-index: 1;
+  display: block;
+  /* From one side of the window to the other. */
+  margin-inline: calc(50% - 50vw);
+  background: var(--ground);
+  color: var(--ink);
+  --color-heading: currentcolor;
+}
+
+.track {
+  block-size: calc(100svh + var(--scenes) * 65svh);
+  /* `--through` is written here, and inherited by what moves. */
+  --at: calc(var(--through, 0) * var(--scenes));
+}
+
+.stage {
+  position: sticky;
+  inset-block-start: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  box-sizing: border-box;
+  block-size: 100svh;
+  padding: calc(var(--frame-top, 0px) + var(--space) * 4) calc(var(--space) * 4)
+    calc(var(--frame-bottom, 0px) + var(--space) * 6);
+  overflow: clip;
+}
+
+.pictures {
+  position: relative;
+  overflow: clip;
+  border-radius: calc(var(--radius-card, var(--radius)) * 1.2);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+core-media-image {
+  --drawn: clamp(0, (var(--at) - var(--place) + 0.35) / 0.7 + var(--first), 1);
+
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc((1 - var(--drawn)) * 100%) 0 0);
+  scale: calc(1.14 - var(--drawn) * 0.14);
+}
+
+.words {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  padding-block-start: calc(var(--space) * 5);
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(2rem, 9vw, 2.75rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One makes room for the next, in the same place. */
+li {
+  --comes: clamp(0, (var(--at) - var(--place)) * 6 + var(--first), 1);
+  --stays: clamp(0, (var(--place) + 1 - var(--at)) * 6 + var(--last), 1);
+
+  grid-area: 1 / 1;
+  min-block-size: 3.5rem;
+  opacity: calc(var(--comes) * var(--stays));
+  translate: 0 calc((1 - var(--comes)) * 1rem - (1 - var(--stays)) * 1rem);
+}
+
+strong {
+  font: 600 1.25rem / 1.25 var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: calc(var(--space) * 1) 0 0;
+  color: color-mix(in srgb, var(--ink) 78%, var(--ground));
+}
+
+.steps {
+  display: flex;
+  gap: calc(var(--space) * 1.5);
+
+  i {
+    flex: 1;
+    block-size: 3px;
+    overflow: clip;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--ink) 20%, transparent);
+
+    &::after {
+      display: block;
+      block-size: 100%;
+      background: var(--color-button, var(--ink));
+      transform: scaleX(clamp(0, var(--at) - var(--place), 1));
+      transform-origin: 0 0;
+      content: '';
+    }
+
+    &:dir(rtl)::after {
+      transform-origin: 100% 0;
+    }
+  }
+}
+
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 3) calc(var(--space) * 7);
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+@media (width >= 48rem) {
+  .stage {
+    grid-template: minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 8fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding-inline: max(calc(var(--space) * 8), (100% - 1360px) / 2);
+  }
+
+  .pictures {
+    order: 2;
+    block-size: min(68svh, 62vw);
+  }
+
+  .words {
+    gap: calc(var(--space) * 7);
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5vw, 5.25rem);
+  }
+
+  .buy {
+    justify-content: start;
+  }
+}
