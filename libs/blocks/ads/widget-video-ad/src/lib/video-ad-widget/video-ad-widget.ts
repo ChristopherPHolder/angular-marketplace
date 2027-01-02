@@ -33,7 +33,7 @@ import { VideoAdOptions, readVideoAdOptions } from '../video-ad-options';
       />
       <div class="bar">
         <div class="words">
-          <blocks-ads-ad-label [campaign]="campaign" />
+          <blocks-ads-ad-label [advertiser]="campaign.advertiserName" />
           <h3>{{ campaign.name }}</h3>
         </div>
         <a dsButton [coreMarketLink]="'listing/details/' + first.id">{{

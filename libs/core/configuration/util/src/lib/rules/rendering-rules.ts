@@ -27,6 +27,14 @@ export interface RenderingRules {
    * somebody points at one. Never more than nothing for people who save data.
    */
   readonly ahead?: 'data' | 'code' | 'nothing';
+  /**
+   * How many minutes old a page may be, and what it loads, for somebody who
+   * isn't signed in. On Cloudflare it then comes from what was kept, without
+   * waiting for the server, and a new one is made for the next visitor. Not for
+   * a market where minutes count, such as one with auctions, nor for one that
+   * tries out variants.
+   */
+  readonly mayBeOld?: number;
 }
 
 /** One of the things a server can do with a page. */

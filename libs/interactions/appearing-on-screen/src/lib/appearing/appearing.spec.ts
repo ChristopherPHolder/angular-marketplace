@@ -31,6 +31,15 @@ describe(Appearing, () => {
     expect(readMoved()).toEqual([]);
   });
 
+  it('leaves alone what somebody scrolled past before the page was ready', async () => {
+    const { browser, readMoved } = await mountList('fade');
+
+    browser.scrollPast(getList());
+    browser.scrollTo(getList());
+
+    expect(readMoved()).toEqual([]);
+  });
+
   it('moves the children one after another', async () => {
     const { browser, readMoved } = await mountList('one-after-another');
     browser.scrollAway(getList());

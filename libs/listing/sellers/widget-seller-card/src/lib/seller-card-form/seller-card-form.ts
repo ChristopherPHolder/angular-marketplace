@@ -21,7 +21,7 @@ import { SellerCardLetterForm } from '../seller-card-letter-form/seller-card-let
   styles: `
     section {
       overflow: hidden;
-      border-radius: var(--radius);
+      border-radius: var(--radius-card, var(--radius));
       background: color-mix(
         in srgb,
         var(--color-text) 5%,

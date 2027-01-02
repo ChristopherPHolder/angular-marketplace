@@ -139,6 +139,8 @@ footer {
   margin-block-start: 0;
   border-block-start: 0;
   background: var(--ground);
+  /* On a phone it goes on below the tabs. */
+  box-shadow: 0 var(--frame-bottom, 0px) var(--ground);
   color: var(--ink);
 
   > div {

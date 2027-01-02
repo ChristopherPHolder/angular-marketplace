@@ -3,7 +3,7 @@
   /* From one side of the window to the other, and up under a clear header. */
   margin: calc(var(--frame-over, 0px) * -1) calc(50% - 50vw) 0;
   /* It ends in the dark, which the next part comes up in. */
-  margin-block-end: -40svh;
+  margin-block-end: -25svh;
   /* For the header, which is clear as long as this is there. */
   view-timeline: --under-the-header;
   color: var(--color-on-strong, var(--color-on-primary));
@@ -12,13 +12,13 @@
 
 .track {
   position: relative;
-  block-size: 175svh;
+  block-size: 130svh;
 
   /* Darker and darker down to where the next part begins, so nobody sees an edge. */
   &::after {
     position: absolute;
-    inset: auto 0 calc(40svh - 1px);
-    block-size: 24svh;
+    inset: auto 0 calc(25svh - 1px);
+    block-size: 20svh;
     background: linear-gradient(
       transparent,
       var(--color-strong, var(--color-primary))

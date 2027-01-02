@@ -21,28 +21,28 @@
       </div>
     }
     <article>
-      @if (shown.cover; as cover) {
-        <ds-image
-          ratio="3 / 2"
-          [priority]="true"
-          [src]="cover.src"
-          [alt]="cover.alt"
-        />
-      }
-      <div class="words">
+      <header>
+        <h1>{{ shown.title }}</h1>
         <p class="facts">
+          <span>{{ shown.authorName }}</span>
           @if (shown.publishedAt; as day) {
-            <time [attr.datetime]="day">
-              <ds-icon name="calendar" [size]="18" /> {{ day | date }}
-            </time>
+            <time [attr.datetime]="day">{{ day | date }}</time>
           }
           @if (shown.status !== 'published') {
             <core-kind-label [kind]="guideKind" [one]="shown" />
           }
         </p>
-        <h1>{{ shown.title }}</h1>
-        <entity-guide-story [guide]="shown" [short]="options.summary" />
-      </div>
+      </header>
+      @if (shown.cover; as cover) {
+        <ds-image
+          ratio="3 / 2"
+          [priority]="true"
+          [interactionSharedPicture]="'guide/' + shown.id"
+          [src]="cover.src"
+          [alt]="cover.alt"
+        />
+      }
+      <entity-guide-story [guide]="shown" [short]="options.summary" />
     </article>
     <footer>
       <ds-avatar size="medium" [name]="shown.authorName" />

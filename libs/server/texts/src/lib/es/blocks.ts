@@ -10,6 +10,7 @@ export const blocks: Words = {
   'A reward with your order': 'Un regalo con tu pedido',
   Ad: 'Anuncio',
   'Ad from {name}': 'Anuncio de {name}',
+  'Advertise here': 'Anúnciate aquí',
   'Add to my calendar': 'Añadir a mi calendario',
   'Add {name} to the bag': 'Añadir {name} a la cesta',
   'All stores': 'Todas las tiendas',

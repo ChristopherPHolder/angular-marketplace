@@ -21,8 +21,9 @@ export default defineConfig({
   server: { port: 4300, strictPort: true },
   environments: {
     // Cloudflare refuses an upload of thousands of modules, and a Worker that
-    // takes long to start. So there are two: the server, and what only draws
-    // pages, which is read with the first page somebody asks for.
+    // takes long to start. So there are three: the door, the server, which is
+    // read with the first answer that has to be made, and what only draws
+    // pages, which is read with the first page.
     ssr: {
       build: {
         minify: true,
@@ -31,7 +32,7 @@ export default defineConfig({
             strictExecutionOrder: true,
             codeSplitting: {
               includeDependenciesRecursively: false,
-              groups: [{ name: serverOrPages() }],
+              groups: [{ name: doorOrServerOrPages() }],
             },
           },
         },
@@ -52,21 +53,32 @@ export default defineConfig({
 });
 
 /**
- * Names the file a module goes into: `server` has what the Worker imports when
- * it starts, `pages` what it imports for its first page.
+ * Names the file a module goes into: `door` has what the Worker imports when it
+ * starts, `server` what it imports to make an answer, `pages` what is left.
  */
-function serverOrPages() {
-  let server: Set<string> | undefined;
+function doorOrServerOrPages() {
+  const files = [
+    ['door', 'src/worker.ts'],
+    ['server', 'src/worker/marketplace.ts'],
+  ].map(([name, entry]) => ({
+    name,
+    modules: new Set([join(app, entry)]),
+    isKnown: false,
+  }));
   return (id: string, chunking: Rolldown.ChunkingContext) => {
-    if (!server) {
-      server = new Set([join(app, 'src/worker.ts')]);
-      // A set goes on to what is added while one walks it.
-      for (const known of server)
-        for (const imported of chunking.getModuleInfo(known)?.importedIds ?? [])
-          server.add(imported);
+    for (const file of files) {
+      if (!file.isKnown) {
+        file.isKnown = true;
+        // A set goes on to what is added while one walks it.
+        for (const known of file.modules)
+          for (const imported of chunking.getModuleInfo(known)?.importedIds ??
+            [])
+            file.modules.add(imported);
+      }
+      if (file.modules.has(id)) return file.name;
     }
     // The bundler's and Cloudflare's own modules have no path.
-    return server.has(id) || !isAbsolute(id) ? 'server' : 'pages';
+    return isAbsolute(id) ? 'pages' : 'door';
   };
 }
 

@@ -46,7 +46,7 @@ import {
           />
         }
       </div>
-      <blocks-ads-ad-label [campaign]="campaign" />
+      <blocks-ads-ad-label [advertiser]="campaign.advertiserName" />
       <ng-container slot="actions">
         <button
           dsButton

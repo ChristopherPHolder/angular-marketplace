@@ -9,12 +9,17 @@ aside {
   overflow: hidden;
   margin-inline: auto;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card, var(--radius));
   background: var(--color-surface);
   color: var(--color-text);
 }
-h3 {
+h3,
+p {
   margin: 0;
+}
+p {
+  max-inline-size: 48ch;
+  color: var(--color-text-muted);
 }
 h3 {
   font: 700 1.25rem / 1.2 var(--font-heading);
@@ -28,6 +33,13 @@ h3 {
 core-media-image {
   position: absolute;
   inset: 0;
+}
+.picture img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
 }
 .words {
   display: grid;
@@ -110,5 +122,78 @@ a:focus-visible {
   }
   [data-size='wide'] h3 {
     font-size: 1.75rem;
+  }
+}
+
+/*
+ * A space that is still free: in the color of the buttons, with water at its end
+ * and what the market puts on it.
+ */
+.offer {
+  --water: clamp(1.25rem, 4cqi, 2.5rem);
+
+  isolation: isolate;
+  align-content: center;
+  border: 0;
+  background: var(--color-button, var(--color-tint, var(--color-surface)));
+  color: var(--color-on-button, var(--color-text));
+  --color-heading: currentcolor;
+
+  .words {
+    gap: calc(var(--space) * 3);
+    padding: calc(var(--space) * 6);
+    padding-block-end: calc(var(--water) + var(--space) * 8);
+  }
+
+  p {
+    color: inherit;
+  }
+
+  h3 {
+    font-size: clamp(1.75rem, 7cqi, 3.5rem);
+    line-height: 1;
+    letter-spacing: var(--heading-tracking, normal);
+  }
+
+  .go {
+    padding: calc(var(--space) * 2.5) calc(var(--space) * 5);
+    border-radius: var(--radius-button, var(--radius));
+    background: var(--color-strong, var(--color-text));
+    color: var(--color-on-strong, var(--color-background));
+  }
+
+  &::after {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    block-size: var(--water);
+    background: var(--color-primary);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 56' preserveAspectRatio='none'%3E%3Cpath d='M0 30C60 8 120 8 180 26S300 46 360 30 480 4 540 20 660 52 720 30V56H0Z'/%3E%3C/svg%3E")
+      0 100% / 480px 100% repeat-x;
+    content: '';
+  }
+}
+.floats {
+  position: absolute;
+  z-index: -2;
+  inset-block-end: calc(var(--water) * 0.45);
+  inset-inline-end: 6%;
+  inline-size: clamp(6rem, 30cqi, 22rem);
+}
+[data-size='box'].offer {
+  inline-size: 100%;
+}
+[data-size='tall'].offer {
+  color: var(--color-on-button, var(--color-text));
+  background: var(--color-button, var(--color-surface));
+}
+@container (width >= 40rem) {
+  [data-size='wide'].offer {
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: 16rem;
+
+    .words {
+      padding-inline-end: 40%;
+    }
   }
 }

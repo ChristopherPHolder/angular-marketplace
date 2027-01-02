@@ -47,7 +47,11 @@ export class Appearing {
       let isWaiting = false;
       const observer = new view.IntersectionObserver((entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) {
-          isWaiting = true;
+          // Only below the screen. Above it, somebody scrolled on before the app ran.
+          isWaiting = entries.every(
+            ({ boundingClientRect: { top } }) => top >= view.innerHeight,
+          );
+          if (!isWaiting) observer.disconnect();
           return;
         }
         observer.disconnect();

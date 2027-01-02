@@ -1,19 +1,6 @@
-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(var(--space) * 4);
-  margin-block-end: calc(var(--space) * 6);
-}
-h1,
 h2,
 p {
   margin: 0;
-}
-h1 {
-  font-family: var(--font-heading);
-  text-wrap: balance;
 }
 h2 {
   margin-block-end: calc(var(--space) * 3);

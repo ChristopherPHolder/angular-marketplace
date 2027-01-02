@@ -110,7 +110,7 @@ A section of a page can have a `look`: a ground across the window (`soft`, `tint
 
 ### How its pages are sent
 
-`rendering` says whether the server draws the pages of a market (`server`), sends them in parts (`streaming`) and keeps the parts that are the same for everybody (`cache`), and how much of the pages behind its links is loaded before a click (`ahead`). [Rendering](rendering.md) says what each gains and costs. It has no page in the studio yet either.
+`rendering` says whether the server draws the pages of a market (`server`), sends them in parts (`streaming`) and keeps the parts that are the same for everybody (`cache`), and how much of the pages behind its links is loaded before a click (`ahead`), and how old a page may be that Cloudflare has kept (`mayBeOld`). [Rendering](rendering.md) says what each gains and costs. It has no page in the studio yet either.
 
 ## Modules: switching features off
 

@@ -1,31 +1,26 @@
 <core-page-layout page="selling/overview/seller-home" canArrange>
   <ng-template coreSlot="header">
-    <header>
-      <div>
-        <h1>{{ greeting | text: { name: firstName() } }}</h1>
-        @if (user()?.organization; as shop) {
-          <p>
-            {{ shop }}
-            @if (canSwitch()) {
-              <button
-                dsButton
-                variant="ghost"
-                size="small"
-                type="button"
-                (click)="switchCompany()"
-              >
-                {{ 'Switch company' | text }}
-              </button>
-            }
-          </p>
-        }
-      </div>
+    <core-page-heading
+      [heading]="greeting | text: { name: firstName() }"
+      [intro]="user()?.organization ?? ''"
+    >
+      @if (canSwitch()) {
+        <button
+          dsButton
+          variant="ghost"
+          size="small"
+          type="button"
+          (click)="switchCompany()"
+        >
+          {{ 'Switch company' | text }}
+        </button>
+      }
       @if (canList()) {
         <a dsButton coreMarketLink="selling/editor">{{
           'Sell something' | text
         }}</a>
       }
-    </header>
+    </core-page-heading>
   </ng-template>
   <ng-template coreSlot="main">
     @if (isWanted()) {

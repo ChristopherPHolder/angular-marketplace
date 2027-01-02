@@ -331,7 +331,7 @@
           },
           {
             "name": "boat-type",
-            "label": "Tipo de Embarcacion",
+            "label": "Tipo de barco",
             "type": "single-choice",
             "options": [
               "Consola Central",
@@ -393,7 +393,7 @@
           },
           {
             "name": "make",
-            "label": "Marca Embarcacion",
+            "label": "Marca",
             "type": "single-choice",
             "options": [
               "Absolute",
@@ -1114,7 +1114,8 @@
                     "tallPreview": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBQCdASoQACMAPu1mqE8ppaOiKqwBMB2JbACdMoR5aETMm+Oz7ebQsbyd9IoeF1QAAGjuJzIrqw9+CZNDAI2u2pO9oq0SNmwop/uDB4BVFY3/5+Z/4YRl7+4eM+/Wn+vkvDozWFJgvG3srhIJTmou5l8Jd9mxb9sn49McYLblC0uH0D2A/YqjrLgruElZr2AFRmJbq8b5VtoJuZCO9hHoAmwAAA==",
                     "horizon": 0.566,
                     "boat": "0.823 0.6 0.135",
-                    "tallBoat": "0.517 0.6 0.44"
+                    "tallBoat": "0.517 0.6 0.44",
+                    "asks": ["make", "boat-type", "state"]
                   }
                 }
               ]
@@ -1231,6 +1232,25 @@
               "arrange": "stack",
               "widgets": [
                 {
+                  "widget": "blocks/ads/display-ad",
+                  "options": {
+                    "placement": "home",
+                    "position": 1,
+                    "size": "wide",
+                    "label": "Conócelos",
+                    "offerTitle": "Tu marca, aquí",
+                    "offerText": "Marinas, seguros, motores, escuelas de vela: aquí te ven quienes ya andan buscando barco.",
+                    "offerLabel": "Anúnciate",
+                    "offerLink": "company-site/contact",
+                    "offerPicture": "/market-files/mexico-marino/yate.svg"
+                  }
+                }
+              ]
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
                   "widget": "advertising/boosts/sponsored-listings",
                   "design": "carousel",
                   "options": {
@@ -1325,6 +1345,25 @@
               "arrange": "stack",
               "widgets": [
                 {
+                  "widget": "blocks/ads/display-ad",
+                  "options": {
+                    "placement": "home",
+                    "position": 2,
+                    "size": "wide",
+                    "label": "Conócelos",
+                    "offerTitle": "Anuncia aquí tu negocio",
+                    "offerText": "Un espacio grande en la portada, en el teléfono y en la computadora.",
+                    "offerLabel": "Anúnciate",
+                    "offerLink": "company-site/contact",
+                    "offerPicture": "/market-files/mexico-marino/velero.svg"
+                  }
+                }
+              ]
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
                   "widget": "blocks/calls-to-action/button-row",
                   "design": "centred",
                   "options": {
@@ -1374,6 +1413,13 @@
                   "widget": "search/results/search-trail",
                   "options": {
                     "results": "Resultados de búsqueda"
+                  }
+                },
+                {
+                  "widget": "search/query/search-bar",
+                  "options": {
+                    "placeholder": "¿Qué barco buscas?",
+                    "keepsFilters": true
                   }
                 }
               ],
@@ -1438,6 +1484,20 @@
                 },
                 {
                   "widget": "search/results/no-results"
+                },
+                {
+                  "widget": "blocks/ads/display-ad",
+                  "options": {
+                    "placement": "search-results",
+                    "position": 1,
+                    "size": "wide",
+                    "label": "Conócelos",
+                    "offerTitle": "Tu marca, aquí",
+                    "offerText": "Marinas, seguros, motores, escuelas de vela: aquí te ven quienes ya andan buscando barco.",
+                    "offerLabel": "Anúnciate",
+                    "offerLink": "company-site/contact",
+                    "offerPicture": "/market-files/mexico-marino/lancha.svg"
+                  }
                 }
               ]
             }
@@ -1589,6 +1649,25 @@
               "arrange": "stack",
               "widgets": [
                 {
+                  "widget": "blocks/ads/display-ad",
+                  "options": {
+                    "placement": "listing-page",
+                    "position": 1,
+                    "size": "wide",
+                    "label": "Conócelos",
+                    "offerTitle": "¿Aseguras, reparas o guardas barcos?",
+                    "offerText": "Anúnciate junto a cada barco en venta.",
+                    "offerLabel": "Anúnciate",
+                    "offerLink": "company-site/contact",
+                    "offerPicture": "/market-files/mexico-marino/moto-acuatica.svg"
+                  }
+                }
+              ]
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
                   "widget": "discovery/recommendations/similar-listings",
                   "design": "carousel",
                   "options": {
@@ -1652,8 +1731,12 @@
                 }
               ],
               "look": {
-                "ground": "strong",
-                "title": "Últimas noticias"
+                "ground": "picture",
+                "title": "Blog",
+                "picture": "/market-files/mexico-marino/hero.jpg",
+                "space": "much",
+                "at": "top",
+                "text": "Noticias, motores y destinos para quien vive cerca del mar."
               }
             },
             {
@@ -1690,14 +1773,31 @@
                 {
                   "widget": "discovery/guides/guide-tags",
                   "options": {
-                    "title": "Tag Cloud"
+                    "title": "Etiquetas"
                   },
-                  "label": "Tag Cloud"
+                  "label": "Etiquetas"
+                },
+                {
+                  "widget": "blocks/ads/display-ad",
+                  "options": {
+                    "placement": "home",
+                    "position": 3,
+                    "size": "box",
+                    "label": "Conócelos",
+                    "offerTitle": "Tu marca, aquí",
+                    "offerText": "Marinas, seguros, motores, escuelas de vela: aquí te ven quienes ya andan buscando barco.",
+                    "offerLabel": "Anúnciate",
+                    "offerLink": "company-site/contact",
+                    "offerPicture": ""
+                  }
                 }
               ],
               "options": {
                 "width": "wide",
                 "openOnPhone": true
+              },
+              "look": {
+                "edge": "waves"
               }
             },
             {
@@ -1723,10 +1823,8 @@
                 "picture": "/market-files/mexico-marino/hero.jpg",
                 "heading": "centred",
                 "space": "much",
-                "badge": "Contáctanos",
-                "title": "Contáctanos! Con gusto respondemos cualquier duda",
-                "mark": "Con gusto",
-                "text": "Todo lo que necesitas saber para tu nueva embarcacion!"
+                "title": "¿Tienes una duda? Con gusto la respondemos",
+                "text": "Todo lo que necesitas saber para tu nueva embarcación."
               }
             }
           ]
@@ -1760,7 +1858,8 @@
                 "picture": "/market-files/mexico-marino/hero.jpg",
                 "space": "much",
                 "title": "Contáctanos",
-                "mark": "Contáctanos"
+                "at": "top",
+                "text": "Un barco, una duda o un anuncio: escríbenos."
               }
             },
             {
@@ -1793,8 +1892,7 @@
                 }
               ],
               "look": {
-                "badge": "Banner publicitario",
-                "title": ""
+                "edge": "waves"
               }
             }
           ]
@@ -1826,7 +1924,8 @@
               "look": {
                 "ground": "picture",
                 "picture": "/market-files/mexico-marino/hero-small.jpg",
-                "space": "much"
+                "space": "much",
+                "at": "top"
               }
             },
             {
@@ -1851,7 +1950,7 @@
                   "widget": "listing/sellers/more-from-this-seller",
                   "design": "grid",
                   "options": {
-                    "title": "Publicaciones de Usuario",
+                    "title": "Publicaciones del usuario",
                     "count": 24,
                     "counted": true,
                     "whenEmpty": "say",
@@ -1890,12 +1989,10 @@
               ],
               "look": {
                 "heading": "beside-arrows",
-                "badge": "Destacados",
-                "title": "",
+                "title": "Destacados",
                 "link": {
-                  "label": "Ver todo",
+                  "label": "Ver todos",
                   "path": "search/results?f.type=boat",
-                  "as": "button",
                   "at": "title"
                 }
               }
@@ -1945,9 +2042,23 @@
                 {
                   "widget": "discovery/guides/guide-tags",
                   "options": {
-                    "title": "Tag Cloud"
+                    "title": "Etiquetas"
                   },
-                  "label": "Tag Cloud"
+                  "label": "Etiquetas"
+                },
+                {
+                  "widget": "blocks/ads/display-ad",
+                  "options": {
+                    "placement": "home",
+                    "position": 3,
+                    "size": "box",
+                    "label": "Conócelos",
+                    "offerTitle": "Tu marca, aquí",
+                    "offerText": "Marinas, seguros, motores, escuelas de vela: aquí te ven quienes ya andan buscando barco.",
+                    "offerLabel": "Anúnciate",
+                    "offerLink": "company-site/contact",
+                    "offerPicture": ""
+                  }
                 }
               ],
               "options": {
@@ -1976,7 +2087,6 @@
               ],
               "look": {
                 "heading": "beside-arrows",
-                "badge": "Leer más",
                 "title": "Publicaciones relacionadas"
               }
             },
@@ -2033,7 +2143,9 @@
                 "ground": "picture",
                 "picture": "/market-files/mexico-marino/brokers.jpg",
                 "space": "much",
-                "title": "Brokers y Distribuidores"
+                "title": "Brokers y distribuidores",
+                "at": "top",
+                "text": "Quienes venden barcos en México, con nombre y teléfono."
               }
             },
             {
@@ -2052,8 +2164,7 @@
                 }
               ],
               "look": {
-                "ground": "tinted",
-                "badge": "Destacados",
+                "edge": "waves",
                 "title": "Distribuidores"
               }
             },
@@ -2073,9 +2184,27 @@
                 }
               ],
               "look": {
-                "badge": "Destacados",
                 "title": "Brokers"
               }
+            },
+            {
+              "arrange": "stack",
+              "widgets": [
+                {
+                  "widget": "blocks/ads/display-ad",
+                  "options": {
+                    "placement": "home",
+                    "position": 4,
+                    "size": "wide",
+                    "label": "Conócelos",
+                    "offerTitle": "Tu marca, aquí",
+                    "offerText": "Marinas, seguros, motores, escuelas de vela: aquí te ven quienes ya andan buscando barco.",
+                    "offerLabel": "Anúnciate",
+                    "offerLink": "company-site/contact",
+                    "offerPicture": "/market-files/mexico-marino/yate.svg"
+                  }
+                }
+              ]
             },
             {
               "arrange": "stack",
@@ -2088,7 +2217,7 @@
                     "text": "",
                     "buttons": [
                       {
-                        "label": "¡Regístrate!",
+                        "label": "Regístrate",
                         "link": "account/access/register"
                       }
                     ]
@@ -2099,8 +2228,7 @@
                 "ground": "picture",
                 "picture": "/market-files/mexico-marino/hero.jpg",
                 "heading": "centred",
-                "badge": "Contáctanos",
-                "title": "Contáctanos y hazte Broker/Distribuidor"
+                "title": "¿Vendes barcos? Hazte broker o distribuidor"
               }
             },
             {
@@ -2121,9 +2249,8 @@
                 "heading": "beside-arrows",
                 "title": "Publicaciones relacionadas",
                 "link": {
-                  "label": "Ver todo",
+                  "label": "Ver todos",
                   "path": "search/results?f.type=boat",
-                  "as": "button",
                   "at": "title"
                 }
               }
@@ -2136,7 +2263,8 @@
       "header": "coloured",
       "width": "full",
       "navigation": "between",
-      "footer": "strong"
+      "footer": "strong",
+      "headings": "waves"
     },
     "addresses": {
       "redirects": [
@@ -2221,6 +2349,9 @@
         "topic": "listing.price-dropped",
         "show": "inbox"
       }
-    ]
+    ],
+    "rendering": {
+      "mayBeOld": 1440
+    }
   }
 }

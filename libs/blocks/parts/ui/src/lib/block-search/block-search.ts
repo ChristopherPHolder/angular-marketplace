@@ -21,8 +21,8 @@ interface Ask {
 }
 
 /**
- * One large field to search the market with, or a few questions to pick answers
- * to. It is a real form with an address, so it already works while the page is
+ * One large field to search the market with, a few questions to pick answers to,
+ * or both. It is a real form with an address, so it already works while the page is
  * still loading.
  */
 @Component({
@@ -32,10 +32,24 @@ interface Ask {
     role="search"
     method="get"
     [class.asking]="questions().length"
+    [class.both]="questions().length && withWords()"
     [class.with-icon]="withIcon()"
     [action]="address()"
     (submit)="search($event)"
   >
+    @if (withWords() || !questions().length) {
+      <label>
+        <ds-icon name="search" [size]="22" />
+        <input
+          type="search"
+          name="q"
+          enterkeyhint="search"
+          autocomplete="off"
+          [placeholder]="placeholder() | text"
+          [attr.aria-label]="'Search' | text"
+        />
+      </label>
+    }
     @for (ask of questions(); track ask.param) {
       <select
         dsSelect
@@ -45,16 +59,6 @@ interface Ask {
         [placeholder]="ask.label"
         [options]="ask.options"
       ></select>
-    } @empty {
-      <ds-icon name="search" [size]="22" />
-      <input
-        type="search"
-        name="q"
-        enterkeyhint="search"
-        autocomplete="off"
-        [placeholder]="placeholder() | text"
-        [attr.aria-label]="'Search' | text"
-      />
     }
     <button type="submit">
       <span>{{ 'Search' | text }}</span
@@ -70,6 +74,8 @@ export class BlockSearch {
   readonly placeholder = input('What are you looking for?');
   /** Questions of the catalog by name. Those without choices are left out. */
   readonly asks = input<readonly string[]>([]);
+  /** The field as well, where there are questions. */
+  readonly withWords = input(false, { transform: booleanAttribute });
   /** The button shows a magnifying glass instead of its word. */
   readonly withIcon = input(false, { transform: booleanAttribute });
 

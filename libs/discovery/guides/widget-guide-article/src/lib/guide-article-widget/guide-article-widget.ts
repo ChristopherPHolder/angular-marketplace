@@ -23,6 +23,7 @@ import {
 } from '@marketplace/discovery/guides/data-access';
 import { GUIDE_KIND } from '@marketplace/entities/guide/model';
 import { GuideStory } from '@marketplace/entities/guide/ui';
+import { SharedPicture } from '@marketplace/interactions/changing-page';
 import { shareTargets } from '@marketplace/interactions/sharing';
 import {
   GuideArticleOptions,
@@ -45,6 +46,7 @@ const NAMES = { facebook: 'Facebook', x: 'X', whatsapp: 'WhatsApp' } as const;
     KindLabel,
     MarketLink,
     NgTemplateOutlet,
+    SharedPicture,
     TextPipe,
     WidgetFrame,
   ],

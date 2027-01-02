@@ -34,6 +34,7 @@ const PREVIEW = /^data:image\/webp;base64,[\w+/=]+$/;
   styleUrl: './search-hero-on-the-water.scss',
   host: {
     'data-under-the-header': '',
+    'data-search-below': '',
     '(pointermove)': 'touch($event)',
   },
 })

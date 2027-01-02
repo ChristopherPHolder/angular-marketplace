@@ -8,41 +8,18 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { Icon } from '@marketplace/design-system/icon';
 import { DisplayAdOptions, readDisplayAdOptions } from '../display-ad-options';
 
-/** An ad with a picture, in one of the three usual sizes. */
+/** Only from the server the page came from. */
+const OWN_FILE = /^\/(?!\/)[\w./-]+$/;
+
+/**
+ * An ad with a picture, in one of the three usual sizes: one the market sold
+ * itself, or else a campaign that is running. While there is neither, a market
+ * can offer the space.
+ */
 @Component({
   selector: 'blocks-display-ad-widget',
   imports: [AdsAdLabel, Icon, MarketLink, MediaImage, TextPipe],
-  template: `@if (ad(); as shown) {
-    @let campaign = shown.campaign;
-    @let first = shown.listings[0];
-    <aside
-      [attr.data-size]="options.size"
-      [attr.aria-label]="
-        'Ad from {name}' | text: { name: campaign.advertiserName }
-      "
-    >
-      <div class="picture">
-        @if (campaign.picture ?? first.pictures[0]; as picture) {
-          <core-media-image
-            ratio="auto"
-            [picture]="picture"
-            [sizes]="{ phone: '100vw', desktop: '40vw' }"
-          />
-        }
-      </div>
-      <div class="words">
-        <blocks-ads-ad-label [campaign]="campaign" />
-        <h3>
-          <a [coreMarketLink]="'listing/details/' + first.id">{{
-            campaign.name
-          }}</a>
-        </h3>
-        <span class="go"
-          >{{ options.label | text }} <ds-icon name="arrow-right"
-        /></span>
-      </div>
-    </aside>
-  }`,
+  templateUrl: './display-ad-widget.html',
   styleUrl: './display-ad-widget.scss',
 })
 export class DisplayAdWidget {
@@ -57,4 +34,19 @@ export class DisplayAdWidget {
   protected readonly ad = computed(() =>
     this.loaded.hasValue() ? this.loaded.value() : null,
   );
+  protected readonly booked = computed(() => {
+    const one = this.options.booked[this.options.position - 1];
+    if (!one?.address.startsWith('https://')) return undefined;
+    return { ...one, picture: ownFile(one.picture) };
+  });
+  /** Only once it is certain, so that no offer makes room for an ad. */
+  protected readonly isFree = computed(
+    () => !!this.options.offerTitle && !this.loaded.isLoading() && !this.ad(),
+  );
+  protected readonly offerPicture = computed(() =>
+    ownFile(this.options.offerPicture),
+  );
 }
+
+const ownFile = (address: string | undefined) =>
+  address && OWN_FILE.test(address) ? address : undefined;

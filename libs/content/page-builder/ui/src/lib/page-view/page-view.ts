@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { PageSection, sectionsOf } from '@marketplace/core/editor/util';
+import { PageHeading } from '@marketplace/core/layout/ui';
 import { Conditions } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { MediaImage } from '@marketplace/core/media/ui';
@@ -13,7 +14,7 @@ import { SectionView } from '../section-view/section-view';
  */
 @Component({
   selector: 'content-page-view',
-  imports: [MediaImage, SectionView, TextPipe],
+  imports: [MediaImage, PageHeading, SectionView, TextPipe],
   templateUrl: './page-view.html',
   styleUrl: './page-view.scss',
 })

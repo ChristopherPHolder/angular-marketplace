@@ -1,0 +1,75 @@
+@if (booked(); as shown) {
+  <aside
+    [attr.data-size]="options.size"
+    [attr.aria-label]="'Ad from {name}' | text: { name: shown.advertiser }"
+  >
+    <div class="picture">
+      @if (shown.picture) {
+        <img alt="" loading="lazy" [src]="shown.picture" />
+      }
+    </div>
+    <div class="words">
+      <blocks-ads-ad-label [advertiser]="shown.advertiser" />
+      <h3>
+        <a target="_blank" rel="sponsored noopener" [href]="shown.address">{{
+          shown.title
+        }}</a>
+      </h3>
+      @if (shown.text) {
+        <p>{{ shown.text }}</p>
+      }
+      <span class="go"
+        >{{ options.label | text }} <ds-icon name="arrow-right"
+      /></span>
+    </div>
+  </aside>
+} @else if (ad(); as shown) {
+  @let campaign = shown.campaign;
+  @let first = shown.listings[0];
+  <aside
+    [attr.data-size]="options.size"
+    [attr.aria-label]="
+      'Ad from {name}' | text: { name: campaign.advertiserName }
+    "
+  >
+    <div class="picture">
+      @if (campaign.picture ?? first.pictures[0]; as picture) {
+        <core-media-image
+          ratio="auto"
+          [picture]="picture"
+          [sizes]="{ phone: '100vw', desktop: '40vw' }"
+        />
+      }
+    </div>
+    <div class="words">
+      <blocks-ads-ad-label [advertiser]="campaign.advertiserName" />
+      <h3>
+        <a [coreMarketLink]="'listing/details/' + first.id">{{
+          campaign.name
+        }}</a>
+      </h3>
+      <span class="go"
+        >{{ options.label | text }} <ds-icon name="arrow-right"
+      /></span>
+    </div>
+  </aside>
+} @else if (isFree()) {
+  <aside class="offer" [attr.data-size]="options.size">
+    <div class="words">
+      <h3>
+        <a [coreMarketLink]="options.offerLink">{{
+          options.offerTitle | text
+        }}</a>
+      </h3>
+      @if (options.offerText) {
+        <p>{{ options.offerText | text }}</p>
+      }
+      <span class="go"
+        >{{ options.offerLabel | text }} <ds-icon name="arrow-right"
+      /></span>
+    </div>
+    @if (offerPicture()) {
+      <img class="floats" alt="" loading="lazy" [src]="offerPicture()" />
+    }
+  </aside>
+}

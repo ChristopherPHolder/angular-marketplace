@@ -34,6 +34,20 @@ describe(SearchBarWidget, () => {
     expect(TestBed.inject(RecentSearches).texts()).toEqual(['road bike']);
   });
 
+  it('leaves the filters of the results as they are, where a market wants that', async () => {
+    mountSearchBar({ options: { keepsFilters: true } });
+    const field = await screen.findByRole('combobox', {
+      name: 'What are you looking for?',
+    });
+    await TestBed.inject(Router).navigateByUrl('/wheels?f.kind=Road&page=3');
+
+    await userEvent.type(field, 'carbon{Enter}');
+
+    await expect
+      .poll(() => TestBed.inject(Router).url)
+      .toBe('/wheels/search/results/results?q=carbon&f.kind=Road');
+  });
+
   it('suggests what others look for', async () => {
     mountSearchBar();
 
