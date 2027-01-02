@@ -9,6 +9,7 @@ import { servicesServer } from '@marketplace/server/areas/services';
 import { accountServer } from '@marketplace/server/areas/account';
 import { contentServer } from '@marketplace/server/areas/content';
 import { automationServer } from '@marketplace/server/areas/automation';
+import { learningServer } from '@marketplace/server/areas/learning';
 import { venuesServer } from '@marketplace/server/areas/venues';
 import { operationsServer } from '@marketplace/server/areas/operations';
 
@@ -23,6 +24,7 @@ export const areaPlugins: readonly AreaPlugin[] = [
   accountServer,
   contentServer,
   automationServer,
+  learningServer,
   venuesServer,
   operationsServer,
 ];

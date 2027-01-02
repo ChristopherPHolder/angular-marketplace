@@ -21,8 +21,11 @@ export interface AuthOptions {
   readonly lasts: number;
   /** Whether nobody took it away again. */
   readonly isWorking: (agent: string) => Promise<boolean>;
-  /** Asks a program for its name where it says it is at home. */
-  readonly fetchClient: Parameters<
+  /**
+   * Asks a program for its name where it says it is at home. Without it, every
+   * program introduces itself.
+   */
+  readonly fetchClient?: Parameters<
     typeof cimd
   >[0]['fetchClientMetadataResource'];
 }
@@ -91,10 +94,14 @@ export function makeAuth({
           });
         },
       }),
-      cimd({
-        fetchClientMetadataResource: fetchClient,
-        metadataProfile: 'mcp-2026-07-28',
-      }),
+      ...(fetchClient
+        ? [
+            cimd({
+              fetchClientMetadataResource: fetchClient,
+              metadataProfile: 'mcp-2026-07-28',
+            }),
+          ]
+        : []),
     ],
   });
 

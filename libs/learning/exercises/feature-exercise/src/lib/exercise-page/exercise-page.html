@@ -1,0 +1,133 @@
+<core-page-layout page="learning/exercises/exercise">
+  <ng-template coreSlot="main">
+    @if (exercise.hasValue()) {
+      @let it = exercise.value();
+      <article>
+        <a coreMarketLink="learning/exercises">{{ 'All exercises' | text }}</a>
+        <header>
+          <h1>
+            @if (it.emoji) {
+              <span aria-hidden="true">{{ it.emoji }}</span>
+            }
+            {{ it.title }}
+          </h1>
+          <p>{{ 'For {day}' | text: { day: it.day | date } }}</p>
+        </header>
+        <div class="buttons">
+          <a dsButton [coreMarketLink]="playPath(it)">{{
+            'Open it to play' | text
+          }}</a>
+          <ds-copy-button
+            [text]="it.page"
+            [label]="'Copy the link' | text"
+            [copiedLabel]="'Copied' | text"
+            [failedLabel]="'Copy it by hand' | text"
+          />
+        </div>
+        <p class="note">
+          {{
+            'Whoever has the link can play, without an account. Open it on the device of your child.'
+              | text
+          }}
+        </p>
+
+        <section>
+          <h2>{{ 'How it went' | text }}</h2>
+          @if (it.results.length) {
+            <ul>
+              @for (result of it.results; track result.at) {
+                <li>
+                  {{
+                    '{solved} of {all} solved'
+                      | text
+                        : { solved: solvedIn(result), all: result.tasks.length }
+                  }}
+                  · {{ result.at | ago }}
+                </li>
+              }
+            </ul>
+            <p class="note">
+              {{
+                'Your agent sees this too. Ask it for tomorrow’s, and it takes up what was hard.'
+                  | text
+              }}
+            </p>
+          } @else {
+            <p class="note">{{ 'Not played yet' | text }}</p>
+          }
+        </section>
+
+        <section>
+          <h2>{{ 'Tasks' | text }}</h2>
+          <ol>
+            @for (task of it.tasks; track $index) {
+              <li [attr.lang]="it.language">
+                <strong>{{ task.question }}</strong>
+                @for (line of solutionOf(task); track line) {
+                  <span>{{ line }}</span>
+                }
+                @if (it.results[0]?.tasks?.[$index]; as last) {
+                  <span class="note">
+                    @if (!last.isSolved) {
+                      {{ 'Needed to see the answer' | text }}
+                    } @else if (last.mistakes) {
+                      {{
+                        'Solved, mistakes before: {count}'
+                          | text: { count: last.mistakes }
+                      }}
+                    } @else {
+                      {{ 'Solved at once' | text }}
+                    }
+                  </span>
+                }
+              </li>
+            }
+          </ol>
+        </section>
+
+        <section>
+          @if (isSure()) {
+            <p>
+              {{ 'Its results go too, and the link stops working.' | text }}
+            </p>
+            <div class="buttons">
+              <button
+                dsButton
+                variant="danger"
+                type="button"
+                [loading]="removing.isBusy()"
+                (click)="remove()"
+              >
+                {{ 'Remove it for good' | text }}
+              </button>
+              <button
+                dsButton
+                variant="secondary"
+                type="button"
+                (click)="isSure.set(false)"
+              >
+                {{ 'Keep it' | text }}
+              </button>
+            </div>
+          } @else {
+            <button
+              dsButton
+              variant="secondary"
+              type="button"
+              (click)="isSure.set(true)"
+            >
+              {{ 'Remove the exercise' | text }}
+            </button>
+          }
+          @if (removing.problem(); as problem) {
+            <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+          }
+        </section>
+      </article>
+    } @else if (exercise.error(); as error) {
+      <core-load-failure [error]="error" (retry)="exercise.reload()" />
+    } @else {
+      <ds-skeleton shape="block" height="420px" />
+    }
+  </ng-template>
+</core-page-layout>

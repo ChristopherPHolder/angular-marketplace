@@ -6,6 +6,7 @@ import {
   startConnecting,
 } from '@marketplace/server/http/testing';
 import { LiveHub } from '@marketplace/server/live';
+import { MediaStore } from '@marketplace/server/media';
 import { Name, createSignInServer } from '@marketplace/server/testing';
 // Where somebody sees who works for them, and ends it.
 import { sessionRoutes } from '@marketplace/server/sign-in';
@@ -18,7 +19,7 @@ const CONNECTIONS = '/api/connections';
 const createTestServer = (sessions?: SessionLimits) =>
   createSignInServer(
     Layer.mergeAll(agentRoutes, sessionRoutes).pipe(
-      Layer.provide(LiveHub.layer),
+      Layer.provide([LiveHub.layer, MediaStore.layer()]),
     ),
     undefined,
     sessions,

@@ -901,7 +901,7 @@
     {
       "name": "services",
       "purpose": "Finance, insure, inspect and move it",
-      "group": "everyone",
+      "group": "anyone",
       "access": "anyone",
       "domains": [
         {
@@ -973,7 +973,7 @@
       "name": "account",
       "purpose": "Who you are and what you prefer",
       "note": "`access` is the sign-in page. The signed-in user is held by `core/session`, so that every area can read it.",
-      "group": "everyone",
+      "group": "anyone",
       "access": "signed-in",
       "domains": [
         {
@@ -1069,7 +1069,7 @@
       "name": "communication",
       "purpose": "Talk to people and get help",
       "note": "`inbox` is the page that lists past notifications. Delivering them is the job of `core/notifications`.",
-      "group": "everyone",
+      "group": "anyone",
       "access": "signed-in",
       "domains": [
         {
@@ -1144,7 +1144,7 @@
     {
       "name": "community",
       "purpose": "Meet others with the same interest",
-      "group": "everyone",
+      "group": "anyone",
       "access": "anyone",
       "domains": [
         {
@@ -1193,7 +1193,7 @@
     {
       "name": "blocks",
       "purpose": "Fill any page with ready-made sections",
-      "group": "everyone",
+      "group": "anyone",
       "access": "anyone",
       "domains": [
         {
@@ -1378,7 +1378,7 @@
     {
       "name": "product",
       "purpose": "Show, check and choose what a kind of product needs",
-      "group": "everyone",
+      "group": "anyone",
       "access": "anyone",
       "split": true,
       "domains": [
@@ -2844,7 +2844,7 @@
     {
       "name": "company-site",
       "purpose": "Tell the world who the company is",
-      "group": "everyone",
+      "group": "anyone",
       "access": "anyone",
       "domains": [
         {
@@ -3150,7 +3150,7 @@
     {
       "name": "learning",
       "purpose": "Teach sellers, staff and customers",
-      "group": "everyone",
+      "group": "anyone",
       "access": "signed-in",
       "domains": [
         {
@@ -3176,10 +3176,11 @@
         },
         {
           "name": "exercises",
-          "purpose": "Trying what you just learned.",
-          "pages": ["exercise", "exercise result"],
-          "widgets": ["question of the day"],
-          "uses": ["lessons"]
+          "purpose": "Questions and small games for a child, for one day.",
+          "pages": ["exercises", "exercise", "play"],
+          "widgets": [],
+          "uses": [],
+          "access": "anyone"
         },
         {
           "name": "exams",
@@ -3312,7 +3313,7 @@
     {
       "name": "live",
       "purpose": "Sell and entertain in live shows",
-      "group": "everyone",
+      "group": "anyone",
       "access": "anyone",
       "domains": [
         {
@@ -8043,7 +8044,7 @@
     {
       "name": "rentals",
       "purpose": "Rent things out by the day and get them back",
-      "group": "everyone",
+      "group": "anyone",
       "access": "signed-in",
       "domains": [
         {
@@ -9363,7 +9364,7 @@
     {
       "name": "field-service",
       "purpose": "Send someone to install, fix or set up",
-      "group": "everyone",
+      "group": "anyone",
       "access": "signed-in",
       "domains": [
         {

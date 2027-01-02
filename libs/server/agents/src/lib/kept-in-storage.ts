@@ -43,7 +43,11 @@ export const keptIn = (storage: Storage) => {
     adapter: () => ({
       create: async ({ model, data }) => {
         forgetOld(storage, model);
-        rowsOf(model).set(`${data['id']}`, data);
+        const id = `${data['id']}`;
+        // What a program signed counts once, and its id says that it did.
+        if (rowsOf(model).get(id))
+          throw new Error(`${model} has ${id} already`);
+        rowsOf(model).set(id, data);
         return data;
       },
       findOne: async <T>({ model, where }: Asked) =>

@@ -31,11 +31,9 @@ export class OpenPlace {
   readonly address = computed(() => this.segments().join('/'));
   readonly path = computed(() => this.segments().slice(0, 2).join('/'));
   /** Somebody finishes something there, so what is around it steps back. */
-  readonly isCalm = computed(() => {
-    let route = this.route().root;
-    while (route.firstChild) route = route.firstChild;
-    return route.data['isCalm'] === true;
-  });
+  readonly isCalm = computed(() => this.says('isCalm'));
+  /** Somebody got a link to just this page, and may be a child. */
+  readonly isAlone = computed(() => this.says('isAlone'));
   /** What the domain itself has. Its routes know that, so there is no list to keep. */
   readonly pages = computed((): readonly OpenPage[] => {
     let route: ActivatedRouteSnapshot | null = this.route().root;
@@ -57,4 +55,10 @@ export class OpenPlace {
     }
     return pages;
   });
+
+  private says(what: string): boolean {
+    let route = this.route().root;
+    while (route.firstChild) route = route.firstChild;
+    return route.data[what] === true;
+  }
 }

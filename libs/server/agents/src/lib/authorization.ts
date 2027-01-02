@@ -4,7 +4,8 @@ import { HttpServerRequest } from 'effect/http';
 import { StaysUp, Unavailable } from '@marketplace/server/http';
 import { Sessions } from '@marketplace/server/session';
 import { KeptData } from '@marketplace/server/storage';
-import type { AuthOptions, OurAuth } from './our-auth';
+import { throughNode } from './from-outside';
+import type { OurAuth } from './our-auth';
 
 /** Long enough to get something done, short enough to be forgotten safely. */
 export const LETS_IN_FOR = Duration.days(7);
@@ -61,7 +62,9 @@ export class Authorization extends Context.Service<
           secret: secret(),
           lasts: Duration.toSeconds(LETS_IN_FOR),
           isWorking,
-          fetchClient: staysUp ? await throughNode() : throughTheEdge,
+          // ChatGPT shows its document to no Worker. Where programs can't all
+          // say who they are this way, they introduce themselves.
+          fetchClient: staysUp ? await throughNode() : undefined,
         });
       };
 
@@ -90,13 +93,3 @@ export class Authorization extends Context.Service<
     }),
   );
 }
-
-type FetchClient = AuthOptions['fetchClient'];
-
-/** It looks up the address itself, so a name can't lead into our own network. */
-const throughNode = async (): Promise<FetchClient> =>
-  (await import('@better-auth/cimd/node')).fetchClientMetadataResource;
-
-/** A Worker has no network of its own that a name could lead into. */
-const throughTheEdge: FetchClient = (input, init) =>
-  fetch(input, { ...init, redirect: 'manual' });

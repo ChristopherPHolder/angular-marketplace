@@ -55,4 +55,16 @@ describe(Snapshot, () => {
 
     expect(attempt.changes).toEqual([{ name: 'boats', key: 'a', value: '2' }]);
   });
+
+  it('needs to read nothing for what is only written', () => {
+    const attempt = new Snapshot().attempt();
+    attempt.records('files/new').set('0', 'abc');
+
+    expect(attempt.missed).toEqual([]);
+    expect(attempt.changes).toHaveLength(1);
+
+    // Whoever looks at it afterwards needs the rest too.
+    attempt.records('files/new').entries();
+    expect(attempt.missed).toEqual(['files/new']);
+  });
 });

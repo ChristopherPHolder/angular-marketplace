@@ -54,7 +54,10 @@ export class MarketFrame {
    */
   protected readonly question = resource({
     params: () =>
-      (this.modules.isOn('account/privacy') && this.consent.isOpen()) ||
+      (this.modules.isOn('account/privacy') &&
+        this.consent.isOpen() &&
+        // Whoever isn't asked has said no.
+        !this.place.isAlone()) ||
       undefined,
     loader: async () => {
       const widget = 'account/privacy/consent-banner';

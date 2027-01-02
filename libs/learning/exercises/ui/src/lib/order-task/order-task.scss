@@ -1,0 +1,50 @@
+@use '../pieces';
+
+:host {
+  display: grid;
+  gap: calc(var(--space) * 5);
+}
+
+ol,
+.rest {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ol {
+  min-block-size: 3.5rem;
+  padding: calc(var(--space) * 3);
+  border: 2px dashed var(--color-border);
+  border-radius: max(var(--radius), 12px);
+}
+
+.empty {
+  align-self: center;
+  color: var(--color-text-muted);
+}
+
+button {
+  @include pieces.piece;
+
+  inline-size: 100%;
+  text-align: start;
+}
+
+:host(.letters) {
+  ol,
+  .rest {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  button {
+    inline-size: 3.5rem;
+    padding: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+  }
+}

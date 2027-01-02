@@ -4,5 +4,8 @@
   "sourceRoot": "libs/learning",
   "prefix": "learning",
   "projectType": "library",
-  "tags": ["layer:area", "type:domain", "scope:learning"]
+  "tags": ["layer:area", "type:domain", "scope:learning"],
+  "targets": {
+    "test": {}
+  }
 }

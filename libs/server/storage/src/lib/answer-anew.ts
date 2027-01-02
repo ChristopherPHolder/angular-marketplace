@@ -1,3 +1,4 @@
+import { OF_ONE } from './kept-data';
 import type { RecordsDatabase, Wanted } from './records-database';
 import { Attempt, Snapshot } from './snapshot';
 
@@ -71,7 +72,10 @@ export function answerAnew({ database, about, wanted, answer }: AnswerAnew) {
       if (attempts === MOST_ATTEMPTS) {
         throw new Error(`Still not read: ${attempt.missed.join(', ')}`);
       }
-      learn(subject, attempt.missed);
+      learn(
+        subject,
+        attempt.missed.filter((name) => !name.startsWith(OF_ONE)),
+      );
       next = { names: attempt.missed };
     }
   };

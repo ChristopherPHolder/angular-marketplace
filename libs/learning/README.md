@@ -11,7 +11,12 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `exams/data-access`: Teach sellers, staff and customers (exams). Loads, keeps and changes it.
 - `exams/feature-shell`: Teach sellers, staff and customers (exams). The routes.
 - `exercises/data-access`: Teach sellers, staff and customers (exercises). Loads, keeps and changes it.
+- `exercises/feature-exercise`: Teach sellers, staff and customers (exercises). The "exercise" page.
+- `exercises/feature-exercises`: Teach sellers, staff and customers (exercises). The "exercises" page.
+- `exercises/feature-play`: Teach sellers, staff and customers (exercises). The "play" page.
 - `exercises/feature-shell`: Teach sellers, staff and customers (exercises). The routes.
+- `exercises/ui`: Teach sellers, staff and customers (exercises). How it looks.
+- `exercises/util`: Teach sellers, staff and customers (exercises). Types and plain functions.
 - `groups/data-access`: Teach sellers, staff and customers (groups). Loads, keeps and changes it.
 - `groups/feature-shell`: Teach sellers, staff and customers (groups). The routes.
 - `home/data-access`: Teach sellers, staff and customers (home). Loads, keeps and changes it.

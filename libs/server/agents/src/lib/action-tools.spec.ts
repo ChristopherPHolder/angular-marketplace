@@ -3,6 +3,7 @@ import { Layer } from 'effect';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { entityRoutes } from '@marketplace/server/entities';
 import { LiveHub } from '@marketplace/server/live';
+import { MediaStore } from '@marketplace/server/media';
 import { DescribedEndpoints } from '@marketplace/server/http';
 import { letIn } from '@marketplace/server/http/testing';
 import { settingsRoutes } from '@marketplace/server/settings';
@@ -24,7 +25,7 @@ async function agentOf(name: Name) {
   const server = await createMarketServer(
     Layer.mergeAll(agentRoutes, entityRoutes, settingsRoutes).pipe(
       Layer.provide(Layer.sync(DescribedEndpoints, () => [])),
-      Layer.provide(LiveHub.layer),
+      Layer.provide([LiveHub.layer, MediaStore.layer()]),
     ),
     { items: { listing: [shoe] } },
   );

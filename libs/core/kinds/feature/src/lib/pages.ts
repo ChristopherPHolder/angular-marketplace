@@ -158,6 +158,11 @@ export interface OwnPage extends AnyPage {
   readonly needsId?: boolean;
   /** Somebody finishes something here, such as paying: nothing around it leads away. */
   readonly isCalm?: boolean;
+  /**
+   * For whoever got a link to just this page, such as a child: without the
+   * header, and nobody is asked what a visit may be used for.
+   */
+  readonly isAlone?: boolean;
   readonly load: () => Promise<Type<unknown>>;
   /**
    * Asks for what the page needs first, once somebody points at a link to it.

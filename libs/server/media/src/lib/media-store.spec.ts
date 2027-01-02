@@ -51,6 +51,19 @@ describe(MediaStore, () => {
     }).pipe(withStore()),
   );
 
+  it.effect('gives a large file back as it came', () =>
+    Effect.gen(function* () {
+      const store = yield* MediaStore;
+      const file = png(3_000_001);
+      file.fill('abcdefg', 100);
+
+      const { src } = yield* store.add(file);
+
+      const found = yield* store.find(src.split('/').at(-1) ?? '');
+      expect(found?.file.equals(file)).toBe(true);
+    }).pipe(withStore()),
+  );
+
   it.effect('forgets a ticket after ten minutes', () =>
     Effect.gen(function* () {
       const store = yield* MediaStore;

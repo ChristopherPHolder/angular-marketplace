@@ -1,0 +1,50 @@
+article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--space) * 6);
+  max-inline-size: 48rem;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: var(--text-section);
+}
+
+section {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 3);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 3);
+}
+
+.note,
+header p {
+  color: var(--color-text-muted);
+}
+
+ul,
+ol {
+  display: grid;
+  gap: calc(var(--space) * 4);
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
+ol li > * {
+  display: block;
+  overflow-wrap: anywhere;
+}

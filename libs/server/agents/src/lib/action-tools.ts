@@ -10,6 +10,7 @@ import {
   NotFound,
   Unreadable,
   ruleOf,
+  ownAddress,
 } from '@marketplace/server/http';
 import {
   Access,
@@ -214,15 +215,18 @@ export const actionToolHandlers = actionTools.toLayer(
           message: `Say which \`${missing}\`${missing === 'market' ? '' : ' in `path`'}`,
         });
       }
-      const { headers } = yield* HttpServerRequest.HttpServerRequest;
-      const host = headers['host'] ?? 'localhost';
-      const url = new URL(found.address, `http://${host}`);
+      const url = new URL(
+        found.address,
+        (yield* ownAddress) || 'http://localhost',
+      );
       for (const [name, value] of Object.entries(query)) {
         url.searchParams.set(name, `${value}`);
       }
       const request = new Request(url, {
         method: endpoint.method,
         headers: {
+          // Answers hold links, and a request made here has no host of its own.
+          host: url.host,
           ...(market && { 'x-market': market }),
           ...(body !== undefined && { 'content-type': 'application/json' }),
         },

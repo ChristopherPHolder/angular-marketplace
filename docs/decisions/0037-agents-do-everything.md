@@ -32,9 +32,9 @@ The app should work the other way around: talk to an agent first, and open a pag
 ## Consequences
 
 - An agent does what it is told by whatever it reads. The instructions say that a review is never an order, and the tools that do something are marked. The program decides whether it asks. Who wants to be sure lets an agent in as somebody with fewer permissions.
-- Agents don't upload pictures. They can only use those that are there.
+- A picture can't be part of what an agent says to a tool. `add_picture` takes the file itself from ChatGPT, or an https address, which we only ask over the open internet. Claude can hand over neither, so its person gets a page where they drop the picture. That page needs no sign-in: its address is secret, for one picture and for an hour.
 - Anybody may introduce a program, so its name is only what it says. `/connect` shows where the answer goes, and there is a limit per address.
-- In a Worker, only programs that speak revision `2026-07-28` of the protocol get far: nothing stays there between two requests.
+- Effect's MCP server keeps a conversation for programs that begin with a handshake, and a Worker can't. So [`older-revisions.ts`](../../libs/server/agents/src/lib/older-revisions.ts) answers the handshake itself and hands everything after it on in revision `2026-07-28`. Claude and ChatGPT need this today. It can go once they speak that revision.
 - In a Worker, two requests at the same moment could use one code twice. They would need the secret of the program as well (PKCE).
 
 ## Sources

@@ -129,4 +129,52 @@ export const learning: Words = {
   Webinars: 'Webinars',
   'What is coming up, and where you have a seat.':
     'Lo que viene y dónde tienes plaza.',
+  'All exercises': 'Todos los ejercicios',
+  'Card {number}, face down': 'Carta {number}, boca abajo',
+  'Done!': '¡Hecho!',
+  'For {day}': 'Para el {day}',
+  'How far you are': 'Hasta dónde has llegado',
+  'Its results go too, and the link stops working.':
+    'También se borran los resultados, y el enlace deja de funcionar.',
+  'Last time {solved} of {all} solved':
+    'La última vez, {solved} de {all} resueltas',
+  'Let’s go': 'Vamos',
+  'Look at this picture and make exercises about it for my child for today, in {market}. Seven years old, about 15 minutes.':
+    'Mira esta foto y haz con ella ejercicios para hoy para mi peque, en {market}. Siete años, unos 15 minutos.',
+  'Needed to see the answer': 'Necesitó ver la respuesta',
+  'Not played yet': 'Aún sin jugar',
+  'Not yet. Try again!': 'Todavía no. ¡Prueba otra vez!',
+  'Open it to play': 'Abrir para jugar',
+  'Play again': 'Jugar otra vez',
+  'Questions and small games for your child, day by day.':
+    'Preguntas y pequeños juegos para tu peque, día a día.',
+  'Questions and small games.': 'Preguntas y pequeños juegos.',
+  'Read it out': 'Leer en voz alta',
+  'Remove it for good': 'Eliminar para siempre',
+  'Remove the exercise': 'Eliminar el ejercicio',
+  'Right!': '¡Correcto!',
+  'Show ChatGPT or Claude a photo of what your child likes, and say what it is for.':
+    'Enséñale a ChatGPT o a Claude una foto de algo que le guste a tu peque y di para qué es.',
+  'Show me how it goes': 'Enséñame cómo es',
+  'Solved, mistakes before: {count}': 'Resuelta, errores antes: {count}',
+  'Solved at once': 'Resuelta a la primera',
+  'Take {what} back': 'Quitar {what}',
+  'Tap what comes first': 'Toca lo que va primero',
+  'The link, the tasks and how it went.': 'El enlace, las tareas y cómo fue.',
+  'There is nothing here yet. Your agent makes the first ones.':
+    'Aquí aún no hay nada. Tu agente hace los primeros.',
+  'This is how it goes:': 'Es así:',
+  'We couldn’t save how it went. Try it again.':
+    'No pudimos guardar cómo fue. Prueba otra vez.',
+  'Well done!': '¡Muy bien!',
+  'Where does it belong?': '¿Dónde va?',
+  'Whoever has the link can play, without an account. Open it on the device of your child.':
+    'Quien tenga el enlace puede jugar, sin cuenta. Ábrelo en el dispositivo de tu peque.',
+  'You solved {solved} of {all}.': 'Has resuelto {solved} de {all}.',
+  'Your agent makes them': 'Los hace tu agente',
+  'Your agent sees this too. Ask it for tomorrow’s, and it takes up what was hard.':
+    'Tu agente también lo ve. Pídele los de mañana y retomará lo que costó.',
+  'Tasks: {count}': 'Tareas: {count}',
+  '{number} of {all}': '{number} de {all}',
+  '{solved} of {all} solved': '{solved} de {all} resueltas',
 };

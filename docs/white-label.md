@@ -76,6 +76,11 @@ claude mcp add --transport http marketplace https://marketplace.example/api/mcp
 
 In Claude Code, `/mcp` then opens our page `/connect`. Sign in, say yes, and tell the agent what you want: _Set up a market for old wooden boats with me._
 
+The apps of Claude and ChatGPT need an address on the internet, over https:
+
+- **Claude**: open the connectors directory, choose _Add_ and _Add custom connector_, and enter the address. It is then on your phone too.
+- **ChatGPT**: open [ChatGPT Plugins](https://chatgpt.com/plugins), choose the plus and _Add custom MCP server_, and enter the address. Your workspace may have to allow it.
+
 | Tool                           | What it does                                                                     |
 | ------------------------------ | -------------------------------------------------------------------------------- |
 | `list_markets`, `list_presets` | What there is, and what a new market can look like                               |
@@ -88,8 +93,11 @@ In Claude Code, `/mcp` then opens our page `/connect`. Sign in, say yes, and tel
 | `describe_action`              | What one of them takes                                                           |
 | `read_action`                  | Runs one that only reads                                                         |
 | `run_action`                   | Runs one that changes something, at once and for real                            |
+| `add_picture`                  | Brings a photo here, from the chat, the web or a page where you drop it          |
 
 Every answer about a market has the `page` where you see the draft. Keep it open: it follows what the agent does. The agent has your permissions and nothing more, for seven days. End it under _Account → Where you are signed in_. [Decision 37](decisions/0037-agents-do-everything.md) says why it works like this.
+
+**Exercises for a child.** In a market with the module `learning/exercises`, such as the demo market Learnwright, show your agent a photo and say: "Make exercises about this for my child for today, in Learnwright. Seven years old, about 15 minutes." It answers with a link that plays them on any device, without an account. Under _Exercises_ you see all tasks with their answers, and how it went. The agent sees that too, so ask it for tomorrow's. [Decision 38](decisions/0038-exercises-from-an-agent.md) says what is kept.
 
 **An agent in your browser** needs no address. In a browser with [WebMCP](https://webmachinelearning.github.io/webmcp/), every page offers it the same tools as soon as you are signed in, and `open_page`. The browser asks you before one of them does something for real. In the studio it has four more: `read_market`, `try_changes`, `save_changes` and `show_step`. With them it tries a change in your window only, so you see it in the preview and can take it back. WebMCP is a draft: Chrome has it in an origin trial, or behind `chrome://flags/#enable-webmcp-testing`.
 

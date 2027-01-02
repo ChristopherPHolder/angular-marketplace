@@ -7,6 +7,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - `areas/automation`: Let routine work happen by itself. What only the server may know or decide.
 - `areas/content`: Create, translate and publish what people read and see. What only the server may know or decide.
 - `areas/insights`: Understand how visible you are and what sells. What only the server may know or decide.
+- `areas/learning`: Teach sellers, staff and customers. What only the server may know or decide.
 - `areas/listing`: Decide whether this is the one. What only the server may know or decide.
 - `areas/operations`: Keep the markets safe and running. What only the server may know or decide.
 - `areas/orders`: Everything after paying. What only the server may know or decide.

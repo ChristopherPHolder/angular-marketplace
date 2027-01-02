@@ -98,6 +98,8 @@ export const ICON_PATHS = {
   download: 'M12 4v12M7 11l5 5 5-5M4 16v4h16v-4',
   play: 'M7 4.5v15l12-7.5L7 4.5Z',
   pause: 'M8 5v14M16 5v14',
+  sound:
+    'M4 9.5v5h3.5L12 19V5L7.5 9.5H4ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11',
   'zoom-in':
     'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.2 15.2 20 20M8 10.5h5M10.5 8v5',
   'zoom-out':
