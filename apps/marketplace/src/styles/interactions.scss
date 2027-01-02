@@ -107,14 +107,16 @@ header:has([data-header='hidden'][data-header]) {
 }
 
 /*
- * One page into the next. The old one leaves fast, so that people never read two
- * at once, and a part that both have moves and grows. The types are the market's
+ * One page into the next. The old one has left before the new one comes, or people
+ * would see the words of both on top of each other. A part that both have moves and
+ * grows meanwhile. The types are the market's
  * choice, and `back`: everything then goes the other way.
  */
 :root {
   --page-turn: 1;
   --page-x: 0rem;
-  --page-y: 1.25rem;
+  --page-y: 0.75rem;
+  --page-gone: calc(var(--motion) * 0.5);
 }
 
 /* On their own: a browser that doesn't know types drops the rule it is in. */
@@ -130,8 +132,7 @@ header:has([data-header='hidden'][data-header]) {
 @keyframes page-leaves {
   to {
     opacity: 0;
-    translate: calc(var(--page-x) * var(--page-turn) * -1)
-      calc(var(--page-y) * var(--page-turn) * -1);
+    translate: calc(var(--page-x) * var(--page-turn) * -1);
   }
 }
 
@@ -156,11 +157,12 @@ header:has([data-header='hidden'][data-header]) {
 }
 
 ::view-transition-old(root) {
-  animation: page-leaves calc(var(--motion) * 0.6) ease-in both;
+  animation: page-leaves var(--page-gone) ease-in both;
 }
 
 ::view-transition-new(root) {
-  animation: page-comes calc(var(--motion) * 1.4) var(--ease-out) both;
+  animation: page-comes calc(var(--motion) * 1.1) var(--page-gone)
+    var(--ease-out) both;
 }
 
 /* Two pictures of the same thing in frames of another form: neither is stretched. */

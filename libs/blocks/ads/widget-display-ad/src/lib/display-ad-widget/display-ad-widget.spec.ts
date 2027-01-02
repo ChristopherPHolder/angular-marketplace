@@ -8,6 +8,14 @@ import { campaignMother } from '@marketplace/entities/campaign/testing';
 import { listingMother } from '@marketplace/entities/listing/testing';
 import { DisplayAdWidget } from '../display-ad-widget/display-ad-widget';
 
+const BOOKED = {
+  advertiser: 'Old Marina',
+  title: 'A berth for the winter',
+  text: '',
+  picture: '',
+  address: 'https://marina.invalid/winter',
+};
+
 describe(DisplayAdWidget, () => {
   it('says that it is an ad, and whose', async () => {
     mountDisplayAd();
@@ -33,6 +41,40 @@ describe(DisplayAdWidget, () => {
     expect(
       await screen.findByText(campaignMother.list(2)[1].name),
     ).toBeInstanceOf(HTMLElement);
+  });
+
+  it('offers a space that nobody has booked', async () => {
+    mountDisplayAd({
+      options: { placement: 'listing-page', offerTitle: 'Your brand here' },
+    });
+
+    expect(
+      (
+        await screen.findByRole('link', { name: 'Your brand here' })
+      ).getAttribute('href'),
+    ).toMatch(/company-site\/contact$/);
+  });
+
+  it('shows what the market sold itself before any campaign', async () => {
+    mountDisplayAd({ options: { booked: [BOOKED] } });
+
+    expect(
+      (
+        await screen.findByRole('link', { name: 'A berth for the winter' })
+      ).getAttribute('href'),
+    ).toBe('https://marina.invalid/winter');
+    expect(screen.queryByText(campaignMother.list(1)[0].name)).toBeNull();
+  });
+
+  it('leads nowhere but to a safe address', async () => {
+    mountDisplayAd({
+      options: { booked: [{ ...BOOKED, address: 'javascript:alert(1)' }] },
+    });
+
+    expect(
+      await screen.findByText(campaignMother.list(1)[0].name),
+    ).toBeInstanceOf(HTMLElement);
+    expect(screen.queryByText(BOOKED.title)).toBeNull();
   });
 
   function mountDisplayAd(placed: Partial<PlacedWidget> = {}) {

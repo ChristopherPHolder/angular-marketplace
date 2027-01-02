@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Actions } from '@marketplace/core/actions/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
-import { PageLayout, Slot } from '@marketplace/core/layout/ui';
+import { PageHeading, PageLayout, Slot } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Modules } from '@marketplace/core/modules/util';
 import { MarketLink } from '@marketplace/core/navigation/ui';
@@ -26,6 +26,7 @@ import { greetingAt } from '@marketplace/selling/overview/util';
     Link,
     LoadingState,
     MarketLink,
+    PageHeading,
     PageLayout,
     Slot,
     TaskBoard,

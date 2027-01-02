@@ -1,7 +1,7 @@
 :host {
   display: block;
   inline-size: min(100%, 26rem);
-  margin-inline: auto;
+  margin: calc(var(--space) * 8) auto;
 }
 h2 {
   margin: 0;

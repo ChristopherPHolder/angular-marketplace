@@ -33,7 +33,7 @@ describe(GuideArticleWidget, () => {
     ).toBeInstanceOf(HTMLElement);
     expect(screen.getByText('Slowly.')).toBeInstanceOf(HTMLElement);
     expect(screen.getByText('It is very long.')).toBeInstanceOf(HTMLElement);
-    expect(screen.getByText('Ada Field')).toBeInstanceOf(HTMLElement);
+    expect(screen.getAllByText('Ada Field')).not.toEqual([]);
   });
 
   it('starts with the text itself where a market wants that', async () => {

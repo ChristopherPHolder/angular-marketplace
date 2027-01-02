@@ -47,6 +47,13 @@ export default Alchemy.Stack(
         flags: [...worker.compatibilityFlags],
       },
       assets: { directory: `${built}/assets`, ...worker.assets },
+      // Cloudflare keeps what `Kept` answers, and asks it only for the rest. What
+      // stands in front of it looks at every request. See `src/worker.ts`.
+      cache: { enabled: true },
+      entrypoints: {
+        default: { cache: { enabled: false } },
+        Kept: { cache: { enabled: true } },
+      },
       env: { ...settings, DATA: database },
       observability: worker.observability,
       // A page takes up to 2.5 seconds. Cloudflare would let it run for 30, and bill it.

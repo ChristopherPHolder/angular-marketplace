@@ -139,9 +139,17 @@ export class SearchBarWidget {
     this.isOpen.set(false);
     this.recent.remember(text);
     const { market } = this.market.configuration();
+    const before = this.options.keepsFilters
+      ? fromSearchParams(this.params())
+      : EMPTY_QUERY;
     void this.router.navigate([marketUrl(market, 'search/results/results')], {
       queryParams: {
-        ...toSearchParams({ ...EMPTY_QUERY, text, filters }),
+        ...toSearchParams({
+          ...before,
+          text,
+          filters: { ...before.filters, ...filters },
+          page: 1,
+        }),
         ...days,
       },
     });

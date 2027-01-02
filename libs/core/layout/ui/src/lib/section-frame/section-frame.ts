@@ -26,6 +26,7 @@ const PICTURE = /^\/(?!\/)[\w./-]+$/;
     '[attr.data-heading]': "look().heading ?? 'above'",
     '[attr.data-space]': 'look().space',
     '[attr.data-edge]': 'look().edge',
+    '[attr.data-under-the-header]': "look().at === 'top' ? '' : null",
   },
 })
 export class SectionFrame {

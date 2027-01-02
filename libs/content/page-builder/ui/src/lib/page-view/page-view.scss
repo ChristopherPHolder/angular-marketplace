@@ -5,27 +5,10 @@
   container-type: inline-size;
 }
 
-header {
-  display: grid;
-  gap: calc(var(--space) * 4);
-}
+core-page-heading {
+  --page-heading: clamp(1.75rem, 6cqi, 3.25rem);
 
-h1,
-header p {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-h1 {
-  font: 700 clamp(1.75rem, 6cqi, 3.25rem) / 1.15 var(--font-heading);
-  text-wrap: balance;
-}
-
-header p {
-  max-inline-size: 60ch;
-  color: var(--color-text-muted);
-  font-size: 1.125rem;
-  line-height: 1.6;
+  margin-block: 0;
 }
 
 core-media-image {

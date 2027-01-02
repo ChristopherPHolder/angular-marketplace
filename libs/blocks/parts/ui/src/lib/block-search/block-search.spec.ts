@@ -69,6 +69,21 @@ describe(BlockSearch, () => {
       .toMatchObject({ queryParams: { 'f.make': 'Comet %7C Sons' } });
   });
 
+  it('searches for words and answers together', async () => {
+    mountSearch({ asks: ['make'], withWords: true });
+    const user = userEvent.setup();
+
+    await user.selectOptions(
+      await screen.findByRole('combobox', { name: 'Make' }),
+      'Orrin',
+    );
+    await user.type(screen.getByRole('searchbox'), 'red{enter}');
+
+    await expect
+      .poll(() => TestBed.inject(Router).url)
+      .toBe('/wheels/search/results?q=red&f.make=Orrin');
+  });
+
   it('offers the choices of every kind of listing once', async () => {
     mountSearch({ asks: ['state'] });
 
@@ -79,7 +94,10 @@ describe(BlockSearch, () => {
     ).toEqual(['Where', 'North', 'South', 'West']);
   });
 
-  function mountSearch({ asks = [] }: { readonly asks?: string[] } = {}) {
+  function mountSearch({
+    asks = [],
+    withWords = false,
+  }: { readonly asks?: string[]; readonly withWords?: boolean } = {}) {
     TestBed.configureTestingModule({
       providers: [
         provideMarket({ market: 'wheels', catalog: CATALOG }),
@@ -87,7 +105,10 @@ describe(BlockSearch, () => {
       ],
     });
     TestBed.createComponent(BlockSearch, {
-      bindings: [inputBinding('asks', () => asks)],
+      bindings: [
+        inputBinding('asks', () => asks),
+        inputBinding('withWords', () => withWords),
+      ],
     });
   }
 });

@@ -23,38 +23,49 @@ ds-breadcrumb {
   margin-inline-start: auto;
 }
 
-article,
-footer {
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-surface);
+article {
+  display: grid;
+  gap: clamp(1.5rem, 4cqi, 2.5rem);
+  min-inline-size: 0;
 }
 
-.words,
-footer {
-  padding: calc(var(--space) * 6) clamp(1rem, 4cqi, 2rem);
+header {
+  display: grid;
+  gap: calc(var(--space) * 4);
+}
+
+h1 {
+  margin: 0;
+  font: 700 clamp(2.25rem, 8cqi, 4.5rem) / 1 var(--font-heading);
+  letter-spacing: var(--heading-tracking, normal);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .facts {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: calc(var(--space) * 4);
   margin: 0;
   color: var(--color-text-muted);
 }
 
-time {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--space) * 2);
+ds-image {
+  overflow: clip;
+  border-radius: var(--radius-card, var(--radius));
 }
 
-h1 {
-  margin: calc(var(--space) * 4) 0 calc(var(--space) * 6);
-  font: 700 clamp(1.75rem, 5cqi, 2.375rem) / 1.15 var(--font-heading);
-  letter-spacing: var(--heading-tracking, normal);
-  overflow-wrap: anywhere;
+/* A line people can read, however wide the picture is. */
+entity-guide-story {
+  max-inline-size: 42rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+footer {
+  padding-block: calc(var(--space) * 5);
+  border-block: 1px solid var(--color-border);
 }
 
 .topics {

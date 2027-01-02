@@ -25,6 +25,8 @@
             {{ words.before }}<mark>{{ words.mark }}</mark
             >{{ words.after }}
           </h2>
+        } @else if (look().at === 'top') {
+          <h1 [id]="titleId">{{ title | text }}</h1>
         } @else {
           <h2 [id]="titleId">{{ title | text }}</h2>
         }

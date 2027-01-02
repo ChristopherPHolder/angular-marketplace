@@ -48,6 +48,7 @@ export const widget = (depth: number): Schema.Codec<WidgetPlacement> =>
     : Struct(placed);
 
 const look = Struct({
+  at: optionalKey(oneOf(['top'])),
   ground: optionalKey(
     oneOf(['soft', 'tinted', 'strong', 'main', 'picture', 'panel']),
   ),

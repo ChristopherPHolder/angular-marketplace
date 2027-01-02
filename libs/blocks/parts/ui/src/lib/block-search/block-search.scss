@@ -21,7 +21,15 @@ form:focus-within {
   outline: 2px solid var(--color-focus);
   outline-offset: -1px;
 }
-form > ds-icon {
+label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 3);
+  min-inline-size: 0;
+  cursor: text;
+}
+label ds-icon {
   flex: none;
   color: var(--color-text-muted);
 }
@@ -60,6 +68,27 @@ input::placeholder {
 @container (width < 36rem) {
   .asking > * {
     flex: 1 0 100%;
+  }
+}
+/* The words first, in a line of their own, and the button at the end of the questions. */
+.both label {
+  flex: 1 0 100%;
+  padding-inline: calc(var(--space) * 2);
+}
+@container (width < 36rem) {
+  .both.asking {
+    gap: calc(var(--space) * 2);
+  }
+  /* Two questions beside each other, so the whole of it fits above the thumb. */
+  .both.asking select {
+    flex: 1 1 calc(50% - var(--space) * 2);
+    font-size: 1rem;
+  }
+  .both.asking select:last-of-type {
+    flex: 1 1 0;
+  }
+  .both.asking button {
+    flex: 1 1 0;
   }
 }
 button {

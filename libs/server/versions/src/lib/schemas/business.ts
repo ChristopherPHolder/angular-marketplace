@@ -171,6 +171,8 @@ export const rendering = Struct({
   streaming: optionalKey(Schema.Boolean),
   cache: optionalKey(Schema.Boolean),
   ahead: optionalKey(Schema.Literals(['data', 'code', 'nothing'])),
+  // A week at most.
+  mayBeOld: optionalKey(numberBetween(1, 10_080)),
 });
 
 const level = Struct({

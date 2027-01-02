@@ -23,6 +23,7 @@ import { HEADER_AND_FOOTER_OPTIONS } from '../header-and-footer-options';
     '[attr.data-navigation]': 'options().navigation',
     '[attr.data-header-look]': 'options().header',
     '[attr.data-footer]': 'options().footer',
+    '[attr.data-headings]': 'options().headings',
   },
 })
 export class HeaderAndFooter {

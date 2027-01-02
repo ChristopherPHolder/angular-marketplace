@@ -25,6 +25,14 @@ describe(SectionFrame, () => {
     expect(document.querySelector('mark')?.textContent).toBe('with pleasure');
   });
 
+  it('names the whole page at the top of it', () => {
+    mountFrame({ at: 'top', title: 'Blog' });
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Blog' }),
+    ).toBeInstanceOf(HTMLElement);
+  });
+
   it('is no region without a title', () => {
     mountFrame({ ground: 'soft' });
 

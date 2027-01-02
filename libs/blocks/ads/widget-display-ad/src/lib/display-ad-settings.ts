@@ -24,4 +24,25 @@ export const displayAdSettings = widgetSettings(readDisplayAdOptions, [
     options: toOptions(['wide', 'box', 'tall']),
   },
   { name: 'label', label: 'Text of the button', type: 'text' },
+  {
+    name: 'booked',
+    label: 'Ads for somebody who sells nothing here',
+    type: 'rows',
+    columns: [
+      { name: 'advertiser', label: 'Advertiser', type: 'text', required: true },
+      { name: 'title', label: 'Title', type: 'text', required: true },
+      { name: 'text', label: 'Text', type: 'text' },
+      { name: 'picture', label: 'Picture', type: 'text' },
+      { name: 'address', label: 'Address', type: 'text', required: true },
+    ],
+  },
+  {
+    name: 'offerTitle',
+    label: 'While nobody advertises: the heading',
+    type: 'text',
+  },
+  { name: 'offerText', label: 'The text below it', type: 'text' },
+  { name: 'offerLabel', label: 'The button', type: 'text' },
+  { name: 'offerLink', label: 'Where the button leads', type: 'text' },
+  { name: 'offerPicture', label: 'The picture', type: 'text' },
 ]);

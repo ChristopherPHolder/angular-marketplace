@@ -162,6 +162,11 @@ core-section:has(core-widget-host > [hidden]):not(
     padding-block-end: var(--frame-bottom);
   }
 
+  /* A question of the market leaves the search free that a page begins with. */
+  .mkt-frame:has([data-search-below]) account-consent-banner-widget {
+    inset-block: calc(var(--frame-top, 0px) + var(--space) * 3) auto;
+  }
+
   .mkt-has-tabs:has([data-bottom-bar]) ~ mkt-market-tabs {
     display: none;
   }

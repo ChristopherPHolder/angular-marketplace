@@ -2,7 +2,7 @@
 import { angular } from './worker/angular';
 import { Effect, Layer, Logger, References } from 'effect';
 import { HttpServer } from 'effect/http';
-import { env } from 'cloudflare:workers';
+import { WorkerEntrypoint, env } from 'cloudflare:workers';
 import { WHOLE_PAGES } from '@marketplace/core/configuration/util';
 import { environment } from './server/environment';
 import { askOwn, marketplaceAnew } from './server/marketplace-anew';
@@ -10,6 +10,7 @@ import { chosenMarkets, optionsFor } from './server/marketplace-for';
 import type { PageContext } from './server/own-address';
 import { renderingAsAsked } from './server/rendering';
 import { d1Records } from './worker/d1-records';
+import { fromAnybody, keptFor, marketOfShared } from './worker/kept-answers';
 import { MARKETS_FOLDER, marketFiles } from './worker/market-files';
 
 /** The later one counts: the services of Effect come with a disk that is empty. */
@@ -34,7 +35,13 @@ const start = Effect.gen(function* () {
   // is gained by drawing it in parts. That only costs time, which is paid for.
   const told = settings.rendering ?? WHOLE_PAGES;
   const pages = renderingAsAsked(angular, told);
-  return marketplaceAnew({
+  /** How old an answer may be, where a market says so. */
+  const mayBeOld = new Map(
+    chosen.flatMap(({ configuration: { market, rendering } }) =>
+      rendering?.mayBeOld ? [[market, rendering.mayBeOld]] : [],
+    ),
+  );
+  const answer = marketplaceAnew({
     database,
     markets: chosen.map(({ configuration }) => configuration.market),
     optionsFor: (storage, ownAddress) => {
@@ -65,6 +72,7 @@ const start = Effect.gen(function* () {
       Layer.succeed(References.MinimumLogLevel, settings.logLevel),
     ),
   });
+  return { answer, mayBeOld };
 }).pipe(Effect.provide(services));
 
 /** Read once, with the first request: the settings, and which markets there are. No data. */
@@ -78,9 +86,32 @@ globalThis.fetch = (input, init) => {
   return askOwn(request) ?? toTheWorld(request);
 };
 
+/** Only asked for what Cloudflare hasn't kept: see `alchemy.run.ts`. */
+export class Kept extends WorkerEntrypoint {
+  async fetch(request: Request): Promise<Response> {
+    const { answer, mayBeOld } = await Effect.runPromise(started);
+    const minutes = mayBeOld.get(marketOfShared(request) ?? '') ?? 0;
+    return keptFor(minutes, await answer(request));
+  }
+}
+
+/**
+ * In front of everything, and never kept itself. It is there to tell apart what
+ * is the same for everybody, which Cloudflare can't see from a cookie.
+ */
 export default {
-  fetch: async (request: Request) => {
-    const answer = await Effect.runPromise(started);
-    return answer(request);
+  fetch: async (request: Request, _env: unknown, { exports }: Surroundings) => {
+    const { answer, mayBeOld } = await Effect.runPromise(started);
+    const market = marketOfShared(request);
+    return market && mayBeOld.has(market)
+      ? exports.Kept.fetch(fromAnybody(request))
+      : answer(request);
   },
 };
+
+interface Surroundings {
+  /** The other ways into this Worker. */
+  readonly exports: {
+    readonly Kept: { fetch(request: Request): Promise<Response> };
+  };
+}

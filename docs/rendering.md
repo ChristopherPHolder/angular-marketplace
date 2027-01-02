@@ -12,6 +12,9 @@ A market says it with `rendering`:
 | `streaming` | `false`    | The page is sent in parts: what stands around its widgets at once, and each widget when its data is there             |
 | `cache`     | `false`    | Listing cards are kept as they were drawn, and written into the next page that shows the same ones. Needs `streaming` |
 | `ahead`     | `"data"`   | What is loaded for the links on screen: code and data, only `"code"`, or `"nothing"`                                  |
+| `mayBeOld`  | not kept   | Minutes that Cloudflare may hand out a page it has kept. Only for people who aren't signed in                         |
+
+`mayBeOld` does nothing on a server of your own. [On Cloudflare](cloudflare.md#pages-that-are-kept) says what it keeps.
 
 The first three can be set for a whole server too, with [`RENDERING`](adopting.md#how-pages-are-sent). That is also the most a market gets: `RENDERING=browser` turns drawing on the server off for all of them, whatever they say.
 
@@ -21,6 +24,7 @@ The first three can be set for a whole server too, with [`RENDERING`](adopting.m
 - **Turn on `streaming`** where one system is slow and the page has to wait for it, such as reviews from somebody else. Caches in between can't keep such a page: it is `no-store`.
 - **Turn on `cache`** only after measuring it with your own cards. In the demos it changes little.
 - **Turn `server` off** only for a market nobody has to find. A search engine and the preview of a shared link see no title and no picture, a page that doesn't exist answers 200 instead of 404, and nothing shows before the scripts ran.
+- **Set `mayBeOld`** where nothing is urgent, such as a market of ads without auctions. Leave it out where a price or a bid of an hour ago would mislead somebody.
 - **Set `ahead` to `"code"`** when searches are expensive: `"data"` asks for one with every link to a category that comes on screen. Someone who saves data gets none of it either way.
 
 ## On the server

@@ -1,9 +1,9 @@
 @let page = words();
 <header>
-  <h1>{{ page.title || ('Title' | text) }}</h1>
-  @if (page.summary) {
-    <p>{{ page.summary }}</p>
-  }
+  <core-page-heading
+    [heading]="page.title || 'Title'"
+    [intro]="page.summary ?? ''"
+  />
   @if (page.picture; as picture) {
     <core-media-image [picture]="picture" ratio="21 / 9" />
   }

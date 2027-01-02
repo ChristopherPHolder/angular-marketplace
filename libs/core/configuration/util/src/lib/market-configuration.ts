@@ -128,6 +128,11 @@ export interface Section {
 /** What makes a part of a page stand out: a heading, and a ground across the whole window. */
 export interface SectionLook {
   /**
+   * `top` for the first part of a page: it goes up under a header in the main
+   * color, which is clear over it, and its title is what the page is called.
+   */
+  readonly at?: 'top';
+  /**
    * The colors come from the theme: `--color-surface`, `--color-tint`,
    * `--color-strong`, `--color-primary`. A `panel` is only as wide as the page.
    */

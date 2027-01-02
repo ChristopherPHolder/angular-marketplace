@@ -1,15 +1,12 @@
 import { Component, input } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
-import { Campaign } from '@marketplace/entities/campaign/model';
 
 /** Says that something is an ad, and who paid for it. Every ad has it. */
 @Component({
   selector: 'blocks-ads-ad-label',
   imports: [TextPipe],
   template: `<b>{{ 'Ad' | text }}</b>
-    <span>{{
-      'Paid for by {seller}' | text: { seller: campaign().advertiserName }
-    }}</span>`,
+    <span>{{ 'Paid for by {seller}' | text: { seller: advertiser() } }}</span>`,
   styles: `
     :host {
       display: flex;
@@ -28,5 +25,5 @@ import { Campaign } from '@marketplace/entities/campaign/model';
   `,
 })
 export class AdsAdLabel {
-  readonly campaign = input.required<Campaign>();
+  readonly advertiser = input.required<string>();
 }

@@ -41,18 +41,6 @@
     ],
     "body": [
       {
-        "id": "12459-1-picture",
-        "kind": "picture",
-        "picture": {
-          "src": "/market-files/mexico-marino/2024/07/muelle_progreso.jpg_341150531-300x185.webp",
-          "alt": "",
-          "width": 600,
-          "height": 370
-        },
-        "caption": "",
-        "width": "text"
-      },
-      {
         "id": "12459-2",
         "kind": "text",
         "text": {
@@ -273,7 +261,7 @@
       "width": 638,
       "height": 394
     },
-    "topic": "Uncategorized",
+    "topic": "General",
     "moreTopics": [],
     "tags": [],
     "kind": "article",

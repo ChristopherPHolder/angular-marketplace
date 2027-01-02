@@ -16,7 +16,7 @@
       }
     </div>
     <div class="words">
-      <blocks-ads-ad-label [campaign]="campaign" />
+      <blocks-ads-ad-label [advertiser]="campaign.advertiserName" />
       <h3>
         <a [coreMarketLink]="'listing/details/' + first.id">{{
           campaign.name

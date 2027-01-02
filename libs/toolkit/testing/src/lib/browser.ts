@@ -23,7 +23,7 @@ export function fakeIntersectionObserver() {
     }
   }
 
-  const move = (element: Element, isIntersecting: boolean) => {
+  const move = (element: Element, isIntersecting: boolean, top = 0) => {
     for (const observer of observers) {
       if (!observer.targets.has(element)) continue;
       observer.report(
@@ -32,6 +32,7 @@ export function fakeIntersectionObserver() {
             target: element,
             isIntersecting,
             intersectionRatio: isIntersecting ? 1 : 0,
+            boundingClientRect: { top },
           } as unknown as IntersectionObserverEntry,
         ],
         observer as unknown as IntersectionObserver,
@@ -41,7 +42,10 @@ export function fakeIntersectionObserver() {
 
   return {
     scrollTo: (element: Element) => move(element, true),
-    scrollAway: (element: Element) => move(element, false),
+    /** It is below the screen now. */
+    scrollAway: (element: Element) => move(element, false, innerHeight),
+    /** It is above the screen now. */
+    scrollPast: (element: Element) => move(element, false, -1),
     isWatching: (element: Element) =>
       [...observers].some(({ targets }) => targets.has(element)),
     restore: replaceGlobal('IntersectionObserver', FakeObserver),

@@ -22,5 +22,9 @@ export const HEADER_AND_FOOTER_OPTIONS = defineOptions({
     { light: 'Light', dark: 'Dark', strong: 'In the strong color' },
     'Color of the footer',
   ),
+  headings: oneOf(
+    { plain: 'Words on the page', waves: 'On dark ground that ends in waves' },
+    'What pages are called',
+  ),
   stickyHeader: yesNo(true, 'Keep the header in view'),
 });
