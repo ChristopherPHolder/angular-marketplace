@@ -15,7 +15,7 @@
             @if (device.kind === 'agent') {
               {{
                 '{name}, an agent that works for you'
-                  | text: { name: device.browser || ('Somebody' | text) }
+                  | text: { name: device.browser }
               }}
             } @else {
               {{
@@ -56,7 +56,7 @@
               >
                 {{
                   device.kind === 'agent'
-                    ? ('End it' | text)
+                    ? ('End the access' | text)
                     : ('Sign out' | text)
                 }}
               </button>

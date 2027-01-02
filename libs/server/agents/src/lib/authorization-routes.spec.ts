@@ -138,10 +138,15 @@ describe('authorizationRoutes', () => {
     const call = (headers: Readonly<Record<string, string>>) =>
       askTools(server, { tool: 'list_presets', headers });
 
-    const fromThePage = await call({ cookie, 'x-xsrf-token': token });
+    const fromThePage = await call({
+      cookie,
+      'x-xsrf-token': token,
+      origin: 'http://localhost',
+    });
 
     expect(fromThePage.isRefused).toBe(false);
-    expect((await call({ cookie })).status).toBe(403);
+    const elsewhere = { cookie, origin: 'https://elsewhere.invalid' };
+    expect((await call(elsewhere)).status).toBe(403);
     // What a browser holds is no token of a program.
     const session = elif.cookies['session'];
     expect((await call({ authorization: `Bearer ${session}` })).status).toBe(

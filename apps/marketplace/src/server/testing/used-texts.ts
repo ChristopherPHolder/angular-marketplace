@@ -75,6 +75,8 @@ function textsInCode(code: string): readonly string[] {
     if (ts.isCallExpression(node)) {
       if (node.expression.kind === ts.SyntaxKind.ImportKeyword) return;
       const { expression, arguments: values } = node;
+      // Agents read what a tool does, and in English.
+      if (/^offerToAgents$|\btools\.offer$/.test(expression.getText())) return;
       if (isOption(node)) {
         // `text('More', 'Title')`: what it starts with, and not what the studio calls it.
         if (isTextOption(node) && values[0]) pushAll(values[0]);

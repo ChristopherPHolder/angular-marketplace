@@ -28,24 +28,25 @@ Or as a Cloudflare Worker with a D1 database, where nothing runs while nobody as
 
 All from the environment. A value that makes no sense stops the server at the start.
 
-| Variable                        | Without it       | What it does                                                            |
-| ------------------------------- | ---------------- | ----------------------------------------------------------------------- |
-| `PORT`, `HOST`                  | `4000`, all      | Where it listens                                                        |
-| `NG_ALLOWED_HOSTS`              | `localhost`      | The host names pages may be asked for, with commas. **Set your domain** |
-| `TRUST_PROXY`                   | `false`          | `true`, or how many proxies are in front, or their addresses            |
-| `LOG_LEVEL`                     | `warn`           | How bad something has to be to be logged. `info` has every request      |
-| `OTEL_…`                        | nothing is sent  | Where [traces](#traces) go                                              |
-| `DATA_FILE`                     | nothing is kept  | The SQLite file. The container uses `/data/marketplace.db`              |
-| `DEMO`                          | `true`           | `false` closes the demo sign-in, see [below](#sign-in)                  |
-| `DEMO_AGENTS`                   | `false`          | `true` lets agents work for demo people. Only on your own machine       |
-| `LIVELY`                        | `true`           | In a demo: `false` keeps made-up people from bidding and answering      |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | needed if closed | The one staff account. The password needs 10 characters                 |
-| `SESSION_HOURS`                 | `12`             | How long somebody stays signed in at most                               |
-| `SESSION_IDLE_MINUTES`          | no limit         | How long they may do nothing                                            |
-| `MARKETS`                       | all              | The addresses of the markets to serve, with commas                      |
-| `MARKETS_DIR`                   | none             | A folder with [markets of your own](#a-market-of-your-own)              |
-| `RENDERING`                     | up to the market | What happens to a page, see [below](#how-pages-are-sent)                |
-| `INTERNAL_ORIGIN`               | itself           | Where the server asks its own API while it draws a page. Rarely needed  |
+| Variable                        | Without it       | What it does                                                                                                           |
+| ------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `PORT`, `HOST`                  | `4000`, all      | Where it listens                                                                                                       |
+| `NG_ALLOWED_HOSTS`              | `localhost`      | The host names pages may be asked for, with commas. **Set your domain**                                                |
+| `TRUST_PROXY`                   | `false`          | `true`, or how many proxies are in front, or their addresses                                                           |
+| `LOG_LEVEL`                     | `warn`           | How bad something has to be to be logged. `info` has every request                                                     |
+| `OTEL_…`                        | nothing is sent  | Where [traces](#traces) go                                                                                             |
+| `DATA_FILE`                     | nothing is kept  | The SQLite file. The container uses `/data/marketplace.db`                                                             |
+| `DEMO`                          | `true`           | `false` closes the demo sign-in, see [below](#sign-in)                                                                 |
+| `DEMO_AGENTS`                   | `false`          | `true` lets agents work for demo people. Only on your own machine                                                      |
+| `AUTH_SECRET`                   | makes its own    | Signs what agents get in with, 32 characters or more. Its own is kept with the data. Another one signs every agent out |
+| `LIVELY`                        | `true`           | In a demo: `false` keeps made-up people from bidding and answering                                                     |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | needed if closed | The one staff account. The password needs 10 characters                                                                |
+| `SESSION_HOURS`                 | `12`             | How long somebody stays signed in at most                                                                              |
+| `SESSION_IDLE_MINUTES`          | no limit         | How long they may do nothing                                                                                           |
+| `MARKETS`                       | all              | The addresses of the markets to serve, with commas                                                                     |
+| `MARKETS_DIR`                   | none             | A folder with [markets of your own](#a-market-of-your-own)                                                             |
+| `RENDERING`                     | up to the market | What happens to a page, see [below](#how-pages-are-sent)                                                               |
+| `INTERNAL_ORIGIN`               | itself           | Where the server asks its own API while it draws a page. Rarely needed                                                 |
 
 Behind a proxy that does TLS, set `TRUST_PROXY=1`. Without it the cookies aren't marked `Secure`, and the limit on attempts counts the proxy's address for everybody.
 

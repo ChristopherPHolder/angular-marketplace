@@ -12,7 +12,8 @@ import { tap } from 'rxjs';
 export const answerRefusals: HttpInterceptorFn = (request, next) => {
   const refusals = inject(Refusals);
   // Signing in with the wrong password is refused too, and the page explains that.
-  if (/^\/api\/session\b/.test(request.url)) return next(request);
+  // What an agent may not do, it is told itself.
+  if (/^\/api\/(session|mcp)\b/.test(request.url)) return next(request);
   return next(request).pipe(
     tap({
       error: (error: unknown) => {

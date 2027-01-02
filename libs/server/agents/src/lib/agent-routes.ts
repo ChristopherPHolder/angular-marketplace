@@ -1,6 +1,7 @@
 import { ByteSize, Effect, Layer, Option } from 'effect';
 import { McpProtocol, McpServer } from 'effect/ai';
 import {
+  Headers,
   HttpIncomingMessage,
   HttpRouter,
   HttpServerRequest,
@@ -93,7 +94,13 @@ const InSomebodysName = HttpRouter.middleware<{ provides: CurrentVisitor }>()(
           (yield* byToken);
         return HttpServerResponse.isHttpServerResponse(visitor)
           ? visitor
-          : yield* Effect.provideService(answer, CurrentVisitor, visitor);
+          : yield* answer.pipe(
+              Effect.provideService(CurrentVisitor, visitor),
+              Effect.updateService(
+                HttpServerRequest.HttpServerRequest,
+                withoutOrigin,
+              ),
+            );
       }).pipe(
         Effect.catchTags({
           Forbidden: ({ message }) => Effect.succeed(sayInJson(403, message)),
@@ -103,6 +110,14 @@ const InSomebodysName = HttpRouter.middleware<{ provides: CurrentVisitor }>()(
       );
   }),
 ).layer;
+
+/**
+ * The protocol wants the origin of a page checked against a list, which a server
+ * with several addresses doesn't have. Whoever gets this far has shown more: a
+ * program its token, and our page the one against forgery.
+ */
+const withoutOrigin = (request: HttpServerRequest.HttpServerRequest) =>
+  request.modify({ headers: Headers.remove(request.headers, 'origin') });
 
 const about = {
   name: 'marketplace',
